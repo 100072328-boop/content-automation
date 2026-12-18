@@ -24,6 +24,7 @@ from .project_control import LIVE_ROOT, PROJECT, ProjectGate
 
 APP_SUPPORT = Path.home() / "Library" / "Application Support"
 LIVE_RUNTIME = APP_SUPPORT / "ContentResilience" / PROJECT
+DEPLOYED_RULES_ROOT = APP_SUPPORT / "ContentResilience" / "runtime" / "project-rules"
 DEFAULT_HOME = Path.home() / ".dsh" / "bot"
 DEFAULT_DSH = Path("/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh")
 STALE_SECONDS = 15 * 60
@@ -262,6 +263,20 @@ def runtime_directory(root):
     return LIVE_RUNTIME if root == LIVE_ROOT.resolve() else root / "data" / "resilience"
 
 
+def rule_document_paths(root):
+    """Return the versioned rule files that belong to one project."""
+    root = Path(root).resolve()
+    candidates = [root / "AGENTS.md", *(root / name for name in ROLE_DOCUMENTS + VISUAL_DOCUMENTS)]
+    candidates.extend(root.glob("视觉参考/小红书五风格-v2/taste/*/TASTE.md"))
+    candidates.extend(path for path in (root / "视觉参考/小红书开放风格-v3").rglob("*")
+                      if path.is_file() and path.suffix.lower() in {".md", ".json"})
+    found = []
+    for path in candidates:
+        if path.is_file() and path.resolve().is_relative_to(root):
+            found.append(path.resolve())
+    return sorted(set(found), key=lambda item: item.relative_to(root).as_posix())
+
+
 def _add_columns(db, table, columns):
     present = {row[1] for row in db.execute(f"PRAGMA table_info({table})")}
     for name, declaration in columns:
@@ -313,15 +328,7 @@ class RuleRegistry:
             """)
 
     def _documents(self):
-        found = []
-        candidates = [self.root / "AGENTS.md", *(self.root / name for name in ROLE_DOCUMENTS + VISUAL_DOCUMENTS)]
-        candidates.extend(self.root.glob("视觉参考/小红书五风格-v2/taste/*/TASTE.md"))
-        candidates.extend(path for path in (self.root / "视觉参考/小红书开放风格-v3").rglob("*")
-                          if path.is_file() and path.suffix.lower() in {".md", ".json"})
-        for path in candidates:
-            if path.is_file() and path.resolve().is_relative_to(self.root):
-                found.append(path.resolve())
-        return sorted(set(found), key=lambda item: item.relative_to(self.root).as_posix())
+        return rule_document_paths(self.root)
 
     def sync(self, at=None):
         at = now_ms(at)
@@ -434,14 +441,22 @@ class RuleRegistry:
 class Resilience:
     """Durable task checkpoints plus conservative, duplicate-safe recovery."""
 
-    def __init__(self, root=LIVE_ROOT, home=DEFAULT_HOME, runtime=None):
+    def __init__(self, root=LIVE_ROOT, home=DEFAULT_HOME, runtime=None, rules_root=None):
         self.root = Path(root).resolve()
         self.home = Path(home).expanduser().resolve()
         self.runtime = Path(runtime).resolve() if runtime else runtime_directory(self.root)
         self.runtime.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.database = self.runtime / "resilience.sqlite"
         self._ensure_schema()
-        self.rules = RuleRegistry(self.root, self.database, self.runtime)
+        configured_rules = rules_root or os.environ.get("CONTENT_RESILIENCE_RULES_ROOT")
+        if configured_rules:
+            resolved_rules = Path(configured_rules).expanduser()
+        elif self.root == LIVE_ROOT.resolve() and DEPLOYED_RULES_ROOT.is_dir():
+            resolved_rules = DEPLOYED_RULES_ROOT
+        else:
+            resolved_rules = self.root
+        self.rules_root = resolved_rules.resolve()
+        self.rules = RuleRegistry(self.rules_root, self.database, self.runtime)
 
     @contextmanager
     def connect(self):
@@ -528,7 +543,38 @@ class Resilience:
             db.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                        (key, str(value)))
 
+    def _mirror_rules_if_possible(self):
+        """Refresh the background-readable copy when this process can read the project.
+
+        macOS may deny the background checker access to Desktop.  Rule history must keep
+        working in that case, so a permission error simply keeps the last complete copy.
+        """
+        if self.rules_root == self.root:
+            return False
+        try:
+            documents = rule_document_paths(self.root)
+            if not documents:
+                return False
+            mirrored = {}
+            for path in documents:
+                relative = path.relative_to(self.root)
+                mirrored[relative] = redact_secrets(path.read_text(encoding="utf-8"))
+        except (OSError, PermissionError):
+            return False
+        for relative, text in mirrored.items():
+            destination = self.rules_root / relative
+            if not destination.is_file() or destination.read_text(encoding="utf-8") != text:
+                atomic_write(destination, text)
+        for path in self.rules_root.rglob("*"):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(self.rules_root)
+            if relative not in mirrored:
+                path.unlink(missing_ok=True)
+        return True
+
     def refresh_rules(self, at=None):
+        self._mirror_rules_if_possible()
         result = self.rules.sync(at)
         for role in ROLE_LABELS:
             self.rules.packet(role)
@@ -1661,7 +1707,7 @@ def main(argv=None):
         elif args.action == "sync-rules":
             result = engine.refresh_rules()
         elif args.action == "rules":
-            engine.rules.sync()
+            engine.refresh_rules()
             if args.history and (args.show or args.version is not None):
                 _json_print({"status": "blocked", "reason": "--history 不能和 --show 或 --version 一起使用"})
                 return 2

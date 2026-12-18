@@ -8,7 +8,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from opsloop import production_receipt
+from opsloop import production_receipt, resilience as resilience_module
 from opsloop.project_control import ProjectGate
 from opsloop.resilience import (
     DeliveryUncertain,
@@ -239,6 +239,43 @@ class ResilienceTest(unittest.TestCase):
         self.engine.refresh_rules(self.now + 2)
         self.assertEqual(self.engine.rules.list(role="control"), [])
         self.assertEqual(len(self.engine.rules.history(rule_id)), 2)
+
+    def test_readable_rule_copy_keeps_background_history_working(self):
+        mirror = self.root.parent / "background-rules"
+        (self.root / "总控Bot运行指令.md").write_text("第一版规则", encoding="utf-8")
+        engine = Resilience(self.root, self.home, rules_root=mirror)
+
+        engine.refresh_rules(self.now)
+        self.assertEqual((mirror / "总控Bot运行指令.md").read_text(encoding="utf-8"), "第一版规则")
+        rule = engine.rules.list(role="control")[0]
+
+        (self.root / "总控Bot运行指令.md").write_text("第二版规则", encoding="utf-8")
+        engine.refresh_rules(self.now + 1)
+
+        self.assertEqual((mirror / "总控Bot运行指令.md").read_text(encoding="utf-8"), "第二版规则")
+        self.assertEqual(len(engine.rules.history(rule["rule_id"])), 2)
+
+    def test_unreadable_source_does_not_delete_the_background_rule_copy(self):
+        mirror = self.root.parent / "background-rules"
+        mirror.mkdir()
+        (mirror / "总控Bot运行指令.md").write_text("保留规则", encoding="utf-8")
+        engine = Resilience(self.root, self.home, rules_root=mirror)
+
+        original = resilience_module.rule_document_paths
+
+        def denied(path):
+            if Path(path).resolve() == self.root:
+                raise PermissionError("desktop access denied")
+            return original(path)
+
+        try:
+            resilience_module.rule_document_paths = denied
+            engine.refresh_rules(self.now)
+        finally:
+            resilience_module.rule_document_paths = original
+
+        self.assertEqual((mirror / "总控Bot运行指令.md").read_text(encoding="utf-8"), "保留规则")
+        self.assertEqual(engine.rules.list(role="control")[0]["title"], "总控Bot运行指令")
 
     def test_secrets_are_removed_from_rules_steps_alerts_recoveries_and_prompts(self):
         secrets = ("alpha-secret", "beta-secret", "gamma-secret", "delta-secret")
