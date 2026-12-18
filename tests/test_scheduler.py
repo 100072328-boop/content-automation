@@ -1033,6 +1033,48 @@ class SchedulerTests(unittest.TestCase):
             self.assertEqual(fetch.call_count, 2)
             self.assertEqual(scheduler.db.execute("SELECT COUNT(*) FROM source_requests").fetchone()[0], 2)
 
+    def test_watch_closes_recovered_alerts_and_preserves_unresolved_conditions(self):
+        self.source.update(poll_enabled=False)
+        scheduler = self.open()
+        failed_at = stamp(self.clock)
+        counts = dict(items_read=0, inserted=0, updated=0, duplicates=0, filtered=0)
+        kinds = {"source_invalid", "authorization_blocked", "task_failed"}
+        with scheduler.transaction():
+            scheduler._state(self.source, failed_at)
+            for kind in kinds | {"source_stale"}:
+                scheduler._alert(self.source_id, kind, "test alert", failed_at)
+            scheduler._gap(self.source_id, stamp(self.clock - timedelta(hours=1)), failed_at, "test", failed_at)
+            scheduler._alert("removed-source", "task_failed", "retired", failed_at)
+        self.clock += timedelta(minutes=1)
+        with scheduler.transaction():
+            # A successful result from an older configuration cannot clear the incident.
+            scheduler.collector._store_run(dict(self.source, config_version="previous"), failed_at,
+                                           stamp(self.clock), counts, "success")
+        def open_kinds():
+            return {row["kind"] for row in scheduler.watch()["scheduler"]["alerts"]
+                    if row["source"] == self.source_id}
+        self.assertEqual(open_kinds(), kinds | {"coverage_gap"})
+        self.assertIsNotNone(scheduler.db.execute("SELECT closed FROM dispatch_alerts WHERE source='removed-source'").fetchone()[0])
+
+        self.clock += timedelta(minutes=1)
+        with scheduler.transaction():
+            scheduler.db.execute("UPDATE dispatch_state SET blocked='authorization_blocked'")
+            scheduler.collector._store_run(self.source, failed_at, stamp(self.clock), counts, "success")
+        self.assertEqual(open_kinds(), kinds | {"coverage_gap"})
+        with scheduler.transaction():
+            scheduler.db.execute("UPDATE dispatch_state SET blocked=NULL")
+        self.assertEqual(open_kinds(), {"coverage_gap"})
+        history = scheduler.db.execute("SELECT kind,closed FROM dispatch_alerts WHERE source=?", (self.source_id,))
+        self.assertEqual({row["kind"] for row in history if row["closed"]}, kinds | {"source_stale"})
+
+        self.clock += timedelta(minutes=1)
+        with scheduler.transaction():
+            scheduler._alert(self.source_id, "task_failed", "new failure", stamp(self.clock))
+            scheduler.db.execute("UPDATE dispatch_gaps SET resolved=?", (stamp(self.clock),))
+        self.assertEqual(open_kinds(), {"task_failed"})
+        scheduler.sources[self.source_id]["enabled"] = False
+        self.assertEqual(open_kinds(), set())
+
     def test_expired_authorization_and_heartbeat_alert(self):
         self.source["authorization_expires_at"] = "2026-12-09T23:00:00+00:00"
         scheduler = self.open()

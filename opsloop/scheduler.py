@@ -950,6 +950,19 @@ class Scheduler:
         finally:
             collector.close()
 
+    def _close_recovered_source_alerts(self, source, now):
+        # A later successful check of the current source configuration is recovery
+        # evidence. A source that is still blocked must remain visible.
+        self.db.execute("""UPDATE dispatch_alerts SET closed=?,updated=?
+          WHERE project=? AND source=? AND closed IS NULL
+          AND kind IN ('task_failed','source_invalid','authorization_blocked')
+          AND NOT EXISTS (SELECT 1 FROM dispatch_state s WHERE s.project=dispatch_alerts.project
+              AND s.source=dispatch_alerts.source AND s.blocked IS NOT NULL)
+          AND EXISTS (SELECT 1 FROM source_runs r WHERE r.project_id=dispatch_alerts.project
+              AND r.source_id=dispatch_alerts.source AND r.status='success'
+              AND r.source_config_version=? AND r.finished_at>dispatch_alerts.updated AND r.finished_at<=?)""",
+          (now, now, *self.identity(source), source["config_version"], now))
+
     def watch(self):
         now = rss.utc_now()
         self._review_if_due(now)
@@ -985,16 +998,29 @@ class Scheduler:
                   AND kind='priority_poll_late' AND closed IS NULL""", (now, now, self.project))
             self._alert("", "component_unavailable", components.get("error", "解析组件版本不符或未安装")
                         if not components["ready"] else None, now)
-            for component in components.get("platform_components", []):
-                for source in self.sources.values():
-                    if source.get("format") == "xhs_search":
-                        self._alert(source["source_id"], "component_maintenance", component["warning"], now)
+            # Disabled or removed sources no longer participate in active monitoring.
+            for row in self.db.execute("""SELECT DISTINCT source FROM dispatch_alerts
+              WHERE project=? AND source<>'' AND closed IS NULL""", (self.project,)).fetchall():
+                configured = self.sources.get(row["source"])
+                if not configured or not configured.get("enabled"):
+                    self.db.execute("""UPDATE dispatch_alerts SET closed=?,updated=?
+                      WHERE project=? AND source=? AND closed IS NULL""",
+                      (now, now, self.project, row["source"]))
+            maintenance = [component["warning"] for component in components.get("platform_components", [])
+                           if component.get("warning")]
             runtime = self.db.execute("SELECT heartbeat FROM dispatch_runtime WHERE project=?",(self.project,)).fetchone()
             late = not runtime or not runtime[0] or runtime[0] <= shift(now,-self.policy["heartbeat_timeout_seconds"])
             self._alert("","heartbeat_missing","调度心跳超过阈值" if late else None,now)
             for source in self.sources.values():
+                if not source.get("enabled"):
+                    continue
                 identity = self.identity(source)
-                active = self._allowed(source,now)
+                self._close_recovered_source_alerts(source, now)
+                if "platform_components" in components:
+                    warning = "；".join(maintenance) if source.get("format") == "xhs_search" else None
+                    self._alert(source["source_id"], "component_maintenance", warning or None, now)
+                active = (self._allowed(source, now) and source.get("poll_enabled", True)
+                          and source["source_id"] not in self.catalogue_managers)
                 row = self.db.execute("""SELECT last_success_at,consecutive_failures FROM source_health
                   WHERE project_id=? AND source_id=?""",identity).fetchone()
                 silent = (row and row[0] and row[0] <= shift(now,-source.get("max_silence_seconds",self._window(source)*3)))
