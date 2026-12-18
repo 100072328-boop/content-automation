@@ -1,7 +1,7 @@
 """Long-running safeguards: versioned rules, resumable work, and recovery.
 
-This module keeps its own durable ledger.  Harness' coordination database is
-read read-only so a recovery decision can never damage the live work queue.
+The module keeps its own durable ledger. Harness' coordination database is opened
+read-only, so a recovery decision can never change the live work queue directly.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import subprocess
 import sys
 import tempfile
 
-from .project_control import LIVE_ROOT, PROJECT, ProjectGate, timestamp
+from .project_control import LIVE_ROOT, PROJECT, ProjectGate
 
 APP_SUPPORT = Path.home() / "Library" / "Application Support"
 LIVE_RUNTIME = APP_SUPPORT / "ContentResilience" / PROJECT
@@ -27,22 +27,23 @@ DEFAULT_HOME = Path.home() / ".dsh" / "bot"
 DEFAULT_DSH = Path("/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh")
 STALE_SECONDS = 15 * 60
 RETRY_SECONDS = 10 * 60
+UNCONFIRMED_GRACE_SECONDS = 30 * 60
+REMINDER_INTERVAL_SECONDS = 30 * 60
 MAX_RECOVERY_ATTEMPTS = 3
+MAX_RECOVERY_REMINDERS = 3
 WORK_TTL = timedelta(hours=36)
 
+# These are the states Harness actually uses for work that still needs attention.
+# ``paused`` and ``stopping`` are deliberately excluded: they can reflect a human
+# decision, so the recovery loop must never turn them into a duplicate work order.
+ACTIVE_WORK_STATUSES = ("queued", "running", "waiting", "needs_verification")
+ARTIFACT_ROLES = {"article", "video"}
+
 ROLE_KEYWORDS = (
-    ("control", ("总控",)),
-    ("monitor", ("监控",)),
-    ("collector", ("采集",)),
-    ("analyzer", ("分析",)),
-    ("topics", ("选题",)),
-    ("planning", ("策划",)),
-    ("article", ("图文",)),
-    ("video", ("视频",)),
-    ("quality", ("质检",)),
-    ("publisher", ("发布",)),
-    ("interaction", ("互动",)),
-    ("data", ("数据",)),
+    ("control", ("总控",)), ("monitor", ("监控",)), ("collector", ("采集",)),
+    ("analyzer", ("分析",)), ("topics", ("选题",)), ("planning", ("策划",)),
+    ("article", ("图文",)), ("video", ("视频",)), ("quality", ("质检",)),
+    ("publisher", ("发布",)), ("interaction", ("互动",)), ("data", ("数据",)),
     ("optimization", ("优化",)),
 )
 ROLE_LABELS = {
@@ -59,19 +60,50 @@ ROLE_DOCUMENTS = (
     "质检Bot运行指令.md", "发布Bot运行指令.md", "互动Bot运行指令.md",
     "数据Bot运行指令.md", "优化Bot运行指令.md",
 )
+VISUAL_DOCUMENTS = (
+    "图文Bot出图风格方案.md",
+    "视觉参考/小红书五风格-v2/先读我.md",
+    "视觉参考/小红书五风格-v2/小红书图文Agent-执行规程.md",
+    "视觉参考/小红书五风格-v2/风格标签与索引.md",
+    "视觉参考/小红书五风格-v2/本地参考清单.json",
+    "视觉参考/小红书开放风格-v3/参考清单.json",
+)
+BUSINESS_PLANS = {
+    "article": ("规则和风格确认", "选题与简报核对", "逐图设计", "生图", "排版渲染", "自审修正", "成品清单与回执"),
+    "video": ("规则和风格确认", "选题与简报核对", "脚本与分镜", "素材制作", "合成检查", "成品回执"),
+    "planning": ("规则确认", "核对合格选题", "撰写内容简报", "自审与交接"),
+    "quality": ("规则确认", "读取成品与来源", "核对内容与画面", "形成质检结论", "回传结果"),
+    "control": ("规则确认", "核对项目状态", "核对工单与材料", "安排协作", "汇总结论"),
+}
+INTERNAL_STEPS = {"receive", "execute", "deliver"}
+RECOVERABLE_FAULTS = {
+    "PI_AI_ERROR_MALFORMED_SSE", "context_limit", "transient_network", "transient_timeout",
+}
+RECOVERY_STATUSES = (
+    "queued", "sent", "send_failed", "recovery_rejected", "delivery_unconfirmed",
+    "progressed", "recovered", "abandoned", "resolved", "needs_manual",
+)
+
 FLOW = re.compile(r"\[(FLOW-[A-Za-z0-9_-]+)")
+ASSIGNMENT = (
+    r'["\']?(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|client[_ -]?secret|'
+    r'secret|password|passwd|token|密码|令牌|密钥)["\']?'
+    r'(?:\s*(?:[:=：]|为|是)\s*|\s+)'
+)
 SECRET_LINE = re.compile(
-    r"(?i)((?:api[_ -]?key|access[_ -]?token|secret|password|令牌|密码)\s*[:=：]\s*)[^\s，。;；]+"
+    r"(?i)(" + ASSIGNMENT + r")(\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|[^\s，。;；}\]\r\n]+)"
 )
 BEARER = re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]+")
+SENSITIVE_KEY = re.compile(
+    r"(?i)(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|client[_ -]?secret|"
+    r"secret|password|passwd|token|密码|令牌|密钥)"
+)
 
 
 def now_ms(value=None):
     if value is None:
         value = datetime.now(timezone.utc)
-    elif isinstance(value, datetime):
-        pass
-    else:
+    elif not isinstance(value, datetime):
         return int(value)
     if value.tzinfo is None:
         value = value.replace(tzinfo=timezone.utc)
@@ -122,25 +154,75 @@ def role_for_name(name):
     return "shared"
 
 
-def role_for_document(path):
-    name = Path(path).name
+def role_for_document(path, root=None):
+    path = Path(path)
+    if root is not None:
+        try:
+            relative = (path if path.is_absolute() else Path(root) / path).resolve().relative_to(Path(root).resolve()).as_posix()
+        except (ValueError, TypeError):
+            relative = path.as_posix()
+    else:
+        relative = path.as_posix()
+    name = path.name
     if name == "AGENTS.md":
         return "shared"
-    and_overlap = {
+    visual = relative.removeprefix("/")
+    if (visual in VISUAL_DOCUMENTS
+            or (visual.startswith("视觉参考/小红书五风格-v2/taste/") and name == "TASTE.md")
+            or (visual.startswith("视觉参考/小红书开放风格-v3/")
+                and path.suffix.lower() in {".md", ".json"})):
+        return "article"
+    overlap = {
         "策划交接与36小时线索规则.md": "topics,planning",
         "策划简报自动交图文.md": "planning,article,video",
         "正式题池自动交策划.md": "topics,planning",
         "重要新品发布优先规则.md": "shared",
     }
-    if name in and_overlap:
-        return and_overlap[name]
-    role = role_for_name(name)
-    return role
+    return overlap.get(name) or role_for_name(name)
 
 
 def redact_secrets(text):
-    text = BEARER.sub(lambda match: match.group(1) + "[已隐藏]", text)
+    text = BEARER.sub(lambda match: match.group(1) + "[已隐藏]", str(text or ""))
     return SECRET_LINE.sub(lambda match: match.group(1) + "[已隐藏]", text)
+
+
+def _redact_value(value):
+    if isinstance(value, dict):
+        cleaned = {}
+        for key, item in value.items():
+            if SENSITIVE_KEY.fullmatch(str(key).strip()):
+                cleaned[key] = "[已隐藏]"
+            else:
+                cleaned[key] = _redact_value(item)
+        return cleaned
+    if isinstance(value, list):
+        return [_redact_value(item) for item in value]
+    if isinstance(value, str):
+        return redact_secrets(value)
+    return value
+
+
+def redact_json(raw):
+    if not isinstance(raw, str):
+        return encode(_redact_value(raw))
+    text = raw.strip()
+    if not text:
+        return raw
+    try:
+        parsed = json.loads(text)
+    except (TypeError, ValueError):
+        return redact_secrets(raw)
+    return encode(_redact_value(parsed))
+
+
+def redact_field(value):
+    if value is None:
+        return None
+    text = str(value)
+    stripped = text.strip()
+    if stripped[:1] in "[{":
+        return redact_json(text)
+    return redact_secrets(text)
 
 
 def atomic_write(path, text):
@@ -159,14 +241,20 @@ def atomic_write(path, text):
 def timestamp_text(value_ms):
     if value_ms is None:
         return "未记录"
-    return datetime.fromtimestamp(value_ms / 1000, timezone(datetime.now().astimezone().utcoffset())).strftime("%Y-%m-%d %H:%M:%S")
+    offset = datetime.now().astimezone().utcoffset()
+    return datetime.fromtimestamp(value_ms / 1000, timezone(offset)).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def runtime_directory(root):
     root = Path(root).resolve()
-    if root == LIVE_ROOT.resolve():
-        return LIVE_RUNTIME
-    return root / "data" / "resilience"
+    return LIVE_RUNTIME if root == LIVE_ROOT.resolve() else root / "data" / "resilience"
+
+
+def _add_columns(db, table, columns):
+    present = {row[1] for row in db.execute(f"PRAGMA table_info({table})")}
+    for name, declaration in columns:
+        if name not in present:
+            db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {declaration}")
 
 
 class RuleRegistry:
@@ -174,19 +262,27 @@ class RuleRegistry:
 
     def __init__(self, root, database, runtime):
         self.root = Path(root).resolve()
-        self.database = Path(database)
         self.runtime = Path(runtime)
         self.snapshots = self.runtime / "rules"
         self.packets = self.runtime / "rule-packets"
+        self.database = Path(database)
         self._ensure_schema()
 
+    @contextmanager
     def connect(self):
         self.database.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         db = sqlite3.connect(self.database, timeout=30)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("PRAGMA busy_timeout=30000")
-        return db
+        try:
+            yield db
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
 
     def _ensure_schema(self):
         with self.connect() as db:
@@ -206,31 +302,31 @@ class RuleRegistry:
 
     def _documents(self):
         found = []
-        agents = self.root / "AGENTS.md"
-        if agents.is_file():
-            found.append(agents)
-        for name in ROLE_DOCUMENTS:
-            path = self.root / name
-            if path.is_file():
-                found.append(path)
-        return sorted(set(found), key=lambda item: str(item.relative_to(self.root)))
+        candidates = [self.root / "AGENTS.md", *(self.root / name for name in ROLE_DOCUMENTS + VISUAL_DOCUMENTS)]
+        candidates.extend(self.root.glob("视觉参考/小红书五风格-v2/taste/*/TASTE.md"))
+        candidates.extend(path for path in (self.root / "视觉参考/小红书开放风格-v3").rglob("*")
+                          if path.is_file() and path.suffix.lower() in {".md", ".json"})
+        for path in candidates:
+            if path.is_file() and path.resolve().is_relative_to(self.root):
+                found.append(path.resolve())
+        return sorted(set(found), key=lambda item: item.relative_to(self.root).as_posix())
 
     def sync(self, at=None):
         at = now_ms(at)
         changed, current = [], []
+        documents = self._documents()
         with self.connect() as db:
             known_paths = {row["source_path"] for row in db.execute("SELECT source_path FROM rules")}
-            for path in self._documents():
+            for path in documents:
                 relative = path.relative_to(self.root).as_posix()
-                original = path.read_text(encoding="utf-8")
-                cleaned = redact_secrets(original)
+                cleaned = redact_secrets(path.read_text(encoding="utf-8"))
                 fingerprint = digest(cleaned)
+                role = role_for_document(path, self.root)
+                title = relative.removesuffix(".md") if path.name == "TASTE.md" else path.stem
                 existing = db.execute("SELECT * FROM rules WHERE source_path=?", (relative,)).fetchone()
                 if existing and existing["sha256"] == fingerprint:
-                    db.execute(
-                        "UPDATE rules SET title=?,role=?,active=1,updated_at=? WHERE rule_id=?",
-                        (path.stem, role_for_document(path), at, existing["rule_id"]),
-                    )
+                    db.execute("UPDATE rules SET title=?,role=?,active=1,updated_at=? WHERE rule_id=?",
+                               (title, role, at, existing["rule_id"]))
                     current.append(self._row(existing["rule_id"], db))
                     continue
                 rule_id = existing["rule_id"] if existing else short_id(relative)
@@ -239,38 +335,31 @@ class RuleRegistry:
                 if not snapshot.exists():
                     atomic_write(snapshot, cleaned)
                 if existing:
-                    db.execute(
-                        "UPDATE rules SET title=?,role=?,version=?,sha256=?,active=1,updated_at=? WHERE rule_id=?",
-                        (path.stem, role_for_document(path), version, fingerprint, at, rule_id),
-                    )
+                    db.execute("UPDATE rules SET title=?,role=?,version=?,sha256=?,active=1,updated_at=? WHERE rule_id=?",
+                               (title, role, version, fingerprint, at, rule_id))
                 else:
-                    db.execute(
-                        "INSERT INTO rules(rule_id,title,role,source_path,version,sha256,active,updated_at) "
-                        "VALUES(?,?,?,?,?,?,1,?)",
-                        (rule_id, path.stem, role_for_document(path), relative, version, fingerprint, at),
-                    )
-                db.execute(
-                    "INSERT OR IGNORE INTO rule_versions(rule_id,version,sha256,snapshot_path,captured_at) "
-                    "VALUES(?,?,?,?,?)",
-                    (rule_id, version, fingerprint, str(snapshot), at),
-                )
+                    db.execute("INSERT INTO rules(rule_id,title,role,source_path,version,sha256,active,updated_at) "
+                               "VALUES(?,?,?,?,?,?,1,?)", (rule_id, title, role, relative, version, fingerprint, at))
+                db.execute("INSERT OR IGNORE INTO rule_versions(rule_id,version,sha256,snapshot_path,captured_at) "
+                           "VALUES(?,?,?,?,?)", (rule_id, version, fingerprint, str(snapshot), at))
                 changed.append({"rule_id": rule_id, "name": path.name, "version": version, "sha256": fingerprint})
                 current.append(self._row(rule_id, db))
-            for relative in known_paths - {path.relative_to(self.root).as_posix() for path in self._documents()}:
+            for relative in known_paths - {path.relative_to(self.root).as_posix() for path in documents}:
                 db.execute("UPDATE rules SET active=0,updated_at=? WHERE source_path=?", (at, relative))
         return {"changed": changed, "active": len(current), "rules": current}
 
     def _row(self, rule_id, db):
-        row = db.execute("SELECT * FROM rules WHERE rule_id=?", (rule_id,)).fetchone()
+        row = db.execute("""SELECT r.*,v.snapshot_path FROM rules r
+            LEFT JOIN rule_versions v ON v.rule_id=r.rule_id AND v.version=r.version
+            WHERE r.rule_id=?""", (rule_id,)).fetchone()
         return dict(row) if row else None
 
     def list(self, role=None, at=None, mark_read=False):
         if at is not None:
             self.sync(at)
         with self.connect() as db:
-            rows = [dict(row) for row in db.execute("SELECT * FROM rules WHERE active=1 ORDER BY title")]
             selected = []
-            for row in rows:
+            for row in (self._row(item["rule_id"], db) for item in db.execute("SELECT rule_id FROM rules WHERE active=1")):
                 roles = row["role"].split(",")
                 if role and role not in roles and roles != ["shared"]:
                     continue
@@ -278,7 +367,7 @@ class RuleRegistry:
             if mark_read and selected:
                 db.executemany("UPDATE rules SET last_read_at=? WHERE rule_id=?",
                                [(now_ms(), row["rule_id"]) for row in selected])
-        return selected
+        return sorted(selected, key=lambda row: row["source_path"])
 
     def snapshot(self, rule_id):
         with self.connect() as db:
@@ -291,32 +380,20 @@ class RuleRegistry:
 
     def fingerprint(self, role):
         rows = self.list(role)
-        combined = "\n".join(f'{row["rule_id"]}:{row["sha256"]}' for row in rows)
-        return digest(combined)
+        return digest("\n".join(f'{row["rule_id"]}:{row["sha256"]}' for row in rows))
 
-    def packet(self, role):
-        rows = self.list(role, mark_read=True)
+    def packet(self, role, *, mark_read=False):
+        rows = self.list(role, mark_read=mark_read)
         packet_digest = digest("\n".join(f'{row["rule_id"]}:{row["sha256"]}' for row in rows))
         path = self.packets / f"{role}-{packet_digest[:12]}.md"
-        if not path.exists():
-            lines = [
-                f"# {ROLE_LABELS.get(role, role)} 当前规则包",
-                "",
-                f"规则集合指纹：{packet_digest}",
-                "",
-            ]
-            for row in rows:
-                lines.extend([
-                    f'## {row["title"]}',
-                    f'- 版本：v{row["version"]}',
-                    f'- 指纹：{row["sha256"]}',
-                    f'- 永久快照：{row["source_path"]} → {self.runtime / "rules" / row["rule_id"]}',
-                    "",
-                ])
-            atomic_write(path, "\n".join(lines))
+        lines = [f"# {ROLE_LABELS.get(role, role)} 当前规则包", "", f"规则集合指纹：{packet_digest}", ""]
+        for row in rows:
+            lines.extend([f'## {row["title"]}', f'- 版本：v{row["version"]}', f'- 指纹：{row["sha256"]}',
+                          f'- 规则来源：{row["source_path"]}', f'- 永久版本：{row["snapshot_path"]}', ""])
+        atomic_write(path, "\n".join(lines))
         return {"role": role, "packet": str(path), "fingerprint": packet_digest,
                 "rules": [{"rule_id": row["rule_id"], "title": row["title"], "version": row["version"],
-                           "sha256": row["sha256"]} for row in rows]}
+                           "sha256": row["sha256"], "snapshot_path": row["snapshot_path"]} for row in rows]}
 
 
 class Resilience:
@@ -328,15 +405,23 @@ class Resilience:
         self.runtime = Path(runtime).resolve() if runtime else runtime_directory(self.root)
         self.runtime.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.database = self.runtime / "resilience.sqlite"
-        self.rules = RuleRegistry(self.root, self.database, self.runtime)
         self._ensure_schema()
+        self.rules = RuleRegistry(self.root, self.database, self.runtime)
 
+    @contextmanager
     def connect(self):
         db = sqlite3.connect(self.database, timeout=30)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("PRAGMA busy_timeout=30000")
-        return db
+        try:
+            yield db
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
 
     def _ensure_schema(self):
         with self.connect() as db:
@@ -347,7 +432,9 @@ class Resilience:
               stage TEXT, title TEXT, status TEXT, created_at INTEGER, updated_at INTEGER,
               result_ref TEXT, result_summary TEXT, error_json TEXT, first_seen_at INTEGER NOT NULL,
               last_seen_at INTEGER NOT NULL, baseline_at INTEGER NOT NULL, recoverable INTEGER NOT NULL DEFAULT 0,
-              expires_at INTEGER, reset_boundary TEXT, rule_digest TEXT, resume_note TEXT
+              expires_at INTEGER, reset_boundary TEXT, rule_digest TEXT, resume_note TEXT,
+              progress_signature TEXT, progress_detail_json TEXT,
+              business_completed INTEGER NOT NULL DEFAULT 0, verification_json TEXT
             );
             CREATE TABLE IF NOT EXISTS steps (
               task_id TEXT NOT NULL, step TEXT NOT NULL, status TEXT NOT NULL, output_ref TEXT,
@@ -369,14 +456,28 @@ class Resilience:
               stage TEXT, role TEXT, kind TEXT NOT NULL, idempotency_key TEXT NOT NULL UNIQUE,
               status TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL,
               last_sent_at INTEGER, next_attempt_at INTEGER, rule_digest TEXT, detail_json TEXT NOT NULL,
-              last_error TEXT, completed_at INTEGER
+              last_error TEXT, completed_at INTEGER, progress_signature TEXT,
+              reminders INTEGER NOT NULL DEFAULT 0
             );
             CREATE INDEX IF NOT EXISTS works_flow_stage ON works(flow,stage,status);
             CREATE INDEX IF NOT EXISTS alerts_status ON alerts(status,last_seen_at);
             CREATE INDEX IF NOT EXISTS recoveries_status ON recoveries(status,next_attempt_at);
             """)
-            db.execute("INSERT OR IGNORE INTO meta(key,value) VALUES('baseline_at',?)",
-                       (str(now_ms()),))
+            _add_columns(db, "works", (
+                ("progress_signature", "TEXT"), ("progress_detail_json", "TEXT"),
+                ("business_completed", "INTEGER NOT NULL DEFAULT 0"), ("verification_json", "TEXT"),
+            ))
+            _add_columns(db, "recoveries", (
+                ("progress_signature", "TEXT"), ("reminders", "INTEGER NOT NULL DEFAULT 0"),
+            ))
+            for table, column in (("works", "error_json"), ("works", "result_summary"),
+                                  ("steps", "detail_json"), ("alerts", "detail_json"),
+                                  ("recoveries", "detail_json"), ("recoveries", "last_error")):
+                for row in db.execute(f"SELECT rowid, {column} FROM {table} WHERE {column} IS NOT NULL").fetchall():
+                    cleaned = redact_field(row[1])
+                    if cleaned != row[1]:
+                        db.execute(f"UPDATE {table} SET {column}=? WHERE rowid=?", (cleaned, row[0]))
+            db.execute("INSERT OR IGNORE INTO meta(key,value) VALUES('baseline_at',?)", (str(now_ms()),))
 
     def meta(self, key, default=None):
         with self.connect() as db:
@@ -385,8 +486,8 @@ class Resilience:
 
     def set_meta(self, key, value):
         with self.connect() as db:
-            db.execute("INSERT INTO meta(key,value) VALUES(?,?) "
-                       "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (key, str(value)))
+            db.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                       (key, str(value)))
 
     def refresh_rules(self, at=None):
         result = self.rules.sync(at)
@@ -405,34 +506,19 @@ class Resilience:
                 continue
             if Path(bot["workDir"]).expanduser().resolve() != self.root:
                 continue
-            role = role_for_name(bot.get("name", ""))
-            roles[bot["id"]] = {"role": role, "name": bot.get("name", "")}
+            roles[bot["id"]] = {"role": role_for_name(bot.get("name", "")), "name": bot.get("name", ""),
+                                "sessionId": bot.get("sessionId") or bot.get("session_id")}
         return roles
 
     def _stage(self, role, title):
-        if role == "topics":
-            return "planning_handoff"
-        if role == "planning":
-            return "planning"
-        if role == "article":
-            return "graphic"
-        if role == "video":
-            return "video"
-        if role == "quality":
-            return "quality"
-        if role == "publisher":
-            return "publish"
-        if role == "analyzer":
-            return "analysis"
-        if role == "collector":
-            return "collection"
-        return role or "work"
+        return {"topics": "planning_handoff", "planning": "planning", "article": "graphic", "video": "video",
+                "quality": "quality", "publisher": "publish", "analyzer": "analysis",
+                "collector": "collection"}.get(role, role or "work")
 
     def _flow_deadlines(self, reset_at, now):
         try:
             from .content_expiry import flow_deadlines
-            values = flow_deadlines(self.root, reset_at)
-            return {flow: now_ms(value) for flow, value in values.items()}
+            return {flow: now_ms(value) for flow, value in flow_deadlines(self.root, reset_at).items()}
         except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, ImportError):
             return {}
 
@@ -441,15 +527,166 @@ class Resilience:
         if existing and existing["status"] == "done" and status != "done":
             return
         db.execute("""INSERT INTO steps(task_id,step,status,output_ref,input_digest,idempotency_key,
-                                      detail_json,updated_at,finished_at)
-          VALUES(?,?,?,?,?,?,?,?,?)
-          ON CONFLICT(task_id,step) DO UPDATE SET
-            status=CASE WHEN steps.status='done' THEN 'done' ELSE excluded.status END,
+                                      detail_json,updated_at,finished_at) VALUES(?,?,?,?,?,?,?,?,?)
+          ON CONFLICT(task_id,step) DO UPDATE SET status=CASE WHEN steps.status='done' THEN 'done' ELSE excluded.status END,
             output_ref=CASE WHEN steps.status='done' THEN steps.output_ref ELSE excluded.output_ref END,
             updated_at=excluded.updated_at,
             finished_at=CASE WHEN steps.status='done' THEN steps.finished_at ELSE excluded.finished_at END
         """, (task_id, step, status, output_ref, None, f"harness:{task_id}:{step}", "{}", at,
               at if status == "done" else None))
+
+    def _business_progress(self, db, task_id, harness_signature=None):
+        rows = db.execute("SELECT step,status,output_ref FROM steps WHERE task_id=? ORDER BY step", (task_id,)).fetchall()
+        meaningful = [{"step": row["step"], "status": row["status"], "output": row["output_ref"]}
+                      for row in rows if row["step"] not in INTERNAL_STEPS]
+        return digest(encode({"steps": meaningful, "harness": str(harness_signature or "")}))
+
+    def _fault(self, status, error_json, result_summary=None):
+        if status == "done":
+            return None
+        raw = " ".join(str(value or "") for value in (error_json, result_summary))
+        lower = raw.casefold()
+        # Specific recoverable faults take priority over words such as "中止" or
+        # "手动停止" that an error message may mention at the same time.
+        if any(word in lower for word in ("context_length_exceeded", "context window", "context overflow",
+                                           "context limit", "上下文已满", "上下文超限")):
+            return "context_limit"
+        if any(word in lower for word in ("quota_exceeded", "quota", "额度不足", "额度用完", "余额不足")):
+            return "quota_exceeded"
+        if any(word in lower for word in ("permission denied", "permission_error", "unauthorized", "forbidden",
+                                           "权限不足", "无权限", "认证失败")):
+            return "permission_error"
+        if "malformed server-sent event json" in lower or "malformed sse" in lower:
+            return "PI_AI_ERROR_MALFORMED_SSE"
+        if any(word in lower for word in ("temporarily unavailable", "connection reset", "connection aborted",
+                                           "network error", "网络异常")):
+            return "transient_network"
+        if any(word in lower for word in ("gateway timeout", "request timeout", "temporarily timed out", "临时超时")):
+            return "transient_timeout"
+        if any(word in lower for word in ("turn/aborted", "user_aborted", "用户中止")):
+            return "turn_aborted"
+        if any(word in lower for word in ("work/stopped", "manual_stop", "人工暂停", "手动停止")):
+            return "manual_stopped"
+        return "unknown_failure"
+
+    def _finish_intent_recoveries(self, db, intent_key, status, at):
+        db.execute("""UPDATE recoveries SET status=?, completed_at=?
+            WHERE task_id=? AND kind='handoff_not_picked'
+            AND status IN ('queued','sent','send_failed','delivery_unconfirmed')""",
+                   (status, at, intent_key))
+
+    def _harness_rows(self, sql, params=()):
+        harness = self.home / "coordination.sqlite"
+        if not harness.is_file():
+            return []
+        uri = harness.resolve().as_uri() + "?mode=ro"
+        with sqlite3.connect(uri, uri=True, timeout=4) as source:
+            source.row_factory = sqlite3.Row
+            source.execute("BEGIN")
+            return [dict(row) for row in source.execute(sql, params).fetchall()]
+
+    @staticmethod
+    def _table_columns(db, table):
+        return {row[1] for row in db.execute(f"PRAGMA table_info({table})")}
+
+    @staticmethod
+    def _column(alias, columns, name, fallback="NULL"):
+        return f"{alias}.{name}" if name in columns else fallback
+
+    def _harness_connection(self):
+        harness = self.home / "coordination.sqlite"
+        if not harness.is_file():
+            return None
+        return sqlite3.connect(harness.resolve().as_uri() + "?mode=ro", uri=True, timeout=4)
+
+    def _harness_call(self, call_id):
+        source = self._harness_connection()
+        if source is None:
+            return None
+        try:
+            source.row_factory = sqlite3.Row
+            call_columns = self._table_columns(source, "calls")
+            work_columns = self._table_columns(source, "works")
+            call_updated = self._column(
+                "c", call_columns, "updated_at",
+                self._column("c", call_columns, "created_at", "NULL"),
+            )
+            child_created = self._column("child", work_columns, "created_at", "NULL")
+            child_updated = self._column(
+                "child", work_columns, "updated_at",
+                self._column("child", work_columns, "created_at", "NULL"),
+            )
+            workspace = self._column("child", work_columns, "workspace_dir", "NULL")
+            privacy = self._column("child", work_columns, "privacy_scoped", "0")
+            row = source.execute(f"""SELECT c.call_id,c.parent_work_id,c.status,c.delivery_status,
+                       {call_updated} AS updated_at,
+                       child.work_id,child.work_ref,child.title,child.result_ref,
+                       child.status AS child_status,{child_created} AS child_created_at,
+                       {child_updated} AS child_updated,{workspace} AS workspace_dir,
+                       COALESCE({privacy},0) AS child_privacy
+                FROM calls c JOIN works child ON child.work_id=c.child_work_id
+                WHERE c.call_id=?""", (call_id,)).fetchone()
+            return dict(row) if row else None
+        finally:
+            source.close()
+
+    def _harness_work(self, work_id):
+        source = self._harness_connection()
+        if source is None:
+            return None
+        try:
+            source.row_factory = sqlite3.Row
+            columns = self._table_columns(source, "works")
+            selected = []
+            for name in ("work_id", "work_ref", "bot_id", "title", "status", "created_at", "updated_at",
+                         "result_ref", "result_summary", "error_json", "progress_signature",
+                         "workspace_dir", "privacy_scoped"):
+                if name in columns:
+                    expression = f"COALESCE(privacy_scoped,0) AS privacy_scoped" if name == "privacy_scoped" else name
+                    selected.append(expression)
+                else:
+                    alias = "0" if name == "privacy_scoped" else "NULL"
+                    selected.append(f"{alias} AS {name}")
+            row = source.execute(f"SELECT {','.join(selected)} FROM works WHERE work_id=?", (work_id,)).fetchone()
+            return dict(row) if row else None
+        finally:
+            source.close()
+
+    def _harness_project_works(self):
+        source = self._harness_connection()
+        if source is None:
+            return []
+        try:
+            source.row_factory = sqlite3.Row
+            columns = self._table_columns(source, "works")
+            if "workspace_dir" not in columns:
+                return []
+            selected = []
+            for name in ("work_id", "work_ref", "bot_id", "title", "status", "created_at",
+                         "progress_signature", "workspace_dir", "privacy_scoped"):
+                if name in columns:
+                    expression = "COALESCE(privacy_scoped,0) AS privacy_scoped" if name == "privacy_scoped" else name
+                    selected.append(expression)
+                else:
+                    alias = "0" if name == "privacy_scoped" else "NULL"
+                    selected.append(f"{alias} AS {name}")
+            rows = source.execute(f"""SELECT {','.join(selected)} FROM works
+                WHERE workspace_dir=? AND COALESCE({"privacy_scoped" if "privacy_scoped" in columns else "0"},0)=0""",
+                                  (str(self.root),)).fetchall()
+            return [dict(row) for row in rows]
+        finally:
+            source.close()
+
+    def _harness_flows(self, rows, roles=None):
+        roles = roles if roles is not None else self._harness_bots()
+        result = []
+        for row in rows:
+            bot = roles.get(row["bot_id"], {"role": role_for_name(row["bot_id"])})
+            role = bot["role"]
+            match = FLOW.search(row["title"] or "")
+            result.append({**row, "role": role, "stage": self._stage(role, row["title"]),
+                           "flow": match[1] if match else None})
+        return result
 
     def sync_works(self, at=None):
         at = now_ms(at)
@@ -466,62 +703,63 @@ class Resilience:
         with sqlite3.connect(uri, uri=True, timeout=4) as source:
             source.row_factory = sqlite3.Row
             source.execute("BEGIN")
-            rows = list(source.execute("""SELECT work_id,work_ref,bot_id,title,status,created_at,updated_at,
-                    result_ref,result_summary,error_json FROM works
+            columns = {row[1] for row in source.execute("PRAGMA table_info(works)")}
+            progress_column = ",progress_signature" if "progress_signature" in columns else ",NULL AS progress_signature"
+            rows = list(source.execute(f"""SELECT work_id,work_ref,bot_id,title,status,created_at,updated_at,
+                    result_ref,result_summary,error_json{progress_column} FROM works
                 WHERE workspace_dir=? AND COALESCE(privacy_scoped,0)=0
-                  AND work_ref IS NOT NULL AND title IS NOT NULL
-                ORDER BY updated_at""", (str(self.root),)))
+                  AND work_ref IS NOT NULL AND title IS NOT NULL ORDER BY created_at""", (str(self.root),)))
         with self.connect() as db:
             for row in rows:
                 bot = roles.get(row["bot_id"], {"role": role_for_name(row["bot_id"]), "name": row["bot_id"]})
-                role = bot["role"]
-                stage = self._stage(role, row["title"])
-                flow_match = FLOW.search(row["title"] or "")
-                flow = flow_match[1] if flow_match else None
+                role, stage = bot["role"], self._stage(bot["role"], row["title"])
+                match = FLOW.search(row["title"] or "")
+                flow = match[1] if match else None
                 deadline = deadlines.get(flow) if flow else None
-                created = int(row["created_at"] or 0)
-                updated = int(row["updated_at"] or created)
-                expires = deadline or (created + int(WORK_TTL.total_seconds() * 1000) if created else None)
-                eligible_time = updated >= baseline or created >= baseline
+                created = time_ms(row["created_at"]) or 0
+                updated = time_ms(row["updated_at"]) or created
+                expires = deadline if flow else (created + int(WORK_TTL.total_seconds() * 1000) if created else None)
                 reset_old = bool(reset_at and created and created <= reset_at)
                 expired = bool(expires and at > expires)
-                recoverable = bool(
-                    eligible_time and not reset_old and not expired
-                    and (row["status"] == "failed" or
-                         (row["status"] == "stopped" and bool(row["error_json"])))
-                )
-                digest_for_role = self.rules.fingerprint(role)
+                fault = self._fault(row["status"], row["error_json"], row["result_summary"])
+                recoverable = bool(created >= baseline and not reset_old and not expired
+                                   and fault in RECOVERABLE_FAULTS and row["status"] == "failed")
+                result_summary = redact_field(row["result_summary"])
+                error_json = redact_field(row["error_json"])
                 db.execute("""INSERT INTO works(work_id,work_ref,flow,bot_id,role,stage,title,status,
                     created_at,updated_at,result_ref,result_summary,error_json,first_seen_at,last_seen_at,
                     baseline_at,recoverable,expires_at,reset_boundary,rule_digest,resume_note)
                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-                  ON CONFLICT(work_id) DO UPDATE SET
-                    work_ref=excluded.work_ref,flow=excluded.flow,bot_id=excluded.bot_id,
-                    role=excluded.role,stage=excluded.stage,title=excluded.title,status=excluded.status,
-                    created_at=excluded.created_at,updated_at=excluded.updated_at,
+                  ON CONFLICT(work_id) DO UPDATE SET work_ref=excluded.work_ref,flow=excluded.flow,
+                    bot_id=excluded.bot_id,role=excluded.role,stage=excluded.stage,title=excluded.title,
+                    status=excluded.status,created_at=excluded.created_at,updated_at=excluded.updated_at,
                     result_ref=excluded.result_ref,result_summary=excluded.result_summary,
                     error_json=excluded.error_json,last_seen_at=excluded.last_seen_at,
                     recoverable=excluded.recoverable,expires_at=excluded.expires_at,
-                    reset_boundary=excluded.reset_boundary,rule_digest=excluded.rule_digest
-                """, (row["work_id"], row["work_ref"], flow, row["bot_id"], role, stage, row["title"],
-                      row["status"], created, updated, row["result_ref"], row["result_summary"],
-                      row["error_json"], at, at, baseline, int(recoverable), expires,
-                      project.get("lastResetAt"), digest_for_role, None))
+                    reset_boundary=excluded.reset_boundary,rule_digest=excluded.rule_digest""",
+                           (row["work_id"], row["work_ref"], flow, row["bot_id"], role, stage, row["title"],
+                            row["status"], created, updated, row["result_ref"], result_summary, error_json,
+                            at, at, baseline, int(recoverable), expires, project.get("lastResetAt"),
+                            self.rules.fingerprint(role), None))
                 self._record_harness_step(db, row["work_id"], "receive", "done", row["work_ref"], created or at)
-                execution = "done" if row["status"] == "done" else (
-                    "failed" if row["status"] in {"failed", "stopped"} else "running")
-                output = row["result_ref"] or (f"summary-sha256:{digest(row['result_summary'])[:16]}"
-                                               if row["result_summary"] else None)
+                execution = "done" if row["status"] == "done" else ("failed" if row["status"] in {"failed", "stopped"} else "running")
+                output = row["result_ref"] or (f"summary-sha256:{digest(result_summary)[:16]}" if result_summary else None)
                 self._record_harness_step(db, row["work_id"], "execute", execution, output, updated)
                 if row["status"] == "done":
                     self._record_harness_step(db, row["work_id"], "deliver", "done", output, updated)
+                progress = self._business_progress(db, row["work_id"], row["progress_signature"])
+                db.execute("UPDATE works SET progress_signature=?,progress_detail_json=? WHERE work_id=?",
+                           (progress, encode({"harness": row["progress_signature"]}), row["work_id"]))
                 if flow:
-                    intent = db.execute("""SELECT intent_key FROM intents WHERE flow=? AND stage=?
-                        AND status='ready' AND created_at<=? ORDER BY created_at DESC LIMIT 1""",
-                        (flow, stage, created + 5000)).fetchone()
-                    if intent:
+                    for intent in db.execute("""SELECT intent_key,flow,stage FROM intents WHERE status='ready'
+                            AND stage=? AND flow=? AND created_at<=? ORDER BY created_at DESC""",
+                                             (stage, flow, created or at)).fetchall():
+                        if intent["flow"] != flow or not intent["flow"] or created < intent["created_at"]:
+                            continue
                         db.execute("UPDATE intents SET status='consumed',consumed_at=? WHERE intent_key=?",
                                    (created or at, intent["intent_key"]))
+                        self._finish_intent_recoveries(db, intent["intent_key"], "resolved", created or at)
+                        break
                 observed += 1
         return {"observed": observed, "baseline_at": baseline}
 
@@ -529,16 +767,27 @@ class Resilience:
         at = now_ms(at)
         identity = f"{PROJECT}:{flow}:{stage}:{request_id or title}"
         key = short_id(identity, 32)
-        expires = time_ms(expires_at) if expires_at is not None else (
-            at + int(WORK_TTL.total_seconds() * 1000))
+        expires = time_ms(expires_at) if expires_at is not None else (at + int(WORK_TTL.total_seconds() * 1000))
         with self.connect() as db:
             existing = db.execute("SELECT * FROM intents WHERE intent_key=?", (key,)).fetchone()
             if existing:
                 return {"status": existing["status"], "intent_key": key}
-            db.execute("""INSERT INTO intents(intent_key,flow,stage,role,title,status,created_at,
-                         expires_at,detail_json) VALUES(?,?,?,?,?, 'ready',?,?,?)""",
-                       (key, flow, stage, role, title, at, expires, encode({"request_id": request_id})))
+            db.execute("""INSERT INTO intents(intent_key,flow,stage,role,title,status,created_at,expires_at,detail_json)
+                VALUES(?,?,?,?,?,'ready',?,?,?)""", (key, flow, stage, role, title, at, expires,
+                                                        encode({"request_id": request_id})))
         return {"status": "ready", "intent_key": key}
+
+    def _sync_progress_for_task(self, db, task_id):
+        row = db.execute("SELECT work_id FROM works WHERE work_id=? OR work_ref=?", (task_id, task_id)).fetchone()
+        if not row:
+            return
+        previous = db.execute("SELECT progress_detail_json FROM works WHERE work_id=?", (row["work_id"],)).fetchone()
+        try:
+            harness = json.loads(previous[0] or "{}").get("harness")
+        except (TypeError, ValueError, sqlite3.Error):
+            harness = None
+        db.execute("UPDATE works SET progress_signature=? WHERE work_id=?",
+                   (self._business_progress(db, row["work_id"], harness), row["work_id"]))
 
     def record_step(self, task_id, step, status, *, work_ref=None, output_ref=None,
                     input_digest=None, idempotency_key=None, detail=None, at=None):
@@ -546,17 +795,22 @@ class Resilience:
         if status not in allowed:
             raise ValueError("步骤状态无效")
         at = now_ms(at)
+        self.sync_works(at)
         with self.connect() as db:
-            if work_ref:
-                found = db.execute("SELECT work_id FROM works WHERE work_ref=? ORDER BY updated_at DESC LIMIT 1",
-                                   (work_ref,)).fetchone()
-                task_id = found["work_id"] if found else work_ref
+            lookup = work_ref or task_id
+            found = db.execute("""SELECT work_id FROM works WHERE work_ref=? OR work_id=?
+                ORDER BY CASE WHEN work_id=? THEN 0 ELSE 1 END, created_at DESC LIMIT 1""",
+                               (lookup, lookup, lookup)).fetchone()
+            if work_ref and not found:
+                return {"status": "not_found", "work": work_ref}
+            if found:
+                task_id = found["work_id"]
+            elif work_ref:
+                return {"status": "not_found", "work": work_ref}
             key = idempotency_key or f"{task_id}:{step}:{status}:{output_ref or ''}"
-            if input_digest:
-                existing_key = db.execute("SELECT * FROM steps WHERE idempotency_key=?", (key,)).fetchone()
-                if existing_key:
-                    return {"status": "already_recorded", "step": existing_key["step"],
-                            "task_id": existing_key["task_id"]}
+            used = db.execute("SELECT * FROM steps WHERE idempotency_key=?", (key,)).fetchone()
+            if used and (used["task_id"], used["step"]) != (task_id, step):
+                return {"status": "conflict", "task_id": task_id, "step": step, "reason": "同一请求编号已用于其他步骤"}
             existing = db.execute("SELECT * FROM steps WHERE task_id=? AND step=?", (task_id, step)).fetchone()
             if existing and existing["status"] == "done":
                 if status == "done" and (not output_ref or existing["output_ref"] == output_ref):
@@ -564,28 +818,36 @@ class Resilience:
                             "output_ref": existing["output_ref"]}
                 return {"status": "conflict", "task_id": task_id, "step": step,
                         "reason": "已完成步骤不能降级或被另一份结果覆盖"}
-            db.execute("""INSERT INTO steps(task_id,step,status,output_ref,input_digest,idempotency_key,
-                                           detail_json,updated_at,finished_at)
-              VALUES(?,?,?,?,?,?,?,?,?)
-              ON CONFLICT(task_id,step) DO UPDATE SET status=excluded.status,
-                output_ref=excluded.output_ref,input_digest=excluded.input_digest,
-                idempotency_key=excluded.idempotency_key,detail_json=excluded.detail_json,
-                updated_at=excluded.updated_at,finished_at=excluded.finished_at""",
+            if existing and (existing["status"], existing["output_ref"], existing["input_digest"]) == (status, output_ref, input_digest):
+                return {"status": "already_recorded", "task_id": task_id, "step": step}
+            db.execute("""INSERT INTO steps(task_id,step,status,output_ref,input_digest,idempotency_key,detail_json,updated_at,finished_at)
+                VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(task_id,step) DO UPDATE SET status=excluded.status,
+                output_ref=excluded.output_ref,input_digest=excluded.input_digest,idempotency_key=excluded.idempotency_key,
+                detail_json=excluded.detail_json,updated_at=excluded.updated_at,finished_at=excluded.finished_at""",
                        (task_id, step, status, output_ref, input_digest, key,
-                        encode(detail or {}), at, at if status == "done" else None))
+                        encode(_redact_value(detail or {})), at, at if status == "done" else None))
+            self._sync_progress_for_task(db, task_id)
         return {"status": "recorded", "task_id": task_id, "step": step}
 
     def work(self, work_ref):
         self.sync_works()
         with self.connect() as db:
-            row = db.execute("""SELECT * FROM works WHERE work_ref=? OR work_id=?
-                                ORDER BY updated_at DESC LIMIT 1""", (work_ref, work_ref)).fetchone()
+            row = db.execute("SELECT * FROM works WHERE work_ref=? OR work_id=? ORDER BY created_at DESC LIMIT 1",
+                             (work_ref, work_ref)).fetchone()
             if not row:
                 return {"status": "not_found", "work": work_ref}
-            steps = [{"step": item["step"], "status": item["status"], "output_ref": item["output_ref"],
-                      "updated_at": iso_time(item["updated_at"])}
-                     for item in db.execute("SELECT * FROM steps WHERE task_id=? ORDER BY updated_at,step",
-                                            (row["work_id"],))]
+            recorded = {item["step"]: dict(item) for item in db.execute("SELECT * FROM steps WHERE task_id=?", (row["work_id"],))}
+        plan = list(BUSINESS_PLANS.get(row["role"], ("读取规则与材料", "执行任务", "核对结果", "交付回执")))
+        steps = []
+        for name in plan:
+            item = recorded.get(name)
+            steps.append({"step": name, "status": item["status"] if item else "pending",
+                          "output_ref": item["output_ref"] if item else None,
+                          "updated_at": iso_time(item["updated_at"]) if item else None})
+        for name, item in recorded.items():
+            if name not in plan and name not in INTERNAL_STEPS:
+                steps.append({"step": name, "status": item["status"], "output_ref": item["output_ref"],
+                              "updated_at": iso_time(item["updated_at"])})
         done = [item["step"] for item in steps if item["status"] == "done"]
         remaining = [item["step"] for item in steps if item["status"] != "done"]
         return {"status": "found", "work": dict(row), "steps": steps, "done_steps": done,
@@ -593,24 +855,48 @@ class Resilience:
                 "rule_digest": row["rule_digest"]}
 
     def _alert(self, task_id, work_ref, flow, kind, at, detail):
-        alert_id = short_id(f"{task_id}:{kind}", 28)
+        identity = f"{task_id}:{kind}:{detail.get('fault', '')}" if isinstance(detail, dict) else f"{task_id}:{kind}"
+        alert_id = short_id(identity, 28)
         with self.connect() as db:
-            db.execute("""INSERT INTO alerts(alert_id,task_id,work_ref,flow,kind,status,
-                          first_seen_at,last_seen_at,detail_json)
-              VALUES(?,?,?,?,?, 'open',?,?,?)
-              ON CONFLICT(alert_id) DO UPDATE SET status='open',last_seen_at=excluded.last_seen_at,
-                detail_json=excluded.detail_json,resolved_at=NULL,resolution=NULL""",
-                       (alert_id, task_id, work_ref, flow, kind, at, at, encode(detail)))
+            db.execute("""INSERT INTO alerts(alert_id,task_id,work_ref,flow,kind,status,first_seen_at,last_seen_at,detail_json)
+              VALUES(?,?,?,?,?,'open',?,?,?) ON CONFLICT(alert_id) DO UPDATE SET status='open',
+                last_seen_at=excluded.last_seen_at,detail_json=excluded.detail_json,resolved_at=NULL,resolution=NULL""",
+                       (alert_id, task_id, work_ref, flow, kind, at, at, encode(_redact_value(detail))))
         return {"alert_id": alert_id, "task_id": task_id, "work_ref": work_ref, "flow": flow,
                 "kind": kind, "detail": detail}
 
     def _close_missing_alerts(self, current_ids, at):
         with self.connect() as db:
-            rows = db.execute("SELECT alert_id FROM alerts WHERE status='open'").fetchall()
-            for row in rows:
+            for row in db.execute("SELECT alert_id FROM alerts WHERE status='open'").fetchall():
                 if row["alert_id"] not in current_ids:
-                    db.execute("""UPDATE alerts SET status='resolved',resolved_at=?,
-                        resolution='condition_cleared' WHERE alert_id=?""", (at, row["alert_id"]))
+                    db.execute("UPDATE alerts SET status='resolved',resolved_at=?,resolution='condition_cleared' WHERE alert_id=?",
+                               (at, row["alert_id"]))
+
+    def _recovery_for_alert(self, alert, at, project):
+        work = alert.get("work")
+        if work:
+            if work["status"] == "done":
+                return None
+            fault = alert["detail"].get("fault", alert["kind"])
+            return {"task_id": work["work_id"], "work_ref": work["work_ref"], "flow": work["flow"],
+                    "stage": work["stage"], "role": work["role"], "kind": "transient_failure",
+                    "key": f"{work['work_id']}:transient_failure:{fault}:{work['progress_signature']}",
+                    "progress_signature": work["progress_signature"], "detail": alert["detail"]}
+        intent = alert.get("intent")
+        if intent:
+            if intent["status"] != "ready":
+                return None
+            return {"task_id": intent["intent_key"], "work_ref": None, "flow": intent["flow"], "stage": intent["stage"],
+                    "role": intent["role"], "kind": "handoff_not_picked",
+                    "key": f"{intent['intent_key']}:handoff_not_picked", "progress_signature": None,
+                    "detail": alert["detail"]}
+        call = alert.get("call")
+        if call:
+            return {"task_id": call["work_id"], "work_ref": call["work_ref"], "flow": alert["flow"],
+                    "stage": "receipt", "role": "control", "kind": "receipt_not_delivered",
+                    "key": f"{call['call_id']}:receipt_not_delivered", "progress_signature": None,
+                    "detail": alert["detail"]}
+        return None
 
     def detect(self, at=None, stale_seconds=STALE_SECONDS):
         at = now_ms(at)
@@ -619,73 +905,79 @@ class Resilience:
         reset_at = time_ms(project.get("lastResetAt")) if project.get("lastResetAt") else None
         current, recoverable = [], []
         with self.connect() as db:
-            works = [dict(row) for row in db.execute("SELECT * FROM works ORDER BY updated_at DESC")]
+            works = [dict(row) for row in db.execute("SELECT * FROM works ORDER BY created_at")]
             for work in works:
-                terminal = work["status"] == "done"
                 expired = work["expires_at"] is not None and at > work["expires_at"]
                 reset_old = bool(reset_at and work["created_at"] and work["created_at"] <= reset_at)
-                if terminal or expired or reset_old:
+                old = (work["created_at"] or 0) < int(work["baseline_at"] or at)
+                if work["status"] == "done" or expired or reset_old or old:
                     continue
+                if work["flow"] and work["expires_at"] is None:
+                    current.append(self._alert(work["work_id"], work["work_ref"], work["flow"], "flow_deadline_missing", at,
+                                               {"message": "找不到原始线索的36小时截止时间，不能自动恢复"}))
+                    continue
+                fault = self._fault(work["status"], work["error_json"], work["result_summary"])
                 stale = at - int(work["updated_at"] or work["created_at"] or at) >= stale_seconds * 1000
-                reason = None
-                if work["status"] == "failed":
-                    reason = "work_failed"
-                elif work["status"] == "stopped" and work["error_json"]:
-                    reason = "work_stopped_with_error"
-                elif work["status"] == "open" and stale:
-                    reason = "work_stalled"
-                if reason:
-                    detail = {"status": work["status"], "updated_at": iso_time(work["updated_at"]),
-                              "result_ref": work["result_ref"], "error": work["error_json"]}
-                    alert = self._alert(work["work_id"], work["work_ref"], work["flow"], reason, at, detail)
+                if work["status"] == "failed" and fault in RECOVERABLE_FAULTS:
+                    detail = {"fault": fault, "status": work["status"], "error": work["error_json"],
+                              "progress_signature": work["progress_signature"]}
+                    alert = self._alert(work["work_id"], work["work_ref"], work["flow"], "transient_failure", at, detail)
                     current.append(alert)
-                    baseline = int(work["baseline_at"] or at)
-                    eligible = (work["updated_at"] or 0) >= baseline and not (work["recoverable"] and False)
-                    if eligible and project.get("mode") == "running":
+                    if project.get("mode") == "running" and work["recoverable"]:
                         recoverable.append({**alert, "work": work})
-                        db.execute("UPDATE works SET recoverable=1 WHERE work_id=?", (work["work_id"],))
-            # Several open copies of the same stage are a real duplicate-dispatch risk.
-            duplicates = db.execute("""SELECT flow,stage,COUNT(*) count FROM works
-                WHERE status='open' AND flow IS NOT NULL GROUP BY flow,stage HAVING count>1""").fetchall()
+                elif work["status"] == "failed":
+                    detail = {"fault": fault, "status": work["status"], "error": work["error_json"]}
+                    current.append(self._alert(work["work_id"], work["work_ref"], work["flow"], "manual_intervention", at, detail))
+                elif work["status"] == "open" and stale:
+                    current.append(self._alert(work["work_id"], work["work_ref"], work["flow"], "work_stalled", at,
+                                               {"progress_signature": work["progress_signature"]}))
+            duplicates = db.execute("""SELECT flow,stage,COUNT(*) count FROM works WHERE status='open' AND flow IS NOT NULL
+                GROUP BY flow,stage HAVING count>1""").fetchall()
             for row in duplicates:
-                key = f"duplicate:{row['flow']}:{row['stage']}"
-                current.append(self._alert(key, None, row["flow"], "duplicate_open_work", at,
-                                           {"stage": row["stage"], "count": row["count"]}))
-            # A completed planner handoff that has not been picked up is detected separately
-            # from the work ledger so a lost control-bot turn cannot make the item disappear.
-            intents = db.execute("""SELECT * FROM intents WHERE status='ready'""").fetchall()
-            for intent in intents:
+                current.append(self._alert(f"duplicate:{row['flow']}:{row['stage']}", None, row["flow"], "duplicate_open_work",
+                                           at, {"stage": row["stage"], "count": row["count"]}))
+            for intent in db.execute("SELECT * FROM intents WHERE status='ready'").fetchall():
+                if reset_at and intent["created_at"] <= reset_at:
+                    db.execute("UPDATE intents SET status='abandoned' WHERE intent_key=?", (intent["intent_key"],))
+                    self._finish_intent_recoveries(db, intent["intent_key"], "abandoned", at)
+                    continue
                 if intent["expires_at"] and at > intent["expires_at"]:
                     db.execute("UPDATE intents SET status='expired' WHERE intent_key=?", (intent["intent_key"],))
+                    self._finish_intent_recoveries(db, intent["intent_key"], "abandoned", at)
                     continue
-                reset_old = bool(reset_at and intent["created_at"] <= reset_at)
-                if reset_old or at - intent["created_at"] < stale_seconds * 1000:
+                if at - intent["created_at"] < stale_seconds * 1000:
                     continue
                 detail = {"stage": intent["stage"], "role": intent["role"], "title": intent["title"]}
                 alert = self._alert(intent["intent_key"], None, intent["flow"], "handoff_not_picked", at, detail)
                 current.append(alert)
                 if project.get("mode") == "running":
                     recoverable.append({**alert, "intent": dict(intent)})
-            # Calls whose child is already finished but whose result was never delivered.
             harness = self.home / "coordination.sqlite"
             if harness.is_file():
                 uri = harness.resolve().as_uri() + "?mode=ro"
                 with sqlite3.connect(uri, uri=True, timeout=4) as source:
                     source.row_factory = sqlite3.Row
-                    pending = source.execute("""SELECT c.call_id,c.status,c.delivery_status,c.updated_at,
-                               child.work_id,child.work_ref,child.title,child.result_ref,child.updated_at child_updated
+                    pending = source.execute("""SELECT c.call_id,c.parent_work_id,c.status,c.delivery_status,c.updated_at,
+                               child.work_id,child.work_ref,child.title,child.result_ref,child.created_at child_created_at,
+                               child.updated_at child_updated
                         FROM calls c JOIN works child ON child.work_id=c.child_work_id
                         WHERE c.status='open' AND child.status='done' AND COALESCE(c.delivery_status,'')!='delivered'
-                          AND child.workspace_dir=? AND COALESCE(child.privacy_scoped,0)=0""",
-                                             (str(self.root),)).fetchall()
+                          AND child.workspace_dir=? AND COALESCE(child.privacy_scoped,0)=0""", (str(self.root),)).fetchall()
+                baseline = int(self.meta("baseline_at", "0"))
                 for call in pending:
                     if at - int(call["child_updated"] or call["updated_at"] or at) < stale_seconds * 1000:
                         continue
-                    flow_match = FLOW.search(call["title"] or "")
-                    flow = flow_match[1] if flow_match else None
+                    child_created = time_ms(call["child_created_at"]) or 0
+                    if (not child_created or child_created < baseline
+                            or (reset_at and child_created <= reset_at)
+                            or at - child_created > WORK_TTL.total_seconds() * 1000):
+                        continue
+                    match = FLOW.search(call["title"] or "")
+                    flow = match[1] if match else None
                     detail = {"call_id": call["call_id"], "delivery_status": call["delivery_status"],
-                              "result_ref": call["result_ref"]}
-                    alert = self._alert(call["work_id"], call["work_ref"], flow,
+                              "result_ref": call["result_ref"], "child_work_id": call["work_id"],
+                              "child_created_at": child_created}
+                    alert = self._alert(call["parent_work_id"] or call["work_id"], call["work_ref"], flow,
                                         "receipt_not_delivered", at, detail)
                     current.append(alert)
                     if project.get("mode") == "running":
@@ -693,67 +985,85 @@ class Resilience:
         self._close_missing_alerts({item["alert_id"] for item in current}, at)
         return {"alerts": current, "recoverable": recoverable, "project": project}
 
-    def _recovery_for_alert(self, alert, at, project):
-        work = alert.get("work")
-        if work:
-            if work["status"] == "done":
-                return None
-            return {"task_id": work["work_id"], "work_ref": work["work_ref"], "flow": work["flow"],
-                    "stage": work["stage"], "role": work["role"], "kind": alert["kind"],
-                    "key": f"{work['work_id']}:{alert['kind']}:{work['updated_at']}", "detail": alert["detail"]}
-        intent = alert.get("intent")
-        if intent:
-            if intent["status"] != "ready":
-                return None
-            return {"task_id": intent["intent_key"], "work_ref": None, "flow": intent["flow"],
-                    "stage": intent["stage"], "role": intent["role"], "kind": alert["kind"],
-                    "key": f"{intent['intent_key']}:handoff_not_picked:{intent['created_at']}",
-                    "detail": alert["detail"]}
-        call = alert.get("call")
-        if call:
-            return {"task_id": call["work_id"], "work_ref": call["work_ref"], "flow": alert["flow"],
-                    "stage": "receipt", "role": "control", "kind": alert["kind"],
-                    "key": f"{call['call_id']}:receipt_not_delivered", "detail": alert["detail"]}
-        return None
+    def _revalidate(self, db, item, project, at):
+        if project.get("mode") != "running":
+            return False
+        reset_at = time_ms(project.get("lastResetAt")) if project.get("lastResetAt") else None
+        baseline = int(self.meta("baseline_at", "0"))
+        if item["kind"] == "transient_failure":
+            work = db.execute("SELECT * FROM works WHERE work_id=?", (item["task_id"],)).fetchone()
+            if not work or work["status"] == "done" or work["status"] != "failed":
+                return False
+            if (work["created_at"] or 0) < baseline or (reset_at and work["created_at"] <= reset_at):
+                return False
+            if work["expires_at"] is not None and at > work["expires_at"]:
+                return False
+            if self._fault(work["status"], work["error_json"], work["result_summary"]) not in RECOVERABLE_FAULTS:
+                return False
+            if work["progress_signature"] != item.get("progress_signature"):
+                return False
+            other = db.execute("""SELECT 1 FROM works WHERE flow=? AND stage=? AND work_id!=? AND status IN ('open','done')
+                LIMIT 1""", (item["flow"], item["stage"], item["task_id"])).fetchone()
+            return other is None and not (item["flow"] and not work["expires_at"])
+        if item["kind"] == "handoff_not_picked":
+            intent = db.execute("SELECT * FROM intents WHERE intent_key=?", (item["task_id"],)).fetchone()
+            if not intent or intent["status"] != "ready" or (intent["expires_at"] and at > intent["expires_at"]):
+                return False
+            if reset_at and intent["created_at"] <= reset_at:
+                return False
+            return db.execute("SELECT 1 FROM works WHERE flow=? AND stage=? AND created_at>=? LIMIT 1",
+                              (intent["flow"], intent["stage"], intent["created_at"])).fetchone() is None
+        if item["kind"] == "receipt_not_delivered":
+            call_id = item["detail"].get("call_id")
+            return db.execute("""SELECT 1 FROM recoveries r WHERE r.status IN ('queued','sent','delivery_unconfirmed','send_failed')
+                AND r.task_id=? AND r.kind='receipt_not_delivered' LIMIT 1""", (item["task_id"],)).fetchone() is None and bool(call_id)
+        return False
 
     def prepare_recovery(self, detection, at=None):
         at = now_ms(at)
-        project = detection["project"]
-        current_keys = set()
+        project = ProjectGate(self.root).state()
         with self.connect() as db:
-            for alert in detection["recoverable"]:
-                item = self._recovery_for_alert(alert, at, project)
-                if not item:
-                    continue
-                current_keys.add(item["key"])
-                existing = db.execute("SELECT * FROM recoveries WHERE idempotency_key=?", (item["key"],)).fetchone()
-                if existing:
-                    continue
-                recovery_id = short_id(item["key"], 28)
-                rule_role = "control" if item["role"] not in ROLE_LABELS else item["role"]
-                db.execute("""INSERT INTO recoveries(recovery_id,task_id,work_ref,flow,stage,role,kind,
-                    idempotency_key,status,attempts,created_at,next_attempt_at,rule_digest,detail_json)
-                    VALUES(?,?,?,?,?,?,?,?, 'queued',0,?,?,?,?)""",
-                           (recovery_id, item["task_id"], item["work_ref"], item["flow"], item["stage"],
-                            item["role"], item["kind"], item["key"], at, at,
-                            self.rules.fingerprint(rule_role), encode(item["detail"])))
-            active = [dict(row) for row in db.execute(
-                "SELECT * FROM recoveries WHERE status IN ('queued','sent','send_failed','progressed')")]
-            for row in active:
-                work = db.execute("SELECT * FROM works WHERE work_id=?", (row["task_id"],)).fetchone()
-                if work and work["status"] == "done":
-                    db.execute("UPDATE recoveries SET status='recovered',completed_at=? WHERE recovery_id=?",
-                               (at, row["recovery_id"]))
-                elif work and work["expires_at"] and at > work["expires_at"]:
-                    db.execute("UPDATE recoveries SET status='abandoned',completed_at=? WHERE recovery_id=?",
-                               (at, row["recovery_id"]))
-                elif row["last_sent_at"] and work and (work["updated_at"] or 0) > row["last_sent_at"]:
-                    db.execute("UPDATE recoveries SET status='progressed',completed_at=? WHERE recovery_id=?",
-                               (at, row["recovery_id"]))
-                elif row["idempotency_key"] not in current_keys and row["status"] != "send_failed":
-                    db.execute("UPDATE recoveries SET status='resolved',completed_at=? WHERE recovery_id=?",
-                               (at, row["recovery_id"]))
+            if project.get("mode") == "running":
+                for alert in detection["recoverable"]:
+                    item = self._recovery_for_alert(alert, at, project)
+                    if not item or not self._revalidate(db, item, project, at):
+                        continue
+                    existing = db.execute("SELECT * FROM recoveries WHERE idempotency_key=?", (item["key"],)).fetchone()
+                    if existing:
+                        if existing["status"] in {"queued", "send_failed"} and existing["attempts"] >= MAX_RECOVERY_ATTEMPTS:
+                            db.execute("UPDATE recoveries SET status='needs_manual',completed_at=? WHERE recovery_id=?",
+                                       (at, existing["recovery_id"]))
+                        continue
+                    busy = db.execute("""SELECT 1 FROM recoveries WHERE task_id=? AND kind=? AND status IN
+                        ('queued','sent','send_failed','delivery_unconfirmed') LIMIT 1""", (item["task_id"], item["kind"])).fetchone()
+                    if busy:
+                        continue
+                    db.execute("""INSERT INTO recoveries(recovery_id,task_id,work_ref,flow,stage,role,kind,idempotency_key,
+                        status,attempts,created_at,next_attempt_at,rule_digest,detail_json,progress_signature)
+                        VALUES(?,?,?,?,?,?,?,?,'queued',0,?,?,?,?,?)""",
+                               (short_id(item["key"], 28), item["task_id"], item["work_ref"], item["flow"], item["stage"],
+                                item["role"], item["kind"], item["key"], at, at,
+                                self.rules.fingerprint(item["role"] if item["role"] in ROLE_LABELS else "control"),
+                                encode(item["detail"]), item.get("progress_signature")))
+            self._reconcile_rows(db, at, project)
         return self.recoveries()
+
+    def _reconcile_rows(self, db, at, project):
+        reset_at = time_ms(project.get("lastResetAt")) if project.get("lastResetAt") else None
+        rows = db.execute("""SELECT * FROM recoveries WHERE status IN
+            ('queued','sent','send_failed','delivery_unconfirmed')""").fetchall()
+        for row in rows:
+            work = db.execute("SELECT * FROM works WHERE work_id=?", (row["task_id"],)).fetchone()
+            if work and work["status"] == "done":
+                db.execute("UPDATE recoveries SET status='recovered',completed_at=? WHERE recovery_id=?", (at, row["recovery_id"]))
+            elif work and ((work["expires_at"] is not None and at > work["expires_at"])
+                           or (reset_at and work["created_at"] <= reset_at)):
+                db.execute("UPDATE recoveries SET status='abandoned',completed_at=? WHERE recovery_id=?", (at, row["recovery_id"]))
+            elif (row["status"] == "sent" and work and row["progress_signature"]
+                  and work["progress_signature"] != row["progress_signature"]):
+                db.execute("UPDATE recoveries SET status='progressed',completed_at=? WHERE recovery_id=?", (at, row["recovery_id"]))
+            elif row["status"] == "send_failed" and row["attempts"] >= MAX_RECOVERY_ATTEMPTS:
+                db.execute("UPDATE recoveries SET status='needs_manual',completed_at=? WHERE recovery_id=?", (at, row["recovery_id"]))
 
     def recoveries(self):
         with self.connect() as db:
@@ -764,34 +1074,29 @@ class Resilience:
             return [dict(row) for row in db.execute("SELECT * FROM alerts ORDER BY last_seen_at DESC LIMIT 100")]
 
     def _control_session(self):
-        for bot_id, data in self._harness_bots().items():
-            if data["role"] == "control":
-                return bot_id
-        raise ValueError("没有找到项目总控 Bot")
+        for data in self._harness_bots().values():
+            if data["role"] == "control" and data.get("sessionId"):
+                return data["sessionId"]
+        raise ValueError("没有找到项目总控 Bot 的会话")
 
-    def _prompt(self, rows, control_role):
-        lines = [
-            f"项目 {PROJECT} 自动恢复单。这是系统根据持久化任务记录生成的提醒，时间是 {timestamp()}。",
-            "先运行 python3 -B -m opsloop.project_control status；只有 running 才能处理。",
-            "只继续下面列出的未完成步骤。已经完成的结果不要重做，旧于项目重置时间或超过36小时的一律丢弃。",
-            "用 python3 -B -m opsloop.resilience work <工单号> 查看已完成步骤和剩余步骤。",
-            "恢复完成后在本会话汇总实际处理结果；不要只回复已收到。",
-            "",
-        ]
+    def _prompt(self, rows, control_session):
+        lines = [f"项目 {PROJECT} 自动恢复单。生成时间：{timestamp_text(now_ms())}。",
+                 "先运行 python3 -B -m opsloop.project_control status；只有 running 才能处理。",
+                 "先查看本角色最新规则包和每张工单已完成步骤。只继续未完成步骤，已经完成的结果不要重做。",
+                 "旧于项目重置时间、超过原始线索36小时或人工暂停的任务一律跳过。",
+                 "用 python3 -B -m opsloop.resilience work <工单号> 查看断点。", ""]
         for row in rows:
-            detail = json.loads(row["detail_json"] or "{}")
             target = row["work_ref"] or row["flow"] or row["task_id"]
             lines.append(f"- {target}｜流程 {row['flow'] or '未标记'}｜阶段 {row['stage']}｜原因 {row['kind']}")
             if row["kind"] == "handoff_not_picked":
-                command = {"planning_handoff": "planning_handoff batch",
-                           "graphic": "graphic_handoff batch", "quality": "quality_handoff batch"}.get(
-                               row["stage"], "resilience work " + str(target))
-                lines.append(f"  重新取得同一流程的合格交接项并派给对应 Bot：python3 -B -m opsloop.{command}；只处理流程 {row['flow']}。")
+                module = {"planning_handoff": "planning_handoff", "graphic": "graphic_handoff",
+                          "quality": "quality_handoff"}.get(row["stage"], "resilience")
+                suffix = "" if module == "resilience" else " batch"
+                lines.append(f"  重新取得同一流程的合格交接项并派给对应 Bot：python3 -B -m opsloop.{module}{suffix}；只处理流程 {row['flow']}。")
             elif row["kind"] == "receipt_not_delivered":
                 lines.append("  子工单已经完成，只把已有回执交回父工单，禁止重新制作。")
             else:
-                lines.append("  原工单中断或长时间无进展。请从剩余步骤继续原工单；若原会话已无法继续，再补派同一流程的续做工单并明确引用原工单。")
-        lines.extend(["", "本轮只处理这些恢复项。项目已暂停、已重置、已过期或已有新有效结果时，跳过并说明。"])
+                lines.append("  从剩余步骤续接原工单；如原会话无法继续，补派同一流程续做工单并引用原工单。")
         return "\n".join(lines)
 
     def dispatch(self, notifier=None, at=None):
@@ -800,66 +1105,58 @@ class Resilience:
         if project["mode"] != "running":
             return {"status": "paused", "sent": 0}
         with self.connect() as db:
-            due = [dict(row) for row in db.execute("""SELECT * FROM recoveries r
-                WHERE (r.status IN ('queued','send_failed') OR
-                       (r.status IN ('sent','progressed') AND r.attempts<? AND r.next_attempt_at<=?))
-                  AND r.status NOT IN ('recovered','abandoned','resolved')
-                ORDER BY r.created_at LIMIT 20""", (MAX_RECOVERY_ATTEMPTS, at))]
+            self._reconcile_rows(db, at, project)
+            due = [dict(row) for row in db.execute("""SELECT * FROM recoveries WHERE
+                (status='queued' OR (status='send_failed' AND attempts<? AND next_attempt_at<=?))
+                ORDER BY created_at LIMIT 20""", (MAX_RECOVERY_ATTEMPTS, at))]
             if not due:
                 return {"status": "idle", "sent": 0, "candidates": 0}
-            for row in due:
-                if row["status"] in {"sent", "progressed"}:
-                    work = db.execute("SELECT status,updated_at FROM works WHERE work_id=?", (row["task_id"],)).fetchone()
-                    if work and work["status"] == "done":
-                        db.execute("UPDATE recoveries SET status='recovered',completed_at=? WHERE recovery_id=?",
-                                   (at, row["recovery_id"]))
-                        continue
-            due = [row for row in due if row["status"] != "recovered"]
-            if not due:
-                return {"status": "idle", "sent": 0, "candidates": 0}
-            control_role = self._control_session()
-            prompt = self._prompt(due, control_role)
+            session_id = self._control_session()
+            prompt = self._prompt(due, session_id)
             if notifier is None:
-                notifier = self._dsh_notifier(control_role)
+                notifier = self._dsh_notifier(session_id)
             try:
-                result = notifier.send(control_role, prompt)
-            except Exception as error:  # delivery failure is recorded and retried, never hidden
+                result = notifier.send(session_id, prompt)
+            except (TimeoutError, DeliveryUncertain) as error:
                 for row in due:
-                    db.execute("""UPDATE recoveries SET status='send_failed',attempts=attempts+1,
-                        next_attempt_at=?,last_error=? WHERE recovery_id=?""",
-                               (at + RETRY_SECONDS * 1000, str(error)[:500], row["recovery_id"]))
+                    db.execute("""UPDATE recoveries SET status='delivery_unconfirmed',attempts=attempts+1,
+                        last_error=? WHERE recovery_id=?""", (str(error)[:500], row["recovery_id"]))
+                return {"status": "delivery_unconfirmed", "sent": 0, "candidates": len(due), "error": str(error)}
+            except Exception as error:
+                for row in due:
+                    attempts = row["attempts"] + 1
+                    status = "needs_manual" if attempts >= MAX_RECOVERY_ATTEMPTS else "send_failed"
+                    db.execute("""UPDATE recoveries SET status=?,attempts=?,next_attempt_at=?,last_error=?,
+                        completed_at=CASE WHEN ?='needs_manual' THEN ? ELSE completed_at END WHERE recovery_id=?""",
+                               (status, attempts, at + RETRY_SECONDS * 1000, str(error)[:500], status, at, row["recovery_id"]))
                 return {"status": "send_failed", "sent": 0, "candidates": len(due), "error": str(error)}
             for row in due:
                 db.execute("""UPDATE recoveries SET status='sent',attempts=attempts+1,last_sent_at=?,
-                    next_attempt_at=?,rule_digest=?,last_error=NULL WHERE recovery_id=?""",
-                           (at, at + RETRY_SECONDS * 1000, self.rules.fingerprint("control"),
-                            row["recovery_id"]))
+                    next_attempt_at=NULL,rule_digest=?,last_error=NULL,progress_signature=COALESCE(progress_signature,?) WHERE recovery_id=?""",
+                           (at, self.rules.fingerprint("control"), row["progress_signature"], row["recovery_id"]))
         return {"status": "sent", "sent": len(due), "candidates": len(due), "notifier_result": result}
 
-    def _dsh_notifier(self, control_role):
-        return DshNotifier(self.root, self._dsh_path(), control_role)
+    def _dsh_notifier(self, session_id):
+        return DshNotifier(self.root, self._dsh_path(), session_id)
 
     def _dsh_path(self):
         override = os.environ.get("OPSLOOP_DSH_PATH")
         return Path(override) if override else DEFAULT_DSH
 
-    def cycle(self, at=None, *, dispatch_allowed=False, notifier=None,
-              stale_seconds=STALE_SECONDS):
+    def cycle(self, at=None, *, dispatch_allowed=False, notifier=None, stale_seconds=STALE_SECONDS):
         at = now_ms(at)
-        lock_path = self.runtime / "cycle.lock"
-        with lock_path.open("a") as lock:
+        with (self.runtime / "cycle.lock").open("a") as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 return {"status": "already_running", "at": iso_time(at)}
             self.refresh_rules(at)
             detection = self.detect(at, stale_seconds)
-            rows = self.prepare_recovery(detection, at)
-            dispatch = ({"status": "disabled", "sent": 0} if not dispatch_allowed
-                        else self.dispatch(notifier, at))
+            self.prepare_recovery(detection, at)
+            dispatch = ({"status": "disabled", "sent": 0} if not dispatch_allowed else self.dispatch(notifier, at))
             with self.connect() as db:
                 counts = {status: db.execute("SELECT COUNT(*) FROM recoveries WHERE status=?", (status,)).fetchone()[0]
-                          for status in ("queued", "sent", "recovered", "send_failed", "abandoned")}
+                          for status in RECOVERY_STATUSES}
             return {"status": "ok", "at": iso_time(at), "project": detection["project"]["mode"],
                     "alerts": len(detection["alerts"]), "recoverable": len(detection["recoverable"]),
                     "dispatch": dispatch, "recovery_counts": counts}
@@ -869,12 +1166,21 @@ class Resilience:
         project = ProjectGate(self.root).state()
         with self.connect() as db:
             active_alerts = db.execute("SELECT COUNT(*) FROM alerts WHERE status='open'").fetchone()[0]
-            pending = db.execute("""SELECT COUNT(*) FROM recoveries WHERE status IN
-                ('queued','sent','send_failed','progressed')""").fetchone()[0]
+            pending = db.execute("SELECT COUNT(*) FROM recoveries WHERE status IN ('queued','sent','send_failed','delivery_unconfirmed')").fetchone()[0]
             works = db.execute("SELECT COUNT(*) FROM works").fetchone()[0]
+            counts = {status: db.execute("SELECT COUNT(*) FROM recoveries WHERE status=?", (status,)).fetchone()[0]
+                      for status in RECOVERY_STATUSES}
         return {"project": project["mode"], "works": works, "active_alerts": active_alerts,
-                "pending_recoveries": pending, "database": str(self.database),
+                "pending_recoveries": pending, "recovery_counts": counts, "database": str(self.database),
                 "baseline_at": iso_time(int(self.meta("baseline_at", "0")))}
+
+
+class DeliveryUncertain(RuntimeError):
+    """The command may have reached the control bot, so it must not be sent again."""
+
+
+class RecoveryRejected(RuntimeError):
+    """The control bot explicitly did not accept the recovery request."""
 
 
 class DshNotifier:
@@ -886,13 +1192,17 @@ class DshNotifier:
 
     def send(self, session_id, prompt):
         if session_id != self.session_id:
-            raise ValueError("恢复通知只能发回已核对的总控 Bot 会话")
-        completed = subprocess.run([
-            str(self.executable), "--profile", "headless", "--session-id", self.session_id,
-            "--permission-mode", "workspace-write", "--approval-policy", "never", "-",
-        ], input=prompt, text=True, capture_output=True, cwd=self.root, timeout=self.timeout)
+            raise RecoveryRejected("恢复通知只能发回已核对的总控 Bot 会话")
+        try:
+            completed = subprocess.run([str(self.executable), "--profile", "headless", "--session-id", self.session_id,
+                                        "--permission-mode", "workspace-write", "--approval-policy", "never", "-"],
+                                       input=prompt, text=True, capture_output=True, cwd=self.root, timeout=self.timeout)
+        except subprocess.TimeoutExpired as error:
+            raise DeliveryUncertain("等待总控回复超时，无法确认是否已经收到") from error
+        except OSError as error:
+            raise RecoveryRejected(f"无法启动总控恢复通知：{error}") from error
         if completed.returncode != 0:
-            raise RuntimeError((completed.stderr or completed.stdout or "总控 Bot 未接受恢复任务").strip()[:500])
+            raise RecoveryRejected((completed.stderr or completed.stdout or "总控 Bot 未接受恢复任务").strip()[:500])
         return (completed.stdout or "已发送").strip()[:500]
 
 
@@ -904,7 +1214,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="规则版本、任务断点与异常恢复")
     sub = parser.add_subparsers(dest="action", required=True)
     cycle = sub.add_parser("cycle")
-    cycle.add_argument("--dispatch", action="store_true", help="发现有依据的异常时唤醒总控 Bot")
+    cycle.add_argument("--dispatch", action="store_true", help="发现符合条件的异常时唤醒总控 Bot")
     sub.add_parser("status")
     sub.add_parser("sync-rules")
     rules = sub.add_parser("rules")
@@ -932,7 +1242,7 @@ def main(argv=None):
         elif args.action == "sync-rules":
             result = engine.refresh_rules()
         elif args.action == "rules":
-            packet = engine.rules.packet(args.role)
+            packet = engine.rules.packet(args.role, mark_read=args.show)
             result = packet
             if args.show:
                 result["documents"] = [engine.rules.snapshot(item["rule_id"]) for item in packet["rules"]]
@@ -941,9 +1251,8 @@ def main(argv=None):
         elif args.action == "step":
             if not args.work and not args.task:
                 parser.error("step 需要 --work 或 --task")
-            result = engine.record_step(args.task or args.work, args.name, args.status,
-                                        work_ref=args.work, output_ref=args.output_ref,
-                                        input_digest=args.input_digest,
+            result = engine.record_step(args.task or args.work, args.name, args.status, work_ref=args.work,
+                                        output_ref=args.output_ref, input_digest=args.input_digest,
                                         idempotency_key=args.idempotency_key)
         elif args.action == "alerts":
             result = {"alerts": engine.alerts()}
