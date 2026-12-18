@@ -4,14 +4,18 @@
     "techcrunch-ai-rss",
     "theverge-ai-rss",
     "infoq-cn-tech-rss",
-    "qbitai-ai-rss"
+    "qbitai-ai-rss",
+    "industry-rundown-rss"
   ],
   "primary_pages": {
     "about.fb.com/news/": "Meta",
     "aws.amazon.com/blogs/machine-learning/": "Amazon Web Services",
     "blog.google/innovation-and-ai/": "Google",
     "blogs.nvidia.com/blog/": "NVIDIA",
+    "deepmind.google/blog/": "Google DeepMind",
     "developer.nvidia.com/blog/": "NVIDIA",
+    "elevenlabs.io/blog/": "ElevenLabs",
+    "github.com/anthropics/claude-code/releases/tag/": "Anthropic Claude Code",
     "gradium.ai/blog/": "Gradium",
     "huggingface.co/blog/nvidia/": "NVIDIA（Hugging Face 官方发布账号）",
     "news.mit.edu/": "MIT News",

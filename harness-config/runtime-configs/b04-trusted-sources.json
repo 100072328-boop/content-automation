@@ -14,7 +14,12 @@
       "question": "Skydive 能帮用户完成哪些电脑操作？哪些能力或提速还需要独立实测？"
     }
   },
-  "founders": {},
+  "founders": {
+    "industry-naval-rss": "naval",
+    "industry-reid-rss": "reid-hoffman",
+    "industry-sam-rss": "sam-altman",
+    "industry-steipete2-rss": "peter-steinberger"
+  },
   "media": [
     "chinanews-finance-rss",
     "qbitai-ai-rss",
@@ -29,7 +34,8 @@
     "ars-technica-biz-it-rss",
     "nature-ml-rss",
     "edweek-technology-rss",
-    "retail-dive-news-rss"
+    "retail-dive-news-rss",
+    "industry-rundown-rss"
   ],
   "official": [
     "openai-official-rss",
@@ -39,7 +45,12 @@
     "mit-news-ai-rss",
     "mit-news-ai-public-article",
     "nist-news-rss",
-    "eu-press-corner-en-rss"
+    "eu-press-corner-en-rss",
+    "industry-deepmind-rss",
+    "industry-anthropic3-rss",
+    "industry-microsoft3-rss",
+    "industry-elevenlabs-rss",
+    "industry-langchain2-rss"
   ],
   "project_id": "ai-b2b-pilot"
 }

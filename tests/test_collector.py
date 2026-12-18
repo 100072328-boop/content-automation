@@ -114,6 +114,23 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaises(CollectionError):
             parse_snapshot(b'{"meta":{"result_count":0},"errors":[{"detail":"Unavailable"}]}', source)
 
+    def test_hn_search_retains_discussion_identity_and_timestamp(self):
+        source = {"format": "json", "json_shape": "hn_search", "items_path": "hits",
+                  "url": "https://hn.algolia.com/api/v1/search_by_date",
+                  "allowed_hosts": ["hn.algolia.com"], "article_hosts": ["news.ycombinator.com"],
+                  "field_map": {field: [field] for field in
+                                ("id", "title", "url", "published_at", "source", "summary")}}
+        hit = {"objectID": "1234", "title": "AI discussion", "created_at": "2026-12-18T08:00:00Z",
+               "author": "reader", "url": "https://example.org/article"}
+        entry = parse_snapshot(json.dumps({"hits": [hit]}).encode(), source)[0]
+        self.assertEqual(entry["canonical_url"], "https://news.ycombinator.com/item?id=1234")
+        self.assertEqual(entry["source_published_at"], "2026-12-18T08:00:00+00:00")
+        self.assertEqual(entry["publisher"], "reader")
+        self.assertEqual(entry["summary"], "https://example.org/article")
+        hit["objectID"] = "invalid"
+        with self.assertRaises(CollectionError):
+            parse_snapshot(json.dumps({"hits": [hit]}).encode(), source)
+
     def test_restart_deduplication_and_version_event(self):
         original = self.feed()
         with patch("opsloop.collector.fetch_feed", return_value=original):

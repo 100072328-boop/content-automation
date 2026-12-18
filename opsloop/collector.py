@@ -370,6 +370,32 @@ def parse_x_search(payload):
     return items
 
 
+def parse_hn_search(payload):
+    hits = mapped_value(payload, "hits")
+    if not isinstance(hits, list) or len(hits) > 50:
+        raise CollectionError("Hacker News 查询须返回有界讨论列表")
+    items = []
+    for hit in hits:
+        if not isinstance(hit, dict):
+            raise CollectionError("Hacker News 讨论记录无效")
+        identifier = hit.get("objectID")
+        if not isinstance(identifier, str) or not re.fullmatch(r"[0-9]{1,20}", identifier):
+            raise CollectionError("Hacker News 讨论标识无效")
+        if (not isinstance(hit.get("title"), str) or not hit["title"].strip()
+                or not isinstance(hit.get("created_at"), str)
+                or not parse_source_published(hit["created_at"], None)):
+            continue
+        items.append({
+            "id": identifier,
+            "title": hit["title"],
+            "url": "https://news.ycombinator.com/item?id=" + identifier,
+            "published_at": hit["created_at"],
+            "source": hit.get("author"),
+            "summary": hit.get("story_text") or hit.get("url") or "",
+        })
+    return items
+
+
 def parse_douyin_videos(payload, items_path):
     code = mapped_value(payload, "data.error_code")
     if type(code) is not int:
@@ -1016,6 +1042,8 @@ def parse_snapshot(payload, source, event_id=None):
         items = parse_edgar_submissions(parsed)
     elif shape == "x_recent_search":
         items = parse_x_search(parsed)
+    elif shape == "hn_search":
+        items = parse_hn_search(parsed)
     elif shape == "douyin_videos":
         items = parse_douyin_videos(parsed, source["items_path"])
     elif shape == "kuaishou_videos":
@@ -1345,6 +1373,7 @@ def validate_source(source, has_scheduler):
     shapes = {
         "edgar_submissions": r"https://data\.sec\.gov/submissions/CIK[0-9]{10}\.json",
         "x_recent_search": r"https://api\.x\.com/2/tweets/search/recent",
+        "hn_search": r"https://hn\.algolia\.com/api/v1/search_by_date",
         "douyin_videos": r"https://open\.douyin\.com/video/list/",
         "kuaishou_videos": r"https://open\.kuaishou\.com/openapi/photo/list",
         "linkedin_org_posts": r"https://api\.linkedin\.com/rest/posts",
@@ -1403,6 +1432,13 @@ def validate_source(source, has_scheduler):
     parameters = parse_qsl(url.query, keep_blank_values=True)
     if any(key.lower().replace("_", "-") in sensitive for key, value in parameters):
         raise CollectionError("来源 URL 不得内嵌访问凭证")
+    if shape == "hn_search":
+        query = dict(parameters)
+        if (len(parameters) != 3 or set(query) != {"query", "tags", "hitsPerPage"}
+                or not 1 <= len(query["query"].strip()) <= 100 or query["tags"] != "story"
+                or not re.fullmatch(r"(?:[1-9]|[1-4][0-9]|50)", query["hitsPerPage"])
+                or source.get("article_hosts") != ["news.ycombinator.com"]):
+            raise CollectionError("Hacker News 须限定关键词、有界条数及官方讨论地址")
     if source.get("enabled") and shape in ("douyin_videos", "kuaishou_videos", "linkedin_org_posts"):
         query = dict(parameters)
         if shape == "douyin_videos" and not query.get("open_id"):

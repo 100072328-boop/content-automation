@@ -169,7 +169,9 @@
         "theverge-ai-rss",
         "techcrunch-ai-rss",
         "simon-willison-ai-atom",
-        "latent-space-ai-rss"
+        "latent-space-ai-rss",
+        "industry-rundown-rss",
+        "industry-bensbites-rss"
       ],
       "starts_at": "2026-12-15T07:59:22+00:00"
     },
@@ -612,11 +614,12 @@
         "role": "lead"
       },
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
-      "max_requests_per_day": 12,
+      "max_requests_per_day": 2,
       "name": "arXiv · 人工智能预印本",
       "platform_id": "arxiv",
-      "poll_enabled": false,
-      "refresh_interval_seconds": 43200,
+      "poll_enabled": true,
+      "poll_priority": 30,
+      "refresh_interval_seconds": 172800,
       "source_id": "arxiv-ai-rss",
       "url": "https://rss.arxiv.org/rss/cs.AI"
     },
@@ -642,11 +645,12 @@
         "role": "lead"
       },
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
-      "max_requests_per_day": 12,
+      "max_requests_per_day": 2,
       "name": "Product Hunt · 公开新品",
       "platform_id": "product-hunt",
-      "poll_enabled": false,
-      "refresh_interval_seconds": 43200,
+      "poll_enabled": true,
+      "poll_priority": 30,
+      "refresh_interval_seconds": 172800,
       "source_id": "product-hunt-public-atom",
       "url": "https://www.producthunt.com/feed"
     },
@@ -2696,6 +2700,3740 @@
       "source_id": "aws-ml-official-rss",
       "source_type": "official_vendor_news",
       "url": "https://aws.amazon.com/blogs/machine-learning/feed/"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Sam Altman",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-sama",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Asama+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Elon Musk",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-elonmusk",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Aelonmusk+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Dario Amodei",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-darioamodei",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3ADarioAmodei+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Demis Hassabis",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-demishassabis",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Ademishassabis+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Greg Brockman",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-gdb",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Agdb+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Ilya Sutskever",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-ilyasut",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Ailyasut+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Mira Murati",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-miramurati",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Amiramurati+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Alexandr Wang",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-alexandr_wang",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Aalexandr_wang+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Mustafa Suleyman",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-mustafasuleyman",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Amustafasuleyman+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Aravind Srinivas",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-aravsrinivas",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AAravSrinivas+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Andrej Karpathy",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-karpathy",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Akarpathy+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Andrew Ng",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-andrewyng",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AAndrewYNg+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Yann LeCun",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-ylecun",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Aylecun+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Fei-Fei Li",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-drfeifei",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Adrfeifei+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Jeff Dean",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-jeffdean",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AJeffDean+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Jim Fan",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-drjimfan",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3ADrJimFan+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Sebastian Raschka",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-rasbt",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Arasbt+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Chris Olah",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-ch402",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Ach402+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Simon Willison",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-simonw",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Asimonw+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Peter Steinberger",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-steipete",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Asteipete+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Boris Cherny",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-bcherny",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Abcherny+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Harrison Chase",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-hwchase17",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Ahwchase17+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · swyx",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-swyx",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Aswyx+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Amjad Masad",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-amasad",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Aamasad+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Theo Browne",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-theo",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Atheo+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Riley Goodside",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-goodside",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Agoodside+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Logan Kilpatrick",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-officiallogank",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AOfficialLoganK+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Paul Graham",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-paulg",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Apaulg+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Garry Tan",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-garrytan",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Agarrytan+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Marc Andreessen",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-pmarca",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Apmarca+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Reid Hoffman",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-reidhoffman",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Areidhoffman+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Nat Friedman",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-natfriedman",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Anatfriedman+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Naval Ravikant",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-naval",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Anaval+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Sarah Guo",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-saranormous",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Asaranormous+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Rowan Cheung",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-rowancheung",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Arowancheung+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · The Rundown AI",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-therundownai",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3ATheRundownAI+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Ben's Bites",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-bensbites",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Abensbites+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Ethan Mollick",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-emollick",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Aemollick+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Lex Fridman",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-lexfridman",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Alexfridman+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Dwarkesh Patel",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-dwarkesh_sp",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Adwarkesh_sp+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · AK",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-_akhaliq",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3A_akhaliq+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Wes Roth",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-wesroth",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AWesRoth+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Matthew Berman",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-matthewberman",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AMatthewBerman+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Anthropic",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-anthropicai",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AAnthropicAI+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Google DeepMind",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-googledeepmind",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AGoogleDeepMind+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Google AI",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-googleai",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AGoogleAI+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · xAI",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-xai",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AxAI+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Meta AI",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-aiatmeta",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AAIatMeta+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Microsoft AI",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-microsoftai",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AMicrosoftAI+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · NVIDIA",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-nvidia",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Anvidia+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Hugging Face",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-huggingface",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Ahuggingface+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Mistral AI",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-mistralai",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AMistralAI+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Perplexity",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-perplexity_ai",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Aperplexity_ai+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Stability AI",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-stabilityai",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AStabilityAI+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · Runway",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-runwayml",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Arunwayml+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-18-ai-industry-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · ElevenLabs",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-x-elevenlabsio",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3Aelevenlabsio+-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "blog.samaltman.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "sam-altman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Sam Altman · sam-rss",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 259200,
+      "source_id": "industry-sam-rss",
+      "url": "https://blog.samaltman.com/posts.atom"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "karpathy.github.io"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": false,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "andrej-karpathy",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Andrej Karpathy · karpathy-rss",
+      "poll_enabled": false,
+      "poll_priority": 68,
+      "refresh_interval_seconds": 259200,
+      "source_id": "industry-karpathy-rss",
+      "url": "https://karpathy.github.io/feed.xml"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "magazine.sebastianraschka.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": false,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "sebastian-raschka",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Sebastian Raschka · raschka-rss",
+      "poll_enabled": false,
+      "poll_priority": 49,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-raschka-rss",
+      "url": "https://magazine.sebastianraschka.com/feed"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "steipete.me"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "peter-steinberger",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Peter Steinberger · steipete2-rss",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 259200,
+      "source_id": "industry-steipete2-rss",
+      "url": "https://steipete.me/rss.xml"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "swyx.io"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "swyx",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "swyx · swyx-rss",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-swyx-rss",
+      "url": "https://swyx.io/rss.xml"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "www.reidhoffman.org"
+      ],
+      "article_hosts": [
+        "www.reidhoffman.org",
+        "sfstandard.com",
+        "www.linkedin.com",
+        "www.theatlantic.com",
+        "www.washingtonpost.com",
+        "www.nytimes.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "reid-hoffman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Reid Hoffman · reid-rss",
+      "poll_priority": 49,
+      "refresh_interval_seconds": 259200,
+      "source_id": "industry-reid-rss",
+      "url": "https://www.reidhoffman.org/feed/"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "nav.al"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "naval",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Naval Ravikant · naval-rss",
+      "poll_priority": 49,
+      "refresh_interval_seconds": 259200,
+      "source_id": "industry-naval-rss",
+      "url": "https://nav.al/feed"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "www.therundown.ai"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "the-rundown-ai",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "The Rundown AI · rundown-rss",
+      "poll_priority": 70,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-rundown-rss",
+      "url": "https://www.therundown.ai/feed"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "www.bensbites.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "bens-bites",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Ben's Bites · bensbites-rss",
+      "poll_priority": 49,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-bensbites-rss",
+      "url": "https://www.bensbites.com/feed"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "lexfridman.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": false,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "lex-fridman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Lex Fridman · lex-rss",
+      "poll_enabled": false,
+      "poll_priority": 49,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-lex-rss",
+      "url": "https://lexfridman.com/feed/podcast/"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "www.dwarkesh.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": false,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "dwarkesh-patel",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Dwarkesh Patel · dwarkesh-rss",
+      "poll_enabled": false,
+      "poll_priority": 49,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-dwarkesh-rss",
+      "url": "https://www.dwarkesh.com/feed"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "deepmind.google"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "google-deepmind",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Google DeepMind · deepmind-rss",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-deepmind-rss",
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "anthropic",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Anthropic · anthropic3-rss",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-anthropic3-rss",
+      "url": "https://github.com/anthropics/claude-code/releases.atom"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "www.microsoft.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "microsoft-research",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Microsoft AI · microsoft3-rss",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-microsoft3-rss",
+      "url": "https://www.microsoft.com/en-us/research/feed/"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "elevenlabs.io"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "elevenlabs",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "ElevenLabs · elevenlabs-rss",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-elevenlabs-rss",
+      "url": "https://elevenlabs.io/blog/rss.xml"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "mistral-ai",
+        "region": "international",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Mistral AI · mistral2-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-mistral2-hub",
+      "url": "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "stability-ai",
+        "region": "international",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Stability AI · stability2-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-stability2-hub",
+      "url": "https://huggingface.co/api/models?author=stabilityai&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "runway",
+        "region": "international",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Runway · runway2-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-runway2-hub",
+      "url": "https://huggingface.co/api/models?author=runwayml&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "01-ai",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "李开复 · yi-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-yi-hub",
+      "url": "https://huggingface.co/api/models?author=01-ai&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "baichuan",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "王小川 · baichuan-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-baichuan-hub",
+      "url": "https://huggingface.co/api/models?author=baichuan-inc&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "moonshot-ai",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "杨植麟 · kimi2-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-kimi2-hub",
+      "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "deepseek",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "梁文锋 · deepseek_models-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-deepseek_models-hub",
+      "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "baidu",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "王海峰 · baidu-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-baidu-hub",
+      "url": "https://huggingface.co/api/models?author=baidu&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "zhipu-ai",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "唐杰 · glm2-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-glm2-hub",
+      "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "akhaliq",
+        "region": "international",
+        "role": "specialist"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "AK · ak-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 49,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-ak-hub",
+      "url": "https://huggingface.co/api/models?author=akhaliq&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "hugging-face",
+        "region": "international",
+        "role": "lead"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Hugging Face · hfmodels-hub",
+      "platform_id": "hugging-face",
+      "poll_priority": 49,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-hfmodels-hub",
+      "url": "https://huggingface.co/api/models?sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "langchain",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Harrison Chase · langchain2-rss",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-langchain2-rss",
+      "url": "https://github.com/langchain-ai/langchain/releases.atom"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "id"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "horizon-robotics",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "地平线机器人 · 公开模型",
+      "platform_id": "hugging-face",
+      "poll_priority": 68,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-horizon-hub",
+      "url": "https://huggingface.co/api/models?author=HorizonRobotics&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "Hacker News Algolia 公开搜索 API · 读取带时间戳的讨论元数据",
+      "allowed_hosts": [
+        "hn.algolia.com"
+      ],
+      "article_hosts": [
+        "news.ycombinator.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "published_at"
+        ],
+        "source": [
+          "source"
+        ],
+        "summary": [
+          "summary"
+        ],
+        "title": [
+          "title"
+        ],
+        "url": [
+          "url"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "hacker-news",
+        "region": "international",
+        "role": "lead"
+      },
+      "items_path": "hits",
+      "json_shape": "hn_search",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "Hacker News · AI 新讨论",
+      "poll_priority": 40,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-hn-ai-search",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&hitsPerPage=20"
     }
   ]
 }
