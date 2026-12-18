@@ -71,3 +71,7 @@ tags:
 直接把检查结果交还当前 Harness 工单，首行使用 `质检回执 ` 加单行 JSON。不要放在代码围栏里。字段为 `schema_version`、`mode`、`project_id`、`flow`、`review_work`、`source_work`、`manifest`、`package_sha256`，原样取自只读核验命令。另填 `result_code`（`QUALITY_CLEAR`、`QUALITY_REWORK`、`QUALITY_BLOCKED`、`QUALITY_UNVERIFIED` 或 `QUALITY_REVIEW_REQUIRED`）、`summary`（不超 240 字）、`issues`（最多 8 条，每项含 `location`、`problem`、`owner`），另固定 `policy_decision_ref: null`、`emitted_events: []`、`external_call_count: 0`。除 `QUALITY_CLEAR` 外至少一条问题。首行后可解释具体检查证据和未执行项。若核验命令失败，保留原工单的失败原因，禁止填造清单或指纹。测试会话不走此格式，避免混入真实工单投影。
 
 系统通过已送达的工单回执显示内部结果。仍须由独立正式网关核定发布资格。无经核实的许可证据、现行规则或关键媒体检测时保持待核实或阻断，不因端到端验收而提高结论。
+
+## 公众号周度洞察
+
+按项目《公众号周刊运行规则.md》及周刊专用刊期账本执行本角色职责。周刊采用独立时效与排期，图文 Bot 承担公众号文章制作。主文 800–1200 字，副文 400–600 字。真实刊期状态以实际账本为准。

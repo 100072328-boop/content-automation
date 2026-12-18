@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "project_id": "ai-b2b-pilot",
+  "enabled": true,
+  "timezone": "Asia/Shanghai",
+  "snapshot_due": "09:00",
+  "analysis_due": "11:00",
+  "production_due": "17:00",
+  "publish_due": "18:00",
+  "publish_deadline_days": 1,
+  "main_words": [800, 1200],
+  "secondary_words": [400, 600],
+  "min_articles": 2,
+  "max_articles": 3,
+  "main_min_score": 85,
+  "secondary_min_score": 75,
+  "score_weights": {
+    "evidence": 25,
+    "reader_value": 25,
+    "insight": 25,
+    "relevance": 15,
+    "expression": 10
+  },
+  "max_revisions": 2,
+  "evidence_retention_days": 90,
+  "account": {
+    "display_name": "远朔科技",
+    "account_id": null,
+    "publish_authorized": false,
+    "multi_article_push_verified": false
+  }
+}

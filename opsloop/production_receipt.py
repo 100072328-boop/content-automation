@@ -1,5 +1,6 @@
 """Read the local review package named by a delivered graphic work order."""
 from hashlib import sha256
+import codecs
 import json
 from pathlib import Path
 import re
@@ -73,51 +74,97 @@ def package_for(root, row, flow, project, *, media="article"):
 
 def read_package(root, row, flow, project, link, *, media="article"):
     try:
-        path = Path(link)
-        if not path.is_absolute():
-            path = root / path
-        relative = path.relative_to(root / "交付")
-        if (len(relative.parts) < 2 or ".." in relative.parts or path.suffix != ".json"
-                or path.resolve(strict=True) != path):
-            return None
-        raw = limited_read(local_file(path.parent, path.name), MAX_MANIFEST_BYTES)
-        data = json.loads(raw)
-        candidate, manifest, variant = (data[key] for key in ("candidate_result", "package_manifest", "content_variant"))
-        inputs = manifest["inputs"]
-        if (candidate["project_id"] != project or variant["project_id"] != project
-                or candidate["mode"] != "internal" or manifest["internal_only"] is not True
-                or candidate["production_status"] != "local_files_created"
-                or candidate["delivery_status"] != "not_submitted"
-                or inputs["work_ref"] != f'#{row["work_ref"]}' or inputs["flow_ref"] != flow):
-            return None
-        title = variant["title"].strip()
-        priority = "major_launch" if inputs.get("editorial_priority") == "major_launch" else "standard"
-        identity = publish_archive.package_identity(path.relative_to(root).as_posix(), sha256(raw).hexdigest())
-        records = {entry["path"]: entry for entry in manifest["files"]}
-        source_deadline = content_expiry.published_deadline(data.get("citation_map", {}).get("note", []))
-        if media == "video":
-            if variant["format"] != "video" or not 0 < len(title) <= 120:
-                return None
-            video = asset(path.parent, variant["video_file"], records, publish_archive.VIDEO_EXTENSIONS, 2**34)
-            return {"title": title, "video": video, "identity": identity,
-                    "manifest": path.relative_to(root).as_posix(), "sha256": sha256(raw).hexdigest(),
-                    "editorial_priority": priority, "sourceDeadline": source_deadline}
-        cards = variant["card_order"]
-        if not 0 < len(title) <= 120 or not isinstance(cards, list) or not 1 <= len(cards) <= 18:
-            return None
-        if len(set(cards)) != len(cards):
-            return None
-        note = asset(path.parent, variant["note_file"], records, {".md"}, MAX_NOTE_BYTES)
-        images = [asset(path.parent, filename, records, IMAGE_SIGNATURES, MAX_CARD_BYTES) for filename in cards]
-        labels = variant.get("card_titles")
-        if (not isinstance(labels, list) or len(labels) != len(cards)
-                or any(not isinstance(label, str) or not 0 < len(label.strip()) <= 64 for label in labels)):
-            labels = [path.stem.split("_", 1)[-1] for path, _, _ in images]
-        return {"title": title, "note": note, "images": images, "labels": labels, "identity": identity,
-                "manifest": path.relative_to(root).as_posix(), "sha256": sha256(raw).hexdigest(),
-                "editorial_priority": priority, "sourceDeadline": source_deadline}
+        return _read_verified_package(root, link, project, row["work_ref"], flow, media=media)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError):
         return None
+
+
+def verify_receipt(root, *, work_ref, flow, project, result_summary, media="article"):
+    """Verify a named receipt without requiring the call to be marked delivered.
+
+    Recovery may need to inspect a child that has stopped running but whose receipt
+    has not yet been returned to its parent.  This performs the same file and
+    manifest checks as the normal delivery reader and reports a small, durable
+    result suitable for the recovery ledger.
+    """
+    text = str(result_summary or "")
+    first_line = text.partition("\n")[0].strip()
+    match = re.fullmatch(r"(图文|视频)回执\s+(\{.*\})", first_line)
+    if not match:
+        return {"verified": False, "reason": "receipt_missing" if not first_line else "receipt_legacy"}
+    expected = "视频" if media == "video" else "图文"
+    if match.group(1) != expected:
+        return {"verified": False, "reason": "receipt_kind_mismatch"}
+    try:
+        receipt = json.loads(match.group(2))
+        manifest = receipt["manifest"]
+        if not isinstance(manifest, str) or not manifest.strip():
+            raise ValueError("成品清单路径为空")
+        package = _read_verified_package(root, manifest, project, work_ref, flow, media=media)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as error:
+        return {"verified": False, "reason": "artifact_invalid", "detail": str(error)[:300]}
+    summary = {"verified": True, "kind": "video" if media == "video" else "article",
+               "manifest": package["manifest"], "manifest_sha256": package["sha256"],
+               "identity": package["identity"]}
+    if media == "video":
+        summary["assets"] = [{"path": package["video"][0].relative_to(root).as_posix(),
+                              "bytes": package["video"][1], "sha256": package["video"][2]}]
+    else:
+        summary["assets"] = [{"path": entry[0].relative_to(root).as_posix(),
+                              "bytes": entry[1], "sha256": entry[2]}
+                             for entry in [package["note"], *package["images"]]]
+    return summary
+
+
+def _read_verified_package(root, link, project, work_ref, flow, *, media="article"):
+    root = Path(root).resolve()
+    path = Path(link)
+    if not path.is_absolute():
+        path = root / path
+    relative = path.relative_to(root / "交付")
+    if (len(relative.parts) < 2 or ".." in relative.parts or path.suffix != ".json"
+            or path.resolve(strict=True) != path):
+        raise ValueError("成品清单超出交付范围")
+    raw = limited_read(local_file(path.parent, path.name), MAX_MANIFEST_BYTES)
+    data = json.loads(raw)
+    candidate, manifest, variant = (data[key] for key in ("candidate_result", "package_manifest", "content_variant"))
+    inputs = manifest["inputs"]
+    if (candidate["project_id"] != project or variant["project_id"] != project
+            or candidate["mode"] != "internal" or manifest["internal_only"] is not True
+            or candidate["production_status"] != "local_files_created"
+            or candidate["delivery_status"] != "not_submitted"
+            or inputs["work_ref"] != f"#{work_ref}" or inputs["flow_ref"] != flow):
+        raise ValueError("成品清单与工单信息不一致")
+    title = variant["title"].strip()
+    priority = "major_launch" if inputs.get("editorial_priority") == "major_launch" else "standard"
+    identity = publish_archive.package_identity(path.relative_to(root).as_posix(), sha256(raw).hexdigest())
+    records = {entry["path"]: entry for entry in manifest["files"]}
+    source_deadline = content_expiry.published_deadline(data.get("citation_map", {}).get("note", []))
+    if media == "video":
+        if variant["format"] != "video" or not 0 < len(title) <= 120:
+            raise ValueError("视频成品信息不完整")
+        video = asset(path.parent, variant["video_file"], records, publish_archive.VIDEO_EXTENSIONS, 2**34)
+        verify_asset(video)
+        return {"title": title, "video": video, "identity": identity,
+                "manifest": path.relative_to(root).as_posix(), "sha256": sha256(raw).hexdigest(),
+                "editorial_priority": priority, "sourceDeadline": source_deadline}
+    cards = variant["card_order"]
+    if not 0 < len(title) <= 120 or not isinstance(cards, list) or not 1 <= len(cards) <= 18:
+        raise ValueError("图文成品标题或图卡数量无效")
+    if len(set(cards)) != len(cards):
+        raise ValueError("图卡顺序包含重复文件")
+    note = asset(path.parent, variant["note_file"], records, {".md"}, MAX_NOTE_BYTES)
+    images = [asset(path.parent, filename, records, IMAGE_SIGNATURES, MAX_CARD_BYTES) for filename in cards]
+    verify_asset(note, text=True)
+    for image_entry in images:
+        verify_asset(image_entry, image=True)
+    labels = variant.get("card_titles")
+    if (not isinstance(labels, list) or len(labels) != len(cards)
+            or any(not isinstance(label, str) or not 0 < len(label.strip()) <= 64 for label in labels)):
+        labels = [path.stem.split("_", 1)[-1] for path, _, _ in images]
+    return {"title": title, "note": note, "images": images, "labels": labels, "identity": identity,
+            "manifest": path.relative_to(root).as_posix(), "sha256": sha256(raw).hexdigest(),
+            "editorial_priority": priority, "sourceDeadline": source_deadline}
 
 
 def asset(folder, name, records, extensions, limit):
@@ -141,3 +188,49 @@ def asset_bytes(entry, *, image=False):
     else:
         data.decode("utf-8")
     return data
+
+
+def verify_asset(entry, *, image=False, text=False, chunk_size=1024 * 1024):
+    """Read an asset in bounded chunks and verify its real contents.
+
+    ``asset`` only checks the manifest record and file metadata.  Completion
+    decisions need the stronger guarantee provided here: the bytes must still
+    match the recorded size and SHA-256, images must have a valid signature,
+    and text must decode as UTF-8.
+    """
+    path, size, digest = entry
+    if type(size) is not int or size <= 0 or type(chunk_size) is not int or chunk_size <= 0:
+        raise ValueError("交付文件大小无效")
+    path = local_file(path.parent, path.name)
+    if path.stat().st_size != size:
+        raise ValueError("交付文件大小与成品清单不符")
+    hasher = sha256()
+    decoder = codecs.getincrementaldecoder("utf-8")("strict") if text else None
+    signature = IMAGE_SIGNATURES.get(path.suffix.lower()) if image else None
+    if image and signature is None:
+        raise ValueError("图片文件扩展名无效")
+    total = 0
+    leading = b""
+    with path.open("rb") as handle:
+        while True:
+            chunk = handle.read(min(chunk_size, size - total + 1))
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > size:
+                raise ValueError("交付文件大小与成品清单不符")
+            if len(leading) < len(signature or b"\x00" * 8):
+                leading = (leading + chunk)[:max(8, len(signature or b""))]
+            hasher.update(chunk)
+            if decoder is not None:
+                decoder.decode(chunk)
+    if total != size:
+        raise ValueError("交付文件大小与成品清单不符")
+    if hasher.hexdigest() != digest:
+        raise ValueError("交付文件内容与成品清单不符")
+    if image and not leading.startswith(signature):
+        raise ValueError("图片文件格式无效")
+    if decoder is not None:
+        decoder.decode(b"", final=True)
+    return {"path": str(path), "bytes": size, "sha256": digest,
+            "kind": "image" if image else ("text" if text else "binary")}

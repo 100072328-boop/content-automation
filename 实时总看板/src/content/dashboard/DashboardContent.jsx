@@ -470,6 +470,44 @@ function Connectivity({ sources, state }) {
   </DataComponent>;
 }
 
+function WeeklyIssuePanel({ weekly }) {
+  if (!weekly) return null;
+  const statuses = {
+    WAITING: "待开始", ANALYZING: "周度分析中", PLANNING: "策划中", PRODUCING: "制作及质检中",
+    READY: "已冻结待推送", PREVIEW_READY: "本地试刊已完成", BLOCKED: "推送受阻",
+    RETRY: "待重试", SKIPPED: "本期停止", EXPIRED: "已过期", VERIFIED_PUSH: "已核验推送",
+    ACCEPTED: "已受理", PUSH_CONFIRMED: "推送成功待核对文章", UNKNOWN: "提交结果待核实", FAILED: "推送失败",
+  };
+  const prettyDate = value => value ? value.slice(0, 10) : "—";
+  return <section className="ops-panel" aria-label="公众号周刊" style={{ padding: "16px", marginTop: "12px" }}>
+    <h2 style={{ margin: "0 0 10px", fontSize: "16px" }}>公众号周刊</h2>
+    <p style={{ margin: "0 0 8px" }}>
+      {prettyDate(weekly.week_start)} 至 {prettyDate(weekly.week_end)} · 素材 {weekly.raw_count ?? "—"} 条 ·
+      合格选题 {weekly.eligible ?? "—"} 条 · 独立出处 {weekly.origin_count ?? "—"} 个
+    </p>
+    <p style={{ margin: "0 0 8px" }}>下期推送 {weekly.next_push?.replace("T", " ").slice(0, 16) || "—"}（北京时间）</p>
+    <p role="status" style={{ margin: "0 0 8px" }}>{weekly.account_status}</p>
+    {!!weekly.coverage_gaps?.length && <details><summary>来源覆盖待核对 {weekly.coverage_gaps.length} 项</summary>
+      <ul>{weekly.coverage_gaps.map(name => <li key={name}>{name}</li>)}</ul>
+    </details>}
+    {(weekly.issues || []).map(issue => <details key={issue.issue_id + (issue.preview ? "-preview" : "")} style={{ marginTop: 8 }}>
+      <summary>{issue.preview ? "本地试刊" : "刊期"} · {prettyDate(issue.week_start)} · {statuses[issue.status] || issue.status}</summary>
+      {issue.reason && <p>{issue.reason}</p>}
+      <p>合格素材 {issue.eligible} 条 · 候选 {issue.candidate_count ?? "—"} 篇</p>
+      {!!issue.themes?.length && <details><summary>周度洞察主题 {issue.themes.length} 个</summary>
+        <ul>{issue.themes.map(theme => <li key={theme.title}>{theme.title} · {theme.evidence_count} 条证据<br />{theme.insight}</li>)}</ul>
+      </details>}
+      {!!issue.candidates?.length && <details><summary>候选文章评分 {issue.candidates.length} 篇</summary>
+        <ol>{issue.candidates.map(candidate => <li key={candidate.title}>{candidate.role === "main" ? "主文" : "副文"} · {candidate.title} · {candidate.score} 分<br />{candidate.thesis}</li>)}</ol>
+      </details>}
+      <ol>{issue.articles.map((article, index) => <li key={article.title + index}>
+        {article.role === "main" ? "头条" : "次条"} · {article.title} · {article.word_count} 字 · {article.score} 分
+        {article.preview_href && <a href={article.preview_href} target="_blank" rel="noreferrer" style={{ marginLeft: 8 }}>预览</a>}
+      </li>)}</ol>
+    </details>)}
+  </section>;
+}
+
 export function DashboardContent() {
   const { value, error, working, refresh, checks, applyControl } = useOverview();
   const [filter, setFilter] = useState("all");
@@ -564,6 +602,7 @@ export function DashboardContent() {
     {error && <p className="ops-connection-warning" role="status">
       {value ? "暂时无法读取最新状态，当前显示上次成功读取的记录。" : "暂时无法连接数据服务，请重试。"}
     </p>}
+    <WeeklyIssuePanel weekly={value?.wechatWeekly} />
     <section className="ops-overview" aria-label="运行概况">
       <DataComponent id="operations-kpis" queryId="harness-stages" title="运行概况" kind="custom"
         variant="plain" className="ops-kpi-section" showHeading={false} showActions={false} sourceRows={value ? [stats] : []}>

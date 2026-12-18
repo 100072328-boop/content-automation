@@ -22,6 +22,7 @@ APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent))
 from opsloop import content_expiry, graphic_handoff, publish_archive, quality_receipt, selection, xhs_schedule
 from opsloop.project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
+from opsloop import wechat_weekly
 from project_actions import ProjectActions
 from opsloop.production_receipt import asset_bytes, graphic_works, package_for
 
@@ -861,6 +862,17 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
         stage_rows.append(row)
 
     alerts = [alert for part in parts.values() for alert in part.get("alerts", [])]
+    weekly = None
+    if (root / wechat_weekly.CONFIG).is_file():
+        try:
+            weekly = wechat_weekly.dashboard(root)
+            blocked = next((issue for issue in weekly.get("issues", []) if not issue["preview"]
+                            and issue["status"] in ("BLOCKED", "UNKNOWN", "FAILED", "SKIPPED", "EXPIRED")), None)
+            if blocked:
+                alerts.append(status_alert("wechat-weekly", "公众号周刊待处置", "warning",
+                                           blocked["scheduled_at"], blocked.get("reason") or blocked["status"]))
+        except (OSError, ValueError, KeyError, TypeError):
+            weekly = {"enabled": True, "account_status": "暂时无法读取公众号周刊账本", "issues": []}
     sources = [part["source"] for part in parts.values()]
     events = [entry for part in parts.values() for entry in part.get("events", [])]
     events.sort(key=lambda entry: datetime.fromisoformat(entry["at"]), reverse=True)
@@ -870,6 +882,7 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
         "stages": stage_rows, "alerts": alerts, "sources": sources, "events": events[:18],
         "trend": collector.get("trend", []), "totals": collector.get("totals"), "sourceHealth": collector.get("health"),
         "topics": topics.get("details"), "publishedArchive": published_archive_rows(archives),
+        "wechatWeekly": weekly,
         "metrics": {
             "registered": len(harness["stages"]) if "stages" in harness else None, "planned": len(ROLES),
             "running": sum(row["state"] == "running" for row in stage_rows) if harness["source"]["state"] == "ok" else None,
@@ -967,6 +980,9 @@ class Handler(BaseHTTPRequestHandler):
             data = json.dumps(self.server.current(), ensure_ascii=False, separators=(",", ":")).encode()
             self.reply(200, data, "application/json; charset=utf-8", head=head)
             return
+        if path.startswith("/wechat-weekly/"):
+            self.serve_weekly(path, head=head)
+            return
         graphic_match = GRAPHIC_ASSET.fullmatch(path)
         if graphic_match:
             self.serve_graphic(*graphic_match.groups(), head=head)
@@ -995,6 +1011,36 @@ class Handler(BaseHTTPRequestHandler):
             return
         mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
         self.reply(200, file.read_bytes(), mime, head=head)
+
+    def serve_weekly(self, path, *, head=False):
+        from urllib.parse import unquote
+        try:
+            _, _, mode, issue, article, filename = path.split("/")
+            if mode not in ("issues", "previews") or not re.fullmatch(r"ai-b2b-pilot-wechat-\d{4}-\d{2}-\d{2}", issue):
+                raise ValueError("刊期无效")
+            if not re.fullmatch(r"article-\d{2}-v[1-3]", article):
+                raise ValueError("文章无效")
+            filename = unquote(filename)
+            if filename not in ("预览.html", "封面.png", "正文.md"):
+                raise ValueError("文件无效")
+            root = self.server.inputs[0]
+            if root.resolve() == LIVE_ROOT.resolve() and (wechat_weekly.RUNTIME / wechat_weekly.CONFIG).exists():
+                runtime_folder = wechat_weekly.RUNTIME / wechat_weekly.DATA / mode / issue
+                if runtime_folder.is_dir() or mode == "issues":
+                    root = wechat_weekly.RUNTIME
+            folder = root / wechat_weekly.DATA / mode / issue
+            state = wechat_weekly.read(folder / "状态.json")
+            if state["reset"] != ProjectGate(root).state()["lastResetAt"] or state["status"] in ("EXPIRED", "PRE_RESET_TASK"):
+                raise ValueError("刊期已失效")
+            manifest = next(item for item in state.get("articles", []) if item["path"] == article)
+            if not wechat_weekly.verify_manifest(folder, manifest):
+                raise ValueError("文章完整性校验失败")
+            payload = (folder / article / filename).read_bytes()
+            mime = {"预览.html": "text/html; charset=utf-8", "封面.png": "image/png",
+                    "正文.md": "text/plain; charset=utf-8"}[filename]
+            self.reply(200, payload, mime, head=head)
+        except (OSError, ValueError, KeyError, StopIteration, TypeError):
+            self.reply_json(404, {"error": "公众号文章预览暂不可用"}, head=head)
 
     def serve_graphic(self, ref, asset, *, head=False):
         root, home, _ = self.server.inputs
