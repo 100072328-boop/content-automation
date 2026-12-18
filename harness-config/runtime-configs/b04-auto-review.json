@@ -18,10 +18,13 @@
     "github.com/anthropics/claude-code/releases/tag/": "Anthropic Claude Code",
     "gradium.ai/blog/": "Gradium",
     "huggingface.co/blog/nvidia/": "NVIDIA（Hugging Face 官方发布账号）",
+    "microsoft.ai/news/": "Microsoft AI",
+    "mistral.ai/news/": "Mistral AI",
     "news.mit.edu/": "MIT News",
     "openai.com/index/": "OpenAI",
     "seed.bytedance.com/en/blog/": "字节跳动 Seed",
     "seed.bytedance.com/zh/blog/": "字节跳动 Seed",
+    "stability.ai/news-updates/": "Stability AI",
     "www.anthropic.com/engineering/": "Anthropic",
     "www.anthropic.com/news/": "Anthropic",
     "www.microsoft.com/en-us/research/blog/": "Microsoft Research"

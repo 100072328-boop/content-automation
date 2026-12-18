@@ -171,7 +171,10 @@
         "simon-willison-ai-atom",
         "latent-space-ai-rss",
         "industry-rundown-rss",
-        "industry-bensbites-rss"
+        "industry-bensbites-rss",
+        "industry-youtube-theo",
+        "industry-youtube-wes",
+        "industry-youtube-matthew"
       ],
       "starts_at": "2026-12-15T07:59:22+00:00"
     },
@@ -6441,6 +6444,561 @@
       "refresh_interval_seconds": 172800,
       "source_id": "industry-hn-ai-search",
       "url": "https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&hitsPerPage=20"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "mistral.ai"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "mistral-ai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Mistral AI 官方新闻",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-mistral-news-rss",
+      "url": "https://mistral.ai/news/rss"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "stability.ai"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "stability-ai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Stability AI 官方新闻",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-stability-news-rss",
+      "url": "https://stability.ai/news-updates?format=rss"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "qwen.ai"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "qwen",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Qwen 中文官方研究动态",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-qwen-research-zh-rss",
+      "url": "https://qwen.ai/research/rss?language=zh-CN"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "hugging-face",
+        "region": "international",
+        "role": "lead"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Hugging Face 平台博客",
+      "poll_priority": 35,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-hf-blog-rss",
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "theo-browne",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Theo Browne",
+      "platform_id": "youtube",
+      "poll_priority": 65,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-youtube-theo",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbRP3c757lWg9M-U7TyEkXA",
+      "youtube_channel_id": "UCbRP3c757lWg9M-U7TyEkXA"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "wes-roth",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Wes Roth",
+      "platform_id": "youtube",
+      "poll_priority": 65,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-youtube-wes",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqcbQf6yw5KzRoDDcZ_wBSw",
+      "youtube_channel_id": "UCqcbQf6yw5KzRoDDcZ_wBSw"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "matthew-berman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Matthew Berman",
+      "platform_id": "youtube",
+      "poll_priority": 65,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-youtube-matthew",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCawZsQWqfGSbCI5yjkdVkTA",
+      "youtube_channel_id": "UCawZsQWqfGSbCI5yjkdVkTA"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "deeplearning-ai",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · DeepLearning.AI",
+      "platform_id": "youtube",
+      "poll_priority": 40,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-youtube-andrew",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCcIXc5mJsHVYTZR1maL5l9w",
+      "youtube_channel_id": "UCcIXc5mJsHVYTZR1maL5l9w"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "andrej-karpathy",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Andrej Karpathy",
+      "platform_id": "youtube",
+      "poll_priority": 40,
+      "refresh_interval_seconds": 604800,
+      "source_id": "industry-youtube-karpathy",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ",
+      "youtube_channel_id": "UCXUPKJO5MZQN11PqgIvyuvQ"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "perplexity",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Perplexity",
+      "platform_id": "youtube",
+      "poll_priority": 65,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-youtube-perplexity",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYqxnCFtaC4-iC_bwt2bRLg",
+      "youtube_channel_id": "UCYqxnCFtaC4-iC_bwt2bRLg"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "garry-tan",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Garry Tan",
+      "platform_id": "youtube",
+      "poll_priority": 40,
+      "refresh_interval_seconds": 604800,
+      "source_id": "industry-youtube-garry",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIBgYfDjtWlbJhg--Z4sOgQ",
+      "youtube_channel_id": "UCIBgYfDjtWlbJhg--Z4sOgQ"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "reid-hoffman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Reid Hoffman",
+      "platform_id": "youtube",
+      "poll_priority": 40,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-youtube-reid",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmeNQxKCoV3cULPuPbcj7Ag",
+      "youtube_channel_id": "UCmeNQxKCoV3cULPuPbcj7Ag"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "lex-fridman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Lex Fridman",
+      "platform_id": "youtube",
+      "poll_priority": 40,
+      "refresh_interval_seconds": 259200,
+      "source_id": "industry-youtube-lex",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSHZKyawb77ixDdsGog4iWA",
+      "youtube_channel_id": "UCSHZKyawb77ixDdsGog4iWA"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "dwarkesh-patel",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Dwarkesh Patel",
+      "platform_id": "youtube",
+      "poll_priority": 40,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-youtube-dwarkesh",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXl4i9dYBrFOabk0xGmbkRA",
+      "youtube_channel_id": "UCXl4i9dYBrFOabk0xGmbkRA"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-18-ai-industry-v3",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "hugging-face",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · Hugging Face",
+      "platform_id": "youtube",
+      "poll_priority": 40,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-youtube-hf",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHlNU7kIZhRgSbhHvFoy72w",
+      "youtube_channel_id": "UCHlNU7kIZhRgSbhHvFoy72w"
     }
   ]
 }

@@ -277,7 +277,14 @@ def parse_feed(payload, source):
         root = ElementTree.fromstring(payload)
         raw_items = [element for element in root.iter() if local_name(element.tag) in ("item", "entry")]
     except (ElementTree.ParseError, LookupError, ValueError):
+        root = None
         raw_items = []
+    channel = source.get("youtube_channel_id")
+    if channel:
+        tag = "{http://www.youtube.com/xml/schemas/2015}channelId"
+        if (root is None or root.findtext(tag) not in (channel, channel[2:])
+                or any(item.findtext(tag) != channel for item in raw_items)):
+            raise CollectionError("YouTube 订阅返回的频道身份与配置不符")
     items = parsed["entries"]
     defaults = {
         "title": ["title"], "url": ["link"], "id": ["guid", "id"],
@@ -1288,6 +1295,13 @@ def validate_source(source, has_scheduler):
             raise CollectionError("field_map 必须将字段映射到路径列表")
     if fmt not in ("rss", "json", "html_article", "ithome_archive", "publisher_catalogue", "publisher_links", "xinhua_index", "browser_headlines", "browser_profile", "browser_article", "xhs_search"):
         raise CollectionError("format 不在已支持的订阅、接口、公开目录或单页类型中")
+    if "youtube_channel_id" in source:
+        channel = source["youtube_channel_id"]
+        if (fmt != "rss" or source.get("platform_id") != "youtube"
+                or not isinstance(channel, str) or not re.fullmatch(r"UC[A-Za-z0-9_-]{22}", channel)
+                or source["url"] != "https://www.youtube.com/feeds/videos.xml?channel_id=" + channel
+                or source["allowed_hosts"] != ["www.youtube.com"]):
+            raise CollectionError("YouTube 来源须绑定官方频道订阅地址及频道 ID")
     if "max_feed_bytes" in source and (fmt != "rss" or type(source["max_feed_bytes"]) is not int
             or not 1 <= source["max_feed_bytes"] <= components.MAX_FEED_INPUT_BYTES):
         raise CollectionError("来源独立读取上限仅适用于 RSS，且不得超出解析器上限")

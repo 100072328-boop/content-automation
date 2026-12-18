@@ -18,7 +18,9 @@
     "industry-naval-rss": "naval",
     "industry-reid-rss": "reid-hoffman",
     "industry-sam-rss": "sam-altman",
-    "industry-steipete2-rss": "peter-steinberger"
+    "industry-steipete2-rss": "peter-steinberger",
+    "industry-youtube-garry": "garry-tan",
+    "industry-youtube-reid": "reid-hoffman"
   },
   "media": [
     "chinanews-finance-rss",
@@ -50,7 +52,12 @@
     "industry-anthropic3-rss",
     "industry-microsoft3-rss",
     "industry-elevenlabs-rss",
-    "industry-langchain2-rss"
+    "industry-langchain2-rss",
+    "industry-mistral-news-rss",
+    "industry-stability-news-rss",
+    "industry-qwen-research-zh-rss",
+    "industry-youtube-perplexity",
+    "industry-youtube-hf"
   ],
   "project_id": "ai-b2b-pilot"
 }

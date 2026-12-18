@@ -435,7 +435,7 @@ def attempt(db, config, signals, pending):
     return report
 
 
-def work(config, state_dir, continuous, ids):
+def work(config, state_dir, continuous, ids, config_path=None):
     gate = project_control.for_collector(PROJECT, config["collector_db"]) if config.get("collector_db") else None
     last_reset = gate.state()["lastResetAt"] if gate else None
     state_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -462,6 +462,11 @@ def work(config, state_dir, continuous, ids):
                             pending_count = None
                             due = failures = 0
                         try:
+                            if continuous and config_path:
+                                refreshed = json.loads(config_path.read_text())
+                                if refreshed.get("collector_db") != config.get("collector_db"):
+                                    raise ValueError("采集数据库地址变更须重启分析服务")
+                                config = refreshed
                             if time.time() < due:
                                 status, pending_count, next_attempt, message = db.execute(
                                     "SELECT status,pending,next_attempt,message FROM runtime").fetchone()
@@ -575,7 +580,7 @@ def main():
                            ]}))
         return 0
     config = json.loads(args.config.read_text())
-    return work(config, args.state_dir, args.action == "serve", set(args.ids) if args.ids else None)
+    return work(config, args.state_dir, args.action == "serve", set(args.ids) if args.ids else None, args.config)
 
 
 if __name__ == "__main__":

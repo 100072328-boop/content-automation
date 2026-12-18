@@ -114,6 +114,23 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaises(CollectionError):
             parse_snapshot(b'{"meta":{"result_count":0},"errors":[{"detail":"Unavailable"}]}', source)
 
+    def test_youtube_channel_binding_rejects_mismatched_entry(self):
+        channel = "UCbRP3c757lWg9M-U7TyEkXA"
+        source = {"url": "https://www.youtube.com/feeds/videos.xml?channel_id=" + channel,
+                  "allowed_hosts": ["www.youtube.com"], "youtube_channel_id": channel}
+        feed = f"""<feed xmlns="http://www.w3.org/2005/Atom"
+          xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+          <title>Creator</title><yt:channelId>{channel[2:]}</yt:channelId>
+          <entry><title>AI news</title><yt:channelId>{channel}</yt:channelId>
+            <link href="https://www.youtube.com/watch?v=123"/>
+            <published>2026-12-18T08:00:00Z</published>
+          </entry>
+        </feed>""".encode()
+        self.assertEqual(len(parse_feed(feed, source)), 1)
+        mismatch = feed.replace(channel.encode(), b"UCxxxxxxxxxxxxxxxxxxxxxx")
+        with self.assertRaises(CollectionError):
+            parse_feed(mismatch, source)
+
     def test_opt_in_rss_http_link_upgrade_is_same_host_only(self):
         source = {"url": "https://example.org/feed", "allowed_hosts": ["example.org"],
                   "article_hosts": ["example.org"], "upgrade_http_article_links": True}

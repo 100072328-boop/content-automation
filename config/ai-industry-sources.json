@@ -1,1591 +1,2238 @@
 {
   "industry_id": "ai",
-  "version": "1.0",
-  "source_document": "2026-12-18_内容自动化_AI行业采集清单_V01.md",
   "items": [
     {
+      "focus": "OpenAI、AI 发展趋势",
       "id": "AI-LDR-001",
       "name": "Sam Altman",
-      "priority": "P0",
-      "focus": "OpenAI、AI 发展趋势",
       "original_channel": "@sama",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-sama",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-sama"
         },
         {
-          "source_id": "industry-sam-rss",
-          "scope": "公开个人博客文章",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 30,
+            "checked_at": "2026-12-18",
             "dated": 30,
+            "items": 30,
             "sample": {
-              "title": "-",
               "canonical_url": "https://blog.samaltman.com/2279512",
+              "publisher": "Sam Altman",
               "source_published_at": "2026-04-10T22:55:13+00:00",
-              "publisher": "Sam Altman"
+              "title": "-"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "公开个人博客文章",
+          "source_id": "industry-sam-rss"
         }
       ]
     },
     {
+      "focus": "xAI、Grok、AI 产业",
       "id": "AI-LDR-002",
       "name": "Elon Musk",
-      "priority": "P0",
-      "focus": "xAI、Grok、AI 产业",
       "original_channel": "@elonmusk",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-elonmusk",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-elonmusk"
         }
       ]
     },
     {
+      "focus": "Anthropic、AI 发展",
       "id": "AI-LDR-003",
       "name": "Dario Amodei",
-      "priority": "P0",
-      "focus": "Anthropic、AI 发展",
       "original_channel": "@DarioAmodei",
-      "routes": [
-        {
-          "source_id": "industry-x-darioamodei",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-LDR-004",
-      "name": "Demis Hassabis",
       "priority": "P0",
-      "focus": "DeepMind、前沿研究",
-      "original_channel": "@demishassabis",
       "routes": [
         {
-          "source_id": "industry-x-demishassabis",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-LDR-005",
-      "name": "Greg Brockman",
-      "priority": "P0",
-      "focus": "OpenAI、AI 产品",
-      "original_channel": "@gdb",
-      "routes": [
-        {
-          "source_id": "industry-x-gdb",
           "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-LDR-006",
-      "name": "Ilya Sutskever",
-      "priority": "P0",
-      "focus": "AI 基础研究",
-      "original_channel": "@ilyasut",
-      "routes": [
-        {
-          "source_id": "industry-x-ilyasut",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-LDR-007",
-      "name": "Mira Murati",
-      "priority": "P0",
-      "focus": "AI 创业、模型研发",
-      "original_channel": "@miramurati",
-      "routes": [
-        {
-          "source_id": "industry-x-miramurati",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-LDR-008",
-      "name": "Alexandr Wang",
-      "priority": "P0",
-      "focus": "AI 数据与基础设施",
-      "original_channel": "@alexandr_wang",
-      "routes": [
-        {
-          "source_id": "industry-x-alexandr_wang",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-LDR-009",
-      "name": "Mustafa Suleyman",
-      "priority": "P0",
-      "focus": "Microsoft AI",
-      "original_channel": "@mustafasuleyman",
-      "routes": [
-        {
-          "source_id": "industry-x-mustafasuleyman",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-LDR-010",
-      "name": "Aravind Srinivas",
-      "priority": "P0",
-      "focus": "Perplexity、AI 搜索",
-      "original_channel": "@AravSrinivas",
-      "routes": [
-        {
-          "source_id": "industry-x-aravsrinivas",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-SCI-001",
-      "name": "Andrej Karpathy",
-      "priority": "P0",
-      "focus": "大模型、AI 编程",
-      "original_channel": "@karpathy",
-      "routes": [
-        {
-          "source_id": "industry-x-karpathy",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "source_id": "industry-x-darioamodei"
         },
         {
-          "source_id": "industry-karpathy-rss",
-          "scope": "公开个人技术博客",
-          "relationship": "subject",
+          "limitation": "关联机构/产品公开动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "Anthropic Claude Code 官方版本记录",
+          "source_id": "industry-anthropic3-rss"
+        }
+      ]
+    },
+    {
+      "focus": "DeepMind、前沿研究",
+      "id": "AI-LDR-004",
+      "name": "Demis Hassabis",
+      "original_channel": "@demishassabis",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-demishassabis"
+        },
+        {
+          "limitation": "关联机构/产品公开动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "Google DeepMind 官方新闻",
+          "source_id": "industry-deepmind-rss"
+        }
+      ]
+    },
+    {
+      "focus": "OpenAI、AI 产品",
+      "id": "AI-LDR-005",
+      "name": "Greg Brockman",
+      "original_channel": "@gdb",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-gdb"
+        },
+        {
+          "limitation": "关联机构/产品公开动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "OpenAI 官方新闻",
+          "source_id": "openai-official-rss"
+        }
+      ]
+    },
+    {
+      "focus": "AI 基础研究",
+      "id": "AI-LDR-006",
+      "name": "Ilya Sutskever",
+      "original_channel": "@ilyasut",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-ilyasut"
+        }
+      ]
+    },
+    {
+      "focus": "AI 创业、模型研发",
+      "id": "AI-LDR-007",
+      "name": "Mira Murati",
+      "original_channel": "@miramurati",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-miramurati"
+        }
+      ]
+    },
+    {
+      "focus": "AI 数据与基础设施",
+      "id": "AI-LDR-008",
+      "name": "Alexandr Wang",
+      "original_channel": "@alexandr_wang",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-alexandr_wang"
+        }
+      ]
+    },
+    {
+      "focus": "Microsoft AI",
+      "id": "AI-LDR-009",
+      "name": "Mustafa Suleyman",
+      "original_channel": "@mustafasuleyman",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-mustafasuleyman"
+        },
+        {
+          "limitation": "关联机构/产品公开动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "微软研究院技术动态",
+          "source_id": "industry-microsoft3-rss"
+        }
+      ]
+    },
+    {
+      "focus": "Perplexity、AI 搜索",
+      "id": "AI-LDR-010",
+      "name": "Aravind Srinivas",
+      "original_channel": "@AravSrinivas",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-aravsrinivas"
+        },
+        {
           "last_preflight": {
-            "state": "parsed",
+            "bytes": 29245,
             "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=fzC8oLRmit4",
+              "publisher": "Perplexity",
+              "source_published_at": "2026-12-17T18:44:13+00:00",
+              "title": "Perplexity for Engineering"
+            },
+            "source_id": "industry-youtube-perplexity",
+            "state": "parsed"
+          },
+          "limitation": "公司官方视频，个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "Perplexity 官方视频范围",
+          "source_id": "industry-youtube-perplexity"
+        }
+      ]
+    },
+    {
+      "focus": "大模型、AI 编程",
+      "id": "AI-SCI-001",
+      "name": "Andrej Karpathy",
+      "original_channel": "@karpathy",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-karpathy"
+        },
+        {
+          "last_preflight": {
             "bytes": 892764,
+            "checked_at": "2026-12-18",
             "items": 10,
             "sample": {
               "canonical_url": "https://karpathy.github.io/2026/02/12/microgpt/",
               "source_published_at": "2026-02-12T07:00:00+00:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "AI-SCI-002",
-      "name": "Andrew Ng",
-      "priority": "P0",
-      "focus": "AI 应用、机器学习",
-      "original_channel": "@AndrewYNg",
-      "routes": [
-        {
-          "source_id": "industry-x-andrewyng",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-SCI-003",
-      "name": "Yann LeCun",
-      "priority": "P0",
-      "focus": "世界模型、深度学习",
-      "original_channel": "@ylecun",
-      "routes": [
-        {
-          "source_id": "industry-x-ylecun",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-SCI-004",
-      "name": "Fei-Fei Li",
-      "priority": "P0",
-      "focus": "空间智能、计算机视觉",
-      "original_channel": "@drfeifei",
-      "routes": [
-        {
-          "source_id": "industry-x-drfeifei",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-SCI-005",
-      "name": "Jeff Dean",
-      "priority": "P0",
-      "focus": "大模型、AI 基础设施",
-      "original_channel": "@JeffDean",
-      "routes": [
-        {
-          "source_id": "industry-x-jeffdean",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-SCI-006",
-      "name": "Jim Fan",
-      "priority": "P0",
-      "focus": "具身智能、机器人",
-      "original_channel": "@DrJimFan",
-      "routes": [
-        {
-          "source_id": "industry-x-drjimfan",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
-        }
-      ]
-    },
-    {
-      "id": "AI-SCI-007",
-      "name": "Sebastian Raschka",
-      "priority": "P1",
-      "focus": "大模型训练",
-      "original_channel": "@rasbt",
-      "routes": [
-        {
-          "source_id": "industry-x-rasbt",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
-          "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+            },
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "公开个人技术博客",
+          "source_id": "industry-karpathy-rss"
         },
         {
-          "source_id": "industry-raschka-rss",
-          "scope": "Ahead of AI 作者通讯",
-          "relationship": "subject",
+          "channel_id": "UCXUPKJO5MZQN11PqgIvyuvQ",
+          "identity_evidence": "https://www.youtube.com/channel/UCXUPKJO5MZQN11PqgIvyuvQ",
           "last_preflight": {
-            "state": "parsed",
+            "bytes": 55586,
             "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
+              "publisher": "Andrej Karpathy",
+              "source_published_at": "2025-02-27T22:29:56+00:00",
+              "title": "How I use LLMs"
+            },
+            "source_id": "industry-youtube-karpathy",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Andrej Karpathy 官方公开频道视频元数据",
+          "source_id": "industry-youtube-karpathy"
+        }
+      ]
+    },
+    {
+      "focus": "AI 应用、机器学习",
+      "id": "AI-SCI-002",
+      "name": "Andrew Ng",
+      "original_channel": "@AndrewYNg",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-andrewyng"
+        },
+        {
+          "channel_id": "UCcIXc5mJsHVYTZR1maL5l9w",
+          "identity_evidence": "https://www.youtube.com/channel/UCcIXc5mJsHVYTZR1maL5l9w",
+          "last_preflight": {
+            "bytes": 28219,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=vyxYLmHUIj0",
+              "publisher": "DeepLearningAI",
+              "source_published_at": "2026-12-16T09:00:15+00:00",
+              "title": "Adapting Teamwork for AI-Assisted Software Development"
+            },
+            "source_id": "industry-youtube-andrew",
+            "state": "parsed"
+          },
+          "limitation": "关联机构视频，个体发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "DeepLearning.AI 官方公开频道视频元数据",
+          "source_id": "industry-youtube-andrew"
+        }
+      ]
+    },
+    {
+      "focus": "世界模型、深度学习",
+      "id": "AI-SCI-003",
+      "name": "Yann LeCun",
+      "original_channel": "@ylecun",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-ylecun"
+        }
+      ]
+    },
+    {
+      "focus": "空间智能、计算机视觉",
+      "id": "AI-SCI-004",
+      "name": "Fei-Fei Li",
+      "original_channel": "@drfeifei",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-drfeifei"
+        }
+      ]
+    },
+    {
+      "focus": "大模型、AI 基础设施",
+      "id": "AI-SCI-005",
+      "name": "Jeff Dean",
+      "original_channel": "@JeffDean",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-jeffdean"
+        },
+        {
+          "limitation": "关联机构/产品公开动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "Google AI 官方新闻",
+          "source_id": "google-ai-official-rss"
+        }
+      ]
+    },
+    {
+      "focus": "具身智能、机器人",
+      "id": "AI-SCI-006",
+      "name": "Jim Fan",
+      "original_channel": "@DrJimFan",
+      "priority": "P0",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-drjimfan"
+        },
+        {
+          "limitation": "关联机构/产品公开动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "NVIDIA 官方博客",
+          "source_id": "nvidia-blog-rss"
+        }
+      ]
+    },
+    {
+      "focus": "大模型训练",
+      "id": "AI-SCI-007",
+      "name": "Sebastian Raschka",
+      "original_channel": "@rasbt",
+      "priority": "P1",
+      "routes": [
+        {
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
+          "relationship": "original_account",
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-rasbt"
+        },
+        {
+          "last_preflight": {
             "bytes": 2778780,
+            "checked_at": "2026-12-18",
             "items": 20,
             "sample": {
               "canonical_url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
               "source_published_at": "2026-12-12T12:21:28+00:00"
-            }
-          }
+            },
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "Ahead of AI 作者通讯",
+          "source_id": "industry-raschka-rss"
         }
       ]
     },
     {
+      "focus": "神经网络可解释性",
       "id": "AI-SCI-008",
       "name": "Chris Olah",
-      "priority": "P0",
-      "focus": "神经网络可解释性",
       "original_channel": "@ch402",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-ch402",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-ch402"
         }
       ]
     },
     {
+      "focus": "LLM、AI 工具",
       "id": "AI-DEV-001",
       "name": "Simon Willison",
-      "priority": "P0",
-      "focus": "LLM、AI 工具",
       "original_channel": "@simonw",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-simonw",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-simonw"
         },
         {
-          "source_id": "simon-willison-ai-atom",
+          "relationship": "subject",
           "scope": "个人 AI 标签公开订阅",
-          "relationship": "subject"
+          "source_id": "simon-willison-ai-atom"
         }
       ]
     },
     {
+      "focus": "AI Agent、OpenClaw",
       "id": "AI-DEV-002",
       "name": "Peter Steinberger",
-      "priority": "P0",
-      "focus": "AI Agent、OpenClaw",
       "original_channel": "@steipete",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-steipete",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-steipete"
         },
         {
-          "source_id": "industry-steipete2-rss",
-          "scope": "公开个人博客",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 107,
+            "checked_at": "2026-12-18",
             "dated": 107,
+            "items": 107,
             "sample": {
-              "title": "OpenClaw, OpenAI and the future",
               "canonical_url": "https://steipete.me/posts/2026/openclaw/",
+              "publisher": null,
               "source_published_at": "2026-02-15T00:00:00+00:00",
-              "publisher": null
+              "title": "OpenClaw, OpenAI and the future"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "公开个人博客",
+          "source_id": "industry-steipete2-rss"
         }
       ]
     },
     {
+      "focus": "Claude Code",
       "id": "AI-DEV-003",
       "name": "Boris Cherny",
-      "priority": "P0",
-      "focus": "Claude Code",
       "original_channel": "@bcherny",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-bcherny",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-bcherny"
+        },
+        {
+          "limitation": "关联机构/产品公开动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "Claude Code 官方版本记录",
+          "source_id": "industry-anthropic3-rss"
         }
       ]
     },
     {
+      "focus": "LangChain、Agent",
       "id": "AI-DEV-004",
       "name": "Harrison Chase",
-      "priority": "P0",
-      "focus": "LangChain、Agent",
       "original_channel": "@hwchase17",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-hwchase17",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-hwchase17"
         },
         {
-          "source_id": "industry-langchain2-rss",
-          "scope": "LangChain 官方软件版本记录",
-          "relationship": "affiliated_org",
           "last_preflight": {
-            "state": "parsed",
-            "items": 10,
+            "checked_at": "2026-12-18",
             "dated": 10,
+            "items": 10,
             "sample": {
-              "title": "langchain-openai==1.8.11",
               "canonical_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.11",
+              "publisher": "github-actions[bot]",
               "source_published_at": "2026-12-17T23:52:10+00:00",
-              "publisher": "github-actions[bot]"
+              "title": "langchain-openai==1.8.11"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "LangChain 官方软件版本记录",
+          "source_id": "industry-langchain2-rss"
         }
       ]
     },
     {
+      "focus": "AI 工程",
       "id": "AI-DEV-005",
       "name": "swyx",
-      "priority": "P0",
-      "focus": "AI 工程",
       "original_channel": "@swyx",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-swyx",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-swyx"
         },
         {
-          "source_id": "industry-swyx-rss",
-          "scope": "公开个人博客",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 433,
+            "checked_at": "2026-12-18",
             "dated": 433,
+            "items": 433,
             "sample": {
-              "title": "AIE Sydney: Amazing Aussie Tech History",
               "canonical_url": "https://swyx.io/aie-sydney-amazing-aussie-tech-history",
+              "publisher": null,
               "source_published_at": "2026-12-06T19:48:28+00:00",
-              "publisher": null
+              "title": "AIE Sydney: Amazing Aussie Tech History"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "公开个人博客",
+          "source_id": "industry-swyx-rss"
         },
         {
-          "source_id": "latent-space-ai-rss",
-          "scope": "共同创办的 Latent Space 资讯",
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
           "relationship": "affiliated_org",
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "scope": "共同创办的 Latent Space 资讯",
+          "source_id": "latent-space-ai-rss"
         }
       ]
     },
     {
+      "focus": "AI 编程",
       "id": "AI-DEV-006",
       "name": "Amjad Masad",
-      "priority": "P0",
-      "focus": "AI 编程",
       "original_channel": "@amasad",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-amasad",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-amasad"
         }
       ]
     },
     {
+      "focus": "AI 开发工具",
       "id": "AI-DEV-007",
       "name": "Theo Browne",
-      "priority": "P0",
-      "focus": "AI 开发工具",
       "original_channel": "@theo",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-theo",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-theo"
+        },
+        {
+          "channel_id": "UCbRP3c757lWg9M-U7TyEkXA",
+          "identity_evidence": "https://www.youtube.com/channel/UCbRP3c757lWg9M-U7TyEkXA",
+          "last_preflight": {
+            "bytes": 21721,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/shorts/eyyFQYk_mvA",
+              "publisher": "Theo - t3․gg",
+              "source_published_at": "2026-12-18T01:00:31+00:00",
+              "title": "Neon Changed My Criteria for Frontier Models"
+            },
+            "source_id": "industry-youtube-theo",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Theo Browne 官方公开频道视频元数据",
+          "source_id": "industry-youtube-theo"
         }
       ]
     },
     {
+      "focus": "Prompt Engineering",
       "id": "AI-DEV-008",
       "name": "Riley Goodside",
-      "priority": "P0",
-      "focus": "Prompt Engineering",
       "original_channel": "@goodside",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-goodside",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-goodside"
         }
       ]
     },
     {
+      "focus": "AI 开发者生态",
       "id": "AI-DEV-009",
       "name": "Logan Kilpatrick",
-      "priority": "P0",
-      "focus": "AI 开发者生态",
       "original_channel": "@OfficialLoganK",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-officiallogank",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-officiallogank"
+        },
+        {
+          "limitation": "关联机构/产品公开动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "Gemini 官方产品动态",
+          "source_id": "google-gemini-official-rss"
         }
       ]
     },
     {
+      "focus": "AI 创业",
       "id": "AI-BIZ-001",
       "name": "Paul Graham",
-      "priority": "P1",
-      "focus": "AI 创业",
       "original_channel": "@paulg",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-paulg",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-paulg"
         }
       ]
     },
     {
+      "focus": "创业公司",
       "id": "AI-BIZ-002",
       "name": "Garry Tan",
-      "priority": "P1",
-      "focus": "创业公司",
       "original_channel": "@garrytan",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-garrytan",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-garrytan"
+        },
+        {
+          "channel_id": "UCIBgYfDjtWlbJhg--Z4sOgQ",
+          "identity_evidence": "https://www.youtube.com/channel/UCIBgYfDjtWlbJhg--Z4sOgQ",
+          "last_preflight": {
+            "bytes": 26972,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=ZVpVvGWy46Q",
+              "publisher": "Garry Tan",
+              "source_published_at": "2026-01-27T15:30:22+00:00",
+              "title": "Change the Game Before the Game Changes You"
+            },
+            "source_id": "industry-youtube-garry",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Garry Tan 官方公开频道视频元数据",
+          "source_id": "industry-youtube-garry"
         }
       ]
     },
     {
+      "focus": "AI 投资",
       "id": "AI-BIZ-003",
       "name": "Marc Andreessen",
-      "priority": "P1",
-      "focus": "AI 投资",
       "original_channel": "@pmarca",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-pmarca",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-pmarca"
         }
       ]
     },
     {
+      "focus": "AI 商业化",
       "id": "AI-BIZ-004",
       "name": "Reid Hoffman",
-      "priority": "P1",
-      "focus": "AI 商业化",
       "original_channel": "@reidhoffman",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-reidhoffman",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-reidhoffman"
         },
         {
-          "source_id": "industry-reid-rss",
-          "scope": "个人网站文章索引",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 8,
+            "checked_at": "2026-12-18",
             "dated": 8,
+            "items": 8,
             "sample": {
-              "title": "Move fast and make things: the new career mantra",
               "canonical_url": "https://sfstandard.com/opinion/2025/06/15/move-fast-and-make-things/",
+              "publisher": "Reid Hoffman",
               "source_published_at": "2025-06-15T21:21:58+00:00",
-              "publisher": "Reid Hoffman"
+              "title": "Move fast and make things: the new career mantra"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "个人网站文章索引",
+          "source_id": "industry-reid-rss"
+        },
+        {
+          "channel_id": "UCmeNQxKCoV3cULPuPbcj7Ag",
+          "identity_evidence": "https://www.youtube.com/channel/UCmeNQxKCoV3cULPuPbcj7Ag",
+          "last_preflight": {
+            "bytes": 20475,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=mRsv7UqQzX8",
+              "publisher": "Reid Hoffman",
+              "source_published_at": "2026-12-16T15:00:31+00:00",
+              "title": "Can encryption keep up with AI? | Reid Hoffman"
+            },
+            "source_id": "industry-youtube-reid",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Reid Hoffman 官方公开频道视频元数据",
+          "source_id": "industry-youtube-reid"
         }
       ]
     },
     {
+      "focus": "AI 创业投资",
       "id": "AI-BIZ-005",
       "name": "Nat Friedman",
-      "priority": "P1",
-      "focus": "AI 创业投资",
       "original_channel": "@natfriedman",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-natfriedman",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-natfriedman"
         }
       ]
     },
     {
+      "focus": "AI 与未来商业",
       "id": "AI-BIZ-006",
       "name": "Naval Ravikant",
-      "priority": "P1",
-      "focus": "AI 与未来商业",
       "original_channel": "@naval",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-naval",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-naval"
         },
         {
-          "source_id": "industry-naval-rss",
-          "scope": "个人网站公开文章",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 10,
+            "checked_at": "2026-12-18",
             "dated": 10,
+            "items": 10,
             "sample": {
-              "title": "Live in the Future",
               "canonical_url": "https://nav.al/future",
+              "publisher": "Naval",
               "source_published_at": "2026-07-03T00:05:22+00:00",
-              "publisher": "Naval"
+              "title": "Live in the Future"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "个人网站公开文章",
+          "source_id": "industry-naval-rss"
         }
       ]
     },
     {
+      "focus": "AI 创业投资",
       "id": "AI-BIZ-007",
       "name": "Sarah Guo",
-      "priority": "P1",
-      "focus": "AI 创业投资",
       "original_channel": "@saranormous",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-saranormous",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-saranormous"
         }
       ]
     },
     {
+      "focus": "AI 行业新闻",
       "id": "AI-MED-001",
       "name": "Rowan Cheung",
-      "priority": "P1",
-      "focus": "AI 行业新闻",
       "original_channel": "@rowancheung",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-rowancheung",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-rowancheung"
         },
         {
-          "source_id": "industry-rundown-rss",
-          "scope": "创办的 The Rundown AI 通讯",
-          "relationship": "affiliated_org",
           "last_preflight": {
-            "state": "parsed",
-            "items": 50,
+            "checked_at": "2026-12-18",
             "dated": 50,
+            "items": 50,
             "sample": {
-              "title": "Four states sue AI labs over safety risks",
               "canonical_url": "https://www.therundown.ai/articles/four-states-sue-ai-labs-over-safety-risks",
+              "publisher": null,
               "source_published_at": "2026-12-17T11:00:00+00:00",
-              "publisher": null
+              "title": "Four states sue AI labs over safety risks"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "创办的 The Rundown AI 通讯",
+          "source_id": "industry-rundown-rss"
         }
       ]
     },
     {
+      "focus": "全球 AI 资讯",
       "id": "AI-MED-002",
       "name": "The Rundown AI",
-      "priority": "P1",
-      "focus": "全球 AI 资讯",
       "original_channel": "@TheRundownAI",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-therundownai",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-therundownai"
         },
         {
-          "source_id": "industry-rundown-rss",
-          "scope": "官方资讯通讯",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 50,
+            "checked_at": "2026-12-18",
             "dated": 50,
+            "items": 50,
             "sample": {
-              "title": "Four states sue AI labs over safety risks",
               "canonical_url": "https://www.therundown.ai/articles/four-states-sue-ai-labs-over-safety-risks",
+              "publisher": null,
               "source_published_at": "2026-12-17T11:00:00+00:00",
-              "publisher": null
+              "title": "Four states sue AI labs over safety risks"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "官方资讯通讯",
+          "source_id": "industry-rundown-rss"
         }
       ]
     },
     {
+      "focus": "AI 产品动态",
       "id": "AI-MED-003",
       "name": "Ben's Bites",
-      "priority": "P1",
-      "focus": "AI 产品动态",
       "original_channel": "@bensbites",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-bensbites",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-bensbites"
         },
         {
-          "source_id": "industry-bensbites-rss",
-          "scope": "公开 AI 通讯",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "Computers and feet",
               "canonical_url": "https://www.bensbites.com/p/computers-and-feet",
+              "publisher": "Ben Tossell",
               "source_published_at": "2026-12-15T14:19:43+00:00",
-              "publisher": "Ben Tossell"
+              "title": "Computers and feet"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "公开 AI 通讯",
+          "source_id": "industry-bensbites-rss"
         }
       ]
     },
     {
+      "focus": "AI 商业应用",
       "id": "AI-MED-004",
       "name": "Ethan Mollick",
-      "priority": "P1",
-      "focus": "AI 商业应用",
       "original_channel": "@emollick",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-emollick",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-emollick"
         },
         {
-          "source_id": "substack-one-useful-thing",
+          "relationship": "subject",
           "scope": "本人 One Useful Thing 文章",
-          "relationship": "subject"
+          "source_id": "substack-one-useful-thing"
         }
       ]
     },
     {
+      "focus": "AI 深度访谈",
       "id": "AI-MED-005",
       "name": "Lex Fridman",
-      "priority": "P1",
-      "focus": "AI 深度访谈",
       "original_channel": "@lexfridman",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-lexfridman",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-lexfridman"
         },
         {
-          "source_id": "industry-lex-rss",
-          "scope": "访谈节目 RSS",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "checked_at": "2026-12-18",
             "bytes": 2106549,
+            "checked_at": "2026-12-18",
             "items": 506,
             "sample": {
               "canonical_url": "https://lexfridman.com/daniel-kokotajlo/",
               "source_published_at": "2026-12-01T22:43:29+00:00"
-            }
-          }
+            },
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "访谈节目 RSS",
+          "source_id": "industry-lex-rss"
+        },
+        {
+          "channel_id": "UCSHZKyawb77ixDdsGog4iWA",
+          "identity_evidence": "https://www.youtube.com/channel/UCSHZKyawb77ixDdsGog4iWA",
+          "last_preflight": {
+            "bytes": 63016,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=69lmLakvDdE",
+              "publisher": "Lex Fridman",
+              "source_published_at": "2026-12-01T20:53:53+00:00",
+              "title": "Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506"
+            },
+            "source_id": "industry-youtube-lex",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Lex Fridman 官方公开频道视频元数据",
+          "source_id": "industry-youtube-lex"
         }
       ]
     },
     {
+      "focus": "AI 产业及技术访谈",
       "id": "AI-MED-006",
       "name": "Dwarkesh Patel",
-      "priority": "P1",
-      "focus": "AI 产业及技术访谈",
       "original_channel": "@dwarkesh_sp",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-dwarkesh_sp",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-dwarkesh_sp"
         },
         {
-          "source_id": "industry-dwarkesh-rss",
-          "scope": "本人访谈通讯",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "checked_at": "2026-12-18",
             "bytes": 1535895,
+            "checked_at": "2026-12-18",
             "items": 20,
             "sample": {
               "canonical_url": "https://www.dwarkesh.com/p/no-internal-external-gap",
               "source_published_at": "2026-12-02T19:23:03+00:00"
-            }
-          }
+            },
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "本人访谈通讯",
+          "source_id": "industry-dwarkesh-rss"
+        },
+        {
+          "channel_id": "UCXl4i9dYBrFOabk0xGmbkRA",
+          "identity_evidence": "https://www.youtube.com/channel/UCXl4i9dYBrFOabk0xGmbkRA",
+          "last_preflight": {
+            "bytes": 17214,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/shorts/CLvemZ1GMH8",
+              "publisher": "Dwarkesh Patel",
+              "source_published_at": "2026-12-17T01:03:16+00:00",
+              "title": "How One AI Lab Could Outpower Every Nation"
+            },
+            "source_id": "industry-youtube-dwarkesh",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Dwarkesh Patel 官方公开频道视频元数据",
+          "source_id": "industry-youtube-dwarkesh"
         }
       ]
     },
     {
+      "focus": "AI 论文及研究",
       "id": "AI-MED-007",
       "name": "AK",
-      "priority": "P1",
-      "focus": "AI 论文及研究",
       "original_channel": "@_akhaliq",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-_akhaliq",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-_akhaliq"
         },
         {
-          "source_id": "industry-ak-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "akhaliq/Ideogram-4.6-dev-TurboTime",
               "canonical_url": "https://huggingface.co/akhaliq/Ideogram-4.6-dev-TurboTime",
+              "publisher": null,
               "source_published_at": "2026-12-09T19:45:55+00:00",
-              "publisher": null
+              "title": "akhaliq/Ideogram-4.6-dev-TurboTime"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-ak-hub"
         }
       ]
     },
     {
+      "focus": "AI 技术新闻",
       "id": "AI-MED-008",
       "name": "Wes Roth",
-      "priority": "P1",
-      "focus": "AI 技术新闻",
       "original_channel": "@WesRoth",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-wesroth",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-wesroth"
+        },
+        {
+          "channel_id": "UCqcbQf6yw5KzRoDDcZ_wBSw",
+          "identity_evidence": "https://www.youtube.com/channel/UCqcbQf6yw5KzRoDDcZ_wBSw",
+          "last_preflight": {
+            "bytes": 41174,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=gZdKl3qxFuo",
+              "publisher": "Wes Roth",
+              "source_published_at": "2026-12-17T07:52:46+00:00",
+              "title": "Google's Gemini Titanium is WILD..."
+            },
+            "source_id": "industry-youtube-wes",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Wes Roth 官方公开频道视频元数据",
+          "source_id": "industry-youtube-wes"
         }
       ]
     },
     {
+      "focus": "AI 工具测评",
       "id": "AI-MED-009",
       "name": "Matthew Berman",
-      "priority": "P1",
-      "focus": "AI 工具测评",
       "original_channel": "@MatthewBerman",
+      "priority": "P1",
       "routes": [
         {
-          "source_id": "industry-x-matthewberman",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-matthewberman"
+        },
+        {
+          "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+          "identity_evidence": "https://www.youtube.com/channel/UCawZsQWqfGSbCI5yjkdVkTA",
+          "last_preflight": {
+            "bytes": 26538,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=b4uvP8CrK6o",
+              "publisher": "Matthew Berman",
+              "source_published_at": "2026-12-18T08:56:11+00:00",
+              "title": "Vibe Coding Is Now the Most Entertaining Thing on Twitch"
+            },
+            "source_id": "industry-youtube-matthew",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Matthew Berman 官方公开频道视频元数据",
+          "source_id": "industry-youtube-matthew"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-001",
       "name": "OpenAI",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@OpenAI",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "x-openai-recent-api",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "x-openai-recent-api"
         },
         {
-          "source_id": "openai-official-rss",
+          "relationship": "subject",
           "scope": "官方新闻",
-          "relationship": "subject"
+          "source_id": "openai-official-rss"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-002",
       "name": "Anthropic",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@AnthropicAI",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-anthropicai",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-anthropicai"
         },
         {
-          "source_id": "industry-anthropic3-rss",
-          "scope": "Claude Code 官方版本记录",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 10,
+            "checked_at": "2026-12-18",
             "dated": 10,
+            "items": 10,
             "sample": {
-              "title": "v2.1.352",
               "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+              "publisher": "claude-code-publisher[bot]",
               "source_published_at": "2026-12-17T18:35:15+00:00",
-              "publisher": "claude-code-publisher[bot]"
+              "title": "v2.1.352"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "Claude Code 官方版本记录",
+          "source_id": "industry-anthropic3-rss"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-003",
       "name": "Google DeepMind",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@GoogleDeepMind",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-googledeepmind",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-googledeepmind"
         },
         {
-          "source_id": "industry-deepmind-rss",
-          "scope": "官方新闻",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 100,
+            "checked_at": "2026-12-18",
             "dated": 100,
+            "items": 100,
             "sample": {
-              "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
               "canonical_url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+              "publisher": null,
               "source_published_at": "2026-12-16T20:03:38+00:00",
-              "publisher": null
+              "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "官方新闻",
+          "source_id": "industry-deepmind-rss"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-004",
       "name": "Google AI",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@GoogleAI",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-googleai",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-googleai"
         },
         {
-          "source_id": "google-ai-official-rss",
+          "relationship": "subject",
           "scope": "官方 AI 新闻",
-          "relationship": "subject"
+          "source_id": "google-ai-official-rss"
         },
         {
-          "source_id": "google-gemini-official-rss",
+          "relationship": "subject",
           "scope": "Gemini 官方产品动态",
-          "relationship": "subject"
+          "source_id": "google-gemini-official-rss"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-005",
       "name": "xAI",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@xAI",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-xai",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-xai"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-006",
       "name": "Meta AI",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@AIatMeta",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-aiatmeta",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-aiatmeta"
         },
         {
-          "source_id": "meta-ai-official-rss",
+          "relationship": "subject",
           "scope": "Meta AI 官方新闻",
-          "relationship": "subject"
+          "source_id": "meta-ai-official-rss"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-007",
       "name": "Microsoft AI",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@MicrosoftAI",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-microsoftai",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-microsoftai"
         },
         {
-          "source_id": "industry-microsoft3-rss",
-          "scope": "微软研究院技术动态",
-          "relationship": "affiliated_org",
           "last_preflight": {
-            "state": "parsed",
-            "items": 10,
+            "checked_at": "2026-12-18",
             "dated": 10,
+            "items": 10,
             "sample": {
-              "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
               "canonical_url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+              "publisher": "Mark Russinovich",
               "source_published_at": "2026-12-14T17:01:03+00:00",
-              "publisher": "Mark Russinovich"
+              "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "微软研究院技术动态",
+          "source_id": "industry-microsoft3-rss"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-008",
       "name": "NVIDIA",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@nvidia",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-nvidia",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-nvidia"
         },
         {
-          "source_id": "nvidia-blog-rss",
+          "relationship": "subject",
           "scope": "NVIDIA 官方博客",
-          "relationship": "subject"
+          "source_id": "nvidia-blog-rss"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-009",
       "name": "Hugging Face",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@huggingface",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-huggingface",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-huggingface"
+        },
+        {
+          "last_preflight": {
+            "bytes": 279617,
+            "checked_at": "2026-12-18",
+            "dated": 944,
+            "items": 944,
+            "sample": {
+              "canonical_url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+              "source_published_at": "2026-12-18T05:00:13+00:00",
+              "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters"
+            },
+            "source_id": "industry-hf-blog-rss",
+            "state": "parsed"
+          },
+          "limitation": "含社区内容，不代表 HF 官方观点",
+          "relationship": "platform_scope",
+          "scope": "平台公开博客（含社区作者）",
+          "source_id": "industry-hf-blog-rss"
+        },
+        {
+          "channel_id": "UCHlNU7kIZhRgSbhHvFoy72w",
+          "identity_evidence": "https://www.youtube.com/channel/UCHlNU7kIZhRgSbhHvFoy72w",
+          "last_preflight": {
+            "bytes": 30607,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/shorts/eLFdS1IlZws",
+              "publisher": "Hugging Face",
+              "source_published_at": "2026-12-17T11:58:42+00:00",
+              "title": "Diffusers.js: diffusion models in JavaScript, on WebGPU"
+            },
+            "source_id": "industry-youtube-hf",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Hugging Face 官方公开频道视频元数据",
+          "source_id": "industry-youtube-hf"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-010",
       "name": "Mistral AI",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@MistralAI",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-mistralai",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-mistralai"
         },
         {
-          "source_id": "industry-mistral2-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
               "canonical_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+              "publisher": null,
               "source_published_at": "2026-12-16T13:29:19+00:00",
-              "publisher": null
+              "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-mistral2-hub"
+        },
+        {
+          "last_preflight": {
+            "bytes": 30091,
+            "checked_at": "2026-12-18",
+            "dated": 100,
+            "items": 100,
+            "sample": {
+              "canonical_url": "https://mistral.ai/news/mistral-5/",
+              "source_published_at": "2026-12-17T12:00:06+00:00",
+              "title": "Mistral 5. Nano and Flash"
+            },
+            "source_id": "industry-mistral-news-rss",
+            "state": "parsed"
+          },
+          "limitation": "官方新闻范围",
+          "relationship": "subject",
+          "scope": "官方新闻与产品发布",
+          "source_id": "industry-mistral-news-rss"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-011",
       "name": "Perplexity",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@perplexity_ai",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-perplexity_ai",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-perplexity_ai"
+        },
+        {
+          "channel_id": "UCYqxnCFtaC4-iC_bwt2bRLg",
+          "identity_evidence": "https://www.youtube.com/channel/UCYqxnCFtaC4-iC_bwt2bRLg",
+          "last_preflight": {
+            "bytes": 29245,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=fzC8oLRmit4",
+              "publisher": "Perplexity",
+              "source_published_at": "2026-12-17T18:44:13+00:00",
+              "title": "Perplexity for Engineering"
+            },
+            "source_id": "industry-youtube-perplexity",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "subject",
+          "scope": "Perplexity 官方公开频道视频元数据",
+          "source_id": "industry-youtube-perplexity"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-012",
       "name": "Stability AI",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@StabilityAI",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-stabilityai",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-stabilityai"
         },
         {
-          "source_id": "industry-stability2-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "stabilityai/sdxl-turbo_m1.0_npu",
               "canonical_url": "https://huggingface.co/stabilityai/sdxl-turbo_m1.0_npu",
+              "publisher": null,
               "source_published_at": "2026-11-09T12:06:39+00:00",
-              "publisher": null
+              "title": "stabilityai/sdxl-turbo_m1.0_npu"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-stability2-hub"
+        },
+        {
+          "last_preflight": {
+            "bytes": 232681,
+            "checked_at": "2026-12-18",
+            "dated": 20,
+            "items": 20,
+            "sample": {
+              "canonical_url": "https://stability.ai/news-updates/introducing-stable-audio-signature-models",
+              "source_published_at": "2026-12-17T06:23:58+00:00",
+              "title": "Make an audio model yours: Introducing Signature Models"
+            },
+            "source_id": "industry-stability-news-rss",
+            "state": "parsed"
+          },
+          "limitation": "官方新闻范围",
+          "relationship": "subject",
+          "scope": "官方新闻与产品发布",
+          "source_id": "industry-stability-news-rss"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-013",
       "name": "Runway",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@runwayml",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-runwayml",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-runwayml"
         },
         {
-          "source_id": "industry-runway2-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 10,
+            "checked_at": "2026-12-18",
             "dated": 10,
+            "items": 10,
             "sample": {
-              "title": "runwayml/praxis-1-so101-nvfp4",
               "canonical_url": "https://huggingface.co/runwayml/praxis-1-so101-nvfp4",
+              "publisher": null,
               "source_published_at": "2026-11-12T17:50:34+00:00",
-              "publisher": null
+              "title": "runwayml/praxis-1-so101-nvfp4"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-runway2-hub"
         }
       ]
     },
     {
+      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "id": "AI-ORG-014",
       "name": "ElevenLabs",
-      "priority": "P0",
-      "focus": "官方产品发布、技术更新、模型迭代与企业战略",
       "original_channel": "@elevenlabsio",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-x-elevenlabsio",
-          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用",
           "relationship": "original_account",
-          "pending_reason": "候选账号未完成独立身份及官方 API 读取授权验证，当前停用"
+          "scope": "指定 X 账号原帖（需官方读取授权）",
+          "source_id": "industry-x-elevenlabsio"
         },
         {
-          "source_id": "industry-elevenlabs-rss",
-          "scope": "官方博客",
-          "relationship": "subject",
           "last_preflight": {
-            "state": "parsed",
-            "items": 50,
+            "checked_at": "2026-12-18",
             "dated": 50,
+            "items": 50,
             "sample": {
-              "title": "Introducing Eleven Lipsync, our first lip sync model",
               "canonical_url": "https://elevenlabs.io/blog/eleven-lipsync",
+              "publisher": "Eric Michaelis",
               "source_published_at": "2026-12-17T17:00:00+00:00",
-              "publisher": "Eric Michaelis"
+              "title": "Introducing Eleven Lipsync, our first lip sync model"
             },
-            "checked_at": "2026-12-18"
-          }
+            "state": "parsed"
+          },
+          "relationship": "subject",
+          "scope": "官方博客",
+          "source_id": "industry-elevenlabs-rss"
         }
       ]
     },
     {
+      "affiliation": "零一万物",
+      "focus": "零一万物、AI 创业与模型产品动态",
       "id": "CN-AI-001",
       "name": "李开复",
-      "priority": "P0",
-      "focus": "零一万物、AI 创业与模型产品动态",
       "original_channel": "企业官网、微信公众号、微博、知乎及行业媒体",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-yi-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "affiliated_org",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "01-ai/Yi-Coder-9B-Chat",
               "canonical_url": "https://huggingface.co/01-ai/Yi-Coder-9B-Chat",
+              "publisher": null,
               "source_published_at": "2024-08-21T02:11:52+00:00",
-              "publisher": null
+              "title": "01-ai/Yi-Coder-9B-Chat"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-yi-hub"
         }
-      ],
-      "affiliation": "零一万物"
+      ]
     },
     {
+      "affiliation": "百川智能",
+      "focus": "百川智能、模型与产品动态",
       "id": "CN-AI-002",
       "name": "王小川",
-      "priority": "P0",
-      "focus": "百川智能、模型与产品动态",
       "original_channel": "企业官网、微信公众号、微博、知乎及行业媒体",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-baichuan-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "affiliated_org",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "baichuan-inc/Baichuan-M3-235B-Q4_K_M-GGUF",
               "canonical_url": "https://huggingface.co/baichuan-inc/Baichuan-M3-235B-Q4_K_M-GGUF",
+              "publisher": null,
               "source_published_at": "2026-02-06T11:44:20+00:00",
-              "publisher": null
+              "title": "baichuan-inc/Baichuan-M3-235B-Q4_K_M-GGUF"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-baichuan-hub"
         }
-      ],
-      "affiliation": "百川智能"
+      ]
     },
     {
+      "affiliation": "月之暗面",
+      "focus": "月之暗面、模型与产品动态",
       "id": "CN-AI-003",
       "name": "杨植麟",
-      "priority": "P0",
-      "focus": "月之暗面、模型与产品动态",
       "original_channel": "企业官网、微信公众号、微博、知乎及行业媒体",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-kimi2-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "affiliated_org",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "moonshotai/Kimi-K3.1-Pro",
               "canonical_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+              "publisher": null,
               "source_published_at": "2026-11-02T04:13:51+00:00",
-              "publisher": null
+              "title": "moonshotai/Kimi-K3.1-Pro"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-kimi2-hub"
         }
-      ],
-      "affiliation": "月之暗面"
+      ]
     },
     {
+      "affiliation": "DeepSeek",
+      "focus": "DeepSeek、模型开放与产品动态",
       "id": "CN-AI-004",
       "name": "梁文锋",
-      "priority": "P0",
-      "focus": "DeepSeek、模型开放与产品动态",
       "original_channel": "企业官网、微信公众号、微博、知乎及行业媒体",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-deepseek_models-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "affiliated_org",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
               "canonical_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+              "publisher": null,
               "source_published_at": "2026-12-12T15:40:56+00:00",
-              "publisher": null
+              "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-deepseek_models-hub"
         }
-      ],
-      "affiliation": "DeepSeek"
+      ]
     },
     {
+      "affiliation": "地平线机器人",
+      "focus": "地平线机器人、端侧 AI 与产品动态",
       "id": "CN-AI-005",
       "name": "余凯",
-      "priority": "P0",
-      "focus": "地平线机器人、端侧 AI 与产品动态",
       "original_channel": "企业官网、微信公众号、微博、知乎及行业媒体",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-horizon-hub",
-          "scope": "地平线机器人 Hugging Face 公开模型列表",
-          "relationship": "affiliated_org",
-          "limitation": "仅覆盖指定机构模型发布，不含余凯本人发文",
           "last_preflight": {
-            "state": "parsed",
             "checked_at": "2026-12-18",
-            "items": 20
-          }
+            "items": 20,
+            "state": "parsed"
+          },
+          "limitation": "仅覆盖指定机构模型发布，不含余凯本人发文",
+          "relationship": "affiliated_org",
+          "scope": "地平线机器人 Hugging Face 公开模型列表",
+          "source_id": "industry-horizon-hub"
         }
-      ],
-      "affiliation": "地平线机器人"
+      ]
     },
     {
+      "affiliation": "百度 AI",
+      "focus": "百度 AI、模型与应用动态",
       "id": "CN-AI-006",
       "name": "王海峰",
-      "priority": "P0",
-      "focus": "百度 AI、模型与应用动态",
       "original_channel": "企业官网、微信公众号、微博、知乎及行业媒体",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-baidu-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "affiliated_org",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "baidu/Unlimited-SVG",
               "canonical_url": "https://huggingface.co/baidu/Unlimited-SVG",
+              "publisher": null,
               "source_published_at": "2026-11-25T03:40:42+00:00",
-              "publisher": null
+              "title": "baidu/Unlimited-SVG"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-baidu-hub"
         }
-      ],
-      "affiliation": "百度 AI"
+      ]
     },
     {
+      "affiliation": "阿里云",
+      "focus": "阿里云、模型与 AI 应用动态",
       "id": "CN-AI-007",
       "name": "周靖人",
-      "priority": "P0",
-      "focus": "阿里云、模型与 AI 应用动态",
       "original_channel": "企业官网、微信公众号、微博、知乎及行业媒体",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "hugging-face-qwen-public",
-          "scope": "阿里云 Qwen 模型发布",
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
           "relationship": "affiliated_org",
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "scope": "阿里云 Qwen 模型发布",
+          "source_id": "hugging-face-qwen-public"
+        },
+        {
+          "last_preflight": {
+            "bytes": 24952,
+            "checked_at": "2026-12-18",
+            "dated": 30,
+            "items": 30,
+            "sample": {
+              "canonical_url": "https://qwen.ai/blog?id=qwen-svg",
+              "source_published_at": "2026-12-09T16:00:00+00:00",
+              "title": "Qwen-SVG：以纯代码表示统一生成视觉、语言与音频"
+            },
+            "source_id": "industry-qwen-research-zh-rss",
+            "state": "parsed"
+          },
+          "limitation": "关联机构发布，个人发文另行核验",
+          "relationship": "affiliated_org",
+          "scope": "阿里云 Qwen 官方研究与产品文章",
+          "source_id": "industry-qwen-research-zh-rss"
         }
-      ],
-      "affiliation": "阿里云"
+      ]
     },
     {
+      "affiliation": "智谱 AI",
+      "focus": "智谱 AI、模型与技术动态",
       "id": "CN-AI-008",
       "name": "唐杰",
-      "priority": "P0",
-      "focus": "智谱 AI、模型与技术动态",
       "original_channel": "企业官网、微信公众号、微博、知乎及行业媒体",
+      "priority": "P0",
       "routes": [
         {
-          "source_id": "industry-glm2-hub",
-          "scope": "指定账号公开模型列表（仅模型元数据）",
-          "relationship": "affiliated_org",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "zai-org/GLM-5.3-Flash-BF16",
               "canonical_url": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
+              "publisher": null,
               "source_published_at": "2026-08-25T06:45:05+00:00",
-              "publisher": null
+              "title": "zai-org/GLM-5.3-Flash-BF16"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖"
+          "limitation": "关联机构渠道只覆盖所列机构动态；个人发文未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "指定账号公开模型列表（仅模型元数据）",
+          "source_id": "industry-glm2-hub"
         }
-      ],
-      "affiliation": "智谱 AI"
+      ]
     },
     {
+      "focus": "AI 开源项目、热门仓库",
       "id": "AI-PLT-001",
       "name": "GitHub",
-      "priority": "P2",
-      "focus": "AI 开源项目、热门仓库",
       "original_channel": "开放仓库与趋势入口",
+      "priority": "P2",
       "routes": [
         {
-          "source_id": "github-openai-codex-releases",
-          "scope": "OpenAI Codex 官方版本（单仓库）",
+          "limitation": "只覆盖所列入口，不代表平台全量内容",
           "relationship": "platform_scope",
-          "limitation": "只覆盖所列入口，不代表平台全量内容"
+          "scope": "OpenAI Codex 官方版本（单仓库）",
+          "source_id": "github-openai-codex-releases"
         }
       ]
     },
     {
+      "focus": "新模型、数据集",
       "id": "AI-PLT-002",
       "name": "Hugging Face",
-      "priority": "P2",
-      "focus": "新模型、数据集",
       "original_channel": "模型与数据集目录",
+      "priority": "P2",
       "routes": [
         {
-          "source_id": "industry-hfmodels-hub",
-          "scope": "平台新公开模型目录",
-          "relationship": "platform_scope",
           "last_preflight": {
-            "state": "parsed",
-            "items": 20,
+            "checked_at": "2026-12-18",
             "dated": 20,
+            "items": 20,
             "sample": {
-              "title": "chervovnik/task-s21-cyl-black-box",
               "canonical_url": "https://huggingface.co/chervovnik/task-s21-cyl-black-box",
+              "publisher": null,
               "source_published_at": "2026-12-18T08:55:24+00:00",
-              "publisher": null
+              "title": "chervovnik/task-s21-cyl-black-box"
             },
-            "checked_at": "2026-12-18"
+            "state": "parsed"
           },
-          "limitation": "只覆盖所列入口，不代表平台全量内容"
+          "limitation": "只覆盖所列入口，不代表平台全量内容",
+          "relationship": "platform_scope",
+          "scope": "平台新公开模型目录",
+          "source_id": "industry-hfmodels-hub"
+        },
+        {
+          "last_preflight": {
+            "bytes": 279617,
+            "checked_at": "2026-12-18",
+            "dated": 944,
+            "items": 944,
+            "sample": {
+              "canonical_url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+              "source_published_at": "2026-12-18T05:00:13+00:00",
+              "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters"
+            },
+            "source_id": "industry-hf-blog-rss",
+            "state": "parsed"
+          },
+          "limitation": "含社区内容，不代表 HF 官方观点",
+          "relationship": "platform_scope",
+          "scope": "平台公开博客（含社区作者）",
+          "source_id": "industry-hf-blog-rss"
         }
       ]
     },
     {
+      "focus": "AI 社区讨论、用户需求",
       "id": "AI-PLT-003",
       "name": "Reddit",
-      "priority": "P2",
-      "focus": "AI 社区讨论、用户需求",
       "original_channel": "社区与讨论区",
-      "routes": [],
-      "pending_reason": "尚未验证能读取指定人物/机构或平台的公开入口"
+      "pending_reason": "尚未验证能读取指定人物/机构或平台的公开入口",
+      "priority": "P2",
+      "routes": []
     },
     {
+      "focus": "AI 技术及创业动态",
       "id": "AI-PLT-004",
       "name": "Hacker News",
-      "priority": "P2",
-      "focus": "AI 技术及创业动态",
       "original_channel": "技术与创业社区",
+      "priority": "P2",
       "routes": [
         {
-          "source_id": "industry-hn-ai-search",
-          "scope": "AI 关键词最新讨论，每次至多20条",
-          "relationship": "platform_scope",
-          "limitation": "只覆盖该关键词召回的 HN 讨论",
           "last_preflight": {
-            "state": "parsed",
             "checked_at": "2026-12-18",
-            "items": 20
-          }
+            "items": 20,
+            "state": "parsed"
+          },
+          "limitation": "只覆盖该关键词召回的 HN 讨论",
+          "relationship": "platform_scope",
+          "scope": "AI 关键词最新讨论，每次至多20条",
+          "source_id": "industry-hn-ai-search"
         }
       ]
     },
     {
+      "focus": "AI 学术论文",
       "id": "AI-PLT-005",
       "name": "arXiv",
-      "priority": "P2",
-      "focus": "AI 学术论文",
       "original_channel": "论文预印本入口",
+      "priority": "P2",
       "routes": [
         {
-          "source_id": "arxiv-ai-rss",
-          "scope": "cs.AI 学科论文",
+          "limitation": "只覆盖所列入口，不代表平台全量内容",
           "relationship": "platform_scope",
-          "limitation": "只覆盖所列入口，不代表平台全量内容"
+          "scope": "cs.AI 学科论文",
+          "source_id": "arxiv-ai-rss"
         }
       ]
     },
     {
+      "focus": "AI 新产品发布",
       "id": "AI-PLT-006",
       "name": "Product Hunt",
-      "priority": "P2",
-      "focus": "AI 新产品发布",
       "original_channel": "产品发布目录",
+      "priority": "P2",
       "routes": [
         {
-          "source_id": "product-hunt-public-atom",
-          "scope": "公开产品目录",
+          "limitation": "只覆盖所列入口，不代表平台全量内容",
           "relationship": "platform_scope",
-          "limitation": "只覆盖所列入口，不代表平台全量内容"
+          "scope": "公开产品目录",
+          "source_id": "product-hunt-public-atom"
         }
       ]
     },
     {
+      "focus": "AI 产品演示及技术解读",
       "id": "AI-PLT-007",
       "name": "YouTube",
-      "priority": "P2",
-      "focus": "AI 产品演示及技术解读",
       "original_channel": "视频与频道",
+      "priority": "P2",
       "routes": [
         {
-          "source_id": "youtube-openai-atom",
-          "scope": "OpenAI 官方视频（单频道）",
+          "limitation": "只覆盖所列入口，不代表平台全量内容",
           "relationship": "platform_scope",
-          "limitation": "只覆盖所列入口，不代表平台全量内容"
+          "scope": "OpenAI 官方视频（单频道）",
+          "source_id": "youtube-openai-atom"
+        },
+        {
+          "channel_id": "UCbRP3c757lWg9M-U7TyEkXA",
+          "identity_evidence": "https://www.youtube.com/channel/UCbRP3c757lWg9M-U7TyEkXA",
+          "last_preflight": {
+            "bytes": 21721,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/shorts/eyyFQYk_mvA",
+              "publisher": "Theo - t3․gg",
+              "source_published_at": "2026-12-18T01:00:31+00:00",
+              "title": "Neon Changed My Criteria for Frontier Models"
+            },
+            "source_id": "industry-youtube-theo",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Theo Browne 官方公开频道视频元数据",
+          "source_id": "industry-youtube-theo"
+        },
+        {
+          "channel_id": "UCqcbQf6yw5KzRoDDcZ_wBSw",
+          "identity_evidence": "https://www.youtube.com/channel/UCqcbQf6yw5KzRoDDcZ_wBSw",
+          "last_preflight": {
+            "bytes": 41174,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=gZdKl3qxFuo",
+              "publisher": "Wes Roth",
+              "source_published_at": "2026-12-17T07:52:46+00:00",
+              "title": "Google's Gemini Titanium is WILD..."
+            },
+            "source_id": "industry-youtube-wes",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Wes Roth 官方公开频道视频元数据",
+          "source_id": "industry-youtube-wes"
+        },
+        {
+          "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+          "identity_evidence": "https://www.youtube.com/channel/UCawZsQWqfGSbCI5yjkdVkTA",
+          "last_preflight": {
+            "bytes": 26538,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=b4uvP8CrK6o",
+              "publisher": "Matthew Berman",
+              "source_published_at": "2026-12-18T08:56:11+00:00",
+              "title": "Vibe Coding Is Now the Most Entertaining Thing on Twitch"
+            },
+            "source_id": "industry-youtube-matthew",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Matthew Berman 官方公开频道视频元数据",
+          "source_id": "industry-youtube-matthew"
+        },
+        {
+          "channel_id": "UCcIXc5mJsHVYTZR1maL5l9w",
+          "identity_evidence": "https://www.youtube.com/channel/UCcIXc5mJsHVYTZR1maL5l9w",
+          "last_preflight": {
+            "bytes": 28219,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=vyxYLmHUIj0",
+              "publisher": "DeepLearningAI",
+              "source_published_at": "2026-12-16T09:00:15+00:00",
+              "title": "Adapting Teamwork for AI-Assisted Software Development"
+            },
+            "source_id": "industry-youtube-andrew",
+            "state": "parsed"
+          },
+          "limitation": "关联机构视频，个体发文未覆盖",
+          "relationship": "platform_scope",
+          "scope": "DeepLearning.AI 官方公开频道视频元数据",
+          "source_id": "industry-youtube-andrew"
+        },
+        {
+          "channel_id": "UCXUPKJO5MZQN11PqgIvyuvQ",
+          "identity_evidence": "https://www.youtube.com/channel/UCXUPKJO5MZQN11PqgIvyuvQ",
+          "last_preflight": {
+            "bytes": 55586,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=EWvNQjAaOHw",
+              "publisher": "Andrej Karpathy",
+              "source_published_at": "2025-02-27T22:29:56+00:00",
+              "title": "How I use LLMs"
+            },
+            "source_id": "industry-youtube-karpathy",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Andrej Karpathy 官方公开频道视频元数据",
+          "source_id": "industry-youtube-karpathy"
+        },
+        {
+          "channel_id": "UCYqxnCFtaC4-iC_bwt2bRLg",
+          "identity_evidence": "https://www.youtube.com/channel/UCYqxnCFtaC4-iC_bwt2bRLg",
+          "last_preflight": {
+            "bytes": 29245,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=fzC8oLRmit4",
+              "publisher": "Perplexity",
+              "source_published_at": "2026-12-17T18:44:13+00:00",
+              "title": "Perplexity for Engineering"
+            },
+            "source_id": "industry-youtube-perplexity",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Perplexity 官方公开频道视频元数据",
+          "source_id": "industry-youtube-perplexity"
+        },
+        {
+          "channel_id": "UCIBgYfDjtWlbJhg--Z4sOgQ",
+          "identity_evidence": "https://www.youtube.com/channel/UCIBgYfDjtWlbJhg--Z4sOgQ",
+          "last_preflight": {
+            "bytes": 26972,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=ZVpVvGWy46Q",
+              "publisher": "Garry Tan",
+              "source_published_at": "2026-01-27T15:30:22+00:00",
+              "title": "Change the Game Before the Game Changes You"
+            },
+            "source_id": "industry-youtube-garry",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Garry Tan 官方公开频道视频元数据",
+          "source_id": "industry-youtube-garry"
+        },
+        {
+          "channel_id": "UCmeNQxKCoV3cULPuPbcj7Ag",
+          "identity_evidence": "https://www.youtube.com/channel/UCmeNQxKCoV3cULPuPbcj7Ag",
+          "last_preflight": {
+            "bytes": 20475,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=mRsv7UqQzX8",
+              "publisher": "Reid Hoffman",
+              "source_published_at": "2026-12-16T15:00:31+00:00",
+              "title": "Can encryption keep up with AI? | Reid Hoffman"
+            },
+            "source_id": "industry-youtube-reid",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Reid Hoffman 官方公开频道视频元数据",
+          "source_id": "industry-youtube-reid"
+        },
+        {
+          "channel_id": "UCSHZKyawb77ixDdsGog4iWA",
+          "identity_evidence": "https://www.youtube.com/channel/UCSHZKyawb77ixDdsGog4iWA",
+          "last_preflight": {
+            "bytes": 63016,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=69lmLakvDdE",
+              "publisher": "Lex Fridman",
+              "source_published_at": "2026-12-01T20:53:53+00:00",
+              "title": "Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506"
+            },
+            "source_id": "industry-youtube-lex",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Lex Fridman 官方公开频道视频元数据",
+          "source_id": "industry-youtube-lex"
+        },
+        {
+          "channel_id": "UCXl4i9dYBrFOabk0xGmbkRA",
+          "identity_evidence": "https://www.youtube.com/channel/UCXl4i9dYBrFOabk0xGmbkRA",
+          "last_preflight": {
+            "bytes": 17214,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/shorts/CLvemZ1GMH8",
+              "publisher": "Dwarkesh Patel",
+              "source_published_at": "2026-12-17T01:03:16+00:00",
+              "title": "How One AI Lab Could Outpower Every Nation"
+            },
+            "source_id": "industry-youtube-dwarkesh",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Dwarkesh Patel 官方公开频道视频元数据",
+          "source_id": "industry-youtube-dwarkesh"
+        },
+        {
+          "channel_id": "UCHlNU7kIZhRgSbhHvFoy72w",
+          "identity_evidence": "https://www.youtube.com/channel/UCHlNU7kIZhRgSbhHvFoy72w",
+          "last_preflight": {
+            "bytes": 30607,
+            "checked_at": "2026-12-18",
+            "dated": 15,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/shorts/eLFdS1IlZws",
+              "publisher": "Hugging Face",
+              "source_published_at": "2026-12-17T11:58:42+00:00",
+              "title": "Diffusers.js: diffusion models in JavaScript, on WebGPU"
+            },
+            "source_id": "industry-youtube-hf",
+            "state": "parsed"
+          },
+          "limitation": "仅公开频道订阅中的视频内容",
+          "relationship": "platform_scope",
+          "scope": "Hugging Face 官方公开频道视频元数据",
+          "source_id": "industry-youtube-hf"
         }
       ]
     },
     {
+      "focus": "AI 行业深度分析",
       "id": "AI-PLT-008",
       "name": "Substack",
-      "priority": "P2",
-      "focus": "AI 行业深度分析",
       "original_channel": "文章与邮件通讯",
+      "priority": "P2",
       "routes": [
         {
-          "source_id": "substack-one-useful-thing",
-          "scope": "One Useful Thing 订阅（单作者）",
+          "limitation": "只覆盖所列入口，不代表平台全量内容",
           "relationship": "platform_scope",
-          "limitation": "只覆盖所列入口，不代表平台全量内容"
+          "scope": "One Useful Thing 订阅（单作者）",
+          "source_id": "substack-one-useful-thing"
         }
       ]
     }
-  ]
+  ],
+  "source_document": "2026-12-18_内容自动化_AI行业采集清单_V01.md",
+  "version": "1.0"
 }
