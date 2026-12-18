@@ -982,7 +982,7 @@ def parse_ithome_archive(payload, source):
             entry["evidence_url"] = source["url"]
             entries.append(entry)
     if not entries:
-        raise CollectionError("IT之家新闻归档没有可验证的本日原文链接和时间")
+        raise TemporarySourceError("IT之家新闻归档暂时没有可验证的本日原文链接和时间")
     return entries
 
 

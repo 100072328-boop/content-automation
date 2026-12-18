@@ -116,5 +116,6 @@ class IntelligenceTests(unittest.TestCase):
         self.assertEqual([row["freshness"] for row in result["items"]], ["current", "reserve"])
         self.assertEqual(result["total"], 2)
         self.assertTrue(is_ai({"title": "AI手机来了", "summary": ""}, {}))
+        self.assertTrue(is_ai({"title": "马斯克称 Grok 4.8 下周发布", "summary": ""}, {}))
         self.assertTrue(is_ai({"title": "国行 Apple 智能正式发布", "summary": ""}, {}))
         self.assertFalse(is_ai({"title": "航班恢复", "summary": ""}, {}))

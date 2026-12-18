@@ -67,6 +67,36 @@ class SchedulerTests(unittest.TestCase):
             scheduler.tick()
         self.assertEqual(worker.call_args.args[0], official["source_id"])
 
+    def test_ithome_empty_date_is_retried_without_disabling_archive(self):
+        self.clock = datetime(2026, 12, 18, 16, 1, tzinfo=timezone.utc)
+        source = self.source
+        source.update(source_id="ithome-tech-rss", name="IT之家", format="rss",
+                      url="https://www.ithome.com/rss/", allowed_hosts=["www.ithome.com"],
+                      poll_enabled=False)
+        archive = dict(source, source_id="ithome-archive-today", format="ithome_archive",
+                       url="https://www.ithome.com/list/", archive_day_offset=0,
+                       capture_body=False, field_map={}, poll_enabled=True)
+        self.config["sources"].append(archive)
+        scheduler = self.open()
+        missing = urllib.error.HTTPError(archive["url"], 404, "not published yet", None, None)
+        html = b'<ul class="datel"></ul>'
+        with patch("opsloop.scheduler.read_snapshot", side_effect=[missing, (html, None, None), (html, None, None)]):
+            for _ in range(3):
+                scheduler.tick()
+                self.assertIsNone(scheduler.db.execute(
+                    "SELECT blocked FROM dispatch_state WHERE source=?", (archive["source_id"],)
+                ).fetchone()[0])
+                self.clock += timedelta(minutes=10)
+        self.assertEqual(scheduler.db.execute(
+            "SELECT status,error FROM dispatch_jobs WHERE source=?", (archive["source_id"],)
+        ).fetchone()[0], "failed")
+        self.clock += timedelta(hours=8)
+        valid = ('<ul class="datel"><li><a class="c" data-ot="2026-12-19T01:00:00+08:00">IT</a>'
+                 '<a class="t" href="https://www.ithome.com/1/044/121.htm">Grok 4.8</a></li></ul>').encode()
+        with patch("opsloop.scheduler.read_snapshot", return_value=(valid, None, None)):
+            scheduler.tick()
+        self.assertEqual(scheduler.db.execute("SELECT COUNT(*) FROM raw_signals WHERE title='Grok 4.8'").fetchone()[0], 1)
+
     def test_ithome_archive_fills_gaps_without_overwriting_rss_at_local_midnight(self):
         self.clock = datetime(2026, 12, 16, 16, 5, tzinfo=timezone.utc)
         source = self.source

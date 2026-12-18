@@ -646,7 +646,13 @@ class Scheduler:
             source = {**source, "url": f"{rss.ITHOME_ARCHIVE}{day.isoformat()}.html"}
             validators = {}
         credential = (self.collector.config_path.resolve().parent / "credentials",) if source.get("credential") else ()
-        body, etag, modified = read_snapshot(source, self.settings, validators, *credential)
+        try:
+            body, etag, modified = read_snapshot(source, self.settings, validators, *credential)
+        except urllib.error.HTTPError as exc:
+            if source.get("format") != "ithome_archive" or exc.code != 404:
+                raise
+            exc.close()
+            raise rss.TemporarySourceError("IT之家指定日期新闻归档尚未就绪") from None
         entries = None if body is None else rss.parse_snapshot(body, source)
         return {"entries":entries,"etag":etag,"modified":modified,
                 "window_end":now,"fetched":rss.utc_now(),"bytes":len(body or b"")}

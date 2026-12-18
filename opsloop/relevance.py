@@ -3,7 +3,7 @@ import re
 
 
 AI = re.compile(
-    r"(?<![a-z])(?:AI|AGI|LLMs?|ChatGPT|GPT(?:[ .‑-]?\d|\b)|OpenAI|Claude|Gemini|DeepSeek|Qwen|Copilot|"
+    r"(?<![a-z])(?:AI|AGI|LLMs?|ChatGPT|GPT(?:[ .‑-]?\d|\b)|OpenAI|Claude|Gemini|DeepSeek|Qwen|Copilot|Grok|xAI|"
     r"Midjourney|Perplexity|Sora|AlphaFold|Hugging\s?Face)(?![a-z0-9])|"
     r"artificial intelligence|language models?|machine learning|deep learning|AI[ -]?agents?|"
     r"人工智能|生成式|大模型|语言模型|多模态|智算|智能体|机器学习|深度学习|具身智能|文生[图视频]|"
