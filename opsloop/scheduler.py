@@ -93,10 +93,11 @@ def read_snapshot(source, settings, validators, credential_root=None):
         deadline = time.monotonic() + settings["timeout_seconds"]
         with opener.open(request, timeout=settings["timeout_seconds"]) as response:
             body = bytearray()
-            while len(body) <= settings["max_feed_bytes"]:
+            limit = source.get("max_feed_bytes", settings["max_feed_bytes"])
+            while len(body) <= limit:
                 if time.monotonic() >= deadline:
                     raise TimeoutError("读取来源快照超时")
-                chunk = response.read1(min(65536, settings["max_feed_bytes"] + 1 - len(body)))
+                chunk = response.read1(min(65536, limit + 1 - len(body)))
                 if not chunk:
                     return bytes(body), response.headers.get("ETag"), response.headers.get("Last-Modified")
                 body.extend(chunk)

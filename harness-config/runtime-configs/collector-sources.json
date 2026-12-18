@@ -5319,9 +5319,12 @@
       "allowed_hosts": [
         "karpathy.github.io"
       ],
+      "article_hosts": [
+        "karpathy.github.io"
+      ],
       "capture_body": false,
-      "config_version": "2026-12-18-ai-industry-v1",
-      "enabled": false,
+      "config_version": "2026-12-18-ai-industry-v2",
+      "enabled": true,
       "field_map": {
         "published_at": [
           "published",
@@ -5346,10 +5349,11 @@
       "max_items_per_run": 25,
       "max_requests_per_day": 2,
       "name": "Andrej Karpathy · karpathy-rss",
-      "poll_enabled": false,
+      "poll_enabled": true,
       "poll_priority": 68,
       "refresh_interval_seconds": 259200,
       "source_id": "industry-karpathy-rss",
+      "upgrade_http_article_links": true,
       "url": "https://karpathy.github.io/feed.xml"
     },
     {
@@ -5358,8 +5362,8 @@
         "magazine.sebastianraschka.com"
       ],
       "capture_body": false,
-      "config_version": "2026-12-18-ai-industry-v1",
-      "enabled": false,
+      "config_version": "2026-12-18-ai-industry-v2",
+      "enabled": true,
       "field_map": {
         "published_at": [
           "published",
@@ -5381,10 +5385,11 @@
         "role": "specialist"
       },
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_feed_bytes": 3500000,
       "max_items_per_run": 25,
       "max_requests_per_day": 2,
       "name": "Sebastian Raschka · raschka-rss",
-      "poll_enabled": false,
+      "poll_enabled": true,
       "poll_priority": 49,
       "refresh_interval_seconds": 86400,
       "source_id": "industry-raschka-rss",
@@ -5626,8 +5631,8 @@
         "lexfridman.com"
       ],
       "capture_body": false,
-      "config_version": "2026-12-18-ai-industry-v1",
-      "enabled": false,
+      "config_version": "2026-12-18-ai-industry-v2",
+      "enabled": true,
       "field_map": {
         "published_at": [
           "published",
@@ -5649,10 +5654,11 @@
         "role": "specialist"
       },
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_feed_bytes": 3500000,
       "max_items_per_run": 25,
       "max_requests_per_day": 2,
       "name": "Lex Fridman · lex-rss",
-      "poll_enabled": false,
+      "poll_enabled": true,
       "poll_priority": 49,
       "refresh_interval_seconds": 172800,
       "source_id": "industry-lex-rss",
@@ -5664,8 +5670,8 @@
         "www.dwarkesh.com"
       ],
       "capture_body": false,
-      "config_version": "2026-12-18-ai-industry-v1",
-      "enabled": false,
+      "config_version": "2026-12-18-ai-industry-v2",
+      "enabled": true,
       "field_map": {
         "published_at": [
           "published",
@@ -5687,10 +5693,11 @@
         "role": "specialist"
       },
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_feed_bytes": 3500000,
       "max_items_per_run": 25,
       "max_requests_per_day": 2,
       "name": "Dwarkesh Patel · dwarkesh-rss",
-      "poll_enabled": false,
+      "poll_enabled": true,
       "poll_priority": 49,
       "refresh_interval_seconds": 172800,
       "source_id": "industry-dwarkesh-rss",

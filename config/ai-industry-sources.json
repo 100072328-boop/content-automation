@@ -188,9 +188,14 @@
           "scope": "公开个人技术博客",
           "relationship": "subject",
           "last_preflight": {
-            "state": "failed",
-            "detail": "响应包含记录，但没有标题及允许范围内的 HTTPS 原文链接",
-            "checked_at": "2026-12-18"
+            "state": "parsed",
+            "checked_at": "2026-12-18",
+            "bytes": 892764,
+            "items": 10,
+            "sample": {
+              "canonical_url": "https://karpathy.github.io/2026/02/12/microgpt/",
+              "source_published_at": "2026-02-12T07:00:00+00:00"
+            }
           }
         }
       ]
@@ -288,9 +293,14 @@
           "scope": "Ahead of AI 作者通讯",
           "relationship": "subject",
           "last_preflight": {
-            "state": "failed",
-            "detail": "来源快照超出字节上限",
-            "checked_at": "2026-12-18"
+            "state": "parsed",
+            "checked_at": "2026-12-18",
+            "bytes": 2778780,
+            "items": 20,
+            "sample": {
+              "canonical_url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+              "source_published_at": "2026-12-12T12:21:28+00:00"
+            }
           }
         }
       ]
@@ -782,9 +792,14 @@
           "scope": "访谈节目 RSS",
           "relationship": "subject",
           "last_preflight": {
-            "state": "failed",
-            "detail": "来源快照超出字节上限",
-            "checked_at": "2026-12-18"
+            "state": "parsed",
+            "checked_at": "2026-12-18",
+            "bytes": 2106549,
+            "items": 506,
+            "sample": {
+              "canonical_url": "https://lexfridman.com/daniel-kokotajlo/",
+              "source_published_at": "2026-12-01T22:43:29+00:00"
+            }
           }
         }
       ]
@@ -807,9 +822,14 @@
           "scope": "本人访谈通讯",
           "relationship": "subject",
           "last_preflight": {
-            "state": "failed",
-            "detail": "来源快照超出字节上限",
-            "checked_at": "2026-12-18"
+            "state": "parsed",
+            "checked_at": "2026-12-18",
+            "bytes": 1535895,
+            "items": 20,
+            "sample": {
+              "canonical_url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+              "source_published_at": "2026-12-02T19:23:03+00:00"
+            }
           }
         }
       ]

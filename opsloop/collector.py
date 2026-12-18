@@ -208,6 +208,14 @@ def media_entry(get, source, defaults):
         if any(part in ("", ".", "..") for part in parts):
             return None
         address = source["article_url_prefix"] + "/".join(quote(part, safe="") for part in parts)
+    # Some official feeds retain historical HTTP links although the same host serves HTTPS.
+    if address and source.get("upgrade_http_article_links"):
+        try:
+            parsed = urlsplit(address)
+            if parsed.scheme == "http" and parsed.hostname in source["article_hosts"] and parsed.port is None:
+                address = parsed._replace(scheme="https").geturl()
+        except ValueError:
+            return None
     url = normalized_url(address, source, source.get("article_hosts", source["allowed_hosts"]))
     if not title or not url:
         return None
@@ -1280,6 +1288,15 @@ def validate_source(source, has_scheduler):
             raise CollectionError("field_map 必须将字段映射到路径列表")
     if fmt not in ("rss", "json", "html_article", "ithome_archive", "publisher_catalogue", "publisher_links", "xinhua_index", "browser_headlines", "browser_profile", "browser_article", "xhs_search"):
         raise CollectionError("format 不在已支持的订阅、接口、公开目录或单页类型中")
+    if "max_feed_bytes" in source and (fmt != "rss" or type(source["max_feed_bytes"]) is not int
+            or not 1 <= source["max_feed_bytes"] <= components.MAX_FEED_INPUT_BYTES):
+        raise CollectionError("来源独立读取上限仅适用于 RSS，且不得超出解析器上限")
+    if "upgrade_http_article_links" in source and (
+            fmt != "rss" or type(source["upgrade_http_article_links"]) is not bool
+            or not isinstance(source.get("article_hosts"), list) or not source["article_hosts"]
+            or any(not isinstance(host, str) or host not in source["allowed_hosts"]
+                   for host in source["article_hosts"])):
+        raise CollectionError("HTTP 原文链接升级仅适用于订阅来源明确绑定的同一 HTTPS 主机")
     if "body_extractor" in source and (source["body_extractor"] != "trafilatura"
             or fmt != "rss" or source.get("capture_body") is not True):
         raise CollectionError("body_extractor 仅支持 RSS 正文使用 trafilatura")
@@ -1608,8 +1625,9 @@ def fetch_feed(source, settings):
     with opener.open(request, timeout=settings["timeout_seconds"]) as response:
         if response.geturl() != url and urlparse(response.geturl()).hostname not in allowed_hosts:
             raise CollectionError("最终来源主机超出允许范围")
-        payload = response.read(settings["max_feed_bytes"] + 1)
-    if len(payload) > settings["max_feed_bytes"]:
+        limit = source.get("max_feed_bytes", settings["max_feed_bytes"])
+        payload = response.read(limit + 1)
+    if len(payload) > limit:
         raise CollectionError("Feed 超过单来源字节上限")
     return payload
 

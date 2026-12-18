@@ -13,6 +13,7 @@ from xml.sax import SAXParseException
 
 VERSIONS = {"feedparser": "6.0.14", "trafilatura": "2.4.0"}
 MAX_INPUT_BYTES = 2_000_000
+MAX_FEED_INPUT_BYTES = 4_000_000
 MAX_OUTPUT_BYTES = 12_000_000
 
 
@@ -78,7 +79,8 @@ def _local(action, payload):
 def execute(action, payload=b""):
     if action not in ("feed", "html", "status") or not isinstance(payload, bytes):
         raise ComponentError("解析组件输入无效")
-    if len(payload) > MAX_INPUT_BYTES:
+    limit = MAX_FEED_INPUT_BYTES if action == "feed" else MAX_INPUT_BYTES
+    if len(payload) > limit:
         raise ComponentError("解析内容超出字节上限")
     package = "feedparser" if action == "feed" else "trafilatura"
     if importlib.util.find_spec(package) is not None:
@@ -116,8 +118,9 @@ if __name__ == "__main__":
         command = sys.argv[1]
         if command not in ("feed", "html", "status"):
             raise ComponentError("未知解析动作")
-        body = sys.stdin.buffer.read(MAX_INPUT_BYTES + 1)
-        if len(body) > MAX_INPUT_BYTES:
+        limit = MAX_FEED_INPUT_BYTES if command == "feed" else MAX_INPUT_BYTES
+        body = sys.stdin.buffer.read(limit + 1)
+        if len(body) > limit:
             raise ComponentError("解析内容超出字节上限")
         print(json.dumps(_local(command, body), ensure_ascii=False))
     except (ComponentError, ValueError, LookupError, TypeError, ImportError, OSError, RecursionError,

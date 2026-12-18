@@ -114,6 +114,21 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaises(CollectionError):
             parse_snapshot(b'{"meta":{"result_count":0},"errors":[{"detail":"Unavailable"}]}', source)
 
+    def test_opt_in_rss_http_link_upgrade_is_same_host_only(self):
+        source = {"url": "https://example.org/feed", "allowed_hosts": ["example.org"],
+                  "article_hosts": ["example.org"], "upgrade_http_article_links": True}
+        feed = b"""<rss version="2.0"><channel><title>Example</title>
+          <item><title>Own publication</title><link>http://example.org/post</link></item>
+          <item><title>Different host</title><link>http://other.org/post</link></item>
+          <item><title>Invalid port</title><link>http://example.org:abc/post</link></item>
+        </channel></rss>"""
+        entries = parse_feed(feed, source)
+        self.assertEqual([entry["canonical_url"] for entry in entries],
+                         ["https://example.org/post"])
+        source["upgrade_http_article_links"] = False
+        with self.assertRaises(CollectionError):
+            parse_feed(feed, source)
+
     def test_hn_search_retains_discussion_identity_and_timestamp(self):
         source = {"format": "json", "json_shape": "hn_search", "items_path": "hits",
                   "url": "https://hn.algolia.com/api/v1/search_by_date",
