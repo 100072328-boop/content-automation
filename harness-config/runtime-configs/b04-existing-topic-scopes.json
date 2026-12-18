@@ -1,0 +1,177 @@
+{
+  "rss-angle-ai-sitcom-sequel-apology@1": {
+    "audience_scope": {
+      "basis": "面向各地创作者的素材授权核对。现有声明仅作个案，文章实际交付的是素材授权检查流程。",
+      "status": "cross_region"
+    },
+    "record_digest": "3b4088c6c4269c00b4c5cf431d452a5d1d8b9cbc0d5e6be9fb1abb541899a716"
+  },
+  "rss-angle-alibaba-happyoyster-15@1": {
+    "audience_scope": {
+      "basis": "视频和文旅团队可在各地沿用同一场景测试框架；官方材料仅支撑已公布功能，不代替实测。",
+      "status": "cross_region"
+    },
+    "record_digest": "c89980a924e0ce82cce71cb0e947545713887be168f12649ea3fb9e573598702"
+  },
+  "rss-angle-anthropic-scaling-agents-report@1": {
+    "audience_scope": {
+      "basis": "各地企业评估智能体协作都可区分并行数、任务完成数和协作成本，公司的规模仅作案例。",
+      "status": "cross_region"
+    },
+    "record_digest": "3e526278dbb7ce8f246774a2771a57912687e41dee67b487a7dcde8fcca449a2"
+  },
+  "rss-angle-changsha-ai-training-new-jobs@1": {
+    "audience_scope": {
+      "basis": "仅有长沙一个标注车间的现场材料，当前角度依赖该地岗位样本，缺少跨地区岗位或培训证据。",
+      "status": "regional"
+    },
+    "record_digest": "a70d7d500f31441a5ed3fa4981fb206ada04cd97b6bf0ea4ebbf103a98cd188a"
+  },
+  "rss-angle-freebuff-ad-supported-assistant@1": {
+    "audience_scope": {
+      "basis": "广告收入、推理成本和用户体验的权衡可用于各地企业评估商业模式；融资公告只支撑这个案例所披露的事实。",
+      "status": "cross_region"
+    },
+    "record_digest": "e229e413b2b46db3504f24b23bb51cc79ac4f916782514dc5c0f7ea46c9d1596"
+  },
+  "rss-angle-galileo-chat-public-beta@1": {
+    "audience_scope": {
+      "basis": "多工具对话迁移和归档问题跨地区存在；从公测试用提取可复用的导入和同步核对点，限定产品可用范围。",
+      "status": "cross_region"
+    },
+    "record_digest": "cb6b301f4a3098318e080a99e7638fa332e12e6969460d4726860b495918a8fd"
+  },
+  "rss-angle-geely-gasd-road-testing@1": {
+    "audience_scope": {
+      "basis": "实际选题讨论全国读者都可能遇到的测试、获准服务和面向用户交付的区别，测试已涉及多座城市但不推定其他地区可使用。",
+      "status": "cross_region"
+    },
+    "record_digest": "31c8b6a26d2b4f46a9cfb54bac94b99306e99844b090a1fd246c000b9574ec93"
+  },
+  "rss-angle-goodfire-series-c@1": {
+    "audience_scope": {
+      "basis": "可解释性业务与独立审计能力的判断适用于各地技术与治理团队；融资新闻仅为例子。",
+      "status": "cross_region"
+    },
+    "record_digest": "9c5347f8805840f0e017a602b89453464d7b9ab9171020bcacb3bc1c02bf884b"
+  },
+  "rss-angle-google-ai-economy-atlas-december@1": {
+    "audience_scope": {
+      "basis": "职场读者和产品团队在不同地区均可借鉴如何看样本、任务分类与职业映射；明确报告样本边界。",
+      "status": "cross_region"
+    },
+    "record_digest": "f0e7bf1016de92ad464bf864a29a63c4cc3ad3044a13533c98f2c7ed2597ddf5"
+  },
+  "rss-angle-google-lyria-4@1": {
+    "audience_scope": {
+      "basis": "先安排歌曲结构再生成的操作逻辑可供各地创作者参考，具体功能和可用范围以官方披露为限。",
+      "status": "cross_region"
+    },
+    "record_digest": "50fa32bd43a8a7164ac41c6bd6d4e37e9f52c2e78181ccdb25c17ecef6d05531"
+  },
+  "rss-angle-google-mit-ai-science-study@1": {
+    "audience_scope": {
+      "basis": "将科研工作习惯和相应证据逐项对应的判断方式，可供各地科研团队参考。",
+      "status": "cross_region"
+    },
+    "record_digest": "f41fb89e010ba803d4c6d2109aab43f729c199c5d1bba880cf08204ac6e08ea6"
+  },
+  "rss-angle-google-repliqa-first-awards@1": {
+    "audience_scope": {
+      "basis": "只解读量子计算资助与开放计算资源的常见搭配和受支持项目；各地科研团队可用来参考资源条件，不推定其具备申请资格。",
+      "status": "cross_region"
+    },
+    "record_digest": "483d81b4b40e399c82f23c4a8e2e6693c718abd1efa5787916bcc2681b021760"
+  },
+  "rss-angle-meesho-low-risk-code-review@1": {
+    "audience_scope": {
+      "basis": "按改动风险决定自动审查与人工复查的分工可供各地软件团队参考，Meesho 仅为企业案例。",
+      "status": "cross_region"
+    },
+    "record_digest": "9bf18faf5d7a0706153dbfd565c505f0fcc3b9d421fea4f32e5829f48254df83"
+  },
+  "rss-angle-meta-muse-windows@1": {
+    "audience_scope": {
+      "basis": "软件管理者在各地均可用同一套方法查版本、发行者与地区上架状态；样本商店页面不代表国内可安装。",
+      "status": "cross_region"
+    },
+    "record_digest": "a891f6c12835c979ce069345bc8f5f46fe6ac35248d721dfd6476cccd1c93428"
+  },
+  "rss-angle-metr-monitorability-december@2": {
+    "audience_scope": {
+      "basis": "受控评测与真实系统的边界可供各地 AI 团队评估上线监测证据，研究事实保持在实验范围内。",
+      "status": "cross_region"
+    },
+    "record_digest": "ce7910984ce38a3641270500e4cfc83fe1ea1cb7df164f85ba17b0b8762095c2"
+  },
+  "rss-angle-monarch-quantinuum-photonics@1": {
+    "audience_scope": {
+      "basis": "光子器件和量子计算整机的供应链关系有跨地区产业意义；从公开投资案例解释分工，限定公司事实。",
+      "status": "cross_region"
+    },
+    "record_digest": "96353796845ee2ab5edd2c367fb204644d0eb58897f4e946f16878d076f61151"
+  },
+  "rss-angle-nvidia-nemotron-decision-model-routing@1": {
+    "audience_scope": {
+      "basis": "路由误判、后备路线和总延迟的比较方法可供各地技术团队复用，文档仅支撑分类路由的实现案例。",
+      "status": "cross_region"
+    },
+    "record_digest": "ebfdbb0d943e3b9e06c8aece843e72eded3d4641ee79c4f2345170d72250d1d1"
+  },
+  "rss-angle-openai-enterprise-ai-december@1": {
+    "audience_scope": {
+      "basis": "各地企业均可参考报告的观测口径来评估自己的采用差异；原始数据范围保留。",
+      "status": "cross_region"
+    },
+    "record_digest": "95f9610810d9e7ecac872217cc6a899ccd23c8e656287087b189a862681a7877"
+  },
+  "rss-angle-openai-judgement-bubble@1": {
+    "audience_scope": {
+      "basis": "目标确定、证据选择及签字责任是各地 AI 使用者共同面临的问题，引用文章作为观点来源。",
+      "status": "cross_region"
+    },
+    "record_digest": "a2fc830095b417105bd99b4a68d48db61e1bad4f8a9b3e1469986c012fed68be"
+  },
+  "rss-angle-renesas-sharp-kameyama@1": {
+    "audience_scope": {
+      "basis": "题目讨论显示工厂转换产能涉及的设备、资产转让、改造和量产，是各地科技制造读者可关注的产业问题；地名仅是交易地点。",
+      "status": "cross_region"
+    },
+    "record_digest": "b229b4ecfd86d1040462deaf1ff457eebd0215d9459324cbf06bd4e553e4da02"
+  },
+  "rss-angle-scnet-science-agent-launch@1": {
+    "audience_scope": {
+      "basis": "科研检索、计算、验证的分工面向各地研发团队，实例说明用在哪些环节并明确人负责判断。",
+      "status": "cross_region"
+    },
+    "record_digest": "5c77a8767c5bab3dbe2f4d4cd129bed3f69a9dcf25dd829b790286c455277f76"
+  },
+  "rss-angle-shenzhen-ebike-ai-evidence@1": {
+    "audience_scope": {
+      "basis": "证据和解释均限定在深圳市政府公布的地方规定，不能用于说明其他地区如何取证和通知。",
+      "status": "regional"
+    },
+    "record_digest": "d003c1e38585c6dc4c98d2f49ae6f6a7b96ae6a57701f9db2b48453d91504fdd"
+  },
+  "rss-angle-sugon-scalex-192-launch@1": {
+    "audience_scope": {
+      "basis": "对整柜配置、网络条件与业务测试的采购核对跨地区通用；公开发布材料只支持已披露规格。",
+      "status": "cross_region"
+    },
+    "record_digest": "edd99027217aba6c50f423910b5eef3a55a6bc12a2c2a0cda44c069f3620b3c0"
+  },
+  "rss-angle-tencent-workbuddy-code-5@1": {
+    "audience_scope": {
+      "basis": "权限检查与人工确认的清单可供各地技术团队采用，产品版本材料只支撑特定功能事实。",
+      "status": "cross_region"
+    },
+    "record_digest": "c892f7b9dc6bb49c3a88680052b8ce71a2a3245fefc916df3f78b8b5053fe414"
+  },
+  "rss-angle-voxel-home-robot-public-demo@1": {
+    "audience_scope": {
+      "basis": "判断家用机器人演示应区分远程操作、目标任务和已验证自主性的做法适用于各地家庭用户及行业读者。",
+      "status": "cross_region"
+    },
+    "record_digest": "70d3f17a55066b7ac20c91e0638e0fd975fa2e36d811cb6c023aee2d9497bb00"
+  }
+}

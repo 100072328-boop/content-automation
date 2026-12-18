@@ -1,0 +1,303 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 2,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "新功能适合单一视觉焦点，原图用机械手聚焦两个接触点。",
+      "limit": "本文强调生成前后两个工作节点，机械主物很难解释镜头交界。"
+    },
+    "02": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "原图的图文并列可展示相邻两镜。",
+      "limit": "不是多个产品或创作者盘点，案例带不能自然指明镜头的先后及切点。"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "终端浮窗能区分参考输入与新场景。",
+      "limit": "本文不是 Demo 或实测，用仿界面易误读为 Muse 截图。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "原图灰格纸、蓝墨与红框能指认分镜对象，适合说明参考输入、场景与剪接的关系；原创图可替代产品图。",
+      "limit": "原图的微字和密拼贴不适合照搬到 360 px；本稿将标签外置并收窄引线用途。"
+    },
+    "05": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "原创分镜卡和末页任务单可借纸面分组。",
+      "limit": "生活化纸夹和手写会把注意力从剪接关系上移走；现存样本是内页，不是封面。"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 63.0,
+    "02": 53.0,
+    "03": 63.0,
+    "04": 97.0,
+    "05": 71.0
+  },
+  "reference": {
+    "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "用冷灰网格纸、白边样片和蓝墨主标题组织分镜，格线不穿关键正文。",
+      "小面积红框和引线指向角色细节、剪接位或人工批注；关键关系辅以文字和线型。",
+      "用原创局部半调和蓝白纸面叠层表现参照；版式随图示任务变化。"
+    ],
+    "avoid": "不搬运原图、活动文字、标识、眼部照片、人物、具体构图和时间标尺；不仿作 Meta 界面或使用其媒体。"
+  },
+  "plans": [
+    {
+      "task": "首图提出连贯性问题并给出两处检查时机",
+      "question": "什么时候给参考，什么时候看剪接？",
+      "must_read": "Meta Muse；生成前给参考；粗剪时查接点",
+      "relation": "门外与楼梯间为相邻两镜，红虚线标剪接点",
+      "disclosure": "页脚注明 Meta 来源、原创分镜及非产品实测",
+      "check_360": "先读标题，再读两个时机；红切点标签与前后镜说明之间无交叠，不依赖颜色辨认切点",
+      "style_rule": "蓝墨标题、限量红批注，灰网格承托主画幅"
+    },
+    {
+      "task": "区分发布事实与产品效果",
+      "question": "新场景能附什么参考？",
+      "must_read": "据 Meta 介绍；Muse Video 2；图像或视频；帮助保持；非实测",
+      "relation": "图像和视频是可选参考，不是两个必须先后做的步骤；箭头指向生成新场景",
+      "disclosure": "归属和条件在正文，来源与非实测在页脚",
+      "check_360": "看清中间的或字，可沿箭头读出输入与用途，不当成产品截图",
+      "style_rule": "蓝色做流程，红注框只做限定提醒"
+    },
+    {
+      "task": "提出可执行的参考素材选择办法",
+      "question": "这一镜换地点，什么应该保留？",
+      "must_read": "圆头盔；斜挎带；冷色调；制作建议",
+      "relation": "两条引线分别指向人物可辨识特征；色块仅指预设色调",
+      "disclosure": "页首为制作建议，页脚将骑手标为原创假设",
+      "check_360": "不读正文也能指认头盔与斜挎带，能读出要接上的色调",
+      "style_rule": "蓝白纸面样片嵌浅青底，红线只指角色特征"
+    },
+    {
+      "task": "按实际粗剪位置复核角色、风格和声画",
+      "question": "除了看单帧，切点上还要检查什么？",
+      "must_read": "前一镜结尾；后一镜开头；角色、风格、声画",
+      "relation": "两个相邻镜头共享切点；声音检查对应关门动作，不用虚构声轨数据",
+      "disclosure": "页脚注明为原创分镜示意与人工检查项，不代表实测声轨或结果",
+      "check_360": "能找出两镜接点；读完三条检查，不依赖颜色找切点",
+      "style_rule": "红虚线和编号区分切点与检查；留清爽纸面"
+    },
+    {
+      "task": "收束为可执行的分镜任务单",
+      "question": "发现不连贯时先记录什么，修完如何确认？",
+      "must_read": "挑参考；连放两镜；记切点和问题；修后回放",
+      "relation": "生成前与粗剪时独立列出；发现问题才局部修改",
+      "disclosure": "页首和页脚明确为制作建议、非实测报告",
+      "check_360": "依序读出两个时机和最后回放确认的动作",
+      "style_rule": "编号区、细线分段，红字只作动作提醒"
+    }
+  ],
+  "review": {
+    "rounds": [
+      {
+        "snapshot": "eb9c9e0da26df07d47065dc54ce341eb29865626cb124deb1377ee4cff980dd9",
+        "image_sha256": [
+          "36d52d7eb04e4dd72f34fa76b70a20bbfd056478acef0c2db8b74bff0cff63c8",
+          "6b3f74ee1a2b72e317c08101a47650321318b53d4c6bb19e5248f8767d4346e2",
+          "2fc1bef2bd64a08b64bd91493840de8e4e3350f6366a2f1948d0528a0bcfd28a",
+          "36fa002a7c9cfeb13eeeec4f6cc9c994c853b56277b537773156b8cbbc96b1df",
+          "be5818842c79f44c45127fdd8c2bf0286f0b99802b599e722481c609d3a930d7"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1 在 360 px 先读「怎么接得上」，再见两镜和独立切点签，最后读到生成前、粗剪时。红签已与右镜说明分开。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "全五张用思源黑体同项目 Noto CJK 字体。蓝色标题及常规正文层级清楚，红色批注与正文各自有空间。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1 错位双镜让出红色批注，P3 青底示意与灰网格分开，P5 白底列表中的分割线不穿正文。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P3 头盔和斜挎带均由不相交的红引线准确定位，P4 虚线落到切点；相比参考，局部半调及叠层较简化，主要集中在 P3。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2 明写图像「或」视频，箭头去新场景；P3 分拣保留属性；P4 同轴双镜与切点；P5 条件出现时才记录返修。版式按任务变化。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "五张 360×480 逐张查读：P1 两步分明，P2 参考选项和条件不裁，P3 两个引线终点清晰，P4 三条检查和切点可辨，P5 三行次序完整；小号页脚在原尺寸、360 px 都能读。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页对照图片标题、正文、图注和页脚；P1 左右标签完整，P2 的 Muse Video 2 及「或」字无误。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "P1/P2 注 Meta Newsroom 与日期，笔记的原文链接由工单证据附加；P2 对应原文 Create and Edit Videos With Muse 中新场景参考句。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "和 W127 正式证据一致，仅转述生成新场景可附图像或视频辅助角色/风格；不纳入未绑定正式 claim 的续接细节或开放地区。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 文首和页脚明列 Meta；P3–P5 顶栏写制作建议，声画属于人工检查而非官方实测。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文发布日期和官方说明归属正确；不把新功能介绍表述为已全面开放。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "P2 主体用「帮助保持」且下方明确不保证每镜一致；正文不是效果验证，也不判断地区或效率。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "骑手、门外、楼梯间、色签和检查单均为原创示意；P1/P2 页脚排除 Muse 输出/实测，P4 不虚构声轨数值。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P2 关键限定在正文及阅读提醒；来源和示意放页脚。P3–P5 页脚均标假设或自拟检查。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "五张已换成有明确 OFL 许可的 Noto CJK。版式、绘图形状和正文事实保留，第4页清单标题与实图统一。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1 提问、P2 官方事实、P3 生成前、P4 粗剪时、P5 行动收束，各有独立任务。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "五页原尺寸和 360 px 核查，P1 无叠字，P3 标签没有挡角色特征，P5 任务清单不裁切。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "短标题“Meta Muse多场景怎么接？”对应内文给参考和粗剪查切点，精确标明产品和主题。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "笔记用假设骑手双镜说明从给参考到复看切点，给出可执行的试剪和局部返修建议，可独立阅读。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文明确说明 AI 辅助文案和绘图脚本。P1–P2 说明原创示意及非产品实测，第4页声画属于人工检查。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原尺寸与 360 px：P1 标题、前镜门外与后镜楼梯间、剪接点、底部两个时机均完整可读；红签与两个镜头标签分开。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原尺寸与 360 px：P2 读出据 Meta 介绍、Muse Video 2、图像或视频；箭头指向新场景，提醒与页脚均在独立底色。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原尺寸与 360 px：P3 两条引线终点分别落在圆头盔轮廓、胸前浅色斜挎带，偏冷色调色签有文字；骑手明确为假设。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "360 px 下“相邻两镜，连起来看”清楚，与清单一致。左尾、右头和红虚线双标切点，角色、风格和声画三行完整。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原尺寸与 360 px：P5 读序为生成前、粗剪时、有问题；三个空复选框不是测试结论，返修和二次回放仍有明确顺序。"
+          }
+        ],
+        "blockers": [],
+        "render_source": {
+          "path": "work/W128_MetaMuse质检返工/Muse分镜图卡渲染源.py",
+          "sha256": "54261e6c1d7b7dd92065d1274a0979fc69a626567d80411f1cc0d6e31ef62a08",
+          "pillow": "11.3.0",
+          "method": "纯本地几何绘图和 SIL OFL 1.1 字体"
+        },
+        "review_evidence": {
+          "path": "work/W128_MetaMuse质检返工/版本与质检依据.md",
+          "sha256": "fa09e5109dbbc3962deccb348c1eebdcbb33d9255e52390b4cd1edd9aee299a8",
+          "rule_ref": "xhs-image-note-2026-12-17.1"
+        }
+      }
+    ],
+    "chosen": 1
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "eb9c9e0da26df07d47065dc54ce341eb29865626cb124deb1377ee4cff980dd9",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "36d52d7eb04e4dd72f34fa76b70a20bbfd056478acef0c2db8b74bff0cff63c8"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "6b3f74ee1a2b72e317c08101a47650321318b53d4c6bb19e5248f8767d4346e2"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "2fc1bef2bd64a08b64bd91493840de8e4e3350f6366a2f1948d0528a0bcfd28a"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "36fa002a7c9cfeb13eeeec4f6cc9c994c853b56277b537773156b8cbbc96b1df"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "be5818842c79f44c45127fdd8c2bf0286f0b99802b599e722481c609d3a930d7"
+      }
+    ],
+    "selection_scores": {
+      "01": 63.0,
+      "02": 53.0,
+      "03": 63.0,
+      "04": 97.0,
+      "05": 71.0
+    },
+    "selected": "04"
+  }
+}

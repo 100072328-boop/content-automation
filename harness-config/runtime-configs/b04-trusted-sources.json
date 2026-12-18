@@ -1,0 +1,45 @@
+{
+  "events": {
+    "openai-skydive": {
+      "aliases": [
+        "Skydive",
+        "Sky Dive",
+        "Sky-Dive"
+      ],
+      "audience": "个人用户、创作者和产品团队",
+      "name": "OpenAI Skydive：用语音实时操作电脑",
+      "origin": [
+        "openai-official-rss"
+      ],
+      "question": "Skydive 能帮用户完成哪些电脑操作？哪些能力或提速还需要独立实测？"
+    }
+  },
+  "founders": {},
+  "media": [
+    "chinanews-finance-rss",
+    "qbitai-ai-rss",
+    "ithome-tech-rss",
+    "sspai-consumer-rss",
+    "infoq-cn-tech-rss",
+    "theverge-ai-rss",
+    "techcrunch-ai-rss",
+    "wired-ai-rss",
+    "bbc-tech-rss",
+    "mit-tech-review-ai-rss",
+    "ars-technica-biz-it-rss",
+    "nature-ml-rss",
+    "edweek-technology-rss",
+    "retail-dive-news-rss"
+  ],
+  "official": [
+    "openai-official-rss",
+    "youtube-openai-atom",
+    "google-ai-official-rss",
+    "nvidia-blog-rss",
+    "mit-news-ai-rss",
+    "mit-news-ai-public-article",
+    "nist-news-rss",
+    "eu-press-corner-en-rss"
+  ],
+  "project_id": "ai-b2b-pilot"
+}

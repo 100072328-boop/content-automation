@@ -1,0 +1,149 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261218-4004998162097751",
+      "work_ref": "#W180",
+      "planning_work": "#W177",
+      "angle_ref": "rss-angle-auto-762a13441457ab6acc244e26@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2250,
+        "sha256": "bde3e91f8c6131c6ee866e92834097e3e6916d8816722f35f43b2d1af84c069e"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3207,
+        "sha256": "887e86ad6e62ad611b500e11d7ed5058ead7603e2d8031d5ecf4caab756c9d01"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 155749,
+        "sha256": "f196371a7c8c6f9cbd8d917d06fb63c02a1ee8598098327121f89b29e7297030",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 141812,
+        "sha256": "7c845a661454ab07266a92b82a99f16e63f113afbfe035fee8fcd60f51656476",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 140587,
+        "sha256": "e1301cdaf05482e7dad0dd409664524a215427ac09890a776c5c432d7a983c80",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 172309,
+        "sha256": "212d73423552e09cd174273c945ffa27d210687b1dfcdd59f767c3ffd25d054e",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 135687,
+        "sha256": "f51b38e4160f63ff2ac9a816f0309052f68e61eadb170231e70fe504d464ac39",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 22780,
+        "sha256": "4cff39b1feb43ee94010fc75555dfa6fe6d95174cdbcd5bba45226b00426a3ff"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AI 自动生成运营日报，怎样把报表生成和邮件发送分开？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/04",
+    "card_titles": [
+      "AI 自动生成运营日报，怎样把报表生成和邮件发送分开？",
+      "AWS 文章中的配置示例",
+      "自动处理，先止于报表版本",
+      "审批点，放在发信之前",
+      "上线前，把两个结果分开验"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-762a13441457ab6acc244e26:announcement@1",
+        "claim": "据 AWS 官方文章介绍，AWS Quick Flows 可以配置每日查询仪表盘并生成报表的工作流，在经过人工审批后通过邮件发送报表。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "How operations teams use AWS Quick to achieve operational excellence | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
+        "source_locator": "The following video shows how to configure a flow that queries a dashboard daily, formats the results into a report, and sends it by email after a human approval step.",
+        "source_sha256": "abf365b65d2c842f00b031a924127c096b7eeb62ea413a5c016a859c81fd3346",
+        "source_published_at": "2026-12-17T18:12:48+00:00",
+        "source_ref": "source-rss-auto-762a13441457ab6acc244e26:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-762a13441457ab6acc244e26:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-20T18:12:48+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [],
+      "card-02.png": [
+        "claim-rss-auto-762a13441457ab6acc244e26:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}

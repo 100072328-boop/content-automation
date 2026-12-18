@@ -1,0 +1,353 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "可用一个机械光标呼应人在操作途中想接管。",
+      "limit": "单主体遮蔽聆听转执行的帧差。",
+      "treatment": "大号原创线框指针压黑场，状态和叫停各用简小检修签说明。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "素材能拆成同口径的三类观察。",
+      "limit": "把对应同一过程的信号摆成案例图鉴，容易看成三种模式。",
+      "treatment": "黑底编辑式 Z 字排三张状态带、鼠标符号、停止入口，逐条配短标签。"
+    },
+    "03": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "关键问题靠实际可见的两帧顶栏及同屏光标来理解。",
+      "limit": "不做像素字长段和假系统截屏；题名长，必须自然断行。",
+      "treatment": "以原创灰壳终端和硬边浮窗示意状态帧，用方块信号、光标形状、停止键说明区别。"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三信号也可挂在工作台图的不同部位。",
+      "limit": "红蓝批注擅长部件关系，同位置的状态变化要靠额外时间轴才看得懂。",
+      "treatment": "把顶栏、双光标、停止入口分别拉出批注，关键页画两张灰纸屏幕定位同一顶栏。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "结尾三个验收问题能抄进手账。",
+      "limit": "贴纸篇幅不足以把两帧状态放在同一视线，工程验收语气偏软。",
+      "treatment": "夹板上贴两张有顶栏的样张和三问便签，后页做空白记录单。"
+    }
+  },
+  "selected": "03",
+  "selection_scores": {
+    "01": 65.0,
+    "02": 75.0,
+    "03": 97.0,
+    "04": 87.0,
+    "05": 74.0
+  },
+  "reference": {
+    "path": "03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "以黑场承托原创设备灰外壳和骨白字，大块天蓝只强调当前状态",
+      "用硬边窄栏、点阵和方形符号构成虚构示意窗，中文正文保持普通黑体",
+      "由中央物件到纵向双帧再到特写与中止记录，保持清晰主次，不铺装饰假信息"
+    ],
+    "avoid": "不复制参考图、原设备、手、标志、像素字、原文及窗口摆法，不模拟真实系统或 Skydive 截图。"
+  },
+  "plans": [
+    {
+      "task": "封面提出完整问题",
+      "question": "桌面 AI 开始动手后，用户需要看什么和能做什么？",
+      "must_read": "看状态、辨光标、能叫停；非产品截图",
+      "relation": "显示器中状态条在上、两个形状不同的光标在中、停止线框单列",
+      "disclosure": "设备顶带写原创示意，脚注明非产品截图",
+      "check_360": "先读大题，再扫屏幕上三种信号，符号有文字",
+      "style_rule": "炭黑留底、暖灰设备、天蓝只标正在看的信号"
+    },
+    {
+      "task": "交代唯一事实来源",
+      "question": "三项观察分别是什么、由谁记录？",
+      "must_read": "The Verge；Allison Johnson；Skydive；非发布公告、非系统验证",
+      "relation": "三条观察排在同一证据窗，媒体与产品身份不混",
+      "disclosure": "首屏写独立体验，限制落在正文收束区",
+      "check_360": "能逐行读出三项与边界",
+      "style_rule": "白线观察窗配设备灰、天蓝编号，不使用媒体或产品标识"
+    },
+    {
+      "task": "演示同一顶栏在两帧的状态变化",
+      "question": "读者不看桌面内容，能否仅从顶栏分辨听和做？",
+      "must_read": "正在聆听；正在打开测试文档；同一位置",
+      "relation": "两个纵排示意帧，状态条位置相同；两帧间有时间方向，不卡正常界面",
+      "disclosure": "页首标验收示意；提示字样自拟",
+      "check_360": "360 下分别读出顶栏两种文字及帧间方向",
+      "style_rule": "统一白线窗，信号蓝只落在顶部状态，屏内装饰不抢信息"
+    },
+    {
+      "task": "核对同屏中的光标归属",
+      "question": "两个光标能否区分，用户的光标是否可独立移动？",
+      "must_read": "用户光标；助手光标；空白区",
+      "relation": "单窗口，实体白指针与带方框的蓝指针各有短标签，两者路径不相交",
+      "disclosure": "标假设场景、形状与位置自绘",
+      "check_360": "不只看颜色，一眼读出两个指针所属，图标不压文字",
+      "style_rule": "黑色舞台作背景，像素指针配独立短窗标签"
+    },
+    {
+      "task": "把发出停止与停止结果分开验收",
+      "question": "怎样确认动作停住，而不是只看到一条停止提示？",
+      "must_read": "执行中叫停；后续还有点击吗；停止不等于撤销",
+      "relation": "上半是停止动作，下半是观察问题，方形停止仅示意无产品承诺",
+      "disclosure": "页首验收示意，页脚不推断回滚",
+      "check_360": "能从停止动作读到后续观察；不误以为是实际产品按钮位置",
+      "style_rule": "方形停止标、像素箭头、清楚的暗底结论窗"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "525126c65c3b96b8b2e4daea5f57f31f98a31aa638b141d7152bfce6b832efa8",
+        "image_sha256": [
+          "466a8099ca1389b2d973ad9fd788f50c98b9e05fafdb727f1585bb6824f5d40e",
+          "6b3fcbe92b343bea2f6e5232ec2ac191e587e641bb84c0040305e87fb89fa655",
+          "f624fbc36fbe746694d6724eeaed40e28d27e818631feb1c4619426b1f57da73",
+          "9f1cb2cdb7bd632c32856127e27f96a983f8dcb07e04991318efd3455e44e169",
+          "21676d717bcbad7baadfe870c7ddbdc8917a6c8f7c92b811d93caa65182a3339"
+        ],
+        "reference_path": "03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "精简的三行仍写清语音、AI桌面、看进度与叫停。原尺寸和 360 下主图与示意注不被标题遮挡。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "沿用锁定原图的重字与重点色；手机缩览先见题，再读页内主图，标题用字不贴边。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "首图缩短后保留主题区、下方物件组与留白；P2–P5 两尺寸对齐及层级保持。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "版式细节比参考更简洁；原有点阵、标注、色签等未变，标题只替换必要文字。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P3–P5 实看阅读顺序符合任务，原对象连接、对照或检查字段完整。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "五页同时查看 1080×1440 和 360×480；新题完整，各内页无新裁切与遮挡。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "封面和草稿逐字为「语音让AI操作桌面，怎么看进度并叫停？」，其余各卡题不变。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "同一正式来源 URL、证据、节点绑定及归因逐项相同。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "标题压缩不引入新主张；正文和原包逐字相同。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "原始来源在正文及事实图各自清楚归因。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "假设、示意及编辑建议仍与原证据分开。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "新标题未扩张已有事实。保留独立上手、非发布公告/系统验证，不推断回滚、价格或地区可用性。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "仅改标题文字，封面其它像素不变；P2–P5 完整文件哈希不变。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "来源和性质页脚均和既有文件相同。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "按 W159-issue-1 只缩短标题并同步封面、正文、预览、清单。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "五图页序始终 01 到 05，内页不变。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题 19≤20、正文 740≤1000 UTF-16；五张图均无关键字或图线被裁切。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "中文完整问句，原题主题、立场及内容边界不变。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文段落、条目、假设、标签、来源逐字未改。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "保留正文 AI 辅助撰写说明和原创示意说明。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "精简的三行仍写清语音、AI桌面、看进度与叫停。原尺寸和 360 下主图与示意注不被标题遮挡。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2 人名、The Verge、独立上手和非公告非系统验证限制均可读。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3 双帧聆听和执行位置一致，验收示意不当真实截图。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4 两类光标用形状、框与标签区分，说明不遮挡。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5 停止和撤销明确分开，底注明示不判断回滚。"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "production_notes": {
+      "engine": "Pillow 11.3.0",
+      "renderer": "work/W160_语音桌面验收_标题返工首轮/语音桌面验收_封面标题渲染.py",
+      "renderer_sha256": "247013bcf34b6739b136cd1bba0716dae03a2519646151315160bc7ab365f84c",
+      "font": "沿用 W154/W155 锁定的 Noto Sans CJK SC 2.004 / SIL OFL 1.1，不分发字体",
+      "scope": "只缩短正式题名；不改正文、证据、许可、P2–P5 和封面非标题区域",
+      "source_work": "W155",
+      "source_package_sha256": "6e3886c5ea4e5ef401739c28dcab9181965b9b17037dacd70b886d4247a1382b",
+      "source_visual_audit_sha256": "c00198870af1fec27c14c29857a110fec3497b8629ba05e5562d00c9ccf7b64d",
+      "quality_issue": "W159-issue-1",
+      "verification_item_title": "语音让 AI 操作桌面时，用户怎样看清进度并叫停？",
+      "title_change": {
+        "before": "语音让 AI 操作桌面时，用户怎样看清进度并叫停？",
+        "after": "语音让AI操作桌面，怎么看进度并叫停？",
+        "before_utf16": 25,
+        "after_utf16": 19
+      },
+      "body_utf16": 740,
+      "rule_ref": "xhs-image-note-2026-12-17.1",
+      "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+      "connector_title_check": "pass",
+      "connector_body_length_check": "pass",
+      "ai_assistance_disclosure_present": true,
+      "cover_pixel_delta": [
+        70,
+        154,
+        875,
+        346
+      ],
+      "unchanged_inside_pages": {
+        "card-02.png": "6b3fcbe92b343bea2f6e5232ec2ac191e587e641bb84c0040305e87fb89fa655",
+        "card-03.png": "f624fbc36fbe746694d6724eeaed40e28d27e818631feb1c4619426b1f57da73",
+        "card-04.png": "9f1cb2cdb7bd632c32856127e27f96a983f8dcb07e04991318efd3455e44e169",
+        "card-05.png": "21676d717bcbad7baadfe870c7ddbdc8917a6c8f7c92b811d93caa65182a3339"
+      },
+      "publication": "pending"
+    }
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "525126c65c3b96b8b2e4daea5f57f31f98a31aa638b141d7152bfce6b832efa8",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "466a8099ca1389b2d973ad9fd788f50c98b9e05fafdb727f1585bb6824f5d40e"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "6b3fcbe92b343bea2f6e5232ec2ac191e587e641bb84c0040305e87fb89fa655"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "f624fbc36fbe746694d6724eeaed40e28d27e818631feb1c4619426b1f57da73"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "9f1cb2cdb7bd632c32856127e27f96a983f8dcb07e04991318efd3455e44e169"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "21676d717bcbad7baadfe870c7ddbdc8917a6c8f7c92b811d93caa65182a3339"
+      }
+    ],
+    "selection_scores": {
+      "01": 65.0,
+      "02": 75.0,
+      "03": 97.0,
+      "04": 87.0,
+      "05": 74.0
+    },
+    "selected": "03"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "在一个假设桌面操作中，仅看屏幕就能分辨听与做、光标归属和叫停后要观察什么。",
+    "structure": "demo",
+    "anchor": "开口时看状态，执行时辨光标，叫停后看有没有继续操作。",
+    "trials": {
+      "03": {
+        "cover": "完整正式题在大字区；灰壳终端中依次落顶栏状态、两只光标、停止入口，旁写原创示意。",
+        "key_card": "P3 纵排同宽白边窗口；顶部相同位置分别写「正在聆听」和「正在打开测试文档」，两屏之间标从说到做，窗外不新增操作。",
+        "reader_check": "360 宽两幅窗均可读整行，读者在同一垂直视线上比较状态横条，知道打开文档是示意动作。"
+      },
+      "04": {
+        "cover": "同一正式题和三个必读信号放工程纸上，大窗口用三条编号引线指状态、光标和停止。",
+        "key_card": "P3 同一工作纸用两张窗口截图占位图，用红蓝引线提取相同顶栏的「正在聆听」与「正在打开测试文档」，沿图外时间线读。",
+        "reader_check": "两行必读字都可留足字号，但视线需在窗口和边注往返，容易把状态说成写在旁边的提示词。"
+      }
+    },
+    "decision": "选 03。同一顶栏位置、前后两帧和竖向读序直接呈现状态变化；04 的引线更适合一次指明几个构件，增加了跨区寻找。"
+  }
+}

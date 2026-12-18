@@ -1,0 +1,246 @@
+"""Render a verified Harness graphic assignment into an internal review package."""
+
+import argparse
+from datetime import datetime, timezone
+from hashlib import sha256
+from html import escape
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+import tempfile
+
+from . import graphic_handoff, planning_handoff as planning, selection, xhs_visual, xhs_payload, xhs_diversity
+from .graphic_design import choose_style, FONT_BODY, SIZE, write_image
+from .project_control import ProjectGate
+
+
+def short_text(value, label, minimum, maximum):
+    if not isinstance(value, str) or not minimum <= len(value.strip()) <= maximum:
+        raise ValueError(f"{label}须为 {minimum}–{maximum} 字")
+    return value.strip()
+
+
+def content(draft, item):
+    title = short_text(draft["title"], "标题", 6, 64)
+    note = short_text(draft["note"], "正文", 150, 2800)
+    count = 5 if item["format"] == "image_note" else 3
+    cards = draft["cards"]
+    if not isinstance(cards, list) or len(cards) != count:
+        raise ValueError(f"本工单需要 {count} 张图")
+    references = {fact["claim_ref"] for fact in item["evidence"]}
+    used = set()
+    for card in cards:
+        short_text(card["title"], "图卡标题", 4, 38)
+        short_text(card["body"], "图卡正文", 18, 115)
+        refs = card["claim_refs"]
+        if not isinstance(refs, list) or not set(refs) <= references:
+            raise ValueError("图卡引用超出本工单范围")
+        used.update(refs)
+    if not used:
+        raise ValueError("至少一张事实图卡须标注所用依据")
+    if len({card["title"].strip() for card in cards}) != count:
+        raise ValueError("图卡标题重复")
+    return title, note, cards
+
+
+def custom_cards(draft, draft_path):
+    if "xhs_visual" in draft:
+        return xhs_visual.image_paths(draft, draft_path)
+    cards = draft["cards"]
+    if not any("image" in card for card in cards):
+        return None
+    reference = draft.get("visual_reference", {})
+    if not isinstance(reference, dict) or not re.fullmatch(
+        r"https://www\.xiaohongshu\.com/explore/[0-9a-f]{24}", reference.get("url", "")
+    ):
+        raise ValueError("定制图卡须在 visual_reference.url 指定一条对照笔记")
+    for key, label in (("observed", "参考特征"), ("applied", "本稿的应用方式")):
+        short_text(reference.get(key), label, 6, 260)
+    base = draft_path.parent.resolve()
+    paths = []
+    for card in cards:
+        name = card.get("image")
+        if not isinstance(name, str) or Path(name).name != name or Path(name).suffix.lower() != ".png":
+            raise ValueError("每张定制图卡须指定同目录的 PNG 文件名")
+        path = base / name
+        if path.resolve(strict=True) != path or not path.is_file():
+            raise ValueError("图卡文件超出草稿目录")
+        paths.append(path)
+    if len(set(paths)) != len(cards):
+        raise ValueError("每张定制图卡须使用独立的文件")
+    return paths
+
+
+def write_package(folder, project, flow, work, item, draft, *, card_images=None, history=None):
+    title, note, cards = content(draft, item)
+    audit = None
+    if "xhs_visual" in draft:
+        if item["format"] != "image_note" or card_images is None:
+            raise ValueError("视觉自审仅适用于有实图的小红书图文")
+        audit = xhs_visual.approved_review(draft, card_images, history=history)
+    visual_style = (
+        f"{audit['version']}/{audit['selected']}" if audit else
+        "custom" if card_images is not None else choose_style(draft.get("visual_style"), item)
+    )
+    evidence = {fact["claim_ref"]: fact for fact in item["evidence"]}
+    source_lines = [f'- {row["publisher"]} · {row["source_url"]}' for row in evidence.values()]
+    body = note + "\n\n## 来源\n\n" + "\n".join(source_lines)
+    if item["format"] == "image_note" and (problem := xhs_payload.text_problem(title, body)):
+        raise ValueError(f"小红书发布文字预检失败：{problem}，标题≤20、完整正文含来源≤1000，正文须明确 AI 参与说明")
+    images = [f"card-{pos:02d}.png" for pos in range(1, len(cards) + 1)]
+    if card_images is None:
+        for pos, (card, name) in enumerate(zip(cards, images), 1):
+            write_image(folder / name, pos, len(cards), card, evidence, visual_style)
+    else:
+        from PIL import Image
+        if len(card_images) != len(images):
+            raise ValueError("定制图卡数量与工单要求不一致")
+        hashes = set()
+        for pos, (src, name) in enumerate(zip(card_images, images)):
+            raw = src.read_bytes()
+            digest = sha256(raw).digest()
+            if digest in hashes or not 0 < len(raw) <= 12 * 1024 * 1024:
+                raise ValueError("图卡重复或超过 12 MiB")
+            if audit and digest.hex() != audit["rendered"]["images"][pos]["sha256"]:
+                raise ValueError("图卡在审核后发生变化，请重新验图")
+            hashes.add(digest)
+            target = folder / name
+            target.write_bytes(raw)
+            with Image.open(target) as image:
+                if image.size != SIZE or image.format != "PNG":
+                    raise ValueError("定制图卡须为 1080×1440 PNG")
+                image.load()
+    (folder / "正文.md").write_text(f"# {title}\n\n{body}\n",
+                                   encoding="utf-8")
+    paragraphs = "".join(f"<p>{escape(line.strip())}</p>" for line in note.split("\n") if line.strip())
+    sources = "".join(f'<li>{escape(line[2:])}</li>' for line in source_lines)
+    gallery = "".join(f'<figure><img src="{name}" alt="{escape(card["title"], quote=True)}"></figure>'
+                      for name, card in zip(images, cards))
+    (folder / "预览.html").write_text(
+        f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+        f'<title>{escape(title)}</title><style>body{{max-width:48rem;margin:auto;padding:24px;'
+        'font:18px/1.75 system-ui,sans-serif;color:#202d29;background:#f5f2e9}'
+        'figure{margin:24px 0}img{width:100%;height:auto;border-radius:12px}li{overflow-wrap:anywhere}</style>'
+        f'<main><h1>{escape(title)}</h1>{paragraphs}<h2>来源</h2><ul>{sources}</ul>{gallery}</main></html>',
+        encoding="utf-8")
+    entries = []
+    audit_files = ("出图自审.json",) if audit else ()
+    if audit:
+        (folder / audit_files[0]).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for name in ("正文.md", "预览.html", *images, *audit_files):
+        data = (folder / name).read_bytes()
+        entry = {"path": name, "bytes": len(data), "sha256": sha256(data).hexdigest()}
+        if name in images:
+            entry.update(width=SIZE[0], height=SIZE[1])
+        entries.append(entry)
+    manifest = {
+        "candidate_result": {"project_id": project, "mode": "internal", "production_status": "local_files_created",
+                             "delivery_status": "not_submitted", "service_result_code": None,
+                             "registered_content_ref": None, "registered_package_ref": None, "emitted_events": []},
+        "package_manifest": {"internal_only": True, "inputs": {"flow_ref": flow, "work_ref": "#" + work,
+                             "planning_work": "#" + item["planning_work"], "angle_ref": item["angle_ref"]},
+                             "files": entries},
+        "content_variant": {"project_id": project, "title": title, "format": item["format"],
+                            "note_file": "正文.md", "card_order": images, "preview_file": "预览.html",
+                            "visual_style": visual_style,
+                            "card_titles": [card["title"].strip() for card in cards]},
+        "citation_map": {"note": list(evidence.values()),
+                         "cards": {name: card["claim_refs"] for name, card in zip(images, cards)}},
+        "license_manifest": {"evidence_use": "原文链接和可归因事实转述",
+                             "images": "本地文字排版与原创版式，未引用外部图片"},
+        "production_check": {"files": "pass", "image_decode": "pass", "dimensions": "pass",
+                             "publication_review": "pending"},
+    }
+    if audit:
+        manifest["content_variant"]["visual_review_file"] = audit_files[0]
+        manifest["content_variant"]["visual_reference"] = {
+            "library": audit["version"], "style": audit["selected"], "use": "内部风格对照"
+        }
+        manifest["license_manifest"]["images"] = "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+        manifest["production_check"]["xhs_visual_self_review"] = "pass"
+        if "similarity" in audit["rendered"]:
+            manifest["production_check"]["xhs_layout_diversity"] = "pass"
+    elif card_images is not None:
+        manifest["content_variant"]["visual_reference"] = draft["visual_reference"]
+        manifest["license_manifest"]["images"] = "按参考笔记排版的定制图卡，素材使用权须随审阅确认"
+    if item.get("editorial_priority") == graphic_handoff.selection.launch_priority.MAJOR:
+        manifest["package_manifest"]["inputs"].update(
+            editorial_priority=item["editorial_priority"], major_launch=item["major_launch"])
+    (folder / "成品清单.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def deliver(root, home, flow, work, draft, *, card_images=None):
+    gate = ProjectGate(root)
+
+    def verify():
+        result = graphic_handoff.run(root, home, datetime.now(timezone.utc), "verify", flow, work)
+        if result["status"] != "ready":
+            raise ValueError(f"图文工单当前不可交付：{result['status']}")
+        return result["item"]
+
+    with gate.work() as running:
+        if not running:
+            raise ValueError("项目已暂停")
+        item = verify()
+        target = root / "交付" / f"{work}-{flow}"
+        if target.is_dir():
+            manifest = json.loads((target / "成品清单.json").read_text(encoding="utf-8"))
+            inputs = manifest["package_manifest"]["inputs"]
+            if (inputs["flow_ref"] != flow or inputs["work_ref"] != "#" + work
+                    or inputs["planning_work"] != "#" + item["planning_work"]
+                    or inputs["angle_ref"] != item["angle_ref"]):
+                raise ValueError("同名交付目录与本工单不符")
+        else:
+            if item["format"] == "image_note" and "xhs_visual" not in draft:
+                raise ValueError("新的小红书图文须按现行视觉选型方案完成选型与实图自审")
+            history = None
+            if item["format"] == "image_note":
+                protocol = draft["xhs_visual"]
+                if item["assignment_created_at"] >= xhs_visual.MATCH_REQUIRED_FROM_MS:
+                    xhs_visual.match_context(protocol, draft)
+                # Already-delivered topics can finish a narrow C05 repair using their
+                # historical contract. Only fresh topics must use the new contract.
+                first_delivery = not any((root / "交付").glob(f"W*-{flow}/成品清单.json"))
+                if (first_delivery and item["assignment_created_at"] >= xhs_visual.DIVERSITY_REQUIRED_FROM_MS
+                        and not xhs_visual.diversity_enabled(protocol)):
+                    raise ValueError("新选题须用 content-first-v2 和近期实图构图对照")
+                if (first_delivery and item["assignment_created_at"] >= xhs_visual.DIVERSITY_REQUIRED_FROM_MS
+                        and protocol.get("version") != xhs_visual.OPEN_VERSION):
+                    raise ValueError("新选题须用 xhs-open-v3 开放风格库，含 W111 与早期科技薯案例")
+                if xhs_visual.diversity_enabled(protocol):
+                    history = xhs_diversity.recent(root, planning.PROJECT, flow)
+                    xhs_visual.validate_composition(draft, history)
+            staged = Path(tempfile.mkdtemp(prefix=".图文-", dir=target.parent))
+            try:
+                write_package(staged, planning.PROJECT, flow, work, item, draft, card_images=card_images, history=history)
+                verify()
+                staged.rename(target)
+            finally:
+                if staged.exists():
+                    shutil.rmtree(staged)
+    return {"manifest": str((target / "成品清单.json").relative_to(root))}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--flow", required=True)
+    parser.add_argument("--work", required=True)
+    parser.add_argument("--draft", required=True, type=Path)
+    args = parser.parse_args(argv)
+    if not re.fullmatch(r"FLOW-\d{8}-\d{16}", args.flow) or not re.fullmatch(r"W\d+", args.work):
+        parser.error("flow 或工单编号无效")
+    try:
+        draft = json.loads(args.draft.read_text(encoding="utf-8"))
+        receipt = deliver(planning.ROOT, planning.HARNESS_HOME, args.flow, args.work, draft,
+                          card_images=custom_cards(draft, args.draft))
+        print("图文回执 " + selection.encode(receipt))
+    except (OSError, KeyError, TypeError, ValueError, ImportError) as error:
+        print(selection.encode({"status": "blocked", "reason": str(error)}), file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

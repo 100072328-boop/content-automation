@@ -1,0 +1,375 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "GPU 板卡可作强物件，能突出计算硬件。",
+      "limit": "单主体无法同时表达三个逻辑组跨越节点的不同通信，易读成单品。",
+      "treatment": "封面放原创板卡线稿；内页用三条连接线另行拆解。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "TP、DP、PP 有同口径的通信对象。",
+      "limit": "并列条目在同一机器边界上的关系不直观，若堆三组实景会暗示不同产品。",
+      "treatment": "封面做三个小型版图，下页采用三条交错图文带、每条独立画节点框。"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "可把链路验证写作两帧操作。",
+      "limit": "没有真实终端或试验结果；窗口叙事易把机制读成实录。",
+      "treatment": "原创空白试验窗标路径、拓扑和映射，以状态区隔步骤。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "核心是节点边界、通信对象、布局与调度的联系。",
+      "limit": "正式标题长，封面需要三层以上字阶且保留条件；不能画无依据的测量刻度。",
+      "treatment": "用同一坐标系的节点框与连接线标内部、跨边界；三方式逐行拆解，后两页把传输和调度核查转成工程草图。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "后段有记录清单及四个核对动作。",
+      "limit": "手账的可收藏性适合尾页，却弱化首图的节点约束；易把方法读成固定攻略。",
+      "treatment": "用四分区可填写活页和三张小型 GPU 草图，但每条链路必须重新标来源。"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 65.0,
+    "02": 87.0,
+    "03": 66.0,
+    "04": 97.0,
+    "05": 74.0
+  },
+  "reference": {
+    "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_3_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "冷灰纸底、蓝墨标题和淡青衬板，正文保持深灰高对比",
+      "用边界线、分区和红色窄注框指向具体节点或通信路径，红不铺底",
+      "大小字阶、留白以及局部原创半调/线稿；各页随机制、对照和清单改变结构"
+    ],
+    "avoid": "不复制活动原文、摄影、奖品、日期、标识或版面；不得把原参考当图片素材或上传。"
+  },
+  "plans": [
+    {
+      "task": "读懂主题和边界",
+      "question": "哪些通信尽量不出节点？",
+      "must_read": "TP 尽量节点内；DP、PP 可跨节点",
+      "relation": "两个假设节点中的 GPU 组及跨节点逻辑线；不展示完整真实配置",
+      "disclosure": "图上写 AWS 建议与特定环境，图示标性质",
+      "check_360": "完整题名与两种连接关系均可读",
+      "style_rule": "蓝大字、浅灰纸、红圈注只标节点边界"
+    },
+    {
+      "task": "分辨三个通信关系",
+      "question": "TP、DP、PP 各自通信的对象是什么？",
+      "must_read": "层内部分结果；计算组间同步；相邻阶段传递中间激活",
+      "relation": "三条独立示意，节点框与不同组或阶段明确标注；不把三方式当互斥",
+      "disclosure": "AWS 文章建议，特定集群；三种简化示意",
+      "check_360": "按每行节点框和线端读出通信对象",
+      "style_rule": "分区对照，蓝色标题红色注意签"
+    },
+    {
+      "task": "说明验证顺序",
+      "question": "先确认什么，再记录什么？",
+      "must_read": "实际传输路径；计数；节点关系；共享设备",
+      "relation": "上部试验卡和下部拓扑草图；两层分别写核查目标",
+      "disclosure": "工程建议、无真实硬件和测试结果",
+      "check_360": "能辨认实际路径核查与拓扑记录的不同",
+      "style_rule": "蓝墨图解、少量红框注重点"
+    },
+    {
+      "task": "连接逻辑布局与实际调度",
+      "question": "布局图怎样对应实际分配？",
+      "must_read": "显存约束；逻辑组；实际节点；阶段顺序",
+      "relation": "左右两列分别表示逻辑切分和机器放置，仅用假设的两个 PP 阶段、每阶段一个节点内 TP 组举例，不展示完整训练配置；DP 关系见 P2",
+      "disclosure": "工程建议；图中明确假设；若放不下须重评，不保证最优",
+      "check_360": "理解逻辑组与实际分配是两个检查层次",
+      "style_rule": "蓝墨线和小红签定位边界"
+    },
+    {
+      "task": "可抄的记录单",
+      "question": "什么需要留下才能复核布局？",
+      "must_read": "配置；映射；通信；路径与耗时；固定可比条件",
+      "relation": "四条待记录字段，没有虚构读数",
+      "disclosure": "建议用自有环境记录，未实测",
+      "check_360": "四项逐项可读，结尾限制清楚",
+      "style_rule": "窄红编号、蓝文字、白纸记录栏"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "d691a9c394eeb823d6207c6b61b6ea996fc199d914228fef9a99f96796dfa1b3",
+        "image_sha256": [
+          "2298c87fb640a688a40d837987fd0ccf128cf88a84007273d7509ea7dbad3b02",
+          "8a4475f67809c7424e2a773f88db1b431b35767747c69ca0ee09beff5cca9189",
+          "0252726f5837dcb40da067cffdbe124fe7dc6576eac98d94827d40b6d4c0d2cf",
+          "11918a29583ff8db20775e2fbc83658ad1982c068593a97c9ea6869715a0d34d",
+          "6975bd2e38e2e8e67ed422fdd38630c72547c5f81e90a303a27ce1f0a11f7610"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_3_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "W184-issue-1：新标题按跨GPU节点训练：/三种并行/怎么布局？断三行，青底只有末行；原尺寸和360实看题意完整、留白清楚，节点线、AWS限定原样。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "对照锁定 04 原图，灰纸、蓝墨大标题与浅青高亮、窄红注及中性正文一致；红只提示边界、编号和限制。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P2 组间同步、阶段间激活移至框下，不挤压节点标注；P4 假设行位于图前；P3 双层与 P5 记录单独结构。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "节点框四角定位、芯片针脚、引线和灰格纸细节服务关系；相较参考半调拼贴，原创线稿质感更简单。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1 一张边界图；P2 三条独立关系；P3 先测试路径再画共享设备拓扑；P4 左右映射且假设醒目；P5 变为记录栏。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "新 P1 原尺寸与360实看，标题、红色来源框、特定条件、DP/PP跨节点线及TP组清楚；P2–5原图和360缩览与W179已目检定版逐字节相同，另复看P2和P5手机图。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "新题名逐字与封面三行、draft title及cards[0].title对照；原正文及其余四卡逐字段相同。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "承接W179实查HTTP 200原文及其机制说明，当前简报同claim/source版本和哈希，引用、URL及正文字节不变；没有新事实。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "只采用 AWS 特定环境建议，三种机制用原创简释；DP 同步方式写随实现而变，不引用损失数据或推断性能、价格。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1/2 明标 AWS 特定集群建议，P3–5 写工程建议；非独立验证。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "文章是工程技术建议而非发布公告；图示不写为实际部署或测试报告。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文与封面均限定特定集群；模型和显存约束、路径与实际放置需本地复核，无普适最优或收益承诺。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1 线旁 DP / PP 与节点内 TP 明确区分；P4 图前标假设两个 PP 阶段、页脚非完整配置；P3/P5 明示建议及无实测。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "图页底注分明：P1/2 归因，P3/4 工程建议与示意，P5 无数据；重要限制另在正文及图内。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "仅修题名和题名像素，封面差异框(62,119,880,441)，标题区外每像素相同。P2–5、正文、事实、来源、AI声明及许可不改。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1 总结问题，P2 三种通信，P3 环境验证，P4 切分与实际放置，P5 记录。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题18/20，正文794/1000；五图解码1080×1440，360缩览清楚，卡文18–115字；无裁切压字。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "W184-issue-1：新题《跨GPU节点训练：三种并行怎么布局？》18 UTF-16（≤20），保留GPU跨节点训练及三种并行布局的提问。未增事实。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "从模型容量约束引入，解释三种通信对象，给出四个核查动作和记录字段；为本地审阅独立可读。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "原文地址由来源栏保留，正文明确 AI 辅助及原创拓扑示意、未实测。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原尺寸和360均能读到完整18码元新标题、AWS建议、特定集群、DP/PP跨节点与节点内TP，除了上部题头，其余像素同原。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原尺寸与 360：三个术语、部分结果/组间同步/阶段间激活完整，红字移出节点间窄缝；条件无丢失。 本次与W179定版两尺度哈希一致，保留已验结论。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "与首轮原图和缩览同字节；分清链路试验与拓扑记录，底注非真实网络。 本次与W179定版两尺度哈希一致，保留已验结论。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图与 360 均先读到假设两个 PP 阶段；左逻辑右实际映射、阶段下行线和显存限制清楚。 本次与W179定版两尺度哈希一致，保留已验结论。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "与首轮两尺度同字节；四项字段均无虚构值，复核条件标明。 本次与W179定版两尺度哈希一致，保留已验结论。"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "production_notes": {
+      "work": "W185",
+      "planning_work": "W176",
+      "pool_revision": 48,
+      "qualification_checked_at_utc": "2026-12-18T00:57:43.537731+00:00",
+      "handoff_deadline": "2026-12-18T16:07:20+00:00",
+      "reference_sha256": "52af4c94cd69d04cdac1c93b2da83e8c7b94f1296f5a99837643ac9137b946bd",
+      "renderer": "work/W185_GPU跨节点并行布局_标题返工首轮/GPU并行布局_封面标题渲染.py",
+      "renderer_sha256": "8ea10179b86dc7b6579eb86377e62af5d1ddae3f10a13695cadfbdfe7d42a624",
+      "first_renderer": "work/W179_GPU跨节点并行布局_蓝图首轮/GPU并行布局_原创渲染.py",
+      "first_renderer_sha256": "e1d98010751f8a22c7fc9c24c70176002d813868c97626dfad14310a2d49e65e",
+      "engine": "Pillow 11.3.0",
+      "font": "Noto Sans CJK SC 2.004 / SIL OFL 1.1，字形像素输出，不分发字体",
+      "font_license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "source_checks": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+        "source_ref": "source-rss-auto-b9955485cba34cd85e2f48b1:announcement@1",
+        "source_sha256": "0c91c821d35b16a86542794ab8becf48ca7adae5e9589a3d44a1133553e8f54b",
+        "formal_claim": "claim-rss-auto-b9955485cba34cd85e2f48b1:announcement@1",
+        "original_read": "本单公开文章 HTTP 200，正文检索到 Choose the layout 段及 How a training job uses the network 中 TP、DP、PP 机制和 AWS 特定集群描述；仅做原创归因和工程建议，不取数据、照片、图表；未重登记证据。"
+      },
+      "source_valid_until": "2026-12-20T16:07:20+00:00",
+      "rule_ref": "xhs-image-note-2026-12-17.1",
+      "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+      "utf16": {
+        "title": 18,
+        "note": 794
+      },
+      "connector_title_limit": 20,
+      "connector_title_check": "pass：18 ≤ 20，依独立返工单授权缩短；仍限内部审阅",
+      "connector_note_check": "pass：正文字段不超过 1000；有 AI 参与说明",
+      "publication": "pending",
+      "media": "原创本地线稿和控字；未外传原参考、未生成或引用测试数据、未调用付费生成",
+      "snapshot_paths": [
+        "work/W185_GPU跨节点并行布局_标题返工首轮/手机预检/预检快照.json"
+      ],
+      "source_work": "W179",
+      "source_manifest": "交付/W179-FLOW-20261218-3344152228140598/成品清单.json",
+      "source_manifest_sha256": "5020295ceb3d3174ca7ee921357712587c37a753dbe180e8739386dfc9bb07e1",
+      "quality_issue": "W184-issue-1",
+      "rework_round": 1,
+      "parent_renderer": "work/W179_GPU跨节点并行布局_蓝图第二轮/GPU并行布局_原创渲染.py",
+      "parent_renderer_sha256": "4f398c094b51509e88a4e8493f3f2a4a1bde27acfae5fa8b9ab7b09b7bc4049b",
+      "parent_snapshot": "517e64dda7f21d105383c21e44daea66b0240b8adcf21d2fdfb8a678208c246d",
+      "pixel_difference_bbox": [
+        62,
+        119,
+        880,
+        441
+      ],
+      "unchanged_card_images": [
+        "card-02.png",
+        "card-03.png",
+        "card-04.png",
+        "card-05.png"
+      ],
+      "source_verification": "沿用W179核验，当前简报证据完整相同，未新增或重登记事实",
+      "prior_title": "大模型跨 GPU 节点训练：张量、数据和流水线并行应该怎样布局？"
+    }
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "d691a9c394eeb823d6207c6b61b6ea996fc199d914228fef9a99f96796dfa1b3",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "2298c87fb640a688a40d837987fd0ccf128cf88a84007273d7509ea7dbad3b02"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "8a4475f67809c7424e2a773f88db1b431b35767747c69ca0ee09beff5cca9189"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "0252726f5837dcb40da067cffdbe124fe7dc6576eac98d94827d40b6d4c0d2cf"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "11918a29583ff8db20775e2fbc83658ad1982c068593a97c9ea6869715a0d34d"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "6975bd2e38e2e8e67ed422fdd38630c72547c5f81e90a303a27ce1f0a11f7610"
+      }
+    ],
+    "selection_scores": {
+      "01": 65.0,
+      "02": 87.0,
+      "03": 66.0,
+      "04": 97.0,
+      "05": 74.0
+    },
+    "selected": "04"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "分辨三种并行通信跨过哪种机器边界，并知道从路径、拓扑到布局、放置的复核顺序。",
+    "structure": "explain",
+    "anchor": "AWS 的建议关注的是哪类通信跨过机器边界",
+    "trials": {
+      "04": {
+        "cover": "大题下两台节点的原创线稿，蓝实线为内部 TP、跨边界虚线标 DP 或 PP；底部贴 AWS 特定环境建议。",
+        "key_card": "三条横栏用同长度节点框，TP 线在一个框内，DP 连接两个计算组，PP 连接阶段 A/B；各线写所传对象。",
+        "reader_check": "360 下先看节点框和线端，再读各标签，能在同一尺度辨内外；标题较长需分行。"
+      },
+      "02": {
+        "cover": "黑场将三种并行分别做成三枚蓝青标题条与设备小样，底下再写节点内外。",
+        "key_card": "交错图文带依次给三张独立示意图和术语，不共享边界坐标。",
+        "reader_check": "词名易定位，但要往返三栏比较边界；首图可能像 GPU 类型盘点，读者可能忽略同一节点边界。"
+      }
+    },
+    "decision": "核心不是三物盘点，而是通信怎样跨物理边界；04 的框、引线和批注能把三个逻辑对象与节点空间关系放在同口径中。"
+  }
+}

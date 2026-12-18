@@ -1,0 +1,106 @@
+from contextlib import closing, redirect_stdout
+from datetime import datetime, timedelta, timezone
+import io
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from opsloop import selection, trusted_topics
+from opsloop.analyzer import LICENSE
+
+
+NOW = datetime(2026, 12, 16, 1, tzinfo=timezone.utc)
+PROJECT = selection.PROJECT
+
+
+class TrustedTopicsTest(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        (self.root / "config").mkdir()
+        (self.root / "data").mkdir()
+        self.sources = {}
+        for name, role in (("company", "primary"), ("paper", "media"), ("founder", "specialist"),
+                           ("other", "specialist")):
+            self.sources[name] = {"source_id": name, "name": name, "enabled": True,
+                                  "license_status": LICENSE, "allowed_hosts": [name + ".test"],
+                                  "intelligence": {"publisher_id": name, "role": role}}
+        self.write_registry()
+        self.policy = {
+            "project_id": PROJECT, "official": ["company"], "media": ["paper"],
+            "founders": {"founder": "founder"},
+            "events": {"skydive": {"name": "Skydive", "aliases": ["Skydive", "Sky-Dive"],
+                                   "origin": ["company"], "audience": "个人用户", "question": "能操作哪些应用？"}},
+        }
+        (self.root / "config/b04-trusted-sources.json").write_text(json.dumps(self.policy))
+        self.db = self.root / "data/collector.db"
+        with closing(sqlite3.connect(self.db)) as db, db:
+            db.execute("""CREATE TABLE raw_signals (id INTEGER PRIMARY KEY,project_id TEXT,source_id TEXT,title TEXT,
+                summary TEXT,canonical_url TEXT,source_published_at TEXT,first_discovered_at TEXT,
+                content_version INTEGER,license_status TEXT)""")
+
+    def write_registry(self):
+        (self.root / "config/collector-sources.json").write_text(json.dumps({
+            "project": {"project_id": PROJECT}, "sources": list(self.sources.values())}))
+
+    def add(self, source, title, age=2, url=None, license_status=LICENSE):
+        published = (NOW - timedelta(hours=age)).isoformat()
+        with closing(sqlite3.connect(self.db)) as db, db:
+            index = db.execute("SELECT COUNT(*)+1 FROM raw_signals").fetchone()[0]
+            db.execute("INSERT INTO raw_signals VALUES(?,?,?,?,?,?,?,?,?,?)",
+                       (index, PROJECT, source, title, "", url or f"https://{source}.test/{index}",
+                        published, published, 1, license_status))
+
+    def topics(self, now=NOW, reset=None):
+        return trusted_topics.scan(self.root, PROJECT, now, {"mode": "running", "lastResetAt": reset},
+                                   selection.timestamp)
+
+    def test_trust_is_bound_to_registry_publisher_and_link(self):
+        self.add("company", "AI official announcement")
+        self.add("paper", "AI media reporting")
+        self.add("founder", "AI founder update")
+        self.add("other", "AI post that claims to be from a founder")
+        self.add("founder", "AI copied by another account", url="https://other.test/copy")
+        self.add("paper", "AI private content", license_status="private")
+        cards = [slot["angles"][0] for slot in self.topics()]
+        self.assertEqual({card["evidence"][0]["source_category"] for card in cards},
+                         {"official", "media", "founder"})
+        self.assertEqual(len(cards), 3)
+        self.assertTrue(all(card["precheck"]["purpose"] == "internal_planning" for card in cards))
+        self.sources["founder"]["intelligence"]["publisher_id"] = "other"
+        self.write_registry()
+        self.assertEqual(len(self.topics()), 2)
+
+    def test_original_publication_window_and_reset(self):
+        self.add("company", "Meet Skydive", age=30)
+        self.add("paper", "Hands on with Sky-Dive", age=2)
+        [slot] = self.topics()
+        [card] = slot["angles"]
+        self.assertEqual(card["freshness"], "backup")
+        self.assertEqual(card["publisher_count"], 2)
+        self.assertEqual(card["evidence"][0]["source_category"], "official")
+        self.assertEqual(self.topics(NOW + timedelta(hours=6)), [])
+        self.assertEqual(self.topics(reset=NOW.isoformat()), [])
+
+    def test_hotspots_stay_separate_from_formal_pool_even_with_old_configuration(self):
+        self.add("company", "Meet Skydive")
+        self.add("paper", "深圳推出 AI 本地试点", age=30)
+        self.policy["priority_seats"] = 15
+        (self.root / "config/b04-trusted-sources.json").write_text(json.dumps(self.policy))
+        with patch.object(selection, "ROOT", self.root), patch("opsloop.selection.datetime", wraps=datetime) as clock:
+            clock.now.return_value = NOW
+            summaries = []
+            for action in ("status", "hotspots"):
+                stream = io.StringIO()
+                with redirect_stdout(stream):
+                    self.assertEqual(selection.main([action]), 0)
+                summaries.append(json.loads(stream.getvalue()))
+        status, leads = summaries
+        self.assertEqual((status["active_count"], leads["count"]), (0, 2))
+        self.assertEqual(leads["topics"][0]["cluster_id"], "trusted-skydive")
+        self.assertEqual(leads["topics"][1]["angles"][0]["freshness"], "backup")
+        self.assertFalse((self.root / "data/selection").exists())

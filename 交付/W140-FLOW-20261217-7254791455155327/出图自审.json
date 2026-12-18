@@ -1,0 +1,496 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "原机械手可聚焦“谁能按启动”，对应正文“能编辑不代表能启动”。",
+      "limit": "第二道人工审批容易沦为边注，读者可能默认“按得动”即“该按”。",
+      "treatment": "以一个原创双层按钮作封面焦点，在旁边用两条说明解释审批与权限；不复用机械手。"
+    },
+    "02": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 5
+      },
+      "evidence": "正文关键是两种不能互代的确认，同口径并列读；真参考把两个项目的物件和短标签错位配对。",
+      "limit": "没有获准的产品实拍或界面。要原创签审单与身份牌，并明示图示。",
+      "treatment": "暖色签审单与冷灰身份牌构成双物件并读；P2 两栏统一对象和由谁确认的两行口径，P3/P4 各自展开。"
+    },
+    "03": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "原 CRT 窗口可以表现等人回复和工具权限提示。",
+      "limit": "叠窗容易误读成真实产品界面或系统强制拦截，弱化并列。",
+      "treatment": "自绘双终端窗口，一窗仅记人工待批、另一窗仅显示授权范围，窗外写明为合成图解。"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "蓝图的分区与引线可把审批判断与权限验证分别画进双泳道。",
+      "limit": "把关口画成主流程会暗示过第一关才自动进入/取得下一关；需要额外标明无授权传递。",
+      "treatment": "封面只在两条关系线上标各自终点；内页分蓝图两泳道，把两种凭据画成互不递交的开路。"
+    },
+    "05": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "正文结尾有两行可抄记录，原第 2 页蓝夹板适合行动字段。",
+      "limit": "主矛盾是比较而非教人一步步参与；贴纸和空白线会把正文变成任务单。",
+      "treatment": "原创奶油纸审阅手账，双栏分别记审批与权限，末页用标签贴归档两个反例。"
+    }
+  },
+  "selected": "02",
+  "selection_scores": {
+    "01": 56.0,
+    "02": 93.0,
+    "03": 54.0,
+    "04": 87.0,
+    "05": 66.0
+  },
+  "reference": {
+    "path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "黑场留空，用一组骨白巨字加蓝青短标题，细点阵只在页缘。",
+      "以两种带质感的原创物件帮助读者辨认两类凭据，图/字错位但不遮挡。",
+      "能并读的字段统一对齐；展开各自关口时交换图文位置，尾页以窄线和短注收束。"
+    ],
+    "avoid": "不复制源图、项目名、照片、设备和界面、广告标识、引语、装饰图标或具体构图。无第三方图片或字体外链。"
+  },
+  "plans": [
+    {
+      "task": "封面：摆出两种凭据",
+      "question": "方案批了，等不等于账号能启动招募？",
+      "must_read": "人工审批／研究方案；招募权限／执行账号。",
+      "relation": "并列放原创建议单和实体身份牌，等号划线分隔，两物不互相授权。",
+      "disclosure": "页脚明示依据教程、图为原创概念物件。",
+      "check_360": "360 px 先读问题，再逐件读对象标签和不等式。",
+      "style_rule": "黑底、骨白大标题、蓝青词签；不同物件用暖纸和灰蓝卡材质区分。"
+    },
+    {
+      "task": "关键内页：同题对照",
+      "question": "两项各检查什么？从哪里确认？",
+      "must_read": "方案／人工确认；账号／Listen Labs 权限；不可替代。",
+      "relation": "两栏同口径按“核对对象—确认方式”读，不画成一个先后权限链。",
+      "disclosure": "文首写教程归因，图内是本文归纳；页脚含来源。",
+      "check_360": "360 px 从任一栏起读，都能把批准和权限各配对一次。",
+      "style_rule": "蓝青标题负责区分两栏，同一行基线便于并读，黑色间距留出呼吸。"
+    },
+    {
+      "task": "说明审批关口",
+      "question": "Skill 里的等待批准是什么？",
+      "must_read": "AWS Quick／Skill／先拟方案／等人工批准；流程指令。",
+      "relation": "原创签审单与步骤区左右交错；只表示建议顺序，不画锁或保证拦截。",
+      "disclosure": "教程转述直接归给 AWS 与 Listen Labs，不冒用正式权限 claim；标“非界面”。",
+      "check_360": "360 px 可读两步和非硬控制限定，不把空白签审单当通过记录。",
+      "style_rule": "保留实物＋蓝青名称＋短说明，将较大物件移到画面右侧。"
+    },
+    {
+      "task": "说明权限关口",
+      "question": "编辑研究是否等于能启动招募？",
+      "must_read": "Listen Labs／MCP／网页端同样权限；启动招募权限。",
+      "relation": "原创身份牌搭左图右文，下方分两行“可编辑”和“可启动”不是同一权限。",
+      "disclosure": "注明原文权限段；不展示真实账号、凭据、角色名或界面。",
+      "check_360": "360 px 能理解“能编辑 ≠ 能启动”，产品名及 MCP 完整。",
+      "style_rule": "黑场下用冷灰牌配蓝青标题和骨白说明，不模拟产品屏幕。"
+    },
+    {
+      "task": "末页：可抄的两栏记录",
+      "question": "评审后应分别留下什么？",
+      "must_read": "批准人／方案版本；执行账号／招募权限；互不代替。",
+      "relation": "上方两条空白记录，下方两个反例；无勾选和真实人物。",
+      "disclosure": "明确本文建议，非产品教程步骤或测试结果。",
+      "check_360": "360 px 顺读两条再读反例，不从留白猜成默认批准。",
+      "style_rule": "沿用黑场与蓝青小编号，自拟空白表单，不复刻项目胶囊。"
+    }
+  ],
+  "review": {
+    "rounds": [
+      {
+        "snapshot": "c9848ec2abd31c1eaeb61a425faa3f6a91eb3db54f23e8a2a8335420e07ab3e6",
+        "image_sha256": [
+          "ca506a11a48470fffdabdae55b5cb78702f17d26424e4d31bfd9f664d43b0bf6",
+          "0036694557ffd69087b631996e8a43e1bc529217aa921559db2d2e99c5fd208a",
+          "9fa0d76d8dbdcb6a697c10733230bad4a8c125e79cdc5a963e298494fa0bc4d2",
+          "50268399272629c9f9e66ef9042921e2626340489c209a5c4742ba68a65565fc",
+          "adaaba69b49985c70cb591388618005a3749d3f50dd16fd82ea2c6d72db55477"
+        ],
+        "reference_path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "同一锁定参考的骨白大字先读。P1 360 px 独立能读题、签审单与身份牌两物件、不等号及两签；没有把参考设备或标识搬进图。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "黑场留白、骨白题与蓝青短标题在五页连续；P2 同层灰字和白字可辨，P3 关键限定不降为页脚。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "顶部点阵淡出，P1 圆角物件图与正文有独立空隙；P2 同行对应、P3/P4 图文左右换向、P5 用横行记录。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "签审单边缘、暖冷材质可辨；P1/P3 的类签名线引发语义误读。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P2–P4 职责清晰，P5 仅问是否核对，没有直接问是否具有权限。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "两种尺寸标题和正文读得清，P3 装饰笔迹在缩图像签名，待去掉。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页按两尺寸对照标题、正文、图注与页脚，P3 的 Skill 和 P4 的 MCP 均未误排。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "正文附 AWS 与 Listen Labs 合写的教程。P2/P4 使用正式 claim；P3 的等待批准在教程 A Skill in AWS Quick saves a repeatable process as instructions 一段直接查到，不用正式权限证据冒充流程指令的独立验证。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "教程 permissions 段说 MCP 遵循网页端权限并需要启动招募权限；P3 只说 Skill 可以写等待批准的指令，明确不是系统硬限制。P1/P2 说两种确认互不替代，P4 不说编辑就能启动。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "封面、P2–P4 署合写教程；P2 标本文归纳，P5 和笔记评审记录写建议；笔记开头明确假设。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "文章不说已经部署、平台覆盖或支持某地区；未复述访谈案例，不许诺效率、研究质量、合规。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "P3 关键限定在正文与底部大字；P4 权限前提在正文且单列；P5 区分有权限但未审批与审批通过但无权限。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P1/P3 概念签审单有手写状符号，易被读成签过，尤其与“等待批准”冲突。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "来源与示意性质放底注，流程指令非硬控、权限限制、两项不得互代留在主体。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "首轮无外部图，但两张签审单需去掉签字状笔迹，且末页需明确权限是否具备。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "封面两个判断、P2 横向对照、P3 展开 Quick、P4 展开权限、P5 用两条纪要收束。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "两尺寸均无关键裁切、遮挡、断词；五图正文在 18–115 字，标题单选，正文和标题满足项目内部 UTF-16 约束。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "笔记标题“方案批了，账号就能招募吗？”与封面同题，P2 解答，不夸大产品能力。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "以假设评审开篇，不用访谈案例。依次解释 Skill、MCP 和执行账号角色，对照两种易混情形，并给可复用的两行核对。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "笔记写明 AI 辅助文案和原创绘图脚本，P1/P3/P4 明示概念物件，不将生成视觉当真实界面或实拍。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "1080 原图和 360 px 均读到问题、两种物件、标签与不等号；左签审单底部存在类手写签字笔迹，容易读成已签。",
+            "position": "P1 签审单下半部",
+            "expected": "空白签审单不暗示已批准",
+            "edit": "用空白虚线取代类签名笔迹；P3 增“空白签审单”短注",
+            "preserve": "保持暖纸、板夹、空的复选框和审批段，不修改对象关系",
+            "recheck": "原尺寸和 360 px 均不见类似签名的墨迹，P3 能读出空白标注"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "1080 原图和 360 px 对照“研究方案／执行账号”，两列按相同口径读，来源与本文归纳标识可辨。"
+          },
+          {
+            "page": 3,
+            "result": "fail",
+            "observed": "1080 原图和 360 px 读到先拟后等待和不是系统硬限制，但右侧签字状墨迹削弱“等待”信息。",
+            "position": "P3 签审单下半部",
+            "expected": "空白签审单不暗示已批准",
+            "edit": "用空白虚线取代类签名笔迹；P3 增“空白签审单”短注",
+            "preserve": "保持暖纸、板夹、空的复选框和审批段，不修改对象关系",
+            "recheck": "原尺寸和 360 px 均不见类似签名的墨迹，P3 能读出空白标注"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "1080 原图和 360 px 读到 Listen Labs、MCP 同权限、编辑与启动分开，无真实账号。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "1080 原图和 360 px 上的权限字段原写“权限已核对？”，可能只记录动作，未明确记录有无；两种反例仍可见。"
+          }
+        ],
+        "blockers": [
+          "P1/P3 审批概念物件可能误作已签。"
+        ],
+        "render_source": {
+          "path": "work/W140_研究审批与招募权限_图鉴首轮/研究审批与招募权限_原创渲染.py",
+          "sha256": "745c26d296e340132554cb828b713927b19b0b2fc9134a85879cc15ed882f749",
+          "pillow": "11.3.0",
+          "method": "Pillow 本地确定性几何、材质、文字层；Noto Sans CJK SC 2.004，SIL OFL 1.1，仅交像素"
+        },
+        "source_review": {
+          "claim_ref": "claim-rss-auto-19ee8321c518c217a609a894:announcement@1",
+          "source_ref": "source-rss-auto-19ee8321c518c217a609a894:announcement@1",
+          "source_sha256": "91984a17fe5195687dabc1a71d36291afaaffe3b885716d57f788b334376693e",
+          "source_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
+          "locator": "permission to start recruitment 段；Quick Skill 等批准仅用教程流程段佐证。",
+          "rights": "只做事实转述，无来源引文、媒体或截图"
+        },
+        "rule_snapshot": {
+          "ref": "xhs-image-note-2026-12-17.1",
+          "path": "config/小红书普通图文规则-2026-12-17.md",
+          "sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+          "scope": "项目内部规格；账号适配、实际平台发布规则待独立核验"
+        }
+      },
+      {
+        "snapshot": "c9848ec2abd31c1eaeb61a425faa3f6a91eb3db54f23e8a2a8335420e07ab3e6",
+        "image_sha256": [
+          "e6e223ab75f804a9f52ae4d674f59bf59ca494f70d317953476bf2ed4dfad51a",
+          "0036694557ffd69087b631996e8a43e1bc529217aa921559db2d2e99c5fd208a",
+          "2636690f9d1e68f188027e27096644addd3a2a7325711fd592b6bd30f733f089",
+          "50268399272629c9f9e66ef9042921e2626340489c209a5c4742ba68a65565fc",
+          "1b277ba60418ffadcb26b60f61179c7afcf3447c3ef288470cf36eedd5d59c07"
+        ],
+        "reference_path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "同一锁定参考的骨白大字先读。P1 360 px 独立能读题、签审单与身份牌两物件、不等号及两签；没有把参考设备或标识搬进图。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "黑场留白、骨白题与蓝青短标题在五页连续；P2 同层灰字和白字可辨，P3 关键限定不降为页脚。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "顶部点阵淡出，P1 圆角物件图与正文有独立空隙；P2 同行对应、P3/P4 图文左右换向、P5 用横行记录。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "原创板夹、纸面折角、身份牌实体边缘与渐层保留；较参考的实拍材质，程序插画质感更简。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2 方案和账号同规格并排，不画成先后箭头；P3/P4 各以单物展开；P5 空白记录与下方反例分区。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "五张逐读 1080×1440 和 360×480，P1 区分物件标签、P2 可横看也可竖读一列、P3 空白标注可辨、P4 两个条件独立、P5 两种反例不串行。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页按两尺寸对照标题、正文、图注与页脚，P3 的 Skill 和 P4 的 MCP 均未误排。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "正文附 AWS 与 Listen Labs 合写的教程。P2/P4 使用正式 claim；P3 的等待批准在教程 A Skill in AWS Quick saves a repeatable process as instructions 一段直接查到，不用正式权限证据冒充流程指令的独立验证。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "教程 permissions 段说 MCP 遵循网页端权限并需要启动招募权限；P3 只说 Skill 可以写等待批准的指令，明确不是系统硬限制。P1/P2 说两种确认互不替代，P4 不说编辑就能启动。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "封面、P2–P4 署合写教程；P2 标本文归纳，P5 和笔记评审记录写建议；笔记开头明确假设。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "文章不说已经部署、平台覆盖或支持某地区；未复述访谈案例，不许诺效率、研究质量、合规。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "P3 关键限定在正文与底部大字；P4 权限前提在正文且单列；P5 区分有权限但未审批与审批通过但无权限。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1/P3 夹板无签名或勾选，P3 加“空白签审单”。身份牌没有真实账号、名字和凭据。材料全在本地绘制；不是产品图或案例图。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "来源与示意性质放底注，流程指令非硬控、权限限制、两项不得互代留在主体。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "改 P1/P3 的签字状笔迹为空行、P3 增清楚示意注、P5 字段改为有无招募权限。未改两张事实对照图的原尺寸和 360px 哈希保持。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "封面两个判断、P2 横向对照、P3 展开 Quick、P4 展开权限、P5 用两条纪要收束。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "两尺寸均无关键裁切、遮挡、断词；五图正文在 18–115 字，标题单选，正文和标题满足项目内部 UTF-16 约束。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "笔记标题“方案批了，账号就能招募吗？”与封面同题，P2 解答，不夸大产品能力。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "以假设评审开篇，不用访谈案例。依次解释 Skill、MCP 和执行账号角色，对照两种易混情形，并给可复用的两行核对。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "笔记写明 AI 辅助文案和原创绘图脚本，P1/P3/P4 明示概念物件，不将生成视觉当真实界面或实拍。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "两尺寸均先读两行问题，再读左人工审批和右招募权限。实线与空点线不构成签名，不等号及页脚明确示意。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "两尺寸中的 P2 与已目检首轮逐字节及缩览哈希一致；对象与依据在两栏齐平，底部等式斜划清楚。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "两尺寸读完 AWS Quick 的 Skill、先拟方案、等批准及非系统硬限制；右下“空白签审单”可辨、签线无签名。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "两尺寸 P4 与已目检首轮逐字节一致；编辑权限和启动招募权限各有独立一行，账号牌非真实界面。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "两尺寸可读“批准人／方案版本”及“执行账号／有招募权限？”，下面按两个反例分别处理，空白不代表通过。"
+          }
+        ],
+        "blockers": [],
+        "render_source": {
+          "path": "work/W140_研究审批与招募权限_图鉴第二轮/研究审批与招募权限_原创渲染.py",
+          "sha256": "c039e12ca3bcabf0aded9a4aec087fccc90188e185f4783abe0cf43a50c7b6d7",
+          "pillow": "11.3.0",
+          "method": "Pillow 本地确定性几何、材质、文字层；Noto Sans CJK SC 2.004，SIL OFL 1.1，仅交像素"
+        },
+        "source_review": {
+          "claim_ref": "claim-rss-auto-19ee8321c518c217a609a894:announcement@1",
+          "source_ref": "source-rss-auto-19ee8321c518c217a609a894:announcement@1",
+          "source_sha256": "91984a17fe5195687dabc1a71d36291afaaffe3b885716d57f788b334376693e",
+          "source_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
+          "locator": "permission to start recruitment 段；Quick Skill 等批准仅用教程流程段佐证。",
+          "rights": "只做事实转述，无来源引文、媒体或截图"
+        },
+        "rule_snapshot": {
+          "ref": "xhs-image-note-2026-12-17.1",
+          "path": "config/小红书普通图文规则-2026-12-17.md",
+          "sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+          "scope": "项目内部规格；账号适配、实际平台发布规则待独立核验"
+        }
+      }
+    ],
+    "chosen": 2
+  },
+  "scores": [
+    {
+      "visual": 91.2,
+      "copy": 92,
+      "blocking": 3
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "c9848ec2abd31c1eaeb61a425faa3f6a91eb3db54f23e8a2a8335420e07ab3e6",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "e6e223ab75f804a9f52ae4d674f59bf59ca494f70d317953476bf2ed4dfad51a"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "0036694557ffd69087b631996e8a43e1bc529217aa921559db2d2e99c5fd208a"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "2636690f9d1e68f188027e27096644addd3a2a7325711fd592b6bd30f733f089"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "50268399272629c9f9e66ef9042921e2626340489c209a5c4742ba68a65565fc"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "1b277ba60418ffadcb26b60f61179c7afcf3447c3ef288470cf36eedd5d59c07"
+      }
+    ],
+    "selection_scores": {
+      "01": 56.0,
+      "02": 93.0,
+      "03": 54.0,
+      "04": 87.0,
+      "05": 66.0
+    },
+    "selected": "02"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "让产品研究和工具管理人员辨认哪个确认来自人、哪个权限来自执行账号，并判断两者不互相授予。",
+    "structure": "compare",
+    "anchor": "方案获批，不等于账号能招募；账号能招募，也不等于方案已获批。",
+    "trials": {
+      "02": {
+        "cover": "同题“方案获批，账号能招募吗？”在上两行；两个宽物件在下并列，左签审单标人工审批／研究方案，右身份牌标招募权限／执行账号，底部不等式。",
+        "key_card": "同一关键内页“不是同一种通过”：两栏同高，固定先读核对对象（方案／账号），再读依据（人工确认／Listen Labs 账号权限），最后共读不可替代提醒。",
+        "reader_check": "以360 px文字线框估算，两栏各约140px可排对象和依据的短词，视线不必追箭头；保留材质区隔和文字，避免靠颜色猜。"
+      },
+      "04": {
+        "cover": "同一标题置顶；在网格上用上、下双轨，左上画方案、右下画账号，两条引线分别落到人工审批与招募权限；轨道中断处写不互代。",
+        "key_card": "同题与同信息改为蓝图双泳道：上行从研究方案到人工确认；下行从执行账号到 Listen Labs 账号权限，右端统一放不可替代。",
+        "reader_check": "以360 px文字线框估算，也可读；但两条长线及右侧标签压缩了权限字宽，沿线读更像先后步骤，需要额外标注两行无传递。"
+      }
+    },
+    "decision": "封面和关键内页都是辨认两项确认的对照，02 两栏同口径少一次追线，且不存在从批准指向授予权限的箭头。04 适合解释时序，本题的主要结论不是时序。"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261218-1495649485238881",
+      "work_ref": "#W190",
+      "planning_work": "#W178",
+      "angle_ref": "rss-angle-auto-9f6d003e3695a434fed79d1f@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2268,
+        "sha256": "17bb5896bdc2638516e1a4029bb18afa4814a98d541a09f420d1e16d414b0583"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3195,
+        "sha256": "742c206083dc4902c50127215f5fec4bd5b50d28d8acd751fd82f5d65566914d"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 260925,
+        "sha256": "c88801983c53979bee62a8c5f26e44294f7825fbb7eead2fdde871697bbf4b22",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 166232,
+        "sha256": "bc92503174512934cbf6b22cef043b5740a0e2145b870a8d268261c242f9e330",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 294181,
+        "sha256": "a6e47ac28c42333232ab391c20b4aa3b1515ed23803ee4c708a396513666c509",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 306546,
+        "sha256": "a66d389334a7168503ebc46d69b3fe5af1fa6a6454a9505b10e495d68fe4c7e1",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 132088,
+        "sha256": "d02dbafee4778517712b8bd9ac84a39f81f0ee08ffbf4f466d974cb9e7cf61a3",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 18759,
+        "sha256": "7c888accd763087af9cc7c7914cff2d55198e5b4033a63adced4247b8431655a"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "多个模型共用流水线：修复何时写回模板？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/02",
+    "card_titles": [
+      "多个模型共用流水线：修复何时写回模板？",
+      "AWS 案例里是怎么分工的？",
+      "两类故障，放在同一口径下看",
+      "复用候选，可以有两个落点",
+      "写回前，用四个问题复核"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "02",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-9f6d003e3695a434fed79d1f:announcement@1",
+        "claim": "据 AWS 在案例第二篇中的说明，当同一种修复在多个项目中出现时，团队会由人工复核，再将其纳入共享模板或智能体遵循的操作流程。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2 | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+        "source_locator": "When the same fix turns up in several projects, a person reviews it and promotes it into the template or a skill (a work procedure the agent follows).",
+        "source_sha256": "278777a4eb57ab3b322a8183f1f6f4382749676fa8c4c6586a9432bcd2973785",
+        "source_published_at": "2026-12-17T18:31:34+00:00",
+        "source_ref": "source-rss-auto-9f6d003e3695a434fed79d1f:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-9f6d003e3695a434fed79d1f:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-20T18:31:34+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [],
+      "card-02.png": [
+        "claim-rss-auto-9f6d003e3695a434fed79d1f:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}

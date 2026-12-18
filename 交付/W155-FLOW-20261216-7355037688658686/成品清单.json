@@ -1,0 +1,149 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261216-7355037688658686",
+      "work_ref": "#W155",
+      "planning_work": "#W150",
+      "angle_ref": "rss-angle-auto-2c55a910b7b6f34d471e2ac2@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2169,
+        "sha256": "ff44fa0db5783e453fecdd20ded89283f70483629192570bc8051d1ca78025f5"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3116,
+        "sha256": "5e5dd7e2b212dd21d30b9dea87c57c12114e3f174ad0387c970f93cbf1c85b0e"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 99262,
+        "sha256": "6a84f248403122f0223b064f9e432c2a53381784af7f86ff723b5dc5b3fae9da",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 127179,
+        "sha256": "6b3fcbe92b343bea2f6e5232ec2ac191e587e641bb84c0040305e87fb89fa655",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 117490,
+        "sha256": "f624fbc36fbe746694d6724eeaed40e28d27e818631feb1c4619426b1f57da73",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 109332,
+        "sha256": "9f1cb2cdb7bd632c32856127e27f96a983f8dcb07e04991318efd3455e44e169",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 113765,
+        "sha256": "21676d717bcbad7baadfe870c7ddbdc8917a6c8f7c92b811d93caa65182a3339",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 20457,
+        "sha256": "c00198870af1fec27c14c29857a110fec3497b8629ba05e5562d00c9ccf7b64d"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "语音让 AI 操作桌面时，用户怎样看清进度并叫停？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/03",
+    "card_titles": [
+      "语音让 AI 操作桌面时，用户怎样看清进度并叫停？",
+      "记者在上手时看到了什么？",
+      "顶部状态能分清听和做吗？",
+      "两个光标，分别是谁在动？",
+      "叫停后，还有后续点击吗？"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "03",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-2c55a910b7b6f34d471e2ac2:announcement@1",
+        "claim": "据 The Verge 记者的上手记录，Skydive 启动后会在屏幕顶部显示正在聆听或简述当前操作，使用独立光标，让用户保留对自身光标的控制并可随时叫停。",
+        "status": "verified",
+        "verification_basis": "以具名媒体原创正文核实该媒体的采访或作者本人观察，并严格保留归因。",
+        "publisher": "The Verge",
+        "source_title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+        "source_locator": "Once Skydive is on, the indicator at the top of the screen will note that it’s listening, or display a brief description of what it’s doing. Skydive has its own cursor to mouse around and click on things, so you retain control over your cursor, and you can stop it at any point.",
+        "source_sha256": "10836cc9d9d3311125c28e59a7477c0557d96de3552f687ba741310dc13fcb0a",
+        "source_published_at": "2026-12-16T13:00:00+00:00",
+        "source_ref": "source-rss-auto-2c55a910b7b6f34d471e2ac2:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-2c55a910b7b6f34d471e2ac2:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-19T13:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [],
+      "card-02.png": [
+        "claim-rss-auto-2c55a910b7b6f34d471e2ac2:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}

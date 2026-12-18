@@ -1,0 +1,123 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261215-7609203287698601",
+      "work_ref": "#W111",
+      "planning_work": "#W53",
+      "angle_ref": "rss-angle-scnet-science-agent-launch@1",
+      "parent_work_ref": "#W88"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 3145,
+        "sha256": "fc02903aeefea0135735e9a0e407eb066efd972e5cf0d9bf6905e15f10c90e87"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3893,
+        "sha256": "68b881e5391a88dd84a072cc28678ae03fcd1f599a574103951bbff3e470f643"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 1208684,
+        "sha256": "c1513a01030ddc0625bb798100c3b8fe0101bad88f64e999ff379e402f3e571b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 1114706,
+        "sha256": "0e2edd125e0bb291da378e38da8c5b411ccdbf63337045ed184c168920329ceb",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 1198768,
+        "sha256": "9521ed54856eac2e1e035259cf4feaeb466a97007426e8a4d0cca30d0be9822e",
+        "width": 1080,
+        "height": 1440
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "SCNet 科学智能体亮相：哪些计算步骤能交给 AI 辅助？",
+    "format": "article",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "custom",
+    "card_titles": [
+      "SCNet｜超算怎么分工？",
+      "同一台机柜，两种散热布置",
+      "什么时候必须交回人工？"
+    ],
+    "visual_reference": {
+      "url": "https://www.xiaohongshu.com/explore/6adb0d9d000000002403ff6e",
+      "observed": "WTCC 参考内页黑底，高亮实物偏右占据中下部；粗白主字与左侧暖橙短批注和细引线错位。知识图鉴参考内页用占版很大的单一案例图，局部标注点出细节，说明退到边缘。对照为本机已核实截图。",
+      "applied": "封面用黑底、黑银机柜组大幅偏右、粗白问题及左侧橙色引线。第二页围绕一张占中部的原创散热机柜剖面，保留气流局部标注，底部串起检索、计算和核验。第三页用粗白大问题、左侧纵排三处人工关口和右侧复核物件错位；沿用黑橙，不使用参考帖素材、品牌与栏目名。"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-scnet-science-agent-launch:announcement@1",
+        "claim": "SCNet 科学智能体的发布现场展示了由人提出问题和判断、智能体辅助检索计算验证的使用方式。",
+        "status": "verified",
+        "verification_basis": "Verified the public statement or documented observation by 国家超算互联网峰会现场发布及历军主旨报告，经 IT 之家记录. The claim follows its attributed scope. Lead 2885 anchors first current coverage.",
+        "publisher": "国家超算互联网峰会现场发布及历军主旨报告，经 IT 之家记录",
+        "source_title": "SCNet 科学智能体峰会首发",
+        "source_url": "https://www.ithome.com/1/042/454.htm",
+        "source_locator": "人负责提问与判断，智能体辅助检索、计算与验证",
+        "source_sha256": "01f583ee0a94e63c6636080cd6d7244bcad0075d675f7a49143ae1be7b5647af",
+        "source_published_at": "2026-12-15T12:41:00+00:00",
+        "source_ref": "source-rss-scnet-science-agent-launch:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-scnet-science-agent-launch:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "依据国家版权局刊载的著作权法第五条第二项，独立转述可核实的单纯事实消息。",
+        "rights_conditions": "注明国家超算互联网峰会现场发布及历军主旨报告，经 IT 之家记录及原网址，仅用原创表述解读所核实的事实。正文、图片、图表和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-18T12:41:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-scnet-science-agent-launch:announcement@1"
+      ],
+      "card-02.png": [],
+      "card-03.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "按参考笔记排版的定制图卡，素材使用权须随审阅确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending"
+  }
+}

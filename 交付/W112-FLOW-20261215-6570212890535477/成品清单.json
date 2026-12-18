@@ -1,0 +1,143 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261215-6570212890535477",
+      "work_ref": "#W112",
+      "planning_work": "#W47",
+      "angle_ref": "rss-angle-alibaba-happyoyster-15@1",
+      "parent_work_ref": "#W87"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2482,
+        "sha256": "78a47dd8c824d8f78f5c9e46cfbde8ad66251bfb673e0a3b200031443909e333"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3379,
+        "sha256": "335de18dd0cba3bf105ae111e7764369adfe845455f3421604d16671f4f7208a"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 853167,
+        "sha256": "3a4026cea6f069d59ada9743d028724f649757c2159fcd987bd92b868043ba42",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 736962,
+        "sha256": "60e62437673c71cdc0af19821a5eb991266d2c09f5f23bfe472f51ebc8de3533",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 676620,
+        "sha256": "797a03fa46ade9501c3b7518ca74e1a33ca7eae6513bffd94468bd9487b8c813",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 861624,
+        "sha256": "6d7812bd598b7c61045491f7c9722a2e40e40f2fd08b559eec0b9da3a32b02f1",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 776564,
+        "sha256": "753224c2913ac065a4f721605b9d2bc88b790a06d3c5d2590816b4de618805ae",
+        "width": 1080,
+        "height": 1440
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "快乐生蚝 1.5：互动内容值不值得做？先测这三项",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "custom",
+    "card_titles": [
+      "互动内容值不值得做？",
+      "发布描述，不能当实测",
+      "走回去，还认得路吗？",
+      "关键细节，还看得清吗？",
+      "按一下，何时看见反馈？"
+    ],
+    "visual_reference": {
+      "url": "https://www.xiaohongshu.com/explore/6b17c7ba000000000401b335",
+      "observed": "本机参考封面可见浅灰制图格与大号印刷蓝标题；下半部把深色场景画幅错位叠放，并用偏红的短签和引线指示局部。内页用局部样张与文字分区。",
+      "applied": "封面用原创展馆剖面和一张错位胶片建立主体；内页改用证据分区、往返路线与同位留帧、画幅局部、动作与反馈四种构图。全套以细格、印刷蓝和少量红批注串联。未使用参考图像像素、标识或栏目名。"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-alibaba-happyoyster-15:announcement@1",
+        "claim": "快乐生蚝官方账号宣布推出 HappyOyster 1.5，并列出互动、画面和世界持续性升级。",
+        "status": "verified",
+        "verification_basis": "Verified the public statement or documented observation by 快乐生蚝 HappyOyster 官方账号. The claim follows its attributed scope. Lead 2946 anchors first current coverage.",
+        "publisher": "快乐生蚝 HappyOyster 官方账号",
+        "source_title": "HappyOyster 1.5 发布公告",
+        "source_url": "https://www.sina.cn/media/9090279672",
+        "source_locator": "HappyOyster 1.5来了！",
+        "source_sha256": "b8acf8fbfb12475e3b144c07d7986013dc7eb5d23889d0c9e98ee94bf8a9033d",
+        "source_published_at": "2026-12-15T08:27:00+00:00",
+        "source_ref": "source-rss-alibaba-happyoyster-15:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-alibaba-happyoyster-15:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "依据国家版权局刊载的著作权法第五条第二项，独立转述可核实的单纯事实消息。",
+        "rights_conditions": "注明快乐生蚝 HappyOyster 官方账号及原网址，仅用原创表述解读所核实的事实。正文、图片、图表和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-18T08:27:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [],
+      "card-02.png": [
+        "claim-rss-alibaba-happyoyster-15:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "按参考笔记排版的定制图卡，素材使用权须随审阅确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending"
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "共享流水线可变成一台强主设备。",
+      "limit": "不适宜并列局部异常与跨项目修复，主物容易替代真正的判断。",
+      "treatment": "用一台原创工程档案盒作主物，下页拆两种维修单，受限于字阶。"
+    },
+    "02": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "正文主要分项目特有与跨项目重复两类，并读影响范围和处理。",
+      "limit": "案例无实物，必须原创示意档案并标明假设；不能造仓库截图。",
+      "treatment": "封面一张局部故障档案对照多仓库修复候选；P3 交错图文带按影响、处置同口径；P4 并列两个复用落点。"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "可用窗口表现仓库报错与复核状态。",
+      "limit": "没有真实终端截图，窗口易让人误读为案例实录；两种故障非同一时序。",
+      "treatment": "把问题单抽象成两类窗口，分别展示影响与处置，再另列共享候选。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "重复到写回有条件关系，人工复核可标在流程图。",
+      "limit": "两类修复的主逻辑是同口径决策，而非必然一条路径；流程图若太强会把项目故障也画进共享。",
+      "treatment": "冷灰工程图做两支分流，左路径停项目、右路径经人审到规则。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "末页四问可抄，适合工程笔记。",
+      "limit": "硬核分流和两种复用落点需严谨客观；剪贴容易将必须人工决定读成普通勾选。",
+      "treatment": "在夹板贴两张假设修复单，旁边列手写复核问句，尾页作空白记录。"
+    }
+  },
+  "selected": "02",
+  "selection_scores": {
+    "01": 65.0,
+    "02": 97.0,
+    "03": 70.0,
+    "04": 92.0,
+    "05": 77.0
+  },
+  "reference": {
+    "path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "骨白大字、蓝青类别名与黑底留白，点阵仅顶帘",
+      "并列或交错案例带的对应字段保持同口径，图像与短文字各有空间",
+      "用自绘暖纸和夹签表现工程档案物件材质，与蓝青索引构成冷暖对照"
+    ],
+    "avoid": "禁止照搬科技薯照片、标识、活动名、日期、原句、构图；档案物件原创且只作示意。"
+  },
+  "plans": [
+    {
+      "task": "明确修复分流问题",
+      "question": "哪一种修复应进入共享候选？",
+      "must_read": "项目特有；跨项目重复；人工复核后决定",
+      "relation": "一张独立档案与一组多仓库同故障档案并读，第二组系候选而非自动通过",
+      "disclosure": "工程建议、原创档案示意，非实际仓库",
+      "check_360": "两组名与候选性质可读，正式题名完整",
+      "style_rule": "骨白大题、蓝青两类索引、暖纸示意物件"
+    },
+    {
+      "task": "准确转述案例",
+      "question": "共享模板、问题看板和人工复核是什么关系？",
+      "must_read": "GS Caltex；GS Neotek；跨项目看板；同类修复、人审、模板或 Skill",
+      "relation": "案例引导条与底部复核规则，说明三个工作层次",
+      "disclosure": "AWS 发布方描述，非独立验证；模板与看板背景另核同原文",
+      "check_360": "人审先于纳入共享，不读出自动批准",
+      "style_rule": "黑场留白，炭灰证据带，蓝青短语"
+    },
+    {
+      "task": "并读两类修复示例",
+      "question": "局部故障和跨项目重复故障如何分开处理？",
+      "must_read": "影响范围；根因；局部处理；待人工复核",
+      "relation": "两条同尺度示意档案；两次按影响与处理两个字段对照",
+      "disclosure": "显著标假设示例，不是实际案例故障或验证结果",
+      "check_360": "两类各自能看到影响范围与下一步，不把复用候选当审批通过",
+      "style_rule": "交错图文带、暖纸对照、短蓝青标题"
+    },
+    {
+      "task": "区分候选的两种落点",
+      "question": "什么时候写成规则，什么时候写成操作步骤？",
+      "must_read": "模板：公共代码/配置；Skill：智能体操作流程；人工决定",
+      "relation": "两本原创薄册同权重，对照内容类型，不画自动生效",
+      "disclosure": "工程建议，具体归属须由人复核",
+      "check_360": "能分清模板和操作流程，不假设所有修复都须写回",
+      "style_rule": "黑底双物件，蓝青标题，骨白解释"
+    },
+    {
+      "task": "可直接带入复核的清单",
+      "question": "人工复核还应核对哪些信息？",
+      "must_read": "根因；范围与例外；回归验证；版本与恢复",
+      "relation": "四行问句和空白记录，不显示已确认勾",
+      "disclosure": "工程建议而非该案例真实审批单；未进行实际验证",
+      "check_360": "四问逐行可辨，收束为先验证再决定",
+      "style_rule": "黑场留白、数字和蓝青小索引、极简书写线"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "16cd423af51cd3f62041b190df62f544ded88233e28f57d1ea4b91a0cea331c4",
+        "image_sha256": [
+          "5ce1b17d99311e28f070f07911677e315a3621432ed74df00af0adcb42cf940b",
+          "ad40ca0dd80e80a1cac84e0634565042bea2208d578163aef527e09af2ce53e5",
+          "2f795a5ee86f4777cdbf076d0d9a6dbc2fa0f25c0d90cbdecf93deca4cf345cf",
+          "0987718c523c5b8cfe6689367949f0ccf707e52acaf5b87c027874f2eb7df0f4",
+          "d02dbafee4778517712b8bd9ac84a39f81f0ee08ffbf4f466d974cb9e7cf61a3"
+        ],
+        "reference_path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "完整题名、两类范围及处置可见，但右纸堆只读到项目 D；其余标签被盖。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "黑场、骨白三行大字、蓝青类名、暖纸示意符合锁定 02。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P3 交错的两条带按影响与处理同规格，P2 事实带和 P5 四问不同骨架。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "纸张阴影、夹签与折页服务档案性质；P4 两件纸样区别主要在文字，形态过于相似。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P1/P3 后两张纸的项目名被挡，P2 人审后未明写批准；P4 两物件需表现代码规则与步骤区别。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "P1/P3 多仓库堆叠只读到一张完整纸，虽然文字有跨项目提示，但应直观看到多个项目。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "正式题名、逐页标题逐字检查，英文内容为原创转述。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "HTTP 200 核读 AWS 案例第二篇，人审及复用句具定位；模板及看板的分工来自同文背景。P2 是唯一事实页。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "只转述分工和复用，不引用工时或个案效果，未写供应商推荐。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 给 GS Caltex、GS Neotek、AWS 及案例日期；P1/P3–5 标建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文写明不是独立验证；复用候选须由人决定；P2 人工复核后建议明确批准。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "没有复用次数强制阈值、普适最优、行业趋势；P3 例子标假设。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "档案均由脚本自绘，非实际记录。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P2 标来源及非独立验证；其他页标建议、假设或未操作仓库。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "逐页图卡按本期文案制作，正式题名固定。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1 两类概览，P2 案例分工，P3 同口径假设，P4 两种落点，P5 人审四问。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P1/P3 多仓库标签被叠放遮住，只看见项目 D；须使多个对象都可辨。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "23 UTF-16，原题完整，按内部正式题名授权保留；发布连接器不适配。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文写示意问题、案例归因、两类范围和根因及复核建议。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "注明 AI 参与及原创示意，未操作实际模型或仓库。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "正式题完整，P1 右侧只清楚看到项目 D，虽有多层纸但其他标签被遮。",
+            "position": "P1 右侧纸样",
+            "expected": "可辨认三个不同假设项目同类故障",
+            "edit": "拆成三张可读的横向档案条，标签各自显示",
+            "preserve": "左纸样、正式题名、跨项目候选和人审签",
+            "recheck": "原尺寸及 360 下 B/C/D 各自可读"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "人审先于模板/Skill 已有箭头，但未明确人审需批准。",
+            "position": "P2 底部复用条",
+            "expected": "人工复核并批准后才纳入",
+            "edit": "将原人工复核后改为人工复核并批准，调整箭头位置",
+            "preserve": "事实归属、原文范围、非独立验证",
+            "recheck": "两档可读且不压字"
+          },
+          {
+            "page": 3,
+            "result": "fail",
+            "observed": "两条对照字段清楚，下方示意纸堆仍只露项目 D。",
+            "position": "P3 右下档案物件",
+            "expected": "多个假设仓库同时可辨",
+            "edit": "同封面改三张独立故障条，仍为同尺度暖纸",
+            "preserve": "假设签、两类影响和处理",
+            "recheck": "360 三张项目名完整"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "模板与操作流程名字不同，两个样张实际均为几条空线纸，区别靠文字。",
+            "position": "P4 两件纸样内部",
+            "expected": "表格式配置与按次操作步骤有视觉差异",
+            "edit": "左纸画两栏公共规则字段，右纸画三个带顺序的小步骤，均为示意",
+            "preserve": "人工决定、无真实配置、两个落点同等权重",
+            "recheck": "360 不读外部字也能辨表和步骤"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "根因、范围、验证、版本四问与空行在两档都可读；末句人工决定。"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "snapshot": "16cd423af51cd3f62041b190df62f544ded88233e28f57d1ea4b91a0cea331c4",
+        "image_sha256": [
+          "77fbae2a8177f439bcf93af887d17931b52b6bc69b3a4708cd0990af0a45cfd0",
+          "bc92503174512934cbf6b22cef043b5740a0e2145b870a8d268261c242f9e330",
+          "a6e47ac28c42333232ab391c20b4aa3b1515ed23803ee4c708a396513666c509",
+          "a66d389334a7168503ebc46d69b3fe5af1fa6a6454a9505b10e495d68fe4c7e1",
+          "d02dbafee4778517712b8bd9ac84a39f81f0ee08ffbf4f466d974cb9e7cf61a3"
+        ],
+        "reference_path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "三行完整题名，骨白字阶以写回模板为主焦点；左单项目、右 B/C/D 三个同类问题及待人工复核签都在 360 下可辨。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "对照锁定 02 原参考的黑场、大字骨白、蓝青类别名、暖色物件及顶部点阵；字阶稳定且不靠颜色单独说明判断。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1 同尺度对照，P3 左右交错图文带以影响、处理同字段对读；P2 独立证据带、P4 两落点对比、P5 四问独立排布，边距一致。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "暖纸折角、材质与夹签，三张不重叠的故障条、P4 表格与步骤样张清楚；与参考中实景项目照相比质感仍属简化示意。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1/P3 同类修复多个项目不遮挡，P2 人工复核并批准箭头在纳入前，P4 表格式配置与顺序步骤分别对应，未把候选画成自动通过。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "P1–P4 新原图及 360 实看文字、标签、线与两列内容清晰；P5 两尺度与已目检首轮同字节。五图均无裁切，页序清楚。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "正式题名、逐页标题逐字检查，英文内容为原创转述。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "HTTP 200 核读 AWS 案例第二篇，人审及复用句具定位；模板及看板的分工来自同文背景。P2 是唯一事实页。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "只转述分工和复用，不引用工时或个案效果，未写供应商推荐。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 给 GS Caltex、GS Neotek、AWS 及案例日期；P1/P3–5 标建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P2 明写人工复核并批准之后再纳入模板或 Skill；正文保留非独立验证，P1/P3/P4 候选与人工决定非自动写回。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "没有复用次数强制阈值、普适最优、行业趋势；P3 例子标假设。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1、P3 档案是原创假设，非真实记录；P4 两纸分别标公共配置示意和操作步骤示意；无真实代码、仓库截图、个案数据。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P2 标来源及非独立验证；其他页标建议、假设或未操作仓库。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "修 P1/P3 多项目标签、P2 明示人工批准、P4 配置与步骤物件辨识；P5 不变，正式题名、正文和事实来源均保持。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1 两类概览，P2 案例分工，P3 同口径假设，P4 两种落点，P5 人审四问。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "P1/P3 项目 B/C/D 三条各自可读；P2 复核并批准文字与箭头分离；P4 公共配置表和步骤标签完整。五卡正文 18–115 字；连接器正式题名超长另列。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "23 UTF-16，原题完整，按内部正式题名授权保留；发布连接器不适配。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文写示意问题、案例归因、两类范围和根因及复核建议。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "注明 AI 参与及原创示意，未操作实际模型或仓库。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "题名和两类蓝青类别各自清楚，右侧 B/C/D 三条同时可辨，须人工复核显式标签。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "两家名称、日期、模板与看板分工完整；底部人工复核并批准箭头连接纳入模板或 Skill；非独立验证在页脚。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "假设签靠近标题，两个图文带各有影响、处理；下方 B/C/D 分开、复用候选须核根因前提并人工复核。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "模板纸样为字段/规则的空表，操作流程纸样是核对证据→判断→交接，分别标示意，两个落点由人决定。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "已看过原尺寸和 360，四个问题清楚、无勾或读数；本轮两尺度完全同首轮。"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "production_notes": {
+      "work": "W181",
+      "planning_work": "W178",
+      "pool_revision": 48,
+      "qualification_checked_at_utc": "2026-12-18T00:53:27.987680+00:00",
+      "handoff_deadline": "2026-12-18T18:31:34+00:00",
+      "reference_sha256": "bb02903dff67119e9523b95ccc90f011df86a8d42179c706c27841dc88a53b3c",
+      "renderer": "work/W181_共享流水线修复分流_图鉴第二轮/共享流水线修复分流_原创渲染.py",
+      "renderer_sha256": "3cc738543098a7fc537ef1a5a0a7ad1f1fbd756f3b21996c024292f1e7da2ad0",
+      "first_renderer": "work/W181_共享流水线修复分流_图鉴首轮完整/共享流水线修复分流_原创渲染.py",
+      "first_renderer_sha256": "34aea0d6c870a1f82923ae1a0a20cf157085e252023511b9148331cdaf9c68e3",
+      "partial_snapshot": "work/W181_共享流水线修复分流_图鉴首轮；P3 标题宽度断言中止，未成五图，不计自审轮；首轮完整目录重渲且保留前文件",
+      "engine": "Pillow 11.3.0",
+      "font": "Noto Sans CJK SC 2.004 / SIL OFL 1.1；仅输出字形像素",
+      "font_license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "source_checks": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+        "source_ref": "source-rss-auto-9f6d003e3695a434fed79d1f:announcement@1",
+        "source_sha256": "278777a4eb57ab3b322a8183f1f6f4382749676fa8c4c6586a9432bcd2973785",
+        "claim_ref": "claim-rss-auto-9f6d003e3695a434fed79d1f:announcement@1",
+        "original_read": "HTTP 200 读取 AWS 第二篇：定位 When the same fix turns up in several projects；另核 promote-candidate 段 human review and approves，以及开头 standard template/single Jenkins pipeline 和 GitLab group issue board 背景。同一原文为唯一事实来源，未登记新增 claim、未采用工时或效果数据。"
+      },
+      "source_valid_until": "2026-12-20T18:31:34+00:00",
+      "rule_ref": "xhs-image-note-2026-12-17.1",
+      "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+      "utf16": {
+        "title": 23,
+        "note": 746
+      },
+      "connector_title_limit": 20,
+      "connector_title_check": "fail：正式题名 23 > 20；本单要求不得擅改题名，限内部审阅；对外需独立授权返工及复检",
+      "connector_note_check": "pass：746 ≤ 1000，保留 AI 参与说明",
+      "publication": "pending",
+      "media": "原创纸张、修复条、配置表和操作步骤示意，无实际仓库数据、未外传参考、未用付费服务",
+      "snapshot_paths": [
+        "work/W181_共享流水线修复分流_图鉴首轮完整/手机预检/预检快照.json",
+        "work/W181_共享流水线修复分流_图鉴第二轮/手机预检/预检快照.json"
+      ]
+    }
+  },
+  "scores": [
+    {
+      "visual": 87.6,
+      "copy": 96,
+      "blocking": 4
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "16cd423af51cd3f62041b190df62f544ded88233e28f57d1ea4b91a0cea331c4",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "77fbae2a8177f439bcf93af887d17931b52b6bc69b3a4708cd0990af0a45cfd0"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "bc92503174512934cbf6b22cef043b5740a0e2145b870a8d268261c242f9e330"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "a6e47ac28c42333232ab391c20b4aa3b1515ed23803ee4c708a396513666c509"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "a66d389334a7168503ebc46d69b3fe5af1fa6a6454a9505b10e495d68fe4c7e1"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "d02dbafee4778517712b8bd9ac84a39f81f0ee08ffbf4f466d974cb9e7cf61a3"
+      }
+    ],
+    "selection_scores": {
+      "01": 65.0,
+      "02": 97.0,
+      "03": 70.0,
+      "04": 92.0,
+      "05": 77.0
+    },
+    "selected": "02"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "按影响范围与根因对照两类修复，知道哪类留项目、哪类送人工复用评审。",
+    "structure": "compare",
+    "anchor": "把修复列为复用候选，先确认是否同一根因、适用前提是否一致",
+    "trials": {
+      "02": {
+        "cover": "首图黑底大标题，下方两张暖纸档案各自带范围与处置，右侧跨项目候选加人审签。",
+        "key_card": "P3 左图右文字：单项目、局部改法；下行左文字右图：跨项目、同一缺失校验、待人审。两行都按影响和处理，手机读者依序扫字段。",
+        "reader_check": "两条相似纸面及蓝青索引有同尺度，易对比对象和下一步；候选和复核写在同一行，避免只读到重复。"
+      },
+      "04": {
+        "cover": "灰底大标题，一张故障票从中心分两根箭头通往项目/候选，两端贴根因字段和人工复核。",
+        "key_card": "P3 以判断菱形问根因是否相同，两个分支各列影响与出口。",
+        "reader_check": "先看到分流关系，但影响与处置分布在不同路径，不如 02 两条同规格案例带便于逐项对照；箭头容易被解读为可自动裁决。"
+      }
+    },
+    "decision": "最重要的是项目特有和跨项目重复的同口径比较，而非自动按条件路由。02 以同尺度档案和蓝青索引把两个例子并读；后续再告诉读者人工做决定。"
+  }
+}

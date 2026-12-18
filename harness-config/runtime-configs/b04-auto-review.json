@@ -1,0 +1,26 @@
+{
+  "discovery_sources": [
+    "ithome-tech-rss",
+    "techcrunch-ai-rss",
+    "theverge-ai-rss",
+    "infoq-cn-tech-rss",
+    "qbitai-ai-rss"
+  ],
+  "primary_pages": {
+    "about.fb.com/news/": "Meta",
+    "aws.amazon.com/blogs/machine-learning/": "Amazon Web Services",
+    "blog.google/innovation-and-ai/": "Google",
+    "blogs.nvidia.com/blog/": "NVIDIA",
+    "developer.nvidia.com/blog/": "NVIDIA",
+    "gradium.ai/blog/": "Gradium",
+    "huggingface.co/blog/nvidia/": "NVIDIA（Hugging Face 官方发布账号）",
+    "news.mit.edu/": "MIT News",
+    "openai.com/index/": "OpenAI",
+    "seed.bytedance.com/en/blog/": "字节跳动 Seed",
+    "seed.bytedance.com/zh/blog/": "字节跳动 Seed",
+    "www.anthropic.com/engineering/": "Anthropic",
+    "www.anthropic.com/news/": "Anthropic",
+    "www.microsoft.com/en-us/research/blog/": "Microsoft Research"
+  },
+  "project_id": "ai-b2b-pilot"
+}

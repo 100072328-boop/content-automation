@@ -1,0 +1,283 @@
+{
+  "candidate_result": {
+    "schema_version": "local-c03-candidate-v1",
+    "mode": "internal",
+    "project_id": "ai-b2b-pilot",
+    "task_id": "#W113",
+    "plan_ref": "#W67",
+    "input_refs": {
+      "flow_ref": "FLOW-20261216-5803162728544894",
+      "work_ref": "#W113",
+      "planning_work": "#W67",
+      "angle_ref": "rss-angle-openai-judgement-bubble@1",
+      "claim_ref": "claim-rss-openai-judgement-bubble:announcement@1",
+      "planning_basis": "总控手动工单所载策划范围与正式题池记录，未另行调取 W67 全文回执。",
+      "specification": "工单指定 5 张 1080×1440 PNG，非平台规格认证"
+    },
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "local_artifacts": [
+      {
+        "path": "01_判断泡沫_谁决定目标.png",
+        "bytes": 1446599,
+        "sha256": "4b790f7f965b8699757a6eb3f04c05df093c44bf92f34bf369c1494459eea4ec",
+        "purpose": "cover",
+        "order": 1,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "02_定目标_先写清取舍.png",
+        "bytes": 1264146,
+        "sha256": "6c75eee64f6fde9d6469a40dbf0f091b268b6153b1405aa4682876fac58fdeb6",
+        "purpose": "carousel_card",
+        "order": 2,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "03_核证据_先看够不够.png",
+        "bytes": 1386298,
+        "sha256": "364ce4350e3fe3abb91a8e25c05f2373ac951aa8dce11ab6bd47767206d4e976",
+        "purpose": "carousel_card",
+        "order": 3,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "04_签字负责_谁确认上线.png",
+        "bytes": 1361902,
+        "sha256": "446a9d8925ae373de461ff9765218f8dea429b0ba53425c6b1ee6748eed68daf",
+        "purpose": "carousel_card",
+        "order": 4,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "05_决策前_三问确认单.png",
+        "bytes": 1043184,
+        "sha256": "c64d1738da483196f1e6430d60fecb781edb642fc187ed0ef9b687ab0cf0e4cc",
+        "purpose": "carousel_card",
+        "order": 5,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "正文.md",
+        "bytes": 2000,
+        "sha256": "766530a62e5d5460d81cdd23a8a9af212613ba6744bea2d149e3e5f628219833",
+        "purpose": "copyable_note"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 1449,
+        "sha256": "21ea815cfcfe668d652ad00f274211771ead831b5be996f0f52a5e69af09f378",
+        "purpose": "offline_review"
+      }
+    ],
+    "issues": [
+      {
+        "field": "formal_schedule_and_release_review",
+        "status": "unknown",
+        "impact": "仅内部审阅",
+        "owner": "总控/质检",
+        "resume_condition": "对外使用前另核账号、排期、规格与许可并独立质检"
+      }
+    ],
+    "usage": {
+      "paid_image_calls": 0,
+      "third_party_uploads": 0
+    },
+    "proposed_events": [],
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261216-5803162728544894",
+      "work_ref": "#W113",
+      "planning_work": "#W67",
+      "angle_ref": "rss-angle-openai-judgement-bubble@1",
+      "claim_ref": "claim-rss-openai-judgement-bubble:announcement@1",
+      "planning_basis": "总控手动工单所载策划范围与正式题池记录，未另行调取 W67 全文回执。",
+      "specification": "工单指定 5 张 1080×1440 PNG，非平台规格认证"
+    },
+    "files": [
+      {
+        "path": "01_判断泡沫_谁决定目标.png",
+        "bytes": 1446599,
+        "sha256": "4b790f7f965b8699757a6eb3f04c05df093c44bf92f34bf369c1494459eea4ec",
+        "purpose": "cover",
+        "order": 1,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "02_定目标_先写清取舍.png",
+        "bytes": 1264146,
+        "sha256": "6c75eee64f6fde9d6469a40dbf0f091b268b6153b1405aa4682876fac58fdeb6",
+        "purpose": "carousel_card",
+        "order": 2,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "03_核证据_先看够不够.png",
+        "bytes": 1386298,
+        "sha256": "364ce4350e3fe3abb91a8e25c05f2373ac951aa8dce11ab6bd47767206d4e976",
+        "purpose": "carousel_card",
+        "order": 3,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "04_签字负责_谁确认上线.png",
+        "bytes": 1361902,
+        "sha256": "446a9d8925ae373de461ff9765218f8dea429b0ba53425c6b1ee6748eed68daf",
+        "purpose": "carousel_card",
+        "order": 4,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "05_决策前_三问确认单.png",
+        "bytes": 1043184,
+        "sha256": "c64d1738da483196f1e6430d60fecb781edb642fc187ed0ef9b687ab0cf0e4cc",
+        "purpose": "carousel_card",
+        "order": 5,
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "正文.md",
+        "bytes": 2000,
+        "sha256": "766530a62e5d5460d81cdd23a8a9af212613ba6744bea2d149e3e5f628219833",
+        "purpose": "copyable_note"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 1449,
+        "sha256": "21ea815cfcfe668d652ad00f274211771ead831b5be996f0f52a5e69af09f378",
+        "purpose": "offline_review"
+      }
+    ]
+  },
+  "content_variant": {
+    "format": "image_note",
+    "title": "AI 能给答案，谁来决定目标？",
+    "card_order": [
+      "01_判断泡沫_谁决定目标.png",
+      "02_定目标_先写清取舍.png",
+      "03_核证据_先看够不够.png",
+      "04_签字负责_谁确认上线.png",
+      "05_决策前_三问确认单.png"
+    ],
+    "note_file": "正文.md",
+    "preview_file": "预览.html",
+    "visual_reference": {
+      "url": "https://www.xiaohongshu.com/explore/6ae99b8f00000000150096d1",
+      "observed": "具身问答的炭黑细网格、蓝短签与清楚分区。",
+      "applied": "深蓝网格和蓝短签；原创光圈、定向盘、放大镜和待签单。",
+      "secondary_url": "https://www.xiaohongshu.com/explore/6b053a93000000002b0372d4",
+      "secondary_applied": "放大具体画面并给简短说明，不使用参考像素。"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "node": "作者观点与来源",
+        "kind": "attributed_author_opinion",
+        "authors": [
+          "Hemanth Asirvatham",
+          "Elliott Mokski"
+        ],
+        "evidence": {
+          "project_id": "ai-b2b-pilot",
+          "claim_ref": "claim-rss-openai-judgement-bubble:announcement@1",
+          "claim": "OpenAI 公布文章《The judgement bubble》，讨论高能力 AI 普及后人的判断职责。",
+          "status": "verified",
+          "verification_basis": "Verified the public statement or documented observation by OpenAI. The claim follows its attributed scope. Lead 2908 anchors first current coverage.",
+          "publisher": "OpenAI",
+          "source_title": "The judgement bubble",
+          "source_url": "https://openai.com/index/the-judgement-bubble/",
+          "source_locator": "What superintelligence cannot do for us.",
+          "source_sha256": "51b283496e26cccb1d6f6a97e4d921943ebffcb192a2aad047f5252e7aeac141",
+          "source_published_at": "2026-12-15T18:00:00+00:00",
+          "source_ref": "source-rss-openai-judgement-bubble:announcement@1",
+          "use_scope": "external_reference_allowed",
+          "rights_ref": "rights-rss-openai-judgement-bubble:announcement@1",
+          "rights_kind": "documented_editorial_basis",
+          "rights_scope": "fact_paraphrase",
+          "rights_basis": "依据国家版权局刊载的著作权法第五条第二项，独立转述可核实的单纯事实消息。",
+          "rights_conditions": "注明OpenAI及原网址，仅用原创表述解读所核实的事实。正文、图片、图表和视频另行核权。",
+          "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+          "rights_locator": "单纯事实消息",
+          "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+          "valid_until": "2026-12-18T18:00:00+00:00"
+        },
+        "source_locator": "独立观点声明；Let’s call this protected space the judgement bubble；建议的摩擦超过边际收益。",
+        "capture": {
+          "path": "work/hot-pool-20261216/reviews/2908-source.txt",
+          "bytes": 17234,
+          "sha256": "51b283496e26cccb1d6f6a97e4d921943ebffcb192a2aad047f5252e7aeac141"
+        }
+      },
+      {
+        "node": "导语案例、三步解读及行动建议",
+        "kind": "editorial_framework_and_fictional_scenario",
+        "claim_refs": []
+      }
+    ],
+    "cards": {
+      "01_判断泡沫_谁决定目标.png": {
+        "claim_refs": [
+          "claim-rss-openai-judgement-bubble:announcement@1"
+        ],
+        "kind": "归因观点与编辑提问"
+      },
+      "02_定目标_先写清取舍.png": {
+        "claim_refs": [],
+        "kind": "团队解读或自拟示意"
+      },
+      "03_核证据_先看够不够.png": {
+        "claim_refs": [],
+        "kind": "团队解读或自拟示意"
+      },
+      "04_签字负责_谁确认上线.png": {
+        "claim_refs": [],
+        "kind": "团队解读或自拟示意"
+      },
+      "05_决策前_三问确认单.png": {
+        "claim_refs": [],
+        "kind": "团队解读或自拟示意"
+      }
+    }
+  },
+  "license_manifest": {
+    "image_origin": "本机几何原创，未重用原文媒体、参考截图、品牌标识或第三方照片。",
+    "font_use": "系统 Hiragino Sans GB 与 Avenir Next 栅格化渲染；未分发字体文件。",
+    "render_source": {
+      "path": "work/判断泡沫_W113_本地制图/判断泡沫_原创整页渲染.py",
+      "bytes": 13393,
+      "sha256": "d03613c0fe41f7d849ddce8708ab77205f7858d64996cb83a5bd712c0fc0423c"
+    },
+    "generator": "Pillow 12.3.0 / NumPy 2.3.5",
+    "evidence_rights_ref": "rights-rss-openai-judgement-bubble:announcement@1",
+    "public_rights": "unknown"
+  },
+  "production_check": {
+    "png_dimensions_decode_sha256": "pass",
+    "preview_relative_order_and_note": "pass",
+    "mobile_354_px_visual_review": "pass",
+    "author_attribution_framework_and_sample_labels": "pass",
+    "C05_and_platform_review": "unknown",
+    "pre_manifest_snapshot": "work/判断泡沫_W113_本地制图/修复版完整快照"
+  },
+  "audience_scope": {
+    "status": "cross_region",
+    "basis": "目标确定、证据选择及签字责任是各地 AI 使用者共同面临的问题，引用文章作为观点来源。"
+  }
+}

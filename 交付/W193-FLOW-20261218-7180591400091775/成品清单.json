@@ -1,0 +1,149 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261218-7180591400091775",
+      "work_ref": "#W193",
+      "planning_work": "#W183",
+      "angle_ref": "rss-angle-auto-702dc7004e8e6c2426fa7785@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2249,
+        "sha256": "e3225600f0576f4571dc576aa5ad47315210f298a6e9a0041143255e49041e8a"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3158,
+        "sha256": "956fb79e4770f2489914c9eecb6f2af375424a0d9161f1ba42533909c90865f1"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 159185,
+        "sha256": "d9762325b3c096284e45a225bf82cea0f1fd05322fdf41955cdf1cece10254f0",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 169713,
+        "sha256": "610d8ea4ce3259fda2ec71912cdfdf746569b232df1cd5d3accaa908f4895a60",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 151492,
+        "sha256": "2ef00e6bf559f19a9ad5d617b8fc340622138cbbe1defa8fd45108bc359d3869",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 162830,
+        "sha256": "e941a4b5da50b9eae0d57d9ba3cd27c33384b2f03117775dd669c374037886a6",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 160275,
+        "sha256": "b3301fce90b675129b042b5c2d84717c06467a7e6660b75326340506ec92c170",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 24897,
+        "sha256": "4c7f685d67c78c0c77e37cd928261145dec155fa759ad951759960e63721043e"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "推理要跨GPU节点吗？先算显存再看通信",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/04",
+    "card_titles": [
+      "推理要跨GPU节点吗？先算显存再看通信",
+      "权重能放下，缓存够不够？",
+      "独立副本与跨节点流水线",
+      "别只盯一个速度指标",
+      "带着这份清单去复测"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-702dc7004e8e6c2426fa7785:announcement@1",
+        "claim": "AWS 在其大模型推理部署技术文章中建议，当模型权重和业务所需的 KV Cache 能够容纳于单个节点时，优先采用每节点一个模型副本的部署方式。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "Where to split large models across GPU nodes, Part 2: Inference | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+        "source_locator": "Replicate if it fits – If the weights and the KV cache your traffic needs fit on one node, run one copy per node.",
+        "source_sha256": "1c972bac5279546bcb47873b0110643ebac28b7b561de310856261f3bd7d5021",
+        "source_published_at": "2026-12-17T16:07:06+00:00",
+        "source_ref": "source-rss-auto-702dc7004e8e6c2426fa7785:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-702dc7004e8e6c2426fa7785:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-20T16:07:06+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-702dc7004e8e6c2426fa7785:announcement@1"
+      ],
+      "card-02.png": [],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}

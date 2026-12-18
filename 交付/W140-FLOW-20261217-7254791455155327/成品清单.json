@@ -1,0 +1,151 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261217-7254791455155327",
+      "work_ref": "#W140",
+      "planning_work": "#W138",
+      "angle_ref": "rss-angle-auto-19ee8321c518c217a609a894@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1835,
+        "sha256": "5d976d06bf1cc0d38abc91e5dae3b670042c9763607b2f992262e9285630bef6"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2696,
+        "sha256": "b2d51bf53bef5752da5bb4d834c278d9661aa1c35ef954b37fe22b6b1575f726"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 432526,
+        "sha256": "e6e223ab75f804a9f52ae4d674f59bf59ca494f70d317953476bf2ed4dfad51a",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 148892,
+        "sha256": "0036694557ffd69087b631996e8a43e1bc529217aa921559db2d2e99c5fd208a",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 348601,
+        "sha256": "2636690f9d1e68f188027e27096644addd3a2a7325711fd592b6bd30f733f089",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 347553,
+        "sha256": "50268399272629c9f9e66ef9042921e2626340489c209a5c4742ba68a65565fc",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 176192,
+        "sha256": "1b277ba60418ffadcb26b60f61179c7afcf3447c3ef288470cf36eedd5d59c07",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 26186,
+        "sha256": "9ffa349bd075b3ea1e30d80cb0b17403fd1e6f1c13341299ab3ad1426958677e"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "方案批了，账号就能招募吗？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/02",
+    "card_titles": [
+      "方案获批，账号能招募吗？",
+      "不是同一种「通过」",
+      "Quick：写的是流程指令",
+      "Listen Labs：查的是账号",
+      "评审纪要，分开记两行"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "02",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-19ee8321c518c217a609a894:announcement@1",
+        "claim": "AWS 与 Listen Labs 在合写教程中说明，通过 Listen Labs 的 MCP 服务启动研究，操作者需要具备启动招募的权限。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "Build agentic customer research workflows with AWS Quick and Listen Labs | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
+        "source_locator": "The server acts on your behalf and follows the same permissions as the Listen Labs web app. It sees and changes only the studies that you can already access. To create or edit a study, you need edit access. To launch a study, you need permission to start recruitment.",
+        "source_sha256": "91984a17fe5195687dabc1a71d36291afaaffe3b885716d57f788b334376693e",
+        "source_published_at": "2026-12-16T20:36:31+00:00",
+        "source_ref": "source-rss-auto-19ee8321c518c217a609a894:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-19ee8321c518c217a609a894:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-19T20:36:31+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [],
+      "card-02.png": [
+        "claim-rss-auto-19ee8321c518c217a609a894:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [
+        "claim-rss-auto-19ee8321c518c217a609a894:announcement@1"
+      ],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}

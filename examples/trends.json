@@ -1,0 +1,33 @@
+[
+  {
+    "platform": "xiaohongshu",
+    "url": "https://example.org/demo/xhs-01",
+    "title": "上班族一周低成本备餐实践",
+    "text": "仅供演示的合成热门内容样本，不代表真实线上数据。",
+    "published_at": "2026-01-01T10:00:00+08:00",
+    "tags": ["低成本备餐", "上班族生活"],
+    "audience": "通勤上班族",
+    "structure": "痛点—材料清单—步骤—评论提问",
+    "metrics": {"views": 18000, "likes": 1400, "comments": 120, "shares": 250, "saves": 990, "clicks": 300, "conversions": 20}
+  },
+  {
+    "platform": "douyin",
+    "url": "https://example.org/demo/dy-02",
+    "title": "15 秒拆解备餐收纳顺序",
+    "published_at": "2026-01-02T10:00:00+08:00",
+    "tags": ["低成本备餐", "厨房收纳"],
+    "audience": "工作日晚餐人群",
+    "structure": "3秒钩子—演示—结果对比—互动",
+    "metrics": {"views": 26000, "likes": 1100, "comments": 90, "shares": 150, "saves": 360}
+  },
+  {
+    "platform": "wechat",
+    "url": "https://example.org/demo/wx-03",
+    "title": "从买菜到搭配的一周备餐清单",
+    "published_at": "2026-01-03T10:00:00+08:00",
+    "tags": ["低成本备餐"],
+    "audience": "关心饮食安排的家庭",
+    "structure": "问题—算账—清单—行动建议",
+    "metrics": {"views": 6000, "likes": 220, "comments": 30, "shares": 80, "saves": 60}
+  }
+]

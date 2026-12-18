@@ -1,0 +1,45 @@
+# Local system, dependencies and compiled assets
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.venv/
+venv/
+/实时总看板/dist/
+/实时总看板/.openai/
+
+# Live operational state, local credentials and transient working files
+/data/
+/work/
+/备份/
+/验收记录/*/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.log
+*.stderr
+*.lock
+!requirements-collector.lock
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials/
+secrets/
+*credentials*.json
+*cookie*.json
+*token*.json
+
+# Host-specific links. Portable configuration copies are in harness-config.
+/config/b04-auto-review.json
+/config/b04-existing-topic-scopes.json
+/config/b04-trusted-sources.json
+/config/collector-sources.json
+/config/graphic-retirements.json
+/config/graphic-production-paused.json

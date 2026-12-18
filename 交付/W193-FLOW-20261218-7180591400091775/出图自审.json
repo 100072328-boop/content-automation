@@ -1,0 +1,511 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "GPU 外形可成为容量主题的硬件主物",
+      "limit": "一个机箱不能让读者分清权重与 KV Cache 以及跨机器两种布局",
+      "treatment": "封面自绘板卡与拆开的缓存模块，P3 另设两组机箱；硬件感可能抢走条件"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "独立副本与流水线具有同口径的布局差异",
+      "limit": "并列图鉴易把条件先后读成性能排名，也难表现同一缓存因负载变化",
+      "treatment": "黑场两块设备示意，蓝青标签写每节点完整模型与阶段；P2 以三条字段做对照"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "推理请求从到达到输出具有时间线",
+      "limit": "没有真实终端实测，CRT窗口容易制造性能演示印象",
+      "treatment": "原创空白监测窗分别表示上下文、并发和三项待观察指标"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "核心是权重、缓存需求与节点容量约束，再决定通信边界",
+      "limit": "必须避免示意容量块被读作实际比例；长题需按语义断行",
+      "treatment": "封面以条件标注连接显存框，P2 以输入箭头和独立待估项解释容量，P3 对照真实不同的逻辑路径，P4 时间线，P5 空记录纸"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "有固定条件和复测表单",
+      "limit": "亲切活页不如技术批注直述阶段通信和指标差异",
+      "treatment": "白纸夹板分两类待测候选，内页贴独立条件便签与记录项"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 65.0,
+    "02": 87.0,
+    "03": 66.0,
+    "04": 97.0,
+    "05": 74.0
+  },
+  "reference": {
+    "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_4_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "冷灰工程纸与蓝墨标题、浅青局部衬板，正文深灰",
+      "红色窄框和引线贴近条件或传输边界，线的端点必须清楚",
+      "按容量关系、布局对照、时间线和记录表改变结构；图内白纸与原创半调小物"
+    ],
+    "avoid": "不复制原参考活动文字、奖杯、日期、标识、图片像素或构图，不上传参考。"
+  },
+  "plans": [
+    {
+      "task": "识别决策起点",
+      "question": "什么条件下先考虑每节点一个副本？",
+      "must_read": "权重与业务所需 KV Cache 均能容纳；再核运行开销",
+      "relation": "显存容器与条件判定，不画占用比例",
+      "disclosure": "AWS 文中建议；原创逻辑示意",
+      "check_360": "先读完整正式题名与条件，再读图中的容量关系",
+      "style_rule": "灰纸蓝墨、青衬板、红边界批注"
+    },
+    {
+      "task": "分辨显存核对项",
+      "question": "为什么权重装得下仍可能不足？",
+      "must_read": "权重；KV Cache；运行开销；上下文；并发",
+      "relation": "三个独立待估项，两个输入箭头指向缓存，不标大小占比",
+      "disclosure": "工程建议、非容量测试",
+      "check_360": "看出上下文和并发影响缓存，所有项都需核对",
+      "style_rule": "红框标输入变量、蓝墨写分类"
+    },
+    {
+      "task": "对照两种布局",
+      "question": "请求分流与阶段间传递有什么区别？",
+      "must_read": "每节点完整模型；模型分阶段；中间激活",
+      "relation": "上图两独立实例各接请求；下图同一次请求依次走两个阶段",
+      "disclosure": "工程建议，原创假设示意，不含真实配置",
+      "check_360": "看得出两种箭头不同对象、阶段不是完整副本",
+      "style_rule": "两块独立蓝图、跨节点红箭头"
+    },
+    {
+      "task": "区分用户延迟与系统产出",
+      "question": "三个速度指标各回答什么？",
+      "must_read": "TTFT，TPOT，输出吞吐",
+      "relation": "同一请求从到达到首输出、后续输出间隔；吞吐独立字段",
+      "disclosure": "概念示意，非等间隔实测，无数值刻度",
+      "check_360": "识别首段、后续间隔和单位时间输出的三个标签",
+      "style_rule": "暖灰底蓝箭头、红框指具体量"
+    },
+    {
+      "task": "复测记录单",
+      "question": "要固定哪些条件、记哪些结果？",
+      "must_read": "模型精度；长度并发；显存排队；通信；TTFT/TPOT/吞吐",
+      "relation": "固定条件和观察结果区分，空字段无虚构数据",
+      "disclosure": "工程建议，AWS 测试非独立评测",
+      "check_360": "区分固定项和观测项，保留环境限制",
+      "style_rule": "红方号、白纸分栏、蓝标题"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "5778fa2a9e01c23095681cfcc46f1408527f5abdb8067a282b1698948a7c73fa",
+        "image_sha256": [
+          "ceb39d5bbd1b91906c1fe259dc98f86963d164e3a91d1108b74d1b139ac33d10",
+          "610d8ea4ce3259fda2ec71912cdfdf746569b232df1cd5d3accaa908f4895a60",
+          "2ef00e6bf559f19a9ad5d617b8fc340622138cbbe1defa8fd45108bc359d3869",
+          "e941a4b5da50b9eae0d57d9ba3cd27c33384b2f03117775dd669c374037886a6",
+          "b3301fce90b675129b042b5c2d84717c06467a7e6660b75326340506ec92c170"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_4_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "新题名原图及360完整，前两行字形上下间距过小，末行蓝字底部稍越出青底；需要收小字阶，留出衬板内边。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "锁定04原图的浅灰格纸、蓝墨大字、青衬板、红色窄框注和中性深灰说明，保持对比和层级。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P2 两个输入框与清晰汇合线、分类表分区，红签移到线下不挡线；P3 双层布局与P4时间线、P5记录单保持不同构图。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "机箱点阵孔、白角点、纸片边线、细红批注和虚线服务具体对象；与原参考的半调实景拼贴相比质感简化。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2 输入线指容量核算、缓存项高亮；P3 上方独立请求与完整模型，下方同一请求的阶段箭头，激活标注贴虚线；P4 前段与后续平均区间，吞吐独立。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "P1两尺度实际查看，标题可读但行间过紧，青底未完整承托末行。P2–5原图及缩览与W186已验定稿同字节。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "新题名同步首图和草稿两处，正文未改。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "HTTP 200 回读 AWS 原文 Replicate if it fits 段、Step 2 和指标、internal test clusters 段；只按正式 claim 归因副本决策，其他为解读建议，不复述其数据。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原文建议包含权重和业务所需 KV Cache；正文区分额外开销和本地复测，不引用性能结果。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1 明标 AWS；P2–5 工程/指标建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P5、正文说明 AWS 发布方内部验证、特定环境而非独立评测。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "P1 AWS特定环境建议及优先副本明确；P3跨节点不保证更快；P5与正文明确发布方内部验证、特定软硬件网络、非独立评测、不作通用性能或成本承诺。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1 分类块明确不表示比例；P2无读数；P3非实际部署；P4无比例时序概念，后续平均间隔与TTFT分清；P5空白记录。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1来源、P2工程、P3布局、P4时序、P5记录性质明写页脚。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "P1标题区以外每像素不变，P2–5及正文不变；需局部调整字阶和行距。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "容量起点→三项显存→布局→指标→记录。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P1末行字形下缘略出青底，前两行间距偏窄；标题码元符合。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "新题名19 UTF-16≤20，保留是否跨GPU节点及核显存看通信原意。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文字段833 UTF-16，完整解读与复测建议。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文含AWS原文URL、AI辅助、原创示意及未实测。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "原图和360可读，但三行标题偏紧，末行略出青底",
+            "position": "P1标题块",
+            "expected": "三行文字间呼吸明确且青底完整承托末行",
+            "edit": "前两行字号从116/112降到108/104，末行100降到91，青底缩到适当宽度",
+            "preserve": "标题措辞、背景网格、除题头之外全部像素",
+            "recheck": "原图和360看完整衬板边缘及断行"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "上下文与并发的线汇合完整，红签在旁不压线，三项显存核算中缓存行有浅青强调。 本轮两尺度同原定稿。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "独立节点分别接请求A/B；下方同一请求阶段A到B，红虚线紧贴中间激活四字，无实测比较。 本轮两尺度同原定稿。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图和360可辨TTFT从请求到首输出，TPOT区间标后续平均，吞吐单独解释；非比例。 本轮两尺度同原定稿。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "首轮已实看原图及360；本轮两尺度同字节，固定条件、观测项及原文内部验证局限保留。 本轮两尺度同原定稿。"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "snapshot": "5778fa2a9e01c23095681cfcc46f1408527f5abdb8067a282b1698948a7c73fa",
+        "image_sha256": [
+          "d9762325b3c096284e45a225bf82cea0f1fd05322fdf41955cdf1cece10254f0",
+          "610d8ea4ce3259fda2ec71912cdfdf746569b232df1cd5d3accaa908f4895a60",
+          "2ef00e6bf559f19a9ad5d617b8fc340622138cbbe1defa8fd45108bc359d3869",
+          "e941a4b5da50b9eae0d57d9ba3cd27c33384b2f03117775dd669c374037886a6",
+          "b3301fce90b675129b042b5c2d84717c06467a7e6660b75326340506ec92c170"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_4_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "新题三行推理要跨/GPU节点吗？/先算显存再看通信；第二次字号修为108/104/91，原图和360检查青底完整承托、上下字块间隔清楚，AWS限定与容量示意未变。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "锁定04原图的浅灰格纸、蓝墨大字、青衬板、红色窄框注和中性深灰说明，保持对比和层级。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P2 两个输入框与清晰汇合线、分类表分区，红签移到线下不挡线；P3 双层布局与P4时间线、P5记录单保持不同构图。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "机箱点阵孔、白角点、纸片边线、细红批注和虚线服务具体对象；与原参考的半调实景拼贴相比质感简化。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2 输入线指容量核算、缓存项高亮；P3 上方独立请求与完整模型，下方同一请求的阶段箭头，激活标注贴虚线；P4 前段与后续平均区间，吞吐独立。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "新P1原图和360实看，标题青底留内边，AWS条件、两项显存和副本建议清楚。P2–5两尺度与W186已验定稿字节一致，另复看P2容量及P5记录单。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "新题名逐字核对封面与draft title/cards[0].title；原正文及其余卡文逐字段一致。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "沿用W186已核AWS公开原文HTTP 200；当前简报与旧清单证据、权利、URL及版本全同，P1仍绑定同claim，未新增事实。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原文建议包含权重和业务所需 KV Cache；正文区分额外开销和本地复测，不引用性能结果。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1 明标 AWS；P2–5 工程/指标建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P5、正文说明 AWS 发布方内部验证、特定环境而非独立评测。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "P1 AWS特定环境建议及优先副本明确；P3跨节点不保证更快；P5与正文明确发布方内部验证、特定软硬件网络、非独立评测、不作通用性能或成本承诺。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1 分类块明确不表示比例；P2无读数；P3非实际部署；P4无比例时序概念，后续平均间隔与TTFT分清；P5空白记录。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1来源、P2工程、P3布局、P4时序、P5记录性质明写页脚。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "仅题名与题头像素，差异框(62, 119, 1021, 459)，其他像素、P2–5两尺度、正文、事实、来源、AI说明及许可原样。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "容量起点→三项显存→布局→指标→记录。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题19/20，正文833/1000；第二次题头字号减小，完整处于青衬板内，五图解码1080×1440，360无裁切压字；卡文18–115字。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "W192-issue-1：新题《推理要跨GPU节点吗？先算显存再看通信》19 UTF-16≤20，保持是否跨GPU节点与显存、通信的判断顺序。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文字段833 UTF-16，完整解读与复测建议。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文含AWS原文URL、AI辅助、原创示意及未实测。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图与360新19码元题名完整，三行留白适当，青底不穿字；AWS特定环境、权重和KV Cache条件、优先副本与额外开销全部保持。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "上下文与并发的线汇合完整，红签在旁不压线，三项显存核算中缓存行有浅青强调。 本次与W186定版两尺度哈希一致。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "独立节点分别接请求A/B；下方同一请求阶段A到B，红虚线紧贴中间激活四字，无实测比较。 本次与W186定版两尺度哈希一致。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图和360可辨TTFT从请求到首输出，TPOT区间标后续平均，吞吐单独解释；非比例。 本次与W186定版两尺度哈希一致。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "首轮已实看原图及360；本轮两尺度同字节，固定条件、观测项及原文内部验证局限保留。 本次与W186定版两尺度哈希一致。"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "production_notes": {
+      "work": "W193",
+      "planning_work": "W183",
+      "pool_revision": 50,
+      "qualification_checked_at_utc": "2026-12-18T01:08:43.131960+00:00",
+      "handoff_deadline": "2026-12-18T16:07:06+00:00",
+      "reference_sha256": "0d10490c1a88a5976b04e49d85b653485f62c1cc1cbc8747a6c6a89f950616d8",
+      "renderer": "work/W193_推理跨节点显存通信_标题返工第二轮/推理显存通信_封面标题渲染.py",
+      "renderer_sha256": "5982c2209cd866acd99da1bab8b49e6229ded9f676ddc92f2f79f45fd9b010ae",
+      "first_renderer": "work/W186_推理跨节点显存通信_蓝图首轮/推理显存通信_原创渲染.py",
+      "first_renderer_sha256": "dc4d518f1a59b40afbde893ee9fd01238af3e87e34e019981ea5940d4cce393b",
+      "engine": "Pillow 11.3.0",
+      "font": "Noto Sans CJK SC 2.004 / SIL OFL 1.1；仅输出字形像素",
+      "font_license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "source_checks": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+        "source_ref": "source-rss-auto-702dc7004e8e6c2426fa7785:announcement@1",
+        "source_sha256": "1c972bac5279546bcb47873b0110643ebac28b7b561de310856261f3bd7d5021",
+        "claim_ref": "claim-rss-auto-702dc7004e8e6c2426fa7785:announcement@1",
+        "original_read": "HTTP 200 于2026-12-18T00:58:57.422231Z：定位 Replicate if it fits；Step 2 明确 fits depends on context length and concurrency；Pipeline across, tensor inside 与指标 TPOT/TTFT/output throughput；原文写 internal test clusters 和具体硬件网络软件条件。仅正式副本建议归因，其他为工程建议/概念解释，未采用原文性能数字、图表、模型配置或结论外推。"
+      },
+      "source_valid_until": "2026-12-20T16:07:06+00:00",
+      "rule_ref": "xhs-image-note-2026-12-17.1",
+      "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+      "utf16": {
+        "title": 19,
+        "note": 833
+      },
+      "connector_title_limit": 20,
+      "connector_title_check": "pass：19 ≤ 20，独立返工授权缩短，仍仅内部审阅",
+      "connector_note_check": "pass：833 ≤ 1000，含AI声明和原文URL",
+      "publication": "pending",
+      "media": "原创本地容量分类、节点框、概念时序与复测记录单；无原图外传、无付费服务或实际集群操作",
+      "snapshot_paths": [
+        "work/W193_推理跨节点显存通信_标题返工首轮/手机预检/预检快照.json",
+        "work/W193_推理跨节点显存通信_标题返工第二轮/手机预检/预检快照.json"
+      ],
+      "source_work": "W186",
+      "source_manifest": "交付/W186-FLOW-20261218-7180591400091775/成品清单.json",
+      "source_manifest_sha256": "750cf3994fb0257b7823cb8c23056a6f96b5fde003fcff35dce8054b27084721",
+      "quality_issue": "W192-issue-1",
+      "rework_round": 1,
+      "parent_renderer": "work/W186_推理跨节点显存通信_蓝图第二轮/推理显存通信_原创渲染.py",
+      "parent_renderer_sha256": "383ec8150edc6345b8fc5ccd1b9256dbe8d0b05cc4e93bb6cc4787fa1950c2ef",
+      "rework_first_renderer": "work/W193_推理跨节点显存通信_标题返工首轮/推理显存通信_封面标题渲染.py",
+      "rework_first_renderer_sha256": "b9875a285dafba20fcde8c545c9279aad05b807f75247870987e443f61ca4f18",
+      "parent_snapshot": "3cfdfd052367676f9b2ac7a3d00c550cec8547e909abf06c19e9f3cf88c643ec",
+      "pixel_difference_bbox": [
+        62,
+        119,
+        1021,
+        459
+      ],
+      "unchanged_card_images": [
+        "card-02.png",
+        "card-03.png",
+        "card-04.png",
+        "card-05.png"
+      ],
+      "source_verification": "沿用W186原文回查；当前正式证据全部同原清单，未新增事实",
+      "prior_title": "大模型推理要不要跨 GPU 节点？先算显存，再看通信开销"
+    }
+  },
+  "scores": [
+    {
+      "visual": 90.8,
+      "copy": 96,
+      "blocking": 1
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "5778fa2a9e01c23095681cfcc46f1408527f5abdb8067a282b1698948a7c73fa",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "d9762325b3c096284e45a225bf82cea0f1fd05322fdf41955cdf1cece10254f0"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "610d8ea4ce3259fda2ec71912cdfdf746569b232df1cd5d3accaa908f4895a60"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "2ef00e6bf559f19a9ad5d617b8fc340622138cbbe1defa8fd45108bc359d3869"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "e941a4b5da50b9eae0d57d9ba3cd27c33384b2f03117775dd669c374037886a6"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "b3301fce90b675129b042b5c2d84717c06467a7e6660b75326340506ec92c170"
+      }
+    ],
+    "selection_scores": {
+      "01": 65.0,
+      "02": 87.0,
+      "03": 66.0,
+      "04": 97.0,
+      "05": 74.0
+    },
+    "selected": "04"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "明白实际推理负载的显存需求先于跨节点决策，并能比较独立副本、跨节点阶段和通信指标。",
+    "structure": "explain",
+    "anchor": "关键不是权重能不能装下，而是实际请求能不能跑得下。",
+    "trials": {
+      "04": {
+        "cover": "长标题按问题、先算显存、再看通信断三行；下方同一个显存条件用权重、缓存两个独立字段，标足够时每节点一副本。",
+        "key_card": "P2 以不同方向的条件输入汇入 KV Cache 需求，三项放同一核算框，强调不是以权重单项判断。",
+        "reader_check": "在360先读完整题，再读显存条件，再读候选；P2 箭头端点直接写明变量和缓存，不以面积暗示比例。"
+      },
+      "02": {
+        "cover": "黑场大题下两张蓝青类别的原创机箱样张，标题分别写副本和阶段，条件放在两样张下。",
+        "key_card": "P2 三条交错图文带各写权重、KV Cache、运行开销，缓存项附上下文与并发。",
+        "reader_check": "各项易定位，但三个图文带需要来回对读，柜体对比容易先被当成性能比较，容量条件被延后。"
+      }
+    },
+    "decision": "要回答的是容量条件怎样决定拓扑候选，而不只是两个方案盘点。04 可把上下文、并发、KV Cache 及节点条件画成关系图，且以另一结构呈现通信和复测。"
+  }
+}

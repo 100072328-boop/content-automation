@@ -1,0 +1,144 @@
+"""Compare fresh visual compositions with recent distinct local image notes."""
+
+from hashlib import sha256
+import json
+from math import sqrt
+from pathlib import Path
+import re
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
+
+LIMIT = 6
+METHOD = "layout-grid-v1"
+
+
+def recent(root, project, flow, limit=LIMIT):
+    """Most recent version of each other topic, with manifest-verified images."""
+    root = root.resolve()
+    rows, seen = [], {flow}
+    manifests = sorted((root / "交付").glob("W*-FLOW-*/成品清单.json"),
+                       key=lambda p: (p.stat().st_mtime_ns, p.parent.name), reverse=True)
+    for path in manifests:
+        try:
+            raw = path.read_bytes()
+            data = json.loads(raw)
+            variant, package = data["content_variant"], data["package_manifest"]
+            inputs = package["inputs"]
+            other, work = inputs["flow_ref"], inputs["work_ref"].lstrip("#")
+            if (other in seen or variant["project_id"] != project or variant["format"] != "image_note"
+                    or not re.fullmatch(r"W\d+", work) or not re.fullmatch(r"FLOW-\d{8}-\d{16}", other)
+                    or path.parent.name != f"{work}-{other}"):
+                continue
+            names = variant["card_order"]
+            if len(names) != 5 or len(set(names)) != 5:
+                continue
+            files = {row["path"]: row["sha256"] for row in package["files"]}
+            images = []
+            for name in names:
+                if Path(name).name != name or Path(name).suffix.lower() != ".png":
+                    raise ValueError("invalid historical image path")
+                image = path.parent / name
+                if image.resolve(strict=True) != image or sha256(image.read_bytes()).hexdigest() != files[name]:
+                    raise ValueError("historical image changed")
+                images.append(image)
+            rows.append({"work": work, "flow": other, "title": variant["title"],
+                         "style": variant.get("visual_style"), "manifest_sha256": sha256(raw).hexdigest(),
+                         "images": images})
+            seen.add(other)
+            if len(rows) >= limit:
+                break
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return rows
+
+
+def references(rows):
+    return [{"work": row["work"], "manifest_sha256": row["manifest_sha256"]} for row in rows]
+
+
+def contact_sheet(rows, out):
+    out.mkdir()
+    canvas = Image.new("RGB", (5 * 144, max(1, len(rows)) * 216), "white")
+    draw = ImageDraw.Draw(canvas)
+    for i, row in enumerate(rows):
+        draw.text((5, i * 216 + 5), f"{row['work']} | {row['style']}", fill="black")
+        for j, path in enumerate(row["images"]):
+            with Image.open(path) as image:
+                canvas.paste(image.convert("RGB").resize((144, 192)), (j * 144, i * 216 + 24))
+    if not rows:
+        draw.text((5, 5), "No other verified image notes", fill="black")
+    canvas.save(out / "近期成品.png")
+    report = {"references": references(rows),
+              "notes": [{k: row[k] for k in ("work", "flow", "title", "style")} for row in rows]}
+    (out / "近期成品.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+def validate_plan(plan, rows):
+    if not isinstance(plan, dict) or not isinstance(plan.get("concept"), str) or not plan["concept"].strip():
+        raise ValueError("须说明本文独立的视觉构想 diversity.concept")
+    if plan.get("recent") != references(rows):
+        raise ValueError("近期成品版本不符：重新运行 recent，更新对照记录")
+    contrasts = plan.get("contrasts")
+    if not isinstance(contrasts, dict) or set(contrasts) != {r["work"] for r in rows}:
+        raise ValueError("须逐一对照近期不同主题的实际版式，写明本篇的具体差异")
+    if any(not isinstance(v, str) or not v.strip() for v in contrasts.values()):
+        raise ValueError("近期成品对照须有具体差异")
+    if len(set(" ".join(v.split()) for v in contrasts.values())) != len(contrasts):
+        raise ValueError("近期成品对照不能复制同一条理由")
+
+
+def features(path):
+    # Compare spatial layout, not hue. Remove the fixed outer margin/header/footer;
+    # combine coarse contrast and edge-density maps so text substitutions count less.
+    with Image.open(path) as raw:
+        im = raw.convert("L").resize((180, 240)).crop((6, 17, 174, 224))
+        bg = int(ImageStat.Stat(im).median[0])
+        ink = ImageChops.difference(im, Image.new("L", im.size, bg))
+        ink = ink.filter(ImageFilter.GaussianBlur(2)).resize((9, 12), Image.Resampling.BOX)
+        edge = im.filter(ImageFilter.GaussianBlur(1)).filter(ImageFilter.FIND_EDGES)
+        edge = edge.crop((2, 2, im.width - 2, im.height - 2)).resize((9, 12), Image.Resampling.BOX)
+        return list(ink.getdata()), list(edge.getdata())
+
+
+def correlation(a, b):
+    ma, mb = sum(a) / len(a), sum(b) / len(b)
+    x, y = [v - ma for v in a], [v - mb for v in b]
+    denominator = sqrt(sum(v * v for v in x) * sum(v * v for v in y))
+    return sum(u * v for u, v in zip(x, y)) / denominator if denominator else 0.0
+
+
+def similarity(a, b):
+    return round(.55 * correlation(a[0], b[0]) + .45 * correlation(a[1], b[1]), 3)
+
+
+def compare(paths, rows):
+    current = [features(path) for path in paths]
+    hashes = {sha256(path.read_bytes()).hexdigest() for path in paths}
+    matches, alerts, blockers = [], [], []
+    for row in rows:
+        old = [features(path) for path in row["images"]]
+        exact = bool(hashes & {sha256(path.read_bytes()).hexdigest() for path in row["images"]})
+        by_page = [similarity(a, b) for a, b in zip(current, old)]
+        # A cover alert is a review prompt, not a style ban. Very close repeated
+        # compositions or exact reuse warrant repair; same-flow versions are excluded.
+        near = sum(s >= .80 for s in by_page)
+        match = {"work": row["work"], "by_page": by_page, "exact_reuse": exact}
+        matches.append(match)
+        if exact or by_page[0] >= .92 or (by_page[0] >= .82 and max(by_page[1:], default=0) >= .55) or near >= 3:
+            blockers.append(row["work"])
+        elif by_page[0] >= .65 or sum(s >= .65 for s in by_page) >= 2:
+            alerts.append(row["work"])
+    return {"method": METHOD, "references": references(rows), "matches": matches,
+            "alerts": alerts, "blockers": blockers}
+
+
+def validate_review(report, review):
+    if report["blockers"]:
+        raise ValueError("近期不同主题成品构图高度重复，须调整实际画面：" + "、".join(report["blockers"]))
+    observations = review.get("similarity_observations", {})
+    if not isinstance(observations, dict) or set(observations) != set(report["alerts"]):
+        raise ValueError("须并排查看实图并记录相似提示的具体差异：" + "、".join(report["alerts"]))
+    for text in observations.values():
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("相似提示须说明实际可见的构图差异")

@@ -1,0 +1,497 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "可以把待发送信封做成单一大物件，突出动作外发。",
+      "limit": "核心是报表与审批及邮件之间的时序，机械主物难说明分支。",
+      "treatment": "黑场画止动信封和一道控制线，另页展开审批状态。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "生成和发送是两类控制点，可以两件示意物对照。",
+      "limit": "三四步并非平行案例，卡片可能令审批看起来与发送无前提关系。",
+      "treatment": "报表与信封做两张错位图，图鉴标签写输入输出，再用第三条插入审批。"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "审批前后可像两个状态窗口。",
+      "limit": "没有真实产品截图或操作反馈，像素窗易误认实际 Quick 界面。",
+      "treatment": "原创无品牌抽象窗口，待审状态、退出及批准后的发信提示分别展开。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "正文核心是两个独立控制点和人工审批这一条件。",
+      "limit": "需要明确方案与实际配置的区别，不做伪造数据、真实界面或已执行状态。",
+      "treatment": "用浅灰纸上报表、审批线、信封的对象关系做封面；事实四步纵轴、条件分支与空白验收表分开。"
+    },
+    "05": {
+      "grades": {
+        "task": 5,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "运营流程拆分与验收可以变成可填写的日常任务清单。",
+      "limit": "手账的亲和感适合核对字段，却可能让顺序、退回与禁止发送被误读成四件可任选的待办。",
+      "treatment": "蓝夹板上的报表副本与待签便条贴在两栏，内页做四个步骤及审批未通过的回收纸条。"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 61.0,
+    "02": 78.0,
+    "03": 78.0,
+    "04": 100.0,
+    "05": 91.0
+  },
+  "reference": {
+    "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_4_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "冷灰纸上蓝墨标题、青色重点带，红色只用于注意标签和关口",
+      "用分区、细线和红框近指对象；流程主线有明确箭头和路径词",
+      "像原参考的工程批注纸与叠白卡，但各页按事实、单据、审批分支、验收字段变化版面"
+    ],
+    "avoid": "不复制参考中的奖品、活动文案、标志、实际布局或数据，不外传原图。"
+  },
+  "plans": [
+    {
+      "task": "首图说明生成和发信是两个动作",
+      "question": "为什么日报完成后不一定立即发信？",
+      "must_read": "报表生成；人工审批；获准后发送",
+      "relation": "报表纸在左、邮件在右，中央审批边界；箭头不越过未批准区域",
+      "disclosure": "题下标流程设计建议；原创新图，非产品截图",
+      "check_360": "题名和审批边界可辨，箭头读作获准后发送",
+      "style_rule": "蓝墨标题、淡青图板、红色窄批注"
+    },
+    {
+      "task": "准确归因配置示例",
+      "question": "文章中的四步顺序是什么？",
+      "must_read": "每天查询；生成报表；人工审批；邮件发送",
+      "relation": "四节点纵向依次相连，审批在发送前，图上明确配置示例",
+      "disclosure": "标题写 AWS 文章；图中注明非默认与非独立验证；不画产品界面",
+      "check_360": "依次读出四环节；不误认直接发送",
+      "style_rule": "红编号与蓝色主叙事、浅灰分区"
+    },
+    {
+      "task": "区分查询结果与成稿",
+      "question": "自动生成的中间产物应该是什么？",
+      "must_read": "查询结果；统计时段；口径；待审报表；来源与异常",
+      "relation": "两张抽象单据展示输入输出；字段保留空白，不假造指标；在待审处停住",
+      "disclosure": "明确工程建议、假设空白字段，非企业数据",
+      "check_360": "左右两纸字段清晰，能看到待审而不是已发",
+      "style_rule": "白纸拼贴及蓝线标注、红签贴在对象上"
+    },
+    {
+      "task": "展示审批分支",
+      "question": "审核不通过时，流程如何停止？",
+      "must_read": "人工审批；批准；未批准或退回；重新确认",
+      "relation": "同一待审版本下方分出批准到邮件与未批准留待处理，未批准线不到邮件",
+      "disclosure": "工程建议；不是 Quick 的默认控制或实际配置",
+      "check_360": "能沿两条路径读到不同终点，不把退回当发送",
+      "style_rule": "红框强调关口与返回，蓝箭头叙事"
+    },
+    {
+      "task": "交付给运营团队的验收记录",
+      "question": "试运行要额外观察什么？",
+      "must_read": "缺失；退回；批准；生成状态；发送状态",
+      "relation": "三条空白验收记录，前后两个栏标题；无虚构测试结果或实发",
+      "disclosure": "工程建议、未演练实际产品或发信",
+      "check_360": "每行场景与两栏记录可读，末句核对失败路径",
+      "style_rule": "分区表稿、少量红色符号、青高亮标题"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "41e6b494011450c1ec50fce5c9fdcdda8265d3444b8c01453e013925ea796614",
+        "image_sha256": [
+          "1a7fad46235a99093d1eb56c5ff6cff84d99c2a8efce3dabe2161af861380c80",
+          "7c845a661454ab07266a92b82a99f16e63f113afbfe035fee8fcd60f51656476",
+          "d94197a944d96386c842e4f3eb308e49f1b399efab40c26a1cacb37e16784853",
+          "42237cbf4f31153896df6d36c6c9bbd66c9146c3ac33c23d31fc1224ad76270b",
+          "f51b38e4160f63ff2ac9a816f0309052f68e61eadb170231e70fe504d464ac39"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_4_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "P1 题名完整，待审纸与信封可辨；审批处勾可能误认已批准，红虚线穿底注。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "浅灰纸、蓝墨大题、青底与红审批边界符合锁定 04。"
+          },
+          "grid": {
+            "grade": 4,
+            "evidence": "P3 红签贴右纸底边，P1 底注红线叠字。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "半调及工程定位角点清楚，但纸样材质较原参考简单。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P4 两路正确，但箭头竖线穿分支标签。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "手机能读主信息；P1、P3、P4 的线与字边距须修正。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图题名、正文及图卡标题一致，官方英文用原创转述。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "P2 对照 AWS 原文 HTTP 200 的每日查询、整理报告、人工审批后邮件发送句；仅该页标 claim。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "不引用企业内部数据、客户效果、工时或收益承诺；仅配置示例。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 归因 AWS 和 Quick Flows，P1/P3-P5 为设计建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文明确并非独立验证或默认审批；P4 页脚语气尚需改为不代表默认。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文不推断账号能力、可用性或审批默认，需实际核对。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P1 的单勾可能被先读为已批准，而报表是待审；审批条件必须直观区分。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "各页标性质，非产品实录或实际运行。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原始内部题名保留、五卡任务不同；后续只修问题页。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "主题→AWS 示例→查询产物→审批条件→测试记录。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P1 底部红字和线重叠；P4 分支字被竖线穿过，P3 待审签贴纸底。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "正式题名获授权；27 UTF-16 超连接器上限 20，限内审。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文示意场景、AWS 配置、四步设计建议，独立可读。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文有 AI 辅助撰写、原创示意和未连接仪表盘或发信说明。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "360 下中心勾与待审相冲，底线压字；题名和物件可读。",
+            "position": "P1 中心审批框及红色底注",
+            "expected": "理解待审批，须通过才发送；红字无压线",
+            "edit": "勾改问号，虚线停在底注上方",
+            "preserve": "正式题名、报表和信封、获准后发送",
+            "recheck": "360 看出待审与条件，底注完整"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "四步及右侧不代表默认审批完整；非独立验证收束清楚。"
+          },
+          {
+            "page": 3,
+            "result": "fail",
+            "observed": "左右空字段可读；待审签下缘与纸张边缘相贴。",
+            "position": "P3 右纸底签",
+            "expected": "清楚留白且仍在纸内",
+            "edit": "上移标签 33 px",
+            "preserve": "两纸、字段、空白及箭头",
+            "recheck": "原尺寸与手机底签不贴边"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "批准/未批准终点正确，但分支竖线穿过条件标签；页脚应明确不代表默认。",
+            "position": "P4 两路垂直线及页脚",
+            "expected": "路径条件读清，不被线穿字，不外推默认配置",
+            "edit": "分支标签置不透明底带，页脚改不代表默认配置",
+            "preserve": "清单、终点、重新确认约束",
+            "recheck": "两档验证标签线不压字、脚注不超边"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "三情境与两个结果字段清楚，全部标待记录，无模拟结果。"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "snapshot": "41e6b494011450c1ec50fce5c9fdcdda8265d3444b8c01453e013925ea796614",
+        "image_sha256": [
+          "f196371a7c8c6f9cbd8d917d06fb63c02a1ee8598098327121f89b29e7297030",
+          "7c845a661454ab07266a92b82a99f16e63f113afbfe035fee8fcd60f51656476",
+          "e1301cdaf05482e7dad0dd409664524a215427ac09890a776c5c432d7a983c80",
+          "212d73423552e09cd174273c945ffa27d210687b1dfcdd59f767c3ffd25d054e",
+          "f51b38e4160f63ff2ac9a816f0309052f68e61eadb170231e70fe504d464ac39"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_4_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1 三行完整题名，先看主张再看运营日报纸、带问号审批和信封；红色底注未获准不发无压线。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "与锁定 04 原参考灰纸、蓝墨粗标题、青色高亮和红色边界/编号对应；正文深灰不靠颜色单独表达关系。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P3 待审签上移、底部有留白；P4 文字底带隔开分支线；不同页按单据、步骤、分支及表格排布。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "局部半调、纸张折角、红框与定位线清楚；相比原参考实物半调的质感，自绘纸样更简洁。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1 问号明确待审批；P2 四步骤及审批在前；P3 查询成稿；P4 两路指向不同终点；P5 双栏空白记录，无虚构读数。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "P1/P3/P4 的原尺寸与 360 px 实看，红字、状态签、条件标签清楚；P2/P5 两档字节完全一致于已目检首轮，未发现裁切。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图题名、正文及图卡标题一致，官方英文用原创转述。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "P2 对照 AWS 原文 HTTP 200 的每日查询、整理报告、人工审批后邮件发送句；仅该页标 claim。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "不引用企业内部数据、客户效果、工时或收益承诺；仅配置示例。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 归因 AWS 和 Quick Flows，P1/P3-P5 为设计建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P2 四步明确为厂商配置示例、不是独立验证，不代表默认审批；P4 底注不代表默认配置。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文不推断账号能力、可用性或审批默认，需实际核对。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1 用问号表示审批条件而非已批准记录；P3 无填充值；P4 留待处理路径独立；P5 结果全部待记录。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "各页标性质，非产品实录或实际运行。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "仅修 P1 审批符号及底线、P3 底签位置、P4 分支文字与限定；正文、五卡文案、来源未改，P2 与 P5 原图和缩览完全一致。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "主题→AWS 示例→查询产物→审批条件→测试记录。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "P1 红虚线与底注分离，P3 底签有间隙，P4 分支字有独立底带且脚注可读。各卡 18–115 字及五个不同标题；发布连接器超长单列。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "正式题名获授权；27 UTF-16 超连接器上限 20，限内审。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文示意场景、AWS 配置、四步设计建议，独立可读。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文有 AI 辅助撰写、原创示意和未连接仪表盘或发信说明。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "题名完整、待审报表与邮件分居两侧，问号与获准后发送、未获准不发一起明确条件；红字未被线穿过。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2 四步顺读，人工审批红框、非默认和非独立验证明确；原图与缩览同首轮。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "相同查询结果和草稿字段保留空线，待审未发送签移入右纸并留底边。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "两分支标签与线分离，两个终点各有语义；版本、收件人及重新确认约束保留，页脚只说不代表默认配置。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "三测试情境与两结果列均为待记录；原图缩览同首轮，非真实演练。"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "production_notes": {
+      "work": "W180",
+      "planning_work": "W177",
+      "pool_revision": 48,
+      "qualification_checked_at_utc": "2026-12-18T00:48:50.612892+00:00",
+      "handoff_deadline": "2026-12-18T18:12:48+00:00",
+      "reference_sha256": "0d10490c1a88a5976b04e49d85b653485f62c1cc1cbc8747a6c6a89f950616d8",
+      "renderer": "work/W180_运营日报审批边界_蓝图第二轮/运营日报审批边界_原创渲染.py",
+      "renderer_sha256": "2a34fa0d41f8d0ef03dde11a7723096fdeffcaa2df248df0a8cacdf1cbe33168",
+      "first_renderer": "work/W180_运营日报审批边界_蓝图首轮/运营日报审批边界_原创渲染.py",
+      "first_renderer_sha256": "55ad2419461797b5b9d77260c4534da0291ac881abb7c73d87908fa7c53e9776",
+      "engine": "Pillow 11.3.0",
+      "font": "Noto Sans CJK SC 2.004 / SIL OFL 1.1，仅输出字形像素",
+      "font_license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "source_checks": {
+        "url": "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
+        "source_ref": "source-rss-auto-762a13441457ab6acc244e26:announcement@1",
+        "source_sha256": "abf365b65d2c842f00b031a924127c096b7eeb62ea413a5c016a859c81fd3346",
+        "claim_ref": "claim-rss-auto-762a13441457ab6acc244e26:announcement@1",
+        "original_read": "本单 AWS 原文 HTTP 200，定位 queries a dashboard daily / human approval step 的同一句及前文 Quick Flows 背景；仅转述所授权配置示例，不使用企业数据、效果、工时、视频截图或厂商已执行记录。"
+      },
+      "source_valid_until": "2026-12-20T18:12:48+00:00",
+      "rule_ref": "xhs-image-note-2026-12-17.1",
+      "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+      "utf16": {
+        "title": 27,
+        "note": 717
+      },
+      "connector_title_limit": 20,
+      "connector_title_check": "fail：原正式题名 27 > 20，委托要求不得擅改；仅内部审阅，发布前另行授权缩题与复检",
+      "connector_note_check": "pass：717 ≤ 1000，正文有 AI 参与说明",
+      "publication": "pending",
+      "media": "原创静态物件和流程线稿，未连接仪表盘、未发邮件、未使用企业素材或参考原图；无付费生成",
+      "preflight_snapshots": [
+        "work/W180_运营日报审批边界_蓝图首轮/手机预检/预检快照.json",
+        "work/W180_运营日报审批边界_蓝图第二轮/手机预检/预检快照.json"
+      ]
+    }
+  },
+  "scores": [
+    {
+      "visual": 84.0,
+      "copy": 88,
+      "blocking": 3
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "41e6b494011450c1ec50fce5c9fdcdda8265d3444b8c01453e013925ea796614",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "f196371a7c8c6f9cbd8d917d06fb63c02a1ee8598098327121f89b29e7297030"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "7c845a661454ab07266a92b82a99f16e63f113afbfe035fee8fcd60f51656476"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "e1301cdaf05482e7dad0dd409664524a215427ac09890a776c5c432d7a983c80"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "212d73423552e09cd174273c945ffa27d210687b1dfcdd59f767c3ffd25d054e"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "f51b38e4160f63ff2ac9a816f0309052f68e61eadb170231e70fe504d464ac39"
+      }
+    ],
+    "selection_scores": {
+      "01": 61.0,
+      "02": 78.0,
+      "03": 78.0,
+      "04": 100.0,
+      "05": 91.0
+    },
+    "selected": "04"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "一眼看懂生成报表不是获准发送；识别审批在发送之前以及未获准的路径。",
+    "structure": "explain",
+    "anchor": "把报表生成和邮件发送设成两个独立的控制点",
+    "trials": {
+      "04": {
+        "cover": "标题下用一张报表纸和一只信封分居两侧，中间红注审批，箭头旁写获准后发送，未批准不发。",
+        "key_card": "P4 一张待审稿在上，审批节点在中，分两路到获准后发送和留待处理，两个分支各写条件。",
+        "reader_check": "在 360 下先读题，再直读审批线和分支标签；两端即使同色也能按箭头辨别。"
+      },
+      "05": {
+        "cover": "夹板上左贴待审报表、右贴邮件准备清单，中间胶带便签写审批，底部写未批准不发。",
+        "key_card": "P4 三张错位便签分别写审核事项、批准后发送及退回待处理；用手写线连接。",
+        "reader_check": "像可抄的工作记录，但便签错位较容易把两条分支当成并行待办；权威与方案之间需要更多文字。"
+      }
+    },
+    "decision": "读者必须看清审批的前置因果而不只是收藏清单，04 的红蓝批注和显式路径最适合表达控制边界。"
+  }
+}

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>跨行业自媒体内容运营闭环 · 思维导图</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FBFAF8; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  #stage { position: relative; margin: 0 auto; background: #FBFAF8; overflow: hidden; }
+
+  header {
+    position: absolute; left: 138px; right: 138px; top: 46px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid #E7E3DA; padding-bottom: 14px;
+  }
+  h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .3px; color: #151A24; }
+  .sub { margin-top: 7px; font-size: 12px; color: #7B828F; letter-spacing: .1px; }
+  .meta { font-size: 11.5px; color: #9AA0AC; text-align: right; line-height: 1.7; }
+
+  footer {
+    position: absolute; left: 138px; right: 138px; bottom: 30px;
+    display: flex; justify-content: space-between; gap: 24px;
+    border-top: 1px solid #E7E3DA; padding-top: 12px;
+    font-size: 11.5px; color: #868C99;
+  }
+  footer b { color: #566070; font-weight: 600; }
+
+  #links { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+  .center {
+    position: absolute; border-radius: 18px;
+    background: linear-gradient(150deg, #263043 0%, #151B27 100%);
+    color: #fff; padding: 22px 24px 20px;
+    box-shadow: 0 18px 38px rgba(21, 27, 39, .26);
+  }
+  .center .kicker { font-size: 9.5px; letter-spacing: 2.6px; color: #8DA0BF; margin-bottom: 10px; }
+  .center .t { font-size: 22px; font-weight: 700; line-height: 1.36; letter-spacing: .6px; }
+  .center .sub2 {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15);
+    font-size: 11px; line-height: 1.7; color: #B7C4D8; letter-spacing: .1px;
+  }
+
+  .branch {
+    position: absolute; width: 168px; border-radius: 12px; padding: 12px 12px 13px 14px;
+    box-shadow: 0 2px 6px rgba(30, 36, 50, .05);
+  }
+  .branch .num { font-size: 9.5px; letter-spacing: 1.6px; font-weight: 700; opacity: .9; }
+  .branch .bt { font-size: 14.5px; font-weight: 700; color: #1A2030; margin-top: 3px; line-height: 1.35; }
+
+  .leaf {
+    position: absolute; width: 280px; background: #fff;
+    border: 1px solid #E8E4DB; border-radius: 10px;
+    padding: 10px 12px 10px 26px;
+    font-size: 12.5px; line-height: 1.52; color: #363C4C;
+    box-shadow: 0 1px 2px rgba(30, 36, 50, .035);
+  }
+  .leaf b { font-weight: 600; color: #1D2333; }
+  .leaf .dot {
+    position: absolute; left: 12px; top: 16px; width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div>
+      <h1>跨行业自媒体内容运营闭环 · 思维导图</h1>
+      <div class="sub">围绕双主指标（账号曝光 · 内容浏览）组织发现、生产与发布，四平台能力以实际授权为准</div>
+    </div>
+    <div class="meta">PRODUCT_BLUEPRINT v1.3<br>10 大板块 · 50 条要点</div>
+  </header>
+  <svg id="links"></svg>
+  <div id="nodes"></div>
+  <footer>
+    <div><b>主线</b>　配置底座 → 24×7 发现 → 分析选题 → 选题池治理 → 内容生产 → 合规发布 → 数据复盘 → 互动运营 → 系统保障 → 验收复用</div>
+    <div style="text-align:right; white-space:nowrap;">蓝图 ≠ 已完成：无授权平台标「待接入」，模拟成功不记为已上线</div>
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  center: {
+    kicker: "CORE THEME",
+    line1: "跨行业自媒体",
+    line2: "内容运营闭环",
+    sub: "AI / B 端首跑 · 四平台 · 24×7 无人确认"
+  },
+  branches: [
+    { n: "01", t: "底座配置", c: "#4A63E7", side: "L", items: [
+      "领域包：子方向、关键词、可信源",
+      "账号身份：企业号 + B 端整体受众",
+      "品牌边界：事实、措辞、禁用、版权",
+      "能力卡：四平台权限逐项实测",
+      "指标字典：曝光/浏览原生口径",
+      "运营参数：容量、权重、频次、预算"
+    ]},
+    { n: "02", t: "多源发现", c: "#0E9F8A", side: "L", items: [
+      "海外：X、官方博客、GitHub、arXiv",
+      "国内：公众号、小红书、抖音、视频号",
+      "刷新：推送优先，按时效分级",
+      "归档：URL、时间、版本，幂等留证",
+      "时效：发现延迟 + 国内同题密度"
+    ]},
+    { n: "03", t: "分析选题", c: "#8B5CF6", side: "L", items: [
+      "归一聚类：跨语种主题簇，留原文",
+      "趋势：增速、新增源、可信度",
+      "B 端价值：成本、效率、安全、机会",
+      "竞争判断：未出现 → 待验证 → 饱和",
+      "事实闸门：单源爆料不当定论"
+    ]},
+    { n: "04", t: "选题池 1–50", c: "#D95C9E", side: "L", items: [
+      "默认 15，就绪 = N 题均有证据",
+      "容量 ≠ 日发布量，池只是库存",
+      "准入：相关、有价值、可做、风险可控",
+      "排序：多维加权，权重可版本化",
+      "换血：分差 + 冷却，原子替换；不足告警"
+    ]},
+    { n: "05", t: "内容生产", c: "#E8883A", side: "L", items: [
+      "事实底稿：事实、来源、时效、风险",
+      "平台映射：图文 2 版 + 视频 2 版",
+      "排期：账号独立，频次/时段/比例",
+      "图文：正文 + 真图 + 引用 + 版权",
+      "视频：脚本 + 合成 + 质检 + 成片"
+    ]},
+    { n: "06", t: "合规发布", c: "#2E9E5B", side: "R", items: [
+      "规则库：版本化，覆盖平台与形式",
+      "审查：不实、广告、版权、AI 标识",
+      "裁决：通过发 / 可修再审 / 高风险停",
+      "连接器：官方授权，凭证安全",
+      "状态机：七态流转，模拟 ≠ 已上线",
+      "无人确认：幂等 ID + 回执优先"
+    ]},
+    { n: "07", t: "数据复盘", c: "#2AA0C4", side: "R", items: [
+      "账号：曝光原生指标，主页访问辅助",
+      "内容：24h / 72h / 7d 快照",
+      "基准：同账号同平台同形式比较",
+      "复盘：话题、封面、结构、时段",
+      "反哺：排序、表达、排期边界内自动调"
+    ]},
+    { n: "08", t: "互动运营", c: "#C2553F", side: "R", items: [
+      "接收：授权评论 / 私信，去重跟踪",
+      "分类：问答、咨询、垃圾、高风险",
+      "答复：知识库拟答 + 校验 + 频控",
+      "停答：投诉、报价、隐私 → 告警"
+    ]},
+    { n: "09", t: "系统保障", c: "#64748B", side: "R", items: [
+      "编排：持久任务 + 事件，断点续跑",
+      "契约：统一 ID、字段、状态、错误码",
+      "隔离：项目间知识、凭证不共享",
+      "告警：调度、连接器、配额、失败",
+      "安全：密钥不入日志，最小权限"
+    ]},
+    { n: "10", t: "验收复用", c: "#A08243", side: "R", items: [
+      "换配置不改主流程：领域/受众/规则",
+      "至少 2 个差异行业端到端跑通",
+      "容量 1/15/30/50 与排期解耦验证",
+      "24h 连续运行，故障可恢复不重发"
+    ]}
+  ],
+  footerLeft: "<b>主线</b>　配置底座 → 24×7 发现 → 分析选题 → 选题池治理 → 内容生产 → 合规发布 → 数据复盘 → 互动运营 → 系统保障 → 验收复用",
+  footerRight: "蓝图 ≠ 已完成：无授权平台标「待接入」，模拟成功不记为已上线"
+};
+
+const W = 1600;
+const HEADER_H = 118, FOOTER_H = 88;
+const CENTER_W = 252, BRANCH_W = 168, LEAF_W = 280;
+const GAP_CENTER = 54, GAP_LEAF = 38, GAP_BRANCH = 30, GAP_INNER = 10;
+
+const stage = document.getElementById('stage');
+const nodes = document.getElementById('nodes');
+const svg = document.getElementById('links');
+const cx = W / 2;
+
+// ---------- build DOM ----------
+const centerEl = document.createElement('div');
+centerEl.className = 'center';
+centerEl.style.width = CENTER_W + 'px';
+centerEl.innerHTML = `<div class="kicker">${DATA.center.kicker}</div>
+  <div class="t">${DATA.center.line1}<br>${DATA.center.line2}</div>
+  <div class="sub2">${DATA.center.sub}</div>`;
+centerEl.style.visibility = 'hidden';
+nodes.appendChild(centerEl);
+
+const branchEls = [];
+DATA.branches.forEach((b, bi) => {
+  const el = document.createElement('div');
+  el.className = 'branch';
+  el.style.width = BRANCH_W + 'px';
+  el.style.background = tint(b.c, .92);
+  el.style.border = '1px solid ' + hexA(b.c, .22);
+  el.style.borderLeft = '3px solid ' + b.c;
+  el.innerHTML = `<div class="num" style="color:${b.c}">${b.n}</div><div class="bt">${b.t}</div>`;
+  el.style.visibility = 'hidden';
+  nodes.appendChild(el);
+  branchEls.push(el);
+
+  b._leaves = b.items.map(txt => {
+    const l = document.createElement('div');
+    l.className = 'leaf';
+    l.style.width = LEAF_W + 'px';
+    const dot = `<span class="dot" style="background:${b.c}"></span>`;
+    const idx = txt.indexOf('：');
+    const html = idx > 0 ? `<b>${txt.slice(0, idx + 1)}</b>${txt.slice(idx + 1)}` : txt;
+    l.innerHTML = dot + html;
+    l.style.visibility = 'hidden';
+    nodes.appendChild(l);
+    return l;
+  });
+});
+
+// ---------- measure + layout (re-runnable) ----------
+let centerH = 0;
+
+function layoutAll() {
+  svg.innerHTML = '';
+  centerH = centerEl.getBoundingClientRect().height;
+  DATA.branches.forEach(b => {
+    b._branchH = branchEls[DATA.branches.indexOf(b)].getBoundingClientRect().height;
+    b._leafH = b._leaves.map(l => l.getBoundingClientRect().height);
+    b._leafTotal = b._leafH.reduce((a, h) => a + h, 0) + GAP_INNER * (b._leafH.length - 1);
+    b._blockH = Math.max(b._leafTotal, b._branchH);
+  });
+
+  const sideTotal = list => list.reduce((a, b) => a + b._blockH, 0) + GAP_BRANCH * (list.length - 1);
+  const leftB = DATA.branches.filter(b => b.side === 'L');
+  const rightB = DATA.branches.filter(b => b.side === 'R');
+  const totalL = sideTotal(leftB), totalR = sideTotal(rightB);
+  const contentH = Math.max(totalL, totalR);
+  const H = HEADER_H + contentH + FOOTER_H + 26;
+  stage.style.width = W + 'px';
+  stage.style.height = H + 'px';
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  const centerX = cx - CENTER_W / 2;
+  const centerY = HEADER_H + contentH / 2;
+  centerEl.style.left = centerX + 'px';
+  centerEl.style.top = (centerY - centerH / 2) + 'px';
+  centerEl.style.visibility = 'visible';
+
+  function layoutSide(list, side, total) {
+    const startY = HEADER_H + (contentH - total) / 2;
+    const n = list.length;
+    const spread = Math.min(centerH * 0.58, 132);
+    const spacing = n > 1 ? spread / (n - 1) : 0;
+    let y = startY;
+    list.forEach((b, idx) => {
+      const i = DATA.branches.indexOf(b);
+      const el = branchEls[i];
+      const bh = b._branchH;
+      const branchX = side === 'L' ? cx - CENTER_W / 2 - GAP_CENTER - BRANCH_W : cx + CENTER_W / 2 + GAP_CENTER;
+      const leafX = side === 'L'
+        ? cx - CENTER_W / 2 - GAP_CENTER - BRANCH_W - GAP_LEAF - LEAF_W
+        : cx + CENTER_W / 2 + GAP_CENTER + BRANCH_W + GAP_LEAF;
+
+      const blockTop = y;
+      const branchTop = blockTop + (Math.max(b._leafTotal, bh) - bh) / 2;
+      const leafTop0 = blockTop + (Math.max(b._leafTotal, bh) - b._leafTotal) / 2;
+
+      el.style.left = branchX + 'px';
+      el.style.top = branchTop + 'px';
+      el.style.visibility = 'visible';
+
+      const branchCenterY = branchTop + bh / 2;
+      const bx = side === 'L' ? branchX + BRANCH_W : branchX;            // 朝向中心的一侧
+      const branchInnerX = side === 'L' ? branchX : branchX + BRANCH_W;  // 朝向子节点的一侧
+
+      const cStartX = side === 'L' ? centerX : centerX + CENTER_W;
+      const attachY = centerY + (idx - (n - 1) / 2) * spacing;
+      addPath(cStartX, attachY, bx, branchCenterY, b.c, 1.9, .5);
+
+      let ly = leafTop0;
+      b._leafH.forEach((h, k) => {
+        const leaf = b._leaves[k];
+        leaf.style.left = leafX + 'px';
+        leaf.style.top = ly + 'px';
+        leaf.style.visibility = 'visible';
+
+        const lx = side === 'L' ? leafX + LEAF_W : leafX;
+        const lcy = ly + h / 2;
+        addPath(branchInnerX, branchCenterY, lx, lcy, b.c, 1.2, .34);
+        ly += h + GAP_INNER;
+      });
+
+      y += b._blockH + GAP_BRANCH;
+    });
+  }
+
+  layoutSide(leftB, 'L', totalL);
+  layoutSide(rightB, 'R', totalR);
+}
+
+layoutAll();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutAll);
+
+
+function addPath(x1, y1, x2, y2, color, width, opacity) {
+  const mid = (x2 - x1) * 0.52;
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', `M ${x1} ${y1} C ${x1 + mid} ${y1}, ${x2 - mid} ${y2}, ${x2} ${y2}`);
+  p.setAttribute('fill', 'none');
+  p.setAttribute('stroke', color);
+  p.setAttribute('stroke-width', width);
+  p.setAttribute('stroke-opacity', opacity);
+  p.setAttribute('stroke-linecap', 'round');
+  svg.appendChild(p);
+}
+
+function tint(hex, keep) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.round(((n >> 16) & 255) * (1 - keep) + 251 * keep);
+  const g = Math.round(((n >> 8) & 255) * (1 - keep) + 250 * keep);
+  const bl = Math.round((n & 255) * (1 - keep) + 248 * keep);
+  return `rgb(${r}, ${g}, ${bl})`;
+}
+
+function hexA(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+}
+</script>
+</body>
+</html>

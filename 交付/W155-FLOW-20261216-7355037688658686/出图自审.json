@@ -1,0 +1,468 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "可用一个机械光标呼应人在操作途中想接管。",
+      "limit": "单主体遮蔽聆听转执行的帧差。",
+      "treatment": "大号原创线框指针压黑场，状态和叫停各用简小检修签说明。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "素材能拆成同口径的三类观察。",
+      "limit": "把对应同一过程的信号摆成案例图鉴，容易看成三种模式。",
+      "treatment": "黑底编辑式 Z 字排三张状态带、鼠标符号、停止入口，逐条配短标签。"
+    },
+    "03": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "关键问题靠实际可见的两帧顶栏及同屏光标来理解。",
+      "limit": "不做像素字长段和假系统截屏；题名长，必须自然断行。",
+      "treatment": "以原创灰壳终端和硬边浮窗示意状态帧，用方块信号、光标形状、停止键说明区别。"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三信号也可挂在工作台图的不同部位。",
+      "limit": "红蓝批注擅长部件关系，同位置的状态变化要靠额外时间轴才看得懂。",
+      "treatment": "把顶栏、双光标、停止入口分别拉出批注，关键页画两张灰纸屏幕定位同一顶栏。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "结尾三个验收问题能抄进手账。",
+      "limit": "贴纸篇幅不足以把两帧状态放在同一视线，工程验收语气偏软。",
+      "treatment": "夹板上贴两张有顶栏的样张和三问便签，后页做空白记录单。"
+    }
+  },
+  "selected": "03",
+  "selection_scores": {
+    "01": 65.0,
+    "02": 75.0,
+    "03": 97.0,
+    "04": 87.0,
+    "05": 74.0
+  },
+  "reference": {
+    "path": "03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "以黑场承托原创设备灰外壳和骨白字，大块天蓝只强调当前状态",
+      "用硬边窄栏、点阵和方形符号构成虚构示意窗，中文正文保持普通黑体",
+      "由中央物件到纵向双帧再到特写与中止记录，保持清晰主次，不铺装饰假信息"
+    ],
+    "avoid": "不复制参考图、原设备、手、标志、像素字、原文及窗口摆法，不模拟真实系统或 Skydive 截图。"
+  },
+  "plans": [
+    {
+      "task": "封面提出完整问题",
+      "question": "桌面 AI 开始动手后，用户需要看什么和能做什么？",
+      "must_read": "看状态、辨光标、能叫停；非产品截图",
+      "relation": "显示器中状态条在上、两个形状不同的光标在中、停止线框单列",
+      "disclosure": "设备顶带写原创示意，脚注明非产品截图",
+      "check_360": "先读大题，再扫屏幕上三种信号，符号有文字",
+      "style_rule": "炭黑留底、暖灰设备、天蓝只标正在看的信号"
+    },
+    {
+      "task": "交代唯一事实来源",
+      "question": "三项观察分别是什么、由谁记录？",
+      "must_read": "The Verge；Allison Johnson；Skydive；非发布公告、非系统验证",
+      "relation": "三条观察排在同一证据窗，媒体与产品身份不混",
+      "disclosure": "首屏写独立体验，限制落在正文收束区",
+      "check_360": "能逐行读出三项与边界",
+      "style_rule": "白线观察窗配设备灰、天蓝编号，不使用媒体或产品标识"
+    },
+    {
+      "task": "演示同一顶栏在两帧的状态变化",
+      "question": "读者不看桌面内容，能否仅从顶栏分辨听和做？",
+      "must_read": "正在聆听；正在打开测试文档；同一位置",
+      "relation": "两个纵排示意帧，状态条位置相同；两帧间有时间方向，不卡正常界面",
+      "disclosure": "页首标验收示意；提示字样自拟",
+      "check_360": "360 下分别读出顶栏两种文字及帧间方向",
+      "style_rule": "统一白线窗，信号蓝只落在顶部状态，屏内装饰不抢信息"
+    },
+    {
+      "task": "核对同屏中的光标归属",
+      "question": "两个光标能否区分，用户的光标是否可独立移动？",
+      "must_read": "用户光标；助手光标；空白区",
+      "relation": "单窗口，实体白指针与带方框的蓝指针各有短标签，两者路径不相交",
+      "disclosure": "标假设场景、形状与位置自绘",
+      "check_360": "不只看颜色，一眼读出两个指针所属，图标不压文字",
+      "style_rule": "黑色舞台作背景，像素指针配独立短窗标签"
+    },
+    {
+      "task": "把发出停止与停止结果分开验收",
+      "question": "怎样确认动作停住，而不是只看到一条停止提示？",
+      "must_read": "执行中叫停；后续还有点击吗；停止不等于撤销",
+      "relation": "上半是停止动作，下半是观察问题，方形停止仅示意无产品承诺",
+      "disclosure": "页首验收示意，页脚不推断回滚",
+      "check_360": "能从停止动作读到后续观察；不误以为是实际产品按钮位置",
+      "style_rule": "方形停止标、像素箭头、清楚的暗底结论窗"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "af70c6a18b516894e8f1ea9ed1d2e6e338aebe5d2830b5641315ec6ed08940a3",
+        "image_sha256": [
+          "4b56995f0873cd9b0642f9c82d520342a2818dc7db3bfa0f3bb8fdf2db20e916",
+          "c5de6ffcae7676fa0bcd6302f336a69f47289f7a92df6ae9db32c63038c019aa",
+          "df5d2fdd788bde7d8c584d4c8e8635bf54c680853824836b88d6b4cb7a41f617",
+          "9f1cb2cdb7bd632c32856127e27f96a983f8dcb07e04991318efd3455e44e169",
+          "21676d717bcbad7baadfe870c7ddbdc8917a6c8f7c92b811d93caa65182a3339"
+        ],
+        "reference_path": "03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "题名和示意主体可辨，但顶部 01 / 03 容易与标题中的进度问题混读。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "骨白题和天蓝动作在暗场区分明显；正文不使用像素字。"
+          },
+          "grid": {
+            "grade": 4,
+            "evidence": "总体留白稳，P2 行间线和 P3 收束区底线过近。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "半调和边缘像素有风格，P1 屏内带有不必要的数字。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P3 两帧对齐，P4 同屏各有形状和归属，P5 停止和核对分开。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "360 已逐页看，P1 存在非必要数字读法，P2/P3 边距有可见改善空间。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "图文没有刊登原句，归因对象与稿件一致。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "P2 和正文标 The Verge 与记者，原文地址由证据卡记录。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原问答此处记录顶部提示、独立光标和叫停；P2 仅写相关观察。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 是记者所见，不是产品承诺；P3–P5 验收建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1/P3/P4/P5 为自绘示意，P2 标独立上手、非公告、非系统验证。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "原文没有据此证明回滚，稿件明确不推断。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P1 顶栏装饰数字无依据，可能被当成进度或产品计数。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "出处、示意、回滚边界各设页脚，内容范围保留在正文。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "保留五图和逐卡文案，修改样张数字、句子与间距。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "按主题、见闻、状态、光标、中止。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P2 行间线观看时余隙窄，P3 收束底线距离正文太近。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "完整、原题、不宣称性能。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整正文独立读，测试例不当成产品表现。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文末尾有 AI 与图像性质说明。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "题名和三个信号清楚，但屏内 01 / 03 像产品进度。",
+            "position": "P1 屏内状态条右端",
+            "expected": "不含真实计数、进度或产品状态暗示",
+            "edit": "用示意短标代替数字",
+            "preserve": "正式标题、顶栏、两类光标、叫停形状",
+            "recheck": "原图和 360 仍辨识三信号，不认为有数值进度"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "来源、三条内容和报道性质可读；隔线贴近 P2 两行副文。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "顶栏可独立读懂，收束说明下边距很小。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "两个光标轮廓、方框和标签在 360 可辨；不挡相关文字。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "中止和检查后续点击分步，撤销另列，无实际入口承诺。"
+          }
+        ],
+        "blockers": [
+          "P1 顶部状态条右侧数字无来源且容易误读为实测进度。"
+        ]
+      },
+      {
+        "snapshot": "af70c6a18b516894e8f1ea9ed1d2e6e338aebe5d2830b5641315ec6ed08940a3",
+        "image_sha256": [
+          "6a84f248403122f0223b064f9e432c2a53381784af7f86ff723b5dc5b3fae9da",
+          "6b3fcbe92b343bea2f6e5232ec2ac191e587e641bb84c0040305e87fb89fa655",
+          "f624fbc36fbe746694d6724eeaed40e28d27e818631feb1c4619426b1f57da73",
+          "9f1cb2cdb7bd632c32856127e27f96a983f8dcb07e04991318efd3455e44e169",
+          "21676d717bcbad7baadfe870c7ddbdc8917a6c8f7c92b811d93caa65182a3339"
+        ],
+        "reference_path": "03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "完整三行正式题，浅蓝落在叫停，后读灰壳设备三信号；顶部数值已替换为示意而未丢阅读线索。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "原参考的骨白大字、天蓝信号和灰色设备分工明确；中文正文不使用像素体，P2 归因字和限定分层。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P2 分隔线不贴副文，P3 底框多留空间，双帧顶栏仍同位置。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "使用原创壳体、顶栏像素点、角度和硬线窗；参考的半调器件质感更复杂，此处保持简洁。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P3 以两帧具体字样区分聆听与执行，P4 用指针形状、框线和标签保留同屏关系，P5 检查叫停后动作。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "P1–P3 已实看全尺寸及 360，图示、正文、标题无明显裁切；P4/P5 原图和缩图同首轮字节。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "完整题名，引用只用原创中文转述，无来源原句或产品界面复刻。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "正文和 P2 具名标 The Verge、Allison Johnson，原文链接随交付，一条正式凭据只给事实图。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "独立回查原文开头关于顶部状态、独立光标和叫停的段落；P2 三项与之逐项对应，不引入同文其它产品或实测结论。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 写记者上手记录，非 OpenAI 公告和系统验证；P3–P5 标验收示意。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文首段是假设；P1 及 P3–P5 明示样张，停止入口不是具体产品操作说明。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "P5 明确把停止与撤销分开；不推断回滚能力、版本、价格或地区可用性。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1 去除假数，P3 的窗口及提示自拟，P4 光标是区分两主体的符号，P5 停止标不是实拍。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P2 来源页脚，P1/P3/P4/P5 均限制示意身份；正文仍有会改变解读的限定。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "P1 改数为示意，P2 补足光标措辞并增行边距，P3 降低底边，P4/P5 未动。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1 总览，P2 事实，后三页按屏幕状态、双光标、中止来读。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "五卡标题互异，正文均在 18–115 字，原尺寸及 360 无字线碰撞；发布连接器标题不通过独列。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "正式题名在正文与首图一致，无夸大或无依据数据。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "开头用假设引出状态，独立交代来源与三条测试，最后给可记录的现象及限定。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "结尾注明 AI 辅助撰写及原创示意排版；图卡标示自绘界面。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "三行正式题完整，天蓝状态条改为示意，屏内不再出现进度数值。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "作者、媒体、Skydive 和独立上手定位清楚；三条与两个限定不挤压。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "两条状态可独立辨认，分帧读序向下，底部问题与外框已有净距。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "双光标各有轮廓、框和文字；沿用原图及 360 均不变的目检。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "示意停止键、后续点击检查和非撤销限定都可读，原尺寸及 360 同首轮。"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "production_notes": {
+      "renderer": "work/W155_语音桌面验收_像素第二轮/语音桌面验收_原创渲染.py",
+      "renderer_sha256": "315cb3a7b5aa32a8d993dda188adcd5226f86cb629e4ed40430bf9e224ed38c7",
+      "engine": "Pillow 11.3.0",
+      "font": "Noto Sans CJK SC 2.004 / SIL OFL 1.1；渲染源核字体与许可 SHA-256，仅交像素",
+      "image_basis": "本地全原创设备、指针、状态框及按键；未使用或上传参考原图",
+      "source_check": "独立回查 The Verge 原页 HTTP 200，标题下记者署名及 Once Skydive is on 段；图文不刊登原句",
+      "rule_ref": "xhs-image-note-2026-12-17.1",
+      "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+      "utf16": {
+        "title": 25,
+        "note": 740
+      },
+      "connector_title_limit": 20,
+      "connector_title_check": "fail，正式内审题名保留；若需发布须另确认题名和新版本",
+      "publication": "pending"
+    }
+  },
+  "scores": [
+    {
+      "visual": 87.2,
+      "copy": 88,
+      "blocking": 2
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "af70c6a18b516894e8f1ea9ed1d2e6e338aebe5d2830b5641315ec6ed08940a3",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "6a84f248403122f0223b064f9e432c2a53381784af7f86ff723b5dc5b3fae9da"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "6b3fcbe92b343bea2f6e5232ec2ac191e587e641bb84c0040305e87fb89fa655"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "f624fbc36fbe746694d6724eeaed40e28d27e818631feb1c4619426b1f57da73"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "9f1cb2cdb7bd632c32856127e27f96a983f8dcb07e04991318efd3455e44e169"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "21676d717bcbad7baadfe870c7ddbdc8917a6c8f7c92b811d93caa65182a3339"
+      }
+    ],
+    "selection_scores": {
+      "01": 65.0,
+      "02": 75.0,
+      "03": 97.0,
+      "04": 87.0,
+      "05": 74.0
+    },
+    "selected": "03"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "在一个假设桌面操作中，仅看屏幕就能分辨听与做、光标归属和叫停后要观察什么。",
+    "structure": "demo",
+    "anchor": "开口时看状态，执行时辨光标，叫停后看有没有继续操作。",
+    "trials": {
+      "03": {
+        "cover": "完整正式题在大字区；灰壳终端中依次落顶栏状态、两只光标、停止入口，旁写原创示意。",
+        "key_card": "P3 纵排同宽白边窗口；顶部相同位置分别写「正在聆听」和「正在打开测试文档」，两屏之间标从说到做，窗外不新增操作。",
+        "reader_check": "360 宽两幅窗均可读整行，读者在同一垂直视线上比较状态横条，知道打开文档是示意动作。"
+      },
+      "04": {
+        "cover": "同一正式题和三个必读信号放工程纸上，大窗口用三条编号引线指状态、光标和停止。",
+        "key_card": "P3 同一工作纸用两张窗口截图占位图，用红蓝引线提取相同顶栏的「正在聆听」与「正在打开测试文档」，沿图外时间线读。",
+        "reader_check": "两行必读字都可留足字号，但视线需在窗口和边注往返，容易把状态说成写在旁边的提示词。"
+      }
+    },
+    "decision": "选 03。同一顶栏位置、前后两帧和竖向读序直接呈现状态变化；04 的引线更适合一次指明几个构件，增加了跨区寻找。"
+  }
+}

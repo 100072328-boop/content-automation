@@ -1,0 +1,353 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "发布不可逆能用一个权重文件做强焦点。",
+      "limit": "单物海报不容易解释发布后两个主体的变化。",
+      "treatment": "黑场用扫描线文件包与断开回收信号做海报，内页逐层展开三张责任签。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "官方入口和外部旧副本是两类可并读对象。",
+      "limit": "图鉴并排容易被看作独立案例，发布先后需另加时间说明。",
+      "treatment": "黑底交错排官网版本牌与外部归档片，配同口径的更新前后短注。"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "第一版和第二版可画成两格非实测窗口。",
+      "limit": "屏幕切换容易让读者误会外部旧文件也升级，不适合整篇都像软件演示。",
+      "treatment": "左右两帧仿终端显示入口变化，外侧固定一张旧文件窗口，用状态字而非代码标明不同对象。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "官网置换与外部留存共享同一发布时点、后续路径分开。",
+      "limit": "封面题较长，图中须控制标签，双时间线要避免交叉。",
+      "treatment": "在灰格工作纸上用分时双轨和版本文件图解释更新作用范围，红批注仅标官方动作边界。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "文档、版本负责人、反馈入口三问值得抄进评审纪要。",
+      "limit": "手账字段对尾页最有用，封面和中页若主要摆纸条会弱化更新作用范围。",
+      "treatment": "蓝夹板夹三张可填便签，另一至简图用两枚文件形状说明谁手里还有旧包。"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 58.0,
+    "02": 83.0,
+    "03": 63.0,
+    "04": 97.0,
+    "05": 78.0
+  },
+  "reference": {
+    "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "冷灰网格作工作纸，蓝重字引导读序，青只提关键短语",
+      "原创建版本文件与时间轨，用灰蓝衬板及纸白错层体现信息边界",
+      "红只用于确认边界和索引，连线终点和符号必须有文字标签"
+    ],
+    "avoid": "不复用原图像素、短片图、人像、logo、标尺、活动文字或拼贴构图。"
+  },
+  "plans": [
+    {
+      "task": "建立发布评审主问题",
+      "question": "为什么发新版还需要单独评估已流出的旧权重？",
+      "must_read": "发布评审；更新官方版本；不会收回外部旧副本",
+      "relation": "竖界线分官方和外部；两侧为不同对象，不画反向箭头",
+      "disclosure": "标题观点的出处放页脚，图内在文件图旁标假设场景。",
+      "check_360": "先能读全题名，再找到官方和外部两个标签",
+      "style_rule": "蓝大字、冷灰纸、边界用红短批注"
+    },
+    {
+      "task": "交代采访观点及条件",
+      "question": "谁在什么场合谈到什么风险？",
+      "must_read": "Mira Murati；WIRED；发布前判断社会利弊",
+      "relation": "观察备忘与媒体身份分区，不画引号或采访现场",
+      "disclosure": "身体正文标明受访者观点；页脚标 WIRED 采访转述",
+      "check_360": "顺读人名、媒体和发布前的要求，不把观点当实测",
+      "style_rule": "来源放页眉短签；一个青色结论带；正文炭灰"
+    },
+    {
+      "task": "解释官网更新的作用范围",
+      "question": "官网发布第二版后，谁还可能保留第一版？",
+      "must_read": "第一版；第二版；官方入口可改；外部副本不随官网更新",
+      "relation": "双时间轨；只在发布时刻画官方到外部复制连线，右侧不画召回",
+      "disclosure": "标题下标假设情境，图注非真实案例",
+      "check_360": "逐行追踪两个时点，检查蓝线和虚线不被看成回收路径",
+      "style_rule": "工程底板、分时网格、红色只标更新作用的边界"
+    },
+    {
+      "task": "提出三问并把评审对象分组",
+      "question": "评审要记下哪三类问题？",
+      "must_read": "文档边界；版本责任；异常反馈",
+      "relation": "第一问属于发布前说明；后两问归发布后责任，不等同实际公司流程",
+      "disclosure": "顶部明示评审建议；页脚注明不代表 Thinking Machines 流程",
+      "check_360": "读出每条问题及其所属阶段，不把 A/B/C 当测试结果",
+      "style_rule": "用红索引只绑定问题编号、青侧签写阶段"
+    },
+    {
+      "task": "给会中可抄用的记录格式",
+      "question": "会后建议保留哪些记录？",
+      "must_read": "官方可更新；外部已留存；文档位置；版本负责人；异常反馈入口",
+      "relation": "上半两格记录不同对象；下半三条填写线为责任字段",
+      "disclosure": "表头标空白样张，不当作正式记录或流程",
+      "check_360": "逐字读两格标题、三条字段；看清是待填写而非已完成",
+      "style_rule": "按表单排版变换读序，保留纸底与红蓝标注"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "06641da0bda7d64e6236806dd20e0627571c3217e4fa7c1b434e31ff0a7affab",
+        "image_sha256": [
+          "7a731058dbb0c6d565247f6cb424a4913857fc5c74f9fcb24c1fe5be3ff324d3",
+          "35d9a7e4178dfd4611dd6cac5b2c3940176f689ac1dd87f2c6aeb76b3070042c",
+          "77211665c63c42a710b8491d91eeb45616bd0b4bd971116b798acf4d5dc46576",
+          "e4b647aa62b1c6341d7a79b76186297fefd4861e090d8d71c305af5a128661f7",
+          "1c3f08835753716fc82b957e79506e073aa0fbdc238308c5d3444ee9c0b2ad8c"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "改题仅删除「模型团队的」，仍先读难收回，再读发布评审的问题；原图和 360 看清三行与假设图，未侵入画面。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "沿用锁定原图的重字与重点色；手机缩览先见题，再读页内主图，标题用字不贴边。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "首图缩短后保留主题区、下方物件组与留白；P2–P5 两尺寸对齐及层级保持。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "版式细节比参考更简洁；原有点阵、标注、色签等未变，标题只替换必要文字。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P3–P5 实看阅读顺序符合任务，原对象连接、对照或检查字段完整。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "五页同时查看 1080×1440 和 360×480；新题完整，各内页无新裁切与遮挡。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "封面和草稿逐字为「开放权重难以收回，发布评审该问什么？」，其余各卡题不变。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "同一正式来源 URL、证据、节点绑定及归因逐项相同。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "标题压缩不引入新主张；正文和原包逐字相同。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "原始来源在正文及事实图各自清楚归因。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "假设、示意及编辑建议仍与原证据分开。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "新标题未扩张已有事实。保留非 Thinking Machines 实际流程。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "仅改标题文字，封面其它像素不变；P2–P5 完整文件哈希不变。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "来源和性质页脚均和既有文件相同。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "按 W157-issue-1 只缩短标题并同步封面、正文、预览、清单。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "五图页序始终 01 到 05，内页不变。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题 18≤20、正文 665≤1000 UTF-16；五张图均无关键字或图线被裁切。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "中文完整问句，原题主题、立场及内容边界不变。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文段落、条目、假设、标签、来源逐字未改。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "保留正文 AI 辅助撰写说明和原创示意说明。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "改题仅删除「模型团队的」，仍先读难收回，再读发布评审的问题；原图和 360 看清三行与假设图，未侵入画面。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2 具名 Mira Murati 与 WIRED，受访者观点和安全验证限定分离。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3 上轨更新官方版，下轨保存旧版，清楚标为假设。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4 三问与发布前后职责依次可读，页脚明示非 Thinking Machines 流程。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5 两类对象、三条空白字段和样张注保持清楚。"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "production_notes": {
+      "engine": "Pillow 11.3.0",
+      "renderer": "work/W158_开放权重发布评审_标题返工首轮/开放权重发布评审_封面标题渲染.py",
+      "renderer_sha256": "d8aeec10b5e0d99406d24d5f617dcaac85955a5e2829ef9900ce081fae062377",
+      "font": "沿用 W154/W155 锁定的 Noto Sans CJK SC 2.004 / SIL OFL 1.1，不分发字体",
+      "scope": "只缩短正式题名；不改正文、证据、许可、P2–P5 和封面非标题区域",
+      "source_work": "W154",
+      "source_package_sha256": "165deb44bdbcf0fdf4c548ed4a65dfff8b3821fe62274fe18b1c6e647ca331cb",
+      "source_visual_audit_sha256": "f688926dc1cca2019d3e042ea687e39b0ddb03137cf0314c61e0c402ab001ca2",
+      "quality_issue": "W157-issue-1",
+      "verification_item_title": "开放权重难以收回，模型团队的发布评审该问什么？",
+      "title_change": {
+        "before": "开放权重难以收回，模型团队的发布评审该问什么？",
+        "after": "开放权重难以收回，发布评审该问什么？",
+        "before_utf16": 23,
+        "after_utf16": 18
+      },
+      "body_utf16": 665,
+      "rule_ref": "xhs-image-note-2026-12-17.1",
+      "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+      "connector_title_check": "pass",
+      "connector_body_length_check": "pass",
+      "ai_assistance_disclosure_present": true,
+      "cover_pixel_delta": [
+        71,
+        268,
+        928,
+        361
+      ],
+      "unchanged_inside_pages": {
+        "card-02.png": "35d9a7e4178dfd4611dd6cac5b2c3940176f689ac1dd87f2c6aeb76b3070042c",
+        "card-03.png": "77211665c63c42a710b8491d91eeb45616bd0b4bd971116b798acf4d5dc46576",
+        "card-04.png": "e4b647aa62b1c6341d7a79b76186297fefd4861e090d8d71c305af5a128661f7",
+        "card-05.png": "1c3f08835753716fc82b957e79506e073aa0fbdc238308c5d3444ee9c0b2ad8c"
+      },
+      "publication": "pending"
+    }
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "06641da0bda7d64e6236806dd20e0627571c3217e4fa7c1b434e31ff0a7affab",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "7a731058dbb0c6d565247f6cb424a4913857fc5c74f9fcb24c1fe5be3ff324d3"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "35d9a7e4178dfd4611dd6cac5b2c3940176f689ac1dd87f2c6aeb76b3070042c"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "77211665c63c42a710b8491d91eeb45616bd0b4bd971116b798acf4d5dc46576"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "e4b647aa62b1c6341d7a79b76186297fefd4861e090d8d71c305af5a128661f7"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "1c3f08835753716fc82b957e79506e073aa0fbdc238308c5d3444ee9c0b2ad8c"
+      }
+    ],
+    "selection_scores": {
+      "01": 58.0,
+      "02": 83.0,
+      "03": 63.0,
+      "04": 97.0,
+      "05": 78.0
+    },
+    "selected": "04"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "读懂官网换新版为什么不会触及外部旧副本，并会在评审里记录三项责任。",
+    "structure": "explain",
+    "anchor": "官网可以换成新版本，但已经被别人保存的权重不会随之消失。",
+    "trials": {
+      "04": {
+        "cover": "同一正式题居顶，下方两侧以官方入口／外部旧副本分区，加共同提示「更新≠收回」。",
+        "key_card": "P3 在同一左到右时间轴上，上轨官网第一版变第二版，下轨外部第一版留存；必读：原下载、官网换第二版、旧副本留在外部。",
+        "reader_check": "360 宽先看左到右的两列时间，再读上下轨；只在第一列画复制，读者不必靠颜色判断有没有收回。"
+      },
+      "02": {
+        "cover": "同一正式题和「更新≠收回」在白字大头与蓝青小签，以下左右交错的两份档案分别写官方入口／外部旧副本。",
+        "key_card": "P3 官网档案带自带第一版到第二版两个图块，外部留存档案带并列旧包不消失注；同样写原下载、官网第二版、外部仍存第一版。",
+        "reader_check": "360 宽按 Z 字扫两张档案，文字仍可读，但读者要自己补齐上下两条的同一时间点，容易错过外部留存与更新同时成立。"
+      }
+    },
+    "decision": "保留 04。两方案都保留相同四个对象/状态，04 的共用时间列与只在首列发生的复制更明确；不是为末页清单或科技题先验选型。"
+  }
+}

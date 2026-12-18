@@ -1,0 +1,1091 @@
+"""Loopback-only content operations dashboard and protected controls."""
+import argparse
+import functools
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import json
+import mimetypes
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import threading
+import time
+from urllib.parse import quote, urlsplit
+
+APP_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(APP_DIR.parent))
+from opsloop import content_expiry, graphic_handoff, publish_archive, quality_receipt, selection, xhs_schedule
+from opsloop.project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
+from project_actions import ProjectActions
+from opsloop.production_receipt import asset_bytes, graphic_works, package_for
+
+PROJECT = "ai-b2b-pilot"
+POLL_SECONDS = 5
+ROLES = (
+    ("control", "总控调度", ("总控", "中控")),
+    ("collector", "信息采集", ("采集",)),
+    ("analysis", "热点分析", ("分析",)),
+    ("topics", "选题管理", ("选题",)),
+    ("planning", "内容策划", ("策划",)),
+    ("article", "图文制作", ("图文",)),
+    ("video", "视频制作", ("视频",)),
+    ("quality", "内容质检", ("质检",)),
+    ("publish", "平台发布", ("发布",)),
+    ("metrics", "运营数据", ("数据",)),
+    ("optimize", "运营优化", ("优化",)),
+    ("engage", "评论与私信", ("互动",)),
+    ("monitor", "系统监控", ("监控",)),
+)
+ROLE_TITLES = {role: title for role, title, _ in ROLES}
+ROLE_NAMES = {name: role for role, _, names in ROLES for name in names}
+WORK_STATES = {
+    "running": "执行中", "stopping": "停止中", "queued": "排队中", "waiting": "等待依赖",
+    "paused": "已暂停", "needs_verification": "待核实", "done": "执行完成",
+    "failed": "执行失败", "stopped": "已停止",
+}
+ALERT_TYPES = {
+    "authorization_blocked": ("来源授权受限", "critical"),
+    "source_invalid": ("来源不可用", "critical"),
+    "task_failed": ("采集任务失败", "critical"),
+    "source_stale": ("来源久未更新", "warning"),
+    "coverage_gap": ("采集覆盖缺口", "warning"),
+    "global_request_budget": ("采集实例额度达限", "warning"),
+    "project_request_budget": ("采集项目额度达限", "warning"),
+    "component_maintenance": ("采集组件维护", "info"),
+}
+BUSINESS_PENDING = {
+    "control": "暂无可见的总控交接记录",
+    "planning": "暂无可见的选题直交与策划回执",
+    "article": "暂无图文交付回执",
+    "video": "视频成品回执待接入",
+    "quality": "暂无已送检工单",
+    "publish": "等待今日精选或指定工单",
+    "metrics": "授权指标快照待接入",
+    "optimize": "策略回写回执待接入",
+    "engage": "评论与私信回执待接入",
+    "monitor": "E01 告警处置回执待接入",
+}
+
+def utc_now():
+    return datetime.now(timezone.utc)
+
+
+def iso(value):
+    return value.isoformat(timespec="seconds")
+
+
+def recent(timestamp, now, seconds):
+    if not timestamp:
+        return False
+    return 0 <= (now - datetime.fromisoformat(timestamp)).total_seconds() < seconds
+
+
+@contextmanager
+def database(path):
+    connection = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=1)
+    try:
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA query_only = ON")
+        connection.execute("BEGIN")
+        yield connection
+    finally:
+        connection.close()
+
+
+def event(key, stage, title, detail, when, tone="neutral"):
+    return {"id": key, "stage": stage, "title": title, "detail": detail, "at": when, "tone": tone}
+
+
+def source(name, label, at=None, state="ok", hint=""):
+    return {"id": name, "label": label, "at": at, "state": state, "hint": hint}
+
+
+def harness_host_online(home):
+    try:
+        lock = json.loads((home / "state.lock").read_text(encoding="utf-8"))
+        pid = lock.get("pid")
+        if type(pid) is not int or pid < 2:
+            return False
+        proc = subprocess.run(
+            ["/bin/ps", "-p", str(pid), "-o", "comm="], capture_output=True, text=True, timeout=1
+        )
+        executable = proc.stdout.strip()
+        return proc.returncode == 0 and (
+            "/DeepSeek Harness.app/" in executable or Path(executable).name in {"dsh", "dsh-web"}
+        )
+    except (OSError, ValueError, subprocess.SubprocessError, AttributeError):
+        return False
+
+
+FLOW_ID = r"FLOW-\d{8}-\d{2,}"
+FLOW_TAG = re.compile(rf"^\[({FLOW_ID})(?=\s|[｜|\]])")
+COLLECTION_FLOW_TAG = re.compile(rf"^({FLOW_ID})(?=$|\s|[｜|:：])")
+FLOW_ROLES = {"control", "collector", "analysis", "topics", "planning"}
+GRAPHIC_ASSET = re.compile(r"/api/dashboard/graphics/(W\d+)/(text|cards/[1-9]\d?)")
+VIDEO_ASSET = re.compile(r"/api/dashboard/videos/(W\d+)")
+ARCHIVE_ASSET = re.compile(r"/api/dashboard/published-archive/([a-f0-9]{64})/(\d{1,4})")
+
+
+def harness_at(value):
+    return iso(datetime.fromtimestamp(value / 1000, tz=timezone.utc)) if value else None
+
+
+def graphic_available(row, root):
+    match = FLOW_TAG.match(row["title"])
+    return match and not graphic_handoff.retired(root, match[1], row["work_ref"])
+
+
+def preview_current(row, flow, package, deadlines, reviewed, now):
+    if content_expiry.expired(content_expiry.source_deadline(flow, deadlines, package), now):
+        return False
+    key = (flow, f'#{row["work_ref"]}', package["identity"])
+    return key in reviewed or not content_expiry.expired(content_expiry.work_deadline(row["delivered_at"]), now)
+
+
+def graphic_stage(row, root, package=None):
+    if row is None:
+        return {"business": BUSINESS_PENDING["article"], "serviceState": "idle"}
+    match = FLOW_TAG.match(row["title"])
+    ref = row["work_ref"]
+    if not match or not re.fullmatch(r"W\d+", ref):
+        return {"business": BUSINESS_PENDING["article"], "serviceState": "idle"}
+    flow = match[1]
+    receipt = {"flow": flow, "work": f"#{ref}", "deliveredAt": harness_at(row["delivered_at"])}
+    data = {"businessAt": harness_at(row["delivered_at"] or row["created_at"]), "graphicReceipt": receipt}
+    if package:
+        base = f"/api/dashboard/graphics/{ref}"
+        cards = [
+            {"href": f"{base}/cards/{position}", "label": label}
+            for position, label in enumerate(package["labels"], 1)
+        ]
+        receipt.update(title=package["title"], textHref=f"{base}/text", cards=cards, identity=package["identity"],
+                       delivery="本地审阅稿 · 未正式提交")
+        return {**data, "business": f"本地审阅稿已完成 · {len(cards)} 张图卡", "serviceState": "ok"}
+    if row["status"] in {"failed", "stopped"}:
+        business = "图文制作中断"
+    elif row["delivery_status"] == "undeliverable":
+        business = "图文回复未送达"
+    elif row["status"] == "done" and row["delivery_status"] == "delivered":
+        business = "图文已回传 · 交付文件待核对"
+    else:
+        business = "图文已派单 · 等待交付"
+    return {**data, "business": business, "serviceState": "waiting"}
+
+
+def video_package(row, root):
+    match = FLOW_TAG.match(row["title"])
+    if match and not graphic_handoff.retired(root, match[1]):
+        return package_for(root, row, match[1], PROJECT, media="video")
+    return None
+
+
+def published_archive_rows(entries):
+    rows = []
+    for entry, variant, files in entries:
+        receipt = entry["receipt"]
+        identity = entry["id"]
+        rows.append({
+            "id": identity, "title": variant["title"], "format": variant["format"],
+            "platform": receipt["platform"], "account": receipt["account_id"],
+            "publishedAt": receipt.get("published_at"), "verifiedAt": receipt["verified_at"],
+            "publicUrl": receipt.get("public_url"), "work": receipt["publish_job_id"],
+            "archivedAt": entry["archivedAt"],
+            "files": [{"name": name, "href": f"/api/dashboard/published-archive/{identity}/{index}"}
+                      for index, name in enumerate(files)],
+        })
+    return rows
+
+
+def planning_receipt(row):
+    result = (row["result_summary"] or "").strip()
+    if row["status"] != "done" or row["delivery_status"] != "delivered" or not result:
+        return None
+    if "【真实内部策划】" in row["title"]:
+        mode = "真实内部策划"
+    elif any(mark in row["title"] for mark in ("【内部模拟】", "合成样件直交｜仅内部模拟")):
+        mode = "内部模拟"
+    else:
+        return None
+
+    lines = result.splitlines()
+    if lines[0].startswith("策划回执 "):
+        try:
+            payload = json.loads(lines[0].removeprefix("策划回执 "))
+            decision, title, brief = (payload[key] for key in ("decision", "title", "brief"))
+        except (ValueError, TypeError, KeyError):
+            return None
+    elif mode == "内部模拟" and lines[0] == "1) 接单。":
+        decision = "接单"
+        title = re.search(r"《([^》]+)》", result)
+        title = title[1] if title else ""
+        brief = [line.removeprefix("- ").replace("**", "").replace("`", "")
+                 for line in lines if line.startswith("- ")]
+    else:
+        return None
+
+    if (decision not in ("接单", "退回") or not isinstance(title, str) or not 0 < len(title.strip()) <= 120
+            or not isinstance(brief, list) or not ((3 if decision == "接单" else 1) <= len(brief) <= 5)
+            or any(not isinstance(line, str) or not line.strip() for line in brief)):
+        return None
+    display_lines = [line if len(line) <= 500 else line[:500] + "…" for line in brief]
+    return {"decision": decision, "title": title, "lines": display_lines, "mode": mode}
+
+
+def flow_receipts(db, matches, root, now, deadlines):
+    bot_roles = {item[0]: role for role, item in matches.items() if role in FLOW_ROLES}
+    if "control" not in matches:
+        return {}
+    rows = db.execute("""
+        SELECT parent.bot_id AS sender, child.bot_id AS recipient, child.work_ref, child.title,
+               parent.work_id AS parent_id, child.work_id AS child_id,
+               c.status, c.delivery_status, c.created_at, c.delivered_at,
+               request.read_at, c.result_summary
+        FROM calls c
+        JOIN works parent ON parent.work_id=c.parent_work_id AND parent.bot_id=c.caller_bot_id
+        JOIN works child ON child.work_id=c.child_work_id AND child.bot_id=c.callee_bot_id
+                        AND child.parent_work_id=parent.work_id
+        JOIN inbox request ON request.work_id=child.work_id AND request.call_id=c.call_id
+                          AND request.kind='request' AND request.sender_bot_id=parent.bot_id
+        WHERE c.visible_scope='direct' AND child.visibility='direct' AND parent.visibility='direct'
+          AND child.privacy_scoped=0 AND parent.privacy_scoped=0
+          AND child.workspace_dir=? AND parent.workspace_dir=?
+          AND child.title GLOB '[[]FLOW-*' AND child.work_ref IS NOT NULL
+        ORDER BY c.created_at DESC, child.work_ref DESC
+    """, (str(root), str(root))).fetchall()
+    flows, direct_topics, planning = {}, {}, []
+    for row in reversed(rows):
+        sender, recipient = bot_roles.get(row["sender"]), bot_roles.get(row["recipient"])
+        tag = FLOW_TAG.match(row["title"])
+        if not tag or not sender or not recipient:
+            continue
+        flow = tag[1]
+        if sender == "control" and recipient in {"collector", "analysis", "topics"}:
+            flows.setdefault(flow, []).append((sender, recipient, row))
+            if recipient == "topics":
+                direct_topics[row["child_id"]] = flow
+        elif (sender, recipient) == ("topics", "planning") and direct_topics.get(row["parent_id"]) == flow:
+            flows[flow].append((sender, recipient, row))
+            planning.append((flow, row))
+
+    if not flows:
+        return {}
+    flow = max(flows, key=lambda key: flows[key][-1][2]["created_at"])
+    steps = []
+    latest_by_role = {}
+    for sender, recipient, row in flows[flow]:
+        if row["delivery_status"] == "undeliverable":
+            label = "结果未送达"
+        elif row["status"] in {"failed", "stopped"}:
+            label = "执行失败" if row["status"] == "failed" else "已停止"
+        elif row["delivery_status"] == "delivered" and row["status"] == "done":
+            label = "结果已回传"
+        else:
+            label = "已读，等待结果" if row["read_at"] else "等待接收"
+        detail = {"from": ROLE_TITLES[sender], "to": ROLE_TITLES[recipient],
+                  "work": f'#{row["work_ref"]}', "status": label,
+                  "at": harness_at(row["delivered_at"] or row["read_at"] or row["created_at"])}
+        latest_by_role[recipient] = detail
+        steps.append(detail)
+    confirmed = sum(item["status"] == "结果已回传" for item in latest_by_role.values())
+    control = {"business": f"{flow} · {confirmed} 个环节已回传",
+               "businessAt": max(step["at"] for step in steps),
+               "serviceState": "ok" if confirmed == len(latest_by_role) else "waiting",
+               "flow": flow, "flowSteps": steps, "notice": "来自 Harness 的实际交接记录。结果已回传表示对方已回复。"}
+    if not planning:
+        return {"control": control}
+    planning = [(key, row) for key, row in planning
+                if not graphic_handoff.retired(root, key)
+                and not content_expiry.expired(deadlines.get(key) or content_expiry.work_deadline(row["created_at"]), now)]
+    if not planning:
+        return {"control": control}
+    plan_flow, row = planning[-1]
+    previews = []
+    latest_receipt = None
+    for receipt_flow, work_row in reversed(planning):
+        receipt = {"flow": receipt_flow, "work": f'#{work_row["work_ref"]}', "prior": receipt_flow != flow,
+                   "receivedAt": harness_at(work_row["read_at"]), **(planning_receipt(work_row) or {})}
+        if latest_receipt is None:
+            latest_receipt = receipt
+        if "lines" in receipt:
+            previews.append(receipt)
+    result = latest_receipt if "decision" in latest_receipt else None
+    if result:
+        business = f'{result["mode"]} · 已接单并回传简报' if result["decision"] == "接单" else f'{result["mode"]} · 已退回'
+    elif row["status"] in {"failed", "stopped"}:
+        business = "选题已直交 · 策划执行中断"
+    elif row["delivery_status"] == "undeliverable":
+        business = "选题已直交 · 策划回复未送达"
+    else:
+        business = "选题已直交 · 待确认接单与简报"
+    prior = plan_flow != flow
+    return {
+        "control": control,
+        "planning": {
+            "business": "本轮还未交给策划" if prior else business,
+            "serviceState": "ok" if not prior and result and result["decision"] == "接单" else "waiting",
+            "businessAt": None if prior else harness_at(row["delivered_at"] or row["read_at"] or row["created_at"]),
+            "planningReceipt": latest_receipt,
+            "planningPreviews": previews,
+        },
+    }
+
+
+def project_bots(home, root):
+    state_file = home / "state.json"
+    data = json.loads(state_file.read_text(encoding="utf-8"))
+    matches = {}
+    for bot in data["bots"].values():
+        if not bot.get("workDir") or bot.get("hidden") or bot.get("private"):
+            continue
+        if Path(bot["workDir"]).expanduser().resolve() != root:
+            continue
+        name = bot.get("name", "")
+        normalized = re.sub(r"\s+", "", name.casefold())
+        match = re.fullmatch(r"(?:跨行业(?:ai)?内容)?(.+?)bot", normalized)
+        role = ROLE_NAMES.get(match[1]) if match else None
+        if role and (role not in matches or bot.get("createdAt", 0) > matches[role][2]):
+            matches[role] = (bot["id"], name, bot.get("createdAt", 0))
+    return matches
+
+
+def project_harness_busy(home, root):
+    if not harness_host_online(home):
+        return False
+    ids = tuple(item[0] for item in project_bots(home, root).values())
+    if not ids:
+        return False
+    placeholders = ",".join("?" for _ in ids)
+    with database(home / "coordination.sqlite") as db:
+        return bool(db.execute(f"""SELECT 1 FROM works WHERE bot_id IN ({placeholders})
+            AND status IN ('running','stopping') AND COALESCE(privacy_scoped, 0)=0 LIMIT 1""", ids).fetchone())
+
+
+def read_harness(home, root, now, archived=frozenset()):
+    matches = project_bots(home, root)
+    live = harness_host_online(home)
+    by_bot, events, receipts = {}, [], {}
+    if matches:
+        deadlines = content_expiry.flow_deadlines(root, ProjectGate(root).state()["lastResetAt"])
+        ids = tuple(item[0] for item in matches.values())
+        marks = ",".join("?" for _ in ids)
+        with database(home / "coordination.sqlite") as db:
+            rows = db.execute(f"""
+                SELECT bot_id, work_id, status, updated_at, kind,
+                  (SELECT group_concat(DISTINCT waits.kind) FROM waits
+                   WHERE waits.work_id = works.work_id AND waits.status = 'open') AS waiting_on
+                FROM works
+                WHERE bot_id IN ({marks})
+                  AND COALESCE(origin_kind, '') != 'request_dedup'
+                  AND COALESCE(privacy_scoped, 0) = 0
+                  AND status != 'idle'
+                ORDER BY updated_at DESC
+            """, ids).fetchall()
+            receipts = flow_receipts(db, matches, root, now, deadlines)
+            article = graphic_works(db, matches, root)
+            video = graphic_works(db, matches, root, role="video")
+            quality = quality_receipt.receipts(db, matches, root, limit=None, now=now, deadlines=deadlines)
+        passed = {
+            (item["flow"], f'#{item["sourceWork"]}', item["packageIdentity"])
+            for item in quality if item.get("code") == "QUALITY_CLEAR"
+        }
+        reviewed = {(item["flow"], f'#{item["sourceWork"]}', item["packageIdentity"])
+                    for item in quality if item.get("structured")}
+        if "quality" in matches:
+            recent_quality = quality[:10]
+            for item in recent_quality:
+                item["at"] = harness_at(item["at"])
+            latest_quality = recent_quality[0] if recent_quality else None
+            receipts["quality"] = {"serviceState": "idle", "qualityReceipts": recent_quality}
+            if latest_quality:
+                code = latest_quality.get("code")
+                state = "ok" if code == "QUALITY_CLEAR" else "waiting"
+                if code == "QUALITY_BLOCKED" or latest_quality["label"] == "送检未受理":
+                    state = "attention"
+                receipts["quality"].update(business=latest_quality["label"], businessAt=latest_quality["at"],
+                                           serviceState=state)
+        if "article" in matches or "video" in matches:
+            try:
+                approved = graphic_handoff.active_flows(root, now) if article or video else set()
+            except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+                approved = set()
+        if "article" in matches:
+            # The active topic pool governs new work; completed files remain readable after a topic leaves it.
+            deliveries = []
+            for row in article:
+                if not graphic_available(row, root):
+                    continue
+                flow = FLOW_TAG.match(row["title"])[1]
+                if content_expiry.expired(deadlines.get(flow), now):
+                    continue
+                package = package_for(root, row, flow, PROJECT)
+                if package and not preview_current(row, flow, package, deadlines, reviewed, now):
+                    continue
+                if flow in approved or quality_receipt.delivered(row):
+                    deliveries.append(graphic_stage(row, root, package))
+            pending = [item for item in deliveries if item.get("graphicReceipt", {}).get("identity") not in archived]
+            previews = [
+                item["graphicReceipt"] for item in pending if item.get("graphicReceipt", {}).get("textHref")
+            ]
+            for preview in previews:
+                preview["topicCurrent"] = preview["flow"] in approved
+                preview["qualityPassed"] = (preview["flow"], preview["work"], preview["identity"]) in passed
+            active_pending = [item for item in pending if item.get("graphicReceipt", {}).get("flow") in approved]
+            latest = active_pending[0] if active_pending else graphic_stage(None, root)
+            if not active_pending and previews:
+                latest = {"business": f"已交付成品 {len(previews)} 份 · 选题待复核", "serviceState": "waiting"}
+            elif deliveries and not pending:
+                latest = {"business": "当前图文成品已归档", "serviceState": "idle"}
+            receipts["article"] = {**latest, "graphicPreviews": previews}
+        if "video" in matches:
+            video_previews = []
+            for row in video:
+                package = video_package(row, root)
+                if package and package["identity"] not in archived and re.fullmatch(r"W\d+", row["work_ref"]):
+                    ref = row["work_ref"]
+                    flow = FLOW_TAG.match(row["title"])[1]
+                    if not preview_current(row, flow, package, deadlines, reviewed, now):
+                        continue
+                    video_previews.append({
+                        "flow": flow, "work": f"#{ref}", "title": package["title"],
+                        "deliveredAt": harness_at(row["delivered_at"]), "videoHref": f"/api/dashboard/videos/{ref}",
+                        "topicCurrent": flow in approved,
+                        "qualityPassed": (flow, f"#{ref}", package["identity"]) in passed,
+                        "delivery": "视频审阅稿",
+                    })
+            receipts["video"] = {"videoPreviews": video_previews}
+        for row in rows:
+            by_bot.setdefault(row["bot_id"], []).append(row)
+    stage_data = {}
+    for role, (bot_id, name, _) in matches.items():
+        work = by_bot.get(bot_id, [])
+        current = [row for row in work if row["status"] not in {"done", "stopped", "failed"}]
+        running = sum(row["status"] in {"running", "stopping"} for row in current)
+        pending = len(current) - running
+        latest = next(iter(current or work), None)
+        state = "offline" if not live else "running" if running else "waiting" if pending else "idle"
+        row = {"bot": name, "state": state, "running": running if live else None, "pending": pending if live else None}
+        if latest is not None:
+            at = iso(datetime.fromtimestamp(latest["updated_at"] / 1000, tz=timezone.utc))
+            row.update(harnessStatus=WORK_STATES.get(latest["status"], "状态待核实"), harnessAt=at)
+            if latest["waiting_on"]:
+                waits = set(latest["waiting_on"].split(","))
+                if "approval" in waits:
+                    row["harnessStatus"] = "等待审批"
+            if latest["updated_at"] > (now - timedelta(hours=24)).timestamp() * 1000:
+                events.append(event(f"harness-{role}", role, f'{ROLE_TITLES[role]} · {row["harnessStatus"]}',
+                                    "Harness 执行记录", at, "critical" if latest["status"] == "failed" else state))
+        stage_data[role] = {**row, **receipts.get(role, {})}
+    return {"stages": stage_data, "events": events, "source": source(
+        "harness", "DeepSeek Harness", iso(now), "ok" if live else "offline",
+        "本机进程 · 协调任务账本" if live else "运行进程未观测到，名单为最后保存状态",
+    )}
+
+
+def collector_names(root):
+    path = root / "config/collector-sources.json"
+    try:
+        config = json.loads(path.read_text(encoding="utf-8"))
+        return {item["source_id"]: item.get("name") or item["source_id"] for item in config.get("sources", [])}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def collection_result(row, names, unchanged):
+    state = row["status"]
+    if state != "success":
+        summary = "采集失败" if state == "failed" else "结果待核实"
+    elif row["inserted"]:
+        summary = f'成功 · 新增 {row["inserted"]} 条'
+    elif row["updated"]:
+        summary = f'成功 · 无新增，更新 {row["updated"]} 条'
+    elif row["id"] in unchanged:
+        summary = "成功 · 来源内容未变"
+    elif row["duplicates"] or row["filtered"]:
+        reasons = []
+        if row["duplicates"]:
+            reasons.append(f'重复 {row["duplicates"]} 条')
+        if row["filtered"]:
+            reasons.append(f'筛掉 {row["filtered"]} 条')
+        summary = f'成功 · 无新增（{"，".join(reasons)}）'
+    else:
+        summary = "成功 · 无新增"
+    return {"id": row["id"], "label": names.get(row["source_id"], row["source_id"]),
+            "at": row["finished_at"], "status": state, "summary": summary,
+            **{key: row[key] for key in ("inserted", "updated", "duplicates", "filtered")}}
+
+
+def collection_flows(db, names, now):
+    labels = {"pending": "已提交，等待调度", "waiting": "排队中", "running": "正在采集",
+              "blocked": "采集受阻", "failed": "采集失败", "superseded": "原任务已失效"}
+    rows = db.execute("""
+        SELECT j.id AS job_id, j.operator_note, j.source, j.status AS job_status,
+               j.created, j.due, j.finished,
+               json_extract(j.result, '$.not_modified') AS not_modified,
+               r.id, r.source_id, r.status, r.finished_at, r.inserted, r.updated, r.duplicates, r.filtered
+        FROM dispatch_jobs j
+        LEFT JOIN source_runs r ON r.id=json_extract(j.result, '$.run_id')
+                              AND r.project_id=j.project AND r.source_id=j.source
+        WHERE j.project=? AND j.reason='manual' AND j.operator_note GLOB 'FLOW-*'
+          AND (j.created>=? OR j.status IN ('pending','waiting','running'))
+        ORDER BY j.created DESC, j.id DESC
+    """, (PROJECT, iso(now - timedelta(hours=24)))).fetchall()
+    flows = {}
+    for row in rows:
+        tag = COLLECTION_FLOW_TAG.match(row["operator_note"])
+        if not tag:
+            continue
+        if row["id"] is not None:
+            item = collection_result(row, names, {row["id"]} if row["not_modified"] else set())
+        else:
+            state = row["job_status"]
+            item = {"label": names.get(row["source"], row["source"]),
+                    "summary": labels.get(state, "结果待核实"), "at": row["finished"] or row["created"],
+                    "status": state, "nextAt": row["due"] if state in {"pending", "waiting"} and row["due"] > iso(now) else None}
+        flows.setdefault(tag[1], []).append({"key": row["job_id"], **item})
+    return flows
+
+
+def read_collector(root, now):
+    names = collector_names(root)
+    floor = now.replace(hour=now.hour - now.hour % 2, minute=0, second=0, microsecond=0)
+    start = now - timedelta(hours=24)
+    first = floor - timedelta(hours=24)
+    buckets = {}
+    for offset in range(13):
+        at = first + timedelta(hours=2 * offset)
+        buckets[iso(at)] = {"at": iso(at), "success": 0, "failed": 0, "other": 0}
+    with database(root / "data/collector.db") as db:
+        runtime = db.execute("SELECT heartbeat, backpressure FROM dispatch_runtime WHERE project=?", (PROJECT,)).fetchone()
+        jobs = dict(db.execute("SELECT status, COUNT(*) FROM dispatch_jobs WHERE project=? GROUP BY status", (PROJECT,)))
+        health = dict(db.execute("SELECT status, COUNT(*) FROM source_health WHERE project_id=? GROUP BY status", (PROJECT,)))
+        runs = db.execute("""
+            SELECT id, source_id, status, finished_at, inserted, updated, duplicates, filtered
+            FROM source_runs WHERE project_id=? AND finished_at >= ? AND finished_at <= ?
+            ORDER BY finished_at DESC, id DESC
+        """, (PROJECT, iso(start), iso(now))).fetchall()
+        last = runs[0] if runs else db.execute("""
+            SELECT id, source_id, status, finished_at, inserted, updated, duplicates, filtered
+            FROM source_runs WHERE project_id=? ORDER BY finished_at DESC, id DESC LIMIT 1
+        """, (PROJECT,)).fetchone()
+        alert_rows = db.execute("""
+            SELECT source, kind, updated FROM dispatch_alerts WHERE project=? AND closed IS NULL
+            ORDER BY updated DESC
+        """, (PROJECT,)).fetchall()
+        recent_rows = runs[:10] or ([last] if last else [])
+        unchanged = {row[0] for row in db.execute("""
+            SELECT json_extract(result, '$.run_id') FROM dispatch_jobs
+            WHERE project=? AND finished >= ?
+              AND json_extract(result, '$.not_modified')=1
+        """, (PROJECT, recent_rows[-1]["finished_at"] if recent_rows else iso(start)))}
+        flow_results = collection_flows(db, names, now)
+
+    totals = Counter()
+    for run in runs:
+        at = datetime.fromisoformat(run["finished_at"]).astimezone(timezone.utc)
+        step = iso(at.replace(hour=at.hour - at.hour % 2, minute=0, second=0, microsecond=0))
+        status = run["status"] if run["status"] in {"success", "failed"} else "other"
+        buckets[step][status] += 1
+        totals[status] += 1
+
+    alerts = {}
+    for row in alert_rows:
+        kind = row["kind"]
+        label, severity = ALERT_TYPES.get(kind, ("其他采集告警", "info"))
+        group = alerts.setdefault(kind, {"id": kind, "stage": "collector", "title": label,
+                                         "severity": severity, "at": row["updated"], "items": []})
+        group["items"].append({"label": names.get(row["source"], row["source"]), "at": row["updated"]})
+    rank = {"critical": 0, "warning": 1, "info": 2}
+    sorted_alerts = sorted(alerts.values(), key=lambda group: (rank[group["severity"]], -len(group["items"])))
+
+    heartbeat = runtime["heartbeat"] if runtime else None
+    alive = recent(heartbeat, now, 180)
+    status = "offline" if not alive else "running" if jobs.get("running") else "waiting" if jobs.get("waiting") else "ok"
+    results = [collection_result(row, names, unchanged) for row in recent_rows]
+    detail = f'{results[0]["label"]} · {results[0]["summary"]}' if results else "暂无运行记录"
+    run_events = [event(
+        f'collection-{row["id"]}', "collector", row["label"], row["summary"], row["at"],
+        "ok" if row["status"] == "success" else "critical",
+    ) for row in results[:min(6, len(runs))]]
+    if not alive:
+        sorted_alerts.insert(0, status_alert("collector", "采集心跳超时", "critical", heartbeat, "采集调度器"))
+    return {
+        "stage": {"business": detail, "businessAt": last["finished_at"] if last else None,
+                  "serviceState": status, "queue": jobs.get("waiting", 0) + jobs.get("pending", 0),
+                  "lastRun": last["id"] if last else None,
+                  "collectionRuns": results,
+                  "resultTone": "critical" if last and last["status"] == "failed" else status},
+        "trend": list(buckets.values()), "totals": dict(totals), "health": health,
+        "alerts": sorted_alerts, "events": run_events, "flows": flow_results,
+        "source": source("collector", "采集调度", heartbeat, "ok" if alive else "offline",
+                         f"最近有成功记录的来源 {health.get('success', 0)} 个" if alive else "心跳超过 180 秒或暂无记录"),
+    }
+
+
+def status_alert(stage, title, severity, at, label):
+    return {"id": f"status-{stage}", "stage": stage, "title": title, "severity": severity, "at": at,
+            "items": [{"label": label, "at": at}]}
+
+
+def read_analyzer(path, now):
+    with database(path) as db:
+        runtime = db.execute("SELECT heartbeat, status, pending FROM runtime").fetchone()
+        batches = db.execute("SELECT batch_id, finished_at FROM batches ORDER BY finished_at DESC LIMIT 3").fetchall()
+    heartbeat = runtime["heartbeat"] if runtime else None
+    raw_status = runtime["status"] if runtime else None
+    alive = recent(heartbeat, now, 180 if raw_status == "analyzing" else 45)
+    backlog = runtime["pending"] if runtime else None
+    labels = {"daily_budget_reached": "今天的分析额度已用完",
+              "blocked": "分析执行已阻断", "retry_wait": "分析出错，等待重试"}
+    issue = labels.get(raw_status)
+    status = "offline" if not alive else "waiting" if issue else "running" if raw_status == "analyzing" else "ok"
+    last = batches[0] if batches else None
+    stage = {"business": f"待分析 {backlog} 条" if backlog is not None else "待分析数量待核实",
+             "businessAt": last["finished_at"] if last else None, "serviceState": status,
+             "notice": issue if alive else "分析心跳超时", "latestBatch": last["batch_id"][:8] if last else None}
+    if alive and raw_status == "daily_budget_reached":
+        stage["quotaResetAt"] = iso(now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1))
+    alerts = []
+    if issue and alive:
+        alerts.append(status_alert("analysis", issue, "warning", heartbeat, f"待分析 {backlog} 条" if backlog is not None else "分析运行器"))
+    if not alive:
+        alerts.append(status_alert("analysis", "分析心跳超时", "critical", heartbeat, "分析运行器"))
+    events = [event(f'analysis-{batch["batch_id"]}', "analysis", "分析批次完成",
+                    f'批次 {batch["batch_id"][:8]}', batch["finished_at"], "ok") for batch in batches]
+    return {"stage": stage, "events": events, "alerts": alerts,
+            "source": source("analysis", "分析运行器", heartbeat, "ok" if alive else "offline", stage["notice"] or "批次与心跳已读取")}
+
+
+def topic_source_link(value):
+    try:
+        url = urlsplit(value or "")
+        if url.scheme in {"https", "http"} and url.hostname and not url.username and not url.password:
+            return url.geturl()
+    except ValueError:
+        pass
+    return None
+
+
+def topic_angle_detail(angle):
+    return {
+        "id": angle["angle_ref"], "title": angle["title"], "audience": angle.get("audience"),
+        "question": angle.get("business_question"), "angle": angle.get("angle"), "formats": angle.get("formats", []),
+        "type": angle.get("topic_type"), "score": angle.get("score"), "validUntil": angle.get("valid_until"),
+        "editorialPriority": angle.get("editorial_priority"),
+        "evidence": [
+            {"id": evidence["claim_ref"], "claim": evidence["claim"], "publisher": evidence.get("publisher"),
+             "url": topic_source_link(evidence.get("source_url")), "locator": evidence.get("source_locator")}
+            for evidence in angle.get("evidence", [])
+            if evidence.get("status") == "verified" and evidence.get("project_id") == PROJECT
+        ],
+    }
+
+
+def topic_slot_detail(slot):
+    return {
+        "id": slot["cluster_id"], "enteredAt": slot.get("entered_at"),
+        "angles": [topic_angle_detail(angle) for angle in slot["angles"]],
+    }
+
+
+def topic_review_status(root, now, control_mode):
+    if control_mode != "running":
+        return {"state": "paused", "text": "自动复核已暂停"}
+    path = selection.store_root(root) / "data" / "b04-auto-review" / "status.json"
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        checked = datetime.fromisoformat(data["checked_at"])
+        counts = data.get("counts", {})
+        state = data["state"]
+        if state == "error" or (now - checked).total_seconds() > 420:
+            return {"state": "attention", "checkedAt": data["checked_at"],
+                    "text": "自动复核需要检查"}
+        text = f'自动复核 {checked.astimezone(timezone(timedelta(hours=8))):%H:%M}'
+        text += f' · 排队 {counts.get("queued", 0)} · 留待核验 {counts.get("hold", 0)}'
+        if counts.get("retry"):
+            text += f' · 待重试 {counts["retry"]}'
+        return {"state": "ok", "checkedAt": data["checked_at"], "counts": counts,
+                "lastSubmissionAt": data.get("last_submission_at"), "text": text}
+    except (OSError, KeyError, TypeError, ValueError):
+        return {"state": "attention", "text": "自动复核状态暂不可读"}
+
+
+def read_topics(root, now, control_mode="running"):
+    cmd = [sys.executable, "-B", "-m", "opsloop.selection", "status", "--project", PROJECT]
+    run = subprocess.run(cmd, cwd=root, capture_output=True, text=True, check=True, timeout=3)
+    status = json.loads(run.stdout)
+    if status.get("project_id") != PROJECT or status.get("mode") != "live":
+        raise ValueError("unexpected topic pool scope")
+    valid = status["readiness"] == "READY" or (
+        status["readiness"] == "NOT_READY" and status.get("result") != "NO_POOL_COMMITTED"
+    )
+    count = status["active_count"] if valid else None
+    capacity = status["capacity"]
+    applied = None
+    if status["pool_revision"]:
+        with database(selection.store_root(root) / f"data/selection/{PROJECT}.sqlite") as db:
+            row = db.execute("SELECT applied_at FROM snapshots WHERE pool_revision=? ORDER BY rowid DESC LIMIT 1",
+                             (status["pool_revision"],)).fetchone()
+            applied = row["applied_at"] if row else None
+    has_gap = valid and status.get("gap", 0) > 0
+    notice = "交接版本待复核" if not valid else f'缺少 {status["gap"]} 个合格选题' if has_gap else ""
+    review = topic_review_status(root, now, control_mode)
+    warning = notice or (review["text"] if review and review["state"] == "attention" else "")
+    detail_notice = " · ".join(part for part in (notice, review["text"] if review else "") if part)
+    details = [topic_slot_detail(slot) for slot in status["active"]] if valid else []
+    if valid and len(details) != count:
+        raise ValueError("topic count does not match active slots")
+    return {
+        "count": count, "capacity": capacity,
+        "details": {"items": details, "revision": status["pool_revision"], "appliedAt": applied,
+                    "notice": detail_notice, "review": review},
+        "stage": {"business": f"有效选题 {count} / {capacity}" if valid else notice,
+                  "serviceState": "waiting" if warning else "ok", "businessAt": applied,
+                  "notice": detail_notice, "revision": status["pool_revision"]},
+        "alerts": [status_alert("topics", warning, "warning", applied, "选题池")] if warning else [],
+        "events": [event(f'topics-{status["pool_revision"]}', "topics", "题池版本已提交",
+                         f'修订 {status["pool_revision"]}', applied, "ok")] if applied else [],
+        "source": source("topics", "选题池", applied, "attention" if warning else "ok",
+                         detail_notice or f"修订 {status['pool_revision']}"),
+    }
+
+
+def read_part(key, label, read):
+    try:
+        return read()
+    except (OSError, sqlite3.Error, subprocess.SubprocessError, ValueError, TypeError, AttributeError, KeyError) as error:
+        print(f"{key}: {type(error).__name__}", file=sys.stderr, flush=True)
+        return {"source": source(key, label, state="unavailable", hint="数据读取失败，等待下次刷新")}
+
+
+def archive_roots(root):
+    return (root, PUBLISH_RUNTIME) if root.resolve() == LIVE_ROOT else (root,)
+
+
+def read_publishing(root):
+    runtime = PUBLISH_RUNTIME if root.resolve() == LIVE_ROOT else root
+    jobs = xhs_schedule.dashboard_rows(runtime)
+    stage = {"publicationJobs": jobs}
+    selection_path = runtime / "data/xhs-publish/daily-selection.json"
+    if selection_path.is_file():
+        daily, _ = publish_archive.read_json(selection_path)
+        today = utc_now().astimezone(timezone(timedelta(hours=8))).date().isoformat()
+        if daily.get("date") == today and daily.get("reset") == ProjectGate(root).state()["lastResetAt"]:
+            stage["dailySelection"] = daily
+    active = next((job for job in jobs if not job["historical"] and job["status"] != "PRE_RESET_TASK"), None)
+    if active:
+        state = active["status"]
+        messages = {
+            "BLOCKED": "发布受阻", "BLOCKED_BEFORE_SUBMIT": "提交前中止",
+            "SCHEDULED": "已排期", "SUBMITTING": "正在提交", "ACCEPTED": "已受理",
+            "VERIFIED_PUBLIC": "已验证公开", "UNKNOWN": "等待对账", "IN_REVIEW": "平台审核中",
+        }
+        label = messages.get(state, "等待核对")
+        stage.update(business=f'#{active["work"]} · {label}',
+                     serviceState="ok" if state == "VERIFIED_PUBLIC" else "waiting",
+                     businessAt=active["attempted_at"])
+    return {"stage": stage, "source": source("publish", "小红书发布账本",
+                                               hint="每日精选、工单排期和实际发布回执")}
+
+def snapshot(root, harness_home, analyzer_path, control_mode="running"):
+    now = utc_now()
+    entries = {}
+    for archive_root in archive_roots(root):
+        for item in publish_archive.archive_entries(archive_root):
+            entries.setdefault(item[0]["id"], item)
+    archives = sorted(entries.values(), key=lambda item: publish_archive.aware_time(item[0]["receipt"]["verified_at"]),
+                      reverse=True)
+    archived = {entry["id"] for entry, _, _ in archives}
+    readers = {
+        "harness": ("DeepSeek Harness", lambda: read_harness(harness_home, root, now, archived)),
+        "collector": ("采集调度", lambda: read_collector(root, now)),
+        "analysis": ("分析运行器", lambda: read_analyzer(analyzer_path, now)),
+        "topics": ("选题池", lambda: read_topics(root, now, control_mode)),
+        "publish": ("小红书发布账本", lambda: read_publishing(root)),
+    }
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {key: pool.submit(read_part, key, label, read) for key, (label, read) in readers.items()}
+        parts = {key: future.result() for key, future in futures.items()}
+    harness, collector, analyzer, topics = (parts[key] for key in ("harness", "collector", "analysis", "topics"))
+    if control_mode != "running":
+        for part, label in ((collector, "采集调度"), (analyzer, "分析运行器")):
+            part["source"] = source(part["source"]["id"], label, part["source"].get("at"),
+                                    "attention", "项目暂停，正常等待开启")
+            part["alerts"] = [alert for alert in part.get("alerts", [])
+                              if alert["title"] not in {"采集心跳超时", "分析心跳超时"}]
+            stage = part.setdefault("stage", {})
+            if control_mode != "pausing":
+                stage.update(serviceState="idle", notice="项目暂停")
+    if control_mode in {"resetting", "reset_failed"}:
+        topics = {**topics, "count": None, "details": None, "alerts": [],
+                  "stage": {"business": "重置完成后显示题池", "serviceState": "idle"}}
+    current_flow = harness.get("stages", {}).get("control", {}).get("flow")
+    collection_flows_by_id = collector.get("flows", {})
+    collection_runs = collection_flows_by_id.get(current_flow)
+    other_collection_flows = [
+        {"id": flow, "runs": runs}
+        for flow, runs in collection_flows_by_id.items()
+        if flow != current_flow
+    ]
+
+    stage_rows = []
+    for role, title, _ in ROLES:
+        fallback = "unknown" if harness["source"]["state"] == "unavailable" else "missing"
+        runtime = harness.get("stages", {}).get(role, {"state": fallback})
+        default_business = BUSINESS_PENDING.get(role, "业务数据读取中断")
+        row = {
+            "id": role, "title": title, "business": default_business,
+            **runtime, **parts.get(role, {}).get("stage", {}),
+        }
+        if role == "publish" and parts["publish"]["source"]["state"] == "unavailable":
+            row.update(business="暂时无法读取小红书发布账本", serviceState="unavailable")
+        if collection_runs and role in {"control", "collector"}:
+            row["collectionFlow"] = {"id": current_flow, "runs": collection_runs}
+        if other_collection_flows and role == "collector":
+            row["otherCollectionFlows"] = other_collection_flows
+        if collection_runs and role == "control":
+            states = {item["status"] for item in collection_runs}
+            if "running" in states:
+                row["business"] += " · 采集中"
+                row["serviceState"] = "running"
+            elif states & {"pending", "waiting"}:
+                row["business"] += " · 采集排队中"
+                row["serviceState"] = "waiting"
+        stage_rows.append(row)
+
+    alerts = [alert for part in parts.values() for alert in part.get("alerts", [])]
+    sources = [part["source"] for part in parts.values()]
+    events = [entry for part in parts.values() for entry in part.get("events", [])]
+    events.sort(key=lambda entry: datetime.fromisoformat(entry["at"]), reverse=True)
+    return {
+        "application": "content-operations-dashboard", "project": PROJECT,
+        "generatedAt": iso(now), "pollSeconds": POLL_SECONDS,
+        "stages": stage_rows, "alerts": alerts, "sources": sources, "events": events[:18],
+        "trend": collector.get("trend", []), "totals": collector.get("totals"), "sourceHealth": collector.get("health"),
+        "topics": topics.get("details"), "publishedArchive": published_archive_rows(archives),
+        "metrics": {
+            "registered": len(harness["stages"]) if "stages" in harness else None, "planned": len(ROLES),
+            "running": sum(row["state"] == "running" for row in stage_rows) if harness["source"]["state"] == "ok" else None,
+            "waiting": sum(row["state"] == "waiting" for row in stage_rows) if harness["source"]["state"] == "ok" else None,
+            "collectorAlerts": sum(len(group["items"]) for group in collector.get("alerts", []))
+                               if collector["source"]["state"] != "unavailable" else None,
+            "businessWaiting": sum(row.get("serviceState") == "waiting" for row in stage_rows),
+            "topicCount": topics.get("count"), "topicCapacity": topics.get("capacity"),
+        },
+    }
+
+
+class DashboardServer(ThreadingHTTPServer):
+    def __init__(self, address, handler, root, harness_home, analyzer_path):
+        super().__init__(address, handler)
+        self.inputs = root, harness_home, analyzer_path
+        self.refresh_lock = threading.Lock()
+        self.latest = None
+        self.checked = 0.0
+        self.actions = ProjectActions(root, analyzer_path, functools.partial(project_harness_busy, harness_home, root))
+
+    def current(self):
+        control = self.actions.status()
+        with self.refresh_lock:
+            if self.latest is None or time.monotonic() - self.checked > 1 or self.latest.get("control") != control:
+                self.latest = {**snapshot(*self.inputs, control_mode=control["mode"]), "control": control}
+                self.checked = time.monotonic()
+            return self.latest
+
+
+class Handler(BaseHTTPRequestHandler):
+    def reply(self, status, payload, mime, *, cache="no-store", head=False):
+        self.send_response(status)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", cache)
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        self.end_headers()
+        if not head:
+            self.wfile.write(payload)
+
+    def do_GET(self):
+        self.serve()
+
+    def do_HEAD(self):
+        self.serve(head=True)
+
+    def valid_host(self):
+        port = self.server.server_port
+        return self.headers.get("Host", "").lower() in {f"127.0.0.1:{port}", f"localhost:{port}"}
+
+    def reply_json(self, status, data, head=False):
+        body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
+        self.reply(status, body, "application/json; charset=utf-8", head=head)
+
+    def do_POST(self):
+        if not self.valid_host() or self.headers.get("Origin") != f'http://{self.headers["Host"]}':
+            self.reply_json(403, {"error": "请从本机总看板操作。"})
+            return
+        action = {"/api/project/pause": "pause", "/api/project/resume": "resume",
+                  "/api/project/reset": "reset"}.get(urlsplit(self.path).path)
+        if not action:
+            self.send_error(404)
+            return
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if self.headers.get_content_type() != "application/json" or not 0 < size <= 2048:
+                raise ValueError()
+            self.connection.settimeout(5)
+            data = json.loads(self.rfile.read(size))
+            password = data["password"]
+        except (OSError, ValueError, TypeError, KeyError):
+            self.reply_json(400, {"error": "请重新输入管理密码。"})
+            return
+        try:
+            authorized = self.server.actions.authenticate(password)
+            if authorized != 200:
+                message = "尝试次数过多，请一分钟后再试。" if authorized == 429 else "管理密码错误。"
+                self.reply_json(authorized, {"error": message})
+                return
+            status = self.server.actions.request(action)
+            self.reply_json(202 if action == "reset" else 200, {"control": status})
+        except ValueError as error:
+            self.reply_json(409, {"error": str(error)})
+        except (OSError, sqlite3.Error, KeyError):
+            self.reply_json(503, {"error": "暂时无法执行，请刷新后重试。"})
+
+    def serve(self, head=False):
+        if not self.valid_host():
+            self.send_error(403)
+            return
+        path = urlsplit(self.path).path
+        if path == "/api/dashboard/overview":
+            data = json.dumps(self.server.current(), ensure_ascii=False, separators=(",", ":")).encode()
+            self.reply(200, data, "application/json; charset=utf-8", head=head)
+            return
+        graphic_match = GRAPHIC_ASSET.fullmatch(path)
+        if graphic_match:
+            self.serve_graphic(*graphic_match.groups(), head=head)
+            return
+        video_match = VIDEO_ASSET.fullmatch(path)
+        if video_match:
+            self.serve_video(video_match[1], head=head)
+            return
+        archive_match = ARCHIVE_ASSET.fullmatch(path)
+        if archive_match:
+            self.serve_archive(archive_match[1], int(archive_match[2]), head=head)
+            return
+        if path == "/api/project/reset-preview":
+            try:
+                self.reply_json(200, self.server.actions.preview(), head=head)
+            except (OSError, ValueError, KeyError, sqlite3.Error):
+                self.reply_json(503, {"error": "暂时无法读取清空范围，请稍后再试。"}, head=head)
+            return
+        name = "index.html" if path == "/" else path.removeprefix("/")
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+\.(?:html|json|js|css|ico|png|woff2?)", name):
+            self.send_error(404)
+            return
+        file = APP_DIR / "dist" / name
+        if not file.is_file():
+            self.send_error(404)
+            return
+        mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+        self.reply(200, file.read_bytes(), mime, head=head)
+
+    def serve_graphic(self, ref, asset, *, head=False):
+        root, home, _ = self.server.inputs
+        try:
+            matches = project_bots(home, root)
+            with database(home / "coordination.sqlite") as db:
+                row = next(iter(graphic_works(db, matches, root, ref)), None)
+            if not row or not graphic_available(row, root):
+                raise ValueError("成品已作废或不存在")
+            flow = FLOW_TAG.match(row["title"])[1]
+            package = package_for(root, row, flow, PROJECT)
+            if package is None:
+                raise ValueError()
+            stages = self.server.current()["stages"]
+            if not any(item.get("work") == f"#{ref}" and item.get("identity") == package["identity"]
+                       for stage in stages if stage["id"] == "article" for item in stage.get("graphicPreviews", [])):
+                raise ValueError("成品已超时或退出预览")
+            if asset == "text":
+                payload = asset_bytes(package["note"])
+                mime = "text/plain; charset=utf-8"
+            else:
+                image = package["images"][int(asset.split("/")[-1]) - 1]
+                payload = asset_bytes(image, image=True)
+                mime = "image/png" if image[0].suffix.lower() == ".png" else "image/jpeg"
+        except (OSError, ValueError, TypeError, IndexError, KeyError, sqlite3.Error):
+            self.reply_json(404, {"error": "图文交付文件已作废或暂不可读。"}, head=head)
+            return
+        self.reply(200, payload, mime, head=head)
+
+    def serve_video(self, ref, *, head=False):
+        root, home, _ = self.server.inputs
+        try:
+            matches = project_bots(home, root)
+            with database(home / "coordination.sqlite") as db:
+                row = next(iter(graphic_works(db, matches, root, ref, role="video")), None)
+            package = video_package(row, root) if row else None
+            if package is None:
+                raise ValueError()
+            if not any(item.get("work") == f"#{ref}" for stage in self.server.current()["stages"]
+                       if stage["id"] == "video" for item in stage.get("videoPreviews", [])):
+                raise ValueError("成品已超时或退出预览")
+            self.download(package["video"][0], head=head)
+        except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+            self.reply_json(404, {"error": "视频成品暂不可读。"}, head=head)
+
+    def serve_archive(self, identity, index, *, head=False):
+        root, _, _ = self.server.inputs
+        for archive_root in archive_roots(root):
+            try:
+                _, _, files = publish_archive.read_archive(archive_root, identity)
+                base = archive_root / publish_archive.ARCHIVE / identity
+                name = list(files)[index]
+                path = publish_archive.confined(base, base / "成品" / name)
+            except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError):
+                continue
+            self.download(path, head=head)
+            return
+        self.reply_json(404, {"error": "归档文件暂不可读。"}, head=head)
+
+    def download(self, path, *, head):
+        with path.open("rb") as source:
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Disposition", "attachment; filename*=UTF-8''" + quote(path.name))
+            self.send_header("Content-Length", str(path.stat().st_size))
+            self.end_headers()
+            if not head:
+                try:
+                    shutil.copyfileobj(source, self.wfile)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+
+    def log_message(self, fmt, *args):
+        if len(args) > 1 and str(args[1]).startswith(("4", "5")):
+            super().log_message(fmt, *args)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8793)
+    parser.add_argument("--project-root", type=Path, default=APP_DIR.parent)
+    parser.add_argument("--harness-home", type=Path, default=Path.home() / ".dsh/bot")
+    parser.add_argument("--analyzer-db", type=Path, default=Path.home() / "Library/Application Support/ContentAnalyzer/analysis.sqlite")
+    args = parser.parse_args()
+    with DashboardServer(("127.0.0.1", args.port), Handler, args.project_root.resolve(), args.harness_home,
+                         args.analyzer_db) as server:
+        print(f"Dashboard http://127.0.0.1:{server.server_port}/", flush=True)
+        server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

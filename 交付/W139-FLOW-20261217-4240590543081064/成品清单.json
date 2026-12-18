@@ -1,0 +1,153 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261217-4240590543081064",
+      "work_ref": "#W139",
+      "planning_work": "#W137",
+      "angle_ref": "rss-angle-auto-bf675e4494d2d27ae7aaa1bb@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1886,
+        "sha256": "8036181878e4fc57cc0772f574ec69266687cab763110c70e93188f2526085e5"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2736,
+        "sha256": "f828f34fd03d7726c068ac2f4e3e8e538241767d1e11af92fc884d57e1cd084e"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 644343,
+        "sha256": "dc9ab6f92fba9b8ad4e4f1881162316a3a2851814d4f23d4ee639f6f3eec6c7f",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 640380,
+        "sha256": "23e7cf3664d4aebc32e31f7f461c65a821f7c3bca418fa5b302dc4f342aba7fb",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 669242,
+        "sha256": "8272516c5e7f6eab0b38e67fd9173d31cdb780d166b2c775bf7aa2cad984097b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 626312,
+        "sha256": "c60a355c00c1431629c9b2335b87c9e8ef9e683f703fb7698092fa110746c1da",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 629773,
+        "sha256": "6bac7284a53a3baa7b6d5f33973d1c0d8278cfa2e076d67026b5c6a701156b42",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 24330,
+        "sha256": "d31a10f84568ae40ab2d5ca42419a792e36fb7fd7b885c6a607bafef79fdbf5f"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "智能体取消旧票前，谁来把关？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/04",
+    "card_titles": [
+      "新票没确认，先别取消旧票",
+      "谁在调用前拦截？",
+      "确认的是全家",
+      "查不清，就交给人",
+      "把前置条件写成一道题"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1",
+        "claim": "AWS 在 Trust in Depth 的改签示例中说明，网关或沙箱在工具调用执行前按规则检查，并拦截违规调用；Greenlight 负责起草和检查规则，不负责执行。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "Trust in Depth at work: Let agents do more, on your terms | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+        "source_locator": "The gateway or sandbox checks each call against the rules before it runs, and blocks calls that break them. Greenlight writes and checks the rules but does not enforce them.",
+        "source_sha256": "97cb587d3cd420b5f3b65e7f5d7ca46d8eb101f1c222e2d07d2652149208861e",
+        "source_published_at": "2026-12-16T16:43:51+00:00",
+        "source_ref": "source-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-19T16:43:51+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1"
+      ],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}

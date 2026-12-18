@@ -1,0 +1,156 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261216-7475103120047212",
+      "work_ref": "#W134",
+      "planning_work": "#W127",
+      "angle_ref": "rss-angle-auto-3437941090b8511dffcb3b99@1",
+      "editorial_priority": "major_launch",
+      "major_launch": {
+        "claim_ref": "claim-rss-auto-3437941090b8511dffcb3b99:announcement@1",
+        "locator": "Today, we’re introducing new ways to create with Muse, powered by Muse Video 2 and Muse Image 2, our most capable models for creating and editing video and images."
+      }
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1725,
+        "sha256": "e84ab96cc002a7537409514a91de11b72e13cbe26721b40a78b3fa1e032dc69b"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2554,
+        "sha256": "7da85fa75c95de11dbbb538d5b90b363fa9c1cafb1ae5b25753173aed66de57f"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 180418,
+        "sha256": "36d52d7eb04e4dd72f34fa76b70a20bbfd056478acef0c2db8b74bff0cff63c8",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 161344,
+        "sha256": "6b3f74ee1a2b72e317c08101a47650321318b53d4c6bb19e5248f8767d4346e2",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 171480,
+        "sha256": "2fc1bef2bd64a08b64bd91493840de8e4e3350f6366a2f1948d0528a0bcfd28a",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 185489,
+        "sha256": "36fa002a7c9cfeb13eeeec4f6cc9c994c853b56277b537773156b8cbbc96b1df",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 166658,
+        "sha256": "be5818842c79f44c45127fdd8c2bf0286f0b99802b599e722481c609d3a930d7",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 13726,
+        "sha256": "b29abc0ebea66d24b11fd5e9d49b93f9d1320aabf3f1b694be6eaf3e3e08e659"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Meta Muse多场景怎么接？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/04",
+    "card_titles": [
+      "换了场景，怎么接得上？",
+      "新场景，可以附参考",
+      "先定参照，再生成",
+      "相邻两镜，连起来看",
+      "不顺，就先标切点"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-3437941090b8511dffcb3b99:announcement@1",
+        "claim": "据 Meta 介绍，在 Muse 中用 Muse Video 2 生成新场景时，可以提供图像或视频作为参考，帮助保持角色与风格一致。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Meta",
+        "source_title": "Tell Your Story With New Muse Image and Video Features",
+        "source_url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+        "source_locator": "When you ask Muse for a new scene, you can give it an image or video as a reference to help keep the same characters and style.",
+        "source_sha256": "355892df09ca494622f6a99f5411b55b63b564beeb52a61c1c8d5191e402d17a",
+        "source_published_at": "2026-12-16T10:00:38+00:00",
+        "source_ref": "source-rss-auto-3437941090b8511dffcb3b99:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-3437941090b8511dffcb3b99:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-19T10:00:38+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-3437941090b8511dffcb3b99:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-3437941090b8511dffcb3b99:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}

@@ -1,0 +1,285 @@
+"""Isolated end-to-end tests for the B03 review-to-B04 transition."""
+
+from contextlib import closing, redirect_stderr, redirect_stdout
+from datetime import datetime, timedelta, timezone
+import io
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+from opsloop import analyzer, auto_topic_review, candidate_review, editorial_handoff, publication, selection
+from opsloop.project_control import ProjectGate
+
+
+class CandidateReviewTest(unittest.TestCase):
+    def setUp(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self.root = Path(root.name)
+        self.state = self.root / "analysis"
+        self.state.mkdir()
+        (self.state / "config.json").write_text("{}")
+        self.now = datetime.now(timezone.utc)
+        self.source_time = (self.now - timedelta(hours=1)).isoformat()
+        self.deadline = (self.now + timedelta(days=1)).isoformat()
+        self.signal = {
+            "id": 50, "version": 1, "event_id": "original-50", "source_id": "internal-rss",
+            "title": "合成来源发布可配置复核队列",
+            "canonical_url": "https://rss.example.test/release", "content_hash": "a" * 64,
+            "source_published_at": self.source_time, "license_status": analyzer.LICENSE,
+            "source_config_version": 1,
+        }
+        topic = {
+            "members": [50], "topic": "合成接力选题", "angle": "对照功能范围",
+            "publication_precheck": {"policy_version": publication.POLICY_VERSION},
+            "screening_findings": [], "facts": [{"signal_id": 50, "status": "attributed", "use_scope": "internal_only"}],
+        }
+        report = {"run_id": "batch-1", "project_id": selection.PROJECT,
+                  "input_refs": [self.signal], "topic_clusters": [topic]}
+        with closing(analyzer.open_results(self.state / "analysis.sqlite")) as db, db:
+            db.execute("INSERT INTO batches VALUES (?, ?, ?)", ("batch-1", self.source_time, json.dumps(report)))
+        catalogue = self.root / "config" / "b03-technical-references.json"
+        catalogue.parent.mkdir()
+        catalogue.write_text(json.dumps({
+            "project_id": selection.PROJECT, "policy_ref": editorial_handoff.REVIEW_POLICY,
+            "review_scope": "public_documentation_technical_editorial", "rules_version": publication.POLICY_VERSION,
+            "reviewed_at": self.source_time, "expires_at": self.deadline, "topics": [],
+        }))
+        self.path = self.root / "review.json"
+        self.publish_capture = self.root / "publication.txt"
+        self.rights_capture = self.root / "rights.txt"
+        self.publish_capture.write_text("The project documents support for review queues.\n")
+        self.rights_capture.write_text("You may paraphrase the documented facts with credit.\n")
+        for obj, field, value in ((selection, "ROOT", self.root), (analyzer, "BASE", self.state)):
+            patcher = patch.object(obj, field, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        patcher = patch.object(analyzer, "load_inputs", side_effect=lambda *_: [self.signal])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def run_command(self, *args, expected=0):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            result = editorial_handoff.main(["--state-dir", str(self.state), *args])
+        self.assertEqual(result, expected, stderr.getvalue())
+        return json.loads((stdout if expected == 0 else stderr).getvalue())
+
+    def review_package(self):
+        bundle = self.run_command("review-draft", "--batch", "batch-1", "--signal", "50")
+        bundle.update(cluster_id="review-queue-release", angle_id="review-queue", event_at=self.source_time,
+                      reviewer="合成复核人", valid_until=self.deadline, audience="流程负责人",
+                      business_question="怎样核对审查队列支持范围")
+        bundle["audience_scope"] = {
+            "status": "cross_region", "basis": "同一套审查队列核对办法可用于不同地区的流程团队。",
+        }
+        bundle["evidence"] = [{
+            "id": "documented-feature", "claim": "合成项目文档列出审查队列功能。", "status": "verified",
+            "verification_basis": "官方样本文档明确列出该功能。", "publisher": "合成来源",
+            "source_title": "合成文档", "source_url": "https://official.example.test/release",
+            "source_locator": "support for review queues", "source_capture": self.publish_capture.name,
+            "source_published_at": self.source_time, "valid_until": self.deadline,
+            "rights": {"kind": "explicit_permission", "scope": "fact_paraphrase", "basis": "样例许可允许转述",
+                       "conditions": "注明出处", "url": "https://official.example.test/rights",
+                       "locator": "with credit", "capture": self.rights_capture.name, "valid_until": self.deadline},
+        }]
+        bundle["judgements"] = {key: {"grade": 5, "basis": "隔离验收"} for key in candidate_review.JUDGEMENTS}
+        bundle["checks"] = {key: {"outcome": "clear", "basis_ref": "样例复核通过",
+                                  "evidence_ref": ["documented-feature"]} for key in publication.RULES}
+        return bundle
+
+    def save(self, bundle):
+        self.path.write_text(json.dumps(bundle))
+        return str(self.path)
+
+    def test_local_and_unverified_reviews_are_blocked(self):
+        bundle = self.review_package()
+        bundle["audience_scope"] = {"status": "regional", "basis": "只适用于本市。"}
+        self.assertIn("地方专属", self.run_command("review-submit", self.save(bundle), expected=2)["reason"])
+        for scope in (None, {"status": "cross_region", "basis": " "}, {"status": "unverified", "basis": "待核"}):
+            bundle["audience_scope"] = scope
+            self.assertIn("跨地区适用性", self.run_command("review-submit", self.save(bundle), expected=2)["reason"])
+        self.assertEqual(self.run_command("review-status")["reviews"], [])
+
+    def test_existing_scope_is_bound_to_the_original_angle_and_evidence(self):
+        original = {"angle": {"angle_ref": "rss-angle-review-queue@1"}, "evidence": [{"claim": "原事实"}]}
+        supplemental = self.root / "supplement.json"
+        scope = {"status": "cross_region", "basis": "各地团队都能使用的流程。"}
+        supplemental.write_text(json.dumps({
+            original["angle"]["angle_ref"]: {
+                "record_digest": candidate_review.digest(original), "audience_scope": scope,
+            }
+        }))
+        matching = candidate_review.add_existing_scopes([original], supplemental)
+        self.assertEqual(matching[0]["angle"]["audience_scope"], scope)
+        revised = dict(original, evidence=[{"claim": "新事实"}])
+        self.assertEqual(candidate_review.add_existing_scopes([revised], supplemental), [revised])
+        self.assertNotIn("audience_scope", original["angle"])
+
+    def test_submit_replay_and_revoke(self):
+        bundle = self.review_package()
+        bundle["checks"]["CN_RIGHTS"]["outcome"] = "restricted"
+        self.assertIn("预审尚未通过", self.run_command("review-submit", self.save(bundle), expected=2)["reason"])
+        bundle["checks"]["CN_RIGHTS"]["outcome"] = "clear"
+        bundle["evidence"][0]["rights"]["locator"] = "missing permission"
+        self.assertIn("未匹配", self.run_command("review-submit", self.save(bundle), expected=2)["reason"])
+        bundle["evidence"][0]["rights"]["locator"] = "with credit"
+        file = self.save(bundle)
+        submitted = self.run_command("review-submit", file)
+        self.assertTrue(submitted["review"]["in_pool"])
+        self.assertEqual(submitted["pool"]["changes"][0]["action"], "ADMITTED")
+        self.assertEqual(self.run_command("review-submit", file)["pool"]["result"], "NO_CHANGE")
+        store = self.root / "data" / "b03-reviews"
+        recorded = candidate_review.load_ledger(store / "reviews.json")["review-queue"][0]["evidence"][0]
+        self.assertEqual((store / "evidence" / recorded["source_sha256"]).read_bytes(),
+                         self.publish_capture.read_bytes())
+
+        with patch.object(editorial_handoff, "sync_locked", side_effect=sqlite3.OperationalError("故障夹具")):
+            failure = self.run_command("review-revoke", "review-queue", "--reason", "样例撤回",
+                                       "--reviewer", "合成复核人", expected=2)
+            self.assertTrue(failure["review_saved"])
+            self.assertEqual(failure["retry_action"], "maintain")
+        cutoff = self.root / "data" / "b03-handoff" / f"{selection.PROJECT}.json"
+        with self.assertRaisesRegex(ValueError, "复核记录或采集版本已变化"):
+            selection.read_snapshot(cutoff, selection.PROJECT, "live", datetime.now(timezone.utc))
+        fixed = self.run_command("maintain")
+        self.assertEqual(fixed["eligible_angles"], 0)
+        self.assertEqual(fixed["pool"]["changes"][0]["action"], "REMOVED")
+        self.assertEqual(self.run_command("maintain")["pool"]["result"], "NO_CHANGE")
+
+    def test_changed_source_rejected_at_intake_and_removed_after_approval(self):
+        bundle = self.review_package()
+        self.signal["version"] = 2
+        self.assertIn("版本或来源资格已变化", self.run_command(
+            "review-submit", self.save(bundle), expected=2)["reason"])
+        self.signal["version"] = 1
+        self.assertTrue(self.run_command("review-submit", self.save(bundle))["review"]["in_pool"])
+        path = self.root / "data" / "b03-handoff" / f"{selection.PROJECT}.json"
+        now = datetime.now(timezone.utc)
+        approved, approved_hash = selection.read_snapshot(path, selection.PROJECT, "live", now)
+        self.assertEqual(len(approved["angles"]), 1)
+        self.signal["version"] = 2
+        with self.assertRaisesRegex(ValueError, "复核记录或采集版本已变化"):
+            selection.read_snapshot(path, selection.PROJECT, "live", now)
+        visible, visible_hash = selection.read_snapshot(
+            path, selection.PROJECT, "live", now, omit_stale_approvals=True,
+        )
+        self.assertEqual(visible["angles"], [])
+        self.assertEqual(visible["stale_approval_count"], 1)
+        self.assertEqual(visible_hash, approved_hash)
+        self.assertEqual(self.run_command("maintain")["pool"]["changes"][0]["action"], "REMOVED")
+
+    def test_auto_review_admits_once_and_keeps_unverified_material_out(self):
+        config = self.root / "config"
+        (config / "b04-auto-review.json").write_text(json.dumps({
+            "project_id": selection.PROJECT, "primary_pages": {}, "discovery_sources": ["internal-rss"],
+        }))
+        (config / "collector-sources.json").write_text(json.dumps({"sources": [{
+            "source_id": "internal-rss", "enabled": True, "license_status": analyzer.LICENSE,
+        }]}))
+        bundle = self.review_package()
+        response = {key: bundle[key] for key in ("title", "audience", "business_question", "angle", "judgements", "checks")}
+        locator = "The issuer now documents support for configurable review queues."
+        response.update(scope=bundle["audience_scope"], claim="发布者开放了可配置的审查队列。", locator="不存在的原文")
+        evidence = auto_topic_review.Evidence("https://issuer.example.test/release", "发行方",
+                                             "Review queues", selection.timestamp(self.source_time), locator)
+        gate = ProjectGate(self.root)
+        status = self.root / "data" / "b04-auto-review.json"
+        with patch.object(auto_topic_review, "first_party", return_value=evidence), \
+                patch.object(auto_topic_review, "assess", return_value=response) as review, \
+                patch.object(auto_topic_review.EvidenceReader, "download", return_value=("", "单纯事实消息")), \
+                patch.object(auto_topic_review, "editorial_command", side_effect=lambda _, *args: self.run_command(*args)):
+            blocked = auto_topic_review.run_cycle(self.state, gate, status)
+            self.assertEqual(blocked["counts"], {"retry": 1})
+            self.assertFalse((self.root / "data" / "b03-reviews" / "reviews.json").exists())
+            auto_topic_review.run_cycle(self.state, gate, status)
+            self.assertEqual(review.call_count, 1)
+            response["locator"] = locator
+            admitted = auto_topic_review.run_cycle(self.state, gate, status, signal_id=50)
+            self.assertEqual(admitted["counts"]["admitted"], 1)
+            self.assertEqual(admitted["pool_count"], 1)
+            repeat = auto_topic_review.run_cycle(self.state, gate, status)
+            self.assertEqual(repeat["pool_revision"], admitted["pool_revision"])
+            self.assertEqual(review.call_count, 2)
+            gate.save("paused")
+            self.assertEqual(auto_topic_review.run_cycle(self.state, gate, status), {"state": "paused"})
+
+    def test_auto_review_uses_original_date_instead_of_reprint_date(self):
+        source = {"article_hosts": ["rss.example.test"]}
+        old = (self.now - timedelta(hours=26)).isoformat()
+        reader = Mock()
+        reader.read.side_effect = [
+            (self.signal["canonical_url"], auto_topic_review.Page('<a href="https://issuer.example.test/posts/release">来源</a>')),
+            ("https://issuer.example.test/posts/release", auto_topic_review.Page(
+                f'<meta property="article:published_time" content="{old}"><title>Release</title>'
+                '<p>This is the original issuer documentation for a feature open to all users. '
+                'The announcement details how users can enable the feature and try it in a shared workspace.</p>'
+            )),
+        ]
+        policy = {"primary_pages": {"issuer.example.test/posts/": "发布者"}, "discovery_sources": ["internal-rss"]}
+        with self.assertRaises(auto_topic_review.WaitingForSource):
+            auto_topic_review.first_party(reader, self.signal, source, policy, self.now)
+
+    def test_official_index_recovers_media_lead_without_a_link(self):
+        self.signal["title"] = "谷歌发布 Gemini Live Duplex 1，中文报道未链接原文"
+        url = "https://issuer.example.test/posts/gemini-live-duplex-1/"
+        official = Path(self.root / "collector.db")
+        published = (self.now - timedelta(hours=2)).isoformat()
+        policy = {"primary_pages": {"issuer.example.test/posts/": "发布者"}, "discovery_sources": []}
+        registry = {"official": {"intelligence": {"role": "primary"}, "allowed_hosts": ["issuer.example.test"]}}
+        config = {"collector_db": str(official)}
+        with closing(sqlite3.connect(official)) as db, db:
+            db.execute("""CREATE TABLE raw_signals (id INTEGER PRIMARY KEY, project_id TEXT, license_status TEXT,
+                source_id TEXT, canonical_url TEXT, title TEXT, source_published_at TEXT, first_discovered_at TEXT,
+                content_version INTEGER)""")
+            db.executemany("INSERT INTO raw_signals VALUES (?,?,?,?,?,?,?,?,?)", [
+                (1, selection.PROJECT, analyzer.LICENSE, "official", url, "Meet Gemini Live Duplex 1",
+                 published, self.source_time, 1),
+                (2, selection.PROJECT, analyzer.LICENSE, "official", "https://unapproved.example.test/posts/dupe",
+                 "Meet Gemini Live Duplex 1", published, self.source_time, 1),
+                (3, selection.PROJECT, analyzer.LICENSE, "official", "https://issuer.example.test/posts/last-year",
+                 "Meet Gemini Live Duplex 1", (self.now - timedelta(hours=25)).isoformat(), self.source_time, 1),
+                (4, selection.PROJECT, analyzer.LICENSE, "official", "https://issuer.example.test/posts/other",
+                 "Gemini Decision 2", published, self.source_time, 1),
+            ])
+        indexed = auto_topic_review.primary_index(config, registry, policy, self.now, None)
+        matches = auto_topic_review.related_sources({"sources": [self.signal]}, indexed)
+        self.assertEqual([item[0] for item in matches], [url])
+        self.assertEqual(auto_topic_review.primary_index(config, registry, policy, self.now, self.now), [])
+        reader = Mock()
+        reader.read.return_value = (url, auto_topic_review.Page(
+            "<title>Meet Gemini Live Duplex 1</title>"
+            "<p>The publisher describes the new conversation feature and the options available to users "
+            "who are evaluating whether to use it in their own recurring tasks and conversations.</p>"
+        ))
+        evidence = auto_topic_review.first_party(reader, self.signal, {}, policy, self.now, matches)
+        reader.read.assert_called_once_with(url, ["issuer.example.test"])
+        self.assertEqual(evidence.published.isoformat(), published)
+        reader.read.return_value = ("https://issuer.example.test/posts/unrelated", reader.read.return_value[1])
+        with self.assertRaises(auto_topic_review.WaitingForSource):
+            auto_topic_review.first_party(reader, self.signal, {}, policy, self.now, matches)
+
+    def test_new_official_evidence_wakes_a_waiting_candidate_on_the_next_cycle(self):
+        config = self.root / "config"
+        (config / "b04-auto-review.json").write_text(json.dumps({
+            "project_id": selection.PROJECT, "primary_pages": {}, "discovery_sources": [],
+        }))
+        (config / "collector-sources.json").write_text(json.dumps({"sources": [{
+            "source_id": "internal-rss", "enabled": True, "license_status": analyzer.LICENSE,
+        }]}))
+        gate = ProjectGate(self.root)
+        status = self.root / "data" / "b04-auto-review.json"
+        new_match = ("https://issuer.example.test/posts/release", self.now, 1)
+        with patch.object(auto_topic_review, "related_sources", side_effect=[[], [], [new_match]]), \
+                patch.object(auto_topic_review, "first_party", side_effect=auto_topic_review.WaitingForSource(
+                    "原文待核验")) as find, \
+                patch.object(auto_topic_review, "editorial_command", return_value={}):
+            auto_topic_review.run_cycle(self.state, gate, status)
+            auto_topic_review.run_cycle(self.state, gate, status)
+            self.assertEqual(find.call_count, 1)
+            auto_topic_review.run_cycle(self.state, gate, status)
+            self.assertEqual(find.call_count, 2)
+            self.assertEqual(find.call_args.args[-1], [new_match])

@@ -1,0 +1,467 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "发布不可逆能用一个权重文件做强焦点。",
+      "limit": "单物海报不容易解释发布后两个主体的变化。",
+      "treatment": "黑场用扫描线文件包与断开回收信号做海报，内页逐层展开三张责任签。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "官方入口和外部旧副本是两类可并读对象。",
+      "limit": "图鉴并排容易被看作独立案例，发布先后需另加时间说明。",
+      "treatment": "黑底交错排官网版本牌与外部归档片，配同口径的更新前后短注。"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "第一版和第二版可画成两格非实测窗口。",
+      "limit": "屏幕切换容易让读者误会外部旧文件也升级，不适合整篇都像软件演示。",
+      "treatment": "左右两帧仿终端显示入口变化，外侧固定一张旧文件窗口，用状态字而非代码标明不同对象。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "官网置换与外部留存共享同一发布时点、后续路径分开。",
+      "limit": "封面题较长，图中须控制标签，双时间线要避免交叉。",
+      "treatment": "在灰格工作纸上用分时双轨和版本文件图解释更新作用范围，红批注仅标官方动作边界。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "文档、版本负责人、反馈入口三问值得抄进评审纪要。",
+      "limit": "手账字段对尾页最有用，封面和中页若主要摆纸条会弱化更新作用范围。",
+      "treatment": "蓝夹板夹三张可填便签，另一至简图用两枚文件形状说明谁手里还有旧包。"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 58.0,
+    "02": 83.0,
+    "03": 63.0,
+    "04": 97.0,
+    "05": 78.0
+  },
+  "reference": {
+    "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "冷灰网格作工作纸，蓝重字引导读序，青只提关键短语",
+      "原创建版本文件与时间轨，用灰蓝衬板及纸白错层体现信息边界",
+      "红只用于确认边界和索引，连线终点和符号必须有文字标签"
+    ],
+    "avoid": "不复用原图像素、短片图、人像、logo、标尺、活动文字或拼贴构图。"
+  },
+  "plans": [
+    {
+      "task": "建立发布评审主问题",
+      "question": "为什么发新版还需要单独评估已流出的旧权重？",
+      "must_read": "发布评审；更新官方版本；不会收回外部旧副本",
+      "relation": "竖界线分官方和外部；两侧为不同对象，不画反向箭头",
+      "disclosure": "标题观点的出处放页脚，图内在文件图旁标假设场景。",
+      "check_360": "先能读全题名，再找到官方和外部两个标签",
+      "style_rule": "蓝大字、冷灰纸、边界用红短批注"
+    },
+    {
+      "task": "交代采访观点及条件",
+      "question": "谁在什么场合谈到什么风险？",
+      "must_read": "Mira Murati；WIRED；发布前判断社会利弊",
+      "relation": "观察备忘与媒体身份分区，不画引号或采访现场",
+      "disclosure": "身体正文标明受访者观点；页脚标 WIRED 采访转述",
+      "check_360": "顺读人名、媒体和发布前的要求，不把观点当实测",
+      "style_rule": "来源放页眉短签；一个青色结论带；正文炭灰"
+    },
+    {
+      "task": "解释官网更新的作用范围",
+      "question": "官网发布第二版后，谁还可能保留第一版？",
+      "must_read": "第一版；第二版；官方入口可改；外部副本不随官网更新",
+      "relation": "双时间轨；只在发布时刻画官方到外部复制连线，右侧不画召回",
+      "disclosure": "标题下标假设情境，图注非真实案例",
+      "check_360": "逐行追踪两个时点，检查蓝线和虚线不被看成回收路径",
+      "style_rule": "工程底板、分时网格、红色只标更新作用的边界"
+    },
+    {
+      "task": "提出三问并把评审对象分组",
+      "question": "评审要记下哪三类问题？",
+      "must_read": "文档边界；版本责任；异常反馈",
+      "relation": "第一问属于发布前说明；后两问归发布后责任，不等同实际公司流程",
+      "disclosure": "顶部明示评审建议；页脚注明不代表 Thinking Machines 流程",
+      "check_360": "读出每条问题及其所属阶段，不把 A/B/C 当测试结果",
+      "style_rule": "用红索引只绑定问题编号、青侧签写阶段"
+    },
+    {
+      "task": "给会中可抄用的记录格式",
+      "question": "会后建议保留哪些记录？",
+      "must_read": "官方可更新；外部已留存；文档位置；版本负责人；异常反馈入口",
+      "relation": "上半两格记录不同对象；下半三条填写线为责任字段",
+      "disclosure": "表头标空白样张，不当作正式记录或流程",
+      "check_360": "逐字读两格标题、三条字段；看清是待填写而非已完成",
+      "style_rule": "按表单排版变换读序，保留纸底与红蓝标注"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "b315a68aea9aeeea3053ba55643353bf8d147dc58acfd135573bd44df526bc73",
+        "image_sha256": [
+          "175285fe04901f9a371cf9ce71d112212c81ea612ce9848b3b36f547373c85a2",
+          "df8ad48bb097f9814d618360239052d31347301f97ca6cc681e01b4b46ed42c5",
+          "3d3d7a01f1b1eb36ecf9ccf424a41106bdc583de8fa046bedfbae36b0984cb74",
+          "9c556413c75cc3018255a07e816b1e9f36492fb5c89597df0a1efbd1cf1efd8a",
+          "1c3f08835753716fc82b957e79506e073aa0fbdc238308c5d3444ee9c0b2ad8c"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "标题三行完整，官方与外部两义初看即见。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "冷灰工作纸、蓝标题、青高亮；正文可读。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "内页左右边距统一；P3 行列结构可辨。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P3 横箭起点贴近两个第一版标签。"
+          },
+          "diagram": {
+            "grade": 3,
+            "evidence": "P3 版本指向的线文字冲突，须拉开。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "原图与 360 均可读其余四页，P3 的连接线必须重审。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原尺寸逐页核对 P1–P5 文案与脚本字层，不使用采访原句。"
+          },
+          "sources": {
+            "result": "fail",
+            "evidence": "正文有 WIRED 链接。P2 已标来源；P1 的事实标题应加归因并绑定相同证据。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "采访前一问谈开放系统安全风险；转述限定于发布决定与发布前判断。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 的受访者与媒体明确，但 P1 页脚尚可补记出处。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P2 观点、P3 假设、P4 建议、P5 空白样张标识各异。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "未延伸真实公司流程、具体模型许可、安全表现和上线状态。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1 和 P3 为文件自绘；P5 有空白样张标记，无实测结果呈现。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P2 页脚写转述、P3 写示意版本、P4 写非公司实际流程、P5 写空白。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "P3 的连接线需局部重画；P1 补归因，P2 高亮更贴近原意。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "从采访提醒到边界图，再到三问和填空。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P3 横箭与版本标签相碰；360 看起来像文字被划。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "P1 正式题名完整，适用于本地内审。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文先说明权重与双对象，再给三问和纪要，独立完整。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "末段明确 AI 辅助与原创示意性质。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "三行题名完整，官方与外部用竖线和文字分别交代；可补采访归因。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "人名、WIRED 与观点层分明，青色结论可再靠近原意。"
+          },
+          {
+            "page": 3,
+            "result": "fail",
+            "observed": "外部下载竖线可读；两条横箭起点过紧。",
+            "position": "P3 官方轨、外部轨第一版右侧",
+            "expected": "两条横箭都与标签留出明显间隔，虚实及上下游清楚",
+            "edit": "字缩至 41px，调整横箭起点，不动外部下载竖向箭",
+            "preserve": "两个时点、第一版/第二版标签及所有线的方向",
+            "recheck": "原尺寸及 360 px 均不贴字，仍能读懂两条轨"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "三问和阶段签可见；改阶段措辞以避免误读为发布后才定责任。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "两列记录对象和三条待填写字段均清楚。"
+          }
+        ],
+        "blockers": [
+          "P3 两条横向连接线过贴「第一版」，易把字和连线看成一体。"
+        ]
+      },
+      {
+        "snapshot": "fa49428434092ff47d5d2d9e05b739d92f6f6da71f756bbeb9348e5176ff08f5",
+        "image_sha256": [
+          "d44963bade46a203d4fdb21dfb406b18c1ffbe33b26ea389af7c0eaa0aceab3e",
+          "35d9a7e4178dfd4611dd6cac5b2c3940176f689ac1dd87f2c6aeb76b3070042c",
+          "77211665c63c42a710b8491d91eeb45616bd0b4bd971116b798acf4d5dc46576",
+          "e4b647aa62b1c6341d7a79b76186297fefd4861e090d8d71c305af5a128661f7",
+          "1c3f08835753716fc82b957e79506e073aa0fbdc238308c5d3444ee9c0b2ad8c"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1 360 宽三行题名完整，青色强调问题，再读官方入口和外部旧副本。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "P1、P2 青块和蓝字无压色，P4 红签只做索引，正文炭灰对比清晰。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1 冷灰纸和浅蓝分区，P3 时间列对齐上下主体；P5 留白供填写。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "角点、红批注与细线对应原参考；半调和材质较参考克制，未削弱可读性。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P3 两条横箭脱离字缘；左侧才有下载的竖向箭头，版本与轨道一一对应。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "P1–P4 实看原尺寸与 360 均无裁切遮挡；P5 两尺度与已看原像素完全相同。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "封面正式题名逐字一致；未用采访原话或逐句译文。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "P1、P2 标受访者与 WIRED 并绑定同一凭据，原文地址随交付。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P2 对应开放权重难收回与发布前争取社会净收益的原问答；未采用其他模型评述。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "采访观点具名，P4 自拟建议不归给公司。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P3 假设、P4 建议、P5 空白样张，不作为实测或实录。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文交代已有外部下载，未推断具体模型许可、安全表现或上线状态。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1、P3 文件及 P5 样张均本地自绘且有性质标签。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1、P2 标采访；P3 版本示意；P4 非真实公司流程；P5 非结论。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "补 P1、P2 归因和净收益措辞；P3 移箭；P4 澄清职责；P5 图像不变。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "从题目到观点、双轨、三问、空白纪要。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "各卡正文 18–115 字、五个标题互异；360 下没有字线碰撞；连接器标题不通过另记。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "正式题名完整，范围仅限发布评审，未写成某家实际流程。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "首段提实际疑问，再解释权重和两种动作、三问与纪要字段。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文标 AI 辅助撰写和原创示意排版，不用采访截图或第三方图。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "正式题完整，两个对象及采访来源所在栏均可读。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "媒体采访签和青底社会利弊结论可读，未被当作安全实测。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "上轨官网第一版到第二版，下轨外部第一版保持，横箭不碰文字。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "三问字层清晰，发布前文档与发布后责任不混读。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图及 360 缩图均与已验首轮一致，空白字段不被误读成结果。"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "production_notes": {
+      "renderer": "work/W154_开放权重发布评审_蓝图第二轮/开放权重发布评审_原创渲染.py",
+      "renderer_sha256": "3b04cc4d542c39f6ccb33a0b3ae559ddbb3521a48575a87cd5ccb03a46a6563e",
+      "engine": "Pillow 11.3.0",
+      "font": "Noto Sans CJK SC 2.004 / SIL OFL 1.1，源哈希由脚本实测锁定，只交像素",
+      "images": "本地自绘；对照原图不进成品、未上传",
+      "source": "独立回查 WIRED 原始问答 HTTP 200，正文转述",
+      "rule_ref": "xhs-image-note-2026-12-17.1",
+      "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+      "utf16": {
+        "title": 23,
+        "note": 665
+      },
+      "connector_title_limit": 20,
+      "connector_title_check": "fail，内审原题保留；发布前另核、另版，不擅改题名"
+    }
+  },
+  "scores": [
+    {
+      "visual": 88.0,
+      "copy": 86,
+      "blocking": 2
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "fa49428434092ff47d5d2d9e05b739d92f6f6da71f756bbeb9348e5176ff08f5",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "d44963bade46a203d4fdb21dfb406b18c1ffbe33b26ea389af7c0eaa0aceab3e"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "35d9a7e4178dfd4611dd6cac5b2c3940176f689ac1dd87f2c6aeb76b3070042c"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "77211665c63c42a710b8491d91eeb45616bd0b4bd971116b798acf4d5dc46576"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "e4b647aa62b1c6341d7a79b76186297fefd4861e090d8d71c305af5a128661f7"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "1c3f08835753716fc82b957e79506e073aa0fbdc238308c5d3444ee9c0b2ad8c"
+      }
+    ],
+    "selection_scores": {
+      "01": 58.0,
+      "02": 83.0,
+      "03": 63.0,
+      "04": 97.0,
+      "05": 78.0
+    },
+    "selected": "04"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "读懂官网换新版为什么不会触及外部旧副本，并会在评审里记录三项责任。",
+    "structure": "explain",
+    "anchor": "官网可以换成新版本，但已经被别人保存的权重不会随之消失。",
+    "trials": {
+      "04": {
+        "cover": "同一正式题居顶，下方两侧以官方入口／外部旧副本分区，加共同提示「更新≠收回」。",
+        "key_card": "P3 在同一左到右时间轴上，上轨官网第一版变第二版，下轨外部第一版留存；必读：原下载、官网换第二版、旧副本留在外部。",
+        "reader_check": "360 宽先看左到右的两列时间，再读上下轨；只在第一列画复制，读者不必靠颜色判断有没有收回。"
+      },
+      "02": {
+        "cover": "同一正式题和「更新≠收回」在白字大头与蓝青小签，以下左右交错的两份档案分别写官方入口／外部旧副本。",
+        "key_card": "P3 官网档案带自带第一版到第二版两个图块，外部留存档案带并列旧包不消失注；同样写原下载、官网第二版、外部仍存第一版。",
+        "reader_check": "360 宽按 Z 字扫两张档案，文字仍可读，但读者要自己补齐上下两条的同一时间点，容易错过外部留存与更新同时成立。"
+      }
+    },
+    "decision": "保留 04。两方案都保留相同四个对象/状态，04 的共用时间列与只在首列发生的复制更明确；不是为末页清单或科技题先验选型。"
+  }
+}

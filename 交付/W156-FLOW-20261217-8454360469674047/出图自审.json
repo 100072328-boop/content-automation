@@ -1,0 +1,465 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "做音频有一只麦克风可作强物件。",
+      "limit": "单物仍无法同时表示简报和沉浸式任务选择，易误读为产品主角。",
+      "treatment": "黑场画线框麦克风，内页两个技术检修挂牌解释听众任务。"
+    },
+    "02": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "同一份虚构培训资料需要用相同结构并读两种解释。",
+      "limit": "长题要按意义分三段，别让两个插图压住关键选型文字。",
+      "treatment": "骨白题下放两种原创编辑道具，关键页交错呈现简报提示纸与双人对白卡，标签同一维度。"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "声部可以画成两个抽象播放器轨道。",
+      "limit": "文章没有试验或前后测，若造播放器容易看成真实产品截屏。",
+      "treatment": "用台式播放器窗加两种脚本区，把非音轨的提示标做成像素方窗。"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "同一资料可以蓝图分叉指向两种格式。",
+      "limit": "流程读法容易让两种并列格式像先后阶段，需再加文字解释。",
+      "treatment": "工作图上标听众任务的分叉入口，另用红笔圈独立事实检查。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "培训工作者可复用选择提示和角色记录纸。",
+      "limit": "便签易把两条任务压成一句标签，减少并排比较同一口径。",
+      "treatment": "把虚构资料做成雾蓝夹板，贴两张同源便签与复核清单，暖纸手账偏行动。"
+    }
+  },
+  "selected": "02",
+  "selection_scores": {
+    "01": 61.0,
+    "02": 97.0,
+    "03": 69.0,
+    "04": 83.0,
+    "05": 87.0
+  },
+  "reference": {
+    "path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "干净暗场配骨白主标题与蓝青格式名；少量顶带点阵，不铺纹理",
+      "原创有材质的温暖编辑道具配同字段文字，关键页用左右换向引导读序",
+      "用原参考的粗标题、短注与灰胶囊层级，正文提亮至手机可读；不把图示做成截图"
+    ],
+    "avoid": "不复制原图、产品、人物、平台商标、字、数字、边缘装饰或整页构图，不使用原始音视频及生成音频。"
+  },
+  "plans": [
+    {
+      "task": "引出同一资料的两种任务",
+      "question": "为什么同一份资料不必只做一种音频？",
+      "must_read": "简报；沉浸式讲述；听众任务",
+      "relation": "中间一对编辑用样张并置，同样的资料分向两种任务；不是排高下",
+      "disclosure": "底部注明编辑建议和原创示意",
+      "check_360": "完整题名可读，两张样张上的格式名可独立读",
+      "style_rule": "骨白巨字，黑底大留白，蓝青仅作格式索引"
+    },
+    {
+      "task": "还原公告中格式和状态",
+      "question": "哪项是测试版，哪两种格式保留？",
+      "must_read": "Google；Gemini Notebook；测试版；深度解读与简报继续提供",
+      "relation": "测试版为发布状态标签，原有格式放独立同级条，不暗示替代",
+      "disclosure": "正文写Google公告，页脚注明不判断账号可用性",
+      "check_360": "能读出测试版和原有格式的区别",
+      "style_rule": "炭灰证据栏、蓝青短词、黑底留白"
+    },
+    {
+      "task": "同口径比较一份假设资料的两种格式",
+      "question": "两种听众任务如何对应到格式？",
+      "must_read": "简报→班前抓重点；沉浸式→听交接双方怎么说",
+      "relation": "同一资料在顶，两条图文带各用任务与格式相配；出现两个人声用双标签",
+      "disclosure": "全图标假设与编辑建议，不使用真实音频",
+      "check_360": "可以不靠色彩逐条说出哪个对应哪类听众任务",
+      "style_rule": "左图右文及反向错位，同权重分两行"
+    },
+    {
+      "task": "补充沉浸式的声音取舍问题",
+      "question": "什么时候值得加一个声音元素？",
+      "must_read": "多人讲述区分角色；配乐或音效帮助换段或辨情境",
+      "relation": "三条短标签与分层声部图成对；图不是测量波形或真实音轨",
+      "disclosure": "明确编辑建议、原创分镜图，无音频",
+      "check_360": "用途贴近部件，无刻度，不将叠层读成优劣排序",
+      "style_rule": "放大一张编辑桌样张，其余不重复卡墙"
+    },
+    {
+      "task": "把事实核对与格式选择明确分开",
+      "question": "什么时候核查，核查对着什么？",
+      "must_read": "原资料；先核事实再定格式；交付前对回脚本或转写",
+      "relation": "上下两阶段都有原资料参与，安排文字字段而非指标",
+      "disclosure": "流程属编辑建议，不写成产品自带核验",
+      "check_360": "首尾检查地点、对象与时间一目了然",
+      "style_rule": "尾页用黑场票签与横分割，不复用内页图鉴构图"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "dd42129e3195169b157ee956e6dca061aadad451d225fa7c2b4b541aeda1f381",
+        "image_sha256": [
+          "e751e61318566883256fe4ddbb9c144bdd6175559acb760331c62f2c3cc78cd3",
+          "38e6cc698a4bcff66be9acdfd8dc808e7c5ab212907505e9aee0dbf32fdd94c1",
+          "b0671ab4fc6962bc8cd5249e5187f912eebd1b2ff6262752d869340285407e59",
+          "bc161afd71b3808c6919e612f045d282b59849f3fc3df8a66780409a64952fa6",
+          "e69ff1b23ac6a7d0a5c16827be475c2d1094b761f63508e58bc978fe561f0ef4"
+        ],
+        "reference_path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "360 宽题名三行完整并并列看见简报和沉浸式；箭头指向原创建脚本纸。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "黑底、骨白标题、蓝青格式名和暖纸层级与 02 对应。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P3 两条带横线隔开，图文交错；留白尺度统一。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "暖纸贴图和点阵与参考相应，但质感较原照克制。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P3 的「简报」只出现在图中，而沉浸式完整名在正文行，首扫易觉得两条不是同一比较口径。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "所有标题、正文和页序均可读，无裁切，但 P3 应补齐一眼能比较的字段。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "P1 题名完整；未复用英文原句。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "P2 标原公告；正文另有公告链接。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "测试版及原有格式继续提供正确转述；正文附公告的分批和资格。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 归给 Google，P3–P5 不把建议归给 Google。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P3 底部标假设、非实测，假设标签还可移近页头。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不说全部地区、账号当前可用；保留测试版和资格。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "两张纸是原创建，非音轨、产品原图或试音样本。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "各页标出处或性质，P5 底注可改为更直接的独立核对。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "已完成逐图且列出具体更改计划。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "从谁听到公告再到选择、声音元素和事实核对。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P3 两条均能读完，但第一条缺正文同位格式名，比较口径不够整齐。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "题名与正式题逐字一致；只交内审。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整交代需求、两种格式、独立核事实。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "结尾有 AI 辅助与未生成音频说明。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "主题完整，双稿纸在同一资料下并列。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "产品名、新测试版和原有格式均有层级。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "纸片上的「简报」与正文末行的「沉浸式讲述」不在同级，且「假设」只在页脚。 修订只改比较字段和假设标位；保留同一资料、交错位置、两条任务及图形；原图及 360 复验同级的两个格式名。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "三组声音元素和用途均能独立读出。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "两次核查对象均在正文，页脚可再改成更直接的建议性质。"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "snapshot": "dd42129e3195169b157ee956e6dca061aadad451d225fa7c2b4b541aeda1f381",
+        "image_sha256": [
+          "e751e61318566883256fe4ddbb9c144bdd6175559acb760331c62f2c3cc78cd3",
+          "38e6cc698a4bcff66be9acdfd8dc808e7c5ab212907505e9aee0dbf32fdd94c1",
+          "8e5b05a04c764e8f77ed88ede4dfcaef5259c196caa6b6b9a3742f3b6d962c2d",
+          "bc161afd71b3808c6919e612f045d282b59849f3fc3df8a66780409a64952fa6",
+          "d7cdb2cad70280eccec8b5de7cfcc16343222cb8e2a9f88e9a1a5cfa84140551"
+        ],
+        "reference_path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "三行题名保留完整，自绘脚本纸上清楚显示同一资料的两种选择，骨白先读、蓝青次读。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "黑场、骨白标题、蓝青关键信息与 02 一致；P2 灰色旧格式不影响辨认。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P3 同尺度的两条图文带交替排列，假设签靠近标题，正文完整不越框。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "顶带点阵与暖纸插画对应参考的技术与生活材质；纸片光影比原照片克制。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1 并列 P3 错位但同字段；P3 在两条正文各写明格式，P5 刻意用两时点而不复用同版。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "P3/P5 原尺寸与 360 实看清楚；P1/P2/P4 两尺度与首轮完全相同，沿用已看结论。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "P1 正式题名与正文逐字对照；没有刊登英文原句。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "P2 归因并只绑定正式 claim。正文对音效、角色和分批安排的说明独立从同一原公告后续段核实并归因。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "公开原文开头支持测试版和旧格式并存；后续单列定制选项及数周分批、两端及符合资格账号限定。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P2 标 Google 官方公告；P3–P5 和正文把例子及取舍明确标编辑建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "测试版不写为正式全面开放；P3 顶签说明虚构培训场景；无实测选优结论。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "保留账号资格、年龄、时间和非所有地区/账号目前可用，不写质量、效果或提效百分比。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1/P3 暖纸、P4 标签全为原创静态示意，无生成音频、真实音轨或原素材。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "事实图单列来源，假设页、声音页和核验页标性质；会改变读法的限定写入正文及图内。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "P3 增假设顶签与简报建议；P5 底注按「对回原资料」核验动作收束；其他三页原像素相同。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1 提问 P2 事实 P3 同题对照 P4 声音用法 P5 回查。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "各卡正文在 18–115 字且标题互异；360 的 P3 比较字段全部可读；平台连接器题长另检。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "正式题名保留，未暗示发布或性能，适配内部预览。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文写出具体听众任务，两种候选，开做前和交付前核查动作，独立可读。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文注明 AI 辅助及原创示意；明确未生成试听音频。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "题名、两种脚本纸、两种格式与脚注均与已检查首轮同字节。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "测试版本卡和原有两项格式标题独立可读，两尺度同首轮。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "假设签位于标题下，两条文案各有一行明写简报或沉浸式，交错对象未混读。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "角色、换段和情境三项用途及编辑建议性质可独立读，两尺度与首轮一致。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "先核再选、交付前逐项对回原资料，页脚不再出现容易被看作产品功能判断的措辞。"
+          }
+        ],
+        "blockers": []
+      }
+    ],
+    "production_notes": {
+      "renderer": "work/W156_音频格式选择_图鉴第二轮/音频格式选择_原创渲染.py",
+      "renderer_sha256": "615a40f5d8c1874853f00d73c59ab3f4d946ff831548c2c6685f3b74caa57c10",
+      "engine": "Pillow 11.3.0",
+      "font": "Noto Sans CJK SC 2.004 / SIL OFL 1.1，本地哈希锁定，只交像素",
+      "media": "无音频生成、无外部资产上传；参考仅本地比对",
+      "source_checks": {
+        "formal_claim": "Google 公告正文首段，仅用于测试版及两种既有格式继续提供",
+        "additional_attributed_reading": "同一 Google 公告后两段独立核对角色/配乐/音效及分批安排，未额外登记 claim；不主张普遍可用",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+      },
+      "rule_ref": "xhs-image-note-2026-12-17.1",
+      "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+      "utf16": {
+        "title": 27,
+        "note": 650
+      },
+      "connector_title_limit": 20,
+      "connector_title_check": "fail：正式内审题保留，发布前需另行确认发布题及新版本",
+      "publication": "pending"
+    }
+  },
+  "scores": [
+    {
+      "visual": 93.6,
+      "copy": 96,
+      "blocking": 0
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "dd42129e3195169b157ee956e6dca061aadad451d225fa7c2b4b541aeda1f381",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "e751e61318566883256fe4ddbb9c144bdd6175559acb760331c62f2c3cc78cd3"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "38e6cc698a4bcff66be9acdfd8dc808e7c5ab212907505e9aee0dbf32fdd94c1"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "8e5b05a04c764e8f77ed88ede4dfcaef5259c196caa6b6b9a3742f3b6d962c2d"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "bc161afd71b3808c6919e612f045d282b59849f3fc3df8a66780409a64952fa6"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "d7cdb2cad70280eccec8b5de7cfcc16343222cb8e2a9f88e9a1a5cfa84140551"
+      }
+    ],
+    "selection_scores": {
+      "01": 61.0,
+      "02": 97.0,
+      "03": 69.0,
+      "04": 83.0,
+      "05": 87.0
+    },
+    "selected": "02"
+  },
+  "matching": {
+    "method": "content-first-v1",
+    "reader_goal": "从同一份资料的两种听众任务，选择先考虑的音频格式，再记住事实核对独立。",
+    "structure": "compare",
+    "anchor": "只想快速抓要点，先考虑简报。",
+    "trials": {
+      "02": {
+        "cover": "同一正式问题置顶，主图并列同源白纸和两种声音脚本部件，左右分别用清楚的简报、沉浸式讲述标签。",
+        "key_card": "P3 同一交接培训资料在上，下分班前抓重点→简报、听两人问答→沉浸式讲述两条同尺度图文带，顺序交换图文方向。",
+        "reader_check": "360 宽可沿左到右扫第一条后回到下条，格式名与任务说明始终同一条带，不靠图片猜哪一类。"
+      },
+      "05": {
+        "cover": "同一句正式问题下放蓝夹板，将一页交接培训资料作为底，压两张写简报、沉浸式讲述的小纸。",
+        "key_card": "P3 同一交接培训资料为夹板表头，左下短单写班前抓重点→简报，右下对话便签写听两人问答→沉浸式讲述。",
+        "reader_check": "360 宽能够定位两份便签，但叠层易先读某块像推荐顺位，且两条任务同等尺寸时会被纸边挤窄。"
+      }
+    },
+    "decision": "锁 02。题的核心是同一资料按同一口径比较，不是照着固定步骤跑；均保留同样信息时，02 两个交错图文带更容易看到各自的任务和格式。"
+  }
+}

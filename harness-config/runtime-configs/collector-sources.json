@@ -1,0 +1,2701 @@
+{
+  "ai_watch": {
+    "gpt-6-3-astra": {
+      "aliases": [
+        "GPT-6.3",
+        "6.3 Astra",
+        "6．3 Astra"
+      ],
+      "name": "GPT‑6.3 Astra",
+      "origin": [
+        "openai"
+      ],
+      "refresh_sources": [
+        "simon-willison-ai-atom",
+        "sspai-consumer-rss",
+        "latent-space-ai-rss",
+        "ithome-gpt63-public-article",
+        "qbitai-ai-rss",
+        "theverge-ai-rss"
+      ]
+    }
+  },
+  "platform_scope": [
+    {
+      "name": "小红书",
+      "path": "已登录浏览器关键词搜索，另有发布机构目录",
+      "pending_requirement": "已实测搜索首屏题名、作者和笔记链接。搜索词、排序及条数可配置，正文、发布时间及媒体详情待扩展。",
+      "platform_id": "xiaohongshu"
+    },
+    {
+      "name": "抖音",
+      "path": "公开账号作品列表浏览器读取，另有待验证授权接口",
+      "pending_requirement": "当前覆盖已配置账号公开列表的作品标题、作者说明和链接。发布时间、正文及视频素材待详情通道验证。",
+      "platform_id": "douyin"
+    },
+    {
+      "name": "微信公众号",
+      "path": "指定公开文章浏览器读取，另有发布机构目录",
+      "pending_requirement": "已实测指定文章题名、署名、可见发布时间与正文。账号历史列表、目录到正文的自动补全待扩展。",
+      "platform_id": "wechat-official"
+    },
+    {
+      "name": "微信视频号",
+      "path": "指定公开分享页浏览器读取，另有发布机构目录",
+      "pending_requirement": "已实测公开分享页作者说明、署名、日期和链接。账号作品列表、字幕及视频文件待扩展。",
+      "platform_id": "wechat-channels"
+    },
+    {
+      "name": "哔哩哔哩",
+      "path": "公开投稿列表浏览器读取，另有发布方目录和待授权接口",
+      "pending_requirement": "当前公开列表覆盖配置作者的作品标题、署名和链接，完整日期按页面提供情况保留。详情正文与精确时间待自动补全。",
+      "platform_id": "bilibili"
+    },
+    {
+      "name": "微博",
+      "path": "指定公开博文浏览器读取，另有发布机构目录",
+      "pending_requirement": "已实测指定博文作者与正文。发布时间、账号动态和搜索待扩展。",
+      "platform_id": "weibo"
+    },
+    {
+      "name": "知乎",
+      "path": "指定公开专栏文章浏览器读取，另有作者目录",
+      "pending_requirement": "已实测指定专栏文章题名、作者和正文。首发时间、账号文章列表及站内搜索待扩展。",
+      "platform_id": "zhihu"
+    },
+    {
+      "name": "今日头条／头条号",
+      "path": "公开首页浏览器要闻读取，另有作者目录",
+      "pending_requirement": "已实测首页五条要闻的题名与原文链接。逐条作者、时间、摘要、正文及头条号账号动态待扩展。",
+      "platform_id": "toutiao"
+    },
+    {
+      "name": "X",
+      "path": "指定公开帖子浏览器读取，另有作者目录",
+      "pending_requirement": "已实测指定帖子作者与正文。精确时间、账号动态、搜索及媒体待扩展，官方API需另配读取凭证及额度。",
+      "platform_id": "x"
+    },
+    {
+      "name": "YouTube",
+      "path": "公开订阅",
+      "pending_requirement": null,
+      "platform_id": "youtube"
+    },
+    {
+      "name": "GitHub Releases",
+      "path": "公开订阅",
+      "pending_requirement": null,
+      "platform_id": "github"
+    },
+    {
+      "name": "Substack",
+      "path": "公开订阅",
+      "pending_requirement": null,
+      "platform_id": "substack"
+    },
+    {
+      "name": "Bluesky",
+      "path": "公开订阅",
+      "pending_requirement": null,
+      "platform_id": "bluesky"
+    },
+    {
+      "name": "PR Newswire",
+      "path": "公开订阅",
+      "pending_requirement": null,
+      "platform_id": "pr-newswire"
+    },
+    {
+      "name": "SEC EDGAR",
+      "path": "公开 API",
+      "pending_requirement": null,
+      "platform_id": "sec-edgar"
+    },
+    {
+      "name": "欧盟委员会 Press Corner",
+      "path": "公开订阅",
+      "pending_requirement": null,
+      "platform_id": "eu-press-corner"
+    },
+    {
+      "name": "arXiv",
+      "path": "公开订阅",
+      "pending_requirement": null,
+      "platform_id": "arxiv"
+    },
+    {
+      "name": "Hugging Face Hub",
+      "path": "公开 API",
+      "pending_requirement": null,
+      "platform_id": "hugging-face"
+    },
+    {
+      "name": "LinkedIn",
+      "path": "指定公开Pulse文章浏览器读取，另有作者期刊目录",
+      "pending_requirement": "已实测指定公开Pulse文章题名、作者、日期及正文。账号动态与站内搜索待扩展，机构帖子API需另配授权。",
+      "platform_id": "linkedin"
+    },
+    {
+      "name": "Product Hunt",
+      "path": "公开订阅",
+      "pending_requirement": null,
+      "platform_id": "product-hunt"
+    }
+  ],
+  "project": {
+    "domestic_coverage": "量子位、IT之家、少数派、钛媒体、InfoQ 中文站及现有中新网财经等公开来源。平台已有入口按授权和可用状态使用。",
+    "name": "AI 公共资讯与行业动态",
+    "project_id": "ai-b2b-pilot",
+    "status": "active",
+    "timezone": "Asia/Shanghai"
+  },
+  "scheduler": {
+    "budget_warning_percent": 80,
+    "coverage_trial": {
+      "deprioritized_sources": [
+        "pr-newswire-releases-rss"
+      ],
+      "due_sla_percent": 90,
+      "due_sla_seconds": 3600,
+      "duration_hours": 72,
+      "hotspot_requests": 6,
+      "min_fresh_growth_percent": 10,
+      "min_publishers_per_day": 1,
+      "priority_requests": 24,
+      "priority_sources": [
+        "qbitai-ai-rss",
+        "ithome-tech-rss",
+        "sspai-consumer-rss",
+        "theverge-ai-rss",
+        "techcrunch-ai-rss",
+        "simon-willison-ai-atom",
+        "latent-space-ai-rss"
+      ],
+      "starts_at": "2026-12-15T07:59:22+00:00"
+    },
+    "failure_alert_count": 3,
+    "global_concurrency": 2,
+    "global_request_limit": 80,
+    "heartbeat_timeout_seconds": 180,
+    "lease_seconds": 120,
+    "max_backfill_days": 7,
+    "merge_seconds": 60,
+    "overlap_seconds": 86400,
+    "project_concurrency": 2,
+    "project_request_limit": 80,
+    "queue_age_seconds": 1800,
+    "queue_capacity": 1000,
+    "queue_clear_seconds": 300,
+    "queue_high_percent": 80,
+    "queue_low_percent": 50,
+    "recovery_seconds": 86400,
+    "reserved_requests": 6,
+    "retry_jitter_seconds": 10,
+    "scope_request_limit": 24
+  },
+  "schema_version": "1.1",
+  "settings": {
+    "lookback_days": 30,
+    "max_attempts": 3,
+    "max_feed_bytes": 1500000,
+    "max_items_per_source": 100,
+    "max_requests_per_day": 24,
+    "minimum_request_interval_seconds": 5,
+    "refresh_interval_seconds": 7200,
+    "retention_days": 30,
+    "retry_delays_seconds": [
+      60,
+      300
+    ],
+    "timeout_seconds": 30
+  },
+  "sources": [
+    {
+      "access_basis": "发布方直接提供的公开 RSS，限低频读取标题、摘要与原始链接用于本地内部线索观察",
+      "allowed_hosts": [
+        "openai.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "openai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "name": "OpenAI 官方新闻 RSS",
+      "poll_priority": 100,
+      "refresh_interval_seconds": 7200,
+      "source_id": "openai-official-rss",
+      "source_type": "official_vendor_news",
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "access_basis": "发布方直接提供的公开 RSS，限低频读取标题、摘要与原始链接用于本地内部线索观察",
+      "allowed_hosts": [
+        "blog.google"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "google",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "name": "Google Innovation & AI 官方 RSS",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 10800,
+      "source_id": "google-ai-official-rss",
+      "source_type": "official_vendor_news",
+      "url": "https://blog.google/innovation-and-ai/rss/"
+    },
+    {
+      "access_basis": "发布方公开提供的 AI 专题 RSS，低频读取标题、发布时间、摘要及原文链接用于内部选题。",
+      "allowed_hosts": [
+        "about.fb.com"
+      ],
+      "article_hosts": [
+        "about.fb.com"
+      ],
+      "config_version": "2026-12-17-meta-ai-rss-v1",
+      "enabled": true,
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "meta",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Meta 官方 AI 新闻 RSS",
+      "poll_priority": 90,
+      "refresh_interval_seconds": 21600,
+      "source_id": "meta-ai-official-rss",
+      "source_type": "official_vendor_news",
+      "url": "https://about.fb.com/news/tag/ai/feed/"
+    },
+    {
+      "access_basis": "中国新闻网官方 RSS 订阅目录 https://www.chinanews.com.cn/rss/ ，本地内部订阅标题、发布时间、源链及 Feed 摘要",
+      "allowed_hosts": [
+        "www.chinanews.com.cn"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "chinanews",
+        "region": "domestic",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "name": "中国新闻网 · 财经",
+      "platform_id": "chinanews",
+      "refresh_interval_seconds": 43200,
+      "source_id": "chinanews-finance-rss",
+      "url": "https://www.chinanews.com.cn/rss/finance.xml"
+    },
+    {
+      "access_basis": "MIT News 官方 AI 专题 RSS，发布方在订阅响应内提供正文和图片链接，限本地内部查阅",
+      "allowed_hosts": [
+        "news.mit.edu"
+      ],
+      "asset_hosts": [
+        "news.mit.edu"
+      ],
+      "body_extractor": "trafilatura",
+      "capture_body": true,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "body": [
+          "encoded"
+        ],
+        "media_urls": [
+          "media:content.@url"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "mit",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "body_and_media_links_internal_only; publication_and_media_reuse_require_review",
+      "name": "MIT News · Artificial Intelligence",
+      "platform_id": "mit-news",
+      "refresh_interval_seconds": 43200,
+      "source_id": "mit-news-ai-rss",
+      "url": "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml"
+    },
+    {
+      "access_basis": "Ars Technica 官方 Biz & IT 订阅 Feed，限本地内部订阅标题、发布时间、原始链接和 Feed 摘要",
+      "allowed_hosts": [
+        "feeds.arstechnica.com"
+      ],
+      "article_hosts": [
+        "arstechnica.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "ars-technica",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "name": "Ars Technica · Biz & IT",
+      "platform_id": "ars-technica",
+      "refresh_interval_seconds": 43200,
+      "source_id": "ars-technica-biz-it-rss",
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    },
+    {
+      "access_basis": "The Guardian 官方 Open Platform https://open-platform.theguardian.com/access/ ，待核对商业使用条款、开通许可及额度",
+      "allowed_hosts": [
+        "content.guardianapis.com"
+      ],
+      "article_hosts": [
+        "www.theguardian.com"
+      ],
+      "config_version": "2026-12-10-media-v1",
+      "credential": {
+        "file": "guardian-api-key",
+        "parameter": "api-key",
+        "type": "query"
+      },
+      "enabled": false,
+      "field_map": {
+        "body": [
+          "fields.bodyText"
+        ],
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "webPublicationDate"
+        ],
+        "summary": [
+          "fields.trailText"
+        ],
+        "title": [
+          "webTitle"
+        ],
+        "url": [
+          "webUrl"
+        ]
+      },
+      "format": "json",
+      "items_path": "response.results",
+      "license_status": "pending_authorization",
+      "name": "The Guardian · Technology Open Platform",
+      "platform_id": "the-guardian",
+      "refresh_interval_seconds": 21600,
+      "source_id": "guardian-technology-api",
+      "url": "https://content.guardianapis.com/search?section=technology&page-size=50&show-fields=trailText"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "openai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "YouTube · OpenAI 官方频道",
+      "platform_id": "youtube",
+      "refresh_interval_seconds": 86400,
+      "source_id": "youtube-openai-atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A"
+    },
+    {
+      "access_basis": "官方公开仓库的 Releases Atom，内部观察版本及更新",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "content"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "openai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "GitHub Releases · OpenAI Codex",
+      "platform_id": "github",
+      "refresh_interval_seconds": 43200,
+      "source_id": "github-openai-codex-releases",
+      "url": "https://github.com/openai/codex/releases.atom"
+    },
+    {
+      "access_basis": "作者发布的公开文章 RSS，内部读取源摘要",
+      "allowed_hosts": [
+        "www.oneusefulthing.org"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "ethan-mollick",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Substack · One Useful Thing",
+      "platform_id": "substack",
+      "refresh_interval_seconds": 86400,
+      "source_id": "substack-one-useful-thing",
+      "url": "https://www.oneusefulthing.org/feed"
+    },
+    {
+      "access_basis": "平台官方账号的公开 RSS，标题字段缺少时显示原帖片段",
+      "allowed_hosts": [
+        "bsky.app"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description"
+        ],
+        "title": [
+          "title",
+          "description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "bluesky",
+        "region": "international",
+        "role": "lead"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Bluesky · 官方账号",
+      "platform_id": "bluesky",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 28800,
+      "source_id": "bluesky-official-account-rss",
+      "url": "https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/rss"
+    },
+    {
+      "access_basis": "平台公开发布的新闻稿 RSS，发行方自述供内部观察",
+      "allowed_hosts": [
+        "www.prnewswire.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "source": [
+          "source",
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "pr-newswire",
+        "region": "international",
+        "role": "lead"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "PR Newswire · 新闻稿",
+      "platform_id": "pr-newswire",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 28800,
+      "source_id": "pr-newswire-releases-rss",
+      "url": "https://www.prnewswire.com/rss/news-releases-list.rss"
+    },
+    {
+      "access_basis": "欧盟委员会官方网站公开 RSS，内部读取政策与公开活动信息",
+      "allowed_hosts": [
+        "ec.europa.eu"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "eu-commission",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "欧盟委员会 · Press Corner",
+      "platform_id": "eu-press-corner",
+      "refresh_interval_seconds": 86400,
+      "source_id": "eu-press-corner-en-rss",
+      "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en"
+    },
+    {
+      "access_basis": "arXiv 官方学科 RSS，研究者初稿按预印本归因",
+      "allowed_hosts": [
+        "rss.arxiv.org"
+      ],
+      "article_hosts": [
+        "arxiv.org"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "source": [
+          "creator"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "arxiv",
+        "region": "international",
+        "role": "lead"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "arXiv · 人工智能预印本",
+      "platform_id": "arxiv",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 43200,
+      "source_id": "arxiv-ai-rss",
+      "url": "https://rss.arxiv.org/rss/cs.AI"
+    },
+    {
+      "access_basis": "平台公开 Atom，限本地内部观察新品标题、发布时间与源链",
+      "allowed_hosts": [
+        "www.producthunt.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "source": [
+          "author.name"
+        ],
+        "summary": []
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "product-hunt",
+        "region": "international",
+        "role": "lead"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Product Hunt · 公开新品",
+      "platform_id": "product-hunt",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 43200,
+      "source_id": "product-hunt-public-atom",
+      "url": "https://www.producthunt.com/feed"
+    },
+    {
+      "access_basis": "Hugging Face Hub 公共模型列表，限发布元数据；模型文件及许可另行核验",
+      "allowed_hosts": [
+        "huggingface.co"
+      ],
+      "article_url_prefix": "https://huggingface.co/",
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "modelId",
+          "id"
+        ],
+        "published_at": [
+          "createdAt"
+        ],
+        "title": [
+          "modelId",
+          "id"
+        ],
+        "url": [
+          "modelId",
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "qwen",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "items_path": "",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Hugging Face · Qwen 模型发布",
+      "platform_id": "hugging-face",
+      "refresh_interval_seconds": 86400,
+      "source_id": "hugging-face-qwen-public",
+      "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=20"
+    },
+    {
+      "access_basis": "SEC EDGAR 公共申报 API，采集 Apple 近期申报公开元数据",
+      "allowed_hosts": [
+        "data.sec.gov"
+      ],
+      "article_hosts": [
+        "www.sec.gov"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "accession"
+        ],
+        "published_at": [
+          "accepted"
+        ],
+        "source": [
+          "publisher"
+        ],
+        "summary": [
+          "description"
+        ],
+        "title": [
+          "title"
+        ],
+        "url": [
+          "url"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "sec",
+        "region": "international",
+        "role": "primary"
+      },
+      "items_path": "",
+      "json_shape": "edgar_submissions",
+      "license_status": "metadata_internal_only; document_reuse_requires_review",
+      "max_requests_per_day": 12,
+      "name": "SEC EDGAR · Apple 申报样例",
+      "platform_id": "sec-edgar",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 43200,
+      "source_id": "sec-edgar-submissions",
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "user_agent": "DeepSeekHarness-CrossIndustryContentCollector/1.1"
+    },
+    {
+      "access_basis": "X 官方 API，待获取开发者项目、读取额度及 Bearer 凭证",
+      "allowed_hosts": [
+        "api.x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "article_url_prefix": "https://x.com/i/web/status/",
+      "config_version": "2026-12-15-ai-public-v1",
+      "credential": {
+        "file": "x-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "summary": [
+          "note_tweet.text",
+          "text"
+        ],
+        "title": [
+          "note_tweet.text",
+          "text"
+        ],
+        "url": [
+          "id"
+        ]
+      },
+      "format": "json",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "openai",
+        "region": "international",
+        "role": "primary"
+      },
+      "items_path": "data",
+      "json_shape": "x_recent_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 12,
+      "name": "X · OpenAI 最近原帖",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 43200,
+      "source_id": "x-openai-recent-api",
+      "url": "https://api.x.com/2/tweets/search/recent?query=from%3AOpenAI%20-is%3Aretweet&tweet.fields=created_at%2Cnote_tweet&max_results=20"
+    },
+    {
+      "access_basis": "抖音开放平台 video.list，待应用开通与目标账号同意",
+      "allowed_hosts": [
+        "open.douyin.com"
+      ],
+      "article_hosts": [
+        "www.douyin.com",
+        "v.douyin.com"
+      ],
+      "config_version": "2026-12-10-platform-v2",
+      "credential": {
+        "file": "douyin-video-read-token",
+        "type": "douyin_access_token"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "item_id"
+        ],
+        "published_at": [
+          "create_time"
+        ],
+        "title": [
+          "title"
+        ],
+        "url": [
+          "share_url"
+        ]
+      },
+      "format": "json",
+      "items_path": "data.list",
+      "json_shape": "douyin_videos",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 8,
+      "name": "抖音 · 授权账号作品",
+      "platform_id": "douyin",
+      "published_epoch": "seconds",
+      "refresh_interval_seconds": 43200,
+      "source_id": "douyin-authorized-video-list",
+      "url": "https://open.douyin.com/video/list/?cursor=0&count=20"
+    },
+    {
+      "access_basis": "LinkedIn Community Management Posts API，待机构读取授权",
+      "allowed_hosts": [
+        "api.linkedin.com"
+      ],
+      "article_hosts": [
+        "www.linkedin.com"
+      ],
+      "config_version": "2026-12-10-platform-v2",
+      "credential": {
+        "file": "linkedin-org-read-token",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "id"
+        ],
+        "published_at": [
+          "publishedAt"
+        ],
+        "source": [
+          "author"
+        ],
+        "summary": [
+          "commentary",
+          "content.article.description"
+        ],
+        "title": [
+          "content.article.title",
+          "commentary"
+        ],
+        "url": [
+          "permalink"
+        ]
+      },
+      "format": "json",
+      "items_path": "elements",
+      "json_shape": "linkedin_org_posts",
+      "license_status": "pending_authorization",
+      "linkedin_version": "202610",
+      "max_requests_per_day": 8,
+      "name": "LinkedIn · 授权机构主页",
+      "platform_id": "linkedin",
+      "published_epoch": "milliseconds",
+      "refresh_interval_seconds": 43200,
+      "source_id": "linkedin-authorized-org-posts",
+      "url": "https://api.linkedin.com/rest/posts?q=author&count=20&sortBy=LAST_MODIFIED&viewContext=READER"
+    },
+    {
+      "access_basis": "快手开放平台 user_video_info 作品列表，待应用开通和账号授权",
+      "allowed_hosts": [
+        "open.kuaishou.com"
+      ],
+      "article_hosts": [
+        "www.kuaishou.com"
+      ],
+      "article_url_prefix": "https://www.kuaishou.com/short-video/",
+      "config_version": "2026-12-10-user-removed-v1",
+      "credential": {
+        "file": "kuaishou-video-read-token",
+        "parameter": "access_token",
+        "type": "query"
+      },
+      "disabled_reason": "用户已明确移除快手，不再采集",
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "photo_id"
+        ],
+        "published_at": [
+          "create_time"
+        ],
+        "summary": [
+          "caption"
+        ],
+        "title": [
+          "caption",
+          "photo_id"
+        ],
+        "url": [
+          "photo_id"
+        ]
+      },
+      "format": "json",
+      "items_path": "video_list",
+      "json_shape": "kuaishou_videos",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 8,
+      "name": "快手 · 授权账号作品",
+      "platform_id": "kuaishou",
+      "poll_enabled": false,
+      "published_epoch": "milliseconds",
+      "refresh_interval_seconds": 43200,
+      "source_id": "kuaishou-authorized-video-list",
+      "url": "https://open.kuaishou.com/openapi/photo/list?count=20"
+    },
+    {
+      "access_basis": "微信公众平台已发布列表接口，适用于该令牌所属的授权公众号",
+      "allowed_hosts": [
+        "api.weixin.qq.com"
+      ],
+      "article_hosts": [
+        "mp.weixin.qq.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-10-platform-v3",
+      "credential": {
+        "file": "wechat-official-read-token",
+        "parameter": "access_token",
+        "type": "query"
+      },
+      "enabled": false,
+      "field_map": {
+        "body": [
+          "content"
+        ],
+        "media_urls": [
+          "thumb_url"
+        ],
+        "source": [
+          "author"
+        ],
+        "summary": [
+          "digest"
+        ],
+        "title": [
+          "title"
+        ],
+        "url": [
+          "url"
+        ]
+      },
+      "format": "json",
+      "items_path": "item",
+      "json_shape": "wechat_publications",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 8,
+      "name": "微信公众号 · 授权账号已发布文章",
+      "platform_id": "wechat-official",
+      "refresh_interval_seconds": 43200,
+      "source_id": "wechat-official-authorized-publications",
+      "url": "https://api.weixin.qq.com/cgi-bin/freepublish/batchget"
+    },
+    {
+      "access_basis": "B 站开放平台 ARC_BASE 已发布稿件列表，需要应用及创作者授权",
+      "allowed_hosts": [
+        "member.bilibili.com"
+      ],
+      "article_hosts": [
+        "www.bilibili.com"
+      ],
+      "config_version": "2026-12-10-platform-v3",
+      "credential": {
+        "file": "bilibili-archive-read.json",
+        "type": "bilibili_signed"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "resource_id"
+        ],
+        "published_at": [
+          "ptime"
+        ],
+        "summary": [
+          "desc"
+        ],
+        "title": [
+          "title"
+        ],
+        "url": [
+          "video_info.share_url"
+        ]
+      },
+      "format": "json",
+      "items_path": "data.list",
+      "json_shape": "bilibili_archives",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 8,
+      "name": "哔哩哔哩 · 授权创作者公开原创稿件",
+      "platform_id": "bilibili",
+      "published_epoch": "seconds",
+      "refresh_interval_seconds": 43200,
+      "source_id": "bilibili-authorized-public-videos",
+      "url": "https://member.bilibili.com/arcopen/fn/archive/viewlist?pn=1&ps=20&status=pubed"
+    },
+    {
+      "access_basis": "微博开放平台当前获授权 UID 的原创时间线，每轮最多 5 条",
+      "allowed_hosts": [
+        "api.weibo.com"
+      ],
+      "article_hosts": [
+        "weibo.com"
+      ],
+      "config_version": "2026-12-10-platform-v3",
+      "credential": {
+        "file": "weibo-timeline-read-token",
+        "parameter": "access_token",
+        "type": "query"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "post_id"
+        ],
+        "published_at": [
+          "created_at"
+        ],
+        "source": [
+          "user.screen_name"
+        ],
+        "summary": [
+          "text"
+        ],
+        "title": [
+          "text"
+        ],
+        "url": [
+          "permalink"
+        ]
+      },
+      "format": "json",
+      "items_path": "statuses",
+      "json_shape": "weibo_timeline",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 8,
+      "name": "微博 · 授权账号原创时间线",
+      "platform_id": "weibo",
+      "refresh_interval_seconds": 43200,
+      "source_id": "weibo-authorized-user-timeline",
+      "url": "https://api.weibo.com/2/statuses/user_timeline.json?feature=1&count=5"
+    },
+    {
+      "access_basis": "知乎开放平台关键词搜索，内部读取官方返回的公开问题、回答与文章摘要",
+      "allowed_hosts": [
+        "developer.zhihu.com"
+      ],
+      "article_hosts": [
+        "www.zhihu.com",
+        "zhuanlan.zhihu.com",
+        "zhihu.com"
+      ],
+      "config_version": "2026-12-10-platform-v3",
+      "credential": {
+        "file": "zhihu-search-access-secret",
+        "type": "bearer"
+      },
+      "enabled": false,
+      "field_map": {
+        "id": [
+          "qualified_id"
+        ],
+        "source": [
+          "AuthorName"
+        ],
+        "summary": [
+          "ContentText"
+        ],
+        "title": [
+          "Title"
+        ],
+        "url": [
+          "Url"
+        ]
+      },
+      "format": "json",
+      "items_path": "Data.Items",
+      "json_shape": "zhihu_search",
+      "license_status": "pending_authorization",
+      "max_requests_per_day": 8,
+      "name": "知乎 · 授权 AI 主题搜索",
+      "platform_id": "zhihu",
+      "refresh_interval_seconds": 43200,
+      "source_id": "zhihu-authorized-ai-search",
+      "url": "https://developer.zhihu.com/api/v1/content/zhihu_search?Query=AI&Count=10&SortBy=CreateTime%3Adesc"
+    },
+    {
+      "access_basis": "待确认来源提供的内容交付授权及使用范围",
+      "allowed_hosts": [
+        "www.xiaohongshu.com"
+      ],
+      "article_hosts": [
+        "www.xiaohongshu.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-10-platform-v4",
+      "enabled": false,
+      "field_map": {
+        "body": [
+          "body"
+        ],
+        "id": [
+          "id"
+        ],
+        "media_urls": [
+          "media_urls"
+        ],
+        "published_at": [
+          "published_at"
+        ],
+        "source": [
+          "source"
+        ],
+        "summary": [
+          "summary"
+        ],
+        "title": [
+          "title"
+        ],
+        "url": [
+          "url"
+        ]
+      },
+      "format": "json",
+      "items_path": "items",
+      "json_shape": "authorized_delivery",
+      "license_status": "pending_authorization",
+      "name": "小红书 · 授权交付",
+      "platform_id": "xiaohongshu",
+      "poll_enabled": false,
+      "source_id": "xiaohongshu-authorized-delivery",
+      "trusted_local_push": true,
+      "url": "https://www.xiaohongshu.com/"
+    },
+    {
+      "access_basis": "待确认来源提供的内容交付授权及使用范围",
+      "allowed_hosts": [
+        "weixin.qq.com"
+      ],
+      "article_hosts": [
+        "weixin.qq.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-10-platform-v4",
+      "enabled": false,
+      "field_map": {
+        "body": [
+          "body"
+        ],
+        "id": [
+          "id"
+        ],
+        "media_urls": [
+          "media_urls"
+        ],
+        "published_at": [
+          "published_at"
+        ],
+        "source": [
+          "source"
+        ],
+        "summary": [
+          "summary"
+        ],
+        "title": [
+          "title"
+        ],
+        "url": [
+          "url"
+        ]
+      },
+      "format": "json",
+      "items_path": "items",
+      "json_shape": "authorized_delivery",
+      "license_status": "pending_authorization",
+      "name": "微信视频号 · 授权交付",
+      "platform_id": "wechat-channels",
+      "poll_enabled": false,
+      "source_id": "wechat-channels-authorized-delivery",
+      "trusted_local_push": true,
+      "url": "https://weixin.qq.com/"
+    },
+    {
+      "access_basis": "待确认来源提供的内容交付授权及使用范围",
+      "allowed_hosts": [
+        "www.toutiao.com"
+      ],
+      "article_hosts": [
+        "www.toutiao.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-10-platform-v4",
+      "enabled": false,
+      "field_map": {
+        "body": [
+          "body"
+        ],
+        "id": [
+          "id"
+        ],
+        "media_urls": [
+          "media_urls"
+        ],
+        "published_at": [
+          "published_at"
+        ],
+        "source": [
+          "source"
+        ],
+        "summary": [
+          "summary"
+        ],
+        "title": [
+          "title"
+        ],
+        "url": [
+          "url"
+        ]
+      },
+      "format": "json",
+      "items_path": "items",
+      "json_shape": "authorized_delivery",
+      "license_status": "pending_authorization",
+      "name": "今日头条 · 授权交付",
+      "platform_id": "toutiao",
+      "poll_enabled": false,
+      "source_id": "toutiao-authorized-delivery",
+      "trusted_local_push": true,
+      "url": "https://www.toutiao.com/"
+    },
+    {
+      "access_basis": "新华社四川分社公开作品目录中的标题、发布方、日期及原文引用，供内部检索",
+      "allowed_hosts": [
+        "sc.news.cn"
+      ],
+      "article_hosts": [
+        "www.xiaohongshu.com"
+      ],
+      "catalogue_publisher": "新华社小红书",
+      "config_version": "2026-12-10-xinhua-catalogue-v1",
+      "enabled": true,
+      "format": "publisher_catalogue",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_requests_per_day": 2,
+      "name": "小红书 · 新华社四川公开目录",
+      "platform_id": "xiaohongshu",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 604800,
+      "source_id": "xiaohongshu-xinhua-catalogue",
+      "url": "https://sc.news.cn/topic/gssc/gssc86.htm"
+    },
+    {
+      "access_basis": "新华社四川分社公开作品目录中的标题、发布方、日期及原文引用，供内部检索",
+      "allowed_hosts": [
+        "sc.news.cn"
+      ],
+      "article_hosts": [
+        "weixin.qq.com"
+      ],
+      "catalogue_publisher": "新华社",
+      "config_version": "2026-12-10-xinhua-catalogue-v1",
+      "enabled": true,
+      "format": "publisher_catalogue",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_requests_per_day": 2,
+      "name": "微信视频号 · 新华社四川公开目录",
+      "platform_id": "wechat-channels",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 604800,
+      "source_id": "wechat-channels-xinhua-catalogue",
+      "url": "https://sc.news.cn/topic/gssc/gssc83.htm"
+    },
+    {
+      "access_basis": "新华社四川分社公开作品目录中的标题、发布方、日期及原文引用，供内部检索",
+      "allowed_hosts": [
+        "sc.news.cn"
+      ],
+      "article_hosts": [
+        "mp.weixin.qq.com"
+      ],
+      "catalogue_publisher": "新华社研究院",
+      "config_version": "2026-12-10-xinhua-catalogue-v1",
+      "enabled": true,
+      "format": "publisher_catalogue",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_requests_per_day": 2,
+      "name": "微信公众号 · 新华社四川公开目录",
+      "platform_id": "wechat-official",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 604800,
+      "source_id": "wechat-official-xinhua-catalogue",
+      "url": "https://sc.news.cn/topic/gssc/gssc85.htm"
+    },
+    {
+      "access_basis": "发布方公开索引中的题名、署名和平台原文引用，供内部检索",
+      "allowed_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "format": "publisher_links",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "openbmb",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "license_status": "public_reference_metadata_internal_only",
+      "markdown_index": {
+        "account": "OpenBMB",
+        "heading": "## 🎉 News",
+        "layout": "dated_news",
+        "limit": 5,
+        "publisher": "OpenBMB / ChatDev"
+      },
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "X · OpenBMB ChatDev 项目公告索引",
+      "platform_id": "x",
+      "refresh_interval_seconds": 259200,
+      "source_id": "x-openbmb-publisher-index",
+      "url": "https://raw.githubusercontent.com/OpenBMB/ChatDev/main/README.md"
+    },
+    {
+      "access_basis": "发布方公开索引中的题名、署名和平台原文引用，供内部检索",
+      "allowed_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "article_hosts": [
+        "www.bilibili.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "format": "publisher_links",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "mu-li",
+        "region": "domestic",
+        "role": "specialist"
+      },
+      "license_status": "public_reference_metadata_internal_only",
+      "markdown_index": {
+        "heading": "## 录制完成的论文",
+        "layout": "recorded_videos",
+        "limit": 5,
+        "publisher": "mli / 深度学习论文精读"
+      },
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "B 站 · mli 深度学习论文精读作品索引",
+      "platform_id": "bilibili",
+      "refresh_interval_seconds": 259200,
+      "source_id": "bilibili-mli-publisher-index",
+      "url": "https://raw.githubusercontent.com/mli/paper-reading/main/README.md"
+    },
+    {
+      "access_basis": "发布方公开索引中的题名、署名和平台原文引用，供内部检索",
+      "allowed_hosts": [
+        "sc.news.cn"
+      ],
+      "article_hosts": [
+        "weibo.com"
+      ],
+      "catalogue_publisher": "新华社",
+      "config_version": "2026-12-10-publisher-index-v1",
+      "enabled": true,
+      "format": "publisher_catalogue",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "微博 · 新华社四川公开目录",
+      "platform_id": "weibo",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 604800,
+      "source_id": "weibo-xinhua-catalogue",
+      "url": "https://sc.news.cn/topic/gssc/gssc77.htm"
+    },
+    {
+      "access_basis": "发布方公开说明中的题名、署名和平台原文引用，供内部检索",
+      "allowed_hosts": [
+        "msys.cdu.edu.cn"
+      ],
+      "article_hosts": [
+        "www.douyin.com"
+      ],
+      "config_version": "2026-12-10-publisher-evidence-v2",
+      "enabled": true,
+      "format": "publisher_links",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "抖音 · 成都大学中国-东盟艺术学院公开发布说明",
+      "platform_id": "douyin",
+      "reference_items": [
+        {
+          "source": "成都大学中国-东盟艺术学院 / 钟远波创作团队",
+          "title": "《中药传说之冬虫夏草》预告片",
+          "url": "https://www.douyin.com/video/7549125105775889698"
+        }
+      ],
+      "refresh_interval_seconds": 604800,
+      "source_id": "douyin-cdu-publisher-index",
+      "url": "https://msys.cdu.edu.cn/info/1045/20026.htm"
+    },
+    {
+      "access_basis": "发布方公开说明中的题名、署名和平台原文引用，供内部检索",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "article_hosts": [
+        "www.kuaishou.com"
+      ],
+      "config_version": "2026-12-10-user-removed-v1",
+      "disabled_reason": "用户已明确移除快手，不再采集",
+      "enabled": false,
+      "format": "publisher_links",
+      "github_issue_author": "goofegg",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "快手 · goofegg 创作分发记录",
+      "platform_id": "kuaishou",
+      "poll_enabled": false,
+      "reference_items": [
+        {
+          "source": "goofegg 创作 / 丑怪协助分发",
+          "title": "《混蛋娶媳妇》",
+          "url": "https://www.kuaishou.com/short-video/3xzgftrr5zvdp7q"
+        }
+      ],
+      "refresh_interval_seconds": 604800,
+      "source_id": "kuaishou-goofegg-publisher-index",
+      "url": "https://github.com/goofegg/goofegg.github.io/issues/687"
+    },
+    {
+      "access_basis": "发布方公开说明中的题名、署名和平台原文引用，供内部检索",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "article_hosts": [
+        "www.toutiao.com"
+      ],
+      "config_version": "2026-12-10-publisher-evidence-v2",
+      "enabled": true,
+      "format": "publisher_links",
+      "github_issue_author": "leehom",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "今日头条 · RocketMQ Connect 作者分享",
+      "platform_id": "toutiao",
+      "reference_items": [
+        {
+          "source": "leehom",
+          "title": "RocketMQ Connect / EventBridge 原理源码分析（链接 1）",
+          "url": "https://www.toutiao.com/article/7234137074591875640"
+        },
+        {
+          "source": "leehom",
+          "title": "RocketMQ Connect / EventBridge 原理源码分析（链接 2）",
+          "url": "https://www.toutiao.com/article/7235534656165347875"
+        }
+      ],
+      "refresh_interval_seconds": 604800,
+      "source_id": "toutiao-rocketmq-publisher-index",
+      "url": "https://github.com/apache/rocketmq-connect/issues/511"
+    },
+    {
+      "access_basis": "发布方公开说明中的题名、署名和平台原文引用，供内部检索",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "article_hosts": [
+        "www.linkedin.com"
+      ],
+      "config_version": "2026-12-10-publisher-evidence-v2",
+      "enabled": true,
+      "format": "publisher_links",
+      "github_issue_author": "nalininsbs",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "LinkedIn · WordPress 摄影目录活动记录",
+      "platform_id": "linkedin",
+      "reference_items": [
+        {
+          "source": "WordPress",
+          "title": "WordPress Photo Directory 达到 3,000 张照片",
+          "url": "https://www.linkedin.com/posts/wordpress_wordpress-wpphotos-activity-6945096263604314112-ntsv"
+        }
+      ],
+      "refresh_interval_seconds": 604800,
+      "source_id": "linkedin-wordpress-publisher-index",
+      "url": "https://github.com/WordPress/marketing/issues/80"
+    },
+    {
+      "access_basis": "发布方公开说明中的题名、署名和平台原文引用，供内部检索",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "article_hosts": [
+        "zhuanlan.zhihu.com"
+      ],
+      "config_version": "2026-12-10-publisher-evidence-v2",
+      "enabled": true,
+      "format": "publisher_links",
+      "github_issue_author": "zhitongblog",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "知乎 · Unterm 作者分享 37",
+      "platform_id": "zhihu",
+      "reference_items": [
+        {
+          "source": "zhitongblog / Unterm",
+          "title": "我给 AI Agent 写了一个终端：让 Claude Code 能操控终端，还能同时指挥多个 Agent",
+          "url": "https://zhuanlan.zhihu.com/p/2089435870394839550"
+        }
+      ],
+      "refresh_interval_seconds": 604800,
+      "source_id": "zhihu-unterm-publisher-index-37",
+      "url": "https://github.com/zhitongblog/unterm/issues/37"
+    },
+    {
+      "access_basis": "发布方公开说明中的题名、署名和平台原文引用，供内部检索",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "article_hosts": [
+        "zhuanlan.zhihu.com"
+      ],
+      "config_version": "2026-12-10-publisher-evidence-v2",
+      "enabled": true,
+      "format": "publisher_links",
+      "github_issue_author": "zhitongblog",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "知乎 · Unterm 作者分享 41",
+      "platform_id": "zhihu",
+      "reference_items": [
+        {
+          "source": "zhitongblog / Unterm",
+          "title": "我给 AI Agent 做开源终端的第 60 天：彻底解决 Windows 掉字、TUI 撕裂与界面卡死",
+          "url": "https://zhuanlan.zhihu.com/p/2096149861179581388"
+        }
+      ],
+      "refresh_interval_seconds": 604800,
+      "source_id": "zhihu-unterm-publisher-index-41",
+      "url": "https://github.com/zhitongblog/unterm/issues/41"
+    },
+    {
+      "access_basis": "专栏发布方公开文章目录，供内部检索",
+      "allowed_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "article_hosts": [
+        "zhuanlan.zhihu.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "format": "publisher_links",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "archaiharness",
+        "region": "domestic",
+        "role": "specialist"
+      },
+      "license_status": "public_reference_metadata_internal_only",
+      "markdown_index": {
+        "heading": "## 文章目录",
+        "layout": "publication_list",
+        "limit": 5,
+        "publisher": "ArchAIHarness / 看懂 AI 与智能体"
+      },
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "知乎 · ArchAIHarness《看懂 AI 与智能体》文章目录",
+      "platform_id": "zhihu",
+      "refresh_interval_seconds": 172800,
+      "source_id": "zhihu-archaiharness-publisher-index",
+      "url": "https://raw.githubusercontent.com/ArchAIHarness/zhuanlan-ai-and-agents/main/README.md"
+    },
+    {
+      "access_basis": "新华网四川公开期次索引和作品目录，供内部检索",
+      "allowed_hosts": [
+        "sc.news.cn"
+      ],
+      "catalogue_limit": 5,
+      "catalogue_targets": [
+        "xiaohongshu-xinhua-catalogue",
+        "wechat-channels-xinhua-catalogue",
+        "wechat-official-xinhua-catalogue",
+        "weibo-xinhua-catalogue"
+      ],
+      "config_version": "2026-12-10-xinhua-index-v1",
+      "enabled": true,
+      "format": "xinhua_index",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_requests_per_day": 8,
+      "name": "新华网四川公开期次索引",
+      "refresh_interval_seconds": 86400,
+      "source_id": "xinhua-sichuan-edition-index",
+      "url": "https://sc.news.cn/topic/gssc/scyw.htm"
+    },
+    {
+      "access_basis": "作者 GreenPulse Talent 公开期刊目录中的题名、署名、日期及 LinkedIn 原文链接，供内部检索",
+      "ai_era_limit": 5,
+      "allowed_hosts": [
+        "www.greenpulse-talent.com"
+      ],
+      "article_hosts": [
+        "www.linkedin.com"
+      ],
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "format": "publisher_links",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "ai-era",
+        "region": "international",
+        "role": "lead"
+      },
+      "language": "en",
+      "license_status": "public_reference_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "LinkedIn · AI Era 作者期刊目录",
+      "platform_id": "linkedin",
+      "refresh_interval_seconds": 259200,
+      "source_id": "linkedin-ai-era-publisher-index",
+      "url": "https://www.greenpulse-talent.com/read-ai-era"
+    },
+    {
+      "access_basis": "正常浏览器读取公开首页可见要闻题名和原文链接，供本地内部线索检索；正文和素材复用另核验许可",
+      "allowed_hosts": [
+        "www.toutiao.com"
+      ],
+      "article_hosts": [
+        "www.toutiao.com"
+      ],
+      "config_version": "2026-12-10-browser-headlines-v1",
+      "enabled": true,
+      "format": "browser_headlines",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "toutiao",
+        "region": "domestic",
+        "role": "lead"
+      },
+      "license_status": "public_headline_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "今日头条公开要闻目录",
+      "platform_id": "toutiao",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "ego-browser-public-collector",
+      "source_id": "toutiao-public-browser-headlines",
+      "url": "https://www.toutiao.com/"
+    },
+    {
+      "access_basis": "正常浏览器读取指定账号公开作品列表的作者署名、说明和作品链接，供本地内部资讯检索；外发引用及素材使用另核验许可",
+      "allowed_hosts": [
+        "www.douyin.com"
+      ],
+      "article_hosts": [
+        "www.douyin.com"
+      ],
+      "browser_limit": 5,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "format": "browser_profile",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "dashu-ai",
+        "region": "domestic",
+        "role": "lead"
+      },
+      "license_status": "public_description_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "抖音 · 大树AI创业圈公开作品",
+      "platform_id": "douyin",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "ego-browser-public-collector",
+      "source_id": "douyin-dashu-public-profile",
+      "url": "https://www.douyin.com/user/MS4wLjABAAAArGoHUSHb2RNaAOEb0lFxzm62Sr3EWdTpjC_BAMhHcAw"
+    },
+    {
+      "access_basis": "正常浏览器读取指定作者公开投稿页的题名、署名、页面明确提供的完整日期和作品链接，供本地内部线索检索；素材使用另核验许可",
+      "allowed_hosts": [
+        "space.bilibili.com"
+      ],
+      "article_hosts": [
+        "www.bilibili.com"
+      ],
+      "browser_limit": 5,
+      "config_version": "2026-12-10-bilibili-profile-v2",
+      "enabled": true,
+      "format": "browser_profile",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "mu-li",
+        "region": "domestic",
+        "role": "specialist"
+      },
+      "license_status": "public_title_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "B站 · 跟李沐学AI公开投稿",
+      "platform_id": "bilibili",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "ego-browser-public-collector",
+      "source_id": "bilibili-mli-public-uploads",
+      "url": "https://space.bilibili.com/1567748478/upload/video"
+    },
+    {
+      "access_basis": "正常浏览器读取公开作品页面实际显示的题名、署名、原文文本和可见时间，仅用于本地内部检索分析；转载和素材使用另核验许可",
+      "allowed_hosts": [
+        "mp.weixin.qq.com"
+      ],
+      "article_hosts": [
+        "mp.weixin.qq.com"
+      ],
+      "capture_body": true,
+      "config_version": "2026-12-10-public-article-v1",
+      "enabled": true,
+      "format": "browser_article",
+      "license_status": "public_visible_text_internal_analysis_only",
+      "max_items_per_run": 1,
+      "max_requests_per_day": 2,
+      "name": "公众号 · 新华社研究院公开原文",
+      "platform_id": "wechat-official",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "ego-browser-public-collector",
+      "source_id": "wechat-xinhua-research-public-article",
+      "url": "https://mp.weixin.qq.com/s/AlMhjHl2hCr_ir5Jnmi86Q"
+    },
+    {
+      "access_basis": "正常浏览器读取公开作品页面实际显示的题名、署名、原文文本和可见时间，仅用于本地内部检索分析；转载和素材使用另核验许可",
+      "allowed_hosts": [
+        "zhuanlan.zhihu.com"
+      ],
+      "article_hosts": [
+        "zhuanlan.zhihu.com"
+      ],
+      "capture_body": true,
+      "config_version": "2026-12-10-public-article-v2",
+      "enabled": true,
+      "format": "browser_article",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "archaiharness",
+        "region": "domestic",
+        "role": "specialist"
+      },
+      "license_status": "public_visible_text_internal_analysis_only",
+      "max_items_per_run": 1,
+      "max_requests_per_day": 2,
+      "name": "知乎 · ArchAIHarness 公开原文",
+      "platform_id": "zhihu",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "ego-browser-public-collector",
+      "source_id": "zhihu-archai-public-article",
+      "url": "https://zhuanlan.zhihu.com/p/2050966572882306331"
+    },
+    {
+      "access_basis": "正常浏览器读取公开作品页面实际显示的题名、署名、原文文本和可见时间，仅用于本地内部检索分析；转载和素材使用另核验许可",
+      "allowed_hosts": [
+        "www.linkedin.com"
+      ],
+      "article_hosts": [
+        "www.linkedin.com"
+      ],
+      "capture_body": true,
+      "config_version": "2026-12-10-public-article-v4",
+      "enabled": true,
+      "format": "browser_article",
+      "license_status": "public_visible_text_internal_analysis_only",
+      "max_items_per_run": 1,
+      "max_requests_per_day": 4,
+      "name": "LinkedIn · AI ERA 公开原文",
+      "platform_id": "linkedin",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "ego-browser-public-collector",
+      "source_id": "linkedin-ai-era-public-article",
+      "url": "https://www.linkedin.com/pulse/data-centers-why-neighbors-right-alyssa-christensen-usxae"
+    },
+    {
+      "access_basis": "正常浏览器读取公开作品页面实际显示的题名、署名、原文文本和可见时间，仅用于本地内部检索分析；转载和素材使用另核验许可",
+      "allowed_hosts": [
+        "weibo.com"
+      ],
+      "article_hosts": [
+        "weibo.com"
+      ],
+      "capture_body": true,
+      "config_version": "2026-12-10-public-article-v2",
+      "enabled": true,
+      "format": "browser_article",
+      "license_status": "public_visible_text_internal_analysis_only",
+      "max_items_per_run": 1,
+      "max_requests_per_day": 2,
+      "name": "微博 · 新华社公开博文",
+      "platform_id": "weibo",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "ego-browser-public-collector",
+      "source_id": "weibo-xinhua-public-post",
+      "url": "https://weibo.com/1699432410/5348896914017236"
+    },
+    {
+      "access_basis": "正常浏览器读取公开作品页面实际显示的题名、署名、原文文本和可见时间，仅用于本地内部检索分析；转载和素材使用另核验许可",
+      "allowed_hosts": [
+        "x.com"
+      ],
+      "article_hosts": [
+        "x.com"
+      ],
+      "capture_body": true,
+      "config_version": "2026-12-10-public-article-v1",
+      "enabled": true,
+      "format": "browser_article",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "openbmb",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "license_status": "public_visible_text_internal_analysis_only",
+      "max_items_per_run": 1,
+      "max_requests_per_day": 2,
+      "name": "X · OpenBMB 公开帖子",
+      "platform_id": "x",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "ego-browser-public-collector",
+      "source_id": "x-openbmb-public-post",
+      "url": "https://x.com/OpenBMB/status/2008916790399701335"
+    },
+    {
+      "access_basis": "正常浏览器读取公开分享页实际显示的作者说明、署名和日期，供本地内部检索分析；素材使用另核验许可",
+      "allowed_hosts": [
+        "weixin.qq.com",
+        "channels.weixin.qq.com"
+      ],
+      "article_hosts": [
+        "weixin.qq.com"
+      ],
+      "capture_body": true,
+      "config_version": "2026-12-10-public-share-v2",
+      "enabled": true,
+      "format": "browser_article",
+      "license_status": "public_caption_metadata_internal_only",
+      "max_items_per_run": 1,
+      "max_requests_per_day": 2,
+      "name": "视频号 · 新华社公开分享页",
+      "platform_id": "wechat-channels",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "ego-browser-public-collector",
+      "source_id": "wechat-channels-xinhua-public-share",
+      "url": "https://weixin.qq.com/sph/AD7VoehDi8"
+    },
+    {
+      "access_basis": "用户已在本机完成浏览器连接和登录，通过已安装工具读取正常搜索页面已呈现的笔记题名、作者和公开笔记标识，供内部线索检索；素材使用另核验许可",
+      "allowed_hosts": [
+        "www.xiaohongshu.com"
+      ],
+      "article_hosts": [
+        "www.xiaohongshu.com"
+      ],
+      "config_version": "2026-12-10-public-search-v1",
+      "enabled": true,
+      "format": "xhs_search",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "xiaohongshu",
+        "region": "domestic",
+        "role": "lead"
+      },
+      "license_status": "public_title_metadata_internal_only",
+      "max_items_per_run": 5,
+      "max_requests_per_day": 2,
+      "name": "小红书 · AI智能体公开笔记搜索",
+      "platform_id": "xiaohongshu",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "xhs-bridge-public-collector",
+      "search_keyword": "AI 智能体",
+      "search_limit": 5,
+      "search_sort": "最新",
+      "source_id": "xiaohongshu-ai-agent-public-search",
+      "url": "https://www.xiaohongshu.com/search_result?keyword=AI+%E6%99%BA%E8%83%BD%E4%BD%93"
+    },
+    {
+      "access_basis": "MIT News 公开新闻原文，仅按指令获取已配置的单页供内部检索分析；转载与素材使用另核许可",
+      "allowed_hosts": [
+        "news.mit.edu"
+      ],
+      "article_hosts": [
+        "news.mit.edu"
+      ],
+      "capture_body": true,
+      "config_version": "2026-12-10-oss-v1",
+      "enabled": true,
+      "format": "html_article",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "mit",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "public_visible_text_internal_analysis_only",
+      "max_items_per_run": 1,
+      "max_requests_per_day": 2,
+      "name": "MIT News · 指定新闻正文",
+      "platform_id": "mit-news",
+      "poll_enabled": false,
+      "refresh_interval_seconds": 86400,
+      "source_id": "mit-news-ai-public-article",
+      "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.qbitai.com"
+      ],
+      "article_hosts": [
+        "www.qbitai.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "qbitai",
+        "region": "domestic",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "量子位",
+      "poll_priority": 30,
+      "refresh_interval_seconds": 21600,
+      "source_id": "qbitai-ai-rss",
+      "url": "https://www.qbitai.com/feed"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.ithome.com"
+      ],
+      "article_hosts": [
+        "www.ithome.com",
+        "ithome.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "ithome",
+        "region": "domestic",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "IT之家",
+      "poll_priority": 30,
+      "refresh_interval_seconds": 21600,
+      "source_id": "ithome-tech-rss",
+      "url": "https://www.ithome.com/rss/"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "sspai.com"
+      ],
+      "article_hosts": [
+        "sspai.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v2",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "sspai",
+        "region": "domestic",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "少数派",
+      "poll_priority": 55,
+      "refresh_interval_seconds": 28800,
+      "source_id": "sspai-consumer-rss",
+      "url": "https://sspai.com/feed"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.tmtpost.com"
+      ],
+      "article_hosts": [
+        "www.tmtpost.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "tmtpost",
+        "region": "domestic",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "钛媒体",
+      "poll_priority": 20,
+      "refresh_interval_seconds": 43200,
+      "source_id": "tmtpost-business-rss",
+      "url": "https://www.tmtpost.com/rss"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.infoq.cn"
+      ],
+      "article_hosts": [
+        "www.infoq.cn"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "infoq-cn",
+        "region": "domestic",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "InfoQ 中文站",
+      "poll_priority": 20,
+      "refresh_interval_seconds": 43200,
+      "source_id": "infoq-cn-tech-rss",
+      "url": "https://www.infoq.cn/feed"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.theverge.com"
+      ],
+      "article_hosts": [
+        "www.theverge.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "the-verge",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "The Verge · AI",
+      "poll_priority": 30,
+      "refresh_interval_seconds": 21600,
+      "source_id": "theverge-ai-rss",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "techcrunch.com"
+      ],
+      "article_hosts": [
+        "techcrunch.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "techcrunch",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "TechCrunch · AI",
+      "poll_priority": 30,
+      "refresh_interval_seconds": 28800,
+      "source_id": "techcrunch-ai-rss",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.wired.com"
+      ],
+      "article_hosts": [
+        "www.wired.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "wired",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "WIRED · AI",
+      "poll_priority": 20,
+      "refresh_interval_seconds": 43200,
+      "source_id": "wired-ai-rss",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "feeds.bbci.co.uk"
+      ],
+      "article_hosts": [
+        "feeds.bbci.co.uk",
+        "www.bbc.com",
+        "www.bbc.co.uk"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "bbc",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "BBC News · Technology",
+      "poll_priority": 20,
+      "refresh_interval_seconds": 43200,
+      "source_id": "bbc-tech-rss",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.technologyreview.com"
+      ],
+      "article_hosts": [
+        "www.technologyreview.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "mit-technology-review",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "MIT Technology Review · AI",
+      "poll_priority": 20,
+      "refresh_interval_seconds": 43200,
+      "source_id": "mit-tech-review-ai-rss",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "simonwillison.net"
+      ],
+      "article_hosts": [
+        "simonwillison.net"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "simon-willison",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Simon Willison · AI",
+      "poll_priority": 60,
+      "refresh_interval_seconds": 28800,
+      "source_id": "simon-willison-ai-atom",
+      "url": "https://simonwillison.net/tags/ai.atom"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "latent.space"
+      ],
+      "article_hosts": [
+        "latent.space",
+        "www.latent.space"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "latent-space",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Latent Space · AI",
+      "poll_priority": 50,
+      "refresh_interval_seconds": 43200,
+      "source_id": "latent-space-ai-rss",
+      "url": "https://latent.space/feed"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.interconnects.ai"
+      ],
+      "article_hosts": [
+        "www.interconnects.ai"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "nathan-lambert",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Nathan Lambert · Interconnects",
+      "poll_priority": 20,
+      "refresh_interval_seconds": 86400,
+      "source_id": "interconnects-ai-rss",
+      "url": "https://www.interconnects.ai/feed"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "blogs.nvidia.com"
+      ],
+      "article_hosts": [
+        "blogs.nvidia.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "nvidia",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "NVIDIA 官方博客",
+      "poll_priority": 90,
+      "refresh_interval_seconds": 21600,
+      "source_id": "nvidia-blog-rss",
+      "url": "https://blogs.nvidia.com/feed/"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.nist.gov"
+      ],
+      "article_hosts": [
+        "www.nist.gov"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "nist",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "美国 NIST · 官方新闻",
+      "poll_priority": 10,
+      "refresh_interval_seconds": 86400,
+      "source_id": "nist-news-rss",
+      "url": "https://www.nist.gov/news-events/news/rss.xml"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.edweek.org"
+      ],
+      "article_hosts": [
+        "www.edweek.org"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "education-week",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Education Week · Technology",
+      "poll_priority": 10,
+      "refresh_interval_seconds": 86400,
+      "source_id": "edweek-technology-rss",
+      "url": "https://www.edweek.org/technology.rss"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.retaildive.com"
+      ],
+      "article_hosts": [
+        "www.retaildive.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "retail-dive",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Retail Dive · 零售新闻",
+      "poll_priority": 10,
+      "refresh_interval_seconds": 86400,
+      "source_id": "retail-dive-news-rss",
+      "url": "https://www.retaildive.com/feeds/news/"
+    },
+    {
+      "access_basis": "发布方提供的公开订阅，用于低频获取内部资讯线索",
+      "allowed_hosts": [
+        "www.nature.com"
+      ],
+      "article_hosts": [
+        "www.nature.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "nature",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Nature · Machine Learning",
+      "poll_priority": 10,
+      "refresh_interval_seconds": 86400,
+      "source_id": "nature-ml-rss",
+      "url": "https://www.nature.com/subjects/machine-learning.rss"
+    },
+    {
+      "access_basis": "公开新闻原文单页，用于核对标题、日期、摘要与原始链接",
+      "allowed_hosts": [
+        "www.ithome.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-15-ai-public-v1",
+      "enabled": true,
+      "format": "html_article",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": false,
+        "publisher_id": "ithome",
+        "region": "domestic",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 1,
+      "max_requests_per_day": 2,
+      "name": "IT之家 · 冯骥谈 GPT-6.3 Astra",
+      "poll_enabled": false,
+      "poll_priority": 45,
+      "source_id": "ithome-gpt63-public-article",
+      "url": "https://www.ithome.com/1/041/099.htm"
+    },
+    {
+      "access_basis": "发布方公开日期归档，仅用于补录标题、原始链接和发布时间",
+      "allowed_hosts": [
+        "www.ithome.com"
+      ],
+      "archive_day_offset": 0,
+      "capture_body": false,
+      "config_version": "2026-12-16-ithome-archive-v1",
+      "enabled": true,
+      "format": "ithome_archive",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "IT之家 · 当日归档",
+      "poll_priority": 42,
+      "refresh_interval_seconds": 21600,
+      "source_id": "ithome-archive-today",
+      "url": "https://www.ithome.com/list/"
+    },
+    {
+      "access_basis": "发布方公开日期归档，仅用于补录标题、原始链接和发布时间",
+      "allowed_hosts": [
+        "www.ithome.com"
+      ],
+      "archive_day_offset": -1,
+      "capture_body": false,
+      "config_version": "2026-12-16-ithome-archive-v1",
+      "enabled": true,
+      "format": "ithome_archive",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 9,
+      "name": "IT之家 · 前日归档",
+      "poll_priority": 40,
+      "refresh_interval_seconds": 86400,
+      "source_id": "ithome-archive-previous-day",
+      "url": "https://www.ithome.com/list/"
+    },
+    {
+      "access_basis": "发布方公开提供的官方专题 RSS，低频读取标题、发布时间、摘要及原文链接用于内部选题。",
+      "allowed_hosts": [
+        "blog.google"
+      ],
+      "article_hosts": [
+        "blog.google"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-17-official-rss-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "google",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "Google Gemini 官方发布 RSS",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 7200,
+      "source_id": "google-gemini-official-rss",
+      "source_type": "official_vendor_news",
+      "url": "https://blog.google/products-and-platforms/products/gemini/rss/"
+    },
+    {
+      "access_basis": "发布方公开提供的官方专题 RSS，低频读取标题、发布时间、摘要及原文链接用于内部选题。",
+      "allowed_hosts": [
+        "aws.amazon.com"
+      ],
+      "article_hosts": [
+        "aws.amazon.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-17-official-rss-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "amazon-aws",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 12,
+      "name": "AWS Machine Learning 官方博客 RSS",
+      "poll_priority": 90,
+      "refresh_interval_seconds": 7200,
+      "source_id": "aws-ml-official-rss",
+      "source_type": "official_vendor_news",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/"
+    }
+  ]
+}

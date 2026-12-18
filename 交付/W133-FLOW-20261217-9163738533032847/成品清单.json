@@ -1,0 +1,156 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261217-9163738533032847",
+      "work_ref": "#W133",
+      "planning_work": "#W132",
+      "angle_ref": "rss-angle-auto-2116446ef99f492f99a4868d@1",
+      "editorial_priority": "major_launch",
+      "major_launch": {
+        "claim_ref": "claim-rss-auto-2116446ef99f492f99a4868d:announcement@1",
+        "locator": "Starting today, you can try Gemini Live 1 and Gemini Live Duplex 1 in Google AI Studio and build with them via the Live Interactions API. Gemini Live 1 is available today across Gemini Live on mobile in the Gemini app."
+      }
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1868,
+        "sha256": "22f4c51fb556421ee7527b0fecc38bf562e08208121748b8318a4ac8543b1d76"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2764,
+        "sha256": "ad520a551da5e3ab583aa32ff1216aa3ee4268209d830bb813b1b2603cc99100"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 189604,
+        "sha256": "20fa827a3db2d46709237f42ca80f7d627406fbea23bb6b2cb54de1f7bce21fd",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 175354,
+        "sha256": "ef1adcf78fb3500de5f255eee60a333f0c67cfe56a4ec1c5398ed542f997e565",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 176964,
+        "sha256": "669433dcbed90661030229526ce1c96b211a5eac7b21182589c395127a22deb7",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 188052,
+        "sha256": "f207e395dbbe1de55c3f52634c63fd492ddc4ff0e8b6d56bfb50cb8cade48499",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 206535,
+        "sha256": "6a5759a357f024b002a23abe2f53e0c66931f265e77b516a703f80900855c014",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 23527,
+        "sha256": "7e38d6195bebae3d1f240f59bf0a92d31317dff5e06f41ba35acbb3e2e5da17f"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "谷歌同批发布两款 Gemini Live 模型：能看画面与边说边看，有什么区别？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/04",
+    "card_titles": [
+      "能看画面，与边说边看",
+      "两款都能读取画面",
+      "先验：能不能读对",
+      "再验：回答时跟不跟得上",
+      "验收表，分开写两行"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-2116446ef99f492f99a4868d:announcement@1",
+        "claim": "谷歌在发布文中称，两款 Gemini Live 模型在获得权限后都能读取摄像头或共享屏幕画面，而 Gemini Live Duplex 1 在说话时仍会继续观察画面。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Google",
+        "source_title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "source_locator": "While both Gemini Live models can see your camera and screen when granted access, Gemini Live Duplex 1 keeps watching even while it speaks, so you can share what’s in front of you and react together in real time.",
+        "source_sha256": "aa7d911b9d5846503d49eb94eaaa6fc4d769e121a8d39ba2c8dd8fd9d29fc90a",
+        "source_published_at": "2026-12-16T20:00:00+00:00",
+        "source_ref": "source-rss-auto-2116446ef99f492f99a4868d:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-2116446ef99f492f99a4868d:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-19T20:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-2116446ef99f492f99a4868d:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-2116446ef99f492f99a4868d:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "version": "xhs-five-v2",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "机械手是真实参考的主视觉。原创票根也能做大，承载取消操作。",
+      "limit": "本题关键信息是检查位置与全员确认，不是单主物或硬件发布；黑底焦点不足以交代流程的分支。"
+    },
+    "02": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "真实内页的人物或项目图配蓝青短标题，可以转成三种职责的对照。",
+      "limit": "改签是一个连续情形，不是多个并列项目；本题没有可授权的项目或界面实拍补足图鉴节奏。"
+    },
+    "03": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "CRT 和窗口叠层可以表达请求与返回，窗框可自行绘制。",
+      "limit": "本题不是开发者征集或实验过程；像素窗会挤压全员确认和服务预览限定，也容易像真实控制台。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "原图用冷灰纸、蓝巨字、青色承托、局部半调与红引线组织关系；切合这期的调用前检查、规则归属和异常去向。",
+      "limit": "分支文案在手机上易拥挤。只保留一个红色注意点，图内拆区，关键标签加字不靠颜色。"
+    },
+    "05": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "真实原笔记第 2 页的蓝夹板、分组条和大字便于制作最后一页可抄清单。",
+      "limit": "暖色手账较难撑起前四页的机制和边界；无原首图，不能以现存内页冒称封面。"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 56.0,
+    "02": 67.0,
+    "03": 54.0,
+    "04": 97.0,
+    "05": 71.0
+  },
+  "reference": {
+    "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "以浅灰纸和局部蓝灰网格区分图解与留白；大蓝字先读，浅青只捧一处重点。",
+      "只在关键条件、拦截点和例外用红框或引线；端点必须指到实际对象，并补上文字或符号。",
+      "把白票根、半调路由图和交接单做成错位印刷物，图解和正文分区，不照搬拼贴位置。"
+    ],
+    "avoid": "不复用参考原图像素、人物、活动文字、图标、Logo、构图或标尺；不用 AWS 截图、网页图、登机牌、品牌标识或真实订单。"
+  },
+  "plans": [
+    {
+      "task": "用两张原创票根和一个被拦停的动作讲清主题。",
+      "question": "新票未确认时，旧预订还能取消吗？",
+      "must_read": "新预订／未确认；旧预订／暂不取消；AWS 演示。",
+      "relation": "两张票根错位，原来的取消方向用虚线加实体止点，红签只指止点。",
+      "disclosure": "题下明确 AWS 演示；页脚注明非投产、非独立实测。",
+      "check_360": "先读标题，再分辨新、旧票根和止点，不依赖红蓝辨认。",
+      "style_rule": "蓝重黑建标题层级，青衬板只托主图，红批注标记拦截位置。"
+    },
+    {
+      "task": "把规则起草和执行检查明确分层。",
+      "question": "谁定稿前检查规则，谁在运行时拦违规调用？",
+      "must_read": "Greenlight（文中为预览）；网关或沙箱；不负责执行；违规拦截。",
+      "relation": "侧边规则单虚线进入检查节点；调用请求只走主轴；违规在节点停住。",
+      "disclosure": "图首标 AWS 博客的设计，Greenlight 名称旁标文中为预览，底注非产品截图。",
+      "check_360": "能逐字读出产品状态和两种职责，沿实线从请求追到执行前检查。",
+      "style_rule": "蓝色主轴、纸白规则单和红色拦截批注各司其职。"
+    },
+    {
+      "task": "给两个不足的状态和一个满足本条条件的状态。",
+      "question": "谁的预订都要确认？",
+      "must_read": "查到航班；部分乘客确认；所有乘客确认；仅满足本条前置条件。",
+      "relation": "逐行左列状态对应右列处理；两条叉号与一条勾号均附文字。",
+      "disclosure": "页首标 AWS 改签示例；页脚注明状态卡非真实订单。",
+      "check_360": "三行都能从左读到右，区分‘符合这一条’与已执行取消。",
+      "style_rule": "由灰网格分区留白，以红圈强调容易误放行的‘部分’。"
+    },
+    {
+      "task": "给出本文建议的一条人工接手路线。",
+      "question": "状态未知时先做什么、由谁判断？",
+      "must_read": "确认状态查不到；保留旧预订；转有权处理的人；不等于放行。",
+      "relation": "先保留再交接，两步沿纵向读；交接单只列待核、待判断，不显示通过。",
+      "disclosure": "建议标签在标题上方；说明非 AWS 演示步骤。",
+      "check_360": "沿线读到‘保留旧预订’再读交接单，确认没有放行符号。",
+      "style_rule": "浅青衬纸和白色交接单错位，红框仅点出状态不明。"
+    },
+    {
+      "task": "交付一张可抄进评审单的行动卡。",
+      "question": "评审时要填哪四格、拿什么反例验证？",
+      "must_read": "执行动作、必须确认、证据来源、例外接手；没确认就试图执行。",
+      "relation": "左栏四个填空，右栏反例单；空白线表明未填，而非通过记录。",
+      "disclosure": "标为工作流评审建议，不是测试结果或 AWS 规范。",
+      "check_360": "知道先填哪几栏，能读清反例与应观察的拦截。",
+      "style_rule": "蓝色字段标签和红边测试小单分别承载填表与提醒，不给无依据的数字。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "7fa7a700b127a8f71d6292ce36b4f80a4d59ac1a74f5209c9db942ce4abe92cd",
+        "image_sha256": [
+          "96a329dd787221daad63a0150df75b09b943a27b80a55b84d5bf98510217b79c",
+          "38125a583998e680a3d9dd46f6fe078732d9ceb568f434912bd80995cf448881",
+          "bbcf7a71c62feabc15247121d136ff0e088f7e5f15a6b44518262ba2addb682d",
+          "8e769c2bd4b04d0220b6e7329619c709317230b98f626913f4db3237372b5472",
+          "344e367a41394ee017c559fa23b7e4bdf8738b1913ea6f1fbb949c69f7bb2a4b"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1 手机宽度先读蓝色两行封面标题，再读新旧票根与实体止点；主题独立，非实测标识可见。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "蓝重黑、灰正文、青衬纸和红批注各有分工。P3 文字符号并列，不必用颜色解码。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1/P2/P4/P5 网格只在图框；P3 表格保留独立行距。浅灰纸、留白、叠层和参考是一套语言。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P1 薄线框、票根缺口、半调与红止点可辨；P2 结果分支共用一段红线，看起来像同一条线。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P3 三状态、P4 人工交接单、P5 评审习题是不同版式；P2 的可执行路径在下方不独立。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实读 1080×1440 与 360×480；P1 把“智能体”拆行、P5 拆开“证据”“工具”，P2 小图不宜靠红蓝相接猜关系。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原尺寸及 360 px 对照五页主标题、正文、状态签和底注；P1/P3 用“确认”，P2 用“网关或沙箱”，P4/P5 为建议。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "P1–P3 页脚保留 AWS 博客及 2026-12-16。笔记交付来源附真实 URL；P2 对应正式 claim 与执行前检查段。P1/P3 改签顺序另对照 AWS 的 For the rebooking agent 段和 Figure 2，属于同文示例背景，不单独冒充新注册 claim。"
+          },
+          "fidelity": {
+            "result": "fail",
+            "evidence": "P2 下方的违规与合规分支共线，正文虽写对，图形未清楚区分两种结果。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "笔记、P1–P3 明确归因 AWS 描述的设计；P4 人工例外与 P5 评审题写本文建议，不把它们归给 AWS。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P2 正文与侧单均写 Greenlight 为文中预览；不描述实时地域、账号可用性或正式发布。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "笔记把“所有乘客”写在取消前置条件段；P3 同时写未达条件的两种状态，P4 明示转人工不自动放行。正文不说用该设计必然安全。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "全五张为本地原创票根、机制图、状态卡、交接单、空白评审单，无原图及真实订单；没有实际航司投产或独立测试。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1–P3 页脚写来源和图示性质，重要条件在正文；P4/P5 页脚明确建议而非原方案步骤或测试结果。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "首轮是从正式简报独立创作的原创版，未用来源配图。P2 走线及正文断词需局部改版。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1 提出时序冲突，P2 回答谁拦截，P3 给出全员条件，P4 建议人工例外，P5 留可抄评审题。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P1 切开“智能体”，P5 切开“证据”“工具”，拟移到完整语意行。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "“智能体取消旧票前，谁来把关？”在正文拆成指路、检查、例外职责，标题不许诺效果。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "从一家四口开始，用“所有乘客”澄清顺序，解释三类角色，再请读者用一条反例确认是否真的能拦，不依赖配图即可读完。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "笔记明示 AI 辅助文案和原创图卡绘制脚本；P1 为演示，P2 非产品界面，P3 非订单，P4–P5 为建议。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原尺寸与 360 px：题、两个票根和“取消被拦截”可辨，正文“智能体”被拆为两行，需调整轻微断句。"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "原尺寸与 360 px：Greenlight 和网关分层、预览字样可读；网关框下方蓝箭头接在红色下行段末端，违规与合规共享一段线。",
+            "position": "P2 网关检查框下方，两支结果线",
+            "expected": "不靠颜色也能区分拦截与可执行结果",
+            "edit": "两支从检查框底部不同位置出线；左支以止点结束，右支保留向下箭头；结果文字不改",
+            "preserve": "AWS 归因、预览标注、Greenlight 规则虚线与请求实线",
+            "recheck": "在原尺寸和 360 px 顺着检查框读到两种结果，实线不共享、不互相覆盖"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原尺寸与 360 px：左边三种状态，右边勾叉与文字对应，全员确认只对应“满足这一条”。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原尺寸与 360 px：状态不明→保留旧预订→交接，底部写转人工不等于放行。建议页脚可见。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原尺寸与 360 px：四栏与下方反例可直接区分；正文“证据”“工具”分行，需按短语重排。"
+          }
+        ],
+        "blockers": [
+          "P2 下半区的两个分支不能清楚分开。"
+        ],
+        "render_source": {
+          "path": "work/W139_改签前置检查_蓝图首轮/改签前置检查_原创渲染.py",
+          "sha256": "7c131663cc4dcd28cd13738efd1f5d981864aa4dd1fe4f6d629f5ee53decc157",
+          "pillow": "11.3.0",
+          "method": "本地 Pillow 确定性几何与字层；Noto Sans CJK SC 2.004，SIL OFL 1.1；未分发字体"
+        },
+        "rule_snapshot": {
+          "ref": "xhs-image-note-2026-12-17.1",
+          "path": "config/小红书普通图文规则-2026-12-17.md",
+          "sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+          "verification": "内部规则快照，不代平台与账号发布资格"
+        },
+        "source_boundary": {
+          "claim_ref": "claim-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1",
+          "ref": "source-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1",
+          "sha256": "97cb587d3cd420b5f3b65e7f5d7ca46d8eb101f1c222e2d07d2652149208861e",
+          "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+          "published_at": "2026-12-16T16:43:51+00:00",
+          "locator": "执行前检查与 Greenlight 职责段；改签顺序另核 For the rebooking agent 段、Figure 2 说明和 Here is the rebooking 段；仅事实转述。"
+        }
+      },
+      {
+        "snapshot": "0943f314de72fc244c3343b9860dbf77a9c9080b994c792addf62a51ea92feae",
+        "image_sha256": [
+          "dc9ab6f92fba9b8ad4e4f1881162316a3a2851814d4f23d4ee639f6f3eec6c7f",
+          "23e7cf3664d4aebc32e31f7f461c65a821f7c3bca418fa5b302dc4f342aba7fb",
+          "8272516c5e7f6eab0b38e67fd9173d31cdb780d166b2c775bf7aa2cad984097b",
+          "c60a355c00c1431629c9b2335b87c9e8ef9e683f703fb7698092fa110746c1da",
+          "6bac7284a53a3baa7b6d5f33973d1c0d8278cfa2e076d67026b5c6a701156b42"
+        ],
+        "reference_path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1 在 360 px 先读“新票没确认，先别取消旧票”，再看到新预订未确认、红签指向止点、旧预订暂不取消，独立成立。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "参考的大蓝字和浅青重点保留；P1 青块到“取消”后收束，P2 的预览红签和 P3 的状态词、符号同时存在。正文与红签均不压网格。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "参考的冷灰纸、浅青衬板与白纸留白改为原创层级：P1 票根，P2 双入口，P3 三行，P4 短流程叠交接单，P5 窄签接宽注释。边界与图卡不黏连。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P1 点阵颗粒、票根折角和缺口可辨，P2 左支止点与右支实线箭头各自落到对应结果，P4 红框对准未知；较参考的多层半调拼贴，非关键区细节简化。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2 规则虚线与调用实线分开，检查框下红、蓝分两处出线；P3 配对状态与判定；P4 状态不明→保留→交接；P5 四栏加失败反例。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "原尺寸及 360×480 各逐读五张：首图不拆智能体，P2 两条出线不交叉，P3 全员确认与“这一条”同屏，P4 完整一句“不等于放行”，P5 证据与工具不断词。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原尺寸及 360 px 对照五页主标题、正文、状态签和底注；P1/P3 用“确认”，P2 用“网关或沙箱”，P4/P5 为建议。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "P1–P3 页脚保留 AWS 博客及 2026-12-16。笔记交付来源附真实 URL；P2 对应正式 claim 与执行前检查段。P1/P3 改签顺序另对照 AWS 的 For the rebooking agent 段和 Figure 2，属于同文示例背景，不单独冒充新注册 claim。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "AWS 原文示例明确每位乘客的新预订确认在先，取消原预订在后。P3 “满足这一条”与“取消已执行”分开；P2 规则与请求走不同线，违规止点和合规出口不共线。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "笔记、P1–P3 明确归因 AWS 描述的设计；P4 人工例外与 P5 评审题写本文建议，不把它们归给 AWS。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P2 正文与侧单均写 Greenlight 为文中预览；不描述实时地域、账号可用性或正式发布。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "笔记把“所有乘客”写在取消前置条件段；P3 同时写未达条件的两种状态，P4 明示转人工不自动放行。正文不说用该设计必然安全。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "全五张为本地原创票根、机制图、状态卡、交接单、空白评审单，无原图及真实订单；没有实际航司投产或独立测试。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1–P3 页脚写来源和图示性质，重要条件在正文；P4/P5 页脚明确建议而非原方案步骤或测试结果。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "第二轮保持事实与原五图顺序；拆 P2 的两支出口、改全组的段内断句，并把笔记“退旧票”收窄为“取消旧预订”。没有替换第三方素材。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1 提出时序冲突，P2 回答谁拦截，P3 给出全员条件，P4 建议人工例外，P5 留可抄评审题。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "P1、P5 的“智能体”“证据”“工具”不再跨行；P4 的限制独立一行。各页实读，无裁切叠字；五卡文字均在 18–115 字。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "“智能体取消旧票前，谁来把关？”在正文拆成指路、检查、例外职责，标题不许诺效果。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "从一家四口开始，用“所有乘客”澄清顺序，解释三类角色，再请读者用一条反例确认是否真的能拦，不依赖配图即可读完。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "笔记明示 AI 辅助文案和原创图卡绘制脚本；P1 为演示，P2 非产品界面，P3 非订单，P4–P5 为建议。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "1080×1440 与 360 px：新预订“未确认”在左上，旧预订“暂不取消”在右下；框线与红止点分开，三句正文按意义断行，来源能辨。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "1080×1440 与 360 px：可从请求追到网关或沙箱再分别读到“违反规则：拦下”“符合规则：可执行”。二者出线分离，Greenlight 的预览与不执行都可读。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "1080×1440 与 360 px：查到、部分、所有逐行对照；底部写“满足这一条，不等于取消已执行”。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "1080×1440 与 360 px：先保留再交接；白单明确“已知／待核”，完整保留“转人工不等于放行”和方法建议身份。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "1080×1440 与 360 px：从执行动作、必须确认、证据来源到例外接手；先填空、后做反例。不含真实测试结果。"
+          }
+        ],
+        "blockers": [],
+        "render_source": {
+          "path": "work/W139_改签前置检查_蓝图第二轮/改签前置检查_原创渲染.py",
+          "sha256": "e2631eef893b4ff837a2a3ccbfc1a053c734dbdc8b96821c2579ad326ac85c45",
+          "pillow": "11.3.0",
+          "method": "本地 Pillow 确定性几何与字层；Noto Sans CJK SC 2.004，SIL OFL 1.1；未分发字体"
+        },
+        "rule_snapshot": {
+          "ref": "xhs-image-note-2026-12-17.1",
+          "path": "config/小红书普通图文规则-2026-12-17.md",
+          "sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+          "verification": "内部规则快照，不代平台与账号发布资格"
+        },
+        "source_boundary": {
+          "claim_ref": "claim-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1",
+          "ref": "source-rss-auto-bf675e4494d2d27ae7aaa1bb:announcement@1",
+          "sha256": "97cb587d3cd420b5f3b65e7f5d7ca46d8eb101f1c222e2d07d2652149208861e",
+          "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+          "published_at": "2026-12-16T16:43:51+00:00",
+          "locator": "执行前检查与 Greenlight 职责段；改签顺序另核 For the rebooking agent 段、Figure 2 说明和 Here is the rebooking 段；仅事实转述。"
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 91.2,
+      "copy": 86,
+      "blocking": 2
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "0943f314de72fc244c3343b9860dbf77a9c9080b994c792addf62a51ea92feae",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "dc9ab6f92fba9b8ad4e4f1881162316a3a2851814d4f23d4ee639f6f3eec6c7f"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "23e7cf3664d4aebc32e31f7f461c65a821f7c3bca418fa5b302dc4f342aba7fb"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "8272516c5e7f6eab0b38e67fd9173d31cdb780d166b2c775bf7aa2cad984097b"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "c60a355c00c1431629c9b2335b87c9e8ef9e683f703fb7698092fa110746c1da"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "6bac7284a53a3baa7b6d5f33973d1c0d8278cfa2e076d67026b5c6a701156b42"
+      }
+    ],
+    "selection_scores": {
+      "01": 56.0,
+      "02": 67.0,
+      "03": 54.0,
+      "04": 97.0,
+      "05": 71.0
+    },
+    "selected": "04"
+  }
+}

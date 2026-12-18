@@ -1,0 +1,112 @@
+{
+  "title": "AI 内容运营总看板",
+  "subtitle": "",
+  "buildStatus": "complete",
+  "filters": [],
+  "queries": {
+    "harness-stages": {
+      "rows": [],
+      "source": {
+        "title": "Harness 运行与业务结果",
+        "description": "本项目 Bot 名单、协调任务记录、采集与选题结果、小红书发布排期与状态",
+        "evidenceFlow": [
+          {
+            "title": "实时读取",
+            "detail": "通过同源 GET /api/dashboard/overview 返回本机已提交记录，按项目隔离。"
+          }
+        ]
+      }
+    },
+    "graphic-deliveries": {
+      "rows": [],
+      "source": {
+        "title": "本项目待发布成品",
+        "description": "DeepSeek Harness 已回传的图文和视频工单，以及对应成品清单。质检通过按最新内部质检回执和成品版本匹配。原始线索超过36小时未发布或成品交付超过36小时未完成有效质检时自动废弃并退出清单；已发布归档保留。",
+        "evidenceFlow": [
+          {
+            "title": "本机只读预览",
+            "detail": "清单随看板刷新。展开条目后通过同源接口读取图文或下载视频。"
+          }
+        ]
+      }
+    },
+    "published-archive": {
+      "rows": [],
+      "source": {
+        "title": "本项目发布归档",
+        "description": "发布 Bot 已验证公开且完整复制的成品，按发布回执绑定的冻结清单读取。"
+      }
+    },
+    "collection-trend": {
+      "rows": [],
+      "source": {
+        "title": "近 24 小时采集运行",
+        "description": "采集运行账本 source_runs，按 2 小时整点聚合，含当前时段",
+        "evidenceFlow": [
+          {
+            "title": "实时读取",
+            "detail": "通过同源 GET /api/dashboard/overview 返回本机已提交记录，按项目隔离。"
+          }
+        ]
+      }
+    },
+    "active-alerts": {
+      "rows": [],
+      "source": {
+        "title": "当前告警",
+        "description": "采集调度器未关闭告警，及分析与选题的观测状态",
+        "evidenceFlow": [
+          {
+            "title": "实时读取",
+            "detail": "通过同源 GET /api/dashboard/overview 返回本机已提交记录，按项目隔离。"
+          }
+        ]
+      }
+    },
+    "latest-events": {
+      "rows": [],
+      "source": {
+        "title": "最近更新",
+        "description": "采集运行、分析批次、题池版本及 Harness 协调任务的状态更新",
+        "evidenceFlow": [
+          {
+            "title": "实时读取",
+            "detail": "通过同源 GET /api/dashboard/overview 返回本机已提交记录，按项目隔离。"
+          }
+        ]
+      }
+    },
+    "source-health": {
+      "rows": [],
+      "source": {
+        "title": "连接和更新时间",
+        "description": "同机 Harness 状态与采集、分析、选题记录",
+        "evidenceFlow": [
+          {
+            "title": "实时读取",
+            "detail": "通过同源 GET /api/dashboard/overview 返回本机已提交记录，按项目隔离。"
+          }
+        ]
+      }
+    },
+    "active-topics": {
+      "rows": [],
+      "source": {
+        "title": "当前有效选题",
+        "description": "选题 Bot 当前题池中的有效选题，按题池排序，一行对应一个选题槽位。",
+        "evidenceFlow": [
+          {
+            "title": "题池当前状态",
+            "detail": "同源 GET /api/dashboard/overview 读取选题 Bot status 的全部有效项，保留每项角度、评分和已核实证据。"
+          }
+        ]
+      }
+    }
+  },
+  "surface": "dashboard",
+  "id": "dashboard:d1a597c0-7594-4252-81f4-692697caa3fb",
+  "exportPreferences": {
+    "selected": null,
+    "destinations": []
+  }
+}

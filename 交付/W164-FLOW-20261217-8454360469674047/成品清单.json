@@ -1,0 +1,149 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261217-8454360469674047",
+      "work_ref": "#W164",
+      "planning_work": "#W151",
+      "angle_ref": "rss-angle-auto-ea0d84f0016be59e0d69f79c@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1965,
+        "sha256": "70a7780814c416b06f145abc269a0f1237d62126b65aa760d7060ec33da3846b"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2847,
+        "sha256": "e4a315bf1dda4b3a74dc13bbe595c740f506494071cd78bdd4234b7ac887c0ac"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 119922,
+        "sha256": "26d9b057689eab0fa41d2e4a1ace4ef331a513afdc32214d47a2c094023378f9",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 114114,
+        "sha256": "38e6cc698a4bcff66be9acdfd8dc808e7c5ab212907505e9aee0dbf32fdd94c1",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 139242,
+        "sha256": "8e5b05a04c764e8f77ed88ede4dfcaef5259c196caa6b6b9a3742f3b6d962c2d",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 117836,
+        "sha256": "bc161afd71b3808c6919e612f045d282b59849f3fc3df8a66780409a64952fa6",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 137955,
+        "sha256": "d7cdb2cad70280eccec8b5de7cfcc16343222cb8e2a9f88e9a1a5cfa84140551",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 17664,
+        "sha256": "46e42ce1d1fd3704fcb4aba1266378262fc684b7490fe70c7c66aad580458adc"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "资料做成音频：选简报还是沉浸式讲述？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/02",
+    "card_titles": [
+      "资料做成音频：选简报还是沉浸式讲述？",
+      "Google 公告说了什么？",
+      "同一资料，两种听法",
+      "声音设计要帮人听懂",
+      "选完格式，事实还要再核"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "02",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-ea0d84f0016be59e0d69f79c:announcement@1",
+        "claim": "Google 在公告中介绍了 Gemini Notebook 的沉浸式音频概览测试版，并表示原有的深度解读和简报格式将继续提供。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Google",
+        "source_title": "Make learning more engaging with Immersive Audio Overviews in Gemini Notebook.",
+        "source_url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/",
+        "source_locator": "Today, we’re introducing Immersive Audio Overviews in beta for one of Gemini Notebook’s most popular features. Our classic Deep Dive and Brief formats will continue to be available.",
+        "source_sha256": "4cf799f8c2b1bffb1feda727bac857303fe4a89841fc34afd3984d77681f06d2",
+        "source_published_at": "2026-12-16T17:00:00+00:00",
+        "source_ref": "source-rss-auto-ea0d84f0016be59e0d69f79c:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-ea0d84f0016be59e0d69f79c:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-19T17:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [],
+      "card-02.png": [
+        "claim-rss-auto-ea0d84f0016be59e0d69f79c:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}

@@ -1,0 +1,143 @@
+import hashlib
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
+import unittest
+
+from opsloop import quality_handoff, quality_receipt
+from opsloop.project_control import ProjectGate
+
+
+class QualityReceiptTest(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name).resolve()
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript("""
+            CREATE TABLE works (work_id, bot_id, parent_work_id, work_ref, status, title,
+                workspace_dir, privacy_scoped, visibility);
+            CREATE TABLE calls (call_id, parent_work_id, child_work_id, caller_bot_id, callee_bot_id,
+                visible_scope, status, delivery_status, created_at, delivered_at, result_summary);
+        """)
+        self.matches = {role: (role, role, 0) for role in ("control", "article", "quality")}
+        self.db.execute("INSERT INTO works VALUES ('root', 'control', NULL, NULL, 'idle', NULL, ?, 0, 'direct')",
+                        (str(self.root),))
+        self.flow = "FLOW-20261217-01"
+        self.manifest = "交付/稿件/成品清单.json"
+        target = self.root / self.manifest
+        target.parent.mkdir(parents=True)
+        entries = []
+        for name, data in (("正文.md", b"note"), ("封面.png", b"cover")):
+            (target.parent / name).write_bytes(data)
+            entries.append({"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+        target.write_text(json.dumps({
+            "candidate_result": {"project_id": quality_receipt.PROJECT, "mode": "internal",
+                                 "production_status": "local_files_created", "delivery_status": "not_submitted"},
+            "package_manifest": {"internal_only": True, "inputs": {"flow_ref": self.flow, "work_ref": "#W1"},
+                                 "files": entries},
+            "content_variant": {"project_id": quality_receipt.PROJECT, "title": "验收稿件", "format": "image_note",
+                                "note_file": "正文.md", "card_order": ["封面.png"]},
+        }), encoding="utf-8")
+        self.sha = hashlib.sha256(target.read_bytes()).hexdigest()
+        self.add_work("W1", "article", f"[{self.flow} 自动图文制作] 题目", 1,
+                      "图文回执 " + json.dumps({"manifest": self.manifest}))
+        self.receipt = {"schema_version": "1.0", "mode": "internal", "project_id": quality_receipt.PROJECT,
+                        "flow": self.flow, "review_work": "W2", "source_work": "W1", "manifest": self.manifest,
+                        "package_sha256": self.sha, "result_code": "QUALITY_UNVERIFIED", "summary": "许可待核实",
+                        "issues": [{"location": "封面", "problem": "缺少字体许可", "owner": "C03"}],
+                        "external_call_count": 0, "policy_decision_ref": None, "emitted_events": []}
+
+    def add_work(self, work, role, title, at, result, visibility="direct"):
+        self.db.execute("INSERT INTO works VALUES (?, ?, 'root', ?, 'done', ?, ?, 0, ?)",
+                        (work, role, work, title, str(self.root), visibility))
+        self.db.execute("INSERT INTO calls VALUES (?, 'root', ?, 'control', ?, ?, 'done', 'delivered', ?, ?, ?)",
+                        (work, work, role, visibility, at, at, result))
+
+    def quality_title(self):
+        return f"[{self.flow} 内部质检] ReviewContentVariant｜W1｜题目"
+
+    def read(self):
+        return quality_receipt.receipts(self.db, self.matches, self.root)
+
+    def test_same_project_delivery_and_current_digest_required(self):
+        self.add_work("W2", "quality", self.quality_title(), 2,
+                      "质检回执 " + json.dumps(self.receipt, ensure_ascii=False))
+        self.add_work("W3", "quality", self.quality_title(), 3, "假结果", visibility="private")
+        results = self.read()
+        self.assertEqual(1, len(results))
+        self.assertEqual("W2", results[0]["work"])
+        self.assertEqual("QUALITY_UNVERIFIED", results[0]["code"])
+        self.assertEqual("C03", results[0]["issues"][0]["owner"])
+        with (self.root / self.manifest).open("a", encoding="utf-8") as handle:
+            handle.write("\n")
+        self.assertNotIn("code", self.read()[0])
+        ProjectGate(self.root).save("running", lastResetAt="2026-12-17T00:00:00+08:00")
+        self.assertEqual([], self.read())
+
+    def test_legacy_refusal_is_not_a_quality_result(self):
+        self.add_work("W2", "quality", self.quality_title(), 2,
+                      "**C05 工单：#W2｜受理状态：未正式受理（存在阻断）**")
+        self.assertEqual("送检未受理", self.read()[0]["label"])
+        self.assertFalse(self.read()[0]["structured"])
+
+    def test_pass_identity_is_bound_to_the_latest_review_of_the_source(self):
+        self.receipt.update(result_code="QUALITY_CLEAR", summary="质检通过", issues=[])
+        self.add_work("W2", "quality", self.quality_title(), 2,
+                      "质检回执 " + json.dumps(self.receipt, ensure_ascii=False))
+        result, = self.read()
+        self.assertEqual("QUALITY_CLEAR", result["code"])
+        self.assertEqual(quality_receipt.publish_archive.package_identity(self.manifest, self.sha),
+                         result["packageIdentity"])
+
+        self.add_work("W3", "quality", self.quality_title(), 3, "等待确认")
+        result, = self.read()
+        self.assertEqual("W3", result["work"])
+        self.assertNotIn("code", result)
+
+    def test_automatic_dispatch_only_enqueues_a_current_delivered_unreviewed_package(self):
+        def queue(active):
+            return quality_handoff.candidates(self.db, self.matches, self.root, active, None,
+                                              now=datetime.fromtimestamp(1, timezone.utc))
+
+        self.assertEqual([], queue(set())["items"])
+        first, = queue({self.flow})["items"]
+        self.assertEqual(f"{self.flow}-C05-W1-{self.sha}", first["request_id"])
+        self.assertEqual(first, queue({self.flow})["items"][0])
+
+        self.add_work("W2", "quality", self.quality_title(), 2, None)
+        self.db.execute("UPDATE calls SET status='open', delivery_status='pending' WHERE call_id='W2'")
+        queued = queue({self.flow})
+        self.assertEqual(1, queued["in_flight"])
+        self.assertEqual([], queued["items"])
+        self.db.execute("UPDATE calls SET status='done', delivery_status='delivered' WHERE call_id='W2'")
+        self.assertEqual([], queue({self.flow})["items"])
+
+    def test_unreviewed_delivery_expires_after_36_hours(self):
+        deadline = datetime.fromtimestamp(.001, timezone.utc) + timedelta(hours=36)
+        self.assertEqual(1, len(quality_handoff.candidates(
+            self.db, self.matches, self.root, {self.flow}, None, now=deadline)["items"]))
+        self.assertEqual([], quality_handoff.candidates(
+            self.db, self.matches, self.root, {self.flow}, None, now=deadline + timedelta(seconds=1))["items"])
+
+    def test_expired_original_source_removes_passed_quality_receipt(self):
+        self.receipt.update(result_code="QUALITY_CLEAR", summary="质检通过", issues=[])
+        self.add_work("W2", "quality", self.quality_title(), 2,
+                      "质检回执 " + json.dumps(self.receipt, ensure_ascii=False))
+        deadline = datetime.fromtimestamp(100, timezone.utc)
+        deadlines = {self.flow: deadline}
+        self.assertEqual("QUALITY_CLEAR", quality_receipt.receipts(
+            self.db, self.matches, self.root, now=deadline, deadlines=deadlines)[0]["code"])
+        self.assertEqual([], quality_receipt.receipts(
+            self.db, self.matches, self.root, now=deadline + timedelta(seconds=1), deadlines=deadlines))
+
+    def test_preflight_rejects_changed_asset_with_same_size(self):
+        source = {"manifest": self.manifest, "sha256": self.sha}
+        self.assertEqual(self.sha, quality_receipt.review_source(self.root, "W1", source)["package_sha256"])
+        (self.root / "交付/稿件/正文.md").write_bytes(b"edit")
+        with self.assertRaisesRegex(ValueError, "哈希不符"):
+            quality_receipt.review_source(self.root, "W1", source)

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>跨行业 AI 内容运营系统 · 功能模块思维导图（v1.1 + 版本优先级）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FBFAF8; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  #stage { position: relative; margin: 0 auto; background: #FBFAF8; padding: 0 130px 10px; }
+
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid #E7E3DA; padding: 44px 0 14px; margin-bottom: 20px;
+  }
+  h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .3px; color: #151A24; }
+  .sub { margin-top: 7px; font-size: 12px; color: #7B828F; letter-spacing: .1px; }
+  .meta { font-size: 11.5px; color: #9AA0AC; text-align: right; line-height: 1.7; white-space: nowrap; }
+  .meta b { color: #4C5566; font-weight: 600; }
+
+  /* ---------- legend ---------- */
+  .legend {
+    display: flex; align-items: center; gap: 20px; flex-wrap: nowrap;
+    background: #fff; border: 1px solid #E8E4DB; border-radius: 10px;
+    padding: 9px 14px; margin-bottom: 26px; font-size: 11.5px; color: #4C5566;
+  }
+  .legend .lg { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .legend .lg b { color: #1D2333; font-weight: 600; }
+  .legend .note { margin-left: auto; color: #9AA0AC; font-size: 11px; white-space: nowrap; }
+  .legend .note b { color: #2E9E5B; font-weight: 700; }
+  .pill {
+    display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: .4px;
+    padding: 1.5px 5px 2px; border-radius: 3px; color: #fff; line-height: 1.15;
+    vertical-align: 1px; margin-right: 6px;
+  }
+  .pill.p0 { background: #2E9E5B; }
+  .pill.p1 { background: #D08A24; }
+  .pill.p2 { background: #9AA1AC; }
+  .sw { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .sw.p0 { background: #2E9E5B; } .sw.p1 { background: #D08A24; } .sw.p2 { background: #9AA1AC; }
+  .legend .sep { width: 1px; height: 15px; background: #E7E3DA; }
+
+  /* ---------- map ---------- */
+  #map { position: relative; }
+  #links { position: absolute; left: 0; top: 0; pointer-events: none; }
+  #nodes { position: relative; }
+
+  .center {
+    position: absolute; border-radius: 18px;
+    background: linear-gradient(150deg, #263043 0%, #151B27 100%);
+    color: #fff; padding: 22px 22px 20px;
+    box-shadow: 0 18px 38px rgba(21, 27, 39, .26);
+  }
+  .center .kicker { font-size: 9.5px; letter-spacing: 2.2px; color: #8DA0BF; margin-bottom: 10px; }
+  .center .t { font-size: 21px; font-weight: 700; line-height: 1.36; letter-spacing: .4px; }
+  .center .sub2 {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15);
+    font-size: 10.5px; line-height: 1.7; color: #B7C4D8; letter-spacing: .1px;
+  }
+  .center .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .center .tags span {
+    font-size: 9.5px; padding: 2px 6px; border-radius: 3px;
+    background: rgba(255,255,255,.10); color: #C9D5E6; letter-spacing: .2px;
+  }
+
+  .branch {
+    position: absolute; border-radius: 11px; padding: 10px 11px 11px 12px;
+    box-shadow: 0 2px 6px rgba(30, 36, 50, .05);
+  }
+  .branch .num { font-size: 9px; letter-spacing: 1.5px; font-weight: 700; opacity: .95; }
+  .branch .bt { font-size: 13.5px; font-weight: 700; color: #1A2030; margin-top: 3px; line-height: 1.3; }
+  .branch .bs { font-size: 10px; color: #6B7280; line-height: 1.5; margin-top: 5px; }
+  .branch .bp {
+    font-size: 9px; color: #7B828F; line-height: 1.5; margin-top: 6px; padding-top: 5px;
+    border-top: 1px dashed rgba(0,0,0,.10);
+  }
+  .branch .bc { font-size: 9.5px; color: #9AA0AC; margin-top: 5px; letter-spacing: .2px; }
+
+  .leaf {
+    position: absolute; background: #fff;
+    border: 1px solid #E8E4DB; border-left-width: 3px; border-radius: 9px;
+    padding: 8px 11px 8px 10px;
+    font-size: 12px; line-height: 1.55; color: #363C4C;
+    box-shadow: 0 1px 2px rgba(30, 36, 50, .035);
+  }
+  .leaf b { font-weight: 600; color: #1D2333; }
+  .leaf.l0 { border-left-color: #2E9E5B; }
+  .leaf.l1 { border-left-color: #D08A24; }
+  .leaf.l2 { border-left-color: #C9CDD5; color: #5A6272; }
+
+  /* ---------- flow ---------- */
+  .section-label {
+    font-size: 9.5px; letter-spacing: 2px; font-weight: 700; color: #9AA0AC;
+    margin: 44px 0 11px;
+  }
+  .flow-row { display: flex; align-items: stretch; gap: 0; margin-bottom: 8px; }
+  .flow-item {
+    flex: 1 1 0; position: relative; background: #fff; border: 1px solid #E8E4DB; border-radius: 10px;
+    padding: 10px 9px 10px 11px; box-shadow: 0 1px 2px rgba(30, 36, 50, .035);
+  }
+  .flow-item.end { border-style: dashed; background: #F7F6F2; }
+  .flow-item.end .fn { color: #9AA0AC; }
+  .flow-item.end p { color: #4C5566; }
+  .toggle {
+    margin-left: auto; font: inherit; font-size: 11px; color: #2E9E5B;
+    background: #EDF7F0; border: 1px solid #C9E5D3; border-radius: 6px;
+    padding: 4px 10px; cursor: pointer; white-space: nowrap;
+  }
+  .toggle:hover { background: #E2F1E7; }
+  .flow-item .fn {
+    font-size: 9px; letter-spacing: 1.2px; font-weight: 700; color: #2E9E5B; margin-bottom: 3px;
+  }
+  .flow-item p { margin: 0; font-size: 11.5px; line-height: 1.45; color: #1D2333; font-weight: 600; }
+  .flow-item span.sm { display: block; font-size: 10px; color: #7B828F; font-weight: 400; margin-top: 3px; line-height: 1.4; }
+  .flow-row .arrow {
+    width: 16px; display: flex; align-items: center; justify-content: center;
+    color: #C9CDD5; font-size: 13px; flex: 0 0 16px;
+  }
+
+  /* ---------- cards ---------- */
+  .band { display: grid; grid-template-columns: 1fr 1.16fr 0.92fr; gap: 16px; margin-top: 26px; }
+  .card {
+    background: #fff; border: 1px solid #E8E4DB; border-radius: 12px; padding: 15px 17px 14px;
+    box-shadow: 0 1px 2px rgba(30, 36, 50, .035);
+  }
+  .card .label { font-size: 9.5px; letter-spacing: 2px; font-weight: 700; margin-bottom: 8px; }
+  .card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: #1A2030; letter-spacing: .2px; }
+  .card ul { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  .card li {
+    position: relative; padding-left: 21px; font-size: 11.5px; line-height: 1.58;
+    color: #3A4150; margin-bottom: 6px;
+  }
+  .card li:last-child { margin-bottom: 0; }
+  .card.num li::before {
+    counter-increment: n; content: counter(n);
+    position: absolute; left: 0; top: 1px; width: 15px; height: 15px; border-radius: 50%;
+    background: #F1EFE9; color: #566070; font-size: 9.5px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card.dot li::before {
+    content: ""; position: absolute; left: 3px; top: 8px;
+    width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .45;
+  }
+  .card.dot li { padding-left: 15px; }
+  .card li b { font-weight: 600; color: #1D2333; }
+  .steps li { margin-bottom: 8px; }
+  .steps .st { font-weight: 700; color: #1D2333; font-size: 12px; }
+  .steps .sd { display: block; color: #6B7280; font-size: 10.5px; line-height: 1.5; margin-top: 2px; }
+  .c-red { color: #C2553F; }
+  .c-ink { color: #566A8C; }
+  .c-green { color: #2E9E5B; }
+
+  footer {
+    display: flex; justify-content: space-between; gap: 28px;
+    border-top: 1px solid #E7E3DA; padding: 13px 0 32px; margin-top: 30px;
+    font-size: 11.5px; color: #868C99; line-height: 1.6;
+  }
+  footer b { color: #566070; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div>
+      <h1>跨行业 AI 内容运营系统 · 功能模块思维导图</h1>
+      <div class="sub">FUNCTION_MODULE_PLAN v1.1 九大模块逐项拆解 · 颜色标注＝ IMPLEMENTATION_PRIORITIES 的首版优先级（P0 即第一版必须具备）</div>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="legend" id="legend">
+    <div class="lg"><span class="sw p0"></span><b>P0</b> 第一版必须具备（最小完整闭环）</div>
+    <div class="lg"><span class="sw p1"></span><b>P1</b> 下一版增强（有真实数据后）</div>
+    <div class="lg"><span class="sw p2"></span><b>P2</b> 后续深化（按效果与负载选做）</div>
+    <div class="sep"></div>
+    <div class="note" id="countnote"></div>
+    <button class="toggle" id="toggle" type="button">只看 P0 必备</button>
+  </div>
+
+  <div id="map">
+    <svg id="links"></svg>
+    <div id="nodes"></div>
+  </div>
+
+  <div class="section-label">首版最小闭环 · 11 步（任一步没真实跑通，就不能叫 V1.0 上线）</div>
+  <div class="flow" id="flow"></div>
+
+  <div class="band">
+    <div class="card c-red num">
+      <div class="label">P0 红线</div>
+      <h3>首版不能后补（7 条）</h3>
+      <ul>
+        <li><b>项目隔离与跨行业配置</b>：第一天建立，用 AI/地产/餐饮三套配置验证不串用</li>
+        <li><b>可靠调度</b>：持久化、幂等、重试、超时、恢复、异常队列、看板告警</li>
+        <li><b>真实成品</b>：图文要有实际图片与排版，视频要可播放，只交分镜不算</li>
+        <li><b>事实闸门与规则闸门</b>：未证实信息与平台违规风险必须阻断，不为赶进度关闭</li>
+        <li><b>状态机与真实回执</b>：不能把「提交中」当「已公开」，不能把模拟当发布成功</li>
+        <li><b>基础数据反馈</b>：至少能按足量同类样本改下一轮选题，不是只出报告</li>
+        <li><b>安全默认值</b>：正常发布无需逐条确认；肖像/声音授权不可后补；启用自动回复即须隐私、停答、幂等、限频</li>
+      </ul>
+    </div>
+
+    <div class="card c-ink steps">
+      <div class="label">版本节奏</div>
+      <h3>五阶段 · 逐段验收</h3>
+      <ul>
+        <li><span class="st">V0.1 准备</span><span class="sd">选型矩阵、能力缺口、可运行底座；项目隔离与任务恢复先通过</span></li>
+        <li><span class="st">V0.2 内部生产闭环</span><span class="sd">采集→核验→N 题池→排产→六能力基础生产→质检；三行业可跑；未接平台不报运营成功</span></li>
+        <li><span class="st">V1.0 首个真实闭环</span><span class="sd">接首个合法平台发布与指标，打通回执、状态机、观察窗、基础复盘与选题反馈</span></li>
+        <li><span class="st">V1.1 运营增强</span><span class="sd">品牌风格档案、排期自动优化、项目复制、评论/私信、更多平台与来源</span></li>
+        <li><span class="st">V2.x 深化</span><span class="sd">按真实效果与负载补 P2，在选题/质量/覆盖/成本上有可验证收益</span></li>
+      </ul>
+    </div>
+
+    <div class="card c-green dot">
+      <div class="label">方案 §1 约束</div>
+      <h3>全流程硬约束</h3>
+      <ul>
+        <li>全对象绑定项目 ID，跨模块自动交接</li>
+        <li>选题池容量 N 可配 1–50（默认 15），就绪数须等于 N；缺题告警不造假，排期独立于池容量</li>
+        <li>发布/数据/评论/私信先标「待接入」，模拟不报真实成功</li>
+        <li>正常发布无逐条人工确认；高风险、无权限、失败任务阻断进看板</li>
+        <li>优先评估开源组件，统一封装输入输出与错误，保留可替换性</li>
+        <li>模块验收必须覆盖「上游可接收、本模块可交付、下游可消费、失败可回传」</li>
+        <li>换行业只换配置包，不改主流程；未验证能力保持「待接入」</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div><b>主链</b>　项目配置 → 原始线索 → 主题证据 → 选题 → 排产计划 → 创作与媒体 → 规则放行 → 发布回执 → 指标复盘 → 策略回写</div>
+    <div style="text-align:right; white-space:nowrap;">本文只定功能与优先级：不含安装、部署与真实账号执行授权</div>
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  center: {
+    kicker: "FUNCTION MODULE PLAN v1.1",
+    line1: "跨行业 AI",
+    line2: "内容运营系统",
+    sub: "九个一级模块 + 统一调度底座<br>按项目隔离，换行业只换配置<br>首期：AI 企业号 · 四平台先标待接入",
+    tags: ["项目隔离", "容量 N=1–50", "真实成品", "真实回执", "可回滚策略"]
+  },
+  branches: [
+    { n: "00", t: "共用底座", c: "#566A8C", pg: "调度配置、异常队列、告警、能力矩阵", side: "R", bs: "统一调度、任务可靠、安全隔离与自动交接", items: [
+      { p: 0, k: "统一契约", v: "项目/账号/选题/内容/任务 ID、状态、错误类型、产物引用与幂等规则贯通" },
+      { p: 0, k: "持久化任务", v: "持久化队列、依赖、计划时间、幂等键、超时回收、检查点、异常队列" },
+      { p: 0, k: "可靠执行", v: "有限退避重试、断点续跑、并发与配额控制、熔断隔离、备份恢复" },
+      { p: 0, k: "安全隔离", v: "凭证保护、访问控制、审计、预算上限贯穿全模块" },
+      { p: 0, k: "自动交接", v: "上游可接收、本模块可交付、下游可消费、失败可回传" },
+      { p: 1, v: "配额分配、任务优先级、故障隔离与成本优化" },
+      { p: 2, v: "多节点调度、弹性扩容与精细资源治理（由负载证明需要）" }
+    ]},
+    { n: "01", t: "项目工作空间", c: "#56607A", pg: "项目列表、总览、账号矩阵、运营参数", side: "L", bs: "决定为谁运营、用哪份资料、操作哪个账号", items: [
+      { p: 0, k: "项目隔离", v: "全对象带项目 ID，知识/任务/指标/消息/风格不跨项目串用" },
+      { p: 0, k: "领域配置包", v: "子方向、关键词中英别名、重点机构/模型、可信来源、排除话题" },
+      { p: 0, k: "品牌知识边界", v: "品牌事实、措辞、禁用表述、不可承诺；素材/字体版权与有效期" },
+      { p: 0, k: "账号能力卡", v: "发布/数据/评论/私信分项标记；登录成功≠接口可用" },
+      { p: 0, k: "运营参数+指标字典", v: "刷新策略、准入阈值、评分权重、预算；曝光原生字段缺失须明示" },
+      { p: 1, v: "项目安全复制（只带模板规则，不带凭证/私信/运行任务/历史指标）、行业模板复用" },
+      { p: 2, v: "复杂成员权限、批量项目、跨项目经营汇总" }
+    ]},
+    { n: "02", t: "多源采集", c: "#0E7C8C", pg: "来源雷达、线索库、时效看板", side: "L", bs: "持续发现新信息，留下可追溯的海外线索与国内同题参照", items: [
+      { p: 0, k: "少量合法来源先跑通", v: "官方动态/RSS + 开源动态（GitHub/HF）+ 一个可用社区" },
+      { p: 0, k: "差异化刷新", v: "有推送用推送；高时效分钟级；按配额与成本调；限流/断流告警并补采" },
+      { p: 0, k: "原始资料归档", v: "URL、源发布时间、首发现时间、语言、授权方式；重复采集幂等，不删原证据" },
+      { p: 0, k: "时效看板", v: "发现延迟、国内检查延迟、成品时间；分来源覆盖率与断流时间" },
+      { p: 0, k: "国内同题观察", v: "有通道才接，无通道明示覆盖缺口，不假装有" },
+      { p: 1, v: "扩充 X/YouTube/更多社区与行业来源；细化发现延迟与国内覆盖" },
+      { p: 2, v: "跨源突增检测、来源价值自动分配、更广覆盖" }
+    ]},
+    { n: "03", t: "分析与核验", c: "#0E7C8C", pg: "主题簇、证据详情、核验状态", side: "L", bs: "把分散线索变成可判断的主题、证据与国内时效窗口", items: [
+      { p: 0, k: "归一化", v: "人名、厂商、模型、版本、发布时间、核心事实；原文与翻译分开" },
+      { p: 0, k: "去重聚类", v: "同链接、转载、同事件中英文归簇；先精确、再基础语义去重" },
+      { p: 0, k: "项目价值判断", v: "谁需要知道、影响成本/效率/安全/治理哪项、可采取什么行动" },
+      { p: 0, k: "国内四态", v: "未出现/初步验证/可差异化/已饱和；失去窗口降权，但未出现的新题不淘汰" },
+      { p: 0, k: "事实闸门", v: "关键数字与结论须可追溯；单源未证实爆料不改写成确定事实" },
+      { p: 1, v: "精细版本/立场区分、聚类纠错撤销、更多交叉核验" },
+      { p: 2, v: "深层产业关联、主题图谱等进阶分析" }
+    ]},
+    { n: "04", t: "选题池", c: "#7A5BA8", pg: "选题池看板、候选库、评分拆解", side: "L", bs: "沉淀一批持续更新、可解释、可制作的真实选题，为独立排期提供库存", items: [
+      { p: 0, k: "准入过滤", v: "相关、受众有价值、证据足、不重复、可制作、风险可接受；未达标不占席位" },
+      { p: 0, k: "可解释评分", v: "新鲜度/增速、企业价值、国内未饱和度、可信度、差异化、历史表现" },
+      { p: 0, k: "容量与就绪门槛", v: "目标容量 N 可配 1–50 的整数（默认 15）；在池恒为 N 个真实题，不足即未就绪并告警" },
+      { p: 0, k: "原子替换补位", v: "达分差与冷却才换末位，替换后仍等于 N；留前后分数、证据与规则版本" },
+      { p: 1, v: "紧急新题通道；人工纠错/锁定/撤销；按账号与形式精细评分；探索机制" },
+      { p: 2, v: "多目标组合与预测型选题策略" }
+    ]},
+    { n: "05", t: "内容策略与排产", c: "#7A5BA8", pg: "排期策略、内容日历、变更记录", side: "L", bs: "决定哪个账号、什么时间、发什么形式，并提前调度生产", items: [
+      { p: 0, k: "事实底稿", v: "可引用事实、来源、有效时间、风险点、受众价值、核心观点" },
+      { p: 0, k: "选题×平台×形式", v: "公众号图文、小红书卡片/视频、抖音、视频号的版本映射" },
+      { p: 0, k: "独立排期", v: "日/周量、时段、图文视频比、最小间隔、生产提前量、禁发窗、优先级" },
+      { p: 0, k: "供给与时效", v: "到提前量才取题；成品不足跳过/延后/补产并告警；加塞默认关闭" },
+      { p: 0, k: "日历与版本留痕", v: "计划/生产中/待发/异常可见；有样本才做基础数据驱动优化" },
+      { p: 1, v: "更完整的自动频率/时段/形式优化、版本实验、热点替换配置" },
+      { p: 2, v: "多账号矩阵协调、复杂冲突优化、预测排产" }
+    ]},
+    { n: "06", t: "AI 内容生产中心", c: "#7A5BA8", pg: "生产任务、图文/视频产物、质检", side: "R", bs: "把排产题目变成符合事实、品牌风格与平台规格的图文或视频成品", items: [
+      { p: 0, k: "六能力基础链", v: "策划→文案→视觉→视频→多平台改编→质检" },
+      { p: 0, k: "图文产物包", v: "标题/正文/实际图片/引用/版权/规格；不以占位图或文字提示充当成品" },
+      { p: 0, k: "视频产物包", v: "脚本分镜→授权素材/配音/字幕→模板剪辑成片；可播放，不交分镜 JSON" },
+      { p: 0, k: "自动质检+有限返工", v: "事实引用、错字、截字黑屏、音画字幕、版权肖像、平台规格" },
+      { p: 0, k: "显式品牌规则", v: "资料不足就用显式规则，不声称已学会；视觉模板起步" },
+      { p: 1, v: "品牌风格档案（提取/版本/应用/偏移检查）、更多视觉模板、标题封面变体" },
+      { p: 2, v: "数字人、复杂生成镜头与高阶剪辑、多创意形式" }
+    ]},
+    { n: "07", t: "平台执行中心", c: "#9A5B3F", pg: "规则库、发布队列、状态机、收件箱", side: "R", bs: "规则闸门 + 发布/评论/私信三条独立任务链，各自状态与幂等键", items: [
+      { p: 0, k: "版本化规则库", v: "按平台/账号类型/领域/形式/生效时间管理，定期复核，不只违禁词" },
+      { p: 0, k: "分层审查与裁决", v: "不实夸大、广告承诺、版权肖像字体音乐、AI 标识、隐私、导流、频次" },
+      { p: 0, k: "至少一个平台连接器", v: "逐账号核实并实测；未测通一律标「待接入」" },
+      { p: 0, k: "发布编排", v: "排期冲突、配额、账号绑定、版本冻结、幂等发布 ID、有限退避" },
+      { p: 0, k: "状态机与真实回执", v: "待生产→…→已验证公开；提交中≠已公开，有回执且可访问才算成功" },
+      { p: 0, k: "互动任务契约", v: "评论/私信独立任务链；启用即须真实，隐私与停答闸门必备" },
+      { p: 1, v: "扩展其余平台；评论/私信收件箱与 FAQ 知识答复（有权限再启用）" },
+      { p: 2, v: "跨平台互动细分策略、复杂意图理解、运营效率功能" }
+    ]},
+    { n: "08", t: "智能优化中心", c: "#9A5B3F", pg: "效果、趋势、复盘、策略对照", side: "R", bs: "用项目真实数据评价结果，回写选题、表达、风格与未来排期", items: [
+      { p: 0, k: "指标快照", v: "账号曝光原生指标 + 内容 24h/72h/7d 快照；不可得就明示" },
+      { p: 0, k: "基准比较", v: "同账号/平台/形式/相近时段比，不跨平台直接排名" },
+      { p: 0, k: "复盘报告", v: "话题/来源/封面/标题/开头/结构/时长/时段与曝光的关系，带样本量" },
+      { p: 0, k: "策略版本", v: "变更留证据、新旧值、生效时间、可回滚；低样本只建议" },
+      { p: 0, k: "选题反馈", v: "至少能按足量同类样本调整下一轮选题，不是只出报告" },
+      { p: 1, v: "表达与排期自动反馈、品牌风格更新、更多辅助指标与同类比较" },
+      { p: 2, v: "多变量实验、复杂归因与预测优化" }
+    ]},
+    { n: "09", t: "监控中心", c: "#9A5B3F", pg: "看板、任务追踪、告警、能力矩阵", side: "R", bs: "让运行状态、故障与安全阻断可见、可定位、可处理，不替代业务执行", items: [
+      { p: 0, k: "系统看板", v: "调度队列、来源健康、缺题、预算、发布失败、数据缺失、高风险互动" },
+      { p: 0, k: "任务追踪", v: "依赖、阶段、重试、耗时、产物、错误，关联项目/账号/内容" },
+      { p: 0, k: "告警中心", v: "严重度、首末时间、去重、处理状态；确认告警≠业务恢复" },
+      { p: 0, k: "运行控制", v: "按项目/账号/能力/任务暂停；恢复须过规则与权限检查" },
+      { p: 0, k: "能力矩阵", v: "已实测/官方可申请未测/第三方声称/无权限/未知" },
+      { p: 0, k: "安全与成本", v: "密钥 Cookie 不入日志；最小权限、凭证轮换、审计、预算" },
+      { p: 1, v: "恢复引导、筛选检索、健康统计与成本分析" },
+      { p: 2, v: "跨项目全景与复杂运营分析" }
+    ]}
+  ]
+};
+
+const FLOW = [
+  ["①", "项目配置", "三行业配置隔离"],
+  ["②", "合规来源采集", "官方/开源/社区"],
+  ["③", "归一化/去重/核验", "事实闸门"],
+  ["④", "N 题选题池（1–50）", "就绪数＝设定值"],
+  ["⑤", "排产＋事实底稿", "生产提前量取题"],
+  ["⑥", "图文与视频成品", "可直接发/可播放"],
+  ["⑦", "质检＋规则闸门", "不过就阻断"],
+  ["⑧", "已授权平台发布", "状态机＋真实回执"],
+  ["⑨", "指标观察窗", "24h/72h/7d 快照"],
+  ["⑩", "基础复盘", "基准比较＋证据"],
+  ["⑪", "选题重评回写", "改下一轮选题"],
+  ["✓", "V1.0 上线门槛", "至少一个平台真实跑通", true]
+];
+
+/* ---------- counts ---------- */
+const all = DATA.branches.flatMap(b => b.items.map(it => Object.assign({}, it, { c: b.c })));
+const p0 = all.filter(i => i.p === 0).length, p1 = all.filter(i => i.p === 1).length, p2 = all.filter(i => i.p === 2).length;
+document.getElementById('meta').innerHTML =
+  `FUNCTION_MODULE_PLAN v1.1 + IMPLEMENTATION_PRIORITIES v1.1 · 2026-12-08<br>` +
+  `10 个分支 · <b>${all.length}</b> 项功能点 · <b>P0 ${p0}</b> / P1 ${p1} / P2 ${p2}`;
+document.getElementById('countnote').innerHTML =
+  `第一版范围＝全部 <b>P0 ${p0} 项</b>；P1/P2 <b>不进首版验收</b>，但模块位置先留好`;
+
+/* ---------- flow ---------- */
+const flow = document.getElementById('flow');
+function flowRow(items) {
+  const row = document.createElement('div');
+  row.className = 'flow-row';
+  items.forEach((it, i) => {
+    if (i) { const a = document.createElement('div'); a.className = 'arrow'; a.textContent = '›'; row.appendChild(a); }
+    const d = document.createElement('div');
+    d.className = 'flow-item' + (it[3] ? ' end' : '');
+    d.innerHTML = `<div class="fn">${it[0]}</div><p>${it[1]}</p><span class="sm">${it[2]}</span>`;
+    row.appendChild(d);
+  });
+  flow.appendChild(row);
+}
+flowRow(FLOW.slice(0, 6));
+flowRow(FLOW.slice(6, 12));
+
+/* ---------- map ---------- */
+const W = 1680, PAD = 130;
+const CENTER_W = 240, BRANCH_W = 150, LEAF_W = 344;
+const GAP_CENTER = 44, GAP_BRANCH = 28, GAP_INNER = 8, GAP_BLOCK = 24;
+
+const stage = document.getElementById('stage');
+const map = document.getElementById('map');
+const nodes = document.getElementById('nodes');
+const svg = document.getElementById('links');
+stage.style.width = W + 'px';
+const mapW = W - PAD * 2;
+
+const PILL = { 0: 'P0', 1: 'P1', 2: 'P2' };
+
+const centerEl = document.createElement('div');
+centerEl.className = 'center';
+centerEl.style.width = CENTER_W + 'px';
+centerEl.innerHTML = `<div class="kicker">${DATA.center.kicker}</div>
+  <div class="t">${DATA.center.line1}<br>${DATA.center.line2}</div>
+  <div class="sub2">${DATA.center.sub}</div>
+  <div class="tags">${DATA.center.tags.map(t => `<span>${t}</span>`).join('')}</div>`;
+centerEl.style.visibility = 'hidden';
+nodes.appendChild(centerEl);
+
+const branchEls = [];
+DATA.branches.forEach((b) => {
+  const c0 = b.items.filter(i => i.p === 0).length;
+  const el = document.createElement('div');
+  el.className = 'branch';
+  el.style.width = BRANCH_W + 'px';
+  el.style.background = tint(b.c, .94);
+  el.style.border = '1px solid ' + hexA(b.c, .20);
+  el.style.borderLeft = '3px solid ' + b.c;
+  el.innerHTML = `<div class="num" style="color:${b.c}">MODULE ${b.n}</div>
+    <div class="bt">${b.t}</div>
+    <div class="bs">${b.bs}</div>
+    <div class="bp">页面 · ${b.pg}</div>
+    <div class="bc">P0 ${c0} / P1 ${b.items.filter(i => i.p === 1).length} / P2 ${b.items.filter(i => i.p === 2).length}</div>`;
+  el.style.visibility = 'hidden';
+  nodes.appendChild(el);
+  branchEls.push(el);
+
+  b._leaves = b.items.map(it => {
+    const l = document.createElement('div');
+    l.className = 'leaf l' + it.p;
+    l.style.width = LEAF_W + 'px';
+    l.innerHTML = `<span class="pill p${it.p}">${PILL[it.p]}</span>` +
+      (it.k ? `<b>${it.k}</b>：${it.v}` : it.v);
+    l._p = it.p;
+    l.style.visibility = 'hidden';
+    nodes.appendChild(l);
+    return l;
+  });
+});
+
+let centerH = 0;
+
+function layoutAll() {
+  svg.innerHTML = '';
+  centerH = centerEl.getBoundingClientRect().height;
+
+  DATA.branches.forEach((b, i) => {
+    b._vis = b._leaves.filter(l => l.style.display !== 'none');
+    b._branchH = branchEls[i].getBoundingClientRect().height;
+    b._leafH = b._vis.map(l => l.getBoundingClientRect().height);
+    b._leafTotal = b._leafH.reduce((a, h) => a + h, 0) + GAP_INNER * Math.max(0, b._leafH.length - 1);
+    b._blockH = Math.max(b._leafTotal, b._branchH);
+  });
+
+  const sideTotal = list => list.reduce((a, b) => a + b._blockH, 0) + GAP_BLOCK * (list.length - 1);
+  const leftB = DATA.branches.filter(b => b.side === 'L');
+  const rightB = DATA.branches.filter(b => b.side === 'R');
+  const totalL = sideTotal(leftB), totalR = sideTotal(rightB);
+  const contentH = Math.max(totalL, totalR, centerH + 60);
+
+  map.style.height = contentH + 'px';
+  svg.setAttribute('width', mapW);
+  svg.setAttribute('height', contentH);
+  svg.setAttribute('viewBox', `0 0 ${mapW} ${contentH}`);
+
+  const cx = mapW / 2;
+  const centerX = cx - CENTER_W / 2;
+  const centerY = contentH / 2;
+  centerEl.style.left = centerX + 'px';
+  centerEl.style.top = (centerY - centerH / 2) + 'px';
+  centerEl.style.visibility = 'visible';
+
+  function layoutSide(list, side, total) {
+    const startY = (contentH - total) / 2;
+    const n = list.length;
+    const branchX = side === 'L' ? cx - CENTER_W / 2 - GAP_CENTER - BRANCH_W : cx + CENTER_W / 2 + GAP_CENTER;
+    const leafX = side === 'L'
+      ? cx - CENTER_W / 2 - GAP_CENTER - BRANCH_W - GAP_BRANCH - LEAF_W
+      : cx + CENTER_W / 2 + GAP_CENTER + BRANCH_W + GAP_BRANCH;
+
+    let y = startY;
+    list.forEach((b, idx) => {
+      const i = DATA.branches.indexOf(b);
+      const el = branchEls[i];
+      const bh = b._branchH;
+      const blockTop = y;
+      const branchTop = blockTop + (b._blockH - bh) / 2;
+      const leafTop0 = blockTop + (b._blockH - b._leafTotal) / 2;
+
+      el.style.left = branchX + 'px';
+      el.style.top = branchTop + 'px';
+      el.style.visibility = 'visible';
+
+      const branchCenterY = branchTop + bh / 2;
+      const bx = side === 'L' ? branchX + BRANCH_W : branchX;
+      const branchInnerX = side === 'L' ? branchX : branchX + BRANCH_W;
+      const cStartX = side === 'L' ? centerX : centerX + CENTER_W;
+      const attachY = centerY + (idx - (n - 1) / 2) * 26;
+      addPath(cStartX, attachY, bx, branchCenterY, b.c, 1.9, .55);
+
+      let ly = leafTop0;
+      b._vis.forEach((leaf, k) => {
+        const h = b._leafH[k];
+        leaf.style.left = leafX + 'px';
+        leaf.style.top = ly + 'px';
+        leaf.style.visibility = 'visible';
+        const lx = side === 'L' ? leafX + LEAF_W : leafX;
+        addPath(branchInnerX, branchCenterY, lx, ly + h / 2, b.c, 1.1, .30);
+        ly += h + GAP_INNER;
+      });
+
+      y += b._blockH + GAP_BLOCK;
+    });
+  }
+
+  layoutSide(leftB, 'L', totalL);
+  layoutSide(rightB, 'R', totalR);
+}
+
+const ns = 'http://www.w3.org/2000/svg';
+function addPath(x1, y1, x2, y2, color, w, alpha) {
+  const dx = Math.abs(x2 - x1);
+  const c = Math.min(dx * 0.55, 90);
+  const dir = x2 > x1 ? 1 : -1;
+  const p = document.createElementNS(ns, 'path');
+  p.setAttribute('d', `M${x1},${y1} C${x1 + dir * c},${y1} ${x2 - dir * c},${y2} ${x2},${y2}`);
+  p.setAttribute('fill', 'none');
+  p.setAttribute('stroke', color);
+  p.setAttribute('stroke-width', w);
+  p.setAttribute('stroke-opacity', alpha);
+  svg.appendChild(p);
+}
+
+function tint(hex, keep) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.round(((n >> 16) & 255) * (1 - keep) + 251 * keep);
+  const g = Math.round(((n >> 8) & 255) * (1 - keep) + 250 * keep);
+  const bl = Math.round((n & 255) * (1 - keep) + 248 * keep);
+  return `rgb(${r}, ${g}, ${bl})`;
+}
+function hexA(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+}
+
+/* ---------- P0-only view (button or ?p0) ---------- */
+const qs = new URLSearchParams(location.search);
+const countEl = document.getElementById('countnote');
+const btn = document.getElementById('toggle');
+if (qs.has('shot')) btn.style.display = 'none';
+
+function applyFilter(on) {
+  DATA.branches.forEach(b => b._leaves.forEach(l => {
+    l.style.display = (on && l._p > 0) ? 'none' : '';
+  }));
+  btn.dataset.on = on ? '1' : '0';
+  btn.textContent = on ? '显示全部 P0/P1/P2' : '只看 P0 必备';
+  countEl.innerHTML = on
+    ? `当前视图：只显示第一版必须做的 <b>P0 ${p0} 项</b>；P1/P2 已隐藏`
+    : `第一版范围＝全部 <b>P0 ${p0} 项</b>；P1/P2 <b>不进首版验收</b>，但模块位置先留好`;
+  layoutAll();
+  window.__MAP_READY__ = true;
+}
+
+btn.addEventListener('click', () => applyFilter(btn.dataset.on !== '1'));
+applyFilter(qs.has('p0'));
+document.fonts.ready.then(() => {
+  applyFilter(btn.dataset.on === '1');
+  window.__MAP_READY__ = true;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1268 @@
+"""Durable dispatch and recovery for the Harness collection bot."""
+import contextlib
+import fcntl
+import json
+import os
+import random
+import sqlite3
+import stat
+import sys
+import time
+import urllib.error
+import urllib.request
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit
+
+from . import collector as rss
+from .intelligence import coverage_snapshot, is_ai
+
+DAY = 86400
+TARGETED_CHECKS = ("watch_event", "targeted_check")
+OFFICIAL_LAUNCH_POLL_PRIORITY = 90
+
+
+def stamp(value):
+    return value.astimezone(timezone.utc).isoformat(timespec="seconds")
+
+
+def shift(when, seconds):
+    return stamp(datetime.fromisoformat(when) + timedelta(seconds=seconds))
+
+
+def zero_counts():
+    return dict(items_read=0, inserted=0, updated=0, duplicates=0, filtered=0)
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def read_snapshot(source, settings, validators, credential_root=None):
+    if source.get("format") == "xhs_search":
+        from .xhs_reader import read_search
+        return read_search(settings, source)
+    if source.get("format") == "browser_article":
+        from .browser_headlines import read_article
+        return read_article(settings, source)
+    if source.get("format") == "browser_profile":
+        from .browser_headlines import read_profile
+        return read_profile(settings, source)
+    if source.get("format") == "browser_headlines":
+        from .browser_headlines import read_headlines
+        return read_headlines(settings)
+    if source.get("json_shape") == "authorized_delivery":
+        raise rss.CollectionError("此来源只接收授权本地交付文件")
+    url = urlsplit(source["url"])
+    if url.scheme != "https" or url.hostname not in source["allowed_hosts"] or url.username or url.password:
+        raise rss.CollectionError("数据源地址不在授权 HTTPS 范围内")
+    address, authorization = rss.credential_request(source, credential_root)
+    accept = {
+        "json": "application/json",
+        "html_article": "text/html, application/xhtml+xml",
+        "ithome_archive": "text/html",
+        "publisher_catalogue": "text/html",
+        "publisher_links": "text/html, text/plain, text/markdown",
+        "xinhua_index": "text/html",
+    }.get(source.get("format"), "application/rss+xml, application/atom+xml, application/xml, text/xml")
+    version_headers = {}
+    if "linkedin_version" in source:
+        version_headers = {
+            "LinkedIn-Version": source["linkedin_version"],
+            "X-Restli-Protocol-Version": "2.0.0",
+        }
+    if source.get("json_shape") == "zhihu_search":
+        version_headers["Content-Type"] = "application/json"
+        version_headers["X-Request-Timestamp"] = str(int(time.time()))
+    data = None
+    if source.get("json_shape") == "wechat_publications":
+        data = json.dumps({"offset": 0, "count": 20, "no_content": 0}).encode("utf-8")
+        version_headers["Content-Type"] = "application/json"
+        validators = {}
+    request = urllib.request.Request(address, data=data, headers={
+        "User-Agent": source.get("user_agent", "CrossIndustryContentCollector/1.1 (local operator)"),
+        "Accept": accept,
+        **authorization,
+        **version_headers,
+        **validators,
+    })
+    opener = urllib.request.build_opener(NoRedirect())
+    try:
+        deadline = time.monotonic() + settings["timeout_seconds"]
+        with opener.open(request, timeout=settings["timeout_seconds"]) as response:
+            body = bytearray()
+            while len(body) <= settings["max_feed_bytes"]:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("读取来源快照超时")
+                chunk = response.read1(min(65536, settings["max_feed_bytes"] + 1 - len(body)))
+                if not chunk:
+                    return bytes(body), response.headers.get("ETag"), response.headers.get("Last-Modified")
+                body.extend(chunk)
+            raise rss.CollectionError("来源快照超出字节上限")
+    except urllib.error.HTTPError as error:
+        if error.code == 304 and validators:
+            error.close()
+            return None, None, None
+        if source.get("json_shape") == "weibo_timeline" and error.code in (400, 401, 403) and error.fp:
+            try:
+                rss.check_weibo_error(json.loads(error.read(16384)))
+            except (rss.CredentialError, rss.TemporarySourceError, rss.ProviderRateLimitError):
+                error.close()
+                raise
+            except (OSError, ValueError, RecursionError, rss.http.client.HTTPException):
+                pass
+        raise
+
+
+class Scheduler:
+    def __init__(self, collector):
+        self.collector = collector
+        self.db = collector.conn
+        self.project = collector.project["project_id"]
+        self.settings = collector.settings
+        self.policy = collector.config["scheduler"]
+        self.sources = {source["source_id"]: source for source in collector.config["sources"]}
+        self.trial = self.policy.get("coverage_trial")
+        self._validate_policy()
+        self.catalogue_managers = {target:source["source_id"] for source in self.sources.values()
+                                   if source.get("format") == "xinhua_index" for target in source["catalogue_targets"]}
+        self.db.execute("PRAGMA busy_timeout=10000")
+        self._init_db()
+
+    def _validate_policy(self):
+        numbers = ("global_concurrency","project_concurrency","project_request_limit","global_request_limit",
+                   "scope_request_limit","merge_seconds","overlap_seconds","max_backfill_days","recovery_seconds",
+                   "lease_seconds","queue_capacity","queue_high_percent","queue_low_percent","queue_age_seconds",
+                   "queue_clear_seconds","failure_alert_count","budget_warning_percent","heartbeat_timeout_seconds")
+        if any(type(self.policy.get(key)) is not int or self.policy[key] <= 0 for key in numbers):
+            raise rss.CollectionError("采集调度配置缺少正整数参数")
+        for key in ("reserved_requests", "retry_jitter_seconds"):
+            if type(self.policy.get(key)) is not int or self.policy[key] < 0:
+                raise rss.CollectionError("无效调度参数 " + key)
+        if not self.policy["reserved_requests"] < self.settings["max_requests_per_day"]:
+            raise rss.CollectionError("预留额度须低于来源日限额")
+        if not self.policy["queue_low_percent"] < self.policy["queue_high_percent"] < 100:
+            raise rss.CollectionError("积压水位配置无效")
+        if not self.settings["retry_delays_seconds"] or any(type(value) is not int or value < 1
+                                                            for value in self.settings["retry_delays_seconds"]):
+            raise rss.CollectionError("重试间隔必须为正整数")
+        if self.trial is not None:
+            trial = self.trial
+            fields = ("duration_hours", "priority_requests", "hotspot_requests", "due_sla_seconds",
+                      "due_sla_percent", "min_fresh_growth_percent", "min_publishers_per_day")
+            if (not isinstance(trial, dict)
+                    or any(type(trial.get(key)) is not int or trial[key] <= 0 for key in fields)
+                    or trial["duration_hours"] % 24 or trial["due_sla_seconds"] >= DAY
+                    or trial["due_sla_percent"] > 100
+                    or not isinstance(trial.get("starts_at"), str)
+                    or rss.parse_published(trial["starts_at"]) != trial["starts_at"]
+                    or any(not isinstance(trial.get(key), list) or any(
+                        not isinstance(sid, str) or sid not in self.sources for sid in trial[key])
+                        for key in ("priority_sources", "deprioritized_sources"))
+                    or not trial["priority_sources"]
+                    or any(self.sources[sid].get("intelligence", {}).get("role") not in ("media", "specialist")
+                           for sid in trial["priority_sources"])):
+                raise rss.CollectionError("覆盖试运行配置无效")
+
+    def _init_db(self):
+        self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS dispatch_state (
+          project TEXT NOT NULL, source TEXT NOT NULL, config TEXT NOT NULL,
+          scope TEXT NOT NULL, next_due TEXT, blocked TEXT, cooldown TEXT, rate_streak INTEGER NOT NULL DEFAULT 0,
+          etag TEXT, modified TEXT, visible_from TEXT, coverage_end TEXT, PRIMARY KEY(project,source));
+        CREATE TABLE IF NOT EXISTS dispatch_jobs (
+          id TEXT PRIMARY KEY, project TEXT NOT NULL, source TEXT NOT NULL, config TEXT NOT NULL,
+          mode TEXT NOT NULL, reason TEXT NOT NULL, operator_note TEXT,
+          status TEXT NOT NULL, created TEXT NOT NULL, due TEXT NOT NULL, deadline TEXT NOT NULL,
+          window_start TEXT, window_end TEXT, attempts INTEGER NOT NULL DEFAULT 0,
+          token TEXT, lease_until TEXT, staged TEXT, result TEXT, error TEXT, finished TEXT, target_url TEXT);
+        CREATE INDEX IF NOT EXISTS dispatch_jobs_ready ON dispatch_jobs(project,status,due);
+        CREATE TABLE IF NOT EXISTS dispatch_triggers (
+          project TEXT NOT NULL, source TEXT NOT NULL, trigger_key TEXT NOT NULL,
+          type TEXT NOT NULL, job TEXT NOT NULL REFERENCES dispatch_jobs(id),
+          at TEXT NOT NULL, PRIMARY KEY(project,source,trigger_key));
+        CREATE TABLE IF NOT EXISTS dispatch_scope_holds (scope TEXT PRIMARY KEY, until TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS dispatch_requests (
+          request_id INTEGER PRIMARY KEY REFERENCES source_requests(id), scope TEXT NOT NULL,
+          budget_lane TEXT NOT NULL DEFAULT 'routine', job_id TEXT);
+        CREATE TABLE IF NOT EXISTS dispatch_trial_review (
+          project TEXT NOT NULL, starts_at TEXT NOT NULL, reviewed_at TEXT NOT NULL, report TEXT NOT NULL,
+          PRIMARY KEY(project,starts_at));
+        CREATE TABLE IF NOT EXISTS dispatch_runtime (
+          project TEXT PRIMARY KEY, heartbeat TEXT, backpressure INTEGER NOT NULL DEFAULT 0, below_since TEXT);
+        CREATE TABLE IF NOT EXISTS dispatch_alerts (
+          project TEXT NOT NULL, source TEXT NOT NULL, kind TEXT NOT NULL, opened TEXT NOT NULL,
+          updated TEXT NOT NULL, closed TEXT, detail TEXT NOT NULL, PRIMARY KEY(project,source,kind));
+        CREATE TABLE IF NOT EXISTS dispatch_gaps (
+          project TEXT NOT NULL, source TEXT NOT NULL, start TEXT NOT NULL,
+          end TEXT NOT NULL, reason TEXT NOT NULL, recorded TEXT NOT NULL, resolved TEXT,
+          PRIMARY KEY(project,source,start,end));
+        CREATE INDEX IF NOT EXISTS dispatch_request_window ON source_requests(requested_at,project_id,source_id);
+        """)
+        with self.transaction():
+            for table, migrations in (
+                ("dispatch_jobs", ("target_url TEXT", "poll_due TEXT")),
+                ("dispatch_requests", ("budget_lane TEXT NOT NULL DEFAULT 'routine'", "job_id TEXT")),
+            ):
+                columns = {row[1] for row in self.db.execute(f"PRAGMA table_info({table})")}
+                for definition in migrations:
+                    if definition.split()[0] not in columns:
+                        self.db.execute(f"ALTER TABLE {table} ADD COLUMN {definition}")
+            self.db.execute("CREATE INDEX IF NOT EXISTS dispatch_requests_job ON dispatch_requests(job_id)")
+            self.db.execute("CREATE INDEX IF NOT EXISTS dispatch_jobs_poll_due ON dispatch_jobs(project,poll_due)")
+            for source_id, source in self.sources.items():
+                self.db.execute("""INSERT OR IGNORE INTO dispatch_requests(request_id,scope)
+                  SELECT id,? FROM source_requests WHERE project_id=? AND source_id=?
+                  AND requested_at>? AND id NOT IN (SELECT request_id FROM dispatch_requests)""",
+                    (self.scope(source), self.project, source_id,
+                    shift(rss.utc_now(), -86400)))
+
+    @contextlib.contextmanager
+    def transaction(self):
+        self.db.execute("BEGIN IMMEDIATE")
+        with self.db:
+            yield
+
+    @staticmethod
+    def scope(source):
+        return source.get("request_scope") or urlsplit(source["url"]).hostname
+
+    def identity(self, source):
+        return self.project, source["source_id"]
+
+    def _window(self, source):
+        return source.get("refresh_interval_seconds", self.settings["refresh_interval_seconds"])
+
+    def _request_limit(self, source):
+        default = self.settings["max_requests_per_day"]
+        return min(default, source.get("max_requests_per_day", default))
+
+    def _trial_window(self):
+        start = self.trial["starts_at"]
+        return start, shift(start, self.trial["duration_hours"] * 3600)
+
+    def _trial_review(self):
+        row = self.db.execute("""SELECT report FROM dispatch_trial_review WHERE project=? AND starts_at=?""",
+                              (self.project, self.trial["starts_at"])).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def _extra_active(self, now):
+        if not self.trial:
+            return False
+        start, end = self._trial_window()
+        if start <= now < end:
+            return True
+        review = self._trial_review() if now >= end else None
+        return bool(review and review["retain_extra"])
+
+    def _priority_poll(self, source, job):
+        return (self.trial and source["source_id"] in self.trial["priority_sources"]
+                and job["reason"] == "scheduled" and job["mode"] in ("live", "baseline"))
+
+    def _recovery_at(self, source, now):
+        if not self.trial or now < self.trial["starts_at"]:
+            return None
+        row = self.db.execute("""SELECT last_checked_at FROM source_health
+          WHERE project_id=? AND source_id=? AND consecutive_failures>=?""",
+          (*self.identity(source), self.policy["failure_alert_count"])).fetchone()
+        return shift(row[0], DAY) if row and row[0] else None
+
+    def _budget_lane(self, source, job, now):
+        if job["attempts"] or not self._extra_active(now) or self._recovery_at(source, now):
+            return "routine"
+        if job["reason"] in TARGETED_CHECKS or self._priority_poll(source, job):
+            limited = self.db.execute("""SELECT 1 FROM source_runs WHERE project_id=? AND source_id=?
+              AND error_code='source_rate_limited' AND finished_at>? LIMIT 1""",
+              (*self.identity(source), shift(now, -DAY))).fetchone()
+            if not limited:
+                return "hotspot" if job["reason"] in TARGETED_CHECKS else "priority"
+        return "routine"
+
+    def _allowed(self, source, now):
+        expires = source.get("authorization_expires_at")
+        return (self.collector.project.get("status") == "active" and source.get("enabled")
+                and (not expires or stamp(datetime.fromisoformat(expires)) > now)
+                and (source.get("format") != "xinhua_index" or any(
+                    self._allowed(self.sources[target],now) for target in source["catalogue_targets"]))
+                and (source.get("format") != "ithome_archive" or self._allowed(self.sources[rss.ITHOME_RSS], now)))
+
+    def _state(self, source, now):
+        key = self.identity(source)
+        self.db.execute("""INSERT OR IGNORE INTO dispatch_state(project,source,config,scope,next_due,cooldown)
+          VALUES(?,?,?,?,?,(SELECT next_allowed_at FROM source_state WHERE project_id=? AND source_id=?))""",
+          (*key, source["config_version"], self.scope(source), now, *key))
+        row = self.db.execute("SELECT * FROM dispatch_state WHERE project=? AND source=?", key).fetchone()
+        if row["config"] != source["config_version"]:
+            self.db.execute("""UPDATE dispatch_state SET config=?,scope=?,blocked=NULL,etag=NULL,
+              modified=NULL,next_due=? WHERE project=? AND source=?""",
+              (source["config_version"], self.scope(source), now, *key))
+            row = self.db.execute("SELECT * FROM dispatch_state WHERE project=? AND source=?", key).fetchone()
+        return row
+
+    def _alert(self, source_id, kind, detail, now):
+        if detail is None:
+            self.db.execute("""UPDATE dispatch_alerts SET closed=?,updated=?
+              WHERE project=? AND source=? AND kind=? AND closed IS NULL""",
+              (now, now, self.project, source_id, kind))
+            return
+        self.db.execute("""INSERT INTO dispatch_alerts VALUES(?,?,?,?,?,NULL,?)
+          ON CONFLICT(project,source,kind) DO UPDATE SET
+          opened=CASE WHEN closed IS NULL THEN opened ELSE excluded.opened END,
+          updated=excluded.updated,closed=NULL,detail=excluded.detail""",
+          (self.project, source_id, kind, now, now, detail))
+
+    def _gap(self, source_id, start, end, reason, now):
+        if start and start < end:
+            self.db.execute("""INSERT INTO dispatch_gaps(project,source,start,end,reason,recorded)
+              VALUES(?,?,?,?,?,?) ON CONFLICT(project,source,start,end) DO UPDATE SET
+              resolved=NULL,reason=excluded.reason""", (self.project, source_id, start, end, reason, now))
+
+    def _live_config(self, source):
+        current = json.loads(self.collector.config_path.read_text(encoding="utf-8"))
+        configured = {item["source_id"]: item for item in current["sources"]}
+        targets = source.get("catalogue_targets", ())
+        if source.get("format") == "ithome_archive":
+            targets = (rss.ITHOME_RSS,)
+        return (current["project"] == self.collector.project and current["settings"] == self.settings
+                and current["scheduler"] == self.policy and configured.get(source["source_id"]) == source
+                and self._allowed(source, rss.utc_now()) and all(
+                    configured.get(target) == self.sources[target] for target in targets))
+
+    def enqueue(self, source_id, reason, key, mode="live", start=None, end=None, note=None, entries=None, target_url=None):
+        if source_id not in self.sources:
+            raise rss.CollectionError("未知来源 ID")
+        source = self.sources[self.catalogue_managers.get(source_id,source_id)]
+        now = rss.utc_now()
+        with rss.project_control.managed_work(self.collector.gate) as allowed:
+            if not allowed:
+                return {"source_id": source_id, "status": "blocked", "reason": "project_paused"}
+            with self.transaction():
+                return self._enqueue(source, reason, key, mode, start, end, note, entries, now, target_url)
+
+    def _enqueue(self, source, reason, key, mode, start, end, note, entries, now, target_url=None):
+        identity = self.identity(source)
+        index = source.get("format") == "xinhua_index"
+        if target_url is not None and (not index or not rss.XINHUA_EDITION.fullmatch(target_url)):
+            raise rss.CollectionError("期次地址超出新华社公开目录范围")
+        if index and (start is not None or end is not None or mode == "push"):
+            raise rss.CollectionError("新华社目录索引仅支持按已发布期次检查")
+        if source.get("format") == "ithome_archive" and mode not in ("live", "baseline"):
+            raise rss.CollectionError("IT之家归档仅检查当天或前一天的公开新闻")
+        prior = self.db.execute("""SELECT job FROM dispatch_triggers WHERE project=? AND source=?
+          AND trigger_key=?""", (*identity, key)).fetchone()
+        if prior:
+            return {"job_id": prior[0], "status": "duplicate"}
+        state = self._state(source, now)
+        if not self._allowed(source, now) or state["blocked"]:
+            return {"source_id": source["source_id"], "status": "blocked",
+                    "reason": state["blocked"] or "project_or_source_inactive"}
+        if source.get("json_shape") == "authorized_delivery" and (mode != "push" or entries is None):
+            return {"source_id": source["source_id"], "status": "blocked", "reason": "delivery_file_required"}
+        targeted = reason in TARGETED_CHECKS
+        if targeted and self.db.execute("""SELECT 1 FROM source_requests
+          WHERE project_id=? AND source_id=? AND requested_at>? LIMIT 1""",
+          (*identity, shift(now, -7200))).fetchone():
+            return {"source_id": source["source_id"], "status": "checked_recently"}
+        merge_states = ("('pending','waiting','running')" if reason == "scheduled" or targeted
+                        else "('pending','waiting')")
+        match = self.db.execute(f"""SELECT id FROM dispatch_jobs WHERE project=? AND source=? AND config=?
+          AND (mode=? OR (?='live' AND mode='baseline')
+               OR (?='baseline' AND ?='scheduled' AND mode='live')) AND status IN {merge_states} AND staged IS NULL
+          AND window_start IS ? AND window_end IS ? AND target_url IS ? ORDER BY created,id LIMIT 1""",
+          (*identity, source["config_version"], mode, mode, mode, reason, start, end, target_url)).fetchone()
+        # A complete push carries its own payload and must retain that payload.
+        if match and entries is None and mode != "push":
+            job_id = match[0]
+            if targeted:
+                self.db.execute("""UPDATE dispatch_jobs SET reason=?,due=MIN(due,?)
+                  WHERE id=? AND status IN ('pending','waiting') AND attempts=0
+                  AND reason NOT IN ('change','recovery','watch_event','targeted_check')""", (reason,now,job_id))
+            elif reason in ("change", "recovery"):
+                due = shift(now, self.policy["merge_seconds"]) if reason == "change" else now
+                self.db.execute("""UPDATE dispatch_jobs SET reason=?,
+                  due=CASE WHEN attempts=0 THEN MIN(due,?) ELSE due END
+                  WHERE id=?""",(reason,due,job_id))
+            status = "merged"
+        else:
+            waiting = self.db.execute("""SELECT COUNT(*) FROM dispatch_jobs WHERE project=?
+              AND status IN ('pending','waiting','running')""", (self.project,)).fetchone()[0]
+            if waiting >= self.policy["queue_capacity"]:
+                if reason == "change":
+                    self._gap(source["source_id"], shift(now, -1), now, "push_queue_full", now)
+                self._alert("", "queue_capacity", "队列达到硬上限，延后新拉取", now)
+                return {"source_id": source["source_id"], "status": "queue_full"}
+            due = shift(now, self.policy["merge_seconds"]) if reason == "change" and entries is None else now
+            job_id = uuid.uuid4().hex
+            payload = json.dumps({"entries": entries, "fetched": now, "bytes": 0}, ensure_ascii=False) if entries is not None else None
+            self.db.execute("""INSERT INTO dispatch_jobs(id,project,source,config,mode,reason,operator_note,
+              status,created,due,deadline,window_start,window_end,staged,target_url)
+              VALUES(?,?,?,?,?,?,?,'pending',?,?,?,?,?,?,?)""", (job_id, *identity, source["config_version"],
+              mode, reason, note, now, due, shift(now, self.policy["recovery_seconds"]), start, end, payload, target_url))
+            status = "queued"
+        self.db.execute("INSERT INTO dispatch_triggers VALUES(?,?,?,?,?,?)", (*identity, key, reason, job_id, now))
+        return {"job_id": job_id, "status": status, "source_id": source["source_id"]}
+
+    def notify(self, source_id, event_id, file=None):
+        source = self.sources.get(source_id)
+        if not source or not source.get("trusted_local_push"):
+            raise rss.CollectionError("该来源尚未启用经授权的本地推送入口")
+        delivery = source.get("json_shape") == "authorized_delivery"
+        if delivery and not self._allowed(source, rss.utc_now()):
+            return {"source_id": source_id, "status": "blocked", "reason": "project_or_source_inactive"}
+        entries = None
+        if file is not None:
+            try:
+                descriptor = os.open(file, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+                with os.fdopen(descriptor, "rb") as handle:
+                    if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+                        raise rss.CollectionError("推送来源须为本地普通文件")
+                    body = handle.read(self.settings["max_feed_bytes"] + 1)
+            except OSError:
+                raise rss.CollectionError("无法读取本地推送文件") from None
+            if len(body) > self.settings["max_feed_bytes"]:
+                raise rss.CollectionError("推送内容超出字节上限")
+            entries = rss.parse_snapshot(body, source, event_id)
+        return self.enqueue(source_id, "change", "event:" + event_id, "push" if entries is not None else "live", entries=entries)
+
+    def _prepare(self, now):
+        with self.transaction():
+            self.db.execute("""INSERT INTO dispatch_runtime(project,heartbeat) VALUES(?,?)
+              ON CONFLICT(project) DO UPDATE SET heartbeat=excluded.heartbeat""", (self.project, now))
+            self.db.execute("""UPDATE dispatch_jobs SET status='waiting',token=NULL,lease_until=NULL
+              WHERE project=? AND status='running' AND lease_until<=?""", (self.project, now))
+            self.db.execute("""UPDATE dispatch_jobs SET status='failed',error='recovery_deadline',finished=?,staged=NULL
+              WHERE project=? AND status IN ('pending','waiting') AND deadline<=?""", (now, self.project, now))
+            for job in self.db.execute("""SELECT * FROM dispatch_jobs WHERE project=? AND status='failed'
+                AND finished=? AND error='recovery_deadline'""", (self.project, now)):
+                self._gap(job["source"], job["window_start"] or job["created"], now, job["error"], now)
+                self._alert(job["source"], "task_failed", job["error"], now)
+            runtime = self.db.execute("SELECT * FROM dispatch_runtime WHERE project=?", (self.project,)).fetchone()
+            size = self.db.execute("""SELECT COUNT(*) FROM dispatch_jobs WHERE project=?
+              AND status IN ('pending','waiting','running')""", (self.project,)).fetchone()[0]
+            aged = self.db.execute("""SELECT 1 FROM dispatch_jobs WHERE project=? AND status IN ('pending','waiting')
+              AND mode IN ('live','push') AND due<=? AND created<=? LIMIT 1""",
+              (self.project, now, shift(now, -self.policy["queue_age_seconds"]))).fetchone()
+            percent = size * 100 / self.policy["queue_capacity"]
+            pressure = runtime["backpressure"]
+            below = runtime["below_since"]
+            if percent >= self.policy["queue_high_percent"] or aged:
+                pressure, below = 1, None
+            elif pressure and percent < self.policy["queue_low_percent"]:
+                below = below or now
+                if now >= shift(below, self.policy["queue_clear_seconds"]):
+                    pressure, below = 0, None
+            else:
+                below = None
+            self.db.execute("UPDATE dispatch_runtime SET backpressure=?,below_since=? WHERE project=?",
+                            (pressure, below, self.project))
+            self._alert("", "queue_backpressure", "队列已优先处理实时/已接收任务" if pressure else None, now)
+            if size < self.policy["queue_capacity"]:
+                self._alert("", "queue_capacity", None, now)
+            for row in self.db.execute("""SELECT DISTINCT source FROM dispatch_jobs WHERE project=?
+                AND status IN ('pending','waiting')""",(self.project,)):
+                if row["source"] not in self.sources:
+                    self.db.execute("""UPDATE dispatch_jobs SET status='blocked',error='source_removed',finished=?,staged=NULL
+                      WHERE project=? AND source=? AND status IN ('pending','waiting')""",
+                      (now,self.project,row["source"]))
+            extra_active = self._extra_active(now)
+            for source in self.sources.values():
+                state = self._state(source, now)
+                identity = self.identity(source)
+                self.db.execute("""UPDATE dispatch_jobs SET status='superseded',finished=?,staged=NULL
+                   WHERE project=? AND source=? AND config<>? AND status IN ('pending','waiting')""",
+                   (now,*identity,source["config_version"]))
+                if source["source_id"] in self.catalogue_managers:
+                    self.db.execute("""UPDATE dispatch_jobs SET status='superseded',finished=?,staged=NULL
+                       WHERE project=? AND source=? AND status IN ('pending','waiting')""",(now,*identity))
+                    continue
+                if not self._allowed(source, now):
+                    self.db.execute("""UPDATE dispatch_jobs SET status='blocked',finished=?,error='source_inactive',staged=NULL
+                       WHERE project=? AND source=? AND status IN ('pending','waiting')""",(now,*identity))
+                    continue
+                if not source.get("poll_enabled", True) or state["blocked"] or state["next_due"] > now:
+                    continue
+                priority = extra_active and source["source_id"] in self.trial["priority_sources"]
+                if pressure and not priority:
+                    continue
+                recovery_at = self._recovery_at(source, now)
+                if recovery_at and recovery_at > now:
+                    continue
+                prior = self.db.execute("""SELECT last_success_at FROM source_health
+                  WHERE project_id=? AND source_id=?""", identity).fetchone()
+                mode = "live" if state["coverage_end"] or (prior and prior[0]) else "baseline"
+                result = self._enqueue(source, "scheduled", "schedule:" + source["config_version"] + ":" + state["next_due"],
+                                       mode, None, None, None, None, now)
+                if result["status"] in ("queued","merged","duplicate"):
+                    if self.trial and source["source_id"] in self.trial["priority_sources"]:
+                        self.db.execute("""UPDATE dispatch_jobs SET poll_due=COALESCE(poll_due,?)
+                          WHERE id=? AND status IN ('pending','waiting','running')""",
+                          (state["next_due"], result["job_id"]))
+                    self.db.execute("UPDATE dispatch_state SET next_due=? WHERE project=? AND source=?",
+                                    (shift(now, self._window(source)), *identity))
+            return pressure
+
+    def _claim(self, source, job_id, token, now):
+        identity = self.identity(source)
+        state = self._state(source, now)
+        if not self._allowed(source, now) or state["blocked"]:
+            return None
+        job = self.db.execute("""SELECT * FROM dispatch_jobs WHERE id=? AND project=? AND source=?
+          AND config=? AND status IN ('pending','waiting') AND due<=?""",
+          (job_id,*identity,source["config_version"],now)).fetchone()
+        if not job:
+            return None
+        active = list(self.db.execute("""SELECT j.project,j.source,s.scope FROM dispatch_jobs j JOIN dispatch_state s
+          ON s.project=j.project AND s.source=j.source WHERE j.status='running' AND j.lease_until>?""", (now,)))
+        if len(active) >= self.policy["global_concurrency"] or sum(row["project"] == self.project for row in active) >= self.policy["project_concurrency"]:
+            return None
+        if any((row["project"], row["source"]) == identity for row in active):
+            return None
+        if any(row["scope"] == self.scope(source) for row in active):
+            return None
+        self.db.execute("UPDATE dispatch_jobs SET status='running',token=?,lease_until=? WHERE id=?",
+                        (token, shift(now, self.policy["lease_seconds"]), job_id))
+        return job
+
+    def _reserve(self, source, job, now):
+        identity = self.identity(source)
+        state = self._state(source, now)
+        scope = self.scope(source)
+        scope_last = self.db.execute("""SELECT MAX(r.requested_at) FROM source_requests r JOIN dispatch_requests d
+          ON d.request_id=r.id WHERE d.scope=?""", (scope,)).fetchone()[0]
+        scope_hold = self.db.execute("""SELECT MAX(until) FROM dispatch_scope_holds WHERE scope=?""",
+                                     (scope,)).fetchone()[0]
+        delay = [value for value in (state["cooldown"], scope_hold) if value and value > now]
+        if scope_last:
+            delay.append(shift(scope_last, self.settings["minimum_request_interval_seconds"]))
+        recovery_at = self._recovery_at(source, now)
+        if recovery_at:
+            delay.append(recovery_at)
+        lane = self._budget_lane(source, job, now)
+        source_limit = self._request_limit(source)
+        if (not job["target_url"] and job["reason"] not in ("change", "recovery")
+                and not (job["mode"] in ("live","baseline") and job["attempts"])):
+            source_limit -= min(source_limit - 1, self.policy["reserved_requests"])
+        project_limit, global_limit = self._total_caps(now)
+        budgets = [
+            ("r.project_id=? AND r.source_id=?", identity, source_limit),
+            ("r.project_id=?", (self.project,), project_limit),
+            ("1=1", (), global_limit),
+            ("r.id IN (SELECT request_id FROM dispatch_requests WHERE scope=?)", (scope,), self.policy["scope_request_limit"]),
+        ]
+        if self._extra_active(now):
+            lane_condition = self._lane_condition(lane)
+            budgets.append((lane_condition, (), self._lane_cap(lane)))
+            if lane == "routine":
+                budgets.append(("r.project_id=? AND " + lane_condition, (self.project,), self.policy["project_request_limit"]))
+        for condition, values, cap in budgets:
+            release = self._budget_release(condition, values, cap, now)
+            if release:
+                delay.append(release)
+        wait_until = max(delay, default=now)
+        if wait_until > now:
+            deadline = job["deadline"]
+            if recovery_at and recovery_at >= deadline:
+                deadline = shift(recovery_at, self.policy["recovery_seconds"])
+            self.db.execute("""UPDATE dispatch_jobs SET status='waiting',due=?,deadline=?,token=NULL,lease_until=NULL
+              WHERE id=?""", (wait_until, deadline, job["id"]))
+            return False
+        request = self.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                  (*identity, now))
+        self.db.execute("""INSERT INTO dispatch_requests(request_id,scope,budget_lane,job_id) VALUES(?,?,?,?)""",
+                        (request.lastrowid, scope, lane, job["id"]))
+        self.db.execute("UPDATE dispatch_jobs SET attempts=attempts+1 WHERE id=?", (job["id"],))
+        return True
+
+    def _owned(self, job_id, token, now):
+        job = self.db.execute("""SELECT * FROM dispatch_jobs WHERE id=? AND token=? AND status='running'
+          AND lease_until>?""", (job_id,token,now)).fetchone()
+        if job is None:
+            raise rss.CollectionError("执行租约已失效")
+        return job
+
+    def _finish(self, job, source, result, now, status="done"):
+        self.db.execute("""UPDATE dispatch_jobs SET status=?,finished=?,error=?,result=?,staged=NULL,
+          token=NULL,lease_until=NULL WHERE id=?""", (status,now,result.get("error"),json.dumps(result,ensure_ascii=False),job["id"]))
+        if status != "done":
+            self._gap(source["source_id"], job["window_start"] or job["created"], job["window_end"] or now,
+                      result["error"], now)
+
+    def _failure(self, source, job, exc, now):
+        identity = self.identity(source)
+        code = getattr(exc, "code", None)
+        state = self._state(source, now)
+        wait = None
+        # Never record request URLs, response text, or provider-supplied reason strings.
+        detail = ("API 业务限流" if isinstance(exc, rss.ProviderRateLimitError) else
+                  "HTTP " + str(code) if isinstance(code, int) else
+                  str(exc) if isinstance(exc, rss.CollectionError) else type(exc).__name__)
+        if code == 429:
+            error = "source_rate_limited"
+            headers = getattr(exc, "headers", None)
+            raw = headers.get("Retry-After", "") if headers else ""
+            if raw.isascii() and raw.isdigit() and len(raw) <= 9:
+                wait = shift(now, int(raw))
+            else:
+                wait = rss.parse_published(raw)
+            streak = state["rate_streak"] + 1
+            wait = max(wait or shift(now, min(14400, 1800 * (2 ** min(streak - 1, 3)))),
+                       shift(now, self.settings["minimum_request_interval_seconds"]))
+            self.db.execute("UPDATE dispatch_state SET cooldown=?,rate_streak=? WHERE project=? AND source=?",
+                            (wait,streak,*identity))
+            self.db.execute("""INSERT INTO dispatch_scope_holds VALUES(?,?)
+              ON CONFLICT(scope) DO UPDATE SET until=MAX(until,excluded.until)""", (self.scope(source),wait))
+            self._alert(source["source_id"],error,"限流恢复时间 " + wait,now)
+        elif code in (401,403,404,410) or isinstance(exc,rss.CollectionError) or (code and code < 500 and code != 408):
+            error = ("authorization_blocked" if code in (401,403) or isinstance(exc,rss.CredentialError)
+                     else "source_invalid")
+            if not job["target_url"]:
+                self.db.execute("UPDATE dispatch_state SET blocked=? WHERE project=? AND source=?", (error,*identity))
+                self._alert(source["source_id"],error,detail,now)
+        else:
+            error = "temporary_failure"
+            delays = self.settings["retry_delays_seconds"]
+            index = min(max(0, job["attempts"] - 1), len(delays) - 1)
+            wait = shift(now, delays[index] + random.randint(0, self.policy["retry_jitter_seconds"]))
+        final = not wait or wait >= job["deadline"] or job["attempts"] >= self.settings["max_attempts"]
+        self.collector._store_run(source, job["created"], now, zero_counts(), "failed",
+                                  {"code":error,"detail":detail})
+        if final:
+            self._finish(job,source,{"error":error,"attempts":job["attempts"]},now,"failed")
+            edition = rss.XINHUA_EDITION.fullmatch(job["target_url"] or "")
+            self._alert(source["source_id"],f"edition_{edition[1]}_failed" if edition else "task_failed",
+                        detail if edition else error,now)
+        else:
+            self.db.execute("""UPDATE dispatch_jobs SET status='waiting',due=?,error=?,token=NULL,lease_until=NULL
+              WHERE id=?""",(wait,error,job["id"]))
+
+    def _stage(self, source, job, validators, now):
+        if source.get("format") == "xinhua_index":
+            return self._stage_catalogue(source, job, validators)
+        if source.get("format") == "ithome_archive":
+            local_day = datetime.fromisoformat(job["created"]).astimezone(rss.ITHOME_TZ).date()
+            day = local_day + timedelta(days=source["archive_day_offset"])
+            source = {**source, "url": f"{rss.ITHOME_ARCHIVE}{day.isoformat()}.html"}
+            validators = {}
+        credential = (self.collector.config_path.resolve().parent / "credentials",) if source.get("credential") else ()
+        body, etag, modified = read_snapshot(source, self.settings, validators, *credential)
+        entries = None if body is None else rss.parse_snapshot(body, source)
+        return {"entries":entries,"etag":etag,"modified":modified,
+                "window_end":now,"fetched":rss.utc_now(),"bytes":len(body or b"")}
+
+    def _stage_catalogue(self, source, job, validators):
+        address = job["target_url"]
+        if address and not rss.XINHUA_EDITION.fullmatch(address):
+            raise rss.CollectionError("期次地址超出新华社公开目录范围")
+        request_source = dict(source, url=address) if address else source
+        body, etag, modified = read_snapshot(request_source, self.settings, {} if address else validators)
+        payload = {"etag":etag,"modified":modified,"fetched":rss.utc_now(),"bytes":len(body or b"")}
+        if not address:
+            payload["editions"] = None if body is None else rss.catalogue_editions(body, source)
+        else:
+            rows = rss.catalogue_rows(body)
+            destinations = (self.sources[sid] for sid in source["catalogue_targets"])
+            payload["routed_entries"] = {
+                target["source_id"]:rss.catalogue_entries(rows,target,address,rss.XINHUA_PUBLISHERS[target["platform_id"]])
+                for target in destinations}
+        return payload
+
+    def _save_catalogue(self, source, job, now):
+        payload = json.loads(job["staged"])
+        identity = self.identity(source)
+        totals = zero_counts()
+        result = {"job_id":job["id"],"source_id":source["source_id"],"status":"success", "attempts":job["attempts"]}
+        edition = rss.XINHUA_EDITION.fullmatch(job["target_url"] or "")
+        if edition:
+            routed = {}
+            for sid, entries in payload["routed_entries"].items():
+                destination = self.sources[sid]
+                if not self._allowed(destination, now) or not entries:
+                    continue
+                limit = min(destination.get("max_items_per_run",self.settings["max_items_per_source"]),
+                            self.settings["max_items_per_source"])
+                accepted = []
+                for entry in entries[:limit]:
+                    prior = self.collector._existing_entry(destination, entry)
+                    prior_edition = rss.XINHUA_EDITION.fullmatch(prior["evidence_url"] or "") if prior else None
+                    if not prior_edition or int(prior_edition[1]) <= int(edition[1]):
+                        accepted.append(entry)
+                counts = self.collector._store_entries(destination,accepted,payload["fetched"])
+                counts["duplicates"] += min(len(entries),limit) - len(accepted)
+                counts["filtered"] += max(0,len(entries)-limit)
+                counts["items_read"] = len(entries)
+                self.collector._store_run(destination,job["created"],now,counts,"success",feed_bytes=payload["bytes"])
+                routed[sid] = counts
+                totals = {key:totals[key]+counts[key] for key in totals}
+            result.update(edition=int(edition[1]),routed=routed,not_modified=False)
+            self._alert(source["source_id"],f"edition_{edition[1]}_failed",None,now)
+        else:
+            addresses = payload["editions"]
+            queued = [self._enqueue(source,"edition",f"edition:{source['config_version']}:{url}","live",
+                                    None,None,None,None,now,url) for url in addresses or ()]
+            complete = all(row["status"] in ("queued","merged","duplicate") for row in queued)
+            if addresses is not None:
+                self.db.execute("UPDATE dispatch_state SET etag=?,modified=? WHERE project=? AND source=?",
+                                (payload["etag"] if complete else None,payload["modified"] if complete else None,*identity))
+            self.db.execute("UPDATE dispatch_state SET next_due=? WHERE project=? AND source=?",
+                            (shift(now,self._window(source)),*identity))
+            result.update(not_modified=addresses is None, editions_seen=len(addresses or ()),
+                          editions_queued=sum(row["status"]=="queued" for row in queued))
+            self._alert(source["source_id"],"task_failed",None,now)
+        self.db.execute("UPDATE dispatch_state SET cooldown=NULL,rate_streak=0 WHERE project=? AND source=?",identity)
+        self._alert(source["source_id"],"source_rate_limited",None,now)
+        run_id = self.collector._store_run(source,job["created"],now,totals,"success",feed_bytes=payload["bytes"])
+        result.update(run_id=run_id,**totals)
+        self._finish(job,source,result,now)
+        return result
+
+    def _save_batch(self, source, job, now):
+        if source.get("format") == "xinhua_index":
+            return self._save_catalogue(source,job,now)
+        state = self._state(source, now)
+        payload = json.loads(job["staged"])
+        archive = source.get("format") == "ithome_archive"
+        direct = source.get("format") in ("browser_article", "html_article", "ithome_archive")
+        destination = source
+        if archive:
+            destination = {**self.sources[rss.ITHOME_RSS], "access_basis": source["access_basis"],
+                           "config_version": source["config_version"]}
+        mode = job["mode"]
+        end = job["window_end"] or payload.get("window_end",payload["fetched"])
+        coverage = state["coverage_end"]
+        if not coverage:
+            prior = self.db.execute("""SELECT last_success_at FROM source_health WHERE project_id=? AND source_id=?""",
+                                    self.identity(source)).fetchone()
+            coverage = prior[0] if prior else None
+        floor = shift(end, -self.settings["lookback_days"] * 86400)
+        start = job["window_start"] or floor
+        if mode == "live" and coverage and not archive:
+            recovery_floor = shift(end, -self.policy["max_backfill_days"] * 86400)
+            recovery_start = min(coverage, recovery_floor)
+            self._gap(source["source_id"], recovery_start, recovery_floor, "automatic_backfill_limit",now)
+            start = job["window_start"] or max(floor,recovery_floor,shift(coverage,-self.policy["overlap_seconds"]))
+        entries = payload["entries"]
+        counts = zero_counts()
+        totals = payload.get("totals", zero_counts())
+        visible = payload.get("visible")
+        left = []
+        if entries is not None:
+            if "visible" not in payload:
+                visible = min((entry["source_published_at"] for entry in entries if entry["source_published_at"]),
+                              default=None)
+                selected = {}
+                explicit_window = job["window_start"] is not None
+                direct_work = direct and not explicit_window
+                profile = destination.get("intelligence", {})
+                for entry in entries:
+                    if profile.get("ai_only_ingestion") and not is_ai(entry, profile):
+                        counts["filtered"] += 1
+                        continue
+                    published = entry["source_published_at"]
+                    if not direct_work and mode in ("backfill","baseline") and (
+                            (published and not start <= published < end)
+                            or (not published and (explicit_window or "platform_id" not in source))):
+                        counts["filtered"] += 1
+                        continue
+                    if not direct_work and mode == "live" and published and published < start:
+                        counts["filtered"] += 1
+                        continue
+                    if (mode == "live" or archive) and published and published > end:
+                        counts["filtered"] += 1
+                        continue
+                    if entry["source_object_id"] in selected:
+                        counts["duplicates"] += 1
+                        counts["items_read"] += 1
+                    else:
+                        selected[entry["source_object_id"]] = entry
+                entries = list(selected.values())
+            limit = min(source.get("max_items_per_run",self.settings["max_items_per_source"]),
+                        self.settings["max_items_per_source"])
+            batch = []
+            for entry in entries[:limit]:
+                stored = self.collector._existing_entry(destination, entry)
+                # Archive entries are metadata only. Preserve any richer copy already collected via RSS.
+                if stored and (archive or stored["last_collected_at"] > payload["fetched"]):
+                    counts["duplicates"] += 1
+                    if archive:
+                        counts["items_read"] += 1
+                    continue
+                batch.append(entry)
+            for key, value in self.collector._store_entries(destination,batch,payload["fetched"]).items():
+                counts[key] += value
+            left = entries[limit:]
+            latest = max((entry["source_published_at"] for entry in batch if entry["source_published_at"]),default="")
+            payload["latest"] = max(payload.get("latest",""),latest)
+        totals = {key: totals[key] + counts[key] for key in totals}
+        if left:
+            payload.update(entries=left,visible=visible,totals=totals)
+            self.db.execute("""UPDATE dispatch_jobs SET status='pending',staged=?,due=?,window_start=?,window_end=?,
+              token=NULL,lease_until=NULL WHERE id=?""",(json.dumps(payload,ensure_ascii=False),now,start,end,job["id"]))
+            return {"job_id":job["id"],"status":"batch_saved","remaining":len(left)}
+        identity = self.identity(source)
+        if mode != "push" and not direct:
+            visible = state["visible_from"] if entries is None else visible
+            required = start if mode in ("baseline","backfill") else max(start,coverage or start)
+            if not visible or visible > required:
+                reason = ("rss_history_not_visible" if source.get("format", "rss") == "rss"
+                          else "snapshot_history_not_visible")
+                self._gap(source["source_id"], required, min(visible or end, end), reason, now)
+            if mode in ("live","baseline"):
+                self.db.execute("""UPDATE dispatch_state SET next_due=?, coverage_end=MAX(COALESCE(coverage_end,''),?),
+                  visible_from=?,etag=?,modified=?,cooldown=NULL,rate_streak=0 WHERE project=? AND source=?""",
+                  (shift(now,self._window(source)),end,visible,state["etag"] if entries is None else payload["etag"],
+                   state["modified"] if entries is None else payload["modified"],*identity))
+                self.db.execute("""INSERT INTO source_state(project_id,source_id,cursor_published_at)
+                  VALUES(?,?,?) ON CONFLICT(project_id,source_id) DO UPDATE SET cursor_published_at=
+                  MAX(COALESCE(source_state.cursor_published_at,''),COALESCE(excluded.cursor_published_at,''))
+                  """,(*identity,payload.get("latest") or None))
+            if visible and visible < end:
+                self.db.execute("""UPDATE dispatch_gaps SET resolved=? WHERE project=? AND source=? AND resolved IS NULL
+                  AND start>=? AND end<=?""",(now,*identity,max(visible,start),end))
+        if direct:
+            self.db.execute("""UPDATE dispatch_state SET next_due=?,cooldown=NULL,rate_streak=0,etag=?,modified=?
+              WHERE project=? AND source=?""", (shift(now,self._window(source)),
+                state["etag"] if entries is None else payload["etag"],
+                state["modified"] if entries is None else payload["modified"],*identity))
+        run_id = self.collector._store_run(source,job["created"],now,totals,"success",feed_bytes=payload["bytes"])
+        self.db.execute("UPDATE source_runs SET window_start=?,window_end=? WHERE id=?",(start,end,run_id))
+        result = {"job_id":job["id"],"source_id":source["source_id"],"status":"success","run_id":run_id,
+                  "not_modified":entries is None,"attempts":job["attempts"],**totals}
+        self._finish(job,source,result,now)
+        for kind in ("task_failed","source_rate_limited"):
+            if mode == "live":
+                self._alert(source["source_id"],kind,None,now)
+        return result
+
+    def _execute(self, source, job_id):
+        token = uuid.uuid4().hex
+        now = rss.utc_now()
+        with self.transaction():
+            job = self._claim(source,job_id,token,now)
+            if not job:
+                return {"job_id":job_id,"status":"waiting"}
+            if not self._live_config(source):
+                self._finish(job,source,{"error":"configuration_changed"},now,"blocked")
+                return {"job_id":job_id,"status":"blocked"}
+            if not job["staged"]:
+                if job["attempts"] >= self.settings["max_attempts"]:
+                    self._finish(job,source,{"error":"attempts_exhausted"},now,"failed")
+                    self._alert(source["source_id"],"task_failed","重启后已达到请求尝试上限",now)
+                    return {"job_id":job_id,"status":"failed"}
+                if not self._reserve(source,job,now):
+                    return {"job_id":job_id,"status":"waiting"}
+                state = self._state(source,now)
+                validators = {header: state[field] for header,field in
+                    (("If-None-Match","etag"),("If-Modified-Since","modified")) if state[field] and job["mode"] == "live"}
+        if not job["staged"]:
+            try:
+                payload = self._stage(source,job,validators,now)
+            except (OSError, rss.http.client.HTTPException, rss.CollectionError) as exc:
+                with self.transaction():
+                    current = self._owned(job_id,token,rss.utc_now())
+                    self._failure(source,current,exc,rss.utc_now())
+                if isinstance(exc,urllib.error.HTTPError) and exc.fp is not None:
+                    exc.close()
+                return {"job_id":job_id,"status":"fetch_failed"}
+            with self.transaction():
+                self._owned(job_id,token,rss.utc_now())
+                self.db.execute("UPDATE dispatch_jobs SET staged=? WHERE id=?",
+                                (json.dumps(payload,ensure_ascii=False),job_id))
+        with self.transaction():
+            now = rss.utc_now()
+            current = self._owned(job_id,token,now)
+            if not self._live_config(source):
+                self._finish(current,source,{"error":"configuration_changed"},now,"blocked")
+                return {"job_id":job_id,"status":"blocked"}
+            return self._save_batch(source,current,now)
+
+    def tick(self):
+        with rss.project_control.managed_work(self.collector.gate) as allowed:
+            if not allowed:
+                return {"status": "paused"}
+            return self._tick()
+
+    def _tick(self):
+        lock_path = self.collector.db_path.with_suffix(".scheduler.lock")
+        with lock_path.open("a") as lock:
+            try:
+                fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return {"status":"busy"}
+            now = rss.utc_now()
+            self._review_if_due(now)
+            pressure = self._prepare(now)
+            jobs = self.db.execute("""SELECT j.id,j.source,j.mode,j.reason,j.staged,j.attempts,j.poll_due,j.created
+              FROM dispatch_jobs j JOIN dispatch_state s ON s.project=j.project AND s.source=j.source
+              WHERE j.project=? AND j.status IN ('pending','waiting') AND j.due<=? AND s.blocked IS NULL
+              ORDER BY j.created,j.id""", (self.project,now)).fetchall()
+            extra_active = self._extra_active(now)
+            deprioritized = self.trial["deprioritized_sources"] if self.trial else ()
+
+            def order(job):
+                source = self.sources.get(job["source"], {})
+                due = job["poll_due"] or job["created"]
+                if job["staged"] is not None:
+                    return (0, "", 0, False)
+                poll_priority = source.get("poll_priority", 0)
+                lane = self._budget_lane(source, job, now) if source and extra_active else "routine"
+                if lane == "hotspot":
+                    return (1, due, 0, False)
+                if (poll_priority >= OFFICIAL_LAUNCH_POLL_PRIORITY
+                        and source.get("intelligence", {}).get("role") == "primary"
+                        and job["mode"] in ("live", "baseline")):
+                    return (2, "", -poll_priority, job["mode"] != "live")
+                if lane == "priority":
+                    return (3, due, 0, False)
+                return (4, "", 1 if job["source"] in deprioritized else -poll_priority,
+                        job["mode"] != "live")
+
+            jobs.sort(key=order)
+            batch = {}
+            scopes = set()
+            realtime = any(job["mode"] in ("live","push") or job["staged"] for job in jobs)
+            for job in jobs:
+                source = self.sources.get(job["source"])
+                if not source:
+                    continue
+                scope = self.scope(source)
+                if source["source_id"] in batch or scope in scopes:
+                    continue
+                if (pressure and realtime and not job["staged"] and job["mode"] in ("backfill","baseline")
+                        and not (extra_active and (self._priority_poll(source,job) or job["reason"] in TARGETED_CHECKS))):
+                    continue
+                batch[source["source_id"]] = job["id"]
+                scopes.add(scope)
+                if len(batch) == min(self.policy["project_concurrency"],self.policy["global_concurrency"]):
+                    break
+            with ThreadPoolExecutor(max_workers=self.policy["project_concurrency"]) as pool:
+                futures = [pool.submit(self._worker,source_id,job_id) for source_id,job_id in batch.items()]
+                return {"status":"ok","heartbeat":now,"results":[future.result() for future in futures]}
+
+    def _worker(self, source_id, job_id):
+        collector = rss.Collector(self.collector.config_path,self.collector.db_path)
+        try:
+            scheduler = Scheduler(collector)
+            if collector.gate and collector.gate.state()["mode"] != "running":
+                return {"job_id": job_id, "status": "paused"}
+            return scheduler._execute(scheduler.sources[source_id],job_id)
+        finally:
+            collector.close()
+
+    def watch(self):
+        now = rss.utc_now()
+        self._review_if_due(now)
+        try:
+            components = rss.components.execute("status")
+        except rss.components.ComponentError as error:
+            components = {"ready": False, "error": str(error)}
+        with self.transaction():
+            for budget in self.request_budgets(now):
+                self._alert("", budget["scope"] + "_request_budget",
+                            "滚动 24 小时请求次数 %s/%s，下次可用 %s" %
+                            (budget["used"], budget["limit"], budget["next_capacity_at"])
+                            if budget["exhausted"] else None, now)
+            lanes = {budget["scope"]: budget for budget in self.lane_budgets(now)}
+            for lane in ("routine", "priority", "hotspot"):
+                budget = lanes.get(lane)
+                self._alert("", lane + "_request_budget",
+                            "滚动 24 小时请求次数 %s/%s，下次可用 %s" %
+                            (budget["used"], budget["limit"], budget["next_capacity_at"])
+                            if budget and budget["exhausted"] else None, now)
+            if self._extra_active(now):
+                for detail in self._overdue_priority(now):
+                    self._alert(detail["source"], "priority_poll_late",
+                                "重点来源检查已超过时效目标，应检查时间 " + detail["poll_due"], now)
+                self.db.execute("""UPDATE dispatch_alerts SET closed=?,updated=? WHERE project=?
+                  AND kind='priority_poll_late' AND closed IS NULL AND NOT EXISTS (
+                    SELECT 1 FROM dispatch_jobs j WHERE j.project=dispatch_alerts.project
+                    AND j.source=dispatch_alerts.source AND j.status IN ('pending','waiting')
+                    AND j.attempts=0 AND j.poll_due<=?)""",
+                    (now, now, self.project, shift(now, -self.trial["due_sla_seconds"])))
+            else:
+                self.db.execute("""UPDATE dispatch_alerts SET closed=?,updated=? WHERE project=?
+                  AND kind='priority_poll_late' AND closed IS NULL""", (now, now, self.project))
+            self._alert("", "component_unavailable", components.get("error", "解析组件版本不符或未安装")
+                        if not components["ready"] else None, now)
+            for component in components.get("platform_components", []):
+                for source in self.sources.values():
+                    if source.get("format") == "xhs_search":
+                        self._alert(source["source_id"], "component_maintenance", component["warning"], now)
+            runtime = self.db.execute("SELECT heartbeat FROM dispatch_runtime WHERE project=?",(self.project,)).fetchone()
+            late = not runtime or not runtime[0] or runtime[0] <= shift(now,-self.policy["heartbeat_timeout_seconds"])
+            self._alert("","heartbeat_missing","调度心跳超过阈值" if late else None,now)
+            for source in self.sources.values():
+                identity = self.identity(source)
+                active = self._allowed(source,now)
+                row = self.db.execute("""SELECT last_success_at,consecutive_failures FROM source_health
+                  WHERE project_id=? AND source_id=?""",identity).fetchone()
+                silent = (row and row[0] and row[0] <= shift(now,-source.get("max_silence_seconds",self._window(source)*3)))
+                failed = row and row[1] >= self.policy["failure_alert_count"]
+                self._alert(source["source_id"],"source_stale","已超过来源检查阈值或失败次数" if active and (silent or failed) else None,now)
+                requests = self.db.execute("""SELECT COUNT(*) FROM source_requests WHERE project_id=?
+                  AND source_id=? AND requested_at>?""",(*identity,shift(now,-86400))).fetchone()[0]
+                budget = requests * 100 >= self._request_limit(source) * self.policy["budget_warning_percent"]
+                self._alert(source["source_id"],"request_budget","滚动 24 小时请求次数 " + str(requests) if budget else None,now)
+                gaps = self.db.execute("""SELECT COUNT(*) FROM dispatch_gaps WHERE project=? AND source=? AND resolved IS NULL""",
+                                       identity).fetchone()[0]
+                self._alert(source["source_id"],"coverage_gap","未复核覆盖区间 " + str(gaps) if gaps else None,now)
+        return self.status()
+
+    def platform_status(self, source_catalog):
+        if not self.collector.config.get("platform_scope"):
+            return []
+        health = {row["source_id"]: row for row in self.db.execute("""
+            SELECT h.source_id,h.status,r.source_config_version,
+                   MAX(CASE WHEN evidence.feed_bytes>0 THEN 1 ELSE 0 END) AS observed,
+                   MAX(CASE WHEN evidence.feed_bytes=0 THEN 1 ELSE 0 END) AS delivered
+            FROM source_health h JOIN source_runs r ON r.id=h.latest_run_id
+            LEFT JOIN source_runs evidence ON evidence.project_id=h.project_id AND evidence.source_id=h.source_id
+              AND evidence.source_config_version=r.source_config_version
+              AND evidence.status='success' AND evidence.items_read>0
+            WHERE h.project_id=? GROUP BY h.source_id,h.status,r.source_config_version
+            """, (self.project,))}
+        counts = {row[0]: row[1] for row in self.db.execute(
+            "SELECT source_id, COUNT(*) FROM raw_signals WHERE project_id=? GROUP BY source_id", (self.project,))}
+        result = []
+        for platform in self.collector.config["platform_scope"]:
+            sources = [source for source in source_catalog if source["platform_id"] == platform["platform_id"]]
+            active = [source["source_id"] for source in sources if source["active"]]
+            total = sum(counts.get(source["source_id"], 0) for source in sources)
+            observed = [source_id for source_id in active if source_id in health
+                        and health[source_id]["status"] == "success"
+                        and health[source_id]["source_config_version"] == self.sources[source_id]["config_version"]
+                        and counts.get(source_id, 0)]
+            catalogs = [source_id for source_id in observed if health[source_id]["observed"]
+                        and self.sources[source_id].get("format") in ("publisher_catalogue", "publisher_links")]
+            headlines = [source_id for source_id in observed if health[source_id]["observed"]
+                         and self.sources[source_id].get("format") == "browser_headlines"]
+            ready = [source_id for source_id in observed if health[source_id]["observed"]
+                     and self.sources[source_id].get("json_shape") != "authorized_delivery"
+                     and source_id not in catalogs and source_id not in headlines]
+            delivered = [source_id for source_id in observed if health[source_id]["delivered"]
+                         and self.sources[source_id].get("json_shape") == "authorized_delivery"]
+            state = "enabled_unverified" if active else "pending"
+            if ready:
+                state = "verified"
+            elif headlines:
+                state = "headlines_verified"
+            elif catalogs:
+                state = "catalogue_verified"
+            elif delivered:
+                state = "delivery_received"
+            result.append(dict(platform, state=state, records=total,
+                               source_ids=[source["source_id"] for source in sources],
+                               verified_sources=ready, headline_sources=headlines,
+                               delivery_sources=delivered, catalogue_sources=catalogs))
+        return result
+
+    def _total_caps(self, now):
+        extra = self.trial["priority_requests"] + self.trial["hotspot_requests"] if self._extra_active(now) else 0
+        return self.policy["project_request_limit"] + extra, self.policy["global_request_limit"] + extra
+
+    def _lane_cap(self, lane):
+        return self.policy["global_request_limit"] if lane == "routine" else self.trial[lane + "_requests"]
+
+    @staticmethod
+    def _lane_condition(lane):
+        if lane == "routine":
+            return "NOT EXISTS (SELECT 1 FROM dispatch_requests d WHERE d.request_id=r.id AND d.budget_lane<>'routine')"
+        return "EXISTS (SELECT 1 FROM dispatch_requests d WHERE d.request_id=r.id AND d.budget_lane='" + lane + "')"
+
+    def _budget_release(self, condition, values, cap, now):
+        row = self.db.execute(f"""SELECT r.requested_at FROM source_requests r WHERE {condition}
+          AND r.requested_at>? ORDER BY r.requested_at DESC,r.id DESC LIMIT 1 OFFSET ?""",
+          (*values, shift(now, -DAY), cap - 1)).fetchone()
+        return shift(row[0], DAY) if row else None
+
+    def _budget_status(self, scope, condition, values, limit, now):
+        count = self.db.execute(f"""SELECT COUNT(*) FROM source_requests r WHERE {condition}
+          AND r.requested_at>?""", (*values, shift(now, -DAY))).fetchone()[0]
+        return {"scope": scope, "used": count, "limit": limit, "exhausted": count >= limit,
+                "next_capacity_at": self._budget_release(condition, values, limit, now)}
+
+    def request_budgets(self, now):
+        project_limit, global_limit = self._total_caps(now)
+        return [self._budget_status("project", "r.project_id=?", (self.project,), project_limit, now),
+                self._budget_status("global", "1=1", (), global_limit, now)]
+
+    def lane_budgets(self, now):
+        if not self._extra_active(now):
+            return []
+        return [self._budget_status(lane, self._lane_condition(lane), (), self._lane_cap(lane), now)
+                for lane in ("routine", "priority", "hotspot")]
+
+    def _overdue_priority(self, now):
+        cutoff = shift(now, -self.trial["due_sla_seconds"])
+        return self.db.execute("""SELECT source,MIN(poll_due) AS poll_due FROM dispatch_jobs
+          WHERE project=? AND status IN ('pending','waiting') AND attempts=0 AND poll_due<=?
+          GROUP BY source""", (self.project, cutoff))
+
+    def _priority_timeliness(self, start, end):
+        sources = self.trial["priority_sources"]
+        placeholders = ",".join("?" for _ in sources)
+        cutoff = shift(end, -self.trial["due_sla_seconds"])
+        counts = {sid: {"due": 0, "on_time": 0} for sid in sources}
+        for row in self.db.execute(f"""SELECT j.source,j.poll_due,MIN(r.requested_at) AS checked
+          FROM dispatch_jobs j LEFT JOIN dispatch_requests d ON d.job_id=j.id
+          LEFT JOIN source_requests r ON r.id=d.request_id
+          WHERE j.project=? AND j.source IN ({placeholders}) AND j.poll_due>=? AND j.poll_due<=?
+          AND j.status NOT IN ('superseded','blocked') GROUP BY j.id""", (self.project,*sources,start,cutoff)):
+            counts[row["source"]]["due"] += 1
+            if row["checked"] and row["checked"] <= shift(row["poll_due"], self.trial["due_sla_seconds"]):
+                counts[row["source"]]["on_time"] += 1
+        return counts
+
+    def _review_if_due(self, now):
+        if not self.trial:
+            return
+        start, end = self._trial_window()
+        if now < end or self._trial_review():
+            return
+        days = self.trial["duration_hours"] // 24
+        baseline = [coverage_snapshot(self.collector, shift(start, -DAY * offset))
+                    for offset in range(days - 1, -1, -1)]
+        treatment = [coverage_snapshot(self.collector, shift(start, DAY * day)) for day in range(1, days + 1)]
+        timeliness = self._priority_timeliness(start, end)
+        due = sum(row["due"] for row in timeliness.values())
+        on_time = sum(row["on_time"] for row in timeliness.values())
+        old_fresh = sum(day["fresh"] for day in baseline)
+        new_fresh = sum(day["fresh"] for day in treatment)
+        publisher_growth = (sum(day["independent_publishers"] for day in treatment)
+                            - sum(day["independent_publishers"] for day in baseline))
+        checks = {
+            "priority_timeliness": all(row["due"] for row in timeliness.values())
+                                   and on_time * 100 >= due * self.trial["due_sla_percent"],
+            "fresh_signals": new_fresh - old_fresh >= days
+                             and (new_fresh - old_fresh) * 100 >= old_fresh * self.trial["min_fresh_growth_percent"],
+            "independent_publishers": publisher_growth >= days * self.trial["min_publishers_per_day"],
+        }
+        report = {"starts_at": start, "ends_at": end, "reviewed_at": now, "baseline": baseline,
+                  "trial": treatment, "priority": timeliness, "due": due, "on_time": on_time,
+                  "checks": checks, "retain_extra": all(checks.values())}
+        with self.transaction():
+            written = self.db.execute("INSERT OR IGNORE INTO dispatch_trial_review VALUES(?,?,?,?)",
+                                      (self.project, start, now, json.dumps(report,ensure_ascii=False)))
+            if written.rowcount:
+                self._alert("", "coverage_trial_review", f"{self.trial['duration_hours']} 小时试运行验收完成，"
+                            + ("保留额外额度" if report["retain_extra"] else "恢复常规额度"), now)
+
+    def status(self):
+        result = self.collector.status()
+        try:
+            result["components"] = rss.components.execute("status")
+        except rss.components.ComponentError as error:
+            result["components"] = {"ready": False, "error": str(error)}
+        now = rss.utc_now()
+        result["source_catalog"] = [
+            {"source_id": source["source_id"], "name": source["name"],
+             "platform_id": source.get("platform_id", source["source_id"]),
+             "format": source.get("format", "rss"), "active": self._allowed(source, now),
+             "parser": "feedparser" if source.get("format", "rss") == "rss" else "trafilatura" if source.get("format") == "html_article" else "platform_adapter",
+             "body_extractor": source.get("body_extractor"),
+             "request_unit": "browser_workflow" if source.get("format") == "xhs_search" else "page_navigation" if source.get("format") in ("browser_headlines", "browser_profile", "browser_article") else "http_request",
+             "local_delivery": source.get("json_shape") == "authorized_delivery",
+             "refresh_interval_seconds": self._window(source), "max_requests_per_day": self._request_limit(source),
+             "license_status": source["license_status"],
+             "poll_enabled": source.get("poll_enabled", True),
+             "intelligence": source.get("intelligence")}
+            for source in self.sources.values()
+        ]
+        result["platform_scope"] = self.platform_status(result["source_catalog"])
+        result["scheduler"] = {
+            "request_budgets": self.request_budgets(now),
+            "runtime": [dict(row) for row in self.db.execute("SELECT * FROM dispatch_runtime WHERE project=?",(self.project,))],
+            "sources": [dict(row) for row in self.db.execute("""SELECT s.source,s.next_due,s.blocked,s.cooldown,
+                s.visible_from,s.coverage_end AS last_snapshot_through,
+                (SELECT MIN(g.start) FROM dispatch_gaps g WHERE g.project=s.project AND g.source=s.source
+                  AND g.resolved IS NULL) AS earliest_open_gap,
+                (SELECT COUNT(*) FROM source_requests r WHERE r.project_id=s.project AND r.source_id=s.source
+                  AND r.requested_at>?) AS requests_last_24h
+                FROM dispatch_state s WHERE s.project=? ORDER BY s.source""",
+                (shift(rss.utc_now(),-86400),self.project))],
+            "jobs": [dict(row) for row in self.db.execute("""SELECT id,source,mode,reason,status,due,attempts,error,finished,result,target_url
+                FROM dispatch_jobs WHERE project=? ORDER BY created DESC,id LIMIT 20""",(self.project,))],
+            "alerts": [dict(row) for row in self.db.execute("""SELECT * FROM dispatch_alerts WHERE project=? AND closed IS NULL
+                ORDER BY source,kind""",(self.project,))],
+            "gaps": [dict(row) for row in self.db.execute("""SELECT * FROM dispatch_gaps WHERE project=? AND resolved IS NULL
+                ORDER BY recorded DESC LIMIT 20""",(self.project,))],
+        }
+        if self.trial:
+            start, end = self._trial_window()
+            result["scheduler"]["coverage_trial"] = {
+                "starts_at": start, "ends_at": end, "extra_active": self._extra_active(now),
+                "lanes": self.lane_budgets(now), "priority_sources": self.trial["priority_sources"],
+                "review": self._trial_review(),
+            }
+        for source in result["scheduler"]["sources"]:
+            through = source["last_snapshot_through"]
+            gap = source["earliest_open_gap"]
+            source["coverage_through_before_gap"] = min(through, gap) if through and gap else through
+        return result
+
+
+def cli(scheduler, args, parser):
+    action = args.action
+    if action == "status":
+        return scheduler.status()
+    if action == "tick":
+        return scheduler.tick()
+    if action == "watch":
+        status = scheduler.watch()
+        return {"alerts": status["scheduler"]["alerts"]}
+    if action == "notify":
+        return scheduler.notify(args.source_id,args.event_id,args.file)
+    if action == "retry":
+        row = scheduler.db.execute("""SELECT * FROM dispatch_jobs WHERE id=? AND project=?
+          AND status IN ('failed','blocked')""",(args.job_id,scheduler.project)).fetchone()
+        if not row or row["mode"] == "push":
+            parser.error("需要本项目可重跑的来源任务。完整推送须由来源重投。")
+        return scheduler.enqueue(row["source"],"recovery","retry:" + args.request_id,row["mode"],
+                                 row["window_start"],row["window_end"],args.reason,target_url=row["target_url"])
+
+    selected = [args.source_id] if action in ("source","request") else [
+        sid for sid, source in scheduler.sources.items() if source.get("enabled")
+        and source.get("json_shape") != "authorized_delivery" and sid not in scheduler.catalogue_managers]
+    key = "manual:" + (args.request_id if action == "request" else uuid.uuid4().hex)
+    mode = args.mode if action == "request" else "live"
+    windows = [(None,None)]
+    if mode != "live":
+        try:
+            start = datetime.fromisoformat(args.start)
+            end = datetime.fromisoformat(args.end)
+            if start.tzinfo is None or end.tzinfo is None or start >= end:
+                raise ValueError()
+            if end > datetime.fromisoformat(rss.utc_now()) or start < end - timedelta(days=scheduler.settings["lookback_days"]):
+                raise ValueError()
+        except (TypeError, ValueError):
+            parser.error("需提供带时区的合法起止时间，窗口不能超出项目设定或延伸到未来")
+        windows = [(stamp(start),stamp(end))]
+        if mode == "backfill":
+            windows = []
+            while start < end:
+                through = min(start + timedelta(days=1),end)
+                windows.append((stamp(start),stamp(through)))
+                start = through
+    reason = ("targeted_check" if action == "request" and mode == "live"
+              and scheduler._extra_active(rss.utc_now()) else "manual")
+    results = [scheduler.enqueue(sid,reason,key + ":" + (start or ""),mode,start,end,
+                                args.reason if action == "request" else "Harness 手动检查")
+               for sid in selected for start,end in windows]
+    return {"tasks":results}
+
+
+def serve(config_path, db_path):
+    """Reload project policy for each pass so pause and config changes take effect."""
+    while True:
+        try:
+            collector = rss.Collector(config_path, db_path)
+            try:
+                result = Scheduler(collector).tick()
+                if result.get("results"):
+                    print(json.dumps(result,ensure_ascii=False),flush=True)
+            finally:
+                collector.close()
+        except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+            print(rss.utc_now() + " collection scheduler: " + str(exc),file=sys.stderr,flush=True)
+        time.sleep(15)

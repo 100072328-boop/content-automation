@@ -1,0 +1,113 @@
+{
+  "version": "xhs-five-v2",
+  "source": "小红书图文Agent-五风格自动选型与自审-v2.zip",
+  "source_sha256": "efa88eebb81d53e0152c1e6f010ccd0383c8cab487ca7f240f2152623d5f2491",
+  "uses": "用户提供，仅用于本地内部风格分析，不并入成品或上传外部服务",
+  "styles": {
+    "01": {
+      "samples": [
+        {
+          "path": "01_暗黑赛博_机械线稿风/mushenzhen｜Maker们集合了🛠️_1_科技薯_来自小红书网页版.jpg",
+          "sha256": "17f447d33e71a1c77d52b84e1dfb53aa158def2d3a399888f68dc9ba61963d7b"
+        },
+        {
+          "path": "01_暗黑赛博_机械线稿风/mushenzhen｜Maker们集合了🛠️_2_科技薯_来自小红书网页版.jpg",
+          "sha256": "4bb07e50424b40cac7b7e5405a85576d29ff10323f146d02be3c5ece298ee3fa"
+        },
+        {
+          "path": "01_暗黑赛博_机械线稿风/mushenzhen｜Maker们集合了🛠️_3_科技薯_来自小红书网页版.jpg",
+          "sha256": "8f4fb780f224d27eaaeafaf69aeb60cf14c8d25f50b52c537311b7864cc3ff9b"
+        },
+        {
+          "path": "01_暗黑赛博_机械线稿风/mushenzhen｜Maker们集合了🛠️_4_科技薯_来自小红书网页版.jpg",
+          "sha256": "f7ace807d7e4dabf28925e160b60ec7c486b4acfea32c028465918edea38b102"
+        }
+      ],
+      "analysis": "taste/01-dark-cyber-mecha/TASTE.md"
+    },
+    "02": {
+      "samples": [
+        {
+          "path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+          "sha256": "dc00c6cb081e9bc07c0b3fa930a04f2813a501677747426b69cf3772c2cc2c1a"
+        },
+        {
+          "path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_2_科技薯_来自小红书网页版.jpg",
+          "sha256": "9bd757bae0876a1067965ab5ef83fbc54ef820d3fb07fbafcf229271c0c69214"
+        },
+        {
+          "path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_3_科技薯_来自小红书网页版.jpg",
+          "sha256": "bb02903dff67119e9523b95ccc90f011df86a8d42179c706c27841dc88a53b3c"
+        },
+        {
+          "path": "02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_4_科技薯_来自小红书网页版.jpg",
+          "sha256": "bca170ef66042be43f14bcbcddf60f55ecb01bf1ff0506b815169b44e0716135"
+        }
+      ],
+      "analysis": "taste/02-dark-tech-blue-guide/TASTE.md"
+    },
+    "03": {
+      "samples": [
+        {
+          "path": "03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_1_科技薯_来自小红书网页版.jpg",
+          "sha256": "bcf02a74b5181594bed34fa185da5de090109bb53364bca2ec031665f19af35e"
+        },
+        {
+          "path": "03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_2_科技薯_来自小红书网页版.jpg",
+          "sha256": "737f63512f0308eea15cf68a22f71032b3d8beed51d5baa8cdb473bd6b86d810"
+        },
+        {
+          "path": "03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_3_科技薯_来自小红书网页版.jpg",
+          "sha256": "19936110d292843f13e50e84a7f12ed7f6bc4ba57280ded4f00d0c74cfd980e9"
+        }
+      ],
+      "analysis": "taste/03-y2k-retro-pixel/TASTE.md"
+    },
+    "04": {
+      "samples": [
+        {
+          "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+          "sha256": "305c81cdbf4d413059d8fe4f26f8e318a4ff4aa1c7b290a42da55981ea34f447"
+        },
+        {
+          "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_2_科技薯_来自小红书网页版.jpg",
+          "sha256": "8a23b21509c634fb03b9134884223e98f532e63a21e1c6a4c4b9b78c0e5e8353"
+        },
+        {
+          "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_3_科技薯_来自小红书网页版.jpg",
+          "sha256": "52af4c94cd69d04cdac1c93b2da83e8c7b94f1296f5a99837643ac9137b946bd"
+        },
+        {
+          "path": "04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_4_科技薯_来自小红书网页版.jpg",
+          "sha256": "0d10490c1a88a5976b04e49d85b653485f62c1cc1cbc8747a6c6a89f950616d8"
+        }
+      ],
+      "analysis": "taste/04-light-blueprint-annotation/TASTE.md"
+    },
+    "05": {
+      "samples": [
+        {
+          "path": "05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_2_科技薯_来自小红书网页版.jpg",
+          "sha256": "e8dd1d02f1fa8f5aa75d2f4be94210361cbbd9d384afed407bfa90cd4a7626f7"
+        },
+        {
+          "path": "05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_3_科技薯_来自小红书网页版.jpg",
+          "sha256": "5c206e81fd35955d9f3bdd6afab2f25dfc0b56cb8b016624df78a5e7c2736f21"
+        },
+        {
+          "path": "05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_4_科技薯_来自小红书网页版.jpg",
+          "sha256": "21c6c02dec3b854b661717b0b506617d7709bd82995506d10052f408dd487863"
+        },
+        {
+          "path": "05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_5_科技薯_来自小红书网页版.jpg",
+          "sha256": "d942143ca1a872cebf2f885bea9ad972495abbb6031600ac00de27d9179470d3"
+        },
+        {
+          "path": "05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_6_科技薯_来自小红书网页版.jpg",
+          "sha256": "142f8b4ff37c8aab91ee013f229998931fd05538ffd136c4563ac35a5719a0ff"
+        }
+      ],
+      "analysis": "taste/05-blue-white-paper-handbook/TASTE.md"
+    }
+  }
+}

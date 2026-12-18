@@ -1,0 +1,151 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261216-3561392254843705",
+      "work_ref": "#W158",
+      "planning_work": "#W149",
+      "angle_ref": "rss-angle-auto-2e270f8957ceb3b5da8f5690@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2005,
+        "sha256": "30acddbaf761dcb67661f3565cf85b6d6a3426912d5e8608cf8e2424333fea4e"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2908,
+        "sha256": "385899a4a49c66577b7df9e98a8ad40a23a8400057b835436ef71399529fca92"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 115619,
+        "sha256": "7a731058dbb0c6d565247f6cb424a4913857fc5c74f9fcb24c1fe5be3ff324d3",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 133876,
+        "sha256": "35d9a7e4178dfd4611dd6cac5b2c3940176f689ac1dd87f2c6aeb76b3070042c",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 109694,
+        "sha256": "77211665c63c42a710b8491d91eeb45616bd0b4bd971116b798acf4d5dc46576",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 141323,
+        "sha256": "e4b647aa62b1c6341d7a79b76186297fefd4861e090d8d71c305af5a128661f7",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 94748,
+        "sha256": "1c3f08835753716fc82b957e79506e073aa0fbdc238308c5d3444ee9c0b2ad8c",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 15693,
+        "sha256": "8ba272271dad9e961dbc0868ce637d23027fa5c0a16f79b67d3c2ab57d6599b9"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "开放权重难以收回，发布评审该问什么？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-five-v2/04",
+    "card_titles": [
+      "开放权重难以收回，发布评审该问什么？",
+      "先听懂采访里的提醒",
+      "更新官方版，不等于收回旧版",
+      "发布评审，具体问这三件事",
+      "把两类事项分开记"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-five-v2",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-2e270f8957ceb3b5da8f5690:announcement@1",
+        "claim": "Mira Murati 在 WIRED 采访中表示，开放权重一经发布便无法收回，因此需要在发布前下功夫，确保模型对社会的利大于弊。",
+        "status": "verified",
+        "verification_basis": "以 WIRED 的具名原始问答核实受访者公开表达的发布观点，只作归因转述。",
+        "publisher": "WIRED",
+        "source_title": "‘I Didn’t Betray Anyone’: Mira Murati on Building an OpenAI Competitor and Her Hollywood Portrayal",
+        "source_url": "https://www.wired.com/story/mira-murati-talks-openai-intelligent-machines-and-artificial-movie/",
+        "source_locator": "Obviously there is always that inherent risk because you cannot take it back once it’s released, so you have to really put in a lot of work to make sure that the models are a net good for society.",
+        "source_sha256": "74a50dbb0cb27fd63eb1755562a3886a19220dbc75ac1e8914356d3c4c0e4876",
+        "source_published_at": "2026-12-16T11:00:00+00:00",
+        "source_ref": "source-rss-auto-2e270f8957ceb3b5da8f5690:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-2e270f8957ceb3b5da8f5690:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-19T11:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-2e270f8957ceb3b5da8f5690:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-2e270f8957ceb3b5da8f5690:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass"
+  }
+}
