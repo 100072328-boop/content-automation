@@ -1249,7 +1249,7 @@ class Resilience:
                     current.append(alert)
                     if project.get("mode") == "running":
                         recoverable.append({**alert, "call": call})
-        self._close_missing_alerts({item["alert_id"] for item in current}, at, db=db)
+            self._close_missing_alerts({item["alert_id"] for item in current}, at, db=db)
         return {"alerts": current, "recoverable": recoverable, "project": project}
     def _revalidate(self, db, item, project, at):
         if project.get("mode") != "running":

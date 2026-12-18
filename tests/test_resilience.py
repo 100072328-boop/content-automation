@@ -384,17 +384,18 @@ class ResilienceTest(unittest.TestCase):
         )
         self.add_call("call-receipt", "parent-receipt", "child-receipt", result_summary=receipt)
 
-        detection, recoveries = self.prepare(self.now + STALE)
+        at = self.now + STALE + 1000
+        detection, recoveries = self.prepare(at)
         receipt_alerts = [item for item in detection["recoverable"] if item["kind"] == "receipt_not_delivered"]
         self.assertEqual(len(receipt_alerts), 1)
         self.assertEqual([item["kind"] for item in recoveries], ["receipt_not_delivered"])
 
-        _, again = self.prepare(self.now + STALE)
+        _, again = self.prepare(at)
         self.assertEqual(len([item for item in again if item["kind"] == "receipt_not_delivered"]), 1)
         self.assertEqual(len(self.engine.recoveries()), 1)
 
         notifier = FakeNotifier()
-        self.engine.dispatch(notifier, self.now + STALE)
+        self.engine.dispatch(notifier, at)
         self.assertIn("只把已有回执交回父工单，禁止重新制作", notifier.calls[0]["prompt"])
 
     def test_real_progress_removes_recovery_from_pending(self):

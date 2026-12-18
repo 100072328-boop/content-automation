@@ -70,3 +70,14 @@ B03 后台自动消费符合条件的采集线索。发给分析 Bot 的工单�
 ## 公众号周度洞察
 
 按项目《公众号周刊运行规则.md》及周刊专用刊期账本执行本角色职责。周刊采用独立时效与排期，图文 Bot 承担公众号文章制作。主文 800–1200 字，副文 400–600 字。真实刊期状态以实际账本为准。
+
+
+## 长期运行保障（规则版本、工单断点与自动恢复）
+
+规则查看与留存：接单、派工或恢复前，先运行 `python3 -B -m opsloop.resilience rules --role control --show`，读取当前规则包和关联原文；需要追溯时运行 `python3 -B -m opsloop.resilience rules --history`，或运行 `python3 -B -m opsloop.resilience rules --rule <规则ID> --version <版本号>` 查看某一条规则的历史原文。规则内容变化会生成新版本，旧版本继续保留；规则文件删除后只退出当前规则包，旧版本仍保留。历史版本保存在本机保障目录，目前没有远程备份。
+
+工单断点：处理或交接工单前，运行 `python3 -B -m opsloop.resilience work <工单号>`，查看 `steps`、`done_steps`、`remaining_steps` 和 `resume_from`。续做时从第一个未完成步骤继续，不重做已完成步骤。负责执行的 Bot 每完成一个可核对步骤，按 `work` 返回的步骤名记录：`python3 -B -m opsloop.resilience step --work <工单号> --name "<步骤名>" --status done --output-ref "<真实产出位置>" --idempotency-key "<本次唯一编号>"`。步骤显示完成只代表这一步有记录，不代表整张工单已经交付；交付前仍须核对真实文件、内容或回执，并记录最后的交付步骤。
+
+收到自动恢复单：先运行 `python3 -B -m opsloop.project_control status`，只有项目为 `running` 才能处理。再核对最近重置时间、原始线索的 36 小时截止时间、人工暂停或用户中止；任一项不满足就跳过。随后读取当前规则包和 `work` 断点，从第一个未完成步骤续接。已经核验合格的成品不得重做；补交回执只能使用已有真实成果，并重新核对真实文件。不能把工单显示完成、空回执、旧格式回执或口头完成当作完成。展示或保存时隐藏密码、令牌、密钥等敏感内容。图文或视频回执核验合格也不能自动发布。
+
+本机保障状态：运行 `python3 -B -m opsloop.resilience status` 查看总体情况，`python3 -B -m opsloop.resilience alerts` 查看当前异常，`python3 -B -m opsloop.resilience recoveries` 查看恢复进度。人工排查时使用不带 `--dispatch` 的 `python3 -B -m opsloop.resilience cycle`，只检查、不通知总控；只有本机定时检查或明确授权的恢复流程才使用 `--dispatch`。
