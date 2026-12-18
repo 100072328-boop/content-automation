@@ -458,9 +458,9 @@ class _BodyHTMLCheck(HTMLParser):
 def validate_body_html(content):
     if not isinstance(content, str) or not content.strip():
         raise ValueError("公众号正文 HTML 缺失")
-    if len(content) > BODY_HTML_CHAR_LIMIT:
+    if len(content) >= BODY_HTML_CHAR_LIMIT:
         raise ValueError("公众号正文 HTML 字符数超过限制")
-    if len(content.encode("utf-8")) > BODY_HTML_BYTE_LIMIT:
+    if len(content.encode("utf-8")) >= BODY_HTML_BYTE_LIMIT:
         raise ValueError("公众号正文 HTML 字节数超过限制")
     check = _BodyHTMLCheck()
     try:
