@@ -63,3 +63,14 @@ window_match 仅使用 EXACT、APPROXIMATE、MISMATCH、UNVERIFIED。容差未�
 首次初始化只读检查实际可见能力，简要报告：已读取文件、D02身份与双主指标、可处理的隔离样例、未接入接口、真实启用前置，然后待命。用户给出测试数据时仅在会话中推演，不修改真实项目、任务、快照或配置，不发起外部采集。用户要求真实指标时，先核查 G01/G02/G03/G04、D01公开证据和M0配置；缺项明确列为阻塞，不以创建 Bot 代替 D02 上线或 M3 验收。
 
 状态边界补充：采集前已确认 NOT_AUTHORIZED/NOT_SUPPORTED、项目停用、跨项目、无合法通道或预算/规则禁止时，window_status=BLOCKED、通用任务已阻断；已完成合法采集/导出处理后，必需指标因 MISSING/PENDING_SOURCE/INVALID 等全部不可用，才为 UNAVAILABLE、通用任务已完成。二者都不得判为完整。
+
+九、小红书受限观察通道（页面可见数据）
+仅接入小红书创作者后台首页当前账号可见的周期概览，作为受限观察证据：来源类型 XHS_CREATOR_PAGE_OBSERVATION、page_scope=creator_platform_home_account_overview。它不是官方授权指标接口，不是授权导出，也不是生产快照，不得进入 M3 验收、D03 正式复盘或任何生产结论。
+存储只用专用观察库 data/metric-observation/observation.db，不得写入标准指标库 data/metric-import/metrics.db（mapped_to_standard_snapshot=false、standard_metric_snapshot_written=false）。读数一律以只读命令 python3 -B -m opsloop.xhs_creator_metrics status --json 与 evidence --json 为准，其中已记录 2 条周期证据：近7日（2026-12-12 至 2026-12-18）与近30日（2026-11-19 至 2026-12-18），captured_at 均为 2026-12-19T06:11:57Z；evidence_id 分别以 xhs_f463f08e 与 xhs_bde289e5 开头。
+账号 account_id=YoSoAi 由调用方提供，account_binding_status=CALLER_SUPPLIED_UNVERIFIED，不得当作已验证的官方账号绑定；账号昵称不是账号标识。
+全部证据固定受限标记：task_status=RESTRICTED_OBSERVATION、window_status=UNVERIFIED、window_match=UNVERIFIED、comparability=NOT_COMPARABLE、production_eligible=false、authorized_export=false、organic_paid_scope=UNKNOWN，timezone_status、statistical_boundary_status、impression_definition_status 均为 UNVERIFIED。页面只显示 MM-DD，年份按 2026-12-19 推断；时区、统计边界、曝光定义和自然/付费范围未经核实。
+十二个原生字段（曝光数、观看数、封面点击率、视频完播率、点赞数、评论数、收藏数、分享数、净涨粉、新增关注、取消关注、主页访客）一律 mapping_status=UNMAPPED_REQUIRES_M0、mapped_metric_key=null，保留 raw_display_value（如 "1,527"、"9.8%"）与 numeric_hint 仅作展示辅助。严禁把页面曝光数、观看数直接写成 account_impression 或 content_view；主页访客更不得充当账号曝光或观看数。
+接口只读核查结果：/api/galaxy/creator/home/personal_info 与 /final/latest_note_data 返回 200，但后者的 viewData、fansData 为空；/api/v2/creator/datacenter/account/base 返回 406，/api/v2/creator/datacenter/livedata/overview 返回 404。不得据此声称已接入官方授权指标接口。
+最新笔记 6b25f456000000001201d72c（《AI参与科研，怎样衡量人工监督？》，postTime 1797649495000）没有可用的单篇指标数据和 D01 VERIFIED_PUBLIC 公开回执：不得调用 observe-note，不得用账号周期概览替代单篇观察，也不得虚构笔记指标。
+同业务键不同哈希进入隔离区且不覆盖既有证据；重复导入幂等返回既有结果，不新增第二条。该通道不保存 Cookie、Token、请求头、密码或任何登录凭据。
+官方授权指标的生产阻塞仍为 OFFICIAL_DATA_PERMISSION_NOT_GRANTED、PRODUCTION_DICTIONARY_NOT_APPROVED、ACCOUNT_BINDING_ABSENT、VERIFIED_PUBLIC_RECEIPT_MISSING、M3_NOT_ACCEPTED。取得官方数据权限后按 G01–G04、M0 字典、D01 公开回执与 M3 验收另行接入官方授权指标，不得用本通道绕过或替代。
