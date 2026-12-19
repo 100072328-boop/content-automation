@@ -81,7 +81,9 @@ def analysis_sources(config):
                  if source["source_id"] in allowed
                  and source.get("enabled") is True
                  and source.get("license_status") == LICENSE
-                 and source.get("format", "rss") in {"rss", "html_article", "official_news_index"})
+                 and (source.get("format", "rss") in {"rss", "html_article", "official_news_index"}
+                      or (source.get("format") == "json" and not source.get("credential")
+                          and (source.get("platform_id") == "hugging-face" or source.get("json_shape") == "hn_search"))))
 
 
 def load_inputs(config, ids=None):

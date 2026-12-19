@@ -114,6 +114,24 @@ class AnalysisSourceTests(unittest.TestCase):
         self.assertEqual(actual, ("sspai-consumer-rss", "ithome-public-article"))
 
 
+    def test_allowlisted_public_model_and_discussion_metadata_are_admitted(self):
+        common = {"enabled": True, "license_status": analyzer.LICENSE, "format": "json"}
+        sources = [
+            dict(common, source_id="public-models", platform_id="hugging-face"),
+            dict(common, source_id="public-discussion", json_shape="hn_search"),
+            dict(common, source_id="private-models", platform_id="hugging-face", credential={"env": "TOKEN"}),
+            dict(common, source_id="unauthorized-json", platform_id="other"),
+            dict(common, source_id="unlisted-models", platform_id="hugging-face"),
+            dict(common, source_id="disabled-models", platform_id="hugging-face", enabled=False),
+        ]
+        with TemporaryDirectory() as directory:
+            manifest = Path(directory) / "sources.json"
+            manifest.write_text(json.dumps({"project": {"project_id": analyzer.PROJECT}, "sources": sources}))
+            allowed = [source["source_id"] for source in sources if source["source_id"] != "unlisted-models"]
+            result = analyzer.analysis_sources({"collector_sources": manifest, "additional_public_sources": allowed})
+        self.assertEqual(result, ("public-models", "public-discussion"))
+
+
 class AnalysisFreshnessTests(unittest.TestCase):
     def setUp(self):
         self.now = datetime(2026, 12, 15, 4, tzinfo=timezone.utc)
