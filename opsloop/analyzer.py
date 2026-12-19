@@ -448,6 +448,7 @@ def work(config, state_dir, continuous, ids, config_path=None):
             retrying = previous and previous[0] in {"blocked", "retry_wait"}
             failures = MAX_CONSECUTIVE_FAILURES - 1 if previous and previous[0] == "blocked" else 0
             due = (previous[1] or 0) if retrying else 0
+            batch_size = max(1, BATCH_SIZE // 2) if continuous and retrying else BATCH_SIZE
             pending_count = previous[2] if previous else None
             while True:
                 with project_control.managed_work(gate) as allowed:
@@ -461,6 +462,8 @@ def work(config, state_dir, continuous, ids, config_path=None):
                             last_reset = reset
                             pending_count = None
                             due = failures = 0
+                            batch_size = BATCH_SIZE
+                        attempted = False
                         try:
                             if continuous and config_path:
                                 refreshed = json.loads(config_path.read_text())
@@ -489,13 +492,19 @@ def work(config, state_dir, continuous, ids, config_path=None):
                                     if ids is not None:
                                         print(as_json({"status": "no_fresh_input", **counts}))
                                 else:
-                                    report = attempt(db, config, pending[:BATCH_SIZE], pending_count)
-                                    if report and not continuous:
-                                        print(as_json(report))
+                                    attempted = True
+                                    report = attempt(db, config, pending[:batch_size], pending_count)
+                                    if report:
+                                        if continuous:
+                                            batch_size = min(BATCH_SIZE, batch_size + 1)
+                                        else:
+                                            print(as_json(report))
                                 failures = 0
                         except (OSError, ValueError, RuntimeError, sqlite3.Error, subprocess.SubprocessError,
                                 TypeError, KeyError) as exc:
                             failures += 1
+                            if continuous and attempted:
+                                batch_size = max(1, batch_size // 2)
                             delay = (RECOVERY_INTERVAL if failures >= MAX_CONSECUTIVE_FAILURES
                                      else min(RECOVERY_INTERVAL, 60 * 2 ** min(failures - 1, 5)))
                             due = time.time() + delay

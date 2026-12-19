@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import subprocess
 import unittest
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
@@ -201,6 +202,26 @@ class AnalysisFreshnessTests(unittest.TestCase):
 
 
 class AnalysisAutomationTests(unittest.TestCase):
+    def test_continuous_worker_reduces_batch_on_timeout_and_recovers_gradually(self):
+        published = analyzer.stamp()
+        signals = [{"id": key, "event_id": str(key), "version": 1, "source_published_at": published}
+                   for key in range(12)]
+
+        def live_inputs(config, ids=None):
+            return [signal for signal in signals if ids is None or signal["id"] in ids]
+
+        with TemporaryDirectory() as directory, patch.object(analyzer, "load_inputs", side_effect=live_inputs), \
+                patch.object(analyzer, "analyze", side_effect=(subprocess.TimeoutExpired("harness", 150), [], [])) as model, \
+                patch.object(analyzer.time, "time", side_effect=(1000, 1000, 1060, 1075)), \
+                patch.object(analyzer.time, "sleep", side_effect=(None, None, KeyboardInterrupt)):
+            with self.assertRaises(KeyboardInterrupt):
+                analyzer.work({}, Path(directory), True, None)
+            self.assertEqual([len(call.args[1]) for call in model.call_args_list], [6, 3, 4])
+            with analyzer.open_results(Path(directory) / "analysis.sqlite") as db:
+                self.assertEqual(db.execute("SELECT count(*) FROM analyzed").fetchone()[0], 7)
+                self.assertEqual(db.execute("SELECT state, count(*) FROM calls GROUP BY state").fetchall(),
+                                 [("committed", 2), ("retry", 1)])
+
     def test_usage_uses_utc_window_and_counts_all_attempts(self):
         db = analyzer.open_results(":memory:")
         self.addCleanup(db.close)
