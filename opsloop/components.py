@@ -16,6 +16,91 @@ MAX_INPUT_BYTES = 2_000_000
 MAX_FEED_INPUT_BYTES = 4_000_000
 MAX_OUTPUT_BYTES = 12_000_000
 
+# Verified first-party newsroom cards. All selectors run against the downloaded
+# document only, and the collector separately validates original-link hosts.
+NEWS_INDEX_LAYOUTS = {
+    "anthropic": {
+        "url": "https://www.anthropic.com/news",
+        "cards": "//article[.//time and (count(.//h2|.//h3)=1)]",
+        "title": "(.//h2|.//h3)[1]",
+        "link": "((.//h2|.//h3)[1]/ancestor::a[1]/@href | (.//h2|.//h3)[1]//a/@href)[1]",
+        "date": "(.//time)[1]",
+        "summary": "",
+    },
+    "thinkingmachines": {
+        "url": "https://thinkingmachines.ai/news/",
+        "cards": "//a[.//time and .//h2 and starts-with(@href,'/news/')]",
+        "title": "(.//h2)[1]",
+        "link": "@href",
+        "date": "(.//time/@datetime)[1]",
+        "summary": "",
+    },
+    "microsoft-ai": {
+        "url": "https://microsoft.ai/blog/",
+        "cards": "//article[.//time and .//h2]",
+        "title": "(.//h2)[1]",
+        "link": "(.//a[contains(@href,'microsoft.ai/news/')]/@href)[1]",
+        "date": "(.//time/@datetime)[1]",
+        "summary": "",
+    },
+    "xai-news": {
+        "url": "https://spacexsi.com/news",
+        "cards": "//article[.//time and .//h2] | //li[.//time and .//h2]",
+        "title": "(.//h2)[1]",
+        "link": "(.//a[starts-with(@href,'/news/')]/@href)[1]",
+        "date": "(.//time/@datetime)[1]",
+        "summary": "",
+    },
+    "worldlabs": {
+        "url": "https://worldlabs.ai/blog",
+        "cards": "//a[.//h2 and starts-with(@href,'/blog/')]",
+        "title": "(.//h2)[1]",
+        "link": "@href",
+        "date": "(.//p)[1]/text()[1]",
+        "summary": "(.//p)[2]",
+    },
+    "andrew-letters": {
+        "url": "https://www.deeplearning.ai/the-batch/tag/letters",
+        "cards": "//article[.//h3 and .//footer/span]",
+        "title": "(.//h3)[1]",
+        "link": "(.//a[@aria-label and starts-with(@href,'/the-batch/')]/@href)[1]",
+        "date": "(.//footer/span)[1]",
+        "summary": "(.//p)[1]",
+    },
+    "horizon": {
+        "url": "https://www.horizon.auto/news",
+        "cards": "//li[contains(@class,'abts-li') and .//a[starts-with(@href,'/news/')]]",
+        "title": "(.//a/@title)[1]",
+        "link": "(.//a[starts-with(@href,'/news/')]/@href)[1]",
+        "date": "(.//div[contains(@class,'abts-li-time')]//p)[1]",
+        "summary": "(.//div[contains(@class,'abts-li-parga')]//p)[1]",
+    },
+}
+
+
+def newsroom_rows(action, payload):
+    from lxml import html
+
+    layout = NEWS_INDEX_LAYOUTS[action.split(":", 1)[1]]
+    document = html.fromstring(payload)
+    rows = []
+    for card in document.xpath(layout["cards"])[:100]:
+        row = {
+            field: " ".join(card.xpath("string(" + layout[field] + ")").split())
+            if layout[field] else "" for field in ("title", "link", "date", "summary")
+        }
+        if all(row[field] for field in ("title", "link", "date")):
+            rows.append(row)
+    if not rows:
+        raise ComponentError("公开发布目录未出现带题名、链接及日期的新闻卡片")
+    return rows
+
+
+def valid_action(action):
+    return action in ("feed", "html", "status") or (
+        action.startswith("news-index:") and action.split(":", 1)[1] in NEWS_INDEX_LAYOUTS
+    )
+
 
 class ComponentError(ValueError):
     pass
@@ -66,6 +151,8 @@ def _local(action, payload):
                                   sanitize_html=False)
         return {"version": parsed.get("version"), "entries": parsed.get("entries", []),
                 "invalid_xml": isinstance(parsed.get("bozo_exception"), SAXParseException)}
+    if action.startswith("news-index:"):
+        return newsroom_rows(action, payload)
     from trafilatura import bare_extraction
 
     document = bare_extraction(payload, include_comments=False, include_images=False,
@@ -77,7 +164,7 @@ def _local(action, payload):
 
 
 def execute(action, payload=b""):
-    if action not in ("feed", "html", "status") or not isinstance(payload, bytes):
+    if not isinstance(action, str) or not valid_action(action) or not isinstance(payload, bytes):
         raise ComponentError("解析组件输入无效")
     limit = MAX_FEED_INPUT_BYTES if action == "feed" else MAX_INPUT_BYTES
     if len(payload) > limit:
@@ -116,7 +203,7 @@ def execute(action, payload=b""):
 if __name__ == "__main__":
     try:
         command = sys.argv[1]
-        if command not in ("feed", "html", "status"):
+        if not valid_action(command):
             raise ComponentError("未知解析动作")
         limit = MAX_FEED_INPUT_BYTES if command == "feed" else MAX_INPUT_BYTES
         body = sys.stdin.buffer.read(limit + 1)

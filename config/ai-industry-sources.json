@@ -45,6 +45,28 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-elonmusk"
+        },
+        {
+          "identity_evidence": "https://x.ai/news 当前公开重定向至该新闻页",
+          "last_preflight": {
+            "bytes": 255979,
+            "checked_at": "2026-12-19",
+            "date_only": 3,
+            "dated": 0,
+            "items": 3,
+            "sample": {
+              "canonical_url": "https://spacexsi.com/news/partnernetworkannouncement",
+              "published_date": "2026-10-22",
+              "source_published_at": null,
+              "title": "Introducing the SpaceX Super Intelligence Partner Network"
+            },
+            "source_id": "industry-news-xai-news",
+            "state": "parsed"
+          },
+          "limitation": "关联机构新闻，个人发文未覆盖；仅日期的记录保存为内部线索",
+          "relationship": "affiliated_org",
+          "scope": "xAI / SpaceX Super Intelligence 官方新闻",
+          "source_id": "industry-news-xai-news"
         }
       ]
     },
@@ -66,6 +88,27 @@
           "relationship": "affiliated_org",
           "scope": "Anthropic Claude Code 官方版本记录",
           "source_id": "industry-anthropic3-rss"
+        },
+        {
+          "last_preflight": {
+            "bytes": 347411,
+            "checked_at": "2026-12-19",
+            "date_only": 5,
+            "dated": 0,
+            "items": 5,
+            "sample": {
+              "canonical_url": "https://www.anthropic.com/conjectures",
+              "published_date": "2026-12-17",
+              "source_published_at": null,
+              "title": "Introducing Claude Conjectures"
+            },
+            "source_id": "industry-news-anthropic",
+            "state": "parsed"
+          },
+          "limitation": "关联机构新闻，个人发文未覆盖；仅日期的记录保存为内部线索",
+          "relationship": "affiliated_org",
+          "scope": "Anthropic 官方新闻",
+          "source_id": "industry-news-anthropic"
         }
       ]
     },
@@ -138,6 +181,27 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-miramurati"
+        },
+        {
+          "last_preflight": {
+            "bytes": 88703,
+            "checked_at": "2026-12-19",
+            "date_only": 21,
+            "dated": 0,
+            "items": 21,
+            "sample": {
+              "canonical_url": "https://thinkingmachines.ai/news/tinkerbench/",
+              "published_date": "2026-12-18",
+              "source_published_at": null,
+              "title": "TinkerBench: Measuring Agent Performance on Fine-Tuning Tasks"
+            },
+            "source_id": "industry-news-thinkingmachines",
+            "state": "parsed"
+          },
+          "limitation": "关联机构新闻，个人发文未覆盖；仅日期的记录保存为内部线索",
+          "relationship": "affiliated_org",
+          "scope": "Thinking Machines Lab 官方新闻",
+          "source_id": "industry-news-thinkingmachines"
         }
       ]
     },
@@ -174,6 +238,27 @@
           "relationship": "affiliated_org",
           "scope": "微软研究院技术动态",
           "source_id": "industry-microsoft3-rss"
+        },
+        {
+          "last_preflight": {
+            "bytes": 211036,
+            "checked_at": "2026-12-19",
+            "date_only": 0,
+            "dated": 9,
+            "items": 9,
+            "sample": {
+              "canonical_url": "https://microsoft.ai/news/mai-transcribe-in-dragon-copilot/",
+              "published_date": null,
+              "source_published_at": "2026-12-14T17:00:12+00:00",
+              "title": "MAI Transcribe in Dragon Copilot: Powering 10 million clinical conversations a month"
+            },
+            "source_id": "industry-news-microsoft-ai",
+            "state": "parsed"
+          },
+          "limitation": "关联机构新闻，个人发文未覆盖；仅日期的记录保存为内部线索",
+          "relationship": "affiliated_org",
+          "scope": "Microsoft AI 官方新闻",
+          "source_id": "industry-news-microsoft-ai"
         }
       ]
     },
@@ -298,6 +383,27 @@
           "relationship": "affiliated_org",
           "scope": "DeepLearning.AI 官方公开频道视频元数据",
           "source_id": "industry-youtube-andrew"
+        },
+        {
+          "last_preflight": {
+            "bytes": 148748,
+            "checked_at": "2026-12-19",
+            "date_only": 15,
+            "dated": 0,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.deeplearning.ai/the-batch/open-weights-are-under-threat",
+              "published_date": "2026-12-18",
+              "source_published_at": null,
+              "title": "Open Weights Are Under Threat: The proposed TRACE Act would restrict access to open weight models without making AI safer"
+            },
+            "source_id": "industry-news-andrew-letters",
+            "state": "parsed"
+          },
+          "limitation": "只覆盖发布方公开新闻，日期精度以来源为准",
+          "relationship": "subject",
+          "scope": "Andrew Ng 个人通讯专栏",
+          "source_id": "industry-news-andrew-letters"
         }
       ]
     },
@@ -328,6 +434,27 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-drfeifei"
+        },
+        {
+          "last_preflight": {
+            "bytes": 130406,
+            "checked_at": "2026-12-19",
+            "date_only": 15,
+            "dated": 0,
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://worldlabs.ai/blog/atlas-paper",
+              "published_date": "2026-12-08",
+              "source_published_at": null,
+              "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation"
+            },
+            "source_id": "industry-news-worldlabs",
+            "state": "parsed"
+          },
+          "limitation": "关联机构新闻，个人发文未覆盖；仅日期的记录保存为内部线索",
+          "relationship": "affiliated_org",
+          "scope": "World Labs 官方研究与资讯",
+          "source_id": "industry-news-worldlabs"
         }
       ]
     },
@@ -415,6 +542,27 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-ch402"
+        },
+        {
+          "last_preflight": {
+            "bytes": 347411,
+            "checked_at": "2026-12-19",
+            "date_only": 5,
+            "dated": 0,
+            "items": 5,
+            "sample": {
+              "canonical_url": "https://www.anthropic.com/conjectures",
+              "published_date": "2026-12-17",
+              "source_published_at": null,
+              "title": "Introducing Claude Conjectures"
+            },
+            "source_id": "industry-news-anthropic",
+            "state": "parsed"
+          },
+          "limitation": "关联机构新闻，个人发文未覆盖；仅日期的记录保存为内部线索",
+          "relationship": "affiliated_org",
+          "scope": "Anthropic 官方新闻",
+          "source_id": "industry-news-anthropic"
         }
       ]
     },
@@ -1209,6 +1357,27 @@
           "relationship": "subject",
           "scope": "Claude Code 官方版本记录",
           "source_id": "industry-anthropic3-rss"
+        },
+        {
+          "last_preflight": {
+            "bytes": 347411,
+            "checked_at": "2026-12-19",
+            "date_only": 5,
+            "dated": 0,
+            "items": 5,
+            "sample": {
+              "canonical_url": "https://www.anthropic.com/conjectures",
+              "published_date": "2026-12-17",
+              "source_published_at": null,
+              "title": "Introducing Claude Conjectures"
+            },
+            "source_id": "industry-news-anthropic",
+            "state": "parsed"
+          },
+          "limitation": "只覆盖发布方公开新闻，日期精度以来源为准",
+          "relationship": "subject",
+          "scope": "Anthropic 官方新闻",
+          "source_id": "industry-news-anthropic"
         }
       ]
     },
@@ -1281,6 +1450,28 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-xai"
+        },
+        {
+          "identity_evidence": "https://x.ai/news 当前公开重定向至该新闻页",
+          "last_preflight": {
+            "bytes": 255979,
+            "checked_at": "2026-12-19",
+            "date_only": 3,
+            "dated": 0,
+            "items": 3,
+            "sample": {
+              "canonical_url": "https://spacexsi.com/news/partnernetworkannouncement",
+              "published_date": "2026-10-22",
+              "source_published_at": null,
+              "title": "Introducing the SpaceX Super Intelligence Partner Network"
+            },
+            "source_id": "industry-news-xai-news",
+            "state": "parsed"
+          },
+          "limitation": "只覆盖发布方公开新闻，日期精度以来源为准",
+          "relationship": "subject",
+          "scope": "xAI / SpaceX Super Intelligence 官方新闻",
+          "source_id": "industry-news-xai-news"
         }
       ]
     },
@@ -1334,6 +1525,27 @@
           "relationship": "affiliated_org",
           "scope": "微软研究院技术动态",
           "source_id": "industry-microsoft3-rss"
+        },
+        {
+          "last_preflight": {
+            "bytes": 211036,
+            "checked_at": "2026-12-19",
+            "date_only": 0,
+            "dated": 9,
+            "items": 9,
+            "sample": {
+              "canonical_url": "https://microsoft.ai/news/mai-transcribe-in-dragon-copilot/",
+              "published_date": null,
+              "source_published_at": "2026-12-14T17:00:12+00:00",
+              "title": "MAI Transcribe in Dragon Copilot: Powering 10 million clinical conversations a month"
+            },
+            "source_id": "industry-news-microsoft-ai",
+            "state": "parsed"
+          },
+          "limitation": "只覆盖发布方公开新闻，日期精度以来源为准",
+          "relationship": "subject",
+          "scope": "Microsoft AI 官方新闻",
+          "source_id": "industry-news-microsoft-ai"
         }
       ]
     },
@@ -1746,6 +1958,27 @@
           "relationship": "affiliated_org",
           "scope": "地平线机器人 Hugging Face 公开模型列表",
           "source_id": "industry-horizon-hub"
+        },
+        {
+          "last_preflight": {
+            "bytes": 164909,
+            "checked_at": "2026-12-19",
+            "date_only": 5,
+            "dated": 0,
+            "items": 5,
+            "sample": {
+              "canonical_url": "https://www.horizon.auto/news/technology/491",
+              "published_date": "2026-12-10",
+              "source_published_at": null,
+              "title": "地平线发布HWM-0：从世界经验到物理智能，八项仿真评测领跑"
+            },
+            "source_id": "industry-news-horizon",
+            "state": "parsed"
+          },
+          "limitation": "关联机构新闻，个人发文未覆盖；仅日期的记录保存为内部线索",
+          "relationship": "affiliated_org",
+          "scope": "地平线机器人官方资讯",
+          "source_id": "industry-news-horizon"
         }
       ]
     },

@@ -62,6 +62,7 @@ def read_snapshot(source, settings, validators, credential_root=None):
     accept = {
         "json": "application/json",
         "html_article": "text/html, application/xhtml+xml",
+        "official_news_index": "text/html, application/xhtml+xml",
         "ithome_archive": "text/html",
         "publisher_catalogue": "text/html",
         "publisher_links": "text/html, text/plain, text/markdown",
@@ -768,6 +769,13 @@ class Scheduler:
                         counts["filtered"] += 1
                         continue
                     published = entry["source_published_at"]
+                    if source.get("format") == "official_news_index" and not published:
+                        # Day-only records are research leads. Retain only days that can still
+                        # intersect the project's 36-hour window, without inventing a timestamp.
+                        day = entry.get("published_date") or ""
+                        if not shift(end, -36 * 3600)[:10] <= day <= end[:10]:
+                            counts["filtered"] += 1
+                            continue
                     if not direct_work and mode in ("backfill","baseline") and (
                             (published and not start <= published < end)
                             or (not published and (explicit_window or "platform_id" not in source))):
@@ -923,7 +931,9 @@ class Scheduler:
                     return (2, "", -poll_priority, job["mode"] != "live")
                 if lane == "priority":
                     return (3, due, 0, False)
-                return (4, "", 1 if job["source"] in deprioritized else -poll_priority,
+                if due <= shift(now, -6 * 3600):
+                    return (4, due, -poll_priority, job["mode"] != "live")
+                return (5, "", 1 if job["source"] in deprioritized else -poll_priority,
                         job["mode"] != "live")
 
             jobs.sort(key=order)

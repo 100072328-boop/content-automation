@@ -81,7 +81,7 @@ def analysis_sources(config):
                  if source["source_id"] in allowed
                  and source.get("enabled") is True
                  and source.get("license_status") == LICENSE
-                 and source.get("format", "rss") in {"rss", "html_article"})
+                 and source.get("format", "rss") in {"rss", "html_article", "official_news_index"})
 
 
 def load_inputs(config, ids=None):

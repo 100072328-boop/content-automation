@@ -34,10 +34,10 @@ def coverage(manifest, registry, db_path):
                     (project, sid, source["config_version"]),
                 ).fetchone()
                 raw = db.execute(
-                    """SELECT id,title,canonical_url,source_published_at,last_collected_at
+                    """SELECT id,title,canonical_url,source_published_at,published_date,last_collected_at
                        FROM raw_signals WHERE project_id=? AND source_id=?
                            AND source_config_version=?
-                       ORDER BY source_published_at DESC,id DESC LIMIT 1""",
+                       ORDER BY COALESCE(source_published_at,published_date) DESC,id DESC LIMIT 1""",
                     (project, sid, source["config_version"]),
                 ).fetchone()
                 if not source["enabled"]:

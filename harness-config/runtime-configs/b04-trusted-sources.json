@@ -16,6 +16,7 @@
   },
   "founders": {
     "industry-naval-rss": "naval",
+    "industry-news-andrew-letters": "andrew-ng",
     "industry-reid-rss": "reid-hoffman",
     "industry-sam-rss": "sam-altman",
     "industry-steipete2-rss": "peter-steinberger",
@@ -57,7 +58,13 @@
     "industry-stability-news-rss",
     "industry-qwen-research-zh-rss",
     "industry-youtube-perplexity",
-    "industry-youtube-hf"
+    "industry-youtube-hf",
+    "industry-news-anthropic",
+    "industry-news-thinkingmachines",
+    "industry-news-microsoft-ai",
+    "industry-news-xai-news",
+    "industry-news-worldlabs",
+    "industry-news-horizon"
   ],
   "project_id": "ai-b2b-pilot"
 }

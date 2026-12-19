@@ -24,9 +24,13 @@
     "openai.com/index/": "OpenAI",
     "seed.bytedance.com/en/blog/": "字节跳动 Seed",
     "seed.bytedance.com/zh/blog/": "字节跳动 Seed",
+    "spacexsi.com/news/": "SpaceX Super Intelligence",
     "stability.ai/news-updates/": "Stability AI",
+    "thinkingmachines.ai/news/": "Thinking Machines Lab",
+    "worldlabs.ai/blog/": "World Labs",
     "www.anthropic.com/engineering/": "Anthropic",
     "www.anthropic.com/news/": "Anthropic",
+    "www.horizon.auto/news/": "地平线机器人",
     "www.microsoft.com/en-us/research/blog/": "Microsoft Research"
   },
   "project_id": "ai-b2b-pilot"

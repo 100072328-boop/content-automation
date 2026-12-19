@@ -329,6 +329,38 @@ def feed_value(item, raw, path):
     return item.get(aliases.get(path, path))
 
 
+def parse_official_news_index(payload, source):
+    rows = component_result("news-index:" + source["index_layout"], payload)
+    entries = {}
+    for row in rows:
+        value = row["date"]
+        published = parse_published(value)
+        day = None
+        if not published:
+            for pattern in ("%Y-%m-%d", "%b %d, %Y", "%B %d, %Y", "%Y/%m/%d"):
+                try:
+                    day = datetime.strptime(value, pattern).date().isoformat()
+                    break
+                except ValueError:
+                    continue
+            if not day:
+                continue
+        data = {"title": row["title"], "url": row["link"],
+                "source": source["name"], "summary": row["summary"],
+                "published_at": published or ""}
+        entry = media_entry(data.get, source, {key: [key] for key in data})
+        if not entry:
+            continue
+        if day:
+            entry["published_date"] = day
+        entry["evidence_url"] = source["url"]
+        entries.setdefault(entry["canonical_url"], entry)
+    if not entries:
+        raise CollectionError("官方新闻目录没有可核验的日期及同站原文链接")
+    return sorted(entries.values(), key=lambda item: item["source_published_at"] or item["published_date"],
+                  reverse=True)
+
+
 def parse_html_article(payload, source):
     extracted = component_result("html", payload)
     if not extracted.get("title") or not extracted.get("text"):
@@ -1032,6 +1064,8 @@ def parse_snapshot(payload, source, event_id=None):
         return parse_ithome_archive(payload, source)
     if source.get("format") == "html_article":
         return parse_html_article(payload, source)
+    if source.get("format") == "official_news_index":
+        return parse_official_news_index(payload, source)
     if source.get("format") == "xhs_search":
         return parse_xhs_search(payload, source)
     if source.get("format") == "browser_article":
@@ -1293,8 +1327,19 @@ def validate_source(source, has_scheduler):
     for paths in mapping.values():
         if not isinstance(paths, list) or any(not valid_path(path, fmt) for path in paths):
             raise CollectionError("field_map 必须将字段映射到路径列表")
-    if fmt not in ("rss", "json", "html_article", "ithome_archive", "publisher_catalogue", "publisher_links", "xinhua_index", "browser_headlines", "browser_profile", "browser_article", "xhs_search"):
+    if fmt not in ("rss", "json", "html_article", "ithome_archive", "publisher_catalogue", "publisher_links", "xinhua_index", "browser_headlines", "browser_profile", "browser_article", "xhs_search", "official_news_index"):
         raise CollectionError("format 不在已支持的订阅、接口、公开目录或单页类型中")
+    if fmt == "official_news_index":
+        layout_id = source.get("index_layout")
+        layout = components.NEWS_INDEX_LAYOUTS.get(layout_id) if isinstance(layout_id, str) else None
+        host = urlsplit(source["url"]).hostname
+        if (not has_scheduler or not layout or source["url"] != layout["url"]
+                or source["allowed_hosts"] != [host] or source.get("article_hosts") != [host]
+                or source.get("platform_id") != "official-news"
+                or source.get("capture_body") or source.get("credential") or mapping
+                or source.get("trusted_local_push") or source.get("asset_hosts")
+                or source.get("refresh_interval_seconds", 0) < 21600):
+            raise CollectionError("官方新闻目录须绑定已核验的公开入口、原文主机和有界低频检查")
     if "youtube_channel_id" in source:
         channel = source["youtube_channel_id"]
         if (fmt != "rss" or source.get("platform_id") != "youtube"

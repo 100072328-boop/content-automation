@@ -174,7 +174,8 @@
         "industry-bensbites-rss",
         "industry-youtube-theo",
         "industry-youtube-wes",
-        "industry-youtube-matthew"
+        "industry-youtube-matthew",
+        "industry-news-andrew-letters"
       ],
       "starts_at": "2026-12-15T07:59:22+00:00"
     },
@@ -232,7 +233,7 @@
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
       "name": "OpenAI 官方新闻 RSS",
       "poll_priority": 100,
-      "refresh_interval_seconds": 7200,
+      "refresh_interval_seconds": 10800,
       "source_id": "openai-official-rss",
       "source_type": "official_vendor_news",
       "url": "https://openai.com/news/rss.xml"
@@ -254,7 +255,7 @@
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
       "name": "Google Innovation & AI 官方 RSS",
       "poll_priority": 95,
-      "refresh_interval_seconds": 10800,
+      "refresh_interval_seconds": 21600,
       "source_id": "google-ai-official-rss",
       "source_type": "official_vendor_news",
       "url": "https://blog.google/innovation-and-ai/rss/"
@@ -281,7 +282,7 @@
       "max_requests_per_day": 12,
       "name": "Meta 官方 AI 新闻 RSS",
       "poll_priority": 90,
-      "refresh_interval_seconds": 21600,
+      "refresh_interval_seconds": 28800,
       "source_id": "meta-ai-official-rss",
       "source_type": "official_vendor_news",
       "url": "https://about.fb.com/news/tag/ai/feed/"
@@ -304,7 +305,7 @@
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
       "name": "中国新闻网 · 财经",
       "platform_id": "chinanews",
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "chinanews-finance-rss",
       "url": "https://www.chinanews.com.cn/rss/finance.xml"
     },
@@ -339,7 +340,7 @@
       "license_status": "body_and_media_links_internal_only; publication_and_media_reuse_require_review",
       "name": "MIT News · Artificial Intelligence",
       "platform_id": "mit-news",
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "mit-news-ai-rss",
       "url": "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml"
     },
@@ -364,7 +365,7 @@
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
       "name": "Ars Technica · Biz & IT",
       "platform_id": "ars-technica",
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "ars-technica-biz-it-rss",
       "url": "https://feeds.arstechnica.com/arstechnica/technology-lab"
     },
@@ -473,7 +474,7 @@
       "max_requests_per_day": 12,
       "name": "GitHub Releases · OpenAI Codex",
       "platform_id": "github",
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "github-openai-codex-releases",
       "url": "https://github.com/openai/codex/releases.atom"
     },
@@ -2006,7 +2007,7 @@
       "max_requests_per_day": 12,
       "name": "量子位",
       "poll_priority": 30,
-      "refresh_interval_seconds": 21600,
+      "refresh_interval_seconds": 28800,
       "source_id": "qbitai-ai-rss",
       "url": "https://www.qbitai.com/feed"
     },
@@ -2073,7 +2074,7 @@
       "max_requests_per_day": 12,
       "name": "少数派",
       "poll_priority": 55,
-      "refresh_interval_seconds": 28800,
+      "refresh_interval_seconds": 43200,
       "source_id": "sspai-consumer-rss",
       "url": "https://sspai.com/feed"
     },
@@ -2106,7 +2107,7 @@
       "max_requests_per_day": 12,
       "name": "钛媒体",
       "poll_priority": 20,
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "tmtpost-business-rss",
       "url": "https://www.tmtpost.com/rss"
     },
@@ -2139,7 +2140,7 @@
       "max_requests_per_day": 12,
       "name": "InfoQ 中文站",
       "poll_priority": 20,
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "infoq-cn-tech-rss",
       "url": "https://www.infoq.cn/feed"
     },
@@ -2172,7 +2173,7 @@
       "max_requests_per_day": 12,
       "name": "The Verge · AI",
       "poll_priority": 30,
-      "refresh_interval_seconds": 21600,
+      "refresh_interval_seconds": 28800,
       "source_id": "theverge-ai-rss",
       "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
     },
@@ -2205,7 +2206,7 @@
       "max_requests_per_day": 12,
       "name": "TechCrunch · AI",
       "poll_priority": 30,
-      "refresh_interval_seconds": 28800,
+      "refresh_interval_seconds": 43200,
       "source_id": "techcrunch-ai-rss",
       "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
     },
@@ -2238,7 +2239,7 @@
       "max_requests_per_day": 12,
       "name": "WIRED · AI",
       "poll_priority": 20,
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "wired-ai-rss",
       "url": "https://www.wired.com/feed/tag/ai/latest/rss"
     },
@@ -2273,7 +2274,7 @@
       "max_requests_per_day": 12,
       "name": "BBC News · Technology",
       "poll_priority": 20,
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "bbc-tech-rss",
       "url": "https://feeds.bbci.co.uk/news/technology/rss.xml"
     },
@@ -2306,7 +2307,7 @@
       "max_requests_per_day": 12,
       "name": "MIT Technology Review · AI",
       "poll_priority": 20,
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "mit-tech-review-ai-rss",
       "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
     },
@@ -2339,7 +2340,7 @@
       "max_requests_per_day": 12,
       "name": "Simon Willison · AI",
       "poll_priority": 60,
-      "refresh_interval_seconds": 28800,
+      "refresh_interval_seconds": 43200,
       "source_id": "simon-willison-ai-atom",
       "url": "https://simonwillison.net/tags/ai.atom"
     },
@@ -2373,7 +2374,7 @@
       "max_requests_per_day": 12,
       "name": "Latent Space · AI",
       "poll_priority": 50,
-      "refresh_interval_seconds": 43200,
+      "refresh_interval_seconds": 86400,
       "source_id": "latent-space-ai-rss",
       "url": "https://latent.space/feed"
     },
@@ -2439,7 +2440,7 @@
       "max_requests_per_day": 12,
       "name": "NVIDIA 官方博客",
       "poll_priority": 90,
-      "refresh_interval_seconds": 21600,
+      "refresh_interval_seconds": 28800,
       "source_id": "nvidia-blog-rss",
       "url": "https://blogs.nvidia.com/feed/"
     },
@@ -2472,7 +2473,7 @@
       "max_requests_per_day": 12,
       "name": "美国 NIST · 官方新闻",
       "poll_priority": 10,
-      "refresh_interval_seconds": 86400,
+      "refresh_interval_seconds": 172800,
       "source_id": "nist-news-rss",
       "url": "https://www.nist.gov/news-events/news/rss.xml"
     },
@@ -2505,7 +2506,7 @@
       "max_requests_per_day": 12,
       "name": "Education Week · Technology",
       "poll_priority": 10,
-      "refresh_interval_seconds": 86400,
+      "refresh_interval_seconds": 172800,
       "source_id": "edweek-technology-rss",
       "url": "https://www.edweek.org/technology.rss"
     },
@@ -2538,7 +2539,7 @@
       "max_requests_per_day": 12,
       "name": "Retail Dive · 零售新闻",
       "poll_priority": 10,
-      "refresh_interval_seconds": 86400,
+      "refresh_interval_seconds": 172800,
       "source_id": "retail-dive-news-rss",
       "url": "https://www.retaildive.com/feeds/news/"
     },
@@ -2571,7 +2572,7 @@
       "max_requests_per_day": 12,
       "name": "Nature · Machine Learning",
       "poll_priority": 10,
-      "refresh_interval_seconds": 86400,
+      "refresh_interval_seconds": 172800,
       "source_id": "nature-ml-rss",
       "url": "https://www.nature.com/subjects/machine-learning.rss"
     },
@@ -2614,7 +2615,7 @@
       "max_requests_per_day": 12,
       "name": "IT之家 · 当日归档",
       "poll_priority": 42,
-      "refresh_interval_seconds": 21600,
+      "refresh_interval_seconds": 43200,
       "source_id": "ithome-archive-today",
       "url": "https://www.ithome.com/list/"
     },
@@ -2665,7 +2666,7 @@
       "max_requests_per_day": 12,
       "name": "Google Gemini 官方发布 RSS",
       "poll_priority": 95,
-      "refresh_interval_seconds": 7200,
+      "refresh_interval_seconds": 14400,
       "source_id": "google-gemini-official-rss",
       "source_type": "official_vendor_news",
       "url": "https://blog.google/products-and-platforms/products/gemini/rss/"
@@ -2699,7 +2700,7 @@
       "max_requests_per_day": 12,
       "name": "AWS Machine Learning 官方博客 RSS",
       "poll_priority": 90,
-      "refresh_interval_seconds": 7200,
+      "refresh_interval_seconds": 28800,
       "source_id": "aws-ml-official-rss",
       "source_type": "official_vendor_news",
       "url": "https://aws.amazon.com/blogs/machine-learning/feed/"
@@ -5313,7 +5314,7 @@
       "max_requests_per_day": 2,
       "name": "Sam Altman · sam-rss",
       "poll_priority": 68,
-      "refresh_interval_seconds": 259200,
+      "refresh_interval_seconds": 604800,
       "source_id": "industry-sam-rss",
       "url": "https://blog.samaltman.com/posts.atom"
     },
@@ -5354,7 +5355,7 @@
       "name": "Andrej Karpathy · karpathy-rss",
       "poll_enabled": true,
       "poll_priority": 68,
-      "refresh_interval_seconds": 259200,
+      "refresh_interval_seconds": 604800,
       "source_id": "industry-karpathy-rss",
       "upgrade_http_article_links": true,
       "url": "https://karpathy.github.io/feed.xml"
@@ -5431,7 +5432,7 @@
       "max_requests_per_day": 2,
       "name": "Peter Steinberger · steipete2-rss",
       "poll_priority": 68,
-      "refresh_interval_seconds": 259200,
+      "refresh_interval_seconds": 604800,
       "source_id": "industry-steipete2-rss",
       "url": "https://steipete.me/rss.xml"
     },
@@ -5513,7 +5514,7 @@
       "max_requests_per_day": 2,
       "name": "Reid Hoffman · reid-rss",
       "poll_priority": 49,
-      "refresh_interval_seconds": 259200,
+      "refresh_interval_seconds": 604800,
       "source_id": "industry-reid-rss",
       "url": "https://www.reidhoffman.org/feed/"
     },
@@ -5550,7 +5551,7 @@
       "max_requests_per_day": 2,
       "name": "Naval Ravikant · naval-rss",
       "poll_priority": 49,
-      "refresh_interval_seconds": 259200,
+      "refresh_interval_seconds": 604800,
       "source_id": "industry-naval-rss",
       "url": "https://nav.al/feed"
     },
@@ -5663,7 +5664,7 @@
       "name": "Lex Fridman · lex-rss",
       "poll_enabled": true,
       "poll_priority": 49,
-      "refresh_interval_seconds": 172800,
+      "refresh_interval_seconds": 604800,
       "source_id": "industry-lex-rss",
       "url": "https://lexfridman.com/feed/podcast/"
     },
@@ -5934,7 +5935,7 @@
       "name": "Stability AI · stability2-hub",
       "platform_id": "hugging-face",
       "poll_priority": 68,
-      "refresh_interval_seconds": 172800,
+      "refresh_interval_seconds": 345600,
       "source_id": "industry-stability2-hub",
       "url": "https://huggingface.co/api/models?author=stabilityai&sort=createdAt&direction=-1&limit=20"
     },
@@ -5976,7 +5977,7 @@
       "name": "Runway · runway2-hub",
       "platform_id": "hugging-face",
       "poll_priority": 68,
-      "refresh_interval_seconds": 172800,
+      "refresh_interval_seconds": 345600,
       "source_id": "industry-runway2-hub",
       "url": "https://huggingface.co/api/models?author=runwayml&sort=createdAt&direction=-1&limit=20"
     },
@@ -6018,7 +6019,7 @@
       "name": "李开复 · yi-hub",
       "platform_id": "hugging-face",
       "poll_priority": 68,
-      "refresh_interval_seconds": 172800,
+      "refresh_interval_seconds": 345600,
       "source_id": "industry-yi-hub",
       "url": "https://huggingface.co/api/models?author=01-ai&sort=createdAt&direction=-1&limit=20"
     },
@@ -6060,7 +6061,7 @@
       "name": "王小川 · baichuan-hub",
       "platform_id": "hugging-face",
       "poll_priority": 68,
-      "refresh_interval_seconds": 172800,
+      "refresh_interval_seconds": 345600,
       "source_id": "industry-baichuan-hub",
       "url": "https://huggingface.co/api/models?author=baichuan-inc&sort=createdAt&direction=-1&limit=20"
     },
@@ -6102,7 +6103,7 @@
       "name": "杨植麟 · kimi2-hub",
       "platform_id": "hugging-face",
       "poll_priority": 68,
-      "refresh_interval_seconds": 172800,
+      "refresh_interval_seconds": 345600,
       "source_id": "industry-kimi2-hub",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=20"
     },
@@ -6228,7 +6229,7 @@
       "name": "唐杰 · glm2-hub",
       "platform_id": "hugging-face",
       "poll_priority": 68,
-      "refresh_interval_seconds": 172800,
+      "refresh_interval_seconds": 345600,
       "source_id": "industry-glm2-hub",
       "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=20"
     },
@@ -6921,7 +6922,7 @@
       "name": "YouTube · Lex Fridman",
       "platform_id": "youtube",
       "poll_priority": 40,
-      "refresh_interval_seconds": 259200,
+      "refresh_interval_seconds": 604800,
       "source_id": "industry-youtube-lex",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSHZKyawb77ixDdsGog4iWA",
       "youtube_channel_id": "UCSHZKyawb77ixDdsGog4iWA"
@@ -6999,6 +7000,216 @@
       "source_id": "industry-youtube-hf",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHlNU7kIZhRgSbhHvFoy72w",
       "youtube_channel_id": "UCHlNU7kIZhRgSbhHvFoy72w"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "www.anthropic.com"
+      ],
+      "article_hosts": [
+        "www.anthropic.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v4",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "anthropic",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "anthropic",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "Anthropic 官方新闻",
+      "platform_id": "official-news",
+      "poll_priority": 72,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-news-anthropic",
+      "url": "https://www.anthropic.com/news"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "thinkingmachines.ai"
+      ],
+      "article_hosts": [
+        "thinkingmachines.ai"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v4",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "thinkingmachines",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "thinking-machines-lab",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "Thinking Machines Lab 官方新闻",
+      "platform_id": "official-news",
+      "poll_priority": 72,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-news-thinkingmachines",
+      "url": "https://thinkingmachines.ai/news/"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "microsoft.ai"
+      ],
+      "article_hosts": [
+        "microsoft.ai"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v4",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "microsoft-ai",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "microsoft-ai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "Microsoft AI 官方新闻",
+      "platform_id": "official-news",
+      "poll_priority": 72,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-news-microsoft-ai",
+      "url": "https://microsoft.ai/blog/"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "spacexsi.com"
+      ],
+      "article_hosts": [
+        "spacexsi.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v4",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "xai-news",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "xai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "xAI / SpaceX Super Intelligence 官方新闻",
+      "platform_id": "official-news",
+      "poll_priority": 72,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-news-xai-news",
+      "url": "https://spacexsi.com/news"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "worldlabs.ai"
+      ],
+      "article_hosts": [
+        "worldlabs.ai"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v4",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "worldlabs",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "world-labs",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "World Labs 官方研究与资讯",
+      "platform_id": "official-news",
+      "poll_priority": 72,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-news-worldlabs",
+      "url": "https://worldlabs.ai/blog"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "www.horizon.auto"
+      ],
+      "article_hosts": [
+        "www.horizon.auto"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v4",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "horizon",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "horizon-robotics",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "地平线机器人官方资讯",
+      "platform_id": "official-news",
+      "poll_priority": 72,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-news-horizon",
+      "url": "https://www.horizon.auto/news"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "www.deeplearning.ai"
+      ],
+      "article_hosts": [
+        "www.deeplearning.ai"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v4",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "andrew-letters",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "andrew-ng",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "Andrew Ng 个人通讯专栏",
+      "platform_id": "official-news",
+      "poll_priority": 60,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-news-andrew-letters",
+      "url": "https://www.deeplearning.ai/the-batch/tag/letters"
     }
   ]
 }

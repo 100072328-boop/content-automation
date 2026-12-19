@@ -114,6 +114,21 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaises(CollectionError):
             parse_snapshot(b'{"meta":{"result_count":0},"errors":[{"detail":"Unavailable"}]}', source)
 
+    def test_official_news_index_preserves_day_only_precision_and_source_host(self):
+        source = {"format": "official_news_index", "index_layout": "thinkingmachines",
+                  "url": "https://thinkingmachines.ai/news/", "name": "Thinking Machines Lab",
+                  "allowed_hosts": ["thinkingmachines.ai"], "article_hosts": ["thinkingmachines.ai"]}
+        document = b"""<html><body>
+         <a href="/news/release/"><h2>New model</h2><time datetime="2026-12-18">Dec 18</time></a>
+         <a href="/news/release/"><h2>Duplicate</h2><time datetime="2026-12-18">Dec 18</time></a>
+         <a href="https://other.example/news/fake/"><h2>Wrong host</h2><time datetime="2026-12-18">Dec 18</time></a>
+        </body></html>"""
+        entries = parse_snapshot(document, source)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["canonical_url"], "https://thinkingmachines.ai/news/release/")
+        self.assertEqual(entries[0]["published_date"], "2026-12-18")
+        self.assertIsNone(entries[0]["source_published_at"])
+
     def test_youtube_channel_binding_rejects_mismatched_entry(self):
         channel = "UCbRP3c757lWg9M-U7TyEkXA"
         source = {"url": "https://www.youtube.com/feeds/videos.xml?channel_id=" + channel,
