@@ -26,13 +26,16 @@ def coverage(manifest, registry, db_path):
                 source = sources.get(sid)
                 if source is None:
                     raise ValueError(f"{item['id']} 引用了不存在的来源 {sid}")
-                runs = db.execute(
-                    """SELECT id,status,finished_at,items_read,inserted,updated,duplicates,
-                              filtered,error_code FROM source_runs
-                       WHERE project_id=? AND source_id=? AND source_config_version=?
-                       ORDER BY id DESC LIMIT 1""",
-                    (project, sid, source["config_version"]),
-                ).fetchone()
+                run_query = """SELECT id,status,finished_at,items_read,inserted,updated,duplicates,
+                                      filtered,error_code FROM source_runs
+                               WHERE project_id=? AND source_id=? AND source_config_version=?"""
+                key = (project, sid, source["config_version"])
+                runs = db.execute(run_query + " ORDER BY id DESC LIMIT 1", key).fetchone()
+                successful_run = runs
+                if runs is not None and runs["status"] != "success":
+                    successful_run = db.execute(
+                        run_query + " AND status='success' ORDER BY id DESC LIMIT 1", key,
+                    ).fetchone()
                 raw = db.execute(
                     """SELECT id,title,canonical_url,source_published_at,published_date,last_collected_at
                        FROM raw_signals WHERE project_id=? AND source_id=?
@@ -52,24 +55,38 @@ def coverage(manifest, registry, db_path):
                     state = "read_without_stored_signal"
                 else:
                     state = "production_signal"
+                acceptance = state
+                if state == "run_failed" and successful_run is not None:
+                    acceptance = "production_signal" if raw else "read_without_stored_signal"
                 routes.append({
-                    **route, "state": state, "url": source["url"],
+                    **route, "state": state, "acceptance_state": acceptance, "url": source["url"],
                     "poll_interval_seconds": source.get("refresh_interval_seconds",
                                                         registry["settings"]["refresh_interval_seconds"]),
                     "latest_run": dict(runs) if runs else None,
+                    "last_successful_run": dict(successful_run) if successful_run else None,
                     "latest_signal": dict(raw) if raw else None,
                 })
             counts = Counter(route["state"] for route in routes)
-            result.append({**item, "routes": routes, "route_states": dict(counts)})
+            acceptance_counts = Counter(route["acceptance_state"] for route in routes)
+            acceptance = next((state for state in ("production_signal", "read_without_stored_signal",
+                                                    "awaiting_run", "run_failed")
+                               if acceptance_counts[state]), "no_automatic_route")
+            result.append({**item, "routes": routes, "route_states": dict(counts),
+                           "route_acceptance_states": dict(acceptance_counts), "acceptance_state": acceptance})
     return {
         "industry_id": manifest["industry_id"],
         "version": manifest["version"],
         "items": result,
         "item_count": len(result),
         "items_with_production_signal": sum(
+            item["acceptance_state"] == "production_signal" for item in result),
+        "items_with_healthy_production_signal": sum(
             "production_signal" in item["route_states"] for item in result),
         "items_without_route": sum(not item["routes"] for item in result),
+        "item_acceptance_states": dict(Counter(item["acceptance_state"] for item in result)),
         "route_states": dict(Counter(route["state"] for item in result for route in item["routes"])),
+        "route_acceptance_states": dict(Counter(route["acceptance_state"]
+                                                  for item in result for route in item["routes"])),
     }
 
 
