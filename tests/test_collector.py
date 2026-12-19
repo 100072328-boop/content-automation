@@ -142,6 +142,31 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(entry["published_date"], "2026-12-18")
         self.assertIsNone(entry["source_published_at"])
 
+    def test_deepseek_sidebar_uses_explicit_publication_day(self):
+        source = {"format": "official_news_index", "index_layout": "deepseek-docs",
+                  "url": "https://api-docs.deepseek.com/zh-cn/news/news0725/", "name": "DeepSeek",
+                  "allowed_hosts": ["api-docs.deepseek.com"], "article_hosts": ["api-docs.deepseek.com"]}
+        document = b"""<ul><li class="theme-doc-sidebar-item-link"><a href="/zh-cn/news/news261218/">
+          DeepSeek Model Release 2026/12/18</a></li>
+          <li><a href="/zh-cn/news/unverified">Undated link</a></li></ul>"""
+        entry, = parse_snapshot(document, source)
+        self.assertEqual(entry["title"], "DeepSeek Model Release")
+        self.assertEqual(entry["canonical_url"], "https://api-docs.deepseek.com/zh-cn/news/news261218/")
+        self.assertEqual(entry["published_date"], "2026-12-18")
+        self.assertIsNone(entry["source_published_at"])
+
+    def test_kimi_news_deduplicates_cards_and_preserves_displayed_day(self):
+        source = {"format": "official_news_index", "index_layout": "kimi-news",
+                  "url": "https://www.kimi.com/news/", "name": "Kimi",
+                  "allowed_hosts": ["www.kimi.com"], "article_hosts": ["www.kimi.com"]}
+        card = b"""<div class="menu-card"><a href="/news/model" aria-label="Model"></a>
+          <h2 class="card-title">Model release</h2><p class="card-desc">Details</p>
+          <div class="resources-explore-meta-row"><span>2026-12-18</span></div></div>"""
+        entry, = parse_snapshot(b"<html><body>" + card + card + b"</body></html>", source)
+        self.assertEqual(entry["canonical_url"], "https://www.kimi.com/news/model")
+        self.assertEqual(entry["published_date"], "2026-12-18")
+        self.assertIsNone(entry["source_published_at"])
+
     def test_youtube_channel_binding_rejects_mismatched_entry(self):
         channel = "UCbRP3c757lWg9M-U7TyEkXA"
         source = {"url": "https://www.youtube.com/feeds/videos.xml?channel_id=" + channel,

@@ -2074,6 +2074,42 @@
           "relationship": "affiliated_org",
           "scope": "指定账号公开模型列表（仅模型元数据）",
           "source_id": "industry-kimi2-hub"
+        },
+        {
+          "last_preflight": {
+            "bytes": 259938,
+            "checked_at": "2026-12-19",
+            "items": 12,
+            "sample": {
+              "canonical_url": "https://www.kimi.com/news/kimi-game-solutions",
+              "published_date": "2026-12-04",
+              "source_published_at": null,
+              "title": "Kimi 发布游戏开发与创意工作解决方案"
+            },
+            "state": "parsed"
+          },
+          "limitation": "Kimi 官方公开产品、模型与行业资讯；杨植麟个人发文未覆盖；日期级线索保留真实精度。",
+          "relationship": "affiliated_org",
+          "scope": "Kimi 官方资讯",
+          "source_id": "industry-news-kimi"
+        },
+        {
+          "last_preflight": {
+            "bytes": 298894,
+            "checked_at": "2026-12-19",
+            "items": 10,
+            "sample": {
+              "canonical_url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+              "published_date": "2026-10-24",
+              "source_published_at": null,
+              "title": "Kimi K3.1 Pro"
+            },
+            "state": "parsed"
+          },
+          "limitation": "官方研究博客文章；杨植麟个人发文未覆盖；日期级线索保留真实精度。",
+          "relationship": "affiliated_org",
+          "scope": "Kimi 官方研究博客",
+          "source_id": "industry-news-kimi-research"
         }
       ]
     },
@@ -2102,6 +2138,24 @@
           "relationship": "affiliated_org",
           "scope": "指定账号公开模型列表（仅模型元数据）",
           "source_id": "industry-deepseek_models-hub"
+        },
+        {
+          "last_preflight": {
+            "bytes": 30594,
+            "checked_at": "2026-12-19",
+            "items": 21,
+            "sample": {
+              "canonical_url": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+              "published_date": "2026-12-14",
+              "source_published_at": null,
+              "title": "DeepSeek-V4.1-Flash-1214 发布"
+            },
+            "state": "parsed"
+          },
+          "limitation": "通过长期存在的官方文档页面读取实时新闻侧栏，明确日期和同站原文链接；仅官方文档公告，梁文锋个人发文未覆盖；日期级线索保留真实精度。",
+          "relationship": "affiliated_org",
+          "scope": "DeepSeek 官方 API 新闻目录",
+          "source_id": "industry-news-deepseek-docs"
         }
       ]
     },

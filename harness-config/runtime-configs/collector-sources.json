@@ -340,7 +340,7 @@
       "license_status": "body_and_media_links_internal_only; publication_and_media_reuse_require_review",
       "name": "MIT News · Artificial Intelligence",
       "platform_id": "mit-news",
-      "refresh_interval_seconds": 86400,
+      "refresh_interval_seconds": 172800,
       "source_id": "mit-news-ai-rss",
       "url": "https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml"
     },
@@ -365,7 +365,7 @@
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
       "name": "Ars Technica · Biz & IT",
       "platform_id": "ars-technica",
-      "refresh_interval_seconds": 86400,
+      "refresh_interval_seconds": 172800,
       "source_id": "ars-technica-biz-it-rss",
       "url": "https://feeds.arstechnica.com/arstechnica/technology-lab"
     },
@@ -590,7 +590,7 @@
       "max_requests_per_day": 12,
       "name": "欧盟委员会 · Press Corner",
       "platform_id": "eu-press-corner",
-      "refresh_interval_seconds": 86400,
+      "refresh_interval_seconds": 259200,
       "source_id": "eu-press-corner-en-rss",
       "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en"
     },
@@ -696,7 +696,7 @@
       "max_requests_per_day": 12,
       "name": "Hugging Face · Qwen 模型发布",
       "platform_id": "hugging-face",
-      "refresh_interval_seconds": 86400,
+      "refresh_interval_seconds": 172800,
       "source_id": "hugging-face-qwen-public",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=20"
     },
@@ -6145,7 +6145,7 @@
       "name": "梁文锋 · deepseek_models-hub",
       "platform_id": "hugging-face",
       "poll_priority": 68,
-      "refresh_interval_seconds": 172800,
+      "refresh_interval_seconds": 345600,
       "source_id": "industry-deepseek_models-hub",
       "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=20"
     },
@@ -7496,6 +7496,96 @@
       "refresh_interval_seconds": 172800,
       "source_id": "industry-scrollprize-rss",
       "url": "https://scrollprize.substack.com/feed"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "api-docs.deepseek.com"
+      ],
+      "article_hosts": [
+        "api-docs.deepseek.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v1",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "deepseek-docs",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "deepseek",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "DeepSeek 官方 API 新闻目录",
+      "platform_id": "official-news",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-news-deepseek-docs",
+      "url": "https://api-docs.deepseek.com/zh-cn/news/news0725/"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "www.kimi.com"
+      ],
+      "article_hosts": [
+        "www.kimi.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v1",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "kimi-news",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "moonshot-ai",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "Kimi 官方资讯",
+      "platform_id": "official-news",
+      "poll_priority": 95,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-news-kimi",
+      "url": "https://www.kimi.com/news/"
+    },
+    {
+      "access_basis": "发布方公开新闻目录；仅低频读取可见题名、日期、摘要及原文链接",
+      "allowed_hosts": [
+        "www.kimi.com"
+      ],
+      "article_hosts": [
+        "www.kimi.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v1",
+      "enabled": true,
+      "format": "official_news_index",
+      "index_layout": "kimi-research",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "moonshot-ai",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "Kimi 官方研究博客",
+      "platform_id": "official-news",
+      "poll_priority": 65,
+      "refresh_interval_seconds": 345600,
+      "source_id": "industry-news-kimi-research",
+      "url": "https://www.kimi.com/blog/"
     }
   ]
 }

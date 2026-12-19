@@ -17,6 +17,7 @@
   ],
   "primary_pages": {
     "about.fb.com/news/": "Meta",
+    "api-docs.deepseek.com/zh-cn/news/": "DeepSeek",
     "aws.amazon.com/blogs/machine-learning/": "Amazon Web Services",
     "blog.google/innovation-and-ai/": "Google",
     "blogs.nvidia.com/blog/": "NVIDIA",
@@ -42,6 +43,8 @@
     "www.anthropic.com/engineering/": "Anthropic",
     "www.anthropic.com/news/": "Anthropic",
     "www.horizon.auto/news/": "地平线机器人",
+    "www.kimi.com/en/blog/": "月之暗面 Kimi",
+    "www.kimi.com/news/": "月之暗面 Kimi",
     "www.microsoft.com/en-us/research/blog/": "Microsoft Research"
   },
   "project_id": "ai-b2b-pilot"

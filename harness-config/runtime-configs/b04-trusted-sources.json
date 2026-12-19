@@ -85,7 +85,10 @@
     "industry-google-research-rss",
     "industry-news-ssi",
     "industry-news-ami",
-    "industry-youtube-replit"
+    "industry-youtube-replit",
+    "industry-news-deepseek-docs",
+    "industry-news-kimi",
+    "industry-news-kimi-research"
   ],
   "project_id": "ai-b2b-pilot",
   "specialists": {
