@@ -61,6 +61,7 @@ MAX_COMPRESSION_RATIO = 200
 MIN_RATIO_CHECK_SIZE = 64 * 1024
 
 DIGEST = re.compile(r"[a-f0-9]{64}")
+ASCII_DIGITS = re.compile(r"[0-9]+")
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,159}")
 CELL_REF = re.compile(r"([A-Z]{1,3})([1-9][0-9]{0,6})")
 ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
@@ -255,7 +256,7 @@ def _period_days(value: Any, field: str = "period_days") -> Optional[int]:
         return None
     if type(value) is int:
         days = value
-    elif isinstance(value, str) and value.strip().isdigit():
+    elif isinstance(value, str) and ASCII_DIGITS.fullmatch(value.strip()):
         days = int(value.strip())
     else:
         raise MetricError("METRIC_PAGE_PERIOD_INVALID", f"{field} 必须是正整数")
@@ -275,7 +276,9 @@ def _window_fields(observation: Dict[str, Any]) -> Tuple[str, str, Optional[str]
     end_text = _window_text(end, "window_end")
     start_date = _parse_iso_date(start_text)
     end_date = _parse_iso_date(end_text)
-    if start_date is not None and end_date is not None and end_date < start_date:
+    if start_date is None or end_date is None:
+        raise MetricError("METRIC_WINDOW_INVALID", "window_start 与 window_end 必须是有效日期（YYYY-MM-DD）")
+    if end_date < start_date:
         raise MetricError("METRIC_WINDOW_INVALID", "window_end 不能早于 window_start")
     display = observation.get("window_display", observation.get("date_range"))
     if display is not None:
@@ -428,7 +431,16 @@ def _base_result(
     }
 
 
-def _paused_result(source_type: str, root: Path, account_id: str = UNBOUND) -> Dict[str, Any]:
+def _database_exists(root: Path, db_path: Any) -> bool:
+    try:
+        return _resolve_db_path(root, db_path).exists()
+    except MetricError:
+        return False
+
+
+def _paused_result(
+    source_type: str, root: Path, account_id: str = UNBOUND, db_path: Any = None
+) -> Dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
         "evidence_version": EVIDENCE_VERSION,
@@ -450,7 +462,7 @@ def _paused_result(source_type: str, root: Path, account_id: str = UNBOUND) -> D
         "standard_metric_snapshot_written": False,
         "reasons": ["METRIC_PROJECT_PAUSED"],
         "restriction_reasons": ["METRIC_PROJECT_PAUSED"],
-        "database_exists": (root / OBSERVATION_DB).exists(),
+        "database_exists": _database_exists(root, db_path),
     }
 
 
@@ -579,8 +591,8 @@ def _parse_shared_strings(root: ET.Element) -> Tuple[List[str], Optional[int], O
             values.append(_text_content(child))
     count = root.attrib.get("count")
     unique = root.attrib.get("uniqueCount")
-    count_int = int(count) if isinstance(count, str) and count.isdigit() else None
-    unique_int = int(unique) if isinstance(unique, str) and unique.isdigit() else None
+    count_int = int(count) if isinstance(count, str) and ASCII_DIGITS.fullmatch(count) else None
+    unique_int = int(unique) if isinstance(unique, str) and ASCII_DIGITS.fullmatch(unique) else None
     return values, count_int, unique_int
 
 
@@ -641,7 +653,7 @@ def _parse_cell(
         value_type = "string"
         source_value = raw_value
     elif cell_type == "s":
-        if source_value is None or not source_value.strip().isdigit():
+        if source_value is None or not ASCII_DIGITS.fullmatch(source_value.strip()):
             raise MetricError("METRIC_XLSX_SHARED_STRING_INVALID", "共享字符串索引无效")
         index = int(source_value.strip())
         if index < 0 or index >= len(shared_strings):
@@ -733,12 +745,12 @@ def _parse_sheet(
     for row_list_index, row_el in enumerate(raw_rows):
         row_attr = row_el.attrib.get("r")
         if row_attr is not None:
-            if not row_attr.isdigit() or int(row_attr) < 1:
+            if not ASCII_DIGITS.fullmatch(row_attr) or int(row_attr) < 1:
                 raise MetricError("METRIC_XLSX_ROW_INVALID", "XLSX 行号无效")
             row_index = int(row_attr)
         else:
             row_index = previous_row + 1
-        if row_index <= previous_row and row_list_index > 0:
+        if row_index <= previous_row:
             raise MetricError("METRIC_XLSX_ROW_INVALID", "XLSX 行顺序无效")
         previous_row = row_index
 
@@ -1132,11 +1144,16 @@ def _prepare_page_spec(
     start_text, end_text, display = _window_fields(observation)
     start_date = _parse_iso_date(start_text)
     end_date = _parse_iso_date(end_text)
-    calculated_days = (end_date - start_date).days + 1 if start_date is not None and end_date is not None else None
+    if start_date is None or end_date is None:
+        raise MetricError("METRIC_WINDOW_INVALID", "页面观察必须提供有效日期")
+    calculated_days = (end_date - start_date).days + 1
     if days is None:
-        if calculated_days is None:
-            raise MetricError("METRIC_PAGE_PERIOD_INVALID", "必须提供周期天数或明确的起止日期")
         days = calculated_days
+    elif days != calculated_days:
+        raise MetricError(
+            "METRIC_PAGE_PERIOD_INVALID",
+            f"period_days 与起止日期不一致：声明 {days} 天，日期跨度 {calculated_days} 天",
+        )
     if label is None:
         label = f"{days}日"
     if display is None:
@@ -1397,8 +1414,8 @@ def _prepare_note_spec(
     captured = _parse_time(captured_value, "captured_at", optional=False) if captured_value is not None else now_dt
     assert captured is not None
     parsed_at = now_dt.astimezone(timezone.utc)
-    elapsed_seconds = int((now_dt - published_at).total_seconds())
-    due = now_dt >= due_at
+    elapsed_seconds = int((captured - published_at).total_seconds())
+    due = captured >= due_at
     metrics, raw_metrics = _normalize_metrics(observation.get("metrics"))
     receipt = _find_publish_receipt(
         root,
@@ -1441,7 +1458,12 @@ def _prepare_note_spec(
     business_key = _business_key(
         account,
         SOURCE_NOTE,
-        {"object_type": "CONTENT", "object_id": content_id, "scope": "creator_note_observation"},
+        {
+            "object_type": "CONTENT",
+            "object_id": content_id,
+            "scope": "creator_note_observation",
+            "target_window": target_window,
+        },
     )
     canonical_source = {
         "content_id": content_id,
@@ -1741,13 +1763,12 @@ def _store_specs(root: Path, specs: List[Dict[str, Any]], db_path: Any) -> List[
         return []
     with ProjectGate(root).work() as allowed:
         if not allowed:
-            return [_paused_result(spec["source_type"], root, spec["account_id"]) for spec in specs]
+            return [_paused_result(spec["source_type"], root, spec["account_id"], db_path) for spec in specs]
         connection = _open_write_database(root, db_path)
         try:
-            connection.execute("BEGIN IMMEDIATE")
+            # Schema initialization is idempotent and must run outside the atomic
+            # evidence transaction: sqlite3.executescript commits any open transaction.
             connection.executescript(SCHEMA_SQL)
-            # executescript commits an implicit transaction in sqlite3; start a
-            # fresh atomic transaction after schema initialization.
             connection.execute("BEGIN IMMEDIATE")
             imported_at = datetime.now(timezone.utc).isoformat()
             results: List[Dict[str, Any]] = []
@@ -1763,7 +1784,7 @@ def _store_specs(root: Path, specs: List[Dict[str, Any]], db_path: Any) -> List[
             return results
         except _ProjectPaused:
             connection.rollback()
-            return [_paused_result(spec["source_type"], root, spec["account_id"]) for spec in specs]
+            return [_paused_result(spec["source_type"], root, spec["account_id"], db_path) for spec in specs]
         except sqlite3.Error as error:
             connection.rollback()
             raise MetricError("METRIC_DATABASE_ERROR", "受限观察证据写入数据库失败") from error
@@ -1789,7 +1810,7 @@ def import_xlsx(
     account, _ = _account_identity(account_id)
     with ProjectGate(root_path).work() as allowed:
         if not allowed:
-            return _paused_result(SOURCE_XLSX, root_path, account)
+            return _paused_result(SOURCE_XLSX, root_path, account, db_path)
     now_dt = _now(now)
     captured_dt = _parse_time(captured_at, "captured_at", optional=False) if captured_at is not None else now_dt
     assert captured_dt is not None
@@ -1821,7 +1842,7 @@ def import_page(
     account, binding_status = _account_identity(account_id)
     with ProjectGate(root_path).work() as allowed:
         if not allowed:
-            return _paused_result(SOURCE_PAGE, root_path, account)
+            return _paused_result(SOURCE_PAGE, root_path, account, db_path)
     if observation is None:
         raise MetricError("METRIC_OBSERVATION_INVALID", "页面观察数据缺失")
     _validate_observation_size(observation)
@@ -1900,7 +1921,7 @@ def observe_note(
     account, binding_status = _account_identity(account_id)
     with ProjectGate(root_path).work() as allowed:
         if not allowed:
-            return _paused_result(SOURCE_NOTE, root_path, account)
+            return _paused_result(SOURCE_NOTE, root_path, account, db_path)
     if observation is None:
         raise MetricError("METRIC_OBSERVATION_INVALID", "单篇观察数据缺失")
     _validate_observation_size(observation)
