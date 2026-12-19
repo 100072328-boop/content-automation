@@ -7458,6 +7458,44 @@
       "source_id": "industry-youtube-replit",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgoJjdR6-7AMu9fDitb6nVw",
       "youtube_channel_id": "UCgoJjdR6-7AMu9fDitb6nVw"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "scrollprize.substack.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "vesuvius-challenge",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Vesuvius Challenge 公开研究通讯",
+      "poll_enabled": true,
+      "poll_priority": 38,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-scrollprize-rss",
+      "url": "https://scrollprize.substack.com/feed"
     }
   ]
 }

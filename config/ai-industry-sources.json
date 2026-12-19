@@ -876,6 +876,7 @@
       "id": "AI-DEV-008",
       "name": "Riley Goodside",
       "original_channel": "@goodside",
+      "pending_reason": "尚未找到已核实的本人公开文章订阅或独立持续入口；原始 X 接口待授权。",
       "priority": "P0",
       "routes": [
         {
@@ -912,6 +913,7 @@
       "id": "AI-BIZ-001",
       "name": "Paul Graham",
       "original_channel": "@paulg",
+      "pending_reason": "本人网站公开文章目录没有日级时间；文章最新显示 2026 年 9 月，官方页面所提供的外部 RSS HTTPS 读取失败，原始 X 接口待授权。",
       "priority": "P1",
       "routes": [
         {
@@ -1056,6 +1058,26 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-natfriedman"
+        },
+        {
+          "identity_evidence": "https://nat.org/",
+          "last_preflight": {
+            "bytes": 569488,
+            "checked_at": "2026-12-19",
+            "items": 20,
+            "sample": {
+              "canonical_url": "https://scrollprize.substack.com/p/first-letters-discovered-in-pherc",
+              "publisher": "Federica Nicolardi",
+              "source_published_at": "2026-12-17T16:43:21+00:00",
+              "title": "First letters discovered in PHerc. 358"
+            },
+            "state": "parsed"
+          },
+          "limitation": "仅关联研究项目的公开资讯，个人 AI 投资及 X 原帖未覆盖",
+          "publisher_evidence": "https://scrollprize.org/",
+          "relationship": "affiliated_org",
+          "scope": "Nat Friedman 联合发起的 Vesuvius Challenge 研究通讯",
+          "source_id": "industry-scrollprize-rss"
         }
       ]
     },
@@ -2682,6 +2704,26 @@
           "relationship": "platform_scope",
           "scope": "Ben's Bites 的 Substack 专栏",
           "source_id": "industry-bensbites-rss"
+        },
+        {
+          "identity_evidence": "https://nat.org/",
+          "last_preflight": {
+            "bytes": 569488,
+            "checked_at": "2026-12-19",
+            "items": 20,
+            "sample": {
+              "canonical_url": "https://scrollprize.substack.com/p/first-letters-discovered-in-pherc",
+              "publisher": "Federica Nicolardi",
+              "source_published_at": "2026-12-17T16:43:21+00:00",
+              "title": "First letters discovered in PHerc. 358"
+            },
+            "state": "parsed"
+          },
+          "limitation": "仅关联研究项目的公开资讯，个人 AI 投资及 X 原帖未覆盖",
+          "publisher_evidence": "https://scrollprize.org/",
+          "relationship": "platform_scope",
+          "scope": "Vesuvius Challenge 官方 Substack 研究通讯",
+          "source_id": "industry-scrollprize-rss"
         }
       ]
     }
