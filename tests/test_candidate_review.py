@@ -276,6 +276,16 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(evidence.material, body.strip())
         reader.read.assert_not_called()
 
+    def test_long_hold_reason_does_not_turn_into_retry(self):
+        evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "媒体", "报道", self.now, "正文", "media")
+        candidate = {"title": "报道", "angle": "解读", "findings": []}
+        reason = "仍需核验报道中的高风险事实。" * 30
+        reply = Mock(returncode=0, stdout=json.dumps({"decision": "hold", "reason": reason}))
+        with patch.object(auto_topic_review.subprocess, "run", return_value=reply):
+            with self.assertRaises(auto_topic_review.Hold) as held:
+                auto_topic_review.assess({"profile_patch": "patch", "role_file": str(self.path)}, candidate, evidence, [])
+        self.assertEqual(str(held.exception), reason[:300])
+
     def test_exact_official_announcement_does_not_trust_similar_paths(self):
         pages = {"issuer.example.test/announcement": "发布者"}
         self.assertEqual(auto_topic_review.publisher_for("https://issuer.example.test/announcement", pages), "发布者")

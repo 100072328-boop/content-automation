@@ -382,7 +382,7 @@ def assess(config, candidate, evidence, related):
 只做原创事实转述；不得写成新闻转载、宣传、行动号召，也不得使用原图、截图、案例个人信息、声音或视频。
 地方性规则、未证实、与报道不是同一发布、重大政策/金融/医疗、涉及攻击或生物风险、合规疑点、同一事件已成题，均返回 hold。
 上游发现若仍适用于最终角度，返回 hold。在决定前逐项检查八条预审规则。区分发布者说明和独立验证，避免写性能承诺。
-输出一个 JSON 对象。待复核返回 {"decision":"hold","reason":"具体原因"}。
+输出一个 JSON 对象。待复核返回 {"decision":"hold","reason":"300 字以内的具体原因"}。
 通过返回 {"decision":"approve","title":"自然中文题目","audience":"具体读者",
 "business_question":"具体读者关心的问题","angle":"原创解读切入点及限制",
 "scope":{"status":"cross_region 或 national","basis":"受众、适用范围及原文支持"},
@@ -412,7 +412,10 @@ business_value 衡量具体读者的实际信息价值，包含个人使用、�
         raise ValueError("复核模型回复超限")
     response = json.loads(output)
     if response["decision"] == "hold":
-        raise Hold(candidate_review.required_text(response["reason"], "留候选原因", 300))
+        reason = response["reason"]
+        if isinstance(reason, str):
+            reason = reason.strip()[:300]
+        raise Hold(candidate_review.required_text(reason, "留候选原因", 300))
     if response["decision"] != "approve":
         raise ValueError("复核模型返回未知决定")
     return response
