@@ -475,6 +475,12 @@ class Scheduler:
               ON CONFLICT(project) DO UPDATE SET heartbeat=excluded.heartbeat""", (self.project, now))
             self.db.execute("""UPDATE dispatch_jobs SET status='waiting',token=NULL,lease_until=NULL
               WHERE project=? AND status='running' AND lease_until<=?""", (self.project, now))
+            # A first scheduled snapshot has no fixed historical window. Quota waiting
+            # before its first request must not be treated as an attempted recovery failure.
+            self.db.execute("""UPDATE dispatch_jobs SET deadline=? WHERE project=?
+              AND status IN ('pending','waiting') AND mode='baseline' AND reason='scheduled'
+              AND attempts=0 AND staged IS NULL AND target_url IS NULL
+              AND window_start IS NULL AND window_end IS NULL AND deadline<=?""", (shift(now, self.policy["recovery_seconds"]), self.project, now))
             self.db.execute("""UPDATE dispatch_jobs SET status='failed',error='recovery_deadline',finished=?,staged=NULL
               WHERE project=? AND status IN ('pending','waiting') AND deadline<=?""", (now, self.project, now))
             for job in self.db.execute("""SELECT * FROM dispatch_jobs WHERE project=? AND status='failed'

@@ -1211,6 +1211,24 @@ class SchedulerTests(unittest.TestCase):
         scheduler.tick()
         self.assertNotIn("heartbeat_missing",{row["kind"] for row in scheduler.watch()["scheduler"]["alerts"]})
 
+    def test_queued_initial_snapshot_survives_deadline_before_first_request(self):
+        live = dict(self.source, source_id="existing-live", poll_enabled=False,
+                    url="https://live.example/rss", allowed_hosts=["live.example"])
+        self.config["sources"].append(live)
+        scheduler = self.open()
+        scheduler._prepare(stamp(self.clock))
+        initial = scheduler.db.execute("SELECT id,deadline FROM dispatch_jobs WHERE mode='baseline'").fetchone()
+        manual = scheduler.enqueue(live["source_id"], "manual", "live-deadline")["job_id"]
+        self.clock += timedelta(seconds=self.config["scheduler"]["recovery_seconds"] + 1)
+        scheduler._prepare(stamp(self.clock))
+        waiting = scheduler.db.execute("SELECT status,deadline,attempts FROM dispatch_jobs WHERE id=?",
+                                       (initial["id"],)).fetchone()
+        self.assertIn(waiting["status"], ("pending", "waiting"))
+        self.assertGreater(waiting["deadline"], stamp(self.clock))
+        self.assertEqual(waiting["attempts"], 0)
+        self.assertEqual(tuple(scheduler.db.execute("SELECT status,error FROM dispatch_jobs WHERE id=?",
+                                                    (manual,)).fetchone()), ("failed", "recovery_deadline"))
+
     def test_backpressure_alternates_overdue_initial_poll_and_live(self):
         live_a = dict(self.source, poll_enabled=False)
         live_b = dict(live_a, source_id="live-b", url="https://live.example/rss",
