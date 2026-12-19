@@ -475,12 +475,14 @@ class Scheduler:
               ON CONFLICT(project) DO UPDATE SET heartbeat=excluded.heartbeat""", (self.project, now))
             self.db.execute("""UPDATE dispatch_jobs SET status='waiting',token=NULL,lease_until=NULL
               WHERE project=? AND status='running' AND lease_until<=?""", (self.project, now))
-            # A first scheduled snapshot has no fixed historical window. Quota waiting
-            # before its first request must not be treated as an attempted recovery failure.
+            # An initial scheduled snapshot has no fixed historical window. Preserve
+            # its request and bounded retry allowance while waiting for dispatch capacity.
             self.db.execute("""UPDATE dispatch_jobs SET deadline=? WHERE project=?
-              AND status IN ('pending','waiting') AND mode='baseline' AND reason='scheduled'
-              AND attempts=0 AND staged IS NULL AND target_url IS NULL
-              AND window_start IS NULL AND window_end IS NULL AND deadline<=?""", (shift(now, self.policy["recovery_seconds"]), self.project, now))
+              AND status IN ('pending','waiting') AND mode='baseline' AND reason IN ('scheduled','recovery')
+              AND (attempts=0 OR (attempts<? AND error IN ('temporary_failure','source_rate_limited')))
+              AND staged IS NULL AND target_url IS NULL
+              AND window_start IS NULL AND window_end IS NULL AND deadline<=?""",
+              (shift(now, self.policy["recovery_seconds"]), self.project, self.settings["max_attempts"], now))
             self.db.execute("""UPDATE dispatch_jobs SET status='failed',error='recovery_deadline',finished=?,staged=NULL
               WHERE project=? AND status IN ('pending','waiting') AND deadline<=?""", (now, self.project, now))
             for job in self.db.execute("""SELECT * FROM dispatch_jobs WHERE project=? AND status='failed'
@@ -1003,7 +1005,8 @@ class Scheduler:
             now = rss.utc_now()
             self._review_if_due(now)
             pressure = self._prepare(now)
-            jobs = self.db.execute("""SELECT j.id,j.source,j.mode,j.reason,j.staged,j.attempts,j.poll_due,j.created
+            jobs = self.db.execute("""SELECT j.id,j.source,j.mode,j.reason,j.staged,j.attempts,j.poll_due,j.created,
+                     j.window_start,j.window_end,j.target_url
               FROM dispatch_jobs j JOIN dispatch_state s ON s.project=j.project AND s.source=j.source
               WHERE j.project=? AND j.status IN ('pending','waiting') AND j.due<=? AND s.blocked IS NULL
               ORDER BY j.created,j.id""", (self.project,now)).fetchall()
@@ -1047,8 +1050,9 @@ class Scheduler:
                     protected_scopes = {self.scope(self.sources[job["source"]]) for job in protected}
                     cutoff = shift(now, -self.policy["queue_age_seconds"])
                     initial = next((job for job in jobs
-                                    if job["mode"] == "baseline" and job["reason"] == "scheduled"
-                                    and not job["attempts"] and job["created"] <= cutoff
+                                    if job["mode"] == "baseline" and job["reason"] in ("scheduled", "recovery")
+                                    and job["attempts"] < self.settings["max_attempts"] and job["created"] <= cutoff
+                                    and not (job["window_start"] or job["window_end"] or job["target_url"])
                                     and job["staged"] is None
                                     and self.scope(self.sources[job["source"]]) not in protected_scopes), None)
                     if initial is not None:
@@ -1063,7 +1067,8 @@ class Scheduler:
                         routine_live = any(job["staged"] is None and
                                            self._budget_lane(self.sources[job["source"]], job, now) == "routine"
                                            for job in realtime)
-                        if routine_initial and routine_live and last is not None and tuple(last) == ("baseline", "scheduled"):
+                        if (routine_initial and routine_live and last is not None and last["mode"] == "baseline"
+                                and last["reason"] in ("scheduled", "recovery")):
                             initial = None
                         else:
                             prefer_initial = routine_initial and routine_live

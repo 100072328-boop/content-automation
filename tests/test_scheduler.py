@@ -1229,6 +1229,32 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(tuple(scheduler.db.execute("SELECT status,error FROM dispatch_jobs WHERE id=?",
                                                     (manual,)).fetchone()), ("failed", "recovery_deadline"))
 
+    def test_initial_snapshot_retry_survives_quota_wait_and_backpressure(self):
+        live = dict(self.source, source_id="existing-live", poll_enabled=False,
+                    url="https://live.example/rss", allowed_hosts=["live.example"])
+        self.config["sources"].append(live)
+        self.config["scheduler"].update(project_concurrency=2, global_concurrency=2)
+        scheduler = self.open()
+        with patch("opsloop.scheduler.read_snapshot", side_effect=OSError("temporary network failure")):
+            scheduler.tick()
+        baseline = scheduler.db.execute("SELECT id,status,attempts,deadline FROM dispatch_jobs WHERE mode='baseline'").fetchone()
+        self.assertEqual((baseline["status"], baseline["attempts"]), ("waiting", 1))
+        age = self.config["scheduler"]["queue_age_seconds"]
+        self.clock += timedelta(seconds=self.config["scheduler"]["recovery_seconds"] - age - 10)
+        live_job = scheduler.enqueue(live["source_id"], "manual", "live-wait")["job_id"]
+        self.clock += timedelta(seconds=age + 11)
+        with scheduler.db:
+            request = scheduler.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                           (scheduler.project, live["source_id"], stamp(self.clock)))
+            scheduler.db.execute("INSERT INTO dispatch_requests(request_id,scope,budget_lane,job_id) VALUES(?,?,?,?)",
+                                 (request.lastrowid, scheduler.scope(live), "routine", live_job))
+        with patch.object(scheduler, "_worker", return_value={"status": "ok"}) as worker:
+            scheduler.tick()
+        self.assertEqual(worker.call_args_list[0].args, (self.source_id, baseline["id"]))
+        waiting = scheduler.db.execute("SELECT status,attempts,deadline FROM dispatch_jobs WHERE id=?", (baseline["id"],)).fetchone()
+        self.assertEqual((waiting["status"], waiting["attempts"]), ("waiting", 1))
+        self.assertGreater(waiting["deadline"], baseline["deadline"])
+
     def test_backpressure_alternates_overdue_initial_poll_and_live(self):
         live_a = dict(self.source, poll_enabled=False)
         live_b = dict(live_a, source_id="live-b", url="https://live.example/rss",
