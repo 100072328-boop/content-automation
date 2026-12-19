@@ -129,6 +129,19 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(entries[0]["published_date"], "2026-12-18")
         self.assertIsNone(entries[0]["source_published_at"])
 
+    def test_shared_official_bulletin_keeps_latest_explicit_date_and_url(self):
+        source = {"format": "official_news_index", "index_layout": "ssi-updates",
+                  "url": "https://ssi.inc/updates", "name": "Safe Superintelligence",
+                  "allowed_hosts": ["ssi.inc"], "article_hosts": ["ssi.inc"]}
+        document = """<html><head><meta charset="utf-8"></head><body><div id="maincontent"><div><i>March 2nd, 2026 - Earlier announcement</i></div>
+            <div><i>December 18th, 2026 — New research announcement</i><blockquote>Details.</blockquote></div>
+            <div><i>Unverified, no date.</i></div></div></body></html>""".encode()
+        entry, = parse_snapshot(document, source)
+        self.assertEqual(entry["title"], "New research announcement")
+        self.assertEqual(entry["canonical_url"], source["url"])
+        self.assertEqual(entry["published_date"], "2026-12-18")
+        self.assertIsNone(entry["source_published_at"])
+
     def test_youtube_channel_binding_rejects_mismatched_entry(self):
         channel = "UCbRP3c757lWg9M-U7TyEkXA"
         source = {"url": "https://www.youtube.com/feeds/videos.xml?channel_id=" + channel,

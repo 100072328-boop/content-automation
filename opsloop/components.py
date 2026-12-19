@@ -4,10 +4,12 @@ import importlib.util
 import hashlib
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from datetime import datetime
 from xml.sax import SAXParseException
 
 
@@ -67,6 +69,24 @@ NEWS_INDEX_LAYOUTS = {
         "date": "(.//footer/span)[1]",
         "summary": "(.//p)[1]",
     },
+    "ami-updates": {
+        "url": "https://amilabs.xyz/updates",
+        "cards": "//div[contains(@class,'div-content-other')]/p[strong/em]",
+        "title": "(.//strong)[1]",
+        "link": "",
+        "date": "",
+        "summary": "(following-sibling::p[1])[1]",
+        "bulletin": True,
+    },
+    "ssi-updates": {
+        "url": "https://ssi.inc/updates",
+        "cards": "//div[@id='maincontent']/div[i]",
+        "title": "(.//i)[1]",
+        "link": "",
+        "date": "",
+        "summary": "(.//blockquote)[1]",
+        "bulletin": True,
+    },
     "horizon": {
         "url": "https://www.horizon.auto/news",
         "cards": "//li[contains(@class,'abts-li') and .//a[starts-with(@href,'/news/')]]",
@@ -92,11 +112,23 @@ def newsroom_rows(action, payload):
             field: " ".join(card.xpath("string(" + layout[field] + ")").split())
             if layout[field] else "" for field in ("title", "link", "date", "summary")
         }
+        if layout.get("bulletin"):
+            # These publishers maintain one dated updates page without individual permalinks.
+            match = re.match(r"^([A-Za-z]+ \d{1,2})(?:st|nd|rd|th)?, (\d{4})\s*[-–—]\s*(.+)$", row["title"])
+            if not match:
+                continue
+            try:
+                row["date"] = datetime.strptime(match[1] + ", " + match[2], "%B %d, %Y").date().isoformat()
+            except ValueError:
+                continue
+            row["title"] = match[3]
+            row["link"] = layout["url"]
         if all(row[field] for field in ("title", "link", "date")):
             rows.append(row)
     if not rows:
         raise ComponentError("公开发布目录未出现带题名、链接及日期的新闻卡片")
-    return rows
+    # A shared bulletin URL represents its latest dated update as one evolving record.
+    return [max(rows, key=lambda row: row["date"])] if layout.get("bulletin") else rows
 
 
 def article_dates(payload):

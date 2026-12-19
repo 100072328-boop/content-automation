@@ -449,9 +449,9 @@ class Scheduler:
             return
         candidates = self.db.execute("""SELECT canonical_url,id FROM raw_signals
             WHERE project_id=? AND source_id=? AND source_config_version=?
-              AND source_published_at IS NULL AND published_date BETWEEN ? AND ?
+              AND source_published_at IS NULL AND canonical_url<>? AND published_date BETWEEN ? AND ?
             ORDER BY published_date DESC,id DESC LIMIT 5""",
-            (*self.identity(source), source["config_version"], shift(now, -36 * 3600)[:10], now[:10]))
+            (*self.identity(source), source["config_version"], source["url"], shift(now, -36 * 3600)[:10], now[:10]))
         for row in candidates.fetchall():
             key = "news-detail:" + source["config_version"] + ":" + str(row["id"])
             if self.db.execute("""SELECT 1 FROM dispatch_triggers WHERE project=? AND source=?
@@ -870,7 +870,8 @@ class Scheduler:
                         counts["items_read"] += 1
                     continue
                 if (stored and source.get("format") == "official_news_index"
-                        and not entry["source_published_at"] and stored["source_published_at"]):
+                        and not entry["source_published_at"] and stored["source_published_at"]
+                        and entry.get("published_date") == stored["published_date"]):
                     entry["source_published_at"] = stored["source_published_at"]
                 batch.append(entry)
             for key, value in self.collector._store_entries(destination,batch,payload["fetched"]).items():

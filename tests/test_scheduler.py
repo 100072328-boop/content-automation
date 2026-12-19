@@ -88,6 +88,28 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(scheduler.db.execute("SELECT etag FROM dispatch_state WHERE source='thinking-news'").fetchone()[0],
                          '"idx"')
 
+    def test_shared_official_bulletin_does_not_enqueue_its_own_detail(self):
+        source = {
+            "source_id": "ssi-news", "name": "SSI", "format": "official_news_index",
+            "index_layout": "ssi-updates", "platform_id": "official-news",
+            "url": "https://ssi.inc/updates", "allowed_hosts": ["ssi.inc"], "article_hosts": ["ssi.inc"],
+            "enabled": True, "capture_body": False, "refresh_interval_seconds": 86400,
+            "max_requests_per_day": 2, "max_items_per_run": 1,
+            "access_basis": "public newsroom", "license_status": "metadata", "config_version": "v1",
+        }
+        self.config["sources"] = [source]
+        self.clock = datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)
+        index = b'<div id="maincontent"><div><i>December 18th, 2026 - Official research update</i></div></div>'
+        scheduler = self.open()
+        with patch("opsloop.scheduler.read_snapshot", return_value=(index, None, None)) as reader:
+            scheduler.tick()
+            self.clock += timedelta(seconds=30)
+            scheduler.tick()
+            self.assertEqual(reader.call_count, 1)
+        entry = scheduler.db.execute("SELECT canonical_url,published_date,source_published_at FROM raw_signals").fetchone()
+        self.assertEqual(tuple(entry), (source["url"], "2026-12-18", None))
+        self.assertEqual(scheduler.db.execute("SELECT COUNT(*) FROM dispatch_jobs WHERE reason='news_detail'").fetchone()[0], 0)
+
     def test_official_launch_poll_precedes_media_coverage_poll(self):
         self.enable_trial()
         official = dict(self.source, source_id="vendor-official-rss",

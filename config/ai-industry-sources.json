@@ -176,6 +176,25 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-ilyasut"
+        },
+        {
+          "identity_evidence": "https://ssi.inc/updates",
+          "last_preflight": {
+            "bytes": 3814,
+            "checked_at": "2026-12-19",
+            "items": 1,
+            "sample": {
+              "canonical_url": "https://ssi.inc/updates",
+              "published_date": "2026-07-26",
+              "source_published_at": null,
+              "title": "We have entered into a strategic partnership with NVIDIA that will allow us to scale our compute by 10x. See more here."
+            },
+            "state": "parsed"
+          },
+          "limitation": "仅当前最新官方更新公告；同一动态页记录按新公告更新版本；日期级记录保留真实精度；个人 X 原帖未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "Safe Superintelligence 官方动态",
+          "source_id": "industry-news-ssi"
         }
       ]
     },
@@ -227,6 +246,13 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-alexandr_wang"
+        },
+        {
+          "identity_evidence": "https://www.meta.com/about/leadership/alexandr-wang/",
+          "limitation": "关联机构公开动态，不能等同个人发文",
+          "relationship": "affiliated_org",
+          "scope": "Meta 官方 AI 新闻（含 Meta Superintelligence Labs）",
+          "source_id": "meta-ai-official-rss"
         }
       ]
     },
@@ -429,6 +455,25 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-ylecun"
+        },
+        {
+          "identity_evidence": "https://amilabs.xyz/",
+          "last_preflight": {
+            "bytes": 9094,
+            "checked_at": "2026-12-19",
+            "items": 1,
+            "sample": {
+              "canonical_url": "https://amilabs.xyz/updates",
+              "published_date": "2026-03-10",
+              "source_published_at": null,
+              "title": "Updates: Official launch"
+            },
+            "state": "parsed"
+          },
+          "limitation": "仅当前最新官方更新公告；同一动态页记录按新公告更新版本；日期级记录保留真实精度；个人 X 原帖未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "AMI Labs 官方动态",
+          "source_id": "industry-news-ami"
         }
       ]
     },
@@ -766,6 +811,26 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-amasad"
+        },
+        {
+          "channel_id": "UCgoJjdR6-7AMu9fDitb6nVw",
+          "identity_evidence": "https://www.youtube.com/channel/UCgoJjdR6-7AMu9fDitb6nVw",
+          "last_preflight": {
+            "bytes": 38970,
+            "checked_at": "2026-12-19",
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=EbKPDLDgM7I",
+              "publisher": "Replit",
+              "source_published_at": "2026-12-17T16:37:53+00:00",
+              "title": "Best of Replit - Top 10 Moments of 2026"
+            },
+            "state": "parsed"
+          },
+          "limitation": "仅官方频道公开视频订阅中的产品动态和演示，Amjad Masad 个人原帖未覆盖",
+          "relationship": "affiliated_org",
+          "scope": "Replit 官方产品公开视频",
+          "source_id": "industry-youtube-replit"
         }
       ]
     },
@@ -2558,6 +2623,26 @@
           "relationship": "platform_scope",
           "scope": "Sarah Guo 共同主持的 No Priors 官方节目",
           "source_id": "industry-youtube-nopriors"
+        },
+        {
+          "channel_id": "UCgoJjdR6-7AMu9fDitb6nVw",
+          "identity_evidence": "https://www.youtube.com/channel/UCgoJjdR6-7AMu9fDitb6nVw",
+          "last_preflight": {
+            "bytes": 38970,
+            "checked_at": "2026-12-19",
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=EbKPDLDgM7I",
+              "publisher": "Replit",
+              "source_published_at": "2026-12-17T16:37:53+00:00",
+              "title": "Best of Replit - Top 10 Moments of 2026"
+            },
+            "state": "parsed"
+          },
+          "limitation": "仅官方频道公开视频订阅中的产品动态和演示，Amjad Masad 个人原帖未覆盖",
+          "relationship": "platform_scope",
+          "scope": "Replit 官方产品公开视频",
+          "source_id": "industry-youtube-replit"
         }
       ]
     },
