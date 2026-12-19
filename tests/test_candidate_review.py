@@ -223,6 +223,59 @@ class CandidateReviewTest(unittest.TestCase):
         with self.assertRaises(auto_topic_review.WaitingForSource):
             auto_topic_review.first_party(reader, self.signal, source, policy, self.now)
 
+    def test_trusted_media_report_can_enter_pool_without_issuer_page(self):
+        config = self.root / "config"
+        (config / "b04-auto-review.json").write_text(json.dumps({
+            "project_id": selection.PROJECT, "primary_pages": {}, "discovery_sources": ["internal-rss"],
+        }))
+        (config / "b04-trusted-sources.json").write_text(json.dumps({
+            "project_id": selection.PROJECT, "official": [], "media": ["internal-rss"], "founders": {},
+        }))
+        (config / "collector-sources.json").write_text(json.dumps({"sources": [{
+            "source_id": "internal-rss", "name": "合成权威媒体", "enabled": True,
+            "license_status": analyzer.LICENSE, "allowed_hosts": ["rss.example.test"],
+            "intelligence": {"role": "media", "publisher_id": "test-media"},
+        }]}))
+        locator = "The project officially released the configurable review queue for all users today."
+        body = locator + " The reporter interviewed the developer and tested the interface on a personal account."
+        page = auto_topic_review.Page(f'<title>Reported release</title><p>{body}</p>')
+        bundle = self.review_package()
+        response = {key: bundle[key] for key in ("title", "audience", "business_question", "angle", "judgements", "checks")}
+        response.update(scope=bundle["audience_scope"], claim="项目宣布开放可配置审查队列。", locator=locator,
+                        major_launch_locator=locator)
+        with patch.object(auto_topic_review, "first_party") as first_party, \
+                patch.object(auto_topic_review.EvidenceReader, "read", return_value=(self.signal["canonical_url"], page)), \
+                patch.object(auto_topic_review, "assess", return_value=response), \
+                patch.object(auto_topic_review.EvidenceReader, "download", return_value=("", "单纯事实消息")), \
+                patch.object(auto_topic_review, "editorial_command", side_effect=lambda _, *args: self.run_command(*args)):
+            result = auto_topic_review.run_cycle(self.state, ProjectGate(self.root), self.root / "data/b04-auto-review.json")
+        self.assertEqual(result["counts"], {"admitted": 1})
+        first_party.assert_not_called()
+        ledger = candidate_review.load_ledger(self.root / "data/b03-reviews/reviews.json")
+        record = next(iter(ledger.values()))[-1]
+        self.assertTrue(record["evidence"][0]["claim"].startswith("据合成权威媒体报道"))
+        self.assertNotIn("major_launch", record["angle"])
+
+    def test_trusted_article_uses_original_article_date_and_stored_body(self):
+        source = {"name": "媒体", "allowed_hosts": ["rss.example.test"]}
+        reader = Mock()
+        old = (self.now - timedelta(hours=26)).isoformat()
+        body = "The reporter tested the configurable review queue. " * 4
+        reader.read.return_value = (self.signal["canonical_url"], auto_topic_review.Page(
+            f'<meta property="article:published_time" content="{old}"><title>Report</title><p>{body}</p>'))
+        with self.assertRaises(auto_topic_review.WaitingForSource):
+            auto_topic_review.trusted_article(reader, self.signal, source, "media", {}, self.now)
+        db_path = self.root / "collector.db"
+        with closing(sqlite3.connect(db_path)) as db, db:
+            db.execute("CREATE TABLE raw_signals (id INTEGER, project_id TEXT, source_id TEXT, content_version INTEGER, content_hash TEXT, license_status TEXT)")
+            db.execute("CREATE TABLE raw_signal_versions (raw_signal_id INTEGER, content_version INTEGER, content_hash TEXT, canonical_url TEXT, body TEXT)")
+            db.execute("INSERT INTO raw_signals VALUES (?,?,?,?,?,?)", (50, selection.PROJECT, "internal-rss", 1, "hash", analyzer.LICENSE))
+            db.execute("INSERT INTO raw_signal_versions VALUES (?,?,?,?,?)", (50, 1, "hash", self.signal["canonical_url"], body))
+        reader.reset_mock()
+        evidence = auto_topic_review.trusted_article(reader, self.signal, source, "media", {"collector_db": str(db_path)}, self.now)
+        self.assertEqual(evidence.material, body.strip())
+        reader.read.assert_not_called()
+
     def test_exact_official_announcement_does_not_trust_similar_paths(self):
         pages = {"issuer.example.test/announcement": "发布者"}
         self.assertEqual(auto_topic_review.publisher_for("https://issuer.example.test/announcement", pages), "发布者")
