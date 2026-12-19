@@ -1027,7 +1027,42 @@ class Scheduler:
             jobs.sort(key=order)
             batch = {}
             scopes = set()
-            realtime = any(job["mode"] in ("live","push") or job["staged"] for job in jobs)
+            capacity = min(self.policy["project_concurrency"], self.policy["global_concurrency"])
+            realtime = [job for job in jobs if job["mode"] in ("live", "push") or job["staged"] is not None]
+            initial = None
+            prefer_initial = False
+            if pressure and realtime and capacity > 1:
+                # Keep received and hotspot work ahead, and reserve one available slot for
+                # an overdue initial poll so sustained live traffic cannot starve new sources.
+                urgent = [job for job in jobs if job["staged"] is not None or
+                          (job["reason"] in TARGETED_CHECKS and order(job)[0] == 1)]
+                protected = urgent or realtime[:1]
+                if len(protected) < capacity:
+                    protected_scopes = {self.scope(self.sources[job["source"]]) for job in protected}
+                    cutoff = shift(now, -self.policy["queue_age_seconds"])
+                    initial = next((job for job in jobs
+                                    if job["mode"] == "baseline" and job["reason"] == "scheduled"
+                                    and not job["attempts"] and job["created"] <= cutoff
+                                    and job["staged"] is None
+                                    and self.scope(self.sources[job["source"]]) not in protected_scopes), None)
+                    if initial is not None:
+                        # Give an initial check the next routine request after ordinary work.
+                        # This prevents a live worker from consuming the only newly freed request.
+                        last = self.db.execute("""SELECT j.mode,j.reason FROM source_requests r
+                          LEFT JOIN dispatch_requests d ON d.request_id=r.id
+                          LEFT JOIN dispatch_jobs j ON j.id=d.job_id
+                          WHERE r.project_id=? AND COALESCE(d.budget_lane,'routine')='routine'
+                          ORDER BY r.requested_at DESC,r.id DESC LIMIT 1""", (self.project,)).fetchone()
+                        routine_initial = self._budget_lane(self.sources[initial["source"]], initial, now) == "routine"
+                        routine_live = any(job["staged"] is None and
+                                           self._budget_lane(self.sources[job["source"]], job, now) == "routine"
+                                           for job in realtime)
+                        if routine_initial and routine_live and last is not None and tuple(last) == ("baseline", "scheduled"):
+                            initial = None
+                        else:
+                            prefer_initial = routine_initial and routine_live
+                            leading = urgent if prefer_initial else protected
+                            jobs = leading + [initial] + [job for job in jobs if job not in leading and job != initial]
             for job in jobs:
                 source = self.sources.get(job["source"])
                 if not source:
@@ -1035,12 +1070,16 @@ class Scheduler:
                 scope = self.scope(source)
                 if source["source_id"] in batch or scope in scopes:
                     continue
+                if (prefer_initial and job != initial and job["staged"] is None
+                        and self._budget_lane(source, job, now) == "routine"):
+                    continue
                 if (pressure and realtime and not job["staged"] and job["mode"] in ("backfill","baseline")
+                        and job != initial
                         and not (extra_active and (self._priority_check(source,job) or job["reason"] in TARGETED_CHECKS))):
                     continue
                 batch[source["source_id"]] = job["id"]
                 scopes.add(scope)
-                if len(batch) == min(self.policy["project_concurrency"],self.policy["global_concurrency"]):
+                if len(batch) == capacity:
                     break
             with ThreadPoolExecutor(max_workers=self.policy["project_concurrency"]) as pool:
                 futures = [pool.submit(self._worker,source_id,job_id) for source_id,job_id in batch.items()]

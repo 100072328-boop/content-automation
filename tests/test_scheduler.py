@@ -1211,6 +1211,49 @@ class SchedulerTests(unittest.TestCase):
         scheduler.tick()
         self.assertNotIn("heartbeat_missing",{row["kind"] for row in scheduler.watch()["scheduler"]["alerts"]})
 
+    def test_backpressure_alternates_overdue_initial_poll_and_live(self):
+        live_a = dict(self.source, poll_enabled=False)
+        live_b = dict(live_a, source_id="live-b", url="https://live.example/rss",
+                      allowed_hosts=["live.example"])
+        new_a = dict(self.source, source_id="new-a", url="https://a.example/rss",
+                     allowed_hosts=["a.example"], poll_priority=90)
+        new_b = dict(new_a, source_id="new-b", url="https://b.example/rss",
+                     allowed_hosts=["b.example"], poll_priority=80)
+        self.config["sources"] = [live_a, live_b, new_a, new_b]
+        self.config["scheduler"].update(project_concurrency=2, global_concurrency=2)
+        scheduler = self.open()
+        scheduler.enqueue(live_a["source_id"], "manual", "live-a")
+        scheduler.enqueue(live_b["source_id"], "manual", "live-b")
+        scheduler._prepare(stamp(self.clock))
+        self.clock += timedelta(seconds=self.config["scheduler"]["queue_age_seconds"] + 1)
+        with patch.object(scheduler, "_worker", return_value={"status": "ok"}) as worker:
+            scheduler.tick()
+        self.assertEqual([call.args[0] for call in worker.call_args_list], [new_a["source_id"]])
+        initial_job = worker.call_args.args[1]
+        with scheduler.db:
+            request = scheduler.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                           (scheduler.project, new_a["source_id"], stamp(self.clock)))
+            scheduler.db.execute("INSERT INTO dispatch_requests(request_id,scope,budget_lane,job_id) VALUES(?,?,?,?)",
+                                 (request.lastrowid, scheduler.scope(new_a), "routine", initial_job))
+            scheduler.db.execute("UPDATE dispatch_jobs SET status='done' WHERE id=?", (initial_job,))
+        self.clock += timedelta(seconds=30)
+        with patch.object(scheduler, "_worker", return_value={"status": "ok"}) as worker:
+            scheduler.tick()
+        chosen = {call.args[0] for call in worker.call_args_list}
+        self.assertEqual(chosen, {live_a["source_id"], live_b["source_id"]})
+        live_source, live_job = worker.call_args.args
+        with scheduler.db:
+            request = scheduler.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                           (scheduler.project, live_source, stamp(self.clock)))
+            scheduler.db.execute("INSERT INTO dispatch_requests(request_id,scope,budget_lane,job_id) VALUES(?,?,?,?)",
+                                 (request.lastrowid, scheduler.scope(scheduler.sources[live_source]), "routine", live_job))
+            scheduler.db.execute("UPDATE dispatch_jobs SET status='done' WHERE id=?", (live_job,))
+        self.clock += timedelta(seconds=30)
+        with patch.object(scheduler, "_worker", return_value={"status": "ok"}) as worker:
+            scheduler.tick()
+        self.assertEqual([call.args[0] for call in worker.call_args_list], [new_b["source_id"]])
+        self.assertEqual(scheduler.status()["scheduler"]["runtime"][0]["backpressure"], 1)
+
     def test_push_backpressure_drains_and_recovers_at_low_water(self):
         self.source.update(trusted_local_push=True,poll_enabled=False)
         self.config["scheduler"]["queue_capacity"] = 2
