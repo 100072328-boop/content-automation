@@ -223,6 +223,12 @@ class CandidateReviewTest(unittest.TestCase):
         with self.assertRaises(auto_topic_review.WaitingForSource):
             auto_topic_review.first_party(reader, self.signal, source, policy, self.now)
 
+    def test_exact_official_announcement_does_not_trust_similar_paths(self):
+        pages = {"issuer.example.test/announcement": "发布者"}
+        self.assertEqual(auto_topic_review.publisher_for("https://issuer.example.test/announcement", pages), "发布者")
+        self.assertIsNone(auto_topic_review.publisher_for("https://issuer.example.test/announcement-copy", pages))
+        self.assertIsNone(auto_topic_review.publisher_for("https://issuer.example.test/announcement/comments", pages))
+
     def test_official_index_recovers_media_lead_without_a_link(self):
         self.signal["title"] = "谷歌发布 Gemini Live Duplex 1，中文报道未链接原文"
         url = "https://issuer.example.test/posts/gemini-live-duplex-1/"

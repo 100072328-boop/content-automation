@@ -1,0 +1,156 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261218-7611960537398246",
+      "work_ref": "#W199",
+      "planning_work": "#W198",
+      "angle_ref": "rss-angle-auto-232d65084e092ef08236e405@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2022,
+        "sha256": "45e88fd652b795045523f931a6772618ee2cf789dcd85f4f3035b4c876aed375"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2881,
+        "sha256": "412d0f4c217ce1670be868d078f8bd7336fcfce6b894ff4cd412566b08e473e7"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 953509,
+        "sha256": "7fbf6db3b9f0b23c574dc3c1797eae1ea3c65e7c0f9a1c1a504bc2a54435b5c6",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 957974,
+        "sha256": "aabe89c4a93cc3a32dedd86eb4cad7fe44ce3069d90217f37f627fc071460362",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 908844,
+        "sha256": "a732a3830444927046da056c7f719da524991a341eee805aeca40398f5dde689",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 837742,
+        "sha256": "29431708fd52e597865e99add6532ffe5b5ee988644306f8a504093c73455590",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 987121,
+        "sha256": "5c5f9181d1e0c5fade122022cabe2b846262ad3f4a68c7d94f7740cac889b257",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 32154,
+        "sha256": "2df43716fe9bbfe70819517e5a891fe3a2d0bce4add415235d8ea2e12ae06b81"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "全双工视频：AI该何时开口？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/11",
+    "card_titles": [
+      "全双工视频：AI该何时开口？",
+      "三种能力同时发生",
+      "开口和等待，都是选择",
+      "看见不等于理解无误",
+      "把回应时机纳入评审"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "11",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-232d65084e092ef08236e405:announcement@1",
+        "claim": "据 OpenAI 官方发布说明，GPT-Live-1.2 将此前的全双工音频架构扩展至实时视频，使模型能够同时听取语音、输出语音和感知画面。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "OpenAI",
+        "source_title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "source_url": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "source_locator": "GPT‑Live‑1 introduced a full-duplex audio architecture, allowing the model to listen and speak at the same time. GPT‑Live‑1.2 extends this architecture to live video — enabling the model to listen, speak, and see all at once.",
+        "source_sha256": "411b2144037f2eb1441c77abc12fe4e0fee796f0188ba8adf1b09a86845d3ac0",
+        "source_published_at": "2026-12-18T08:00:00+00:00",
+        "source_ref": "source-rss-auto-232d65084e092ef08236e405:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-232d65084e092ef08236e405:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-21T08:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-232d65084e092ef08236e405:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-232d65084e092ef08236e405:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-232d65084e092ef08236e405:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-232d65084e092ef08236e405:announcement@1"
+      ],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

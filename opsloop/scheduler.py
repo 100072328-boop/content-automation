@@ -346,8 +346,12 @@ class Scheduler:
     def _enqueue(self, source, reason, key, mode, start, end, note, entries, now, target_url=None):
         identity = self.identity(source)
         index = source.get("format") == "xinhua_index"
-        if target_url is not None and (not index or not rss.XINHUA_EDITION.fullmatch(target_url)):
-            raise rss.CollectionError("期次地址超出新华社公开目录范围")
+        if target_url is not None:
+            if index and rss.XINHUA_EDITION.fullmatch(target_url):
+                pass
+            elif (source.get("format") != "official_news_index"
+                  or not self._news_record(source, target_url)):
+                raise rss.CollectionError("原文任务地址未绑定已入库的发布机构目录记录")
         if index and (start is not None or end is not None or mode == "push"):
             raise rss.CollectionError("新华社目录索引仅支持按已发布期次检查")
         if source.get("format") == "ithome_archive" and mode not in ("live", "baseline"):
@@ -428,6 +432,35 @@ class Scheduler:
             entries = rss.parse_snapshot(body, source, event_id)
         return self.enqueue(source_id, "change", "event:" + event_id, "push" if entries is not None else "live", entries=entries)
 
+    def _news_record(self, source, url):
+        if (url == source["url"] or rss.normalized_url(url, source, source.get("article_hosts", [])) != url):
+            return None
+        return self.db.execute("""SELECT * FROM raw_signals
+            WHERE project_id=? AND source_id=? AND canonical_url=?
+              AND source_config_version=? AND published_date IS NOT NULL""",
+            (*self.identity(source), url, source["config_version"])).fetchone()
+
+    def _queue_news_detail(self, source, now):
+        # Each detail lookup is a separate request in the existing quota ledger.
+        # At most one new lookup per source per rolling day.
+        if self.db.execute("""SELECT 1 FROM dispatch_jobs WHERE project=? AND source=?
+                AND reason='news_detail' AND (created>? OR status IN ('pending','waiting','running'))""",
+                (*self.identity(source), shift(now, -DAY))).fetchone():
+            return
+        candidates = self.db.execute("""SELECT canonical_url,id FROM raw_signals
+            WHERE project_id=? AND source_id=? AND source_config_version=?
+              AND source_published_at IS NULL AND published_date BETWEEN ? AND ?
+            ORDER BY published_date DESC,id DESC LIMIT 5""",
+            (*self.identity(source), source["config_version"], shift(now, -36 * 3600)[:10], now[:10]))
+        for row in candidates.fetchall():
+            key = "news-detail:" + source["config_version"] + ":" + str(row["id"])
+            if self.db.execute("""SELECT 1 FROM dispatch_triggers WHERE project=? AND source=?
+                    AND trigger_key=?""", (*self.identity(source), key)).fetchone():
+                continue
+            self._enqueue(source, "news_detail", key, "live", None, None,
+                          "官方目录只提供日期，读取原文发布时间", None, now, row["canonical_url"])
+            break
+
     def _prepare(self, now):
         with self.transaction():
             self.db.execute("""INSERT INTO dispatch_runtime(project,heartbeat) VALUES(?,?)
@@ -483,6 +516,9 @@ class Scheduler:
                     self.db.execute("""UPDATE dispatch_jobs SET status='blocked',finished=?,error='source_inactive',staged=NULL
                        WHERE project=? AND source=? AND status IN ('pending','waiting')""",(now,*identity))
                     continue
+                if (source.get("format") == "official_news_index" and source.get("poll_enabled", True)
+                        and not state["blocked"]):
+                    self._queue_news_detail(source, now)
                 if not source.get("poll_enabled", True) or state["blocked"] or state["next_due"] > now:
                     continue
                 priority = extra_active and source["source_id"] in self.trial["priority_sources"]
@@ -640,6 +676,15 @@ class Scheduler:
               WHERE id=?""",(wait,error,job["id"]))
 
     def _stage(self, source, job, validators, now):
+        if source.get("format") == "official_news_index" and job["target_url"]:
+            row = self._news_record(source, job["target_url"])
+            if row is None:
+                raise rss.CollectionError("官方目录原文记录已失效")
+            article = dict(source, url=job["target_url"], format="html_article")
+            body, _, _ = read_snapshot(article, self.settings, {})
+            fetched = rss.utc_now()
+            published = rss.parse_official_article_timestamp(body, row["published_date"], fetched)
+            return {"published": published, "fetched": fetched, "bytes": len(body)}
         if source.get("format") == "xinhua_index":
             return self._stage_catalogue(source, job, validators)
         if source.get("format") == "ithome_archive":
@@ -726,7 +771,27 @@ class Scheduler:
         self._finish(job,source,result,now)
         return result
 
+    def _save_news_detail(self, source, job, now):
+        payload = json.loads(job["staged"])
+        row = self._news_record(source, job["target_url"])
+        counts = zero_counts()
+        if row and payload["published"] and not row["source_published_at"]:
+            entry = {field: row[field] for field in (
+                "source_object_id", "canonical_url", "title", "summary", "publisher",
+                "language", "body", "published_date", "evidence_url")}
+            entry["media_urls"] = json.loads(row["media_urls"] or "[]")
+            entry["source_published_at"] = payload["published"]
+            counts = self.collector._store_entries(source, [entry], payload["fetched"])
+        run_id = self.collector._store_run(source, job["created"], now, counts, "success",
+                                           feed_bytes=payload["bytes"])
+        result = {"job_id": job["id"], "source_id": source["source_id"], "status": "success",
+                  "run_id": run_id, "timestamp_verified": bool(payload["published"]), **counts}
+        self._finish(job, source, result, now)
+        return result
+
     def _save_batch(self, source, job, now):
+        if source.get("format") == "official_news_index" and job["target_url"]:
+            return self._save_news_detail(source, job, now)
         if source.get("format") == "xinhua_index":
             return self._save_catalogue(source,job,now)
         state = self._state(source, now)
@@ -804,6 +869,9 @@ class Scheduler:
                     if archive:
                         counts["items_read"] += 1
                     continue
+                if (stored and source.get("format") == "official_news_index"
+                        and not entry["source_published_at"] and stored["source_published_at"]):
+                    entry["source_published_at"] = stored["source_published_at"]
                 batch.append(entry)
             for key, value in self.collector._store_entries(destination,batch,payload["fetched"]).items():
                 counts[key] += value
@@ -862,6 +930,13 @@ class Scheduler:
                 self._finish(job,source,{"error":"configuration_changed"},now,"blocked")
                 return {"job_id":job_id,"status":"blocked"}
             if not job["staged"]:
+                if source.get("format") == "official_news_index" and job["target_url"]:
+                    row = self._news_record(source, job["target_url"])
+                    if (not row or row["source_published_at"]
+                            or row["published_date"] < shift(now, -36 * 3600)[:10]):
+                        result = {"job_id":job_id,"status":"skipped","reason":"date_record_expired_or_resolved"}
+                        self._finish(job, source, result, now)
+                        return result
                 if job["attempts"] >= self.settings["max_attempts"]:
                     self._finish(job,source,{"error":"attempts_exhausted"},now,"failed")
                     self._alert(source["source_id"],"task_failed","重启后已达到请求尝试上限",now)

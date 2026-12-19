@@ -329,6 +329,19 @@ def feed_value(item, raw, path):
     return item.get(aliases.get(path, path))
 
 
+def parse_official_article_timestamp(payload, day, now):
+    values = component_result("news-date", payload)
+    dates = {parse_published(value) for value in values if isinstance(value, str)}
+    dates.discard(None)
+    if len(dates) != 1:
+        return None
+    published = dates.pop()
+    # A publisher's local date can differ from its normalized UTC date by one day.
+    if (published > now or abs((date.fromisoformat(published[:10]) - date.fromisoformat(day)).days) > 1):
+        return None
+    return published
+
+
 def parse_official_news_index(payload, source):
     rows = component_result("news-index:" + source["index_layout"], payload)
     entries = {}

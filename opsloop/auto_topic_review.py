@@ -114,8 +114,10 @@ def page_url(url):
 def publisher_for(url, pages):
     parsed = page_url(url)
     resource = parsed.hostname + parsed.path
-    return next((name for prefix, name in pages.items() if resource.startswith(prefix)
-                 and len(resource.rstrip("/")) > len(prefix.rstrip("/"))), None)
+    return next((name for prefix, name in pages.items()
+                 if (prefix.endswith("/") and resource.startswith(prefix)
+                     and len(resource.rstrip("/")) > len(prefix.rstrip("/")))
+                 or (not prefix.endswith("/") and resource.rstrip("/") == prefix)), None)
 
 
 class EvidenceReader:

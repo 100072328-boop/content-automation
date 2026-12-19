@@ -1,0 +1,152 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261218-4276165703770860",
+      "work_ref": "#W206",
+      "planning_work": "#W201",
+      "angle_ref": "rss-angle-auto-7c1e0748c57512ffea967638@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2085,
+        "sha256": "37b7974f0a3e894596e3cb6f332440d6485e3dba52140766f5e8aa3b7f9899bf"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2970,
+        "sha256": "d78ebd330a470e284fd90ce0f8084f4d4eebc591cc7b2023f5d1a279236de8d3"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 137522,
+        "sha256": "636454eda81402f2a07ee2f6be13665bd6de96dbf5175c00b5b9bf7157755f0f",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 170498,
+        "sha256": "4ff6e0f3dea6b5377537bc9bc6a2aac164abd8fb2ccfe8340fa5fcd572b14215",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 144688,
+        "sha256": "056c07fb5cf32048d54c32f92d33a3dd2c8546e57c784cba1621c2ed98040181",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 175191,
+        "sha256": "31f3810787a3e6a7535c23135ea89367ae18fdc5456a4aa52b0af8c88086a2a7",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 155532,
+        "sha256": "9536597cd766e0aa4ea511c8109118423aa5d9905bd42b105728eb89bc36eec8",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 31724,
+        "sha256": "d750970f61e06d771f084a90f6e747ea267240bf9f068cb6209411b6d126db15"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AI参与科研，怎样衡量人工监督？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/13",
+    "card_titles": [
+      "AI参与科研，怎样衡量人工监督？",
+      "研究实际测了什么",
+      "没有异议，可能是两回事",
+      "把三个指标分开看",
+      "监督记录，再加理解确认"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "13",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-7c1e0748c57512ffea967638:announcement@1",
+        "claim": "OpenAI 在其内部研究中，针对10月和11月达到 L2 及以上级别的研究设计决策，测量了研究人员是否及何时提出异议，以及智能体是否在最终回答中披露所作决策。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "OpenAI",
+        "source_title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+        "source_url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "source_locator": "We also measured what happens after an agent makes a consequential decision. For each L2+ design decision in October and November we measured:\nIf the researcher later objected to what the agent had done (and if so, after how long).\nIf the agent told the user what it had done in its final answer.",
+        "source_sha256": "7f43370f4e228f562918228bc007c5626936069db2d52b72b500cdbafe5149df",
+        "source_published_at": "2026-12-18T11:30:00+00:00",
+        "source_ref": "source-rss-auto-7c1e0748c57512ffea967638:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-7c1e0748c57512ffea967638:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-21T11:30:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-7c1e0748c57512ffea967638:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-7c1e0748c57512ffea967638:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

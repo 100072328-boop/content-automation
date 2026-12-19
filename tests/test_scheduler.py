@@ -53,6 +53,41 @@ class SchedulerTests(unittest.TestCase):
         }
         self.config["scheduler"]["coverage_trial"].update(params)
 
+    def test_news_index_detail_uses_separate_quota_and_preserves_signal_identity(self):
+        source = {
+            "source_id": "thinking-news", "name": "Thinking Machines Lab",
+            "format": "official_news_index", "index_layout": "thinkingmachines",
+            "platform_id": "official-news", "url": "https://thinkingmachines.ai/news/",
+            "allowed_hosts": ["thinkingmachines.ai"], "article_hosts": ["thinkingmachines.ai"],
+            "enabled": True, "capture_body": False, "refresh_interval_seconds": 86400,
+            "max_requests_per_day": 2, "max_items_per_run": 10,
+            "access_basis": "public newsroom", "license_status": "metadata", "config_version": "v1",
+        }
+        self.config["sources"] = [source]
+        self.clock = datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)
+        index = b"""<html><body><a href="/news/release/"><h2>New model</h2>
+                      <time datetime="2026-12-18">Dec 18</time></a></body></html>"""
+        detail = b"""<html><head><meta itemprop="datePublished" content="2026-12-18T09:00:00Z">
+                     </head><body>New model</body></html>"""
+        scheduler = self.open()
+        with patch("opsloop.scheduler.read_snapshot", side_effect=[(index, '"idx"', None),
+                                                               (detail, '"article"', None)]) as reader:
+            scheduler.tick()
+            first = scheduler.db.execute("SELECT id,source_published_at,content_version FROM raw_signals").fetchone()
+            self.assertIsNone(first["source_published_at"])
+            self.clock += timedelta(seconds=30)
+            scheduler.tick()
+            updated = scheduler.db.execute("SELECT id,source_published_at,content_version FROM raw_signals").fetchone()
+            self.assertEqual(updated["id"], first["id"])
+            self.assertEqual(updated["source_published_at"], "2026-12-18T09:00:00+00:00")
+            self.assertEqual(updated["content_version"], 2)
+            self.assertEqual(reader.call_count, 2)
+            self.assertEqual(reader.call_args_list[1].args[0]["url"], "https://thinkingmachines.ai/news/release/")
+            self.assertEqual(reader.call_args_list[1].args[2], {})
+        self.assertEqual(scheduler.db.execute("SELECT COUNT(*) FROM source_requests").fetchone()[0], 2)
+        self.assertEqual(scheduler.db.execute("SELECT etag FROM dispatch_state WHERE source='thinking-news'").fetchone()[0],
+                         '"idx"')
+
     def test_official_launch_poll_precedes_media_coverage_poll(self):
         self.enable_trial()
         official = dict(self.source, source_id="vendor-official-rss",

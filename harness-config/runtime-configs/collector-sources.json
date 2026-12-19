@@ -5713,7 +5713,7 @@
         "deepmind.google"
       ],
       "capture_body": false,
-      "config_version": "2026-12-18-ai-industry-v1",
+      "config_version": "2026-12-19-ai-industry-v2",
       "enabled": true,
       "field_map": {
         "published_at": [
@@ -7210,6 +7210,120 @@
       "refresh_interval_seconds": 86400,
       "source_id": "industry-news-andrew-letters",
       "url": "https://www.deeplearning.ai/the-batch/tag/letters"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "transformer-circuits.pub"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "transformer-circuits",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Transformer Circuits 研究通讯",
+      "poll_enabled": true,
+      "poll_priority": 50,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-transformer-circuits-rss",
+      "url": "https://transformer-circuits.pub/feed.xml"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "research.google"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "google-research",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Google Research 官方博客",
+      "poll_enabled": true,
+      "poll_priority": 90,
+      "refresh_interval_seconds": 86400,
+      "source_id": "industry-google-research-rss",
+      "url": "https://research.google/blog/rss/"
+    },
+    {
+      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "pmarca.substack.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-19-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "published",
+          "pubdate",
+          "updated"
+        ],
+        "source": [
+          "creator",
+          "author.name",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "marc-andreessen",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 25,
+      "max_requests_per_day": 2,
+      "name": "Marc Andreessen 个人通讯（低频）",
+      "poll_enabled": true,
+      "poll_priority": 25,
+      "refresh_interval_seconds": 604800,
+      "source_id": "industry-marc-rss",
+      "url": "https://pmarca.substack.com/feed"
     }
   ]
 }

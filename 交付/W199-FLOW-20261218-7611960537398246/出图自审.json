@@ -1,0 +1,781 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "同时听说看；机械线稿可画一只抽象传感器",
+      "limit": "机械主物会让读者误认实际设备",
+      "treatment": "黑底原创镜头剖线外接三条语音视觉带，标题下置"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "主动反馈与等待的对照；已有暗黑图鉴实图",
+      "limit": "两个并排案例容易重复近期图鉴；无授权实拍",
+      "treatment": "用相邻错位的抽象对话片段替代人物照片"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "连续语音与画面输入；复古窗口",
+      "limit": "不做实接入或产品截图，CRT易造成误解",
+      "treatment": "自画像素信号窗口纵向叠放，展示假设停顿而非产品界面"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "官方连续处理语音和视频帧；适合标注关系",
+      "limit": "蓝图容易与W193、W188、W185重叠",
+      "treatment": "把三条并行轨迹放在灰纸上，红箭头标何时选择开口"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "设计评审三类问题适合写成便签；实图P2为内页",
+      "limit": "装饰可能遮挡长参数名",
+      "treatment": "雾蓝笔记纸用可抄的停顿便签，胶带仅固定边角"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "本题可抽象成摄像头、麦克风与扬声器",
+      "limit": "无实际设备及产品图权，具象设备误导风险",
+      "treatment": "黑银插画画非产品的镜头与音孔，暖橙注释所指能力而非硬件规格"
+    },
+    "07": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "回应时机可用停顿舞台作比喻；仅历史观察",
+      "limit": "聚光像活动宣发，主题不是活动、奖项",
+      "treatment": "暖金舞台中仅保留一束光及静止的标点形体"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "speech_eagerness 方向可用抽象拨片；仅历史观察",
+      "limit": "不能编造真实UI、数值或实际接入",
+      "treatment": "大静物抽象拨片，白底后页放两种无刻度节奏图"
+    },
+    "09": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "假设拼装零件与停顿选择；仅历史观察",
+      "limit": "大案例帧可能被误作产品演示；不使用真实视听素材",
+      "treatment": "米灰纸大幅手绘符号场景，标题置下，插图边配橙色短注"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "假设场景可转为户外沟通；仅历史观察",
+      "limit": "不依赖真实作品或户外活动，光景分散注意",
+      "treatment": "天空色窗口放抽象停顿符号，下方由白纸解释，不模拟作品截图"
+    },
+    "11": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "何时回应是交互节奏而非设备性能；仅历史观察",
+      "limit": "不声称重新打开原图；手写元素需保持字清晰",
+      "treatment": "米白纤维纸以靛蓝三条墨迹声部、朱红省略号及留白呈现开口时机，内页用墨迹间距、错位纸片和书写记录"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "可用杂志式案例构图解释假设情境；仅历史观察",
+      "limit": "没有合规现场/人物素材，不生成假照片",
+      "treatment": "黑底贴三幅非写实抽象线描，避免实拍语法误导"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "三种评审情况可用大字入口；仅历史观察",
+      "limit": "本题无榜单与排名，黑底大字可能重复",
+      "treatment": "银白巨字点明该说/等待，以亮黄标签串联三类判断，不加排名"
+    }
+  },
+  "selected": "11",
+  "selection_scores": {
+    "01": 67.0,
+    "02": 75.0,
+    "03": 63.0,
+    "04": 88.0,
+    "05": 83.0,
+    "06": 67.0,
+    "07": 50.0,
+    "08": 72.0,
+    "09": 93.0,
+    "10": 55.0,
+    "11": 97.0,
+    "12": 47.0,
+    "13": 86.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+    "rules": [
+      "米白纤维纸与靛蓝墨线，朱红只用于关键提示",
+      "用纸上笔迹与间距表现语义，原尺寸标题与正文保持明确层级",
+      "内页焦点随关系变化，非统一卡片墙；留白温和而清晰"
+    ],
+    "avoid": "仅历史观察文字，未重看原图，不模仿参考书法、作品、标识和构图。"
+  },
+  "plans": [
+    {
+      "task": "首屏辨明主题",
+      "question": "为什么看见之后不必立刻回应？",
+      "must_read": "全双工视频；同时听、说、看；何时开口",
+      "relation": "开放式抽象对话与停顿之间的关系",
+      "disclosure": "OpenAI 发布说明；后者为设计解读；非演示",
+      "check_360": "辨认三种能力、产品名和主问题",
+      "style_rule": "纸墨大字、留白、朱红标点",
+      "composition": "上半页巨型三瓣抽象对话线与朱红省略号，抽象视频帧由移动圆点表达，听/看/说贴近对应声部；标题中下，正文底部。"
+    },
+    {
+      "task": "理解官方机制",
+      "question": "同时听、说、看意味着什么？",
+      "must_read": "连续语音；连续视频帧；判断何时说话",
+      "relation": "两类输入与语音输出同时发生，不表示具体内部拓扑",
+      "disclosure": "官方原文 Native full-duplex video；非数据图",
+      "check_360": "看清三条并行轨迹与输出选择",
+      "style_rule": "靛蓝线条与墨字",
+      "composition": "横跨页边的三条连续墨迹带，左侧纵列短标签，视频帧用圆点位置变化而非数值图；右侧朱红手绘括号连接到下段判断。"
+    },
+    {
+      "task": "理解节奏取舍",
+      "question": "什么时候适合更积极或更克制的回应？",
+      "must_read": "speech_eagerness；调高；调低",
+      "relation": "同一交互节奏上的两种方向，无数值刻度",
+      "disclosure": "原文 Build audio-visual agents；不提供接入指南",
+      "check_360": "词完整；两方向不混淆；没有范围或默认值",
+      "style_rule": "纸上双向笔迹、重点用朱红",
+      "composition": "左侧窄竖题带按语义分组，右上先展示参数名称，再是密集节奏与长停顿两个波纹，末尾整宽正文，无刻度。"
+    },
+    {
+      "task": "理解局限",
+      "question": "哪些情况不能直接确认？",
+      "must_read": "快速动作；小字；跳过步骤",
+      "relation": "三类不同的感知或判断错误；确认建议",
+      "disclosure": "官方 Availability & limitations；抽象示意非演示",
+      "check_360": "读懂三类局限，不把图形当真实测评",
+      "style_rule": "纸墨局部批注",
+      "composition": "分散三块不等尺寸手绘纸片：左上错位圆点，右中大字与小字的抽象折页，下左两枚空心方块间缺项；红笔批注相邻。"
+    },
+    {
+      "task": "可复用评审",
+      "question": "团队如何检查回应时机？",
+      "must_read": "该说没说；无谓打断；看错仍确认",
+      "relation": "三类评审记录并列，不是官方性能指标",
+      "disclosure": "本文建议；没有实际测试",
+      "check_360": "三类记录和询问动作看清",
+      "style_rule": "朱红边注、纸墨留白",
+      "composition": "中心大留白问句，左侧三枚朱红编号与逐条手写下划线组成纵向记录；底部以墨蓝实线承接建议。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "1e8bc7170820fa71c531af7e73aee216f4df5fde78ddfedd7cac8d4672600c42",
+        "image_sha256": [
+          "7f13aa4b9b6afd5ac22dad1e5334a38bb370cf7167db115332918b2d0f2c5761",
+          "6b01faf98837d099ed7c273ed42abe3fe270dd48cfd22f26bc17fc5ae13528df",
+          "8302cc1b19a302e44668d7cf2a23cf46e1467af7a26e5bc26b76418d69e3d9f6",
+          "8b86fd97a07d0dbd23439af2a9f7ead8cc80f227e3fd72fe291aaa594a1fd0f2",
+          "6b9b0b95bec69ba6962a213183d030acc26615be28742229f03e5daf80dcbf16"
+        ],
+        "reference_path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "P1标题后置有区别，但画面帧内折线像走势图，需改成抽象位置变化。"
+          },
+          "type_color": {
+            "grade": 4,
+            "evidence": "P3侧栏把和单独置一行，且调高二字被普通换行截断。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1下题、P2横向轨迹、P3两段节奏、P4错位纸片、P5纵向条目有区别。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P4快速动作小注用速度变化表述不够准确；P5第三项说明欠明确。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P1和P2重复折线小框可能被读成数据图，需改成抽象帧。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "360px 能读主体，但P3正文11.7px且参数在对照后，优化读序。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "与草稿文案一致"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "原文HTTP200已读；来源程序追加"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "主事实与原文一致，P4小注需精确"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "OpenAI归因清楚"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "非产品实测"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "三项局限保留"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "折线样式可能误解为趋势，待改为位置变化"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "各页标原创示意和AI"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无原图或实拍搬运"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "五页按机制、取舍、局限、评审排列"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P3断行调/高需改善"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "14码元"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "770码元含来源"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "AI参与范围明确"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "原尺寸与360均检查，小框折线似趋势图",
+            "position": "主视觉视频帧",
+            "expected": "看懂帧是连续观察而非数据趋势",
+            "edit": "改为抽象圆点位置变化",
+            "preserve": "保留标题、听说轨迹和事实",
+            "recheck": "原图及360辨认帧边框和位置"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "原尺寸与360均检查，折线重复疑似图表",
+            "position": "视频帧输入图例",
+            "expected": "看懂视频帧输入不是数值",
+            "edit": "改为不同位置的圆点；加示意性质",
+            "preserve": "原文机制与三轨",
+            "recheck": "360图例清晰，无量纲"
+          },
+          {
+            "page": 3,
+            "result": "fail",
+            "observed": "原尺寸与360均检查，和被单独拆行；参数读序靠后且调高断行",
+            "position": "左侧题头、底部参数",
+            "expected": "先知道参数，再看两种节奏",
+            "edit": "按语义分组并将参数移至右上；正文扩大",
+            "preserve": "两向取舍和无刻度限定",
+            "recheck": "原图与360准确读完整参数和取舍"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "原尺寸与360均检查，速度变化可能漏看不够直接",
+            "position": "快速动作短注",
+            "expected": "原文是可能漏掉快速动作",
+            "edit": "改为动作一快就可能漏看，保留三类局限",
+            "preserve": "三组原创符号与限语",
+            "recheck": "核对原文和360小注"
+          },
+          {
+            "page": 5,
+            "result": "fail",
+            "observed": "原尺寸与360均检查，信息不足和看错不是完全相同",
+            "position": "第三条短注",
+            "expected": "看错仍确认是评审问题",
+            "edit": "改为误读画面却说已完成",
+            "preserve": "评审三项及建议",
+            "recheck": "360一眼关联看错与误确认"
+          }
+        ],
+        "blockers": [
+          "P1、P2 视频帧折线可能误读为实测数据图；图示调整后才完成复核。"
+        ],
+        "similarity_observations": {}
+      },
+      {
+        "snapshot": "6500d2c5aa5dd64d4fef85f203d34030f7a0bbaa738dfa87bb2c11ddf8e17f22",
+        "image_sha256": [
+          "7fbf6db3b9f0b23c574dc3c1797eae1ea3c65e7c0f9a1c1a504bc2a54435b5c6",
+          "aabe89c4a93cc3a32dedd86eb4cad7fe44ce3069d90217f37f627fc071460362",
+          "a732a3830444927046da056c7f719da524991a341eee805aeca40398f5dde689",
+          "29431708fd52e597865e99add6532ffe5b5ee988644306f8a504093c73455590",
+          "5c5f9181d1e0c5fade122022cabe2b846262ad3f4a68c7d94f7740cac889b257"
+        ],
+        "reference_path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1原图及360先见产品名与听看说三条抽象轨迹，朱红停顿与下方问题对应，第二轮移动圆点不再像数值折线。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "米白纤维纸、靛蓝黑体及朱红提示统一，P3语义题头、参数前置，P4大小字与短注留白；360正文可读。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1图在上标题在下，P2大题＋连续轨迹，P3左竖题右两节奏，P4错位纸片，P5中题纵向笔记，独立读序。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "全页边缘、底注可辨，P4运动点/小字/跳过三符号分开；少量中文正文普通折行仍属可改进美观项，未丢字。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1和P2圆点位置变化＋连续语音示意，P3无刻度对照留停顿，P4抽象符号非实测，不依靠颜色独一辨别。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "逐张实际看1080及360，P3调高调低和完整speech_eagerness可辨，P4三类限语贴近图，P5三类标签可读，未压字。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页核对渲染主标题及正文与定稿卡片字段，P3参数拼写speech_eagerness完整；P1–5无丢字。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "公开原文 HTTP 200 https://openai.com/index/introducing-gpt-live-1-2/，2026-12-19T01:31Z左右读取正文。正式claim仅支持全双工视频扩展与听说看；P2、P3、P4依同一来源公开原文指定段落增量回核，不宣称新增正式claim或独立验证。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1主事实：Native full-duplex video 首段；P2原文 During voice conversations 段确认连续处理语音/视频帧和决定发声/委托推理；P3 Build audio-visual agents 第2段确认调节响应节奏；P4 Availability & limitations 末段逐一确认快速动作、小字、漏做步骤。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1—4均注明OpenAI发布说明，P5页脚交互设计建议非测试结果；正文把假设拼装、工程建议与官方事实分段。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "仅官方发布原文及设计解读，无实际使用、接入、独立性能验证或发布资格主张。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "P3不设范围、默认值；P4保留三项may make mistakes局限；正文不承诺性能、不推断中国境内可用性。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1、P2第二轮明确以点的位置变化表达抽象帧，波形不对应实测；P3标节奏示意无刻度；P4符号为原创，P5可抄建议不是数据。正文注明非产品演示。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "5页原尺寸和360均检视出处、AI辅助和原创示意标识，其中P5明示非测试结果。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无用户私人画面、企业资料、原文图像/视频/音频、原参考图、实拍或品牌标识；Pillow本地原创墨迹、边框、几何符号及文字像素。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1提出主题，P2机制并行，P3节奏参数，P4风险，P5评审建议；页码01–05、各页标题独立。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "实图清晰且各页题文未压边；P3语义题头按开口/和等待，/都是/选择分组，参数前置，正文放大、无缺字。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "定稿标题《全双工视频：AI该何时开口？》14 UTF-16码元，保持全双工视频与响应时机的正式角度。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整实发正文字段含源地址及AI声明经xhs_payload预检770 UTF-16码元，未超过1000。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文AI参与说明：AI辅助整理公开资料、文案及原创图卡排版；每页原创示意/AI辅助，未生成或使用视听演示素材。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图与360实看：移动圆点清楚，听看说标识和停顿朱红点可区分；主标题完整且无裁切。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原图与360实看三条输入输出轨迹，视频帧小范围移动圆点可辨；官方说明及底部判断句清楚，无数值。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原图与360实看参数先出现，调高/调低分别对应密集与停顿波迹；完整字词及无刻度标注可辨。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图与360实看三组错位符号及匹配文字，快速动作、误读小字、跳过步骤三项均明确，非真实测评。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图与360实看三类具体评审问题、对应短注及建议归属，第三条误读画面却说已完成已修正，无遮挡。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "production_provenance": {
+          "work": "W199",
+          "flow": "FLOW-20261218-7611960537398246",
+          "planning_work": "W198",
+          "pool_revision": 77,
+          "angle_ref": "rss-angle-auto-232d65084e092ef08236e405@1",
+          "request_id_from_verify": null,
+          "requested_request_id": "FLOW-20261218-7611960537398246-C03-1",
+          "mode": "internal",
+          "source_ref": "source-rss-auto-232d65084e092ef08236e405:announcement@1",
+          "source_url": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "source_sha256_from_registry": "411b2144037f2eb1441c77abc12fe4e0fee796f0188ba8adf1b09a86845d3ac0",
+          "source_recheck": "P1主事实：Native full-duplex video 首段；P2原文 During voice conversations 段确认连续处理语音/视频帧和决定发声/委托推理；P3 Build audio-visual agents 第2段确认调节响应节奏；P4 Availability & limitations 末段逐一确认快速动作、小字、漏做步骤。",
+          "formal_claim_ref": "claim-rss-auto-232d65084e092ef08236e405:announcement@1",
+          "claim_scope": "P1听、说、看以及全双工音频架构扩展至视频；P2机制/P3参数/P4局限依简报要求直接复核同一原文，非扩充或另造注册claim。P5设计建议。",
+          "rights_scope": "fact_paraphrase，仅原创技术解读；参考仅内部风格观察；无视听原素材",
+          "reference_basis": "11仅历史观察TASTE记录，未重看参考原图",
+          "fonts": [
+            {
+              "path": "work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Regular.otf",
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+            },
+            {
+              "path": "work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Bold.otf",
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a"
+            },
+            {
+              "path": "work/W128_MetaMuse质检返工/字体/NotoSansMonoCJKsc-Regular.otf",
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7"
+            },
+            {
+              "path": "work/W128_MetaMuse质检返工/字体/LICENSE",
+              "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+            }
+          ],
+          "font_license": "SIL OFL 1.1；仅输出文字栅格像素，不分发字体",
+          "source_render": "work/W199_实时视频响应时机_纸墨第二轮/实时视频响应时机_原创纸墨渲染.py",
+          "source_render_sha256": "e849c287ede557f710f0791ec68161ae0069414d7fb1a935526c8be3369811d8",
+          "generator": "Pillow 11.3.0",
+          "rules": {
+            "ref": "xhs-image-note-2026-12-17.1",
+            "path": "config/小红书普通图文规则-2026-12-17.md",
+            "sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b"
+          },
+          "source_published_at": "2026-12-18T08:00:00+00:00",
+          "handoff_until": "2026-12-19T08:00:00+00:00",
+          "source_36h_until": "2026-12-19T20:00:00+00:00",
+          "checked_at": "2026-12-19T01:36:45.259996+00:00",
+          "usage": {
+            "paid_calls": 0,
+            "original_images": 5,
+            "self_review_rounds": 2
+          },
+          "first_round_preserved": "work/W199_实时视频响应时机_纸墨首轮"
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 83.6,
+      "copy": 88,
+      "blocking": 6
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "6500d2c5aa5dd64d4fef85f203d34030f7a0bbaa738dfa87bb2c11ddf8e17f22",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "7fbf6db3b9f0b23c574dc3c1797eae1ea3c65e7c0f9a1c1a504bc2a54435b5c6"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "aabe89c4a93cc3a32dedd86eb4cad7fe44ce3069d90217f37f627fc071460362"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "a732a3830444927046da056c7f719da524991a341eee805aeca40398f5dde689"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "29431708fd52e597865e99add6532ffe5b5ee988644306f8a504093c73455590"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "5c5f9181d1e0c5fade122022cabe2b846262ad3f4a68c7d94f7740cac889b257"
+      }
+    ],
+    "selection_scores": {
+      "01": 67.0,
+      "02": 75.0,
+      "03": 63.0,
+      "04": 88.0,
+      "05": 83.0,
+      "06": 67.0,
+      "07": 50.0,
+      "08": 72.0,
+      "09": 93.0,
+      "10": 55.0,
+      "11": 97.0,
+      "12": 47.0,
+      "13": 86.0
+    },
+    "selected": "11",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W193",
+          "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+        },
+        {
+          "work": "W190",
+          "manifest_sha256": "eb020a43da0d6817ed3728e4dc955d1d438369378284cd8f863b1223a448e442"
+        },
+        {
+          "work": "W188",
+          "manifest_sha256": "8693f022326003ec8aa653dd90f3ecff8121b23a4bf65173d95973da22ea32b9"
+        },
+        {
+          "work": "W185",
+          "manifest_sha256": "43081d9e06aa9a1f2f94af298bb432597d6c4382a35884824104897f6d3c344e"
+        },
+        {
+          "work": "W167",
+          "manifest_sha256": "90698428a61feb1fdd65c1631be116fe644ebfe1db58707668118f7b17486777"
+        },
+        {
+          "work": "W164",
+          "manifest_sha256": "f3707c6373ae5d4c6565b4a6c28457c3c5c39972b42e8130c54b3cdbf8d49071"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W193",
+          "by_page": [
+            -0.009,
+            0.25,
+            0.302,
+            0.421,
+            0.276
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W190",
+          "by_page": [
+            0.13,
+            0.338,
+            0.233,
+            0.2,
+            0.31
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W188",
+          "by_page": [
+            0.104,
+            0.16,
+            0.13,
+            0.283,
+            0.277
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W185",
+          "by_page": [
+            -0.01,
+            0.251,
+            0.215,
+            0.269,
+            0.483
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W167",
+          "by_page": [
+            0.053,
+            0.283,
+            0.215,
+            0.324,
+            0.273
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W164",
+          "by_page": [
+            0.209,
+            0.163,
+            0.275,
+            0.529,
+            0.379
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "读懂全双工视频带来的回应时机问题，并区分主动提示、等待和不确定时先问。",
+    "structure": "explain",
+    "anchor": "什么时候该回应，比单纯追求回应快更值得讨论。",
+    "trials": {
+      "11": {
+        "cover": "上半一组三条墨线及停顿省略号，底部产品名与主问题，读序先听看说再何时开口。",
+        "key_card": "P3右侧两段对话墨迹，一段紧密、一段留长空隙，左侧纵字标题并以文字标明调高/调低，无刻度。",
+        "reader_check": "360px 空隙直接表达停顿，符号只是提示，标题与说明补足参数意义，避免误作实测。"
+      },
+      "09": {
+        "cover": "上方大幅一张暖色假设场景，零件和抽象语音气泡，中下方标题，角注标示假设。",
+        "key_card": "P3上下两幅大幅抽象案例帧，分别表示主动提示和等待，橙色短标签和参数说明置框外。",
+        "reader_check": "案例框占宽大但可能被误认真实演示，手机需要先读示意说明才知道不是产品体验。"
+      }
+    },
+    "decision": "11 的纸上笔迹与空白可直接表现节奏而不借助人员、产品实拍或虚构演示，09 的案例帧更易混淆；以历史记录的温和编辑方法原创，具体画面独立。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W193",
+        "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+      },
+      {
+        "work": "W190",
+        "manifest_sha256": "eb020a43da0d6817ed3728e4dc955d1d438369378284cd8f863b1223a448e442"
+      },
+      {
+        "work": "W188",
+        "manifest_sha256": "8693f022326003ec8aa653dd90f3ecff8121b23a4bf65173d95973da22ea32b9"
+      },
+      {
+        "work": "W185",
+        "manifest_sha256": "43081d9e06aa9a1f2f94af298bb432597d6c4382a35884824104897f6d3c344e"
+      },
+      {
+        "work": "W167",
+        "manifest_sha256": "90698428a61feb1fdd65c1631be116fe644ebfe1db58707668118f7b17486777"
+      },
+      {
+        "work": "W164",
+        "manifest_sha256": "f3707c6373ae5d4c6565b4a6c28457c3c5c39972b42e8130c54b3cdbf8d49071"
+      }
+    ],
+    "concept": "以抽象的对话墨迹为唯一视觉主题；留白就是停顿，朱红标点就是提醒。封面图先题后，P2横向声部，P3间距对照，P4局部纸片批注，P5纵向书写记录。每张主体与读序独立，不画屏幕、设备或双框。",
+    "contrasts": {
+      "W193": "旧封面上方青底标题＋下方显存双框和计算表，本文以开放三条墨迹和停顿标点占上半，标题下置，内页无计算表。",
+      "W190": "旧黑底两个工单并列再用分栏记录，本文米白无边框的声部与空白对照，局限页用不等纸片。",
+      "W188": "旧浅灰蓝图邮件/报表双框和审批流程；本文无流程管线、信封或矩阵，以连续曲线和停顿说明时机。",
+      "W185": "旧GPU拓扑双节点框、三并行编号；本文三个连续声部横贯纸面并无硬件拓扑，末页为书写式评审而非分栏。",
+      "W167": "旧暗黑复古显示器、桌面状态窗及双鼠标；本文不画设备屏幕，用静态抽象墨线与朱红标点表现对话时机。",
+      "W164": "旧暗黑两种音频设备并列及章节清单；本文无播放设备卡，封面是单一留白标点，节奏页用波纹间空隙。"
+    }
+  }
+}

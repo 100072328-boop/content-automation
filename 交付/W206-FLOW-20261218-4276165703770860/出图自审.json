@@ -1,0 +1,772 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "少异议与决策正确不是等价关系",
+      "limit": "机械主体让内容偏硬件，缺少实物权限",
+      "treatment": "黑底线稿用抽象放大镜检视一张决定纸，旁列三问"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "已披露与未披露的假设对照",
+      "limit": "案例图鉴容易被误作真实科研案例",
+      "treatment": "错位两幅手绘记录纸，蓝青标签以同口径并读，不用真人"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "决策披露有无可以用抽象记录窗",
+      "limit": "像素系统窗易被误作真实Codex界面",
+      "treatment": "空白复古窗模拟记录字段，醒目标示自拟，不映射UI"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "异议延迟须说明从决定到被反对的起止",
+      "limit": "蓝图框和时间线与近三篇较近",
+      "treatment": "纸上红笔箭头圈出三项观察，留空待人工复核"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "监督记录可抄为问题单",
+      "limit": "圆胖手账字可能削弱严谨，不能表现为真实笔记",
+      "treatment": "奶油纸上雾蓝单据和三枚问题便签，最后空白可填"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "可将监督抽象成审阅工具",
+      "limit": "没有科研设备实图，实物容易偏题",
+      "treatment": "原创银色放大镜与纸张，橙色短注只指出信息缺口"
+    },
+    "07": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "异议是决定之后发生的事情",
+      "limit": "暖光舞台将监督问题娱乐化",
+      "treatment": "单束暖光照未填写的决定单，用暗面标信息缺口"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "企业记录披露、异议、延迟",
+      "limit": "无获准真实界面，不能模拟产品使用",
+      "treatment": "用自绘文件夹作唯一主物，白页用三种记录标签"
+    },
+    "09": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "同样无异议，已披露/未披露可能不同；仅历史观察",
+      "limit": "大场景案例图会压缩指标文本，必须明确假设",
+      "treatment": "上方大幅两张决定纸的关系示意，橙注贴近信息空缺，末页可抄单"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "人工监督可讨论团队场景；仅历史观察",
+      "limit": "户外和作品呈现与指标测量关联弱",
+      "treatment": "自然色作品窗口改为虚拟记录的俯视纸张，避开虚构获奖"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "理解确认需要说明选择和理由",
+      "limit": "W199纸墨笔记风已近，且不等式不够强",
+      "treatment": "靛墨勾画决定与反对的时间差，朱红批注未察觉"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "研究团队监督有情境但不需真人",
+      "limit": "无内部案例照片许可，禁止假科研现场",
+      "treatment": "仅以原创空白决定纸代替人物与设备拼贴"
+    },
+    "13": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "异议少不能直接证明决策质量高，适合不等式大字；仅历史观察",
+      "limit": "无榜单或实测数据，不可加排名、数值",
+      "treatment": "把不等号放大作为主物，以深底银白、黄短签组织观察对象、信息状态、三个指标及理解确认纸单"
+    }
+  },
+  "selected": "13",
+  "selection_scores": {
+    "01": 70.0,
+    "02": 80.0,
+    "03": 66.0,
+    "04": 88.0,
+    "05": 83.0,
+    "06": 67.0,
+    "07": 53.0,
+    "08": 80.0,
+    "09": 93.0,
+    "10": 50.0,
+    "11": 83.0,
+    "12": 52.0,
+    "13": 97.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+    "rules": [
+      "黑底银白字，以亮黄短签标含义而非装饰",
+      "巨大字和一个语义符号形成清晰阅读入口",
+      "内页按信息口径分区并变换黑白大块比例，无虚构排名"
+    ],
+    "avoid": "历史视觉观察非缓存原图，不搬用RED榜单排布、标识或数字。"
+  },
+  "plans": [
+    {
+      "task": "首屏问题",
+      "question": "为何少异议不足以代表监督有效？",
+      "must_read": "AI参与科研；人工监督；异议少不能证明决策质量高",
+      "relation": "用不等号表达推论不成立，不表结果统计",
+      "disclosure": "OpenAI内部研究为背景，主问题为解读",
+      "check_360": "360px先读不等号两侧，再读题名与限制",
+      "style_rule": "银白大字和亮黄不等号",
+      "composition": "深黑平面左上小题，页面中央纵排巨字“异议少 / ≠ / 决策质量高”，唯一黄色符号，右下短注和出处，不放双框。"
+    },
+    {
+      "task": "复述研究口径",
+      "question": "观察对象、时段和问题分别是什么？",
+      "must_read": "10月和11月；L2及以上（方法判断及以上）；披露；是否/何时异议",
+      "relation": "一份重要决策记录连接三项观察，无研究数值",
+      "disclosure": "官方 From tasks to decisions；不复用原图",
+      "check_360": "看清L2+和研究时段，不误认统计数值",
+      "style_rule": "银白大字、黄短签与留白",
+      "composition": "右侧大号浅色决策记录票据从页面中段伸出，左侧纵向巨大L2+，记录内按观察顺序呈现披露、异议、何时异议，底部限制。"
+    },
+    {
+      "task": "比较反例",
+      "question": "为什么同样没有反对却不等于认可？",
+      "must_read": "都无异议；已披露；未披露；理解待确认",
+      "relation": "同一观察结果，不同信息状态；非实际案例",
+      "disclosure": "假设示意；不是研究统计",
+      "check_360": "阅读两件假设记录，读出共同结果与信息差异",
+      "style_rule": "高对比大字及黄短签",
+      "composition": "整页上下两种不等高区域，浅纸上半以展开的决定记录示意披露，下半深底以缺失内容示意未披露；两侧都标无异议，中央跨页短句指向理解待确认。"
+    },
+    {
+      "task": "三项记录口径",
+      "question": "怎么避免把三个指标混在一起？",
+      "must_read": "披露；异议；异议延迟；仅已提出异议的决策",
+      "relation": "三种观察相互补充；异议延迟起止清楚",
+      "disclosure": "设计建议；无数据和阈值",
+      "check_360": "360px读到异议延迟不是解决耗时",
+      "style_rule": "亮黄切口强调三种问题",
+      "composition": "深底不等面积的三块排印：顶右巨问“披露了吗”，中左“反对了吗”，底部横贯的决定→异议时间线，黄短签标注指标，避开均匀三卡栅格。"
+    },
+    {
+      "task": "可复用的监督动作",
+      "question": "怎样把指标用于复核而非代替判断？",
+      "must_read": "重要决策；选择和理由；依据；接受或调整",
+      "relation": "记录与理解复核相连，非平台审批动作",
+      "disclosure": "本文建议，跨组织效果未验证",
+      "check_360": "读得清四个空字段和底部限定",
+      "style_rule": "黑银大字与黄签",
+      "composition": "页上方黑底横题，中央一张大比例白底可抄录的抽象审阅单，四个开放字段和两个未勾选选择方格，黄签在末尾标理解确认。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "66de0d1d53b663700a6659cc9102c78f83f41e7c89faca56952767f3bdc89f9f",
+        "image_sha256": [
+          "4eced7225120fa94854627394b5fe6fe41a3be803985bd7da2cc8d0b725fa63a",
+          "0a2f565e5b0a43f86e45984725bc1ac1d6542cdcb1622286020a4eb1dd1f959f",
+          "056c07fb5cf32048d54c32f92d33a3dd2c8546e57c784cba1621c2ed98040181",
+          "458ed7de78175c62bed79309619d92ba8ea5e90e7c22d94b9890698237755887",
+          "a52503683df653ac3e8cad15a6766c4b4ba1d112b7f633d44b94e38bff34bac1"
+        ],
+        "reference_path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "首屏巨大不等式识别强，但“决策正确”需更精确体现原角度的“决策质量高”。"
+          },
+          "type_color": {
+            "grade": 4,
+            "evidence": "高对比黄黑银白明确，P5英文OpenAI断成OpenA/I，P1人工断开。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1不等式、P2单票、P3反相带、P4错阶大字、P5表单均有独立结构。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P2 L2+在正文中有级别但卡上缺方法判断释义，P5英文拆字。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P4标题看见了吗可能误将披露理解为人已看见，修成是否披露。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "360px正文可辨，但P5来源机构被拆词，P2级别需要释义。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "五图主文与稿件一致但P5英文跨行拆词"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "HTTP200原文核对"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原文L2+与时间、三项观察准确；P4提示语要更严谨"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1P2官方内部研究；P3–5建议"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "非真实实验或普遍结论"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "原文内部场景，跨组织未验证"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "假设与示意已标明，无无依据数据"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "页脚及页序清楚"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无原研究图表、内部案例和外图"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "主题—事实—反例—指标—行动"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P5 OpenAI被拆行，P2术语未解释，P1人工断开"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "16码元"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "779码元含来源及AI说明"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "逐页AI辅助和正文范围"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "1080及360查看：决策正确与角度词不一致，人工断行",
+            "position": "中央不等式和底正文",
+            "expected": "异议少不能推出质量高",
+            "edit": "巨字改为决策质量高；重排人工异议完整词",
+            "preserve": "题名、背景事实和黄黑字阶",
+            "recheck": "360px对照关键词及正文词组"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "1080及360查看：L2+不熟悉的读者需回正文才懂",
+            "position": "L2+左侧",
+            "expected": "L2是方法判断及以上",
+            "edit": "左列空白加两行释义",
+            "preserve": "三项事实、日期与独立票据",
+            "recheck": "360px看清L2术语"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "1080与360实看，两假设状态反相分区，同为无异议，未反对≠已理解清楚。"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "1080及360查看：看见了吗可能误解为人已看到",
+            "position": "01大字",
+            "expected": "披露只代表最终回答是否说明",
+            "edit": "标题改披露了吗，副文保持",
+            "preserve": "其他两项指标及时间起止",
+            "recheck": "原图和360核对语义"
+          },
+          {
+            "page": 5,
+            "result": "fail",
+            "observed": "1080及360查看：OpenAI在OpenA/I间断开",
+            "position": "底部正文",
+            "expected": "来源机构完整字词与限定",
+            "edit": "按语义换行，单独一行起OpenAI",
+            "preserve": "建议模板和跨组织限定",
+            "recheck": "360px完整OpenAI及正文"
+          }
+        ],
+        "blockers": [
+          "P5 来源机构OpenAI被拆字；P2 L2需就近释义；P4防止将披露等同已看见。"
+        ],
+        "similarity_observations": {}
+      },
+      {
+        "snapshot": "d48efb92dbac89dacecb36dc0d3f94a99bc26ae61be1b7f3bd898a6eba9ecd71",
+        "image_sha256": [
+          "636454eda81402f2a07ee2f6be13665bd6de96dbf5175c00b5b9bf7157755f0f",
+          "4ff6e0f3dea6b5377537bc9bc6a2aac164abd8fb2ccfe8340fa5fcd572b14215",
+          "056c07fb5cf32048d54c32f92d33a3dd2c8546e57c784cba1621c2ed98040181",
+          "31f3810787a3e6a7535c23135ea89367ae18fdc5456a4aa52b0af8c88086a2a7",
+          "9536597cd766e0aa4ea511c8109118423aa5d9905bd42b105728eb89bc36eec8"
+        ],
+        "reference_path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1高清和360实际检查，原题与巨字异议少/黄色不等号/决策质量高准确分层，改正首稿“决策正确”；首屏完整问题与限定。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "黑银白高对比和黄短签统一，原图及360看正文、主词、标签。P1人工异议、P5 OpenAI按语义断行，不再拆词。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1纵向不等式，P2左范围右单票，P3上下反相，P4错阶大问＋时间线，P5大空白审阅单。与近期30张成品并看，布局不重复。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P2释义已补，P5空框未填；P2正文“研究”普通跨行仍可辨，来源小字在360小于正文但可读；无压边。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P3同为无异议但披露状态不同；P4三个口径和异议延迟两起止点清楚，不加量纲、排名或结果数字。P5未填写的审阅单。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "P1、P2、P4、P5二轮原图和360重新实看，P3原图及缩览逐字节一致承接首轮实看记录。各页主标题、L2、假设、决定到提出异议和限定可辨。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "P1–5标题与正文逐卡核对，P1、P5手工语义断行保留原字；图旁标签未新增研究结论。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "公开原文HTTP200：https://openai.com/index/human-oversight-of-ai-research/ 2026-12-19T01:38Z左右实际读取；From tasks to decisions内分类与L2+测量段逐句对照。正式来源及claim由交接返回。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "正式claim仅支持10月、11月L2+测量披露及是否/何时异议；原文明确L2为Methodological judgment，分类例子为应用判断标准等。本文不引用研究结果数字、图表、内部具体案例或理解调查的数字。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文和P1P2归OpenAI内部研究；P3假设A/B；P4、P5明确设计建议，非研究统计。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "12月18日公开的内部研究，并非其他企业的实际验证或本次测试。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "低异议率不能直接说明决策质量，披露不等于理解；对已有异议的决策测从作出到被反对的时间而非解决耗时。P5及正文明确其他组织仍需验证。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1不等号逻辑示意；P2原创观察票据没有结果；P3假设A/B、P4无量纲时间线、P5未填写审阅单均明确非真实研究统计或审批记录。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "各卡01–05标原创示意及AI辅助；P1P2标OpenAI内部研究日期，P3–5标设计解读/非研究统计，独立检查。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "未使用原文译稿、研究图表、内部案例细节、他人图像或原始视听素材，只自绘排印、票据、空框和无刻度线；参考13仅历史观察，未声称重新查看原图。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1问题、P2研究事实、P3假设反例、P4测量口径、P5可复用审阅动作，5张标题互异。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "第二轮P1与P5修正断行，P2补术语释义，P4披露了吗避免误导，P3未变；原尺寸和360均无裁切、重叠或缺字。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题《AI参与科研，怎样衡量人工监督？》16 UTF-16；保留正式角度。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整正文含来源与AI声明为779 UTF-16码元，项目xhs_payload.text_problem无问题。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文注明AI辅助公开研究整理、文案和原创图卡排版；每页标识AI辅助，未实际运行科研实验。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原尺寸及360：巨型异议少、不等号、决策质量高层次清楚，原题完整，底部人工异议不断词。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原尺寸及360：L2方法判断及以上释义就近，单票据三项问题清楚，未填研究结果。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "首轮原尺寸及360实看通过，二轮两种尺寸逐字节一致：已披露和未披露两项假设均无异议，未反对≠已理解。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原尺寸及360：披露了吗、反对了吗、何时反对三问分别可辨，起止为作出决定至提出异议；仅已有异议决策且不是解决耗时。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原尺寸及360：大审阅单未填写，四字段和空框明确，OpenAI在第三行完整、跨组织限定清楚。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "production_provenance": {
+          "work": "W206",
+          "flow": "FLOW-20261218-4276165703770860",
+          "planning_work": "W201",
+          "pool_revision": 78,
+          "angle_ref": "rss-angle-auto-7c1e0748c57512ffea967638@1",
+          "request_id_from_verify": null,
+          "requested_request_id": "FLOW-20261218-4276165703770860-C03-2",
+          "prior_work": "W202因题池版本核对不符未开工",
+          "source_ref": "source-rss-auto-7c1e0748c57512ffea967638:announcement@1",
+          "source_sha256_from_registry": "7f43370f4e228f562918228bc007c5626936069db2d52b72b500cdbafe5149df",
+          "source_url": "https://openai.com/index/human-oversight-of-ai-research/",
+          "formal_claim_ref": "claim-rss-auto-7c1e0748c57512ffea967638:announcement@1",
+          "claim_scope": "P1研究背景、P2实际三项测量；L2定义在原文同段核对，不造新增已登记claim；P3–5假设或建议。",
+          "source_recheck": "正式claim仅支持10月、11月L2+测量披露及是否/何时异议；原文明确L2为Methodological judgment，分类例子为应用判断标准等。本文不引用研究结果数字、图表、内部具体案例或理解调查的数字。",
+          "rights_scope": "fact_paraphrase；无原文译稿、研究图表、内部案例细节及第三方图；13历史观察仅内部参考",
+          "fonts": [
+            {
+              "path": "work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Regular.otf",
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+            },
+            {
+              "path": "work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Bold.otf",
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a"
+            },
+            {
+              "path": "work/W128_MetaMuse质检返工/字体/NotoSansMonoCJKsc-Regular.otf",
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7"
+            },
+            {
+              "path": "work/W128_MetaMuse质检返工/字体/LICENSE",
+              "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+            }
+          ],
+          "font_license": "SIL OFL 1.1，仅输出栅格文字像素",
+          "renderer": "work/W206_科研智能体监督指标_第二轮/科研监督指标_原创排印渲染.py",
+          "renderer_sha256": "d14c0af3266da2c325f93f4f6f1891629cf00c9fed709a46c2d46d80fac7e26e",
+          "generator": "Pillow 11.3.0",
+          "rule_ref": "xhs-image-note-2026-12-17.1",
+          "rule_sha256": "e356ffde2d221d09fc6cb31fa212c426e27f894c64c92bb8700b6245395a5b4b",
+          "source_published_at": "2026-12-18T11:30:00+00:00",
+          "handoff_until": "2026-12-19T11:30:00+00:00",
+          "source_36h_until": "2026-12-19T23:30:00+00:00",
+          "checked_at": "2026-12-19T01:42:44.343839+00:00",
+          "usage": {
+            "paid_calls": 0,
+            "self_review_rounds": 2
+          },
+          "partial_render_preserved": "work/W206_科研智能体监督指标_大字首轮",
+          "complete_round1": "work/W206_科研智能体监督指标_完整首稿"
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 83.6,
+      "copy": 96,
+      "blocking": 5
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "d48efb92dbac89dacecb36dc0d3f94a99bc26ae61be1b7f3bd898a6eba9ecd71",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "636454eda81402f2a07ee2f6be13665bd6de96dbf5175c00b5b9bf7157755f0f"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "4ff6e0f3dea6b5377537bc9bc6a2aac164abd8fb2ccfe8340fa5fcd572b14215"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "056c07fb5cf32048d54c32f92d33a3dd2c8546e57c784cba1621c2ed98040181"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "31f3810787a3e6a7535c23135ea89367ae18fdc5456a4aa52b0af8c88086a2a7"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "9536597cd766e0aa4ea511c8109118423aa5d9905bd42b105728eb89bc36eec8"
+      }
+    ],
+    "selection_scores": {
+      "01": 70.0,
+      "02": 80.0,
+      "03": 66.0,
+      "04": 88.0,
+      "05": 83.0,
+      "06": 67.0,
+      "07": 53.0,
+      "08": 80.0,
+      "09": 93.0,
+      "10": 50.0,
+      "11": 83.0,
+      "12": 52.0,
+      "13": 97.0
+    },
+    "selected": "13",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W199",
+          "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+        },
+        {
+          "work": "W193",
+          "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+        },
+        {
+          "work": "W190",
+          "manifest_sha256": "eb020a43da0d6817ed3728e4dc955d1d438369378284cd8f863b1223a448e442"
+        },
+        {
+          "work": "W188",
+          "manifest_sha256": "8693f022326003ec8aa653dd90f3ecff8121b23a4bf65173d95973da22ea32b9"
+        },
+        {
+          "work": "W185",
+          "manifest_sha256": "43081d9e06aa9a1f2f94af298bb432597d6c4382a35884824104897f6d3c344e"
+        },
+        {
+          "work": "W167",
+          "manifest_sha256": "90698428a61feb1fdd65c1631be116fe644ebfe1db58707668118f7b17486777"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W199",
+          "by_page": [
+            0.187,
+            0.002,
+            0.3,
+            0.487,
+            0.144
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W193",
+          "by_page": [
+            0.374,
+            0.109,
+            0.145,
+            0.107,
+            0.081
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W190",
+          "by_page": [
+            0.457,
+            0.032,
+            0.165,
+            0.166,
+            0.132
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W188",
+          "by_page": [
+            0.452,
+            0.006,
+            0.069,
+            0.014,
+            0.1
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W185",
+          "by_page": [
+            0.35,
+            0.039,
+            0.228,
+            0.276,
+            0.219
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W167",
+          "by_page": [
+            0.331,
+            -0.063,
+            0.258,
+            0.193,
+            0.112
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "理解为什么异议少不能说明决策正确，以及如何分开记录披露、异议和异议延迟。",
+    "structure": "compare",
+    "anchor": "异议少不能直接证明决策质量高。",
+    "trials": {
+      "13": {
+        "cover": "左上完整题名，中部纵排异议少/大黄色不等号/决策质量高，下部说明未察觉与认可均可能。",
+        "key_card": "P3上半浅底展开决定记录，标已披露及无异议；下半深底留空决定内容，标未披露及无异议；中央跨两色“未反对≠理解”。",
+        "reader_check": "手机先读巨大不等号与共通结果，条件差异靠标签和展开/留空内容，不必先细读案例。"
+      },
+      "09": {
+        "cover": "米灰纸上从高处俯视的两张模拟决策纸，一张展开一张遮盖，以橙色短注显示不同，标题在下。",
+        "key_card": "相同两种记录以并排大幅案例帧呈现，橙标签贴近，页底再用大字说明无异议不能推断质量。",
+        "reader_check": "手机两纸并排压缩标注，且误读为真实研究文件风险高；仍可用假设标签但解释稍慢。"
+      }
+    },
+    "decision": "13的大字比较与不等号直接传达逻辑边界，09案例帧易挤压条件或误作真研究记录。仅依据历史观察记录原创，不声称复看旧原图。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W199",
+        "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+      },
+      {
+        "work": "W193",
+        "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+      },
+      {
+        "work": "W190",
+        "manifest_sha256": "eb020a43da0d6817ed3728e4dc955d1d438369378284cd8f863b1223a448e442"
+      },
+      {
+        "work": "W188",
+        "manifest_sha256": "8693f022326003ec8aa653dd90f3ecff8121b23a4bf65173d95973da22ea32b9"
+      },
+      {
+        "work": "W185",
+        "manifest_sha256": "43081d9e06aa9a1f2f94af298bb432597d6c4382a35884824104897f6d3c344e"
+      },
+      {
+        "work": "W167",
+        "manifest_sha256": "90698428a61feb1fdd65c1631be116fe644ebfe1db58707668118f7b17486777"
+      }
+    ],
+    "concept": "用巨大不等号作为逻辑边界；一页研究记录、一页同结果不同信息的反相横切、一页三项独立观察、一页可抄空白审阅单。用纸与字而非设备，严格区分假设、原文、建议。",
+    "contrasts": {
+      "W199": "W199米白纸墨三声部和波迹、竖题栏；本篇封面是无对象面板的大不等式，P3上下反相纸面，P4阶梯式大问而非波形。",
+      "W193": "W193青底标题、显存双框及通信表；本篇黑底巨大符号居中、白票据斜切、无容量计算表。",
+      "W190": "W190黑底左右工单卡片、交错故障记录；本篇不等式纵排、P2单纸单且P3上下大块反相，不使用两张并排工单。",
+      "W188": "W188浅蓝图报表/邮件封面、纵审批管线；本篇用不等式区别决策质量，只有P4一根无刻度时间线，非工作流拓扑。",
+      "W185": "W185蓝图GPU节点和三类硬件布局；本篇视觉为抽象排印文字及可审阅的信息单，不画节点、连线或服务器。",
+      "W167": "W167复古黑屏电脑与桌面状态窗口；本篇无屏幕、窗口按钮、鼠标，关键元素为纸票、开口记录、巨幅不等号。"
+    }
+  }
+}

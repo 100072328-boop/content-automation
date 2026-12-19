@@ -79,10 +79,13 @@ NEWS_INDEX_LAYOUTS = {
 
 
 def newsroom_rows(action, payload):
-    from lxml import html
+    from lxml import etree, html
 
     layout = NEWS_INDEX_LAYOUTS[action.split(":", 1)[1]]
-    document = html.fromstring(payload)
+    try:
+        document = html.fromstring(payload)
+    except (etree.ParserError, etree.XMLSyntaxError) as error:
+        raise ComponentError("公开发布目录无法解析") from error
     rows = []
     for card in document.xpath(layout["cards"])[:100]:
         row = {
@@ -96,8 +99,45 @@ def newsroom_rows(action, payload):
     return rows
 
 
+def article_dates(payload):
+    from lxml import etree, html
+
+    try:
+        document = html.fromstring(payload)
+    except (etree.ParserError, etree.XMLSyntaxError) as error:
+        raise ComponentError("原文页面无法解析") from error
+    values = document.xpath(
+        "//meta[@property='article:published_time' or @itemprop='datePublished' or @name='datePublished']/@content"
+        " | //time[@itemprop='datePublished']/@datetime"
+    )
+    if values:
+        return values
+    for script in document.xpath("//script[@type='application/ld+json']"):
+        try:
+            structured = json.loads(script.text or "")
+        except (ValueError, TypeError, RecursionError):
+            continue
+        records = structured if isinstance(structured, list) else [structured]
+        for record in records:
+            if not isinstance(record, dict):
+                continue
+            candidates = record.get("@graph", [record])
+            if not isinstance(candidates, list):
+                continue
+            for article in candidates:
+                if not isinstance(article, dict):
+                    continue
+                kinds = article.get("@type", [])
+                kinds = [kinds] if isinstance(kinds, str) else kinds
+                if (isinstance(kinds, list) and any(kind in ("Article", "NewsArticle", "BlogPosting", "TechArticle")
+                                                    for kind in kinds)
+                        and isinstance(article.get("datePublished"), str)):
+                    values.append(article["datePublished"])
+    return values
+
+
 def valid_action(action):
-    return action in ("feed", "html", "status") or (
+    return action in ("feed", "html", "news-date", "status") or (
         action.startswith("news-index:") and action.split(":", 1)[1] in NEWS_INDEX_LAYOUTS
     )
 
@@ -153,6 +193,8 @@ def _local(action, payload):
                 "invalid_xml": isinstance(parsed.get("bozo_exception"), SAXParseException)}
     if action.startswith("news-index:"):
         return newsroom_rows(action, payload)
+    if action == "news-date":
+        return article_dates(payload)
     from trafilatura import bare_extraction
 
     document = bare_extraction(payload, include_comments=False, include_images=False,
