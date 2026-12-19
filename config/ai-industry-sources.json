@@ -2312,13 +2312,13 @@
       ]
     },
     {
-      "authorization_evidence": "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy",
+      "authorization_evidence": "https://redditinc.com/policies/data-api-terms",
       "focus": "AI 社区讨论、用户需求",
       "id": "AI-PLT-003",
       "integration_status": "authorization_pending",
       "name": "Reddit",
       "original_channel": "社区与讨论区",
-      "pending_reason": "Reddit 官方政策要求先获明确的数据访问审批；商业用途另需明确书面批准。当前无此授权，公开 RSS 未返回可用内容；尚未启用自动采集。",
+      "pending_reason": "Reddit Data API 的商业使用需要与 Reddit 另行达成协议，当前缺少对应的平台数据访问授权；公开 RSS 未返回可用内容，尚未启用自动采集。",
       "priority": "P2",
       "routes": []
     },
