@@ -32,6 +32,9 @@ def approved_sources(registry, policy, at):
         elif (role in ("primary", "specialist") and key in policy["founders"]
               and profile.get("publisher_id") == policy["founders"][key]):
             category = "founder"
+        elif (role == "specialist" and key in policy.get("specialists", {})
+              and profile.get("publisher_id") == policy["specialists"][key]):
+            category = "specialist"
         expires = source.get("authorization_expires_at")
         if (category and source.get("enabled") and source.get("license_status") == LICENSE
                 and (not expires or at(expires))):

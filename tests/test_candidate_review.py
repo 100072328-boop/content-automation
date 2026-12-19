@@ -235,7 +235,8 @@ class CandidateReviewTest(unittest.TestCase):
         official = Path(self.root / "collector.db")
         published = (self.now - timedelta(hours=2)).isoformat()
         policy = {"primary_pages": {"issuer.example.test/posts/": "发布者"}, "discovery_sources": []}
-        registry = {"official": {"intelligence": {"role": "primary"}, "allowed_hosts": ["issuer.example.test"]}}
+        registry = {"official": {"format": "official_news_index", "intelligence": {"role": "primary"},
+                                 "allowed_hosts": ["issuer.example.test"]}}
         config = {"collector_db": str(official)}
         with closing(sqlite3.connect(official)) as db, db:
             db.execute("""CREATE TABLE raw_signals (id INTEGER PRIMARY KEY, project_id TEXT, license_status TEXT,

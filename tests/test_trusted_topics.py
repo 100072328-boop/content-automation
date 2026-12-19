@@ -75,6 +75,16 @@ class TrustedTopicsTest(unittest.TestCase):
         self.write_registry()
         self.assertEqual(len(self.topics()), 2)
 
+    def test_specialist_trust_requires_explicit_publisher_binding(self):
+        self.policy["specialists"] = {"other": "other"}
+        (self.root / "config/b04-trusted-sources.json").write_text(json.dumps(self.policy))
+        self.add("other", "AI technical analysis")
+        [slot] = self.topics()
+        self.assertEqual(slot["angles"][0]["evidence"][0]["source_category"], "specialist")
+        self.sources["other"]["intelligence"]["publisher_id"] = "different-author"
+        self.write_registry()
+        self.assertEqual(self.topics(), [])
+
     def test_original_publication_window_and_reset(self):
         self.add("company", "Meet Skydive", age=30)
         self.add("paper", "Hands on with Sky-Dive", age=2)

@@ -213,7 +213,7 @@ def title_keys(title):
 def primary_index(config, registry, policy, now, reset):
     sources = {key: source for key, source in registry.items()
                if source.get("intelligence", {}).get("role") == "primary"
-               and source.get("format", "rss") == "rss"}
+               and source.get("format", "rss") in ("rss", "html_article", "official_news_index")}
     if not sources or not config.get("collector_db"):
         return []
     address = Path(config["collector_db"]).resolve().as_uri() + "?mode=ro"

@@ -5,7 +5,15 @@
     "theverge-ai-rss",
     "infoq-cn-tech-rss",
     "qbitai-ai-rss",
-    "industry-rundown-rss"
+    "industry-rundown-rss",
+    "simon-willison-ai-atom",
+    "industry-raschka-rss",
+    "industry-bensbites-rss",
+    "industry-dwarkesh-rss",
+    "industry-lex-rss",
+    "industry-swyx-rss",
+    "substack-one-useful-thing",
+    "latent-space-ai-rss"
   ],
   "primary_pages": {
     "about.fb.com/news/": "Meta",
@@ -16,6 +24,7 @@
     "developer.nvidia.com/blog/": "NVIDIA",
     "elevenlabs.io/blog/": "ElevenLabs",
     "github.com/anthropics/claude-code/releases/tag/": "Anthropic Claude Code",
+    "github.com/openai/codex/releases/tag/": "OpenAI Codex",
     "gradium.ai/blog/": "Gradium",
     "huggingface.co/blog/nvidia/": "NVIDIA（Hugging Face 官方发布账号）",
     "microsoft.ai/news/": "Microsoft AI",

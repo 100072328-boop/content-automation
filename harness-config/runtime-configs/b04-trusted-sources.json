@@ -15,12 +15,15 @@
     }
   },
   "founders": {
+    "industry-karpathy-rss": "andrej-karpathy",
+    "industry-marc-rss": "marc-andreessen",
     "industry-naval-rss": "naval",
     "industry-news-andrew-letters": "andrew-ng",
     "industry-reid-rss": "reid-hoffman",
     "industry-sam-rss": "sam-altman",
     "industry-steipete2-rss": "peter-steinberger",
     "industry-youtube-garry": "garry-tan",
+    "industry-youtube-karpathy": "andrej-karpathy",
     "industry-youtube-reid": "reid-hoffman"
   },
   "media": [
@@ -64,7 +67,44 @@
     "industry-news-microsoft-ai",
     "industry-news-xai-news",
     "industry-news-worldlabs",
-    "industry-news-horizon"
+    "industry-news-horizon",
+    "meta-ai-official-rss",
+    "github-openai-codex-releases",
+    "hugging-face-qwen-public",
+    "google-gemini-official-rss",
+    "industry-mistral2-hub",
+    "industry-stability2-hub",
+    "industry-runway2-hub",
+    "industry-yi-hub",
+    "industry-baichuan-hub",
+    "industry-kimi2-hub",
+    "industry-deepseek_models-hub",
+    "industry-baidu-hub",
+    "industry-glm2-hub",
+    "industry-horizon-hub",
+    "industry-google-research-rss",
+    "industry-news-ssi",
+    "industry-news-ami",
+    "industry-youtube-replit"
   ],
-  "project_id": "ai-b2b-pilot"
+  "project_id": "ai-b2b-pilot",
+  "specialists": {
+    "industry-ak-hub": "akhaliq",
+    "industry-bensbites-rss": "bens-bites",
+    "industry-dwarkesh-rss": "dwarkesh-patel",
+    "industry-lex-rss": "lex-fridman",
+    "industry-raschka-rss": "sebastian-raschka",
+    "industry-scrollprize-rss": "vesuvius-challenge",
+    "industry-swyx-rss": "swyx",
+    "industry-transformer-circuits-rss": "transformer-circuits",
+    "industry-youtube-dwarkesh": "dwarkesh-patel",
+    "industry-youtube-lex": "lex-fridman",
+    "industry-youtube-matthew": "matthew-berman",
+    "industry-youtube-nopriors": "no-priors",
+    "industry-youtube-theo": "theo-browne",
+    "industry-youtube-wes": "wes-roth",
+    "latent-space-ai-rss": "latent-space",
+    "simon-willison-ai-atom": "simon-willison",
+    "substack-one-useful-thing": "ethan-mollick"
+  }
 }
