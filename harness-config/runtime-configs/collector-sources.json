@@ -7324,6 +7324,43 @@
       "refresh_interval_seconds": 604800,
       "source_id": "industry-marc-rss",
       "url": "https://pmarca.substack.com/feed"
+    },
+    {
+      "access_basis": "YouTube 官方频道 Atom 订阅，内部读取节目元数据",
+      "allowed_hosts": [
+        "www.youtube.com"
+      ],
+      "config_version": "2026-12-19-ai-industry-v1",
+      "enabled": true,
+      "field_map": {
+        "id": [
+          "videoid"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "media:group.media:description"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "no-priors",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 15,
+      "max_requests_per_day": 2,
+      "name": "YouTube · No Priors（Sarah Guo 与 Elad Gil）",
+      "platform_id": "youtube",
+      "poll_priority": 50,
+      "refresh_interval_seconds": 172800,
+      "source_id": "industry-youtube-nopriors",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSI7h9hydQ40K5MJHnCrQvw",
+      "youtube_channel_id": "UCSI7h9hydQ40K5MJHnCrQvw"
     }
   ]
 }

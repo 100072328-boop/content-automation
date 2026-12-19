@@ -1038,6 +1038,26 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-saranormous"
+        },
+        {
+          "channel_id": "UCSI7h9hydQ40K5MJHnCrQvw",
+          "identity_evidence": "https://www.youtube.com/channel/UCSI7h9hydQ40K5MJHnCrQvw",
+          "last_preflight": {
+            "bytes": 28911,
+            "checked_at": "2026-12-19",
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=mWmSEsssR9Y",
+              "publisher": "No Priors: AI, Machine Learning, Tech, & Startups",
+              "source_published_at": "2026-12-17T11:00:15+00:00",
+              "title": "What's Next in AI for 2027? RSI, Biology, Robotics & Cybersecurity"
+            },
+            "state": "parsed"
+          },
+          "limitation": "共同主持的公开视频节目，个人 X 原帖未覆盖",
+          "relationship": "subject",
+          "scope": "Sarah Guo 共同主持的 No Priors 官方节目",
+          "source_id": "industry-youtube-nopriors"
         }
       ]
     },
@@ -2143,6 +2163,18 @@
           "relationship": "platform_scope",
           "scope": "OpenAI Codex 官方版本（单仓库）",
           "source_id": "github-openai-codex-releases"
+        },
+        {
+          "limitation": "仅单仓库公开版本订阅，不覆盖平台全量",
+          "relationship": "platform_scope",
+          "scope": "Anthropic Claude Code 官方仓库发布记录",
+          "source_id": "industry-anthropic3-rss"
+        },
+        {
+          "limitation": "仅单仓库公开版本订阅，不覆盖平台全量",
+          "relationship": "platform_scope",
+          "scope": "LangChain 官方仓库发布记录",
+          "source_id": "industry-langchain2-rss"
         }
       ]
     },
@@ -2195,9 +2227,10 @@
     {
       "focus": "AI 社区讨论、用户需求",
       "id": "AI-PLT-003",
+      "integration_status": "authorization_pending",
       "name": "Reddit",
       "original_channel": "社区与讨论区",
-      "pending_reason": "尚未验证能读取指定人物/机构或平台的公开入口",
+      "pending_reason": "公开 RSS 测试未返回可用数据；平台官方数据 API 需授权。当前没有已验证的生产接入。",
       "priority": "P2",
       "routes": []
     },
@@ -2505,6 +2538,26 @@
           "relationship": "platform_scope",
           "scope": "Hugging Face 官方公开频道视频元数据",
           "source_id": "industry-youtube-hf"
+        },
+        {
+          "channel_id": "UCSI7h9hydQ40K5MJHnCrQvw",
+          "identity_evidence": "https://www.youtube.com/channel/UCSI7h9hydQ40K5MJHnCrQvw",
+          "last_preflight": {
+            "bytes": 28911,
+            "checked_at": "2026-12-19",
+            "items": 15,
+            "sample": {
+              "canonical_url": "https://www.youtube.com/watch?v=mWmSEsssR9Y",
+              "publisher": "No Priors: AI, Machine Learning, Tech, & Startups",
+              "source_published_at": "2026-12-17T11:00:15+00:00",
+              "title": "What's Next in AI for 2027? RSI, Biology, Robotics & Cybersecurity"
+            },
+            "state": "parsed"
+          },
+          "limitation": "共同主持的公开视频节目，个人 X 原帖未覆盖",
+          "relationship": "platform_scope",
+          "scope": "Sarah Guo 共同主持的 No Priors 官方节目",
+          "source_id": "industry-youtube-nopriors"
         }
       ]
     },
@@ -2526,6 +2579,24 @@
           "relationship": "platform_scope",
           "scope": "Marc Andreessen 公开 Substack 专栏",
           "source_id": "industry-marc-rss"
+        },
+        {
+          "limitation": "仅所列订阅，RSS generator 已核实为 Substack",
+          "relationship": "platform_scope",
+          "scope": "Sebastian Raschka 的 Substack 专栏",
+          "source_id": "industry-raschka-rss"
+        },
+        {
+          "limitation": "仅所列订阅，RSS generator 已核实为 Substack",
+          "relationship": "platform_scope",
+          "scope": "Dwarkesh Patel 的 Substack 专栏",
+          "source_id": "industry-dwarkesh-rss"
+        },
+        {
+          "limitation": "仅所列订阅，RSS generator 已核实为 Substack",
+          "relationship": "platform_scope",
+          "scope": "Ben's Bites 的 Substack 专栏",
+          "source_id": "industry-bensbites-rss"
         }
       ]
     }
