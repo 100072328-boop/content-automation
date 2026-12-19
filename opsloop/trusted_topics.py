@@ -15,7 +15,19 @@ from .project_control import read_json
 
 
 def event_aliases(event):
-    return re.compile(r"(?<![a-z0-9])(?:" + "|".join(map(re.escape, event["aliases"])) + r")(?![a-z0-9])", re.I)
+    aliases = sorted(event["aliases"], key=len, reverse=True)
+    return re.compile(r"(?<![a-z0-9])(?:" + "|".join(map(re.escape, aliases)) + r")(?![a-z0-9]|\.\d)", re.I)
+
+
+def matching_event(known, title, path):
+    best = None
+    length = 0
+    for key, (_, aliases) in known.items():
+        for value in (title, path):
+            match = max(aliases.finditer(value), key=lambda item: len(item.group()), default=None)
+            if match and len(match.group()) > length:
+                best, length = key, len(match.group())
+    return best
 
 
 def approved_sources(registry, policy, at):
@@ -82,8 +94,7 @@ def scan(root, project, now, control, timestamp):
             continue
         title = row["title"].strip()
         url = clean_link(row["canonical_url"])
-        event_key = next((key for key, (_, aliases) in known.items()
-                          if aliases.search(title) or aliases.search(link.path)), None)
+        event_key = matching_event(known, title, link.path)
         if not title or (not event_key and not is_ai(row, source["intelligence"])):
             continue
         normal = re.sub(r"[\W_]+", "", normalize("NFKC", title).casefold())

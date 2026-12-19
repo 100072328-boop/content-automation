@@ -96,6 +96,23 @@ class TrustedTopicsTest(unittest.TestCase):
         self.assertEqual(self.topics(NOW + timedelta(hours=6)), [])
         self.assertEqual(self.topics(reset=NOW.isoformat()), [])
 
+    def test_new_platform_and_distinct_product_do_not_inherit_old_launch_expiry(self):
+        self.policy["events"]["skydive-windows"] = {
+            "name": "Skydive for Windows", "aliases": ["Skydive for Windows"],
+            "origin": ["company"], "audience": "个人用户", "question": "新平台如何使用？"}
+        self.policy["events"]["dive-makeup"] = {
+            "name": "Dive Makeup", "aliases": ["Dive Makeup"],
+            "origin": [], "audience": "开发者", "question": "独立项目有什么功能？"}
+        (self.root / "config/b04-trusted-sources.json").write_text(json.dumps(self.policy))
+        self.add("company", "Meet Skydive", age=96)
+        self.add("paper", "Revisiting Skydive", age=1)
+        self.add("paper", "Skydive for Windows now available", age=2)
+        self.add("paper", "Open source alternative to Skydive: Dive Makeup", age=1)
+        cards = {slot["cluster_id"]: slot["angles"][0] for slot in self.topics()}
+        self.assertEqual(set(cards), {"trusted-skydive-windows", "trusted-dive-makeup"})
+        self.assertEqual(cards["trusted-skydive-windows"]["evidence"][0]["claim_ref"], "trusted-signal-3@1")
+        self.assertTrue(all(card["freshness"] == "fresh" for card in cards.values()))
+
     def test_hotspots_stay_separate_from_formal_pool_even_with_old_configuration(self):
         self.add("company", "Meet Skydive")
         self.add("paper", "深圳推出 AI 本地试点", age=30)

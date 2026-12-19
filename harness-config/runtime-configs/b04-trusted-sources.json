@@ -1,5 +1,28 @@
 {
   "events": {
+    "dive-makeup": {
+      "aliases": [
+        "Dive Makeup",
+        "Dive-Makeup"
+      ],
+      "audience": "个人用户、开发者和工具创作者",
+      "name": "Dive Makeup 开源桌面 AI 指导工具",
+      "origin": [],
+      "question": "这个独立开源项目提供什么桌面指导能力，适合哪些工作流？"
+    },
+    "openai-gpt-live-1-2": {
+      "aliases": [
+        "GPT-Live-1.2",
+        "GPT Live 1.2",
+        "GPT-Live 1.2"
+      ],
+      "audience": "个人用户、开发者和产品团队",
+      "name": "OpenAI GPT-Live-1.2 语音模型发布",
+      "origin": [
+        "openai-official-rss"
+      ],
+      "question": "新版语音和实时视频能力能支持哪些人机交互场景？"
+    },
     "openai-skydive": {
       "aliases": [
         "Skydive",
@@ -12,6 +35,26 @@
         "openai-official-rss"
       ],
       "question": "Skydive 能帮用户完成哪些电脑操作？哪些能力或提速还需要独立实测？"
+    },
+    "openai-skydive-windows": {
+      "aliases": [
+        "Skydive 登陆微软 Win10/Win11",
+        "Skydive 登陆微软 Windows",
+        "Skydive 登陆 Windows",
+        "Skydive 登陆 Win10/Win11",
+        "Skydive 支持 Windows",
+        "Skydive 支持微软 Windows",
+        "Skydive for Windows",
+        "Skydive comes to Windows",
+        "Skydive now available on Windows",
+        "Skydive now supports Windows"
+      ],
+      "audience": "Windows 用户、创作者和产品团队",
+      "name": "OpenAI Skydive 开放 Windows 语音控制",
+      "origin": [
+        "openai-official-rss"
+      ],
+      "question": "Windows 用户如何使用语音操作电脑，能够使用哪些功能和试用额度？"
     }
   },
   "founders": {
