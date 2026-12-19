@@ -88,6 +88,43 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(scheduler.db.execute("SELECT etag FROM dispatch_state WHERE source='thinking-news'").fetchone()[0],
                          '"idx"')
 
+    def test_priority_official_detail_uses_spare_lane_without_waiting_for_routine(self):
+        self.source = {
+            "source_id": "thinking-news", "name": "Thinking Machines", "format": "official_news_index",
+            "index_layout": "thinkingmachines", "platform_id": "official-news",
+            "url": "https://thinkingmachines.ai/news/", "allowed_hosts": ["thinkingmachines.ai"],
+            "article_hosts": ["thinkingmachines.ai"], "enabled": True, "capture_body": False,
+            "refresh_interval_seconds": 86400, "max_requests_per_day": 2, "max_items_per_run": 10,
+            "access_basis": "public newsroom", "license_status": "metadata", "config_version": "v1",
+        }
+        self.source_id = self.source["source_id"]
+        self.config["sources"] = [self.source]
+        self.clock = datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)
+        self.config["scheduler"].update(project_request_limit=1, global_request_limit=1)
+        self.enable_trial(priority_requests=2, hotspot_requests=1)
+        self.source["intelligence"]["role"] = "specialist"
+        scheduler = self.open()
+        index = b'<a href="/news/release/"><h2>New model</h2><time datetime="2026-12-18">Dec 18</time></a>'
+        detail = b'<meta property="article:published_time" content="2026-12-18T09:00:00Z">'
+        with scheduler.db:
+            request = scheduler.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                           (scheduler.project, "previous", stamp(self.clock)))
+            scheduler.db.execute("INSERT INTO dispatch_requests(request_id,scope,budget_lane) VALUES(?,?,?)",
+                                 (request.lastrowid, "other.example", "routine"))
+        with patch("opsloop.scheduler.read_snapshot", side_effect=[(index, None, None), (detail, None, None)]) as fetch:
+            scheduler.tick()
+            self.clock += timedelta(seconds=30)
+            with scheduler.transaction():
+                scheduler._queue_news_detail(self.source, stamp(self.clock))
+                scheduler.db.execute("UPDATE dispatch_jobs SET status='waiting',due=? WHERE reason='news_detail'",
+                                     (stamp(self.clock + timedelta(hours=1)),))
+            scheduler.tick()
+            self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(scheduler.db.execute("SELECT source_published_at FROM raw_signals").fetchone()[0],
+                         "2026-12-18T09:00:00+00:00")
+        self.assertEqual(dict(scheduler.db.execute("SELECT budget_lane,COUNT(*) FROM dispatch_requests GROUP BY budget_lane")),
+                         {"routine": 1, "priority": 2})
+
     def test_shared_official_bulletin_does_not_enqueue_its_own_detail(self):
         source = {
             "source_id": "ssi-news", "name": "SSI", "format": "official_news_index",

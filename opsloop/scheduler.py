@@ -259,9 +259,9 @@ class Scheduler:
         review = self._trial_review() if now >= end else None
         return bool(review and review["retain_extra"])
 
-    def _priority_poll(self, source, job):
+    def _priority_check(self, source, job):
         return (self.trial and source["source_id"] in self.trial["priority_sources"]
-                and job["reason"] == "scheduled" and job["mode"] in ("live", "baseline"))
+                and job["reason"] in ("scheduled", "news_detail") and job["mode"] in ("live", "baseline"))
 
     def _recovery_at(self, source, now):
         if not self.trial or now < self.trial["starts_at"]:
@@ -274,7 +274,7 @@ class Scheduler:
     def _budget_lane(self, source, job, now):
         if job["attempts"] or not self._extra_active(now) or self._recovery_at(source, now):
             return "routine"
-        if job["reason"] in TARGETED_CHECKS or self._priority_poll(source, job):
+        if job["reason"] in TARGETED_CHECKS or self._priority_check(source, job):
             limited = self.db.execute("""SELECT 1 FROM source_runs WHERE project_id=? AND source_id=?
               AND error_code='source_rate_limited' AND finished_at>? LIMIT 1""",
               (*self.identity(source), shift(now, -DAY))).fetchone()
@@ -443,9 +443,17 @@ class Scheduler:
     def _queue_news_detail(self, source, now):
         # Each detail lookup is a separate request in the existing quota ledger.
         # At most one new lookup per source per rolling day.
-        if self.db.execute("""SELECT 1 FROM dispatch_jobs WHERE project=? AND source=?
-                AND reason='news_detail' AND (created>? OR status IN ('pending','waiting','running'))""",
-                (*self.identity(source), shift(now, -DAY))).fetchone():
+        existing = self.db.execute("""SELECT * FROM dispatch_jobs WHERE project=? AND source=?
+                AND reason='news_detail' AND (created>? OR status IN ('pending','waiting','running'))
+                ORDER BY created DESC LIMIT 1""", (*self.identity(source), shift(now, -DAY))).fetchone()
+        if existing:
+            # Priority sources may use their own spare lane for a single fresh original-detail lookup.
+            # Reconsider a quota-deferred first attempt; never accelerate a retry.
+            if (existing["status"] == "waiting" and not existing["attempts"] and existing["due"] > now
+                    and self._budget_lane(source, existing, now) == "priority"):
+                wait_until, _, _, _ = self._request_ready_at(source, existing, now)
+                if wait_until < existing["due"]:
+                    self.db.execute("UPDATE dispatch_jobs SET due=? WHERE id=?", (wait_until, existing["id"]))
             return
         candidates = self.db.execute("""SELECT canonical_url,id FROM raw_signals
             WHERE project_id=? AND source_id=? AND source_config_version=?
@@ -563,7 +571,7 @@ class Scheduler:
                         (token, shift(now, self.policy["lease_seconds"]), job_id))
         return job
 
-    def _reserve(self, source, job, now):
+    def _request_ready_at(self, source, job, now):
         identity = self.identity(source)
         state = self._state(source, now)
         scope = self.scope(source)
@@ -598,7 +606,11 @@ class Scheduler:
             release = self._budget_release(condition, values, cap, now)
             if release:
                 delay.append(release)
-        wait_until = max(delay, default=now)
+        return max(delay, default=now), recovery_at, scope, lane
+
+    def _reserve(self, source, job, now):
+        identity = self.identity(source)
+        wait_until, recovery_at, scope, lane = self._request_ready_at(source, job, now)
         if wait_until > now:
             deadline = job["deadline"]
             if recovery_at and recovery_at >= deadline:
@@ -1024,7 +1036,7 @@ class Scheduler:
                 if source["source_id"] in batch or scope in scopes:
                     continue
                 if (pressure and realtime and not job["staged"] and job["mode"] in ("backfill","baseline")
-                        and not (extra_active and (self._priority_poll(source,job) or job["reason"] in TARGETED_CHECKS))):
+                        and not (extra_active and (self._priority_check(source,job) or job["reason"] in TARGETED_CHECKS))):
                     continue
                 batch[source["source_id"]] = job["id"]
                 scopes.add(scope)
