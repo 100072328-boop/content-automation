@@ -1208,6 +1208,8 @@ class Resilience:
                     if scope is not None:
                         continue
                     verification = live["verification"]
+                    if self._closed_disposition_matches(db, work, live):
+                        continue
                     if verification.get("unknown"):
                         # Absence of permission is not evidence of an invalid result or recovery.
                         # Preserve any existing alert until the next actual foreground inspection.
@@ -1704,6 +1706,56 @@ class Resilience:
                            (at, next_at, int(next_at is not None), row["recovery_id"], claim_id))
             return {"status": "acknowledged" if rows else "no_pending_claim", "count": len(rows)}
 
+    @staticmethod
+    def _disposition_fingerprint(work, live):
+        return digest(encode({"status": live.get("status"), "result_summary": redact_field(live.get("result_summary")),
+                              "result_ref": redact_field(live.get("result_ref")), "progress": work["progress_signature"]}))
+
+    def _closed_disposition_matches(self, db, work, live):
+        if live.get("verification", {}).get("verified"):
+            return False
+        fingerprint = self._disposition_fingerprint(work, live)
+        for row in db.execute("""SELECT detail_json FROM recoveries WHERE task_id=?
+                AND kind='completed_result_missing' AND status='abandoned'""", (work["work_id"],)):
+            disposition = json_object(row["detail_json"]).get("disposition", {})
+            if disposition.get("fingerprint") == fingerprint:
+                return True
+        return False
+
+    def close_recovery(self, claim_id, work_ref, reason, evidence, at=None):
+        """Persist the control Bot's verified decision to end an obsolete work, not its recovery."""
+        at = now_ms(at)
+        if reason not in {"expired", "withdrawn", "superseded", "frozen"} or not evidence.strip():
+            raise ValueError("终止原因或核验依据缺失")
+        if not re.fullmatch(r"[a-f0-9]{32}", claim_id):
+            raise ValueError("无效领取编号")
+        project = ProjectGate(self.root).state()
+        if project.get("mode") != "running":
+            return {"status": "paused", "work": work_ref}
+        self.sync_works(at)
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("""SELECT * FROM recoveries WHERE claim_id=? AND work_ref=?
+                AND kind='completed_result_missing' AND status='sent'""", (claim_id, work_ref)).fetchone()
+            if not row:
+                return {"status": "no_acknowledged_recovery", "work": work_ref}
+            work = db.execute("SELECT * FROM works WHERE work_id=?", (row["task_id"],)).fetchone()
+            live = self._inspect_live_work(row["task_id"], stored=work) if work else None
+            if (not live or live.get("status") != "done" or live["verification"].get("unknown")
+                    or live["verification"].get("verified") or work["progress_signature"] != row["progress_signature"]):
+                return {"status": "needs_current_verification", "work": work_ref}
+            if ProjectGate(self.root).state() != project:
+                return {"status": "project_changed", "work": work_ref}
+            detail = json_object(row["detail_json"])
+            detail["disposition"] = {"reason": reason, "evidence": redact_secrets(evidence)[:1000],
+                                     "fingerprint": self._disposition_fingerprint(work, live), "recorded_at": at}
+            db.execute("""UPDATE recoveries SET status='abandoned',completed_at=?,pending_reminder=0,
+                next_reminder_at=NULL,next_attempt_at=NULL,detail_json=? WHERE recovery_id=?""",
+                       (at, encode(detail), row["recovery_id"]))
+            db.execute("""UPDATE alerts SET status='closed',resolved_at=?,resolution=? WHERE task_id=?
+                AND kind='completed_without_valid_result' AND status='open'""", (at, "disposition:" + reason, row["task_id"]))
+            return {"status": "closed", "work": work_ref, "reason": reason, "recovery_id": row["recovery_id"]}
+
     def cycle(self, at=None, *, dispatch_allowed=False, notifier=None, stale_seconds=STALE_SECONDS):
         at = now_ms(at)
         with (self.runtime / "cycle.lock").open("a") as lock:
@@ -1760,6 +1812,11 @@ def main(argv=None):
     sub.add_parser("claim", help="总控 Bot 领取待处置恢复单（从项目本地执行）")
     ack = sub.add_parser("ack", help="确认已收到领取结果，不代表业务恢复")
     ack.add_argument("claim_id")
+    close = sub.add_parser("close-recovery", help="总控依据真实证据终止已签收的无效旧工单")
+    close.add_argument("claim_id")
+    close.add_argument("work_ref")
+    close.add_argument("--reason", required=True, choices=("expired", "withdrawn", "superseded", "frozen"))
+    close.add_argument("--evidence", required=True)
     sub.add_parser("sync-rules")
     rules = sub.add_parser("rules")
     rules.add_argument("--role", default=None, choices=sorted(ROLE_LABELS))
@@ -1790,6 +1847,8 @@ def main(argv=None):
             result = engine.claim()
         elif args.action == "ack":
             result = engine.acknowledge_claim(args.claim_id)
+        elif args.action == "close-recovery":
+            result = engine.close_recovery(args.claim_id, args.work_ref, args.reason, args.evidence)
         elif args.action == "sync-rules":
             result = engine.refresh_rules()
         elif args.action == "rules":

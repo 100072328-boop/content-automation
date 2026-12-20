@@ -54,7 +54,7 @@ B03 后台自动消费符合条件的采集线索。发给分析 Bot 的工单�
 
 复查项目在运行且成品未作废、未早于项目重置后，可使用既有 Harness 工单协作向「跨行业内容质检 Bot」送检已实际交付的图文或视频。任务标题第一行固定为 `[<flow> 内部质检] ReviewContentVariant｜W成品编号｜<题名>`。沿用成品的流程号及完整工单号，用成品编号和清单版本作为业务防重依据。C05 按《质检Bot运行指令.md》的「Harness 内部质检回执」返回首行结构化结果，回执留在实际工单账本。总控只接同一成品的回执，依据结论安排补证、返工或人工复核。内部质检通过仍须等待正式网关，禁止直接排产发布。
 
-**E01 自动恢复领取（每轮必执行）**：项目状态为 running 时，先在项目目录执行 `python3 -B -m opsloop.resilience claim`。返回 `claimed` 时，立即用真实 `claim_id` 执行 `python3 -B -m opsloop.resilience ack <claim_id>` 确认已收到，再按返回的 `instructions` 检查原工单；仅补齐已有真实结果或继续仍有效的未完成步骤，禁止重派已完成、冻结、退池、过期或已有新版接续的工单。`acknowledged` 只表示收到，不表示恢复；`idle`、`already_running` 或 `paused` 时不派恢复工作。先按本文「长期运行保障」及当前规则复核权限、时效、项目状态和真实文件。领取及核对完成后继续原定时交接。
+**E01 自动恢复领取（每轮必执行）**：项目状态为 running 时，先在项目目录执行 `python3 -B -m opsloop.resilience claim`。返回 `claimed` 时，立即用真实 `claim_id` 执行 `python3 -B -m opsloop.resilience ack <claim_id>` 确认已收到，再按返回的 `instructions` 检查原工单；仅补齐已有真实结果或继续仍有效的未完成步骤，禁止重派已完成、冻结、退池、过期或已有新版接续的工单。`acknowledged` 只表示收到，不表示恢复；如果已签收的「完成但缺有效结果」旧工单经真实证据确认过期、退池、已被新版接续或冻结，请逐项执行 `python3 -B -m opsloop.resilience close-recovery <claim_id> <工单编号> --reason <expired|withdrawn|superseded|frozen> --evidence "具体可核对依据"`，登记终止（不是业务恢复），结束该旧工单告警与提醒；证据未定的事项继续保留。`idle`、`already_running` 或 `paused` 时不派恢复工作。先按本文「长期运行保障」及当前规则复核权限、时效、项目状态和真实文件。领取及核对完成后继续原定时交接。
 
 正式题池定时检查每 5 分钟先检查内部质检队列。项目为 running 时，在项目目录执行一次 `python3 -B -m opsloop.quality_handoff batch`。返回 ready 时，按 items 顺序逐项直接用 Harness 的 `delegate_work` 派给「跨行业内容质检 Bot」。原样传入 `request_id` 与 `goal_title`，正文附清单、SHA-256 和要求质检 Bot 用自己的工单号执行 `python3 -B -m opsloop.quality_receipt --work W编号 --expected-sha256 <package_sha256>`。预检通过后按质检运行指令在首行回传 `质检回执 ` 单行 JSON。每次派工前核对项目仍为 running。
 

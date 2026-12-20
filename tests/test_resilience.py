@@ -529,6 +529,24 @@ class ResilienceTest(unittest.TestCase):
         self.assertEqual(self.engine.dispatch(later, at + HOUR)["status"], "idle")
         self.assertEqual(later.calls, [])
 
+    def test_acknowledged_obsolete_work_can_close_without_faking_recovery(self):
+        self.add_work("obsolete", "W197", bot_id="article", status="done", title=f"[{FLOW} 图文制作]",
+                      result_summary="旧稿已暂停、未交付")
+        at = self.now + STALE
+        claimed = self.engine.claim(at)
+        claim_id = claimed["claim_id"]
+        self.assertEqual(self.engine.close_recovery(claim_id, "W197", "superseded", "新版已接续", at)["status"], "no_acknowledged_recovery")
+        self.engine.acknowledge_claim(claim_id, at)
+        self.assertEqual(self.engine.close_recovery(claim_id, "W197", "superseded", "新版已接续", at)["status"], "closed")
+        self.assertEqual(self.engine.recoveries()[0]["status"], "abandoned")
+        self.assertEqual(self.engine.alerts()[0]["status"], "closed")
+        self.assertEqual(self.engine.claim(at + 31 * MINUTE)["status"], "idle")
+        self.assertEqual(self.engine.alerts()[0]["status"], "closed")
+        with sqlite3.connect(self.harness) as db:
+            db.execute("UPDATE works SET result_summary='后续出现了不同的结果' WHERE work_id='obsolete'")
+        self.engine.detect(at + 32 * MINUTE)
+        self.assertEqual(self.engine.alerts()[0]["status"], "open")
+
     def test_inaccessible_artifact_never_creates_invalid_result_or_reopens_alert(self):
         from unittest.mock import patch
         manifest, _ = self.make_package("W198")

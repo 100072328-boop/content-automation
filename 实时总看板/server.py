@@ -940,7 +940,7 @@ def read_monitor(root, now):
                       "notice": notice, "monitor": {"scanAt": scan_at, "cycleAt": cycle_at,
                         "lastDispatch": {"disabled": "仅巡检", "idle": "无新增待发送处置", "paused": "项目暂停",
                                          **RECOVERY_LABELS}.get(meta.get("last_dispatch_status")),
-                        "activeAlerts": active_count, "closedAlerts": alert_counts.get("resolved", 0),
+                        "activeAlerts": active_count, "closedAlerts": alert_counts.get("resolved", 0) + alert_counts.get("closed", 0),
                         "totalReceipts": total, "pendingReceipts": pending,
                         "receiptCounts": [{"label": RECOVERY_LABELS.get(key, "状态待核实"), "count": value}
                                           for key, value in recovery_counts.items()],
