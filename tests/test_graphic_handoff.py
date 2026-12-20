@@ -81,6 +81,30 @@ class GraphicHandoffTest(unittest.TestCase):
         self.assertEqual(self.run_bridge()["items"], [])
         self.assertEqual(self.run_bridge("verify", FLOW, "W12")["item"]["brief"], ["受众", "结构", "风险"])
 
+    def test_twenty_daily_places_keep_three_concurrent_and_launch_reservation(self):
+        cards = [dict(self.card, flow=f"FLOW-20261216-{i:016d}") for i in range(1, 22)]
+        for i, card in enumerate(cards):
+            self.plan(100 + i, card["flow"])
+        with patch.object(planning_handoff, "eligible_cards", return_value=cards):
+            result = self.run_bridge()
+            self.assertEqual((result["daily_limit"], result["concurrent_limit"]), (20, 3))
+            self.assertEqual(len(result["items"]), 3)
+            for i, card in enumerate(cards[:18]):
+                self.add_assignment(200 + i, "control", "article",
+                                    f"[{card['flow']} 自动图文制作] 测试", "done")
+            result = self.run_bridge()
+            self.assertEqual(result["started_today"], 18)
+            self.assertEqual(len(result["items"]), 1)
+        cards[-1]["editorial_priority"] = "major_launch"
+        with patch.object(planning_handoff, "eligible_cards", return_value=cards):
+            result = self.run_bridge()
+            self.assertEqual(len(result["items"]), 2)
+            self.assertEqual(result["items"][0]["flow"], cards[-1]["flow"])
+            for i, card in enumerate(cards[18:20]):
+                self.add_assignment(300 + i, "control", "article",
+                                    f"[{card['flow']} 自动图文制作] 测试", "open")
+            self.assertEqual(self.run_bridge()["items"], [])
+
     def test_verified_launch_is_first_in_graphic_queue_and_keeps_evidence(self):
         self.plan(10)
         self.plan(11, OLD_FLOW)

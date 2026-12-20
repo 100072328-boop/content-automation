@@ -17,7 +17,8 @@ GRAPHIC_TAG = re.compile(r"^\[(FLOW-\d{8}-\d+) (?:自动图文制作|首期图�
 RETIREMENTS = "config/graphic-retirements.json"
 SHARED_RETIREMENTS = PUBLISH_RUNTIME / "data/xhs-publish" / RETIREMENTS
 PAUSE_FILE = "config/graphic-production-paused.json"
-MAX_QUEUE = cadence.GRAPHIC_DAILY
+DAILY_LIMIT = cadence.GRAPHIC_DAILY
+MAX_QUEUE = cadence.GRAPHIC_CONCURRENT
 MAX_ATTEMPTS = 2
 
 
@@ -151,10 +152,10 @@ def run(root, home, now, action, flow=None, work=None):
     day_start = cadence.day_start_ms(now, reset)
     started = {key for key, group in graphics.items() if any(row["created_at"] >= day_start for row in group)}
     major_started = any(key in qualified and not selection.launch_priority.rank(qualified[key]) for key in started)
-    selected = cadence.allot(ready, started, major_started, max(0, MAX_QUEUE - in_flight), MAX_QUEUE)
+    selected = cadence.allot(ready, started, major_started, max(0, MAX_QUEUE - in_flight), DAILY_LIMIT)
     common = {"status": "ready" if selected else "waiting",
               "pool_revision": revision, "waiting": len(ready), "in_flight": in_flight,
-              "started_today": len(started), "daily_limit": MAX_QUEUE}
+              "started_today": len(started), "daily_limit": DAILY_LIMIT, "concurrent_limit": MAX_QUEUE}
     if action == "status":
         return dict(common, waiting_briefs=[
             {key: item[key] for key in ("flow", "title", "planning_work", "format", "request_id",
