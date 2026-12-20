@@ -35,10 +35,33 @@ def graphic_works(db, matches, root, ref=None, *, role="article"):
 
 
 def local_file(folder, name):
-    if not isinstance(name, str) or name in {"", ".", ".."} or Path(name).name != name:
-        raise ValueError("预览文件名无效")
+    publish_archive.package_name(name)
+    folder = Path(folder)
     path = folder / name
-    if path.resolve(strict=True) != path or not stat.S_ISREG(path.stat().st_mode):
+    candidate = folder
+    for part in Path(name).parts:
+        candidate = candidate / part
+        if candidate.is_symlink():
+            raise ValueError("预览文件不得使用符号链接")
+    try:
+        resolved = path.resolve(strict=True)
+        root = folder.resolve(strict=True)
+    except OSError as error:
+        raise ValueError("预览文件超出交付范围") from error
+    if (resolved != path or not resolved.is_relative_to(root)
+            or not stat.S_ISREG(path.stat().st_mode)):
+        raise ValueError("预览文件超出交付范围")
+    return path
+
+
+def entry_file(path):
+    """Revalidate an already resolved package entry after it was recorded."""
+    path = Path(path)
+    try:
+        resolved = path.resolve(strict=True)
+    except OSError as error:
+        raise ValueError("预览文件超出交付范围") from error
+    if resolved != path or not path.is_absolute() or not stat.S_ISREG(path.stat().st_mode):
         raise ValueError("预览文件超出交付范围")
     return path
 
@@ -148,6 +171,8 @@ def _read_verified_package(root, link, project, work_ref, flow, *, media="articl
     priority = "major_launch" if inputs.get("editorial_priority") == "major_launch" else "standard"
     identity = publish_archive.package_identity(path.relative_to(root).as_posix(), sha256(raw).hexdigest())
     records = {entry["path"]: entry for entry in manifest["files"]}
+    if publish_archive.actual_package_files(path.parent, path.name) != set(records):
+        raise ValueError("成品目录包含清单外文件或缺失文件")
     source_deadline = content_expiry.published_deadline(data.get("citation_map", {}).get("note", []))
     if media == "video":
         if variant["format"] != "video" or not 0 < len(title) <= 120:
@@ -190,7 +215,7 @@ def asset(folder, name, records, extensions, limit):
 
 def asset_bytes(entry, *, image=False):
     path, size, digest = entry
-    data = limited_read(local_file(path.parent, path.name), size)
+    data = limited_read(entry_file(path), size)
     if len(data) != size or sha256(data).hexdigest() != digest:
         raise ValueError("交付文件校验未通过")
     if image:
@@ -212,7 +237,7 @@ def verify_asset(entry, *, image=False, text=False, chunk_size=1024 * 1024):
     path, size, digest = entry
     if type(size) is not int or size <= 0 or type(chunk_size) is not int or chunk_size <= 0:
         raise ValueError("交付文件大小无效")
-    path = local_file(path.parent, path.name)
+    path = entry_file(path)
     if path.stat().st_size != size:
         raise ValueError("交付文件大小与成品清单不符")
     hasher = sha256()

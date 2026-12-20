@@ -196,6 +196,8 @@ def inspect(draft, paths, *, history=None):
         validate_composition(draft, history)
         evidence["diversity"] = protocol["diversity"]
     payload = {k: draft[k] for k in ("title", "note", "cards")}
+    if draft.get("materials"):
+        payload["materials"] = draft["materials"]
     payload["xhs_visual"] = evidence
     fingerprint = sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     rows, thumbs = [], []

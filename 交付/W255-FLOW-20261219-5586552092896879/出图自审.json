@@ -1,0 +1,788 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "双工与架构可作抽象符号",
+      "limit": "机械线稿易被误认真实底盘",
+      "treatment": "两抽象通道与概念标签，不画车"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "两个概念可同口径图鉴",
+      "limit": "原参考重实物案例，本题没有授权实物",
+      "treatment": "黑底蓝青错位两术语展签，不画具象主体"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "交互区别可用像素块关系",
+      "limit": "无真实车载界面，避免伪UI",
+      "treatment": "两条像素单色输入输出带"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三层框架及双工重叠、发布与交付阶段是概念关系",
+      "limit": "近期W193蓝图为节点算表，需用不同关系版式；不画产品结构",
+      "treatment": "浅灰工程批注，三层错位带、双向重叠、NIM NIH分栏、阶段线、三问"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三问清单适于收藏",
+      "limit": "刚有W248剪贴物件，本题以关系图优先",
+      "treatment": "手账文字标签，双轨并行图和交付空白问单"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "汽车话题有物件联想",
+      "limit": "没有可靠精确外观许可，W221失败作警示",
+      "treatment": "只能弃用真实车形，黑银文字结构关系"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "发布事件大字海报，历史观察",
+      "limit": "舞台可能误以为营销或可购买",
+      "treatment": "暖金字突出三层，明确非官方"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "概念教程可分三层，历史观察",
+      "limit": "无许可实物或截图，不模拟座舱",
+      "treatment": "大字概念和抽象对照图，无实物主图"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "可用纸面案例解读，历史观察",
+      "limit": "没有真实样图，不能伪造",
+      "treatment": "大段抽象语句和双轨注释"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "场景为座舱，历史观察",
+      "limit": "不画车或人体，户外窗口与核心关系弱",
+      "treatment": "文字窗口中放概念标注"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "纸墨概念讲解，历史观察",
+      "limit": "W199全双工声波接近，避免声波主题",
+      "treatment": "用文字与区间边线解释重叠，不画波形"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "发布会实拍可视觉叙事，历史观察",
+      "limit": "无许可现场图及准确产品图",
+      "treatment": "弃现场实拍仅排事实文本"
+    },
+    "13": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三个技术概念可用大字层级，历史观察",
+      "limit": "W206巨字不等式近期同类，需变化",
+      "treatment": "交互、架构、交付三词斜向错落，阶段线分隔"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 71.0,
+    "02": 80.0,
+    "03": 71.0,
+    "04": 97.0,
+    "05": 83.0,
+    "06": 60.0,
+    "07": 66.0,
+    "08": 77.0,
+    "09": 80.0,
+    "10": 61.0,
+    "11": 83.0,
+    "12": 52.0,
+    "13": 93.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "冷灰方格纸和蓝墨大字，青高亮仅重点，红色用于边界批注",
+      "大主体是概念关系图而非产品实物，使用干净直线、局部点阵和红细框",
+      "每页关系类型不同，错位标签及清晰留白，正文轻于巨字"
+    ],
+    "avoid": "不复制原参考人物、照片、活动文案、平台标识。无可靠许可车身或座舱素材，整套不绘制任何车辆、人物、零部件、实际界面；抽象概念图不表示官方技术结构。"
+  },
+  "plans": [
+    {
+      "task": "封面独立交代事件与核心区别",
+      "question": "车载AI哪些能力需要分开看？",
+      "must_read": "ET5T、NOMI Intelligence 4.0、交互/架构/交付",
+      "relation": "纯文字三层，不展示车、座舱或硬件",
+      "disclosure": "报道归因，三层是解读框架",
+      "check_360": "360下全双工/智能体及三层可读",
+      "style_rule": "冷灰蓝墨巨字、青高亮、红批注",
+      "composition": "左上车型日期，巨字题上半，三条错位宽条带下半，无具象物体。"
+    },
+    {
+      "task": "定义全双工而非评价产品",
+      "question": "输入和输出能否同时发生？",
+      "must_read": "输入、输出、重叠、非实测",
+      "relation": "两条横向抽象色带部分重叠，不能暗示真实时长",
+      "disclosure": "概念图无刻度、非实测",
+      "check_360": "重叠区箭头方向和注释清楚",
+      "style_rule": "浅格纸、蓝青时间段、红色范围批注",
+      "composition": "中上长条双轨，重叠范围有红括号，题置下方左侧，尾段明示非实测。"
+    },
+    {
+      "task": "辨别两名称的技术概念",
+      "question": "模型与智能体架构是什么区别？",
+      "must_read": "NIM 情感智能大模型、NIH 整车原生智能体架构",
+      "relation": "抽象并列两术语，不画官方真实架构或因果依赖",
+      "disclosure": "蔚来发布说明来自媒体、释义为概念解读",
+      "check_360": "完整名称与待核范围可读",
+      "style_rule": "大蓝字缩写、红细框批注",
+      "composition": "两个高低错落字组分别NIM/NIH，中央竖向分隔，底部横跨待核提示，无节点表示真实连接。"
+    },
+    {
+      "task": "区分发布预订和可用",
+      "question": "什么需要到交付时再核实？",
+      "must_read": "发布、预订、交付待核",
+      "relation": "抽象阶段线非时间比例；不承诺日期和功能",
+      "disclosure": "报道与未来待核",
+      "check_360": "三状态、非日期刻度和约束清楚",
+      "style_rule": "冷灰纸蓝字、红圈待核",
+      "composition": "上方横向三个状态从左到右，交付节点空心虚线；底部大字发布不等于可用，再放正文。"
+    },
+    {
+      "task": "落地复核问题",
+      "question": "评估智能座舱要核对什么？",
+      "must_read": "同时收发、调用范围与确认条件、交付功能",
+      "relation": "三行独立问题，无答案或模拟实测",
+      "disclosure": "问题建议非产品验证",
+      "check_360": "三问与正文完整",
+      "style_rule": "蓝墨竖向编号、红批注",
+      "composition": "纵向三问用左边蓝色竖线串联问题编号，右侧短问，末尾大青色横注；无假设操作界面。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "e8e716e757db0c5b3b577788acf06d7c552c17adca402c7597ef5f730ce61d28",
+        "image_sha256": [
+          "5cf7d5c150a7d6bd75d3e5801726f32631fd84cf25226e6d9d4047c3bc3a904d",
+          "e0f03feea6b08d4a3a2e328b4bcf0438016c4d649ccf424299def6a38539db2f",
+          "7d656dbf71796c307bf89693d1d20981b41d2df598bfa4f833c59177c805c4be",
+          "7be609f36a0d63e07b11ac399fdaa38f83687eab3825d7dab92d3c53bbfc2e95",
+          "3a8ebbf76651add591abbb04905930b718e54157d5314ebe5fcbc6443cca4187"
+        ],
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1原图及360可读ET5T发布说明、全双工与整车智能体、三层三问及IT之家归因；三个错位条带独立，红批注区分本文框架。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "与04原P1及解析比照，冷灰细网格、蓝墨重字、少量青高亮、红细批注，授权Noto字体，非复制原图。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1错位三带，P2双轨，P3两组缩写错位分隔，P4横向状态节点，P5竖三问，主体与标题层级明确。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P2区间图箭头方向须修订，其余图注正常。"
+          },
+          "diagram": {
+            "grade": 3,
+            "evidence": "P2上方输入箭头向右、下方输出箭头向左，与同一时间区间横坐标歧义，须同向并注明时间方向。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "五张360实看，三层问题、输入输出、可重叠、时间方向、NIM NIH完整名称、发布预订交付、三问和限制均可读；原尺寸无出界。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "P1–P5正文逐段与图卡文字核对，术语NOMI Intelligence 4.0、NIM、NIH完整，P2两轴、P4发布预订交付、P5三问语义一致。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "IT之家12月19日20:55:14现场报道核实NOMI 4.0、NIM、NIH与全双工、正式发布并预订；更早20:34:47同场报道已含相同技术事实，时效取其较早时间。正文有登记原文完整链接。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原文表述归属于蔚来，经媒体报道；NIM/NIH的一般理解明确概念，不推断具体调用或实现；全双工定义非产品实测。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1 P3 P4页脚IT之家现场报道，P1正文蔚来称，P3蔚来称，正文第二段明确来源。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P4发布与预订已报道，交付能力待核，正文交付层区分三阶段，不许诺日期或实际功能。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不讨论辅助驾驶性能、安全、价格及权益，不给效率、延迟、体验指标；架构实现、调用范围、确认条件和交付清单待核。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P2概念区间箭头反向导致时间方向可能误解，不涉及具象物体；需修正。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "五页页脚均原创关系图/AI辅助，P1 P3 P4来源日期，P2 P5概念解读非实测。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无获准精确车图，主动改用无可辨识具象轮廓的抽象关系，非实拍或结构图；不复制冻结W221及任何来源素材。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1提问、P2交互、P3架构、P4交付、P5三问，页序01–05。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "正文场景问题开头，三层依次解释，以三个可核对问题收束；图卡使用关系图帮助浏览。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题实算20 UTF-16码元，符合≤20。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文含完整来源、话题和AI参与说明实算775 UTF-16码元，符合≤1000。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "独立AI参与说明交代资料、文案与关系图排版，正文说明不展示真实车辆、车内界面或操作效果，五图AI辅助。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1 1080与360：车型名称、两概念、三层提问、解读框架批注及媒体归因均可读。"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "原图及360中输入箭头向右、输出箭头向左，重叠区容易误解时间方向。",
+            "position": "P2中央双轨区间",
+            "expected": "同一横向时间方向，两段可以重叠",
+            "edit": "两箭头均朝右，增加时间方向标签",
+            "preserve": "输入输出标签、重叠范围、非实际时长与正文",
+            "recheck": "重新实渲原图和360核对同向箭头及红括号"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3 1080与360：NIM、NIH及各自中文全称清楚；纵分隔、红框说明概念并列非官方架构。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4 1080与360：已报道、已开启、能力待核三状态齐全，实虚线和空心点区分未来，非日期刻度与正文限制可读。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5 1080与360：三问编号和各行条件完整，青底强调句、建议及来源性质可读。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "5cf7d5c150a7d6bd75d3e5801726f32631fd84cf25226e6d9d4047c3bc3a904d",
+            "presence": "none",
+            "evidence": "P1原图整体只有文字、矩形编号和错位三条概念带；车辆名只是文字，未绘车身、车轮、人体、舱内或设备。",
+            "objects": [],
+            "no_object_reason": "本页仅用三层概念条带交代文章问题，无具象造型需求。"
+          },
+          {
+            "page": 2,
+            "sha256": "e0f03feea6b08d4a3a2e328b4bcf0438016c4d649ccf424299def6a38539db2f",
+            "presence": "none",
+            "evidence": "原图只有输入输出两个矩形时间段、两条反向箭头和红括号；虽时间方向歧义，但不存在可辨具象主体。",
+            "objects": [],
+            "no_object_reason": "本页仅表达抽象时间区间的重叠，不呈现任何真实接口或物体。"
+          },
+          {
+            "page": 3,
+            "sha256": "7d656dbf71796c307bf89693d1d20981b41d2df598bfa4f833c59177c805c4be",
+            "presence": "none",
+            "evidence": "P3原图只见NIM和NIH的两块文字区域、点阵和细竖分隔线；没有实际芯片、机械零部件、座舱或人物。",
+            "objects": [],
+            "no_object_reason": "本页纯术语并列，避免误造NIM和NIH真实结构及设备。"
+          },
+          {
+            "page": 4,
+            "sha256": "7be609f36a0d63e07b11ac399fdaa38f83687eab3825d7dab92d3c53bbfc2e95",
+            "presence": "none",
+            "evidence": "P4原图三个圆形状态节点、实线虚线箭头和不等号构成状态关系；圆点仅图表符号，不是车轮、器件或实物。",
+            "objects": [],
+            "no_object_reason": "本页用抽象状态节点解释交付条件，不表现车辆或实际生产交付场景。"
+          },
+          {
+            "page": 5,
+            "sha256": "3a8ebbf76651add591abbb04905930b718e54157d5314ebe5fcbc6443cca4187",
+            "presence": "none",
+            "evidence": "P5原图左三枚方块数字沿直线排列，主体是三条问句、青色强调带和正文；没有模拟设备、人物或现场。",
+            "objects": [],
+            "no_object_reason": "本页为建议核对清单，所有形状只承担编号及视觉分组功能。"
+          }
+        ]
+      },
+      {
+        "snapshot": "e8e716e757db0c5b3b577788acf06d7c552c17adca402c7597ef5f730ce61d28",
+        "image_sha256": [
+          "5cf7d5c150a7d6bd75d3e5801726f32631fd84cf25226e6d9d4047c3bc3a904d",
+          "a86dc32993483cb91e4fb4123c97f6087ebe26700fac94dd6eeb74f7e17a80b0",
+          "7d656dbf71796c307bf89693d1d20981b41d2df598bfa4f833c59177c805c4be",
+          "7be609f36a0d63e07b11ac399fdaa38f83687eab3825d7dab92d3c53bbfc2e95",
+          "3a8ebbf76651add591abbb04905930b718e54157d5314ebe5fcbc6443cca4187"
+        ],
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1原图及360可读ET5T发布说明、全双工与整车智能体、三层三问及IT之家归因；三个错位条带独立，红批注区分本文框架。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "与04原P1及解析比照，冷灰细网格、蓝墨重字、少量青高亮、红细批注，授权Noto字体，非复制原图。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1错位三带，P2双轨，P3两组缩写错位分隔，P4横向状态节点，P5竖三问，主体与标题层级明确。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "红批注与网格清晰，P3左青块最后一行距边较近但完全容纳，整体几何规整，原参考拼贴和手写笔触较丰富；不影响读图。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2两条方向向右的时间段、红边重叠区准确对应共同时间轴，明确非实际时长；P3为术语并列非实际架构，P4实心发布预订与空心交付待核清晰，无虚构刻度。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "五张360实看，三层问题、输入输出、可重叠、时间方向、NIM NIH完整名称、发布预订交付、三问和限制均可读；原尺寸无出界。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "P1–P5正文逐段与图卡文字核对，术语NOMI Intelligence 4.0、NIM、NIH完整，P2两轴、P4发布预订交付、P5三问语义一致。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "IT之家12月19日20:55:14现场报道核实NOMI 4.0、NIM、NIH与全双工、正式发布并预订；更早20:34:47同场报道已含相同技术事实，时效取其较早时间。正文有登记原文完整链接。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原文表述归属于蔚来，经媒体报道；NIM/NIH的一般理解明确概念，不推断具体调用或实现；全双工定义非产品实测。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1 P3 P4页脚IT之家现场报道，P1正文蔚来称，P3蔚来称，正文第二段明确来源。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P4发布与预订已报道，交付能力待核，正文交付层区分三阶段，不许诺日期或实际功能。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不讨论辅助驾驶性能、安全、价格及权益，不给效率、延迟、体验指标；架构实现、调用范围、确认条件和交付清单待核。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "五页纯抽象几何关系图，P2区间非实际时长，两箭头沿时间向右；P3非官方架构，P4状态非日期刻度；无真实车辆、设备外观或界面。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "五页页脚均原创关系图/AI辅助，P1 P3 P4来源日期，P2 P5概念解读非实测。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无获准精确车图，主动改用无可辨识具象轮廓的抽象关系，非实拍或结构图；不复制冻结W221及任何来源素材。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1提问、P2交互、P3架构、P4交付、P5三问，页序01–05。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "正文场景问题开头，三层依次解释，以三个可核对问题收束；图卡使用关系图帮助浏览。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题实算20 UTF-16码元，符合≤20。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文含完整来源、话题和AI参与说明实算775 UTF-16码元，符合≤1000。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "独立AI参与说明交代资料、文案与关系图排版，正文说明不展示真实车辆、车内界面或操作效果，五图AI辅助。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1 1080与360：车型名称、两概念、三层提问、解读框架批注及媒体归因均可读。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2 1080与360：输入和输出两箭头同向右，明确时间方向，重叠区红线与括号边界清晰，非实际时长及实测限制可读。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3 1080与360：NIM、NIH及各自中文全称清楚；纵分隔、红框说明概念并列非官方架构。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4 1080与360：已报道、已开启、能力待核三状态齐全，实虚线和空心点区分未来，非日期刻度与正文限制可读。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5 1080与360：三问编号和各行条件完整，青底强调句、建议及来源性质可读。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "5cf7d5c150a7d6bd75d3e5801726f32631fd84cf25226e6d9d4047c3bc3a904d",
+            "presence": "none",
+            "evidence": "P1原图整体只有文字、矩形编号和错位三条概念带；车辆名只是文字，未绘车身、车轮、人体、舱内或设备。",
+            "objects": [],
+            "no_object_reason": "本页仅用三层概念条带交代文章问题，无具象造型需求。"
+          },
+          {
+            "page": 2,
+            "sha256": "a86dc32993483cb91e4fb4123c97f6087ebe26700fac94dd6eeb74f7e17a80b0",
+            "presence": "none",
+            "evidence": "P2原图中是两条纯矩形区间、线箭头、红括号和重叠淡色区；没有实体屏幕、硬件设备或车身轮廓。",
+            "objects": [],
+            "no_object_reason": "本页仅表达抽象时间区间的重叠，不呈现任何真实接口或物体。"
+          },
+          {
+            "page": 3,
+            "sha256": "7d656dbf71796c307bf89693d1d20981b41d2df598bfa4f833c59177c805c4be",
+            "presence": "none",
+            "evidence": "P3原图只见NIM和NIH的两块文字区域、点阵和细竖分隔线；没有实际芯片、机械零部件、座舱或人物。",
+            "objects": [],
+            "no_object_reason": "本页纯术语并列，避免误造NIM和NIH真实结构及设备。"
+          },
+          {
+            "page": 4,
+            "sha256": "7be609f36a0d63e07b11ac399fdaa38f83687eab3825d7dab92d3c53bbfc2e95",
+            "presence": "none",
+            "evidence": "P4原图三个圆形状态节点、实线虚线箭头和不等号构成状态关系；圆点仅图表符号，不是车轮、器件或实物。",
+            "objects": [],
+            "no_object_reason": "本页用抽象状态节点解释交付条件，不表现车辆或实际生产交付场景。"
+          },
+          {
+            "page": 5,
+            "sha256": "3a8ebbf76651add591abbb04905930b718e54157d5314ebe5fcbc6443cca4187",
+            "presence": "none",
+            "evidence": "P5原图左三枚方块数字沿直线排列，主体是三条问句、青色强调带和正文；没有模拟设备、人物或现场。",
+            "objects": [],
+            "no_object_reason": "本页为建议核对清单，所有形状只承担编号及视觉分组功能。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 90.4,
+      "copy": 92,
+      "blocking": 1
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "e8e716e757db0c5b3b577788acf06d7c552c17adca402c7597ef5f730ce61d28",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "5cf7d5c150a7d6bd75d3e5801726f32631fd84cf25226e6d9d4047c3bc3a904d"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "a86dc32993483cb91e4fb4123c97f6087ebe26700fac94dd6eeb74f7e17a80b0"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "7d656dbf71796c307bf89693d1d20981b41d2df598bfa4f833c59177c805c4be"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "7be609f36a0d63e07b11ac399fdaa38f83687eab3825d7dab92d3c53bbfc2e95"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "3a8ebbf76651add591abbb04905930b718e54157d5314ebe5fcbc6443cca4187"
+      }
+    ],
+    "selection_scores": {
+      "01": 71.0,
+      "02": 80.0,
+      "03": 71.0,
+      "04": 97.0,
+      "05": 83.0,
+      "06": 60.0,
+      "07": 66.0,
+      "08": 77.0,
+      "09": 80.0,
+      "10": 61.0,
+      "11": 83.0,
+      "12": 52.0,
+      "13": 93.0
+    },
+    "selected": "04",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W248",
+          "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+        },
+        {
+          "work": "W234",
+          "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+        },
+        {
+          "work": "W221",
+          "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+        },
+        {
+          "work": "W206",
+          "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+        },
+        {
+          "work": "W199",
+          "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+        },
+        {
+          "work": "W193",
+          "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W248",
+          "by_page": [
+            0.409,
+            0.407,
+            0.609,
+            0.302,
+            0.537
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W234",
+          "by_page": [
+            0.285,
+            0.35,
+            0.345,
+            0.034,
+            0.535
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W221",
+          "by_page": [
+            0.375,
+            0.427,
+            0.297,
+            0.298,
+            0.458
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W206",
+          "by_page": [
+            0.381,
+            0.113,
+            0.206,
+            0.105,
+            0.215
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W199",
+          "by_page": [
+            0.314,
+            0.427,
+            0.373,
+            0.247,
+            0.328
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W193",
+          "by_page": [
+            0.488,
+            0.275,
+            0.309,
+            0.316,
+            0.666
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "区分全双工交互、整车智能体架构和交付后实际可用功能。",
+    "structure": "compare",
+    "anchor": "交互能力、车辆功能调用能力与实际交付能力需要分开看",
+    "trials": {
+      "04": {
+        "cover": "上部蓝墨两行大题，下面连续三条错位概念带，各有层名与对应读者问题，底部事实归因。",
+        "key_card": "P2在大面积留白用两段互相交叠平行输入输出矩形条；重叠红括号，下面解释同时发生非测量。",
+        "reader_check": "读者在360先读题，依次理解三层；重叠由空间体现，不靠颜色单独表达。"
+      },
+      "13": {
+        "cover": "黑底巨大白字全双工/智能体，两词错位与第三行交付说明；底部黄条归因。",
+        "key_card": "P2巨字同时收发，两条纯大字示意交叠，注释无数据。",
+        "reader_check": "黑黄大字醒目，但三层与图解的阅读节奏易接近旧W206，蓝图红批注更可读交叠边界。"
+      }
+    },
+    "decision": "04的区间重叠、术语分栏与阶段线给读者具体读图线索；13大字突出概念但与近期大字题接近。两者均不画车，本稿选04。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W248",
+        "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+      },
+      {
+        "work": "W234",
+        "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+      },
+      {
+        "work": "W221",
+        "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+      },
+      {
+        "work": "W206",
+        "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+      },
+      {
+        "work": "W199",
+        "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+      },
+      {
+        "work": "W193",
+        "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+      }
+    ],
+    "concept": "全套几何技术编辑：三层错位条、区间重叠、NIM/NIH大字并列、预订交付阶段线、三问清单；完全无具象物件。",
+    "contrasts": {
+      "W248": "旧奶油蓝手账三件设备与办公场景；本篇冷灰工程抽象区间、阶段线、纯文字，无实物。",
+      "W234": "旧橙靛厚门通行证和内页权限卡；本篇三层错位条、两抽象时间轨，无门、票、产品图。",
+      "W221": "近期对照含冻结旧车辆图，旧图仅作去重审计不复用；本稿全套几何语义图无车形、剖面、实物或透视。",
+      "W206": "旧黑黄大不等式和票单；本稿冷灰底并行带交叠、NIM NIH术语列和状态线，不用大数学符号作首图。",
+      "W199": "旧纸墨波形、连续帧、AI实时开口；本稿不画声波或连续帧，强调交互重叠、架构术语、交付阶段。",
+      "W193": "旧浅灰蓝图显存节点和算表；本稿封面三条错位概念带，P2平行时间区间，P3大缩写错落，P4阶段线，不画节点服务器、GPU或数据表。"
+    }
+  }
+}

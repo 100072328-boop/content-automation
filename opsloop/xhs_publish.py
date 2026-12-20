@@ -13,7 +13,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from . import xhs_mcp as mcp, xhs_policy as policy, xhs_schedule as schedule
+from . import graphic_handoff, xhs_mcp as mcp, xhs_policy as policy, xhs_schedule as schedule
 from .xhs_policy import Block, RUNTIME
 from .project_control import LIVE_ROOT, PROJECT, PUBLISH_RUNTIME, ROOT, ProjectGate, file_lock, write_json
 from .publish_archive import (
@@ -47,6 +47,18 @@ def file_hash(path):
         for block in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def retired_job(root, job_id):
+    if not ID.fullmatch(job_id):
+        return False
+    work = job_id.removeprefix("xhs-")
+    return bool(policy.WORK.fullmatch(work) and graphic_handoff.retired(root, None, work))
+
+
+def ensure_publishable(root, job_id):
+    if retired_job(root, job_id):
+        raise Block("CONTENT_RETIRED")
 
 
 def local_job(root, job_id):
@@ -157,6 +169,7 @@ def new_intent(root, destination, work, account=None, at=None, *, immediate=Fals
 
 def register_intent(root, destination, work, account, at, immediate, generation, current, auto_selection=None):
     """Register a validated work while the caller holds the project and publisher locks."""
+    ensure_publishable(destination, schedule.job_id(work))
     intent = schedule.get_intent(destination, work)
     if intent and intent["reset"] != generation:
         raise Block("PRE_RESET_TASK")
@@ -221,6 +234,7 @@ def decision_path(root, grant):
 
 def prepare(root, intent, current):
     """Refresh an explicitly requested job. Called only with the publisher lock held."""
+    ensure_publishable(root, intent["job_id"])
     previous = dict(intent)
     intent["policy_ref"] = None
     try:
@@ -270,6 +284,7 @@ def active_attempt(root, job_id, token):
 def record_progress(root, job_id, step, token):
     if step not in PROGRESS_STEPS:
         raise Block("PROGRESS_STEP_INVALID")
+    ensure_publishable(root, job_id)
     path = attempt_path(root, job_id)
     with file_lock(path.with_suffix(".phase.lock"), fcntl.LOCK_EX):
         attempt = active_attempt(root, job_id, token)
@@ -281,6 +296,7 @@ def record_progress(root, job_id, step, token):
 
 def checkpoint_actions(root, job_id, actions, token):
     """Record execution phases immediately before a connector call."""
+    ensure_publishable(root, job_id)
     path = attempt_path(root, job_id)
     with file_lock(path.with_suffix(".phase.lock"), fcntl.LOCK_EX):
         attempt = active_attempt(root, job_id, token)
@@ -332,6 +348,7 @@ def submit(root, job_id, run_browser=browser, *, resume_draft=False):
 
 
 def _submit(root, job_id, run_browser, *, resume_draft=False):
+    ensure_publishable(root, job_id)
     previous = attempt_for(root, job_id)
     resume = None
     if resume_draft:
@@ -693,6 +710,8 @@ def dispatch(root):
             for intent in managed:
                 job_id = intent["job_id"]
                 try:
+                    if retired_job(root, job_id):
+                        continue
                     if intent["reset"] != gate.state()["lastResetAt"]:
                         continue
                     attempt = attempt_for(root, job_id)

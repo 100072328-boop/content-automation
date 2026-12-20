@@ -77,6 +77,21 @@ def validate_receipt(receipt):
     return package_identity(receipt["package_manifest"], receipt["package_sha256"])
 
 
+def package_name(name):
+    """Return a safe package-relative name; only 素材/ may use one subdirectory."""
+    if (not isinstance(name, str) or not name or name in {".", ".."}
+            or "\\" in name or "\x00" in name or name.startswith("/")
+            or Path(name).is_absolute()):
+        raise ValueError("成品文件清单无效")
+    parts = name.split("/")
+    if len(parts) == 2 and parts[0] == "素材":
+        if not parts[1] or parts[1] in {".", ".."}:
+            raise ValueError("成品文件清单无效")
+    elif len(parts) != 1 or parts[0] in {"", ".", ".."}:
+        raise ValueError("成品文件清单无效")
+    return name
+
+
 def manifest_files(data):
     variant = data["content_variant"]
     if variant["project_id"] != PROJECT:
@@ -84,12 +99,15 @@ def manifest_files(data):
     title = variant["title"]
     if not isinstance(title, str) or not 0 < len(title.strip()) <= 120:
         raise ValueError("成品清单标题无效")
-    output = {}
+    output, folded = {}, {}
     for item in data["package_manifest"]["files"]:
         name, size, digest = item["path"], item["bytes"], item["sha256"]
-        if (name in {"", ".", ".."} or Path(name).name != name or "\\" in name or name in output
-                or type(size) is not int or size <= 0 or not DIGEST.fullmatch(digest)):
+        package_name(name)
+        key = name.casefold()
+        if (name in output or key in folded or type(size) is not int or size <= 0
+                or not DIGEST.fullmatch(digest)):
             raise ValueError("成品文件清单无效")
+        folded[key] = name
         output[name] = (size, digest)
     if variant["format"] == "video":
         video = variant["video_file"]
@@ -104,9 +122,37 @@ def manifest_files(data):
     return variant, output
 
 
+def actual_package_files(folder, manifest_name="成品清单.json"):
+    """List regular package files and reject links, extra files or case collisions."""
+    folder = Path(folder)
+    result, folded = [], {}
+    if folder.resolve(strict=True) != folder or not folder.is_dir():
+        raise ValueError("成品目录无效")
+    for path in sorted(folder.rglob("*")):
+        rel = path.relative_to(folder).as_posix()
+        if path.is_symlink():
+            raise ValueError("成品目录不得包含符号链接")
+        if path.is_dir():
+            if rel != "素材":
+                raise ValueError("成品目录包含清单外目录")
+            continue
+        if not path.is_file():
+            raise ValueError("成品目录包含无效文件")
+        if rel == manifest_name:
+            continue
+        package_name(rel)
+        key = rel.casefold()
+        if key in folded:
+            raise ValueError("成品文件存在大小写冲突")
+        folded[key] = rel
+        result.append(rel)
+    return set(result)
+
+
 def copy_verified(source, target, expected):
     digest = sha256()
     size = 0
+    target.parent.mkdir(parents=True, exist_ok=True)
     with source.open("rb") as incoming, target.open("xb") as outgoing:
         for block in iter(lambda: incoming.read(1024 * 1024), b""):
             size += len(block)
@@ -131,7 +177,15 @@ def read_archive(root, identity):
             or validate_receipt(entry["receipt"]) != identity):
         raise ValueError("归档记录与成品清单不符")
     variant, files = manifest_files(manifest)
+    actual = actual_package_files(base / "成品", Path(entry["manifestFile"]).name)
+    if actual != set(files):
+        raise ValueError("归档成品文件集与清单不符")
+    folded = {}
     for name, (size, _) in files.items():
+        key = name.casefold()
+        if key in folded:
+            raise ValueError("归档成品文件存在大小写冲突")
+        folded[key] = name
         if confined(base, base / "成品" / name).stat().st_size != size:
             raise ValueError("归档文件大小不符")
     return entry, variant, files
@@ -162,6 +216,8 @@ def archive_receipt(root, receipt_path):
         _, files = manifest_files(manifest)
         if source.name in files:
             raise ValueError("成品清单与资产重名")
+        if actual_package_files(source.parent, source.name) != set(files):
+            raise ValueError("交付目录包含清单外文件或缺失文件")
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.parent.resolve() != target.parent:
             raise ValueError("归档目录不能使用链接")
@@ -172,6 +228,8 @@ def archive_receipt(root, receipt_path):
             copy_verified(source, assets / source.name, (source.stat().st_size, digest))
             for name, expected in files.items():
                 copy_verified(confined(source.parent, source.parent / name), assets / name, expected)
+            if actual_package_files(assets, source.name) != set(files):
+                raise ValueError("归档暂存文件集与清单不符")
             entry = {
                 "id": identity, "packageManifest": receipt["package_manifest"], "packageSha256": digest,
                 "manifestFile": source.name, "receipt": receipt, "receiptFile": str(reference),

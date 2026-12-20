@@ -9,7 +9,7 @@ import re
 import sqlite3
 import sys
 
-from . import concrete_structure, content_expiry, graphic_handoff, planning_handoff, publish_archive, xhs_payload
+from . import concrete_structure, content_expiry, external_materials, graphic_handoff, planning_handoff, publish_archive, xhs_payload
 from .production_receipt import asset_bytes, graphic_works, package_for
 from .project_control import PROJECT, ProjectGate
 
@@ -62,6 +62,8 @@ def review_source(root, work, package):
     if digest != package["sha256"]:
         raise ValueError("送检清单已变化")
     variant, entries = publish_archive.manifest_files(manifest)
+    if publish_archive.actual_package_files(path.parent, path.name) != set(entries):
+        raise ValueError("成品目录包含清单外文件或缺失文件")
     for name, (size, expected) in entries.items():
         asset = publish_archive.confined(path.parent, path.parent / name)
         if asset.stat().st_size != size:
@@ -77,6 +79,7 @@ def review_source(root, work, package):
                 remaining -= len(block)
             if remaining or handle.read(1) or digest.hexdigest() != expected:
                 raise ValueError(f"送检文件哈希不符：{name}")
+    materials = external_materials.verify_manifest(manifest, path.parent, entries)
     production_check = manifest.get("production_check", {})
     if not isinstance(production_check, dict):
         raise ValueError("送检清单生产检查无效")
@@ -86,6 +89,8 @@ def review_source(root, work, package):
     result = {"title": variant["title"], "format": variant["format"], "source_work": work,
               "manifest": package["manifest"], "package_sha256": package["sha256"],
               "structure_review_required": marker == "pass"}
+    if materials:
+        result["material_sources"] = materials
     if variant["format"] == "image_note":
         cards = variant.get("card_order")
         if (not isinstance(cards, list) or not 1 <= len(cards) <= 18

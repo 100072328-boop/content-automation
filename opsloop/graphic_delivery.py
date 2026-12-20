@@ -11,7 +11,7 @@ import shutil
 import sys
 import tempfile
 
-from . import graphic_handoff, planning_handoff as planning, selection, xhs_visual, xhs_payload, xhs_diversity
+from . import external_materials, graphic_handoff, planning_handoff as planning, selection, xhs_visual, xhs_payload, xhs_diversity
 from .graphic_design import choose_style, FONT_BODY, SIZE, write_image
 from .project_control import ProjectGate
 
@@ -73,8 +73,10 @@ def custom_cards(draft, draft_path):
     return paths
 
 
-def write_package(folder, project, flow, work, item, draft, *, card_images=None, history=None):
+def write_package(folder, project, flow, work, item, draft, *, card_images=None, history=None,
+                  draft_path=None, rework=None):
     title, note, cards = content(draft, item)
+    materials = external_materials.normalized(draft, draft_path)
     audit = None
     if "xhs_visual" in draft:
         if item["format"] != "image_note" or card_images is None:
@@ -125,16 +127,22 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
         'figure{margin:24px 0}img{width:100%;height:auto;border-radius:12px}li{overflow-wrap:anywhere}</style>'
         f'<main><h1>{escape(title)}</h1>{paragraphs}<h2>来源</h2><ul>{sources}</ul>{gallery}</main></html>',
         encoding="utf-8")
-    entries = []
     audit_files = ("出图自审.json",) if audit else ()
     if audit:
         (folder / audit_files[0]).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    material_records, material_files = external_materials.stage(folder, materials)
+    forbidden = set((rework or {}).get("previous_card_sha256", []))
+    for name in images:
+        if sha256((folder / name).read_bytes()).hexdigest() in forbidden:
+            raise ValueError("返工图卡不得复用退回版本的任何图片")
+    entries = []
     for name in ("正文.md", "预览.html", *images, *audit_files):
         data = (folder / name).read_bytes()
         entry = {"path": name, "bytes": len(data), "sha256": sha256(data).hexdigest()}
         if name in images:
             entry.update(width=SIZE[0], height=SIZE[1])
         entries.append(entry)
+    entries.extend(material_files)
     manifest = {
         "candidate_result": {"project_id": project, "mode": "internal", "production_status": "local_files_created",
                              "delivery_status": "not_submitted", "service_result_code": None,
@@ -149,7 +157,7 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
         "citation_map": {"note": list(evidence.values()),
                          "cards": {name: card["claim_refs"] for name, card in zip(images, cards)}},
         "license_manifest": {"evidence_use": "原文链接和可归因事实转述",
-                             "images": "本地文字排版与原创版式，未引用外部图片"},
+                             "images": external_materials.license_text(card_images, materials, audit)},
         "production_check": {"files": "pass", "image_decode": "pass", "dimensions": "pass",
                              "publication_review": "pending"},
     }
@@ -158,21 +166,27 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
         manifest["content_variant"]["visual_reference"] = {
             "library": audit["version"], "style": audit["selected"], "use": "内部风格对照"
         }
-        manifest["license_manifest"]["images"] = "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
         manifest["production_check"]["xhs_visual_self_review"] = "pass"
         manifest["production_check"]["concrete_structure_review"] = "pass"
         if "similarity" in audit["rendered"]:
             manifest["production_check"]["xhs_layout_diversity"] = "pass"
     elif card_images is not None:
         manifest["content_variant"]["visual_reference"] = draft["visual_reference"]
-        manifest["license_manifest"]["images"] = "按参考笔记排版的定制图卡，素材使用权须随审阅确认"
+    if material_records:
+        manifest["material_sources"] = material_records
+        manifest["content_variant"]["material_bindings"] = [
+            list(card.get("materials", [])) for card in cards
+        ]
+    if rework:
+        manifest["production_check"]["formal_rework"] = {
+            "round": rework["round"], "from_manifest_sha256": rework["previous_manifest_sha256"]}
     if item.get("editorial_priority") == graphic_handoff.selection.launch_priority.MAJOR:
         manifest["package_manifest"]["inputs"].update(
             editorial_priority=item["editorial_priority"], major_launch=item["major_launch"])
     (folder / "成品清单.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def deliver(root, home, flow, work, draft, *, card_images=None):
+def deliver(root, home, flow, work, draft, *, card_images=None, draft_path=None):
     gate = ProjectGate(root)
 
     def verify():
@@ -194,28 +208,29 @@ def deliver(root, home, flow, work, draft, *, card_images=None):
                     or inputs["angle_ref"] != item["angle_ref"]):
                 raise ValueError("同名交付目录与本工单不符")
         else:
+            rework = item.get("rework")
             if item["format"] == "image_note" and "xhs_visual" not in draft:
                 raise ValueError("新的小红书图文须按现行视觉选型方案完成选型与实图自审")
             history = None
             if item["format"] == "image_note":
                 protocol = draft["xhs_visual"]
-                if item["assignment_created_at"] >= xhs_visual.MATCH_REQUIRED_FROM_MS:
+                if rework or item["assignment_created_at"] >= xhs_visual.MATCH_REQUIRED_FROM_MS:
                     xhs_visual.match_context(protocol, draft)
-                # Already-delivered topics can finish a narrow C05 repair using their
-                # historical contract. Only fresh topics must use the new contract.
-                first_delivery = not any((root / "交付").glob(f"W*-{flow}/成品清单.json"))
-                if (first_delivery and item["assignment_created_at"] >= xhs_visual.DIVERSITY_REQUIRED_FROM_MS
+                # Fresh topics and every formal rework use the complete current contract.
+                strict_contract = rework or not any((root / "交付").glob(f"W*-{flow}/成品清单.json"))
+                if (strict_contract and item["assignment_created_at"] >= xhs_visual.DIVERSITY_REQUIRED_FROM_MS
                         and not xhs_visual.diversity_enabled(protocol)):
-                    raise ValueError("新选题须用 content-first-v2 和近期实图构图对照")
-                if (first_delivery and item["assignment_created_at"] >= xhs_visual.DIVERSITY_REQUIRED_FROM_MS
+                    raise ValueError("新选题和返工稿须用 content-first-v2 和近期实图构图对照")
+                if (strict_contract and item["assignment_created_at"] >= xhs_visual.DIVERSITY_REQUIRED_FROM_MS
                         and protocol.get("version") != xhs_visual.OPEN_VERSION):
-                    raise ValueError("新选题须用 xhs-open-v3 开放风格库，含 W111 与早期科技薯案例")
+                    raise ValueError("新选题和返工稿须用 xhs-open-v3 开放风格库，含 W111 与早期科技薯案例")
                 if xhs_visual.diversity_enabled(protocol):
                     history = xhs_diversity.recent(root, planning.PROJECT, flow)
                     xhs_visual.validate_composition(draft, history)
             staged = Path(tempfile.mkdtemp(prefix=".图文-", dir=target.parent))
             try:
-                write_package(staged, planning.PROJECT, flow, work, item, draft, card_images=card_images, history=history)
+                write_package(staged, planning.PROJECT, flow, work, item, draft, card_images=card_images,
+                              history=history, draft_path=draft_path, rework=rework)
                 verify()
                 staged.rename(target)
             finally:
@@ -235,7 +250,7 @@ def main(argv=None):
     try:
         draft = json.loads(args.draft.read_text(encoding="utf-8"))
         receipt = deliver(planning.ROOT, planning.HARNESS_HOME, args.flow, args.work, draft,
-                          card_images=custom_cards(draft, args.draft))
+                          card_images=custom_cards(draft, args.draft), draft_path=args.draft)
         print("图文回执 " + selection.encode(receipt))
     except (OSError, KeyError, TypeError, ValueError, ImportError) as error:
         print(selection.encode({"status": "blocked", "reason": str(error)}), file=sys.stderr)

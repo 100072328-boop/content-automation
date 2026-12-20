@@ -158,6 +158,14 @@
       "due_sla_percent": 90,
       "due_sla_seconds": 3600,
       "duration_hours": 72,
+      "first_run_priority_sources": [
+        "industry-news-anthropic",
+        "industry-news-ami",
+        "industry-youtube-replit",
+        "industry-youtube-nopriors",
+        "industry-marc-rss",
+        "industry-scrollprize-rss"
+      ],
       "hotspot_requests": 6,
       "min_fresh_growth_percent": 10,
       "min_publishers_per_day": 1,
