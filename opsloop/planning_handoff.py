@@ -17,7 +17,7 @@ PROJECT = selection.PROJECT
 HARNESS_HOME = Path.home() / ".dsh/bot"
 BEIJING = timezone(timedelta(hours=8))
 MAX_ATTEMPTS = 2
-BATCH_SIZE = cadence.PLANNING_DAILY
+BATCH_SIZE = 5
 FINISHED_STATUSES = {"done", "failed", "stopped"}
 ROLE_NAMES = {
     "跨行业内容总控bot": "control",
@@ -208,7 +208,7 @@ def daily_allocation(root, cards, prior, now, reset_at):
     major_started = any(flow in known and not selection.launch_priority.rank(known[flow]) for flow in occupied)
     return occupied, major_started, {"started_today": len(occupied), "attempted_today": len(attempted),
                                     "released_today": len(released), "released_flows": sorted(released),
-                                    "daily_limit": BATCH_SIZE}
+                                    "daily_limit": cadence.PLANNING_DAILY}
 
 
 def ready_cards(cards, prior):
@@ -248,7 +248,7 @@ def run(root, home, now, requested=None, *, batch=False):
         if active:
             ready = [(card, attempt) for card, attempt in ready if not selection.launch_priority.rank(card)]
         allotment = cadence.allot((card for card, _ in ready), started, major_started,
-                                   max(0, BATCH_SIZE - len(active)), BATCH_SIZE)
+                                   max(0, BATCH_SIZE - len(active)), cadence.PLANNING_DAILY)
         attempts = {card["flow"]: attempt for card, attempt in ready}
         if not allotment:
             return {"status": "handoff_in_progress" if active else "no_eligible_topic",

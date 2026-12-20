@@ -5,7 +5,7 @@ from . import launch_priority
 
 ZONE = timezone(timedelta(hours=8))
 MIN_SCORE = 70
-PLANNING_DAILY = 4
+PLANNING_DAILY = 40
 GRAPHIC_DAILY = 3
 QUALITY_CONCURRENT = 2
 

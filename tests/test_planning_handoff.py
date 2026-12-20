@@ -90,7 +90,13 @@ class PlanningQuotaTest(unittest.TestCase):
         with patch.object(planning, 'live_pool', return_value=(1, [{'angles': [card]} for card in active])):
             return planning.run(self.root, self.home, NOW, batch=True)
 
+    def occupy_ordinary_slots(self, count):
+        for i in range(count):
+            card = self.card(f"已完成普通题{i}", 25)
+            self.accepted(card, delivered=-2)
+
     def test_three_expired_attempts_release_and_allow_three_new_topics(self):
+        self.occupy_ordinary_slots(36)
         stale = [self.card('失败', 25), self.card('超时', 26), self.card('迟到简报', 27)]
         for card in stale:
             self.assign(card)
@@ -100,17 +106,18 @@ class PlanningQuotaTest(unittest.TestCase):
         self.save_pool()
         result = self.run_bridge(active)
         self.assertEqual(result['status'], 'ready')
-        self.assertEqual(result['attempted_today'], 3)
-        self.assertEqual(result['started_today'], 0)
+        self.assertEqual(result['attempted_today'], 39)
+        self.assertEqual(result['started_today'], 36)
         self.assertEqual(set(result['released_flows']), {self.flow(c) for c in stale})
         self.assertEqual(len(result['items']), 3)  # Reserve one place for a verified launch.
         self.assertTrue(all(item['attempt'] == 1 for item in result['items']))
         self.assign(active[0], work='running', call='open', delivered=None)
         second = self.run_bridge(active)
-        self.assertEqual(second['started_today'], 1)
+        self.assertEqual(second['started_today'], 37)
         self.assertEqual(second['status'], 'handoff_in_progress')
 
     def test_timely_receipt_and_unfinished_work_keep_slots(self):
+        self.occupy_ordinary_slots(36)
         timely = self.card('按时完成', 26)
         active_old = self.card('尚未结束', 27)
         rejected = self.card('已退回', 25)
@@ -125,10 +132,31 @@ class PlanningQuotaTest(unittest.TestCase):
         active = [self.card('新首发', 5, 'major_launch'), self.card('普通新题', 5)]
         self.save_pool()
         result = self.run_bridge(active)
-        self.assertEqual(result['attempted_today'], 4)
-        self.assertEqual(result['started_today'], 3)
+        self.assertEqual(result['attempted_today'], 40)
+        self.assertEqual(result['started_today'], 39)
         self.assertEqual(result['released_flows'], [self.flow(rejected)])
         self.assertEqual([x['topic']['flow'] for x in result['items']], [self.flow(active[0])])
+
+    def test_daily_limit_is_forty_and_each_batch_is_at_most_five(self):
+        active = [self.card(f"新题{i}", 5) for i in range(8)]
+        launch = self.card("重要首发", 5, "major_launch")
+        self.occupy_ordinary_slots(34)
+        self.save_pool()
+        result = self.run_bridge(active)
+        self.assertEqual(result["daily_limit"], 40)
+        self.assertEqual(result["batch_size"], 5)
+        self.assertEqual(len(result["items"]), 5)
+        for item in result["items"]:
+            card = next(card for card in active if self.flow(card) == item["topic"]["flow"])
+            self.accepted(card, delivered=-1)
+        self.assertEqual(self.run_bridge(active)["status"], "no_eligible_topic")
+        result = self.run_bridge(active + [launch])
+        self.assertEqual(result["started_today"], 39)
+        self.assertEqual([item["topic"]["flow"] for item in result["items"]], [self.flow(launch)])
+        self.accepted(launch, delivered=-1)
+        result = self.run_bridge(active + [launch])
+        self.assertEqual(result["started_today"], 40)
+        self.assertEqual(result["status"], "no_eligible_topic")
 
     def test_unexpired_stop_can_retry_without_freeing_or_double_counting(self):
         stopped = self.card('仍有效', 10)
