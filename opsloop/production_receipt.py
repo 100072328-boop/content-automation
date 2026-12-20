@@ -101,6 +101,8 @@ def verify_receipt(root, *, work_ref, flow, project, result_summary, media="arti
         if not isinstance(manifest, str) or not manifest.strip():
             raise ValueError("成品清单路径为空")
         package = _read_verified_package(root, manifest, project, work_ref, flow, media=media)
+    except PermissionError as error:
+        return {"verified": False, "reason": "artifact_access_unavailable", "unknown": True, "detail": str(error)[:300]}
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as error:
         return {"verified": False, "reason": "artifact_invalid", "detail": str(error)[:300]}
     summary = {"verified": True, "kind": "video" if media == "video" else "article",

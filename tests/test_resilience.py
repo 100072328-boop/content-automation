@@ -529,6 +529,79 @@ class ResilienceTest(unittest.TestCase):
         self.assertEqual(self.engine.dispatch(later, at + HOUR)["status"], "idle")
         self.assertEqual(later.calls, [])
 
+    def test_inaccessible_artifact_never_creates_invalid_result_or_reopens_alert(self):
+        from unittest.mock import patch
+        manifest, _ = self.make_package("W198")
+        receipt = "图文回执 " + json.dumps({"manifest": manifest.relative_to(self.root).as_posix()}, ensure_ascii=False)
+        self.add_work("readable-artifact", "W198", bot_id="article", status="done",
+                      title=f"[{FLOW} 图文制作]", result_summary=receipt)
+        at = self.now + STALE
+        self.prepare(at)
+        with patch.object(production_receipt, "_read_verified_package", side_effect=PermissionError("desktop denied")):
+            invalid = self.engine.detect(at + MINUTE)
+            self.assertFalse(any(alert["work_ref"] == "W198" for alert in invalid["alerts"]))
+            self.assertFalse(any(alert["work_ref"] == "W198" for alert in invalid["recoverable"]))
+            with self.engine.connect() as db:
+                self.assertEqual(db.execute("SELECT business_completed FROM works WHERE work_id='readable-artifact'").fetchone()[0], 1)
+        manifest.unlink()
+        invalid = self.engine.detect(at + 2 * MINUTE)
+        self.assertTrue(any(alert["work_ref"] == "W198" for alert in invalid["recoverable"]))
+        with patch.object(production_receipt, "_read_verified_package", side_effect=PermissionError("desktop denied")):
+            unknown = self.engine.detect(at + 3 * MINUTE)
+            self.assertTrue(any(alert["work_ref"] == "W198" for alert in unknown["alerts"]))
+            self.assertFalse(any(alert["work_ref"] == "W198" for alert in unknown["recoverable"]))
+
+    def test_control_pull_migrates_only_confirmed_legacy_rejection_and_acks(self):
+        self.queued_recovery(ref="W190")
+        at = self.now + STALE
+        error = ('shell-init: Operation not permitted; dsh: session "session-old" runs under '
+                 'agent preset "standard", which the one-shot runner does not compose')
+        self.engine.dispatch(FakeNotifier(RecoveryRejected(error)), at)
+        original = self.engine.recoveries()[0]
+        self.assertEqual(self.engine.dispatch(at=at + MINUTE)["status"], "idle")
+        claimed = self.engine.claim(at + MINUTE)
+        self.assertEqual(claimed["status"], "claimed")
+        self.assertEqual(claimed["count"], 1)
+        self.assertIn("W190", claimed["instructions"])
+        rows = {row["recovery_id"]: row for row in self.engine.recoveries()}
+        self.assertEqual(rows[original["recovery_id"]]["status"], "recovery_rejected")
+        new_id = claimed["recovery_ids"][0]
+        self.assertEqual(rows[new_id]["status"], "delivery_unconfirmed")
+        self.assertEqual(self.engine.claim(at + 2 * MINUTE)["status"], "idle")
+        self.assertEqual(self.engine.acknowledge_claim(claimed["claim_id"], at + 2 * MINUTE)["count"], 1)
+        self.assertEqual(self.engine.acknowledge_claim(claimed["claim_id"], at + 2 * MINUTE)["count"], 0)
+        self.assertEqual({row["recovery_id"]: row for row in self.engine.recoveries()}[new_id]["status"], "sent")
+
+    def test_control_pull_never_reopens_frozen_expired_or_unrelated_rejection(self):
+        self.add_work("frozen", "W191", title=f"[{FLOW} 测试]", error_json="connection reset")
+        self.add_work("expired", "W192", title=f"[{RESET_FLOW} 测试]", error_json="connection reset")
+        self.add_work("unrelated", "W193", error_json="connection reset")
+        at = self.now + STALE
+        self.prepare(at)
+        self.engine.dispatch(FakeNotifier(RecoveryRejected('runs under agent preset "standard", which the one-shot runner does not compose')), at)
+        with self.engine.connect() as db:
+            db.execute("UPDATE recoveries SET last_error='用户拒绝' WHERE work_ref='W193'")
+        (self.root / "config").mkdir()
+        (self.root / "config/graphic-retirements.json").write_text(json.dumps({"discarded_works": ["W191"]}))
+        self.deadlines[RESET_FLOW] = at
+        self.assertEqual(self.engine.claim(at + MINUTE)["status"], "idle")
+        self.assertEqual(len(self.engine.recoveries()), 3)
+        self.assertTrue(all(row["status"] == "recovery_rejected" for row in self.engine.recoveries()))
+
+    def test_background_only_queues_and_unconfirmed_claim_waits(self):
+        self.queued_recovery(ref="W194")
+        at = self.now + STALE
+        self.assertEqual(self.engine.dispatch(at=at)["status"], "queued")
+        self.assertEqual(self.engine.recoveries()[0]["attempts"], 0)
+        first = self.engine.claim(at)
+        self.assertEqual(first["status"], "claimed")
+        self.assertEqual(self.engine.claim(at + 29 * MINUTE)["status"], "idle")
+        reminder = self.engine.claim(at + 30 * MINUTE)
+        self.assertEqual(reminder["status"], "claimed")
+        self.assertIn("进度提醒", reminder["instructions"])
+        self.assertEqual(self.engine.acknowledge_claim(first["claim_id"], at + 30 * MINUTE)["count"], 0)
+        self.assertEqual(self.engine.acknowledge_claim(reminder["claim_id"], at + 30 * MINUTE)["count"], 1)
+
     def test_multiple_recoveries_are_combined_into_one_message(self):
         self.add_work("merge-1", "#W170", error_json="connection reset")
         self.add_work("merge-2", "#W171", error_json="gateway timeout")

@@ -15,9 +15,9 @@ import os
 from pathlib import Path
 import re
 import sqlite3
-import subprocess
 import sys
 import tempfile
+import uuid
 
 from . import production_receipt
 from .project_control import LIVE_ROOT, PROJECT, ProjectGate
@@ -26,7 +26,6 @@ APP_SUPPORT = Path.home() / "Library" / "Application Support"
 LIVE_RUNTIME = APP_SUPPORT / "ContentResilience" / PROJECT
 DEPLOYED_RULES_ROOT = APP_SUPPORT / "ContentResilience" / "runtime" / "project-rules"
 DEFAULT_HOME = Path.home() / ".dsh" / "bot"
-DEFAULT_DSH = Path("/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh")
 STALE_SECONDS = 15 * 60
 RETRY_SECONDS = 10 * 60
 UNCONFIRMED_GRACE_SECONDS = 30 * 60
@@ -522,7 +521,7 @@ class Resilience:
             _add_columns(db, "recoveries", (
                 ("progress_signature", "TEXT"), ("reminders", "INTEGER NOT NULL DEFAULT 0"),
                 ("next_reminder_at", "INTEGER"), ("failure_count", "INTEGER NOT NULL DEFAULT 0"),
-                ("pending_reminder", "INTEGER NOT NULL DEFAULT 0"),
+                ("pending_reminder", "INTEGER NOT NULL DEFAULT 0"), ("claim_id", "TEXT"),
             ))
             for table, column in (("works", "error_json"), ("works", "result_summary"),
                                   ("works", "result_ref"), ("steps", "detail_json"),
@@ -679,6 +678,9 @@ class Resilience:
                     return "different_project"
             except (OSError, RuntimeError):
                 return "different_project"
+        from .graphic_handoff import retired
+        if retired(self.root, work.get("flow"), str(work.get("work_ref") or "").lstrip("#")):
+            return "retired_work"
         control_fault = self._fault("failed", work.get("error_json"), None)
         if control_fault in {"manual_stopped", "turn_aborted", "permission_error", "quota_exceeded"}:
             return control_fault
@@ -953,7 +955,7 @@ class Resilience:
                     self._record_harness_step(db, row["work_id"], "execute", execution, output, updated)
                     if row["status"] == "done":
                         self._record_harness_step(db, row["work_id"], "deliver", "done", output, updated)
-                stored = db.execute("SELECT business_completed,result_ref,result_summary FROM works WHERE work_id=?",
+                stored = db.execute("SELECT business_completed,result_ref,result_summary,verification_json FROM works WHERE work_id=?",
                                     (row["work_id"],)).fetchone()
                 eligible_for_verification = bool(
                     created >= baseline and not reset_old
@@ -972,6 +974,11 @@ class Resilience:
                     verification = self._verify_result(role, row["work_ref"], flow, effective_summary, effective_ref)
                     clean_verification = _redact_value(verification)
                     completed = 1 if verification.get("verified") else 0
+                    if verification.get("unknown") and stored["business_completed"]:
+                        # A background permission error cannot invalidate a previously verified
+                        # receipt. The next foreground claim rechecks it against real files.
+                        completed = 1
+                        clean_verification = json_object(stored["verification_json"])
                     progress = self._business_progress(db, row["work_id"])
                     db.execute("""UPDATE works SET business_completed=?,verification_json=?,
                         progress_signature=?,progress_detail_json=? WHERE work_id=?""",
@@ -1201,6 +1208,12 @@ class Resilience:
                     if scope is not None:
                         continue
                     verification = live["verification"]
+                    if verification.get("unknown"):
+                        # Absence of permission is not evidence of an invalid result or recovery.
+                        # Preserve any existing alert until the next actual foreground inspection.
+                        for old_alert in db.execute("""SELECT * FROM alerts WHERE task_id=? AND kind='completed_without_valid_result' AND status='open'""", (work["work_id"],)):
+                            current.append({**dict(old_alert), "detail": json_object(old_alert["detail_json"])})
+                        continue
                     if verification.get("verified"):
                         db.execute("""UPDATE works SET business_completed=1,verification_json=? WHERE work_id=?""",
                                    (encode(verification), work["work_id"]))
@@ -1319,8 +1332,11 @@ class Resilience:
             if scope is not None:
                 return False
             if item["kind"] == "completed_result_missing":
+                if item.get("flow") and db.execute(f"""SELECT 1 FROM works WHERE flow=? AND stage=? AND work_id!=?
+                    AND status IN ({active}) LIMIT 1""", (item["flow"], item["stage"], item["task_id"], *ACTIVE_WORK_STATUSES)).fetchone():
+                    return False
                 return (live.get("status") == "done" and not work["business_completed"]
-                        and not live["verification"].get("verified"))
+                        and not live["verification"].get("verified") and not live["verification"].get("unknown"))
             if live.get("status") != "failed":
                 return False
             fault = self._fault(live.get("status"), live.get("error_json"), live.get("result_summary"))
@@ -1355,7 +1371,7 @@ class Resilience:
             verification, _info = self._call_verification(call)
             return bool(verification.get("verified"))
         return False
-    def prepare_recovery(self, detection, at=None):
+    def prepare_recovery(self, detection, at=None, *, retry_legacy=False):
         at = now_ms(at)
         project = ProjectGate(self.root).state()
         with self.connect() as db:
@@ -1369,7 +1385,18 @@ class Resilience:
                         if existing["status"] in {"queued", "send_failed"} and existing["failure_count"] >= MAX_RECOVERY_ATTEMPTS:
                             db.execute("UPDATE recoveries SET status='needs_manual',completed_at=? WHERE recovery_id=?",
                                        (at, existing["recovery_id"]))
-                        continue
+                        # Only migrate explicit one-shot preset refusals; they failed before the
+                        # conversation received anything. Leave the old receipt intact.
+                        if not (retry_legacy and existing["status"] == "recovery_rejected"
+                                and re.search(r'runs under agent preset "standard", which the one-shot runner does not compose',
+                                              existing["last_error"] or "")
+                                and existing["attempts"] == 1 and not existing["last_sent_at"]
+                                and not existing["reminders"]):
+                            continue
+                        item["key"] += ":control-pull-v1"
+                        if db.execute("SELECT 1 FROM recoveries WHERE idempotency_key=?", (item["key"],)).fetchone():
+                            continue
+                        item["detail"] = {**item["detail"], "previous_recovery_id": existing["recovery_id"]}
                     busy = db.execute("""SELECT 1 FROM recoveries WHERE task_id=? AND kind=? AND status IN
                         ('queued','sent','send_failed','delivery_unconfirmed') LIMIT 1""", (item["task_id"], item["kind"])).fetchone()
                     if busy:
@@ -1481,7 +1508,8 @@ class Resilience:
             lines.append("这是进度提醒，不要重新派工或重做成品。")
         lines.extend([
             "先运行 python3 -B -m opsloop.project_control status，只有 running 才能处理。",
-            "再核对最近重置时间、原始线索36小时截止时间、人工暂停和用户中止；任何一项不满足就跳过。",
+            "再核对最近重置时间、原始线索36小时截止时间、人工暂停、用户中止、退池、冻结及已有新版工单；任何一项不满足就跳过。",
+            "读取当前《图文具象主体结构质量规则.md》，W221 已冻结，禁止恢复或复用。",
             "先读当前规则包和工单断点记录，从第一个未完成步骤继续：",
             "python3 -B -m opsloop.resilience rules --role control --show",
             "用 python3 -B -m opsloop.resilience work <工单号> 查看断点。",
@@ -1529,9 +1557,11 @@ class Resilience:
             due = initial + reminders
             if not due:
                 return {"status": "idle", "sent": 0, "candidates": 0}
-            session_id = self._control_session()
             if notifier is None:
-                notifier = self._dsh_notifier(session_id)
+                # Background service cannot open the desktop project or adopt a standard
+                # Harness session. The existing scheduled control Bot pulls from this ledger.
+                return {"status": "queued", "sent": 0, "candidates": len(due)}
+            session_id = self._control_session()
             reminder_ids = {row["recovery_id"] for row in reminders}
             prompt = self._prompt(due, session_id, reminder_ids)
             # Commit the conservative state *before* calling out.  If this process
@@ -1603,12 +1633,76 @@ class Resilience:
                            (count, at, next_reminder, 1 if next_reminder is not None else 0,
                             self.rules.fingerprint("control"), row["recovery_id"]))
         return {"status": "sent", "sent": len(due), "candidates": len(due), "notifier_result": result}
-    def _dsh_notifier(self, session_id):
-        return DshNotifier(self.root, self._dsh_path(), session_id)
+    def claim(self, at=None):
+        """Called inside the established control Bot schedule, with actual project access."""
+        at = now_ms(at)
+        # Do not claim on the background mirror: it cannot verify the current project rules.
+        if self.root == LIVE_ROOT.resolve():
+            (self.root / "AGENTS.md").read_text(encoding="utf-8")
+        with (self.runtime / "cycle.lock").open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return {"status": "already_running", "count": 0}
+            self.refresh_rules(at)
+            detection = self.detect(at)
+            self.prepare_recovery(detection, at, retry_legacy=True)
+            project = ProjectGate(self.root).state()
+            if project.get("mode") != "running":
+                return {"status": "paused", "count": 0}
+            with self.connect() as db:
+                self._reconcile_rows(db, at, project)
+                db.execute("INSERT INTO meta(key,value) VALUES('last_claim_at',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (str(at),))
+                candidates = db.execute("""SELECT * FROM recoveries WHERE status='queued'
+                    OR (status='send_failed' AND failure_count<? AND COALESCE(next_attempt_at,0)<=?)
+                    OR (status IN ('sent','delivery_unconfirmed') AND reminders<?
+                        AND pending_reminder=1 AND COALESCE(next_reminder_at,0)<=?)
+                    ORDER BY created_at,recovery_id""", (MAX_RECOVERY_ATTEMPTS, at, MAX_RECOVERY_REMINDERS, at)).fetchall()
+                due, reminders = [], []
+                for row in candidates:
+                    item = dict(row)
+                    item["detail"] = json_object(item["detail_json"])
+                    if not self._revalidate(db, item, project, at):
+                        continue
+                    due.append(item)
+                    if row["status"] in {"sent", "delivery_unconfirmed"}:
+                        reminders.append(row["recovery_id"])
+                    if len(due) >= 20:
+                        break
+                if not due:
+                    return {"status": "idle", "count": 0}
+                if ProjectGate(self.root).state() != project:
+                    return {"status": "project_changed", "count": 0}
+                # Preserve evidence of the actual delivery attempt before writing stdout.
+                # If the agent loses the response, wait for a reminder; do not repeat initial delivery.
+                claim_id = uuid.uuid4().hex
+                for row in due:
+                    reminder = row["recovery_id"] in reminders
+                    db.execute("""UPDATE recoveries SET status='delivery_unconfirmed',claim_id=?,
+                        attempts=attempts+?,reminders=reminders+?,next_attempt_at=NULL,
+                        pending_reminder=1,next_reminder_at=?,last_error=? WHERE recovery_id=?""",
+                               (claim_id, int(not reminder), int(reminder), at + UNCONFIRMED_GRACE_SECONDS * 1000,
+                                "总控领取结果待确认", row["recovery_id"]))
+                return {"status": "claimed", "count": len(due), "claim_id": claim_id,
+                        "recovery_ids": [row["recovery_id"] for row in due],
+                        "instructions": self._prompt(due, self._control_session(), reminders)}
 
-    def _dsh_path(self):
-        override = os.environ.get("OPSLOOP_DSH_PATH")
-        return Path(override) if override else DEFAULT_DSH
+    def acknowledge_claim(self, claim_id, at=None):
+        """Receipt of reading the recovery list, never proof that a work recovered."""
+        at = now_ms(at)
+        if not re.fullmatch(r"[a-f0-9]{32}", claim_id):
+            raise ValueError("无效领取编号")
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            rows = db.execute("SELECT * FROM recoveries WHERE claim_id=? AND status='delivery_unconfirmed'", (claim_id,)).fetchall()
+            if rows:
+                db.execute("INSERT INTO meta(key,value) VALUES('last_ack_at',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (str(at),))
+            for row in rows:
+                next_at = at + REMINDER_INTERVAL_SECONDS * 1000 if row["reminders"] < MAX_RECOVERY_REMINDERS else None
+                db.execute("""UPDATE recoveries SET status='sent',last_sent_at=?,next_reminder_at=?,
+                    pending_reminder=?,failure_count=0,last_error=NULL WHERE recovery_id=? AND claim_id=?""",
+                           (at, next_at, int(next_at is not None), row["recovery_id"], claim_id))
+            return {"status": "acknowledged" if rows else "no_pending_claim", "count": len(rows)}
 
     def cycle(self, at=None, *, dispatch_allowed=False, notifier=None, stale_seconds=STALE_SECONDS):
         at = now_ms(at)
@@ -1653,29 +1747,6 @@ class RecoveryRejected(RuntimeError):
     """The control bot explicitly did not accept the recovery request."""
 
 
-class DshNotifier:
-    def __init__(self, root, executable, session_id, timeout=240):
-        self.root = Path(root)
-        self.executable = Path(executable)
-        self.session_id = session_id
-        self.timeout = timeout
-
-    def send(self, session_id, prompt):
-        if session_id != self.session_id:
-            raise RecoveryRejected("恢复通知只能发回已核对的总控 Bot 会话")
-        try:
-            completed = subprocess.run([str(self.executable), "--profile", "headless", "--session-id", self.session_id,
-                                        "--permission-mode", "workspace-write", "--approval-policy", "never", "-"],
-                                       input=prompt, text=True, capture_output=True, cwd=self.root, timeout=self.timeout)
-        except subprocess.TimeoutExpired as error:
-            raise DeliveryUncertain("等待总控回复超时，无法确认是否已经收到") from error
-        except OSError as error:
-            raise RecoveryRejected(f"无法启动总控恢复通知：{error}") from error
-        if completed.returncode != 0:
-            raise RecoveryRejected((completed.stderr or completed.stdout or "总控 Bot 未接受恢复任务").strip()[:500])
-        return (completed.stdout or "已发送").strip()[:500]
-
-
 def _json_print(value):
     print(json.dumps(value, ensure_ascii=False, indent=2))
 
@@ -1684,8 +1755,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="规则版本、任务断点与异常恢复")
     sub = parser.add_subparsers(dest="action", required=True)
     cycle = sub.add_parser("cycle")
-    cycle.add_argument("--dispatch", action="store_true", help="发现符合条件的异常时唤醒总控 Bot")
+    cycle.add_argument("--dispatch", action="store_true", help="将符合条件的异常排队，等待总控定时领取")
     sub.add_parser("status")
+    sub.add_parser("claim", help="总控 Bot 领取待处置恢复单（从项目本地执行）")
+    ack = sub.add_parser("ack", help="确认已收到领取结果，不代表业务恢复")
+    ack.add_argument("claim_id")
     sub.add_parser("sync-rules")
     rules = sub.add_parser("rules")
     rules.add_argument("--role", default=None, choices=sorted(ROLE_LABELS))
@@ -1712,6 +1786,10 @@ def main(argv=None):
             result = engine.cycle(dispatch_allowed=args.dispatch)
         elif args.action == "status":
             result = engine.status()
+        elif args.action == "claim":
+            result = engine.claim()
+        elif args.action == "ack":
+            result = engine.acknowledge_claim(args.claim_id)
         elif args.action == "sync-rules":
             result = engine.refresh_rules()
         elif args.action == "rules":
