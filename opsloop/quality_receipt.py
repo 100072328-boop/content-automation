@@ -11,7 +11,7 @@ import sys
 
 from . import concrete_structure, content_expiry, external_materials, graphic_handoff, planning_handoff, publish_archive, xhs_payload
 from .production_receipt import asset_bytes, graphic_works, package_for
-from .project_control import PROJECT, ProjectGate
+from .project_control import PROJECT, ProjectGate, write_json
 
 FLOW = r"FLOW-\d{8}-\d{2,}"
 SOURCE_TITLE = re.compile(rf"^\[({FLOW})(?=\s|[｜|\]])")
@@ -26,6 +26,9 @@ RESULTS = {
 }
 PREFIX = "质检回执 "
 MAX_RECEIPT_CHARS = 160000
+FILE_PREFIX = "质检回执文件 "
+RECEIPT_DIRECTORY = "data/quality-receipts"
+HARNESS_SUMMARY_LIMIT = 2000
 DONE = ("done", "done", "delivered")
 ROLE_NAMES = {"跨行业内容总控bot": "control", "跨行业内容质检bot": "quality",
               "跨行业内容图文bot": "article", "跨行业内容视频bot": "video"}
@@ -113,7 +116,38 @@ def short(value, limit):
     )
 
 
-def parse_receipt(line, flow, work, source):
+def receipt_file(root, work, digest):
+    if not re.fullmatch(r"W\d+", work) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise ValueError("质检回执文件标识无效")
+    return root / RECEIPT_DIRECTORY / f"{work}-{digest}.json"
+
+
+def save_receipt(root, flow, work, source, receipt):
+    payload = json.dumps(receipt, ensure_ascii=False)
+    if not parse_receipt(PREFIX + payload, flow, work, source):
+        raise ValueError("完整质检回执未通过结构、成品哈希或结果校验")
+    digest = sha256(payload.encode("utf-8")).hexdigest()
+    path = receipt_file(root, work, digest)
+    if path.exists():
+        if path.read_bytes() != payload.encode("utf-8"):
+            raise ValueError("现有质检回执文件与哈希不一致")
+    else:
+        write_json(path, receipt)
+    return FILE_PREFIX + json.dumps({"sha256": digest}, separators=(",", ":"))
+
+
+def truncated_receipt(summary):
+    line = (summary or "").strip().partition("\n")[0]
+    if len(line) != HARNESS_SUMMARY_LIMIT or not line.startswith(PREFIX):
+        return False
+    try:
+        json.loads(line[len(PREFIX):])
+    except ValueError:
+        return True
+    return False
+
+
+def parse_receipt(line, flow, work, source, *, root=None):
     """Use only the bounded, versioned receipt first line.
 
     Packages made under the concrete-object gate carry
@@ -121,9 +155,20 @@ def parse_receipt(line, flow, work, source):
     card order and per-page hashes.  Unmarked historical packages may keep
     using a valid 1.0 receipt.
     """
-    if not line.startswith(PREFIX) or len(line) > MAX_RECEIPT_CHARS:
-        return None
     try:
+        if line.startswith(FILE_PREFIX) and root is not None:
+            link = json.loads(line[len(FILE_PREFIX):])
+            digest = link.get("sha256")
+            if not isinstance(digest, str):
+                return None
+            path = publish_archive.confined(root / RECEIPT_DIRECTORY, receipt_file(root, work, digest))
+            with path.open("rb") as handle:
+                raw = handle.read(MAX_RECEIPT_CHARS * 4 + 1)
+            if len(raw) > MAX_RECEIPT_CHARS * 4 or sha256(raw).hexdigest() != digest:
+                return None
+            line = PREFIX + raw.decode("utf-8")
+        if not line.startswith(PREFIX) or len(line) > MAX_RECEIPT_CHARS:
+            return None
         receipt = json.loads(line[len(PREFIX):])
         if not isinstance(receipt, dict):
             return None
@@ -162,7 +207,7 @@ def parse_receipt(line, flow, work, source):
                 return None
         return {"code": code, "label": RESULTS[code], "summary": summary,
                 "issues": [{key: item[key] for key in ("location", "problem", "owner")} for item in issues]}
-    except (ValueError, KeyError, TypeError, RecursionError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
         return None
 
 def receipts(db, matches, root, *, limit=10, now=None, deadlines=None):
@@ -196,7 +241,7 @@ def receipts(db, matches, root, *, limit=10, now=None, deadlines=None):
         if delivered(row):
             line = (row["result_summary"] or "").strip().partition("\n")[0].strip()
             source = review_source(root, source_work, package)
-            receipt = parse_receipt(line, flow, work, source)
+            receipt = parse_receipt(line, flow, work, source, root=root)
             if now is not None and content_expiry.review_expired(
                     flow, deadlines, package, datetime.fromtimestamp(row["delivered_at"] / 1000, timezone.utc)):
                 receipt = None
@@ -225,6 +270,7 @@ def main():
     parser = argparse.ArgumentParser(description="核验真实 Harness 送检工单和成品哈希")
     parser.add_argument("--work", required=True, help="质检工单 W 编号")
     parser.add_argument("--expected-sha256", help="自动送检时固定的成品清单 SHA-256")
+    parser.add_argument("--save-receipt", action="store_true", help="从标准输入读取完整 JSON，保存本工单质检证据并返回短回执")
     args = parser.parse_args()
     root = planning_handoff.ROOT
     try:
@@ -262,9 +308,16 @@ def main():
                     raise ValueError("成品已超过36小时时效，禁止送检")
                 if ProjectGate(root).state() != state:
                     raise ValueError("核验期间项目状态发生变化")
-                print(json.dumps({"status": "ready", "schema_version": "1.1" if source.get("structure_review_required") else "1.0", "mode": "internal",
-                                  "project_id": PROJECT, "flow": flow, "review_work": args.work,
-                                  **source}, ensure_ascii=False))
+                if args.save_receipt:
+                    raw = sys.stdin.read(MAX_RECEIPT_CHARS + 1)
+                    if len(raw) > MAX_RECEIPT_CHARS:
+                        raise ValueError("质检回执超过长度上限")
+                    receipt = json.loads(raw)
+                    print(save_receipt(root, flow, args.work, source, receipt))
+                else:
+                    print(json.dumps({"status": "ready", "schema_version": "1.1" if source.get("structure_review_required") else "1.0", "mode": "internal",
+                                      "project_id": PROJECT, "flow": flow, "review_work": args.work,
+                                      **source}, ensure_ascii=False))
                 return 0
         raise ValueError("未找到送检时已经交付的对应成品")
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:

@@ -58,11 +58,13 @@ B03 后台自动消费符合条件的采集线索。发给分析 Bot 的工单�
 
 **E01 自动恢复领取（每轮必执行）**：项目状态为 running 时，先在项目目录执行 `python3 -B -m opsloop.resilience claim`。返回 `claimed` 时，立即用真实 `claim_id` 执行 `python3 -B -m opsloop.resilience ack <claim_id>` 确认已收到，再按返回的 `instructions` 检查原工单；仅补齐已有真实结果或继续仍有效的未完成步骤，禁止重派已完成、冻结、退池、过期或已有新版接续的工单。`acknowledged` 只表示收到，不表示恢复；如果已签收的「完成但缺有效结果」旧工单经真实证据确认过期、退池、已被新版接续或冻结，请逐项执行 `python3 -B -m opsloop.resilience close-recovery <claim_id> <工单编号> --reason <expired|withdrawn|superseded|frozen> --evidence "具体可核对依据"`，登记终止（不是业务恢复），结束该旧工单告警与提醒；证据未定的事项继续保留。`idle`、`already_running` 或 `paused` 时不派恢复工作。先按本文「长期运行保障」及当前规则复核权限、时效、项目状态和真实文件。领取及核对完成后继续原定时交接。
 
-正式题池定时检查每 5 分钟先检查内部质检队列。项目为 running 时，在项目目录执行一次 `python3 -B -m opsloop.quality_handoff batch`。返回 ready 时，按 items 顺序逐项直接用 Harness 的 `delegate_work` 派给「跨行业内容质检 Bot」。原样传入 `request_id` 与 `goal_title`，正文附清单、SHA-256 和要求质检 Bot 用自己的工单号执行 `python3 -B -m opsloop.quality_receipt --work W编号 --expected-sha256 <package_sha256>`。预检通过后按质检运行指令在首行回传 `质检回执 ` 单行 JSON。每次派工前核对项目仍为 running。
+正式题池定时检查每 5 分钟先检查内部质检队列。项目为 running 时，在项目目录执行一次 `python3 -B -m opsloop.quality_handoff batch`。返回 ready 时，按 items 顺序逐项直接用 Harness 的 `delegate_work` 派给「跨行业内容质检 Bot」。原样传入 `request_id` 与 `goal_title`，正文附清单、SHA-256 和要求质检 Bot 用自己的工单号执行 `python3 -B -m opsloop.quality_receipt --work W编号 --expected-sha256 <package_sha256>`。预检通过后按质检运行指令保存完整回执并在首行原样回传命令输出的 `质检回执文件 ` 短 JSON。每次派工前核对项目仍为 running。
 
 执行项目 36 小时废弃规则。原始线索超过 36 小时仍未发布，或成品交付超过 36 小时尚未完成有效质检时，结束该过期业务工单，停止返工、送检和排期。已派出的质检任务发现超时后应结束；迟到回执不可恢复该成品资格。
 
-只派正式题池内、实际交付且无对应送检记录的图文或视频。每种成品取该流程最新可用交付，首发优先，普通稿按选题评分及交付时间排序，最多 2 张在办。质检 Bot 回执单独跟踪，派出后继续本轮其他交接。已有在办、退回、待核实、失败、回执异常或已通过的同一成品交由总控记录实际结果，后续补证与返工按不同版本或人工重检处理。送检仅做内部审阅。每日精选由后续独立的择优命令登记排期。
+Harness 工单结果正文最多保留 2,000 字符。C05 完整质检回执（含 1.1 逐页结构审查）完成后，用 `python3 -B -m opsloop.quality_receipt --work W编号 --expected-sha256 <成品清单SHA-256> --save-receipt` 从标准输入提交完整 JSON（可用 here-document）。程序校验当前真实送检工单、成品及回执，保存到 `data/quality-receipts/`，输出 `质检回执文件 {"sha256":"…"}` 短回执。将该输出原样作为 Harness 回复首行。C05 只保存自身质检证据，原成品及清单保持只读。旧版完整行内 JSON 仍可读取；截断的 JSON 不可放行，仅由 `quality_handoff batch` 返回一次有效重检任务。
+
+只派当前 `quality_handoff batch` 返回的正式题池内实际交付成品，包括明确返回的截断回执重检。每种成品取该流程最新可用交付，首发优先，普通稿按选题评分及交付时间排序，最多 2 张在办。质检 Bot 回执单独跟踪，派出后继续本轮其他交接。已有在办、退回、待核实、失败、其他回执异常或已通过的同一成品交由总控记录实际结果，后续补证与返工按不同版本或人工重检处理。截断回执按实时批次允许一次自动重检。送检仅做内部审阅。每日精选由后续独立的择优命令登记排期。
 
 
 ## 小红书每日精选发布（2026-12-18 生效）

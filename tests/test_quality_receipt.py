@@ -163,6 +163,29 @@ class QualityReceiptTest(unittest.TestCase):
         self.db.execute("UPDATE calls SET status='done', delivery_status='delivered' WHERE call_id='W2'")
         self.assertEqual([], queue({self.flow})["items"])
 
+    def test_full_receipt_file_is_bound_to_review_work_and_hash(self):
+        receipt = self.structured_receipt()
+        source = quality_receipt.review_source(self.root, "W1", {
+            "manifest": self.manifest, "sha256": self.sha})
+        receipt["summary"] = "逐页核验图片结构和证据"
+        link = quality_receipt.save_receipt(self.root, self.flow, "W2", source, receipt)
+        self.add_work("W2", "quality", self.quality_title(), 2, link)
+        self.assertEqual("QUALITY_CLEAR", self.read()[0]["code"])
+        self.assertIsNone(quality_receipt.parse_receipt(link, self.flow, "W3", source, root=self.root))
+        path = next((self.root / quality_receipt.RECEIPT_DIRECTORY).glob("*.json"))
+        path.write_text(path.read_text() + " ")
+        self.assertFalse(self.read()[0]["structured"])
+
+    def test_truncated_harness_review_is_retried_once(self):
+        self.add_work("W2", "quality", self.quality_title(), 2,
+                      ('质检回执 {"summary":"' + "核" * 2000)[:2000])
+        first, = quality_handoff.candidates(self.db, self.matches, self.root, {self.flow}, None,
+                                            now=datetime.fromtimestamp(1, timezone.utc))["items"]
+        self.assertTrue(first["request_id"].endswith("-retry-W2"))
+        self.add_work("W3", "quality", self.quality_title(), 3, "等待确认")
+        self.assertEqual([], quality_handoff.candidates(self.db, self.matches, self.root, {self.flow}, None,
+                                                         now=datetime.fromtimestamp(1, timezone.utc))["items"])
+
     def test_unreviewed_delivery_expires_after_36_hours(self):
         deadline = datetime.fromtimestamp(.001, timezone.utc) + timedelta(hours=36)
         self.assertEqual(1, len(quality_handoff.candidates(

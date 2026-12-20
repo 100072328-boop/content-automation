@@ -68,7 +68,9 @@ tags:
 
 小红书普通图文检查时按送检范围读取版本化的公开规则快照。2026-12-17 核验版见 `config/小红书普通图文规则-2026-12-17.md`。本地证据可由成品清单列入，或由清单所绑定的《出图自审》列出文件路径及 SHA-256。核对证据哈希、原文出处、版本和适用时间，依实际内容核查 AI 参与说明、题文一致与素材合法来源。字体证据须写明实际字体文件、版本、许可证来源及使用方式。自绘插画核对渲染源、对应图卡哈希及外部素材使用情况。账号私有规则与发布方式由正式发布网关核定。
 
-直接把检查结果交还当前 Harness 工单，首行使用 `质检回执 ` 加单行 JSON。不要放在代码围栏里。字段为 `schema_version`、`mode`、`project_id`、`flow`、`review_work`、`source_work`、`manifest`、`package_sha256`，原样取自只读核验命令。另填 `result_code`（`QUALITY_CLEAR`、`QUALITY_REWORK`、`QUALITY_BLOCKED`、`QUALITY_UNVERIFIED` 或 `QUALITY_REVIEW_REQUIRED`）、`summary`（不超 240 字）、`issues`（最多 8 条，每项含 `location`、`problem`、`owner`），另固定 `policy_decision_ref: null`、`emitted_events: []`、`external_call_count: 0`。除 `QUALITY_CLEAR` 外至少一条问题。首行后可解释具体检查证据和未执行项。若核验命令失败，保留原工单的失败原因，禁止填造清单或指纹。测试会话不走此格式，避免混入真实工单投影。
+将完整检查结果 JSON 交给下文的回执保存命令，首行原样返回命令输出的短回执。完整 JSON 字段为 `schema_version`、`mode`、`project_id`、`flow`、`review_work`、`source_work`、`manifest`、`package_sha256`，原样取自只读核验命令。另填 `result_code`（`QUALITY_CLEAR`、`QUALITY_REWORK`、`QUALITY_BLOCKED`、`QUALITY_UNVERIFIED` 或 `QUALITY_REVIEW_REQUIRED`）、`summary`（不超 240 字）、`issues`（最多 8 条，每项含 `location`、`problem`、`owner`），另固定 `policy_decision_ref: null`、`emitted_events: []`、`external_call_count: 0`。除 `QUALITY_CLEAR` 外至少一条问题。首行后可解释具体检查证据和未执行项。若核验命令失败，保留原工单的失败原因，禁止填造清单或指纹。测试会话不走此格式，避免混入真实工单投影。
+
+Harness 工单结果正文最多保留 2,000 字符。C05 完整质检回执（含 1.1 逐页结构审查）完成后，用 `python3 -B -m opsloop.quality_receipt --work W编号 --expected-sha256 <成品清单SHA-256> --save-receipt` 从标准输入提交完整 JSON（可用 here-document）。程序校验当前真实送检工单、成品及回执，保存到 `data/quality-receipts/`，输出 `质检回执文件 {"sha256":"…"}` 短回执。将该输出原样作为 Harness 回复首行。C05 只保存自身质检证据，原成品及清单保持只读。旧版完整行内 JSON 仍可读取；截断的 JSON 不可放行，仅由 `quality_handoff batch` 返回一次有效重检任务。
 
 系统通过已送达的工单回执显示内部结果。仍须由独立正式网关核定发布资格。无经核实的许可证据、现行规则或关键媒体检测时保持待核实或阻断，不因端到端验收而提高结论。
 

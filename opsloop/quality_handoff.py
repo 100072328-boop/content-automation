@@ -11,7 +11,7 @@ import sys
 from . import content_expiry, editorial_cadence as cadence, graphic_handoff, planning_handoff, publish_archive
 from .production_receipt import graphic_works
 from .project_control import PROJECT, ProjectGate, read_json
-from .quality_receipt import REVIEW_TITLE, ROLE_NAMES, SOURCE_TITLE, delivered, source_for, source_package
+from .quality_receipt import REVIEW_TITLE, ROLE_NAMES, SOURCE_TITLE, delivered, source_for, source_package, truncated_receipt
 
 MAX_IN_FLIGHT = cadence.QUALITY_CONCURRENT
 
@@ -26,7 +26,7 @@ def candidates(db, matches, root, active_flows, reset, scores=None, *, now=None)
         if tag := REVIEW_TITLE.match(row["title"]):
             if reset and row["created_at"] / 1000 <= reset.timestamp():
                 continue
-            reviews.setdefault(tag.groups(), row["created_at"])
+            reviews.setdefault(tag.groups(), []).append(row)
             if row["status"] == "open":
                 flow, work = tag.groups()
                 package = source_package(db, matches, root, row, flow, work, reset)
@@ -46,7 +46,11 @@ def candidates(db, matches, root, active_flows, reset, scores=None, *, now=None)
             if flow not in active_flows or flow in latest:
                 continue
             latest.add(flow)
-            if reviews.get((flow, work), 0) >= row["delivered_at"]:
+            previous = [review for review in reviews.get((flow, work), [])
+                        if review["created_at"] >= row["delivered_at"]]
+            retry = (len(previous) == 1 and delivered(previous[0])
+                     and truncated_receipt(previous[0]["result_summary"]))
+            if previous and not retry:
                 continue
             package = source_for(root, row, flow, reset, media)
             if not package:
@@ -58,7 +62,7 @@ def candidates(db, matches, root, active_flows, reset, scores=None, *, now=None)
             item = {"flow": flow, "source_work": work, "title": package["title"],
                     "manifest": package["manifest"], "package_sha256": digest,
                     "editorial_priority": priority,
-                    "request_id": f"{flow}-C05-{work}-{digest}",
+                    "request_id": f"{flow}-C05-{work}-{digest}" + (f"-retry-{previous[0]['work_ref']}" if retry else ""),
                     "goal_title": f"[{flow} 内部质检] ReviewContentVariant｜{work}｜{package['title']}"}
             ready.append((priority != "major_launch", -scores.get(flow, 0), row["delivered_at"], work, item))
 
