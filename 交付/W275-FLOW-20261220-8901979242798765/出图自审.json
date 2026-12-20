@@ -1,0 +1,790 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "秩和系数可用抽象符号聚焦",
+      "limit": "机械手与研究证明无关",
+      "treatment": "黑底公式线框与单一青色重点，不画设备"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "三项作者主张可蓝青图鉴式分列",
+      "limit": "原图依赖项目实拍，本题无合规论文截图",
+      "treatment": "三项错落大字展签，纯符号"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "Lean 可用文本状态解释",
+      "limit": "像素窗口容易暗示真实运行结果",
+      "treatment": "黑底抽象命题标签和范围文本，无伪终端"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "前导系数与阶数的局部关系适合数学批注，四栏核查",
+      "limit": "不能像W255横带，避免无依据曲线",
+      "treatment": "大公式指数和系数圈注，三项主张阶梯，双证据区、四栏"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "四栏记法适合收藏",
+      "limit": "手账剪贴降低研究发布严谨性",
+      "treatment": "奶油纸蓝标，公式和待核笔记，不画夹具"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "黑银高对比可聚焦限制",
+      "limit": "没有实物且不能虚构设备",
+      "treatment": "黑白公式与橙色小注，无具象"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "发布摘要可有海报焦点，历史观察",
+      "limit": "暖金舞台易被视作庆祝已证实",
+      "treatment": "暖纸巨字和限制短签，避免奖项物件"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "可作理解秩与系数教程，历史观察",
+      "limit": "无真实界面，不模拟Lean输出",
+      "treatment": "浅底两算式局部批注"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "数学示意可作大案例切片，历史观察",
+      "limit": "无可授权实拍、无具象案例",
+      "treatment": "纸面占大幅的对照式子和解释"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "可作作品窗口讲手稿，历史观察",
+      "limit": "户外场景与数学边界弱",
+      "treatment": "大白式子窗口与三栏摘要"
+    },
+    "11": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "纸墨数学编辑适合概念辨析与严谨语气，历史观察",
+      "limit": "原图不可重看，轻墨弱于明确圈注",
+      "treatment": "纸墨大公式示意，朱红批注阶数与系数，四栏核验"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "研究事件可编辑式叙述，历史观察",
+      "limit": "无授权现场照，不虚构研究者",
+      "treatment": "只采用错位文字版式"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "可高对比呈现四栏，历史观察",
+      "limit": "不做排名、不用研究打分",
+      "treatment": "大字秩和限制、亮黄标签四项"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 71.0,
+    "02": 77.0,
+    "03": 66.0,
+    "04": 100.0,
+    "05": 83.0,
+    "06": 60.0,
+    "07": 62.0,
+    "08": 77.0,
+    "09": 80.0,
+    "10": 63.0,
+    "11": 97.0,
+    "12": 57.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_2_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "浅灰纸上蓝墨主命题，红色仅用于明确范围的短注",
+      "局部引线贴近所指公式项，关键限制用独立红框文本",
+      "单页以大字或概念示意为主，少点阵与细格，变化读序"
+    ],
+    "avoid": "不复制原图电视、人物、官方标识、原文、构图和具体标签，不直接使用参考图"
+  },
+  "plans": [
+    {
+      "task": "封面交代披露与限制",
+      "question": "声明是否等于完整公式已解决？",
+      "must_read": "OpenAI、BSD、秩猜想声明、前导系数一般情形未定",
+      "relation": "概念层级，不表示证明正确",
+      "disclosure": "官方仓库归因与非独立确认",
+      "check_360": "标题及范围限制同屏",
+      "style_rule": "灰纸蓝墨、青高亮、红框范围批注",
+      "composition": "中上巨型BSD字母，下方大字两项错位注释，非三条横带。"
+    },
+    {
+      "task": "三项作者主张归因",
+      "question": "仓库披露哪些数学主张？",
+      "must_read": "有理数域、所有椭圆曲线、对称幂、数域、阿贝尔簇",
+      "relation": "三项并列非穷尽论文内容",
+      "disclosure": "12月19日更新，作者主张非裁决",
+      "check_360": "适用域及归属同屏可读",
+      "style_rule": "蓝色分项与红色作者声明签",
+      "composition": "纵向编号轨、右侧三项错位层级；首项青底，其余留白蓝字。"
+    },
+    {
+      "task": "用假设多项式区分阶数和系数",
+      "question": "同阶数是否等于同系数？",
+      "must_read": "s=1、零点阶数、前导系数、x²与3x²",
+      "relation": "对比多项式，不是L函数或实测",
+      "disclosure": "数学概念示意、官方限制归因",
+      "check_360": "两个式子系数及指数不混淆",
+      "style_rule": "大蓝公式、红引线局部拆解",
+      "composition": "上下两行超大公式，指数和系数贴近标注，底部概念示例。"
+    },
+    {
+      "task": "区别仓库材料和独立确认",
+      "question": "Lean范围说明是否等于独立确认？",
+      "must_read": "Lean、范围、高阶对称幂扩展不在范围、独立验证待核",
+      "relation": "两个不同类别，不画成已完成流程",
+      "disclosure": "同一固定提交，未运行 Lean",
+      "check_360": "可读范围与独立状态",
+      "style_rule": "红边范围与蓝墨短注",
+      "composition": "大字号Lean与右侧独立确认两侧，以竖界线分割，下部横向结论。"
+    },
+    {
+      "task": "可复用阅读框架",
+      "question": "怎样核对研究发布的证据层级？",
+      "must_read": "披露事实、作者主张、独立验证、未覆盖部分",
+      "relation": "四栏并列，无成绩或通过率",
+      "disclosure": "解读建议非审稿结论",
+      "check_360": "栏标题和相应提示可辨",
+      "style_rule": "淡格纸蓝墨区块、红色限定",
+      "composition": "大面积四象限，中线交叉，标题置顶及总结脚注。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "e40f3abd15a2905867d3b56c78740549ddbaf987c1ee29a558f2f87c68cdb9ec",
+        "image_sha256": [
+          "7f958b1d4030349c7bef0ffe8de3233e48f556f3e7acaea33d8e8e046569caa0",
+          "7e131f86c5b1eeb025e7dcb0e8e61c04e100e88e0f53ec2aaa995d215891d011",
+          "0e534b470cb412528bec9228645eaf2263e609607e958723c6b1db26e4d966e1",
+          "bb8d0a811692a17c7bdc2688a9dcd0ef9096f2f71bb8fff6271278eb6af61d2c",
+          "cf4bb600171109de929e4b21529a0695130a5fdd479ee6cf99704f5a7fc00312"
+        ],
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_2_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1独立传达BSD、仓库证明声明、一般情形限制及有理数域；蓝大字与红框明确先后。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "全篇蓝墨大字、少量红范围注、青色强调与浅灰格纸，黑体层级鲜明，360下读序成立。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "五页分别为大字括注、纵向三项、两式标签、双证据分区和四象限，版心及读序有变化，无相似阻断。"
+          },
+          "details": {
+            "grade": 3,
+            "evidence": "P3底部红框边线穿过末行；指数与x互相覆盖。"
+          },
+          "diagram": {
+            "grade": 2,
+            "evidence": "P3两条式子的指数和x实图重叠，读者无法可靠辨识幂次。"
+          },
+          "mobile": {
+            "grade": 3,
+            "evidence": "P3在360图指数与x合并，末行贴框；其他四页可读。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "fail",
+            "evidence": "P3的实际x与2上标重叠，不可可靠读作x²。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "OpenAI固定提交history.md明确三项主张及前导系数限制；同提交CONTENTS.md family386提供秩与零点阶数定义，lean/docs/386.md范围说明列为正文补充来源；每页来源在底部。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原文四篇手稿支持摘要中的三项主张，有理数域和数域对象区分，未扩展到全部BSD公式、奖项或模型效果；高阶对称幂只按Lean范围文档解释。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1写仓库称；P2红签作者主张；P3红框仓库强调；P4明确仓库自身发布，正文保留主张语气；P5标阅读建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文和P1、P2、P4区分披露事实/作者主张/独立验证；本文未运行Lean或确认论文正确。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "P1和P3注明有理数域一般情形前导系数未定，P4明确高阶对称幂扩展不在范围；不混用函数域或特殊结果。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P3概念示例意图正确，但指数重叠阻止读者理解。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1–P3和P5为OpenAI数学仓库12月19日更新，P4为Lean范围说明386，均有原创图解/非证明验证，360可读。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "未用第三方图片、未伪造原文截图，引用事实转述、字体OFL，原创数学符号可控。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "5张依事件边界、三项作者主张、概念解释、验证状态、阅读建议展开，页码1–5。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P3限界红框与最后一行相交，须留底边。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "OpenAI的BSD秩猜想进展，15个UTF16，准确不宣称已确认。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整正文加主来源实测783个UTF16，范围、限制、补充来源及话题齐全。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文单列AI参与说明：AI辅助梳理公开资料、撰文及原创数学概念图排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图巨字BSD、青底秩猜想及红框一般情形仍未确定，顶部OpenAI日期、下部有理数域和非独立确认清楚，360缩图读序成立。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原图三项左编号纵列，首项青底，02与03分隔；四篇手稿与三项主张区别清楚，数域和全部椭圆曲线、Tate–Shafarevich拼写在手机图可辨。"
+          },
+          {
+            "page": 3,
+            "result": "fail",
+            "observed": "原图及360均见两条公式x和2重叠、红框底线切进末行。",
+            "position": "P3中段两条算式及下部红框",
+            "expected": "独立上标2、系数1/3、限制字完整",
+            "edit": "分开乘点与x、分别定位较小上标2，扩大红框并上移末行",
+            "preserve": "P1/P2/P4/P5、两式系数、指数及原文边界",
+            "recheck": "重渲后原图及360核对无重叠且红框内留白"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图白底两区，左Lean范围说明及高阶对称幂不在范围，右待核查、本文未验证；手机宽度下文字及仓库归属清楚。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图四象限分区：公开披露、作者主张、独立验证、未覆盖部分；四条读序、建议性质及页脚清晰。"
+          }
+        ],
+        "blockers": [
+          "P3公式指数与x重叠导致示意关系不明；下方红框穿字。"
+        ],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "7f958b1d4030349c7bef0ffe8de3233e48f556f3e7acaea33d8e8e046569caa0",
+            "presence": "none",
+            "evidence": "整页实际仅BSD字符、青色文本块、红色细矩形、开括线、格线及文本。",
+            "objects": [],
+            "no_object_reason": "使用原创字阶和范围括号表示概念，不呈现具象主体。"
+          },
+          {
+            "page": 2,
+            "sha256": "7e131f86c5b1eeb025e7dcb0e8e61c04e100e88e0f53ec2aaa995d215891d011",
+            "presence": "none",
+            "evidence": "整页实际三项标题、数字编号、浅青色矩形和横向分隔线；没有论文照片、设备、人物。",
+            "objects": [],
+            "no_object_reason": "作者主张以三项文字并列，不伪装书籍、论文实物或模型。"
+          },
+          {
+            "page": 3,
+            "sha256": "0e534b470cb412528bec9228645eaf2263e609607e958723c6b1db26e4d966e1",
+            "presence": "none",
+            "evidence": "原图只有两行数学字形、红蓝引线和框，x及上标2虽发生排版重叠但并非具象物体。",
+            "objects": [],
+            "no_object_reason": "多项式示意仅数学符号和强调框，形状不代表任何实物结构。"
+          },
+          {
+            "page": 4,
+            "sha256": "bb8d0a811692a17c7bdc2688a9dcd0ef9096f2f71bb8fff6271278eb6af61d2c",
+            "presence": "none",
+            "evidence": "整页实际分为仓库提供与独立验证两个文字字段、大字号Lean、横竖细线及青红色条，没有终端窗口或硬件。",
+            "objects": [],
+            "no_object_reason": "两类证据状态采用二维分栏文字，非软件实拍和具象装置。"
+          },
+          {
+            "page": 5,
+            "sha256": "cf4bb600171109de929e4b21529a0695130a5fdd479ee6cf99704f5a7fc00312",
+            "presence": "none",
+            "evidence": "整页实际为四个纯文字象限、编号、下划线和细边框，没有可辨识实体。",
+            "objects": [],
+            "no_object_reason": "四栏读研方法为抽象信息分组，未放任何物件图像。"
+          }
+        ]
+      },
+      {
+        "snapshot": "e40f3abd15a2905867d3b56c78740549ddbaf987c1ee29a558f2f87c68cdb9ec",
+        "image_sha256": [
+          "7f958b1d4030349c7bef0ffe8de3233e48f556f3e7acaea33d8e8e046569caa0",
+          "7e131f86c5b1eeb025e7dcb0e8e61c04e100e88e0f53ec2aaa995d215891d011",
+          "87ea61edee90caa109647e4595ffddb63d2ba3052c1fd35ec63f0a362ea8e613",
+          "bb8d0a811692a17c7bdc2688a9dcd0ef9096f2f71bb8fff6271278eb6af61d2c",
+          "cf4bb600171109de929e4b21529a0695130a5fdd479ee6cf99704f5a7fc00312"
+        ],
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_2_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1独立传达BSD、仓库证明声明、一般情形限制及有理数域；蓝大字与红框明确先后。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "全篇蓝墨大字、少量红范围注、青色强调与浅灰格纸，黑体层级鲜明，360下读序成立。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "五页分别为大字括注、纵向三项、两式标签、双证据分区和四象限，版心及读序有变化，无相似阻断。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "第二轮P3公式上标独立、红框内文字留白；第二式蓝框上沿贴近细分隔线，页脚较小但原图和360均可读。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "两条多项式清晰分别标注零点阶数2、前导系数1/3；仅概念例式，无不实曲线或具象图片。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "五张360×480图逐张阅读，标题、范围、指数与系数、验证状态、四项建议可辨。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐张对照原尺寸和360，BSD、秩、Tate–Shafarevich、s=1、x=0、各指数与系数以及Lean拼写正确；P3第二轮上标和系数不相互遮挡。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "OpenAI固定提交history.md明确三项主张及前导系数限制；同提交CONTENTS.md family386提供秩与零点阶数定义，lean/docs/386.md范围说明列为正文补充来源；每页来源在底部。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原文四篇手稿支持摘要中的三项主张，有理数域和数域对象区分，未扩展到全部BSD公式、奖项或模型效果；高阶对称幂只按Lean范围文档解释。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1写仓库称；P2红签作者主张；P3红框仓库强调；P4明确仓库自身发布，正文保留主张语气；P5标阅读建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文和P1、P2、P4区分披露事实/作者主张/独立验证；本文未运行Lean或确认论文正确。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "P1和P3注明有理数域一般情形前导系数未定，P4明确高阶对称幂扩展不在范围；不混用函数域或特殊结果。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P3明确x=0概念示例、1·x²与3·x²均阶数2且系数分别1/3，非L函数或论文证明；不假造曲线。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1–P3和P5为OpenAI数学仓库12月19日更新，P4为Lean范围说明386，均有原创图解/非证明验证，360可读。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "未用第三方图片、未伪造原文截图，引用事实转述、字体OFL，原创数学符号可控。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "5张依事件边界、三项作者主张、概念解释、验证状态、阅读建议展开，页码1–5。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "五页关键文本均在安全区；P3红框限制留足上下距离；手机图可辨字词与关系。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "OpenAI的BSD秩猜想进展，15个UTF16，准确不宣称已确认。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整正文加主来源实测783个UTF16，范围、限制、补充来源及话题齐全。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文单列AI参与说明：AI辅助梳理公开资料、撰文及原创数学概念图排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图巨字BSD、青底秩猜想及红框一般情形仍未确定，顶部OpenAI日期、下部有理数域和非独立确认清楚，360缩图读序成立。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原图三项左编号纵列，首项青底，02与03分隔；四篇手稿与三项主张区别清楚，数域和全部椭圆曲线、Tate–Shafarevich拼写在手机图可辨。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原图两行1·x²与3·x²，蓝框各圈2，红框各圈系数，红线指系数、蓝线指阶数；上角x=0、下部非L函数与前导系数限制无截断；360可准确辨认。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图白底两区，左Lean范围说明及高阶对称幂不在范围，右待核查、本文未验证；手机宽度下文字及仓库归属清楚。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图四象限分区：公开披露、作者主张、独立验证、未覆盖部分；四条读序、建议性质及页脚清晰。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "7f958b1d4030349c7bef0ffe8de3233e48f556f3e7acaea33d8e8e046569caa0",
+            "presence": "none",
+            "evidence": "整页实际仅BSD字符、青色文本块、红色细矩形、开括线、格线及文本。",
+            "objects": [],
+            "no_object_reason": "使用原创字阶和范围括号表示概念，不呈现具象主体。"
+          },
+          {
+            "page": 2,
+            "sha256": "7e131f86c5b1eeb025e7dcb0e8e61c04e100e88e0f53ec2aaa995d215891d011",
+            "presence": "none",
+            "evidence": "整页实际三项标题、数字编号、浅青色矩形和横向分隔线；没有论文照片、设备、人物。",
+            "objects": [],
+            "no_object_reason": "作者主张以三项文字并列，不伪装书籍、论文实物或模型。"
+          },
+          {
+            "page": 3,
+            "sha256": "87ea61edee90caa109647e4595ffddb63d2ba3052c1fd35ec63f0a362ea8e613",
+            "presence": "none",
+            "evidence": "整页实际是两条多项式及其系数和指数方框、四根短引线、文本和浅格纸，不绘制任何实体或真实函数曲线。",
+            "objects": [],
+            "no_object_reason": "多项式示意仅数学符号和强调框，形状不代表任何实物结构。"
+          },
+          {
+            "page": 4,
+            "sha256": "bb8d0a811692a17c7bdc2688a9dcd0ef9096f2f71bb8fff6271278eb6af61d2c",
+            "presence": "none",
+            "evidence": "整页实际分为仓库提供与独立验证两个文字字段、大字号Lean、横竖细线及青红色条，没有终端窗口或硬件。",
+            "objects": [],
+            "no_object_reason": "两类证据状态采用二维分栏文字，非软件实拍和具象装置。"
+          },
+          {
+            "page": 5,
+            "sha256": "cf4bb600171109de929e4b21529a0695130a5fdd479ee6cf99704f5a7fc00312",
+            "presence": "none",
+            "evidence": "整页实际为四个纯文字象限、编号、下划线和细边框，没有可辨识实体。",
+            "objects": [],
+            "no_object_reason": "四栏读研方法为抽象信息分组，未放任何物件图像。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 79.2,
+      "copy": 78,
+      "blocking": 2
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "e40f3abd15a2905867d3b56c78740549ddbaf987c1ee29a558f2f87c68cdb9ec",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "7f958b1d4030349c7bef0ffe8de3233e48f556f3e7acaea33d8e8e046569caa0"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "7e131f86c5b1eeb025e7dcb0e8e61c04e100e88e0f53ec2aaa995d215891d011"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "87ea61edee90caa109647e4595ffddb63d2ba3052c1fd35ec63f0a362ea8e613"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "bb8d0a811692a17c7bdc2688a9dcd0ef9096f2f71bb8fff6271278eb6af61d2c"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "cf4bb600171109de929e4b21529a0695130a5fdd479ee6cf99704f5a7fc00312"
+      }
+    ],
+    "selection_scores": {
+      "01": 71.0,
+      "02": 77.0,
+      "03": 66.0,
+      "04": 100.0,
+      "05": 83.0,
+      "06": 60.0,
+      "07": 62.0,
+      "08": 77.0,
+      "09": 80.0,
+      "10": 63.0,
+      "11": 97.0,
+      "12": 57.0,
+      "13": 83.0
+    },
+    "selected": "04",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W255",
+          "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+        },
+        {
+          "work": "W248",
+          "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+        },
+        {
+          "work": "W234",
+          "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+        },
+        {
+          "work": "W221",
+          "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+        },
+        {
+          "work": "W206",
+          "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+        },
+        {
+          "work": "W199",
+          "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W255",
+          "by_page": [
+            0.615,
+            0.492,
+            0.559,
+            0.335,
+            0.418
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W248",
+          "by_page": [
+            0.296,
+            0.374,
+            0.6,
+            0.251,
+            0.361
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W234",
+          "by_page": [
+            0.304,
+            0.33,
+            0.343,
+            0.401,
+            0.469
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W221",
+          "by_page": [
+            0.459,
+            0.482,
+            0.427,
+            0.535,
+            0.339
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W206",
+          "by_page": [
+            0.389,
+            0.095,
+            0.291,
+            0.408,
+            -0.0
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W199",
+          "by_page": [
+            0.183,
+            0.499,
+            0.476,
+            0.502,
+            -0.111
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "读者分辨秩猜想证明声明、未定前导系数以及独立验证状态",
+    "structure": "compare",
+    "anchor": "完整公式还涉及前导系数的具体值",
+    "trials": {
+      "04": {
+        "cover": "上部巨字BSD，下部用蓝青大字秩和红框前导系数，明确作者声明及一般情形限制",
+        "key_card": "两行等阶的多项式，用蓝引线圈指数、红引线圈系数，当场对照差异",
+        "reader_check": "360下先见主题及未定限制，例式清晰；不需看实际L函数图"
+      },
+      "11": {
+        "cover": "米纸中段大字BSD，左上日期，底部细墨正文与朱批前导系数",
+        "key_card": "中间两条横向墨字式子逐行配说明，朱红下划系数",
+        "reader_check": "阅读温和但手机缩版细墨与单线批注不够醒目，关键限制可能晚读"
+      }
+    },
+    "decision": "04以高对比圈注直接绑定数学项，让一般情形限制与声明同样明显；11文字观察的米纸排版稍弱。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W255",
+        "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+      },
+      {
+        "work": "W248",
+        "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+      },
+      {
+        "work": "W234",
+        "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+      },
+      {
+        "work": "W221",
+        "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+      },
+      {
+        "work": "W206",
+        "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+      },
+      {
+        "work": "W199",
+        "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+      }
+    ],
+    "concept": "以数学词项和原创多项式例式做范围批注，封面用巨字BSD和异形公式注释，内页由三项作者主张、两式拆解、两种证据对照、四栏核验转换版心。",
+    "contrasts": {
+      "W255": "旧稿三层横带、同向双轨、NIM/NIH双框和阶段线；新稿用巨大BSD符号、数学式指数/系数拆注、纵向主张与四象限，非时序。",
+      "W248": "旧稿蓝夹板中摆三件外设、电脑和录音笔；新稿无实物夹板或设备，主体为公式与范围批注。",
+      "W234": "旧稿黑橙开关、浮层通知及三步入口；新稿灰纸数学符号、归因四栏，非界面场景。",
+      "W221": "历史冻结稿以车辆、座舱方向盘、三层立体平台与道路为主体；新稿纯数学文本，不使用任何原图或具象主体。",
+      "W206": "旧稿黑黄巨大不等号和白色日志单、并列数据；新稿浅灰纸逐项公式批注与范围分区，不以单不等号或日志为主体。",
+      "W199": "旧稿米纸声波、节点及纵列确认；新稿不用声波、节点或时序，专注多项式指数、系数与范围分类。"
+    }
+  }
+}

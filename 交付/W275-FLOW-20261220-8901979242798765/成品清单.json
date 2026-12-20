@@ -1,0 +1,157 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261220-8901979242798765",
+      "work_ref": "#W275",
+      "planning_work": "#W258",
+      "angle_ref": "rss-angle-auto-fedb5d69b22aa225695b456b@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1720,
+        "sha256": "bb8d9132d53759d232c3f0daf0ef46c3eca27df3a702df888b78c5297893f6b7"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2550,
+        "sha256": "ec4fcbcca8df841317366317d8463c81b4e41ce6023be471779a8588d7fcfa3a"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 135010,
+        "sha256": "7f958b1d4030349c7bef0ffe8de3233e48f556f3e7acaea33d8e8e046569caa0",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 142037,
+        "sha256": "7e131f86c5b1eeb025e7dcb0e8e61c04e100e88e0f53ec2aaa995d215891d011",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 163512,
+        "sha256": "87ea61edee90caa109647e4595ffddb63d2ba3052c1fd35ec63f0a362ea8e613",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 145071,
+        "sha256": "bb8d0a811692a17c7bdc2688a9dcd0ef9096f2f71bb8fff6271278eb6af61d2c",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 163488,
+        "sha256": "cf4bb600171109de929e4b21529a0695130a5fdd479ee6cf99704f5a7fc00312",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 32262,
+        "sha256": "b4eeac1a78153e555f78176f692f899f6860fda3af72934a4f9e12d2ae0d867d"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "OpenAI的BSD秩猜想进展",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/04",
+    "card_titles": [
+      "BSD秩猜想的声明与边界",
+      "四篇手稿声称什么",
+      "秩与前导系数分开看",
+      "Lean材料不是独立确认",
+      "读研究消息的四栏"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-fedb5d69b22aa225695b456b:announcement@1",
+        "claim": "OpenAI 官方仓库发布的 12 月 19 日更新声称，新增论文证明了有理数域上所有椭圆曲线的秩猜想，并明确秩结果尚未在一般情形下确定前导系数。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "OpenAI",
+        "source_title": "OpenAI Mathematics History — December 19, 2026",
+        "source_url": "https://github.com/openai/math/blob/da599f2cecbc41da346df8a6f7af76ef37f27771/history.md",
+        "source_locator": "Four manuscripts give proofs of the rank conjecture for every elliptic curve over ℚ, the Riemann hypothesis for these curves and their symmetric powers, and finiteness of Tate–Shafarevich groups for abelian varieties over number fields. The rank result over ℚ leaves the leading coefficient undetermined in general.",
+        "source_sha256": "35eb65e591c633d59f48fef03dc743fb38d6f6f4f323f68df17a33ef423494d4",
+        "source_published_at": "2026-12-20T01:14:40+00:00",
+        "source_ref": "source-rss-auto-fedb5d69b22aa225695b456b:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-fedb5d69b22aa225695b456b:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-23T01:14:40+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-fedb5d69b22aa225695b456b:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-fedb5d69b22aa225695b456b:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-fedb5d69b22aa225695b456b:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-fedb5d69b22aa225695b456b:announcement@1"
+      ],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并经质检核验"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}
