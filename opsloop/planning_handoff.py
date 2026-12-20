@@ -41,26 +41,31 @@ def live_pool(root, now):
     return revision, selection.current_slots(state, incoming, now).get("active", [])
 
 
+def handoff_window(card):
+    evidence = card["evidence"]
+    published = [selection.timestamp(fact["source_published_at"]) for fact in evidence
+                 if fact.get("source_published_at")]
+    baseline = selection.timestamp(card["score_detail"]["freshness"]["basis"])
+    if len(published) != len(evidence) or not published:
+        raise ValueError("无法核实全部原发时间")
+    deadline = min(selection.timestamp(card["valid_until"]), min(baseline, *published) + timedelta(hours=24))
+    return published, baseline, deadline
+
+
 def eligible_cards(slots, now, reset_at):
     for slot in slots:
         for card in sorted(slot["angles"], key=selection.angle_rank):
             try:
-                evidence = card["evidence"]
-                published = [selection.timestamp(fact["source_published_at"]) for fact in evidence
-                             if fact.get("source_published_at")]
-                baseline = selection.timestamp(card["score_detail"]["freshness"]["basis"])
+                published, baseline, deadline = handoff_window(card)
                 reviewed = selection.timestamp(card["precheck"]["reviewed_at"])
                 if reset_at and reviewed <= selection.timestamp(reset_at):
                     continue
-                if len(published) != len(evidence) or not published or not all(
-                        now - timedelta(hours=24) <= value <= now for value in [baseline, *published]):
+                if not all(now - timedelta(hours=24) <= value <= now for value in [baseline, *published]):
                     continue
-                deadline = selection.timestamp(card["valid_until"])
             except (KeyError, ValueError, TypeError):
                 continue
             if deadline <= now:
                 continue
-            deadline = min(deadline, min(baseline, *published) + timedelta(hours=24))
             yield {**card, "flow": flow_for(card, reset_at),
                    "handoff_until": deadline.isoformat(),
                    "source_published_at": min(published).isoformat()}
@@ -97,25 +102,113 @@ def harness_roles(home, root, names):
     return matches
 
 
+def brief_receipt(row, card):
+    if (row["status"], row["work_status"], row["delivery_status"]) != ("done", "done", "delivered"):
+        return None
+    lines = (row["result_summary"] or "").strip().splitlines()
+    if not lines:
+        return None
+    if lines[0].startswith("策划回执 "):
+        try:
+            receipt = json.loads(lines[0].removeprefix("策划回执 "))
+            if receipt["decision"] != "接单" or receipt["title"] != card["title"]:
+                return None
+            brief = receipt["brief"]
+        except (KeyError, ValueError, TypeError):
+            return None
+    elif (lines[0] == "接单"
+          and any(f'《{card["title"]}》' in line and card["angle_ref"] in line for line in lines)):
+        brief = [line.removeprefix("- ") for line in lines
+                 if re.match(r"^- (?:内部小简报)?第 [1-5] 行：", line)]
+    else:
+        return None
+    if (not isinstance(brief, list) or not 3 <= len(brief) <= 5
+            or any(not isinstance(line, str) or not 0 < len(line.strip()) <= 1000 for line in brief)):
+        return None
+    return brief
+
+
 def history(home, root, day_start):
     ids = harness_ids(home, root)
     uri = (home / "coordination.sqlite").resolve().as_uri() + "?mode=ro"
     flows = {}
     with closing(sqlite3.connect(uri, uri=True, timeout=4)) as db:
-        for title, status, destination, created_at in db.execute("""
-            SELECT w.title, w.status, w.bot_id, w.created_at FROM works w
-            JOIN calls c ON c.child_work_id=w.work_id AND c.callee_bot_id=w.bot_id
+        db.row_factory = sqlite3.Row
+        for row in db.execute("""
+            SELECT w.title, w.status AS work_status, w.bot_id, w.created_at,
+                   c.status, c.delivery_status, c.delivered_at, c.result_summary,
+                   (c.visible_scope='direct' AND w.visibility='direct' AND parent.visibility='direct'
+                    AND parent.workspace_dir=w.workspace_dir AND parent.privacy_scoped=0
+                    AND w.parent_work_id=parent.work_id) AS formal_receipt
+            FROM works w JOIN calls c ON c.child_work_id=w.work_id AND c.callee_bot_id=w.bot_id
+            LEFT JOIN works parent ON parent.work_id=c.parent_work_id AND parent.bot_id=c.caller_bot_id
             WHERE w.workspace_dir=? AND COALESCE(w.privacy_scoped,0)=0
               AND ((c.caller_bot_id=? AND w.bot_id=?) OR (c.caller_bot_id=? AND w.bot_id=?))
               AND (w.title LIKE '%自动选题交接]%' OR w.title LIKE '%策划直交]%')
             ORDER BY w.created_at
         """, (str(root), ids["control"], ids["topics"], ids["topics"], ids["planning"])):
-            match = FLOW_PATTERN.match(title or "")
+            match = FLOW_PATTERN.match(row["title"] or "")
             if match:
-                flow = flows.setdefault(match[1], {"topics": [], "planning": [], "started_today": False})
-                flow["topics" if destination == ids["topics"] else "planning"].append(status)
-                flow["started_today"] |= created_at >= day_start
+                flow = flows.setdefault(match[1], {"topics": [], "planning": [], "started_today": False,
+                                                  "planning_receipts": [], "unfinished": False})
+                role = "topics" if row["bot_id"] == ids["topics"] else "planning"
+                flow[role].append(row["work_status"])
+                flow["started_today"] |= row["created_at"] >= day_start
+                flow["unfinished"] |= (row["work_status"] not in FINISHED_STATUSES
+                                       or row["status"] not in FINISHED_STATUSES)
+                if (role == "planning" and row["formal_receipt"]
+                        and row["title"].startswith(f"[{match[1]} 策划直交]【真实内部策划】")):
+                    flow["planning_receipts"].append(dict(row))
     return flows
+
+
+def historical_cards(root, flows, reset_at):
+    """Recover the original topic version even after it leaves the current pool."""
+    remaining = set(flows)
+    found = {}
+    path = selection.store_root(root) / "data/selection" / f"{PROJECT}.sqlite"
+    if not remaining or not path.is_file():
+        return found
+    with closing(selection.connect(path, readonly=True)) as db:
+        for raw, in db.execute("SELECT state FROM snapshots ORDER BY pool_revision DESC"):
+            state = json.loads(raw)
+            for category in ("active", "backups"):
+                for slot in state.get(category, []):
+                    for card in slot["angles"]:
+                        try:
+                            flow = flow_for(card, reset_at)
+                            _, _, deadline = handoff_window(card)
+                        except (KeyError, ValueError, TypeError):
+                            continue
+                        if flow in remaining:
+                            found[flow] = {**card, "handoff_until": deadline.isoformat()}
+                            remaining.remove(flow)
+            if not remaining:
+                break
+    return found
+
+
+def daily_allocation(root, cards, prior, now, reset_at):
+    attempted = {flow for flow, chain in prior.items() if chain["started_today"]}
+    known = {card["flow"]: card for card in cards if card["flow"] in attempted}
+    known.update(historical_cards(root, attempted - known.keys(), reset_at))
+    released = set()
+    for flow in attempted:
+        chain, card = prior[flow], known.get(flow)
+        if not card or chain["unfinished"]:
+            continue  # Missing evidence or in-flight work is not a free slot.
+        deadline = selection.timestamp(card["handoff_until"])
+        if now < deadline:
+            continue  # Still eligible for the existing retry path.
+        if any(row["delivered_at"] and row["delivered_at"] <= deadline.timestamp() * 1000
+               and brief_receipt(row, card) for row in chain["planning_receipts"]):
+            continue  # A real, timely planning brief consumed today's place.
+        released.add(flow)
+    occupied = attempted - released
+    major_started = any(flow in known and not selection.launch_priority.rank(known[flow]) for flow in occupied)
+    return occupied, major_started, {"started_today": len(occupied), "attempted_today": len(attempted),
+                                    "released_today": len(released), "released_flows": sorted(released),
+                                    "daily_limit": BATCH_SIZE}
 
 
 def ready_cards(cards, prior):
@@ -150,9 +243,7 @@ def run(root, home, now, requested=None, *, batch=False):
                   if any(status not in FINISHED_STATUSES
                          for role in ("topics", "planning")
                          for status in prior.get(card["flow"], {}).get(role, []))]
-        started = {flow for flow, chain in prior.items() if chain["started_today"]}
-        major_started = any(card["flow"] in started and not selection.launch_priority.rank(card)
-                            for card in cards)
+        started, major_started, usage = daily_allocation(root, cards, prior, now, project["lastResetAt"])
         ready = list(ready_cards(cards, prior))
         if active:
             ready = [(card, attempt) for card, attempt in ready if not selection.launch_priority.rank(card)]
@@ -161,11 +252,11 @@ def run(root, home, now, requested=None, *, batch=False):
         attempts = {card["flow"]: attempt for card, attempt in ready}
         if not allotment:
             return {"status": "handoff_in_progress" if active else "no_eligible_topic",
-                    "pool_revision": revision, "started_today": len(started), "daily_limit": BATCH_SIZE}
+                    "pool_revision": revision, **usage}
         items = [ready_payload(card, attempts[card["flow"]], revision, prior) for card in allotment]
         if batch:
             return {"status": "ready", "project_id": PROJECT, "pool_revision": revision,
-                    "batch_size": BATCH_SIZE, "started_today": len(started), "daily_limit": BATCH_SIZE,
+                    "batch_size": BATCH_SIZE, **usage,
                     "items": items}
         return items[0]
     else:

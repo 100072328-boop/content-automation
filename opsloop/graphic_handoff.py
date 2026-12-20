@@ -57,32 +57,6 @@ def call_rows(db, root, sender, recipient):
     """, (sender, recipient, str(root), str(root)))
 
 
-def brief_receipt(row, card):
-    if (row["status"], row["work_status"], row["delivery_status"]) != ("done", "done", "delivered"):
-        return None
-    lines = (row["result_summary"] or "").strip().splitlines()
-    if not lines:
-        return None
-    if lines[0].startswith("策划回执 "):
-        try:
-            receipt = json.loads(lines[0].removeprefix("策划回执 "))
-            if receipt["decision"] != "接单" or receipt["title"] != card["title"]:
-                return None
-            brief = receipt["brief"]
-        except (KeyError, ValueError, TypeError):
-            return None
-    elif (lines[0] == "接单"
-          and any(f'《{card["title"]}》' in line and card["angle_ref"] in line for line in lines)):
-        brief = [line.removeprefix("- ") for line in lines
-                 if re.match(r"^- (?:内部小简报)?第 [1-5] 行：", line)]
-    else:
-        return None
-    if (not isinstance(brief, list) or not 3 <= len(brief) <= 5
-            or any(not isinstance(line, str) or not 0 < len(line.strip()) <= 1000 for line in brief)):
-        return None
-    return brief
-
-
 def next_attempt(rows, held_works, root, flow):
     finished_attempts = []
     for row in rows:
@@ -156,7 +130,7 @@ def run(root, home, now, action, flow=None, work=None):
             continue
         delivered = plan["delivered_at"]
         valid_plan = delivered and (not reset or delivered / 1000 > selection.timestamp(reset).timestamp())
-        brief = brief_receipt(plan, card) if valid_plan else None
+        brief = planning.brief_receipt(plan, card) if valid_plan else None
         if not brief:
             excluded.append({"flow": key, "planning_work": plan["work_ref"], "reason": "no_accepted_brief"})
             continue
