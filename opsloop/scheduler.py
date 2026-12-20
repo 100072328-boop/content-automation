@@ -165,7 +165,10 @@ class Scheduler:
                         for key in ("priority_sources", "deprioritized_sources"))
                     or not trial["priority_sources"]
                     or any(self.sources[sid].get("intelligence", {}).get("role") not in ("media", "specialist")
-                           for sid in trial["priority_sources"])):
+                           for sid in trial["priority_sources"])
+                    or not isinstance(trial.get("first_run_priority_sources", []), list)
+                    or any(not isinstance(sid, str) or sid not in self.sources
+                           for sid in trial.get("first_run_priority_sources", []))):
                 raise rss.CollectionError("覆盖试运行配置无效")
 
     def _init_db(self):
@@ -259,9 +262,21 @@ class Scheduler:
         review = self._trial_review() if now >= end else None
         return bool(review and review["retain_extra"])
 
+    def _first_priority_check(self, source, job):
+        if (not self.trial or source["source_id"] not in self.trial.get("first_run_priority_sources", [])
+                or job["reason"] != "scheduled" or job["mode"] != "baseline" or job["attempts"]):
+            return False
+        # The one-time allowance belongs to the source configuration, including
+        # a request that was reserved but interrupted before its run was stored.
+        return not self.db.execute("""SELECT 1 FROM dispatch_jobs j
+            JOIN dispatch_requests r ON r.job_id=j.id
+            WHERE j.project=? AND j.source=? AND j.config=? LIMIT 1""",
+            (*self.identity(source), source["config_version"])).fetchone()
+
     def _priority_check(self, source, job):
         return (self.trial and source["source_id"] in self.trial["priority_sources"]
-                and job["reason"] in ("scheduled", "news_detail") and job["mode"] in ("live", "baseline"))
+                and job["reason"] in ("scheduled", "news_detail") and job["mode"] in ("live", "baseline")
+                or self._first_priority_check(source, job))
 
     def _recovery_at(self, source, now):
         if not self.trial or now < self.trial["starts_at"]:
@@ -535,10 +550,17 @@ class Scheduler:
                 if (source.get("format") == "official_news_index" and source.get("poll_enabled", True)
                         and not state["blocked"]):
                     self._queue_news_detail(source, now)
+                if (extra_active and not state["blocked"]
+                        and source["source_id"] in self.trial.get("first_run_priority_sources", [])):
+                    waiting = self.db.execute("""SELECT * FROM dispatch_jobs WHERE project=? AND source=?
+                        AND status='waiting' AND reason='scheduled' AND mode='baseline' AND attempts=0
+                        AND due>? AND staged IS NULL""", (*identity, now))
+                    for job in waiting.fetchall():
+                        if self._first_priority_check(source, job) and self._budget_lane(source, job, now) == "priority":
+                            due, _, _, _ = self._request_ready_at(source, job, now)
+                            if due < job["due"]:
+                                self.db.execute("UPDATE dispatch_jobs SET due=? WHERE id=?", (due, job["id"]))
                 if not source.get("poll_enabled", True) or state["blocked"] or state["next_due"] > now:
-                    continue
-                priority = extra_active and source["source_id"] in self.trial["priority_sources"]
-                if pressure and not priority:
                     continue
                 recovery_at = self._recovery_at(source, now)
                 if recovery_at and recovery_at > now:
@@ -546,6 +568,9 @@ class Scheduler:
                 prior = self.db.execute("""SELECT last_success_at FROM source_health
                   WHERE project_id=? AND source_id=?""", identity).fetchone()
                 mode = "live" if state["coverage_end"] or (prior and prior[0]) else "baseline"
+                priority = extra_active and self._priority_check(source, {"reason": "scheduled", "mode": mode, "attempts": 0})
+                if pressure and not priority:
+                    continue
                 result = self._enqueue(source, "scheduled", "schedule:" + source["config_version"] + ":" + state["next_due"],
                                        mode, None, None, None, None, now)
                 if result["status"] in ("queued","merged","duplicate"):
@@ -1027,7 +1052,7 @@ class Scheduler:
                         and job["mode"] in ("live", "baseline")):
                     return (2, "", -poll_priority, job["mode"] != "live")
                 if lane == "priority":
-                    return (3, due, 0, False)
+                    return (3, source["source_id"] not in self.trial["priority_sources"], due, False)
                 if due <= shift(now, -6 * 3600):
                     return (4, due, -poll_priority, job["mode"] != "live")
                 return (5, "", 1 if job["source"] in deprioritized else -poll_priority,
@@ -1375,6 +1400,7 @@ class Scheduler:
             result["scheduler"]["coverage_trial"] = {
                 "starts_at": start, "ends_at": end, "extra_active": self._extra_active(now),
                 "lanes": self.lane_budgets(now), "priority_sources": self.trial["priority_sources"],
+                "first_run_priority_sources": self.trial.get("first_run_priority_sources", []),
                 "review": self._trial_review(),
             }
         for source in result["scheduler"]["sources"]:

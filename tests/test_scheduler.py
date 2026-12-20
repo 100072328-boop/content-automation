@@ -125,6 +125,40 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(dict(scheduler.db.execute("SELECT budget_lane,COUNT(*) FROM dispatch_requests GROUP BY budget_lane")),
                          {"routine": 1, "priority": 2})
 
+    def test_new_source_priority_releases_waiting_baseline_only_once(self):
+        self.config["scheduler"].update(project_request_limit=1, global_request_limit=1)
+        self.enable_trial(priority_requests=2, hotspot_requests=1)
+        self.source["poll_enabled"] = False
+        new_source = dict(self.source, source_id="new-ai-source", poll_enabled=True,
+                          intelligence={"publisher_id": "new-ai", "role": "primary", "region": "international"})
+        self.config["sources"].append(new_source)
+        scheduler = self.open()
+        with scheduler.db:
+            request = scheduler.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                           (scheduler.project, "previous", stamp(self.clock)))
+            scheduler.db.execute("INSERT INTO dispatch_requests(request_id,scope,budget_lane) VALUES(?,?,?)",
+                                 (request.lastrowid, "other.example", "routine"))
+        with patch("opsloop.scheduler.read_snapshot") as fetch:
+            scheduler.tick()
+            fetch.assert_not_called()
+        before = scheduler.db.execute("SELECT id,due,status FROM dispatch_jobs WHERE source=?",
+                                      (new_source["source_id"],)).fetchone()
+        self.assertEqual(before["status"], "waiting")
+        self.assertGreater(before["due"], stamp(self.clock))
+        self.config["scheduler"]["coverage_trial"]["first_run_priority_sources"] = [new_source["source_id"]]
+        scheduler = self.open()
+        with patch("opsloop.scheduler.read_snapshot", return_value=self.snapshot()) as fetch:
+            scheduler.tick()
+            fetch.assert_called_once()
+        reserved = scheduler.db.execute("SELECT budget_lane FROM dispatch_requests WHERE job_id=?",
+                                        (before["id"],)).fetchone()
+        self.assertEqual(reserved["budget_lane"], "priority")
+        self.assertEqual(scheduler.db.execute("SELECT status FROM dispatch_jobs WHERE id=?",
+                                              (before["id"],)).fetchone()[0], "done")
+        for mode in ("baseline", "live"):
+            job = {"mode": mode, "reason": "scheduled", "attempts": 0}
+            self.assertEqual(scheduler._budget_lane(new_source, job, stamp(self.clock)), "routine")
+
     def test_shared_official_bulletin_does_not_enqueue_its_own_detail(self):
         source = {
             "source_id": "ssi-news", "name": "SSI", "format": "official_news_index",
