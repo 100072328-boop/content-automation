@@ -9,7 +9,7 @@ import re
 import sqlite3
 import sys
 
-from . import content_expiry, graphic_handoff, planning_handoff, publish_archive, xhs_payload
+from . import concrete_structure, content_expiry, graphic_handoff, planning_handoff, publish_archive, xhs_payload
 from .production_receipt import asset_bytes, graphic_works, package_for
 from .project_control import PROJECT, ProjectGate
 
@@ -25,6 +25,7 @@ RESULTS = {
     "QUALITY_REVIEW_REQUIRED": "待人工复核",
 }
 PREFIX = "质检回执 "
+MAX_RECEIPT_CHARS = 160000
 DONE = ("done", "done", "delivered")
 ROLE_NAMES = {"跨行业内容总控bot": "control", "跨行业内容质检bot": "quality",
               "跨行业内容图文bot": "article", "跨行业内容视频bot": "video"}
@@ -76,9 +77,22 @@ def review_source(root, work, package):
                 remaining -= len(block)
             if remaining or handle.read(1) or digest.hexdigest() != expected:
                 raise ValueError(f"送检文件哈希不符：{name}")
+    production_check = manifest.get("production_check", {})
+    if not isinstance(production_check, dict):
+        raise ValueError("送检清单生产检查无效")
+    marker = production_check.get("concrete_structure_review")
+    if marker not in (None, "pass"):
+        raise ValueError("送检清单具象主体结构检查未通过")
     result = {"title": variant["title"], "format": variant["format"], "source_work": work,
-              "manifest": package["manifest"], "package_sha256": package["sha256"]}
+              "manifest": package["manifest"], "package_sha256": package["sha256"],
+              "structure_review_required": marker == "pass"}
     if variant["format"] == "image_note":
+        cards = variant.get("card_order")
+        if (not isinstance(cards, list) or not 1 <= len(cards) <= 18
+                or len(set(cards)) != len(cards) or any(name not in entries for name in cards)):
+            raise ValueError("送检图卡页序无效")
+        result["card_order"] = list(cards)
+        result["card_sha256"] = [entries[name][1] for name in cards]
         note_file = variant["note_file"]
         note = asset_bytes((publish_archive.confined(path.parent, path.parent / note_file),
                             *entries[note_file])).decode("utf-8")
@@ -95,19 +109,31 @@ def short(value, limit):
 
 
 def parse_receipt(line, flow, work, source):
-    """Ignore prose and test fixtures; only use the bounded, versioned first line."""
-    if not line.startswith(PREFIX) or len(line) > 5000:
+    """Use only the bounded, versioned receipt first line.
+
+    Packages made under the concrete-object gate carry
+    ``structure_review_required`` and must return schema 1.1 with the exact
+    card order and per-page hashes.  Unmarked historical packages may keep
+    using a valid 1.0 receipt.
+    """
+    if not line.startswith(PREFIX) or len(line) > MAX_RECEIPT_CHARS:
         return None
     try:
         receipt = json.loads(line[len(PREFIX):])
-        if not isinstance(receipt, dict) or (
-            receipt.get("schema_version"), receipt.get("mode"), receipt.get("project_id"),
+        if not isinstance(receipt, dict):
+            return None
+        version = receipt.get("schema_version")
+        required = source.get("structure_review_required") is True
+        if version not in ("1.0", "1.1") or (required and version != "1.1"):
+            return None
+        if (
+            receipt.get("mode"), receipt.get("project_id"),
             receipt.get("flow"), receipt.get("review_work"), receipt.get("source_work"),
             receipt.get("manifest"), receipt.get("package_sha256"),
-        ) != ("1.0", "internal", PROJECT, flow, work, source["source_work"], source["manifest"],
+        ) != ("internal", PROJECT, flow, work, source["source_work"], source["manifest"],
               source["package_sha256"]):
             return None
-        code, summary = receipt["result_code"], receipt["summary"]
+        code, summary = receipt.get("result_code"), receipt.get("summary")
         issues = receipt.get("issues", [])
         if (code not in RESULTS or not short(summary, 240) or not isinstance(issues, list) or len(issues) > 8
                 or receipt.get("policy_decision_ref") is not None
@@ -118,11 +144,21 @@ def parse_receipt(line, flow, work, source):
         if any(not isinstance(issue, dict) or not all(short(issue.get(key), limit) for key, limit in (
                 ("location", 90), ("problem", 180), ("owner", 32))) for issue in issues):
             return None
+        if version == "1.1":
+            expected_cards, expected_hashes = source.get("card_order"), source.get("card_sha256")
+            if (receipt.get("card_order") != expected_cards
+                    or receipt.get("card_sha256") != expected_hashes):
+                return None
+            structure = concrete_structure.validate_structure_review(
+                receipt.get("structure_review"), expected_hashes, label="质检 Bot 具象主体结构审查")
+            if code == "QUALITY_CLEAR" and not structure["passed"]:
+                return None
+            if structure["failed"] and code != "QUALITY_REWORK":
+                return None
         return {"code": code, "label": RESULTS[code], "summary": summary,
                 "issues": [{key: item[key] for key in ("location", "problem", "owner")} for item in issues]}
     except (ValueError, KeyError, TypeError, RecursionError):
         return None
-
 
 def receipts(db, matches, root, *, limit=10, now=None, deadlines=None):
     rows = graphic_works(db, matches, root, role="quality")
@@ -154,8 +190,7 @@ def receipts(db, matches, root, *, limit=10, now=None, deadlines=None):
                 "at": row["delivered_at"] or row["created_at"], "mode": "内部审阅"}
         if delivered(row):
             line = (row["result_summary"] or "").strip().partition("\n")[0].strip()
-            source = {"source_work": source_work, "manifest": package["manifest"],
-                      "package_sha256": package["sha256"]}
+            source = review_source(root, source_work, package)
             receipt = parse_receipt(line, flow, work, source)
             if now is not None and content_expiry.review_expired(
                     flow, deadlines, package, datetime.fromtimestamp(row["delivered_at"] / 1000, timezone.utc)):
@@ -222,7 +257,7 @@ def main():
                     raise ValueError("成品已超过36小时时效，禁止送检")
                 if ProjectGate(root).state() != state:
                     raise ValueError("核验期间项目状态发生变化")
-                print(json.dumps({"status": "ready", "schema_version": "1.0", "mode": "internal",
+                print(json.dumps({"status": "ready", "schema_version": "1.1" if source.get("structure_review_required") else "1.0", "mode": "internal",
                                   "project_id": PROJECT, "flow": flow, "review_work": args.work,
                                   **source}, ensure_ascii=False))
                 return 0

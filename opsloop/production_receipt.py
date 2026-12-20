@@ -135,6 +135,13 @@ def _read_verified_package(root, link, project, work_ref, flow, *, media="articl
             or candidate["delivery_status"] != "not_submitted"
             or inputs["work_ref"] != f"#{work_ref}" or inputs["flow_ref"] != flow):
         raise ValueError("成品清单与工单信息不一致")
+    production_check = data.get("production_check", {})
+    if not isinstance(production_check, dict):
+        raise ValueError("成品清单生产检查无效")
+    structure_marker = production_check.get("concrete_structure_review")
+    if structure_marker not in (None, "pass"):
+        raise ValueError("成品清单具象主体结构检查未通过")
+    structure_required = structure_marker == "pass"
     title = variant["title"].strip()
     priority = "major_launch" if inputs.get("editorial_priority") == "major_launch" else "standard"
     identity = publish_archive.package_identity(path.relative_to(root).as_posix(), sha256(raw).hexdigest())
@@ -164,7 +171,9 @@ def _read_verified_package(root, link, project, work_ref, flow, *, media="articl
         labels = [path.stem.split("_", 1)[-1] for path, _, _ in images]
     return {"title": title, "note": note, "images": images, "labels": labels, "identity": identity,
             "manifest": path.relative_to(root).as_posix(), "sha256": sha256(raw).hexdigest(),
-            "editorial_priority": priority, "sourceDeadline": source_deadline}
+            "editorial_priority": priority, "sourceDeadline": source_deadline,
+            "card_order": list(cards), "card_sha256": [entry[2] for entry in images],
+            "structure_review_required": structure_required}
 
 
 def asset(folder, name, records, extensions, limit):

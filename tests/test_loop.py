@@ -63,6 +63,8 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(self.loop.snapshots(scheduled["job_id"])[0]["metrics"]["conversions"], 20)
         review = self.loop.review(scheduled["job_id"])
         self.assertGreater(review["score"], 50)
+        self.assertEqual(review["features"]["structure"], "步骤清单")
+        self.assertTrue(review["features"]["structure_basis"]["source_structures"])
         self.assertEqual(len(self.loop.list("feedback")), 1)
         self.loop.review(scheduled["job_id"])
         self.assertEqual(self.loop.list("feedback")[0]["sample_count"], 1)
@@ -71,6 +73,43 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(updated["breakdown"]["feedback_samples"], 1)
         self.assertEqual([e["state"] for e in self.loop.events(scheduled["job_id"])],
                          ["scheduled", "simulated", "published"])
+
+    def test_expression_adapts_to_information_type_and_platform(self):
+        sources = [
+            {"platform": "wechat", "url": "https://example.org/announcement",
+             "title": "工具开放批量字段提取", "published_at": iso(-1), "tags": ["产品公告"],
+             "audience": "运营负责人", "structure": "公告/事实说明", "text": "只公布开放范围和使用限制",
+             "metrics": {"views": 1000, "likes": 30, "comments": 5, "shares": 5, "saves": 10}},
+            {"platform": "xiaohongshu", "url": "https://example.org/steps",
+             "title": "餐饮门店每日对账步骤", "published_at": iso(-1), "tags": ["门店对账"],
+             "audience": "店长", "structure": "清单/步骤型", "text": "按顺序核对账目并标注条件",
+             "metrics": {"views": 1200, "likes": 40, "comments": 8, "shares": 6, "saves": 12}},
+            {"platform": "douyin", "url": "https://example.org/compare",
+             "title": "两类协作工具的区别与取舍", "published_at": iso(-1), "tags": ["协作工具对比"],
+             "audience": "采购负责人", "structure": "对比型", "text": "按同一口径比较差异和选择条件",
+             "metrics": {"views": 1500, "likes": 50, "comments": 9, "shares": 7, "saves": 14}},
+        ]
+        self.loop.ingest(sources)
+        self.loop.topics()
+        topic_ids = {row["keyword"]: row["id"] for row in self.loop.list("topics")}
+        plans = {}
+        first_lines = {}
+        platform_bodies = {keyword: set() for keyword in topic_ids}
+        for keyword, topic_id in topic_ids.items():
+            content = self.loop.produce(topic_id)
+            plans[keyword] = {item["platform"]: item["media"]["expression_plan"] for item in content}
+            first_lines[keyword] = {item["platform"]: item["body"].splitlines()[0] for item in content}
+            for item in content:
+                self.assertNotIn("？", item["body"])
+                self.assertNotIn("?", item["body"])
+                platform_bodies[keyword].add(item["body"])
+        self.assertEqual(plans["产品公告"]["wechat"]["type"], "announcement")
+        self.assertEqual(plans["门店对账"]["wechat"]["type"], "procedure")
+        self.assertEqual(plans["协作工具对比"]["wechat"]["type"], "comparison")
+        self.assertEqual(len({plans[keyword]["wechat"]["label"] for keyword in topic_ids}), 3)
+        self.assertEqual(len({first_lines[keyword]["wechat"] for keyword in topic_ids}), 3)
+        for keyword in topic_ids:
+            self.assertEqual(len(platform_bodies[keyword]), 4)
 
     def test_auto_analysis_metadata_provenance(self):
         source = dict(self.items[0])

@@ -85,8 +85,13 @@ def source_evidence(root, work, reset, *, home=None, workspace=None, require_rev
                     break
             if package is None:
                 raise Block("PACKAGE_INVALID")
-            quality.review_source(root, work, package)
-            binding = {"source_work": work, "manifest": package["manifest"], "package_sha256": package["sha256"]}
+            reviewed = quality.review_source(root, work, package)
+            binding = {"source_work": work, "manifest": package["manifest"],
+                       "package_sha256": package["sha256"],
+                       "structure_review_required": reviewed.get("structure_review_required") is True}
+            for key in ("card_order", "card_sha256"):
+                if key in reviewed:
+                    binding[key] = reviewed[key]
             if not require_review:
                 return binding
             source_deadline = content_expiry.source_deadline(

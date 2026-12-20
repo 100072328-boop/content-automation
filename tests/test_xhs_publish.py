@@ -1,3 +1,4 @@
+import base64
 import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -12,6 +13,12 @@ from unittest.mock import patch
 from opsloop import xhs_policy as policy, xhs_publish as publisher, xhs_schedule as schedule
 from opsloop.project_control import ProjectGate, write_json
 from opsloop.publish_archive import archive_entries, read_json
+
+
+FIRST_PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==")
+SECOND_PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYPj/HwADAgH/5ncLrgAAAABJRU5ErkJggg==")
 
 
 class XiaohongshuPublishTest(unittest.TestCase):
@@ -72,7 +79,7 @@ class XiaohongshuPublishTest(unittest.TestCase):
         folder = self.root / "交付" / work
         folder.mkdir(parents=True)
         note = "# 隔离验收\n正文。示例来源 https://example.invalid/\n\nAI 参与说明：隔离样件。"
-        assets = {"正文.md": note.encode(), "首图.png": b"first", "尾图.png": b"second"}
+        assets = {"正文.md": note.encode(), "首图.png": FIRST_PNG, "尾图.png": SECOND_PNG}
         variant = {"project_id": publisher.PROJECT, "title": "隔离验收", "format": "image_note",
                    "note_file": "正文.md", "card_order": ["首图.png", "尾图.png"]}
         entries = []
@@ -350,8 +357,10 @@ class XiaohongshuPublishTest(unittest.TestCase):
         self.db.execute("DELETE FROM works WHERE work_ref='W12'")
         self.db.execute("DELETE FROM calls WHERE call_id='W12'")
         self.db.commit()
-        (self.worker / "交付/W1/首图.png").write_bytes(b"other")
-        self.assertEqual("HARNESS_OR_PACKAGE_UNAVAILABLE", publisher.submit(self.worker, "xhs-W1", fail)["reason"])
+        tampered = bytearray(FIRST_PNG)
+        tampered[20] ^= 1
+        (self.worker / "交付/W1/首图.png").write_bytes(bytes(tampered))
+        self.assertEqual("PACKAGE_INVALID", publisher.submit(self.worker, "xhs-W1", fail)["reason"])
         gate = ProjectGate(self.worker)
         gate.save("paused")
         self.assertEqual([], publisher.dispatch(self.worker))

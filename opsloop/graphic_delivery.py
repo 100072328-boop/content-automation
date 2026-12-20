@@ -160,6 +160,7 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
         }
         manifest["license_manifest"]["images"] = "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
         manifest["production_check"]["xhs_visual_self_review"] = "pass"
+        manifest["production_check"]["concrete_structure_review"] = "pass"
         if "similarity" in audit["rendered"]:
             manifest["production_check"]["xhs_layout_diversity"] = "pass"
     elif card_images is not None:

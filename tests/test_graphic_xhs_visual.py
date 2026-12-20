@@ -51,6 +51,11 @@ class TestXhsVisual(unittest.TestCase):
             "visual": {k: {"grade": 5, "evidence": "合成评分仅验证程序规则"} for k in xhs_visual.VISUAL},
             "copy": {k: {"result": "pass", "evidence": "合成评分仅验证程序规则"} for k in xhs_visual.COPY},
             "cards": [{"page": i, "result": "pass", "observed": "合成检查"} for i in range(1, 6)],
+            "structure_review": [{
+                "page": i, "sha256": rendered["images"][i - 1]["sha256"], "presence": "none", "objects": [],
+                "evidence": "合成色块图无具象主体，已检查整张原图",
+                "no_object_reason": "测试图仅由纯色背景组成，没有车辆、人体、建筑、设备等具象物体",
+            } for i in range(1, 6)],
             "blockers": [],
         }]}
         return draft, paths
@@ -209,6 +214,7 @@ class TestXhsVisual(unittest.TestCase):
         manifest = json.loads((out / "成品清单.json").read_text())
         self.assertEqual(manifest["content_variant"]["visual_style"], "xhs-five-v2/04")
         self.assertIn("出图自审.json", [row["path"] for row in manifest["package_manifest"]["files"]])
+        self.assertEqual(manifest["production_check"]["concrete_structure_review"], "pass")
         self.assertEqual((out / "card-01.png").read_bytes(), paths[0].read_bytes())
         altered = copy.deepcopy(draft)
         altered["cards"][0]["body"] += "换稿。"
@@ -223,3 +229,55 @@ class TestXhsVisual(unittest.TestCase):
         self.protocol["review"]["rounds"][0]["blockers"] = ["首图读者看不到主标题"]
         with self.assertRaisesRegex(ValueError, "自审未达线或有阻断"):
             xhs_visual.approved_review(draft, paths)
+
+    def vehicle_record(self, row):
+        record = copy.deepcopy(row["structure_review"][0])
+        record.update(presence="present", evidence="合成测试：核对第 1 页实图车辆的结构与连接")
+        record.pop("no_object_reason", None)
+        record["objects"] = [{
+            "name": "合成测试车辆", "kind": "vehicle",
+            "checks": {key: "pass" for key in ("structure", "proportion", "perspective", "connections")},
+            "evidence": "合成测试：轮拱、轴距、车身连接和透视关系一致",
+            "reference": "合成测试：可靠车型三视图",
+        }]
+        return record
+
+    def test_concrete_structure_record_is_required_and_persisted_with_the_package(self):
+        draft, paths = self.draft_with_review()
+        row = draft["xhs_visual"]["review"]["rounds"][0]
+        row["structure_review"][0] = self.vehicle_record(row)
+        audit = xhs_visual.approved_review(draft, paths)
+        saved = audit["review"]["rounds"][0]["structure_review"][0]
+        self.assertEqual("present", saved["presence"])
+        self.assertEqual(row["image_sha256"][0], saved["sha256"])
+        self.assertEqual({"pass"}, set(saved["objects"][0]["checks"].values()))
+        item = {"format": "image_note", "planning_work": "W1", "angle_ref": "test",
+                "evidence": [{"claim_ref": "test", "publisher": "TEST", "source_url": "https://example.test/test"}]}
+        out = self.root / "concrete-record"
+        out.mkdir()
+        graphic_delivery.write_package(out, "test", "test", "W2", item, draft, card_images=paths)
+        stored = json.loads((out / "出图自审.json").read_text())
+        self.assertEqual(saved, stored["review"]["rounds"][0]["structure_review"][0])
+
+    def test_vehicle_failure_and_unknown_block_even_with_full_visual_and_copy_scores(self):
+        for state in ("fail", "unknown"):
+            with self.subTest(state=state):
+                draft, paths = self.draft_with_review()
+                row = draft["xhs_visual"]["review"]["rounds"][0]
+                record = self.vehicle_record(row)
+                record["objects"][0]["checks"]["connections"] = state
+                row["structure_review"][0] = record
+                visual, copy, failures = xhs_visual.assessment(row, len(paths))
+                self.assertEqual(100, visual)
+                self.assertEqual(100, copy)
+                self.assertGreater(failures, 0)
+                with self.assertRaisesRegex(ValueError, "视觉自审未达线或有阻断"):
+                    xhs_visual.approved_review(draft, paths)
+
+    def test_a_recognizable_vehicle_note_without_structure_record_cannot_pass(self):
+        draft, paths = self.draft_with_review()
+        row = draft["xhs_visual"]["review"]["rounds"][0]
+        row["cards"][0]["observed"] = "车辆轮廓可辨，整体完成"
+        row.pop("structure_review")
+        with self.assertRaisesRegex(ValueError, "具象主体结构审查"):
+            xhs_visual.assessment(row, len(paths))

@@ -58,7 +58,7 @@ ROLE_DOCUMENTS = (
     "总控Bot运行指令.md", "监控Bot运行指令.md", "采集Bot使用说明.md",
     "分析Bot批量分析规则.md", "选题Bot使用说明.md", "选题Bot证据核验规则.md",
     "策划交接与36小时线索规则.md", "策划简报自动交图文.md", "正式题池自动交策划.md",
-    "图文Bot运行指令.md", "小红书图文五风格运行规则.md", "重要新品发布优先规则.md",
+    "图文Bot运行指令.md", "小红书图文五风格运行规则.md", "图文具象主体结构质量规则.md", "重要新品发布优先规则.md",
     "质检Bot运行指令.md", "发布Bot运行指令.md", "互动Bot运行指令.md",
     "数据Bot运行指令.md", "优化Bot运行指令.md",
 )
@@ -178,6 +178,7 @@ def role_for_document(path, root=None):
         "策划交接与36小时线索规则.md": "topics,planning",
         "策划简报自动交图文.md": "planning,article,video",
         "正式题池自动交策划.md": "topics,planning",
+        "图文具象主体结构质量规则.md": "article,quality,control,planning",
         "重要新品发布优先规则.md": "shared",
     }
     return overlap.get(name) or role_for_name(name)

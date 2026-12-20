@@ -9,7 +9,7 @@ import re
 import sys
 
 from PIL import Image
-from . import xhs_diversity
+from . import concrete_structure, xhs_diversity
 
 VERSION = "xhs-five-v2"
 OPEN_VERSION = "xhs-open-v3"
@@ -259,6 +259,12 @@ def assessment(row, count):
                 note(card.get(key), f"{pos:02d} 修图要求 {key}")
     if critical:
         copy = min(copy, 95)
+    # Concrete objects have a separate, non-compensating gate.  A high visual
+    # score or a previous "outline is recognizable" note cannot excuse a
+    # distorted vehicle, person, building or machine.
+    structure = concrete_structure.validate_structure_review(
+        row.get("structure_review"), row["image_sha256"], label="制作 Bot 具象主体结构审查")
+    failures += len(structure["blocking"])
     return visual, copy, failures
 
 

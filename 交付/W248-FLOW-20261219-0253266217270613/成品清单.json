@@ -1,0 +1,152 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261219-0253266217270613",
+      "work_ref": "#W248",
+      "planning_work": "#W232",
+      "angle_ref": "rss-angle-auto-c33819df7db53aa389663bf1@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2010,
+        "sha256": "bada54732097c965c5b6f28e98d5baaf79906bd0d3301a8b078f0cc43987a01f"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2893,
+        "sha256": "8ee1d89e7dfff2bececaab76860d91d154adad2c0e3042305a6821b45bec8221"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 135807,
+        "sha256": "a5f57dea470ab594105b6936b386aec5fb5d6394ef7f7f8df7572dcc34def200",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 130970,
+        "sha256": "26564909b8f69b4e340fd2a3216f856c6ed3dcbecb047359050848e1a9998e4e",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 156532,
+        "sha256": "87c2349853f3c36d9e9db3645bd4a433b4d81afafcdcdef64c028d5dcd8ace40",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 137387,
+        "sha256": "d37236ab0dd872ff6acb887f54353c3ddb9f0a9475ca4980fdbe8f84ba8b85e4",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 146253,
+        "sha256": "06f1a08fe7c8f86d74ae8e19f1889c01229bdcbaa3225d7b186a8416cb701972",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 29923,
+        "sha256": "35b45a394daab937e9a5c8e964b98abb9a9f53f266b5b486b6fc8bc7059dbf49"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AM60三合一：办公外设怎么变？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/05",
+    "card_titles": [
+      "三合一，办公外设怎么变？",
+      "桌面操作：先看按键与连接",
+      "会议记录：看录音与同步",
+      "汇报演示：站起来以后",
+      "一机三用，先核对三件事"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "05",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-c33819df7db53aa389663bf1:announcement@1",
+        "claim": "据IT之家报道，据 IT 之家报道，科大讯飞推出并开启预售的 AM60 将 AI 鼠标、数字激光演示器与 AI 录音笔整合为一体，面向移动办公、会议记录和汇报演示场景。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。",
+        "publisher": "IT之家",
+        "source_title": "科大讯飞推出 AI 鼠标 AM60：磁吸录音 + 数字激光演示器，到手 657 元 - IT之家",
+        "source_url": "https://www.ithome.com/1/044/606.htm",
+        "source_locator": "IT之家 12 月 19 日消息，科大讯飞推出录音鼠标 AM60，定价为 697 元，现已开始预售，预售到手价 657 元。\n这款鼠标厚 12.5mm，重约 59g，采用环形镂空设计；该产品定位“一机三用”，将 AI 鼠标、数字激光演示器与 AI 录音笔整合为一体，面向移动办公、会议记录与汇报演示场景。",
+        "source_sha256": "a89804e11ab55b7b5c21cc8a315198334bf454495a188abbf4c51ac9dbb0e900",
+        "source_published_at": "2026-12-19T13:44:11+00:00",
+        "source_ref": "source-rss-auto-c33819df7db53aa389663bf1:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-c33819df7db53aa389663bf1:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-22T13:44:11+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-c33819df7db53aa389663bf1:announcement@1"
+      ],
+      "card-02.png": [],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": [
+        "claim-rss-auto-c33819df7db53aa389663bf1:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

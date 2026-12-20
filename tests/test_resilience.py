@@ -240,6 +240,18 @@ class ResilienceTest(unittest.TestCase):
         self.assertEqual(self.engine.rules.list(role="control"), [])
         self.assertEqual(len(self.engine.rules.history(rule_id)), 2)
 
+    def test_concrete_structure_rule_is_visible_to_make_review_and_control(self):
+        name = "图文具象主体结构质量规则.md"
+        self.assertEqual(
+            set(resilience_module.role_for_document(name).split(",")),
+            {"article", "quality", "control", "planning"},
+        )
+        (self.root / name).write_text("逐张核对具象物体结构", encoding="utf-8")
+        self.engine.refresh_rules(self.now)
+        for role in ("article", "quality", "control", "planning"):
+            titles = {rule["title"] for rule in self.engine.rules.list(role=role)}
+            self.assertIn("图文具象主体结构质量规则", titles)
+
     def test_readable_rule_copy_keeps_background_history_working(self):
         mirror = self.root.parent / "background-rules"
         (self.root / "总控Bot运行指令.md").write_text("第一版规则", encoding="utf-8")

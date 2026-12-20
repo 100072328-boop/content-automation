@@ -1,0 +1,716 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "模型接入可视为接口插接",
+      "limit": "无实际架构，线框容易令人误解技术实现",
+      "treatment": "线稿连接头及两张待核通行证标概念"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三状态有独立口径",
+      "limit": "容易叠成三张黑色信息框，近期W190近似",
+      "treatment": "大字接入、权限、开放纵列配原创标记"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "产品机制可视化",
+      "limit": "没有真实界面，复古演示会被误认为产品",
+      "treatment": "抽象像素门与两个问号凭证，不画真实OS"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "接入与账户权限是不同关系",
+      "limit": "近期多篇蓝图且缺少实际技术拓扑",
+      "treatment": "浅灰纸标注两个独立对象，条件箭头标建议"
+    },
+    "05": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "账号核对适合随手记的通行证及清单",
+      "limit": "信息贴纸多可能混淆真实账户、实际状态",
+      "treatment": "奶油雾蓝底，接入公告剪报和空白账户卡，手账纸呈三状态"
+    },
+    "06": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "接入门禁可用具象物件",
+      "limit": "刚交同样工业黑银图，且技术本身非物理硬件",
+      "treatment": "原创银色门禁与纸质通行证并列，内页暖纸"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "发布消息可作活动舞台说明；历史观察",
+      "limit": "像模型宣传海报，可能淡化当前可用边界",
+      "treatment": "暖金大门与短说明下沿"
+    },
+    "08": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "用户要确认真实调用权限，原创通行证与门禁最直觉；历史观察",
+      "limit": "没有许可产品截图，只能用明确标概念的物件",
+      "treatment": "厚边暖橙门框与蓝灰通行证静物，内页纸面三状态、两个待核证、条件门、查询单"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "权限场景可用案例票据；历史观察",
+      "limit": "真实账号截图不可伪造",
+      "treatment": "暖纸两张虚构通行证标假设，来源单独列"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "开放范围可借门的户外意象；历史观察",
+      "limit": "室外场景可能偏离软件账号",
+      "treatment": "清爽平面门路插图，标假设非真实地点"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "读公告和核实权限可用编辑稿；历史观察",
+      "limit": "近期W199纸墨旁注相似",
+      "treatment": "纸墨公告摘意和两张空核对纸，强调条件"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "产品消息可作杂志封面；历史观察",
+      "limit": "无许可实拍、不宜假录屏",
+      "treatment": "若使用仅原创概念凭证，无现场照片"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "接入不等于可用可用大字；历史观察",
+      "limit": "近期W206不等式大标题，容易重复",
+      "treatment": "三条不同状态字重与底色，不用不等号大图"
+    }
+  },
+  "selected": "08",
+  "selection_scores": {
+    "01": 67.0,
+    "02": 83.0,
+    "03": 80.0,
+    "04": 88.0,
+    "05": 93.0,
+    "06": 83.0,
+    "07": 66.0,
+    "08": 97.0,
+    "09": 83.0,
+    "10": 66.0,
+    "11": 83.0,
+    "12": 52.0,
+    "13": 86.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/08_产品静物与清晰教程/TASTE.md",
+    "rules": [
+      "厚边实物概念图突出功能对象，琥珀橙聚焦",
+      "暖白内页贴近对象作局部注释，以大字保障手机阅读",
+      "每页用独立的物件或操作核对任务，条件和性质就近标明"
+    ],
+    "avoid": "只有历史视觉观察，无原图；不复制原案例开关、真实截图、标识或文案，不伪造WorkBuddy产品界面及权限。"
+  },
+  "plans": [
+    {
+      "task": "先讲清接入与个人可用不同",
+      "question": "平台宣布接入是否就能调用？",
+      "must_read": "WorkBuddy；Qwen4-Max；订阅优先",
+      "relation": "模型接入消息不同于个人权限，门框问号表达待核对而非拒绝。",
+      "disclosure": "IT之家报道；门禁概念示意",
+      "check_360": "标题、模型、订阅优先完整",
+      "style_rule": "厚边门禁与琥珀橙主物、深底大字",
+      "composition": "上方一张抽象通行证在橙色门框前悬停，门框内中性问号面板，均无实际权限结果；底部大标题与归因。"
+    },
+    {
+      "task": "三状态分别核对",
+      "question": "接入、权限、开放有什么区别？",
+      "must_read": "已接入；当前可调用；后续开放",
+      "relation": "不同状态不是统一的进度刻度",
+      "disclosure": "报道事实与核对建议分开",
+      "check_360": "三状态及资源条件均可读",
+      "style_rule": "暖白纸、橙短签、深字",
+      "composition": "三个横向展签依次放于左上、中央、右下，同一宽度错位摆放；搭配连接器、问号通行证、开放门三个独立示意。"
+    },
+    {
+      "task": "账号权限边界",
+      "question": "同事能不能一起使用模型？",
+      "must_read": "两个账号；各自待核对；订阅优先不等于全员",
+      "relation": "假设场景两个人均未知，不下实际权限判断",
+      "disclosure": "假设示意；报道归因",
+      "check_360": "两个问号标签清晰，不出现真结果",
+      "style_rule": "奶油底与琥珀橙纸质通行证",
+      "composition": "共同公告条横贯上方，两张大通行证上下错位，均标待核对；用短注解释非真实账号。"
+    },
+    {
+      "task": "未来开放的条件",
+      "question": "是否给出了确定日期？",
+      "must_read": "有资源时；逐步；无确定日期",
+      "relation": "条件式开放，不画百分比和时间表",
+      "disclosure": "概念示意；IT之家报道",
+      "check_360": "看清条件及无具体日期",
+      "style_rule": "深底厚边门与橙短签",
+      "composition": "一扇半开的抽象门占画面右侧，左侧从条件词到开放文字；门洞不画实际用户或进度。"
+    },
+    {
+      "task": "可复用核对清单",
+      "question": "使用前向平台问什么？",
+      "must_read": "账号权限；入口与限制；最新开放说明",
+      "relation": "全是问题，不表示已获得权益",
+      "disclosure": "核对建议；非实测",
+      "check_360": "三问完整，空白未填",
+      "style_rule": "暖白纸配深色粗字和橙色编号",
+      "composition": "上部斜放一枚空通行证与短标题，主体单张大工作单三行开放问题，底部留空线与行动建议。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "2792aa6f649f5375a8d97e1916bf8b2541f9e16f5f4c2fe3eff390304770d2c1",
+        "image_sha256": [
+          "ecca1ecd2c789f05a9284e5c710716916fda4a141d818a17471c118333303888",
+          "1482c7f0d4ac17259bd193f926bf87555b47e5bf8b11eef7ef39c45cb558003b",
+          "715c1d8a19668342a7a02e288e77f21e43194a664287889efb6b1c6e6a21769e",
+          "f90b355aece4a23a7238e77474b62ac7a0d5a58ac31c2b57968a612db4513978",
+          "0e05401678042e4ac162d18ccaab2735f3a3867e4139c14a5d8ba5feef8c2647"
+        ],
+        "reference_path": "小红书开放风格-v3/08_产品静物与清晰教程/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "P1门扇关闭的外形易被误读所有账号均不能用，虽然凭证问号与说明在，需中性化门禁。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "暖橙厚边、深靛与暖白切换，正文与条件高对比。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "上图下题、错位三展签、双证、单门、单工作单版式，近期相似度无阻断。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P2 当前可调用大字像状态而非核对问题；P3不保证容易被误解为平台承诺措辞。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P1闭门含义易指向禁止；P2问号仅在小图内，需放在标题。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "原尺寸和360五页文字均可读，P1/P2仍需消除图意误读。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "五页与文案一致"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "IT之家登记原文HTTP200，官方日志未找到本次条目，不据其扩展"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "接入、订阅优先、有资源时逐步开放三事实一致；P3措辞宜改成无法推出"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1至P4注明IT之家，P5建议"
+          },
+          "status": {
+            "result": "fail",
+            "evidence": "P1闭门可能被看成已拒绝；需中性待核"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "无性能、成本、时间承诺"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P1门扇形态可能误读成禁止，P2标题语气易当已可用"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "各图均有原创示意/AI辅助"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "全组原创概念物件，无截图"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "主题、三状态、双账户、未来、核对"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "原图360无裁切"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "18码元"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "698码元含来源与AI"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "单列AI辅助资料、文案和绘制排版"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "闭合门扇可能误读为账号已被阻拦",
+            "position": "上半门框内部",
+            "expected": "仅表达需要核对，非特定账号可用结果",
+            "edit": "将关闭门改为门框内中性问号面板、与左侧通行证对应，标非真实界面",
+            "preserve": "型号、归因、主标题、订阅优先",
+            "recheck": "原图与360识别问号，不见闭门或实际拒绝"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "当前可调用像已可用状态而非核对项目",
+            "position": "中部第二展签题名",
+            "expected": "这是待核问题，不表示实际可用",
+            "edit": "标题加问号，保留报道订阅优先和我的账号能否用",
+            "preserve": "其他两状态与资源条件",
+            "recheck": "360看见问号及订阅优先"
+          },
+          {
+            "page": 3,
+            "result": "fail",
+            "observed": "不保证每个订阅账号立即可用易被读作平台保证措辞",
+            "position": "下方正文末句",
+            "expected": "报道未指明每个账号实际权限",
+            "edit": "改不能据此认定每个订阅账号立即可用",
+            "preserve": "假设两账号及均待核对",
+            "recheck": "360完整读限制且非平台承诺"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图和360：半开门示意且明确非开放进度，条件与日期限制清楚"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图和360：三个问题分别可读，建议非实测、未填任何结果"
+          }
+        ],
+        "blockers": [
+          "P1门扇闭合可能传递已拒绝的状态；P2当前可调用题名需改为核对疑问。"
+        ],
+        "similarity_observations": {}
+      },
+      {
+        "snapshot": "56087cedaa5a5728774ec2ea0a92c25dd838f0e5ddd77cdadc3e235b168bd289",
+        "image_sha256": [
+          "aa42c26f830cf62a1f94fe9a1976b7b8d853de5dbb0e4c07ca2e8dbd29b5e447",
+          "4c3381529d57001dfca66c52d0376615bc51ccfdd5ea14bcdc801a03186868bb",
+          "2e529dd0277cec0a1f69790fbc8157f9576185b4012b188d88e8eaad7cb6e1fa",
+          "f90b355aece4a23a7238e77474b62ac7a0d5a58ac31c2b57968a612db4513978",
+          "0e05401678042e4ac162d18ccaab2735f3a3867e4139c14a5d8ba5feef8c2647"
+        ],
+        "reference_path": "小红书开放风格-v3/08_产品静物与清晰教程/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "原图与360：门框内问号及待核对文字取代关闭门扇；左侧通行证与主标题独立清楚，标题与产品名均完整，非产品界面说明可见。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "深靛暖橙厚边与暖白纸内页相互呼应，白色/深字主标题、橙色关键条件对比清楚；保持产品静物与清晰教程的历史观察规则。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1上图下题、P2三个错位展签、P3上下错位通行证、P4单门右置与左条件、P5大核对单；近期六题实图对照差异明确，实测无相似提示。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P3大通行证阴影偏浓、P2三展签图标较简化，脚注低一级适合辅助阅读；不遮挡信息，细节工艺还有改善空间。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1待核对中性问号、P2当前可调用问号、P3两账号均未知、P4开放门明确非进度、P5只列问题，未画成权限拒绝或获批。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "两轮均实际打开原图和360图；第二轮五页主标题、判断问题、订阅优先、有资源时逐步开放、无具体日期及三核对项清楚，关键说明无裁切。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "P1产品名和报道句、P2三状态、P3末句、P4条件、P5三问题逐张对照草稿；P3更新为不能据此认定，正文语意未变。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "登记IT之家URL HTTP200，实际页日期2026/12/19 12:06:28，明确当天宣布接入。官方更新日志HTTP200，未在可读取文本找到该条，未用其支撑事实。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "与IT之家原文核对接入阿里Qwen4-Max、资源紧张订阅优先、未来有资源逐步面向所有用户开放三项；只引用登记claim，无模型规格及性能。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1至P4脚注IT之家及日期；P3明确假设，P5使用前核对建议，笔记分别归因及标明未实测。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1个人账号待核对，P2当前可调用？及报道订阅优先，P3两账号待核对，无实际可用/不可用结论。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "逐步开放以资源为条件，不推断日期、订阅成本、服务稳定性或购买建议。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "门框问号、通行证均为原创、不是真实产品界面或账号结果；P3假设醒目、P4非开放进度、P5空核对单。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1–P4标IT之家报道与日期，P5标使用前核对建议非实测；全部原创示意/AI辅助。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "本地原创概念图形，没有把真实产品截图、品牌标志或授权外素材当成品。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "接入区别、三状态、假设场景、开放条件、核对问题，01–05文件与页码对应。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "五原尺寸及手机图均实际检查，正文、型号和条件完整，无裁切或遮挡；P4与P5哈希和首轮相同。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题实算18 UTF-16码元≤20。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "实发正文实算698 UTF-16码元≤1000，含来源、话题与AI说明。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文单列AI参与说明：AI辅助资料整理、文案及原创示意图绘制排版；图脚原创示意/AI辅助。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "1080与360见门框中性问号、待核对、左侧个人账号概念证，撤去闭门状态；订阅优先及非产品界面可读。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "1080与360见三展签，其中当前可调用？为待核问题，订阅优先与有资源时逐步开放各自完整。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "1080与360可辨同公告、账号A/B待核对，假设非真实账号清楚，不能据此认定每个订阅账号立即可用。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "1080与360可辨条件有资源才逐步开放、非开放进度标注及不能推出日期；不宣称当前开放结果。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "1080与360可辨单张核对单三问题及建议非实测，未填权限、额度、实际入口或具体日期。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {}
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 90.0,
+      "copy": 84,
+      "blocking": 4
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "56087cedaa5a5728774ec2ea0a92c25dd838f0e5ddd77cdadc3e235b168bd289",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "aa42c26f830cf62a1f94fe9a1976b7b8d853de5dbb0e4c07ca2e8dbd29b5e447"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "4c3381529d57001dfca66c52d0376615bc51ccfdd5ea14bcdc801a03186868bb"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "2e529dd0277cec0a1f69790fbc8157f9576185b4012b188d88e8eaad7cb6e1fa"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "f90b355aece4a23a7238e77474b62ac7a0d5a58ac31c2b57968a612db4513978"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "0e05401678042e4ac162d18ccaab2735f3a3867e4139c14a5d8ba5feef8c2647"
+      }
+    ],
+    "selection_scores": {
+      "01": 67.0,
+      "02": 83.0,
+      "03": 80.0,
+      "04": 88.0,
+      "05": 93.0,
+      "06": 83.0,
+      "07": 66.0,
+      "08": 97.0,
+      "09": 83.0,
+      "10": 66.0,
+      "11": 83.0,
+      "12": 52.0,
+      "13": 86.0
+    },
+    "selected": "08",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W221",
+          "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+        },
+        {
+          "work": "W206",
+          "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+        },
+        {
+          "work": "W199",
+          "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+        },
+        {
+          "work": "W193",
+          "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+        },
+        {
+          "work": "W190",
+          "manifest_sha256": "eb020a43da0d6817ed3728e4dc955d1d438369378284cd8f863b1223a448e442"
+        },
+        {
+          "work": "W188",
+          "manifest_sha256": "8693f022326003ec8aa653dd90f3ecff8121b23a4bf65173d95973da22ea32b9"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W221",
+          "by_page": [
+            -0.023,
+            0.236,
+            0.216,
+            0.053,
+            0.694
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W206",
+          "by_page": [
+            0.071,
+            0.188,
+            0.154,
+            0.172,
+            0.232
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W199",
+          "by_page": [
+            0.245,
+            0.269,
+            0.29,
+            0.291,
+            0.196
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W193",
+          "by_page": [
+            0.118,
+            0.457,
+            0.579,
+            0.331,
+            0.485
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W190",
+          "by_page": [
+            0.061,
+            0.652,
+            0.215,
+            0.469,
+            0.297
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W188",
+          "by_page": [
+            0.027,
+            0.465,
+            0.399,
+            0.205,
+            0.332
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "看懂平台宣布接入、当前账号调用和有条件的后续开放是不同状态。",
+    "structure": "compare",
+    "anchor": "平台层面的接入状态，并不能直接代替个人账号的可用性。",
+    "trials": {
+      "08": {
+        "cover": "深靛底上一张厚边琥珀色门框内中性问号与悬停通行证，底部大标题回答谁能用，无真实界面或拒绝结果。",
+        "key_card": "P2暖白三张错位展签：接入用连接器、当前用问号通行证、后续用开放门；同三种状态分别写核对问题。",
+        "reader_check": "手机宽度先识别通行证和门，再看订阅优先与有条件开放；没有实际权限结果或截图。"
+      },
+      "05": {
+        "cover": "原创蓝夹板上并放接入消息剪报、带问号的通行证，两张纸的关系注明平台与账号。",
+        "key_card": "P2雾蓝格纸三段手账标签，接入公告、账户可用核对、后续开放条件依次写，同样没有权限结果。",
+        "reader_check": "360能读三段，便签装饰及重叠会缩小关键条件面积，层级不如一个独立门禁物件清楚。"
+      }
+    },
+    "decision": "08的厚边物件把接入不等于个人可用讲得更直观，历史观察仅迁移方法；05适合收藏但试排中纸张叠层更容易压缩资源条件，采用08并避免仿真实UI。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W221",
+        "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+      },
+      {
+        "work": "W206",
+        "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+      },
+      {
+        "work": "W199",
+        "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+      },
+      {
+        "work": "W193",
+        "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+      },
+      {
+        "work": "W190",
+        "manifest_sha256": "eb020a43da0d6817ed3728e4dc955d1d438369378284cd8f863b1223a448e442"
+      },
+      {
+        "work": "W188",
+        "manifest_sha256": "8693f022326003ec8aa653dd90f3ecff8121b23a4bf65173d95973da22ea32b9"
+      }
+    ],
+    "concept": "抽象门框与问号通行证作独立物件语言，P1上图下题且无实际拒绝状态，P2三条错位展签，P3两证上下错位，P4单个门洞与条件，P5单张待填写核对单。",
+    "contrasts": {
+      "W221": "旧银黑斜向车辆、俯视车身与层片，本篇以暖橙门框和二维通行证讲账号边界，无车辆、剖面或叠片。",
+      "W206": "旧黑黄大字不等式、白色记录票据；本篇上方门禁实物，下方标题，并用两个问号通行证表达假设，不画巨大不等号。",
+      "W199": "旧米纸波形、帧点与竖题；本篇用厚边门框及不同形状的状态展签，不使用波形或帧列。",
+      "W193": "旧浅蓝节点双框与计算表；本篇门禁物件和非技术三状态展签，无节点数字、通信拓扑与计算表。",
+      "W190": "旧黑底并排工单和修复标签；本篇两个通行证上下错位、开放门占右侧，不画并排工单。",
+      "W188": "旧浅蓝报表与邮件封面、审批管线；本篇门框与通行证仅作权限概念，三状态并非流程，不画邮件或审批节点。"
+    }
+  }
+}

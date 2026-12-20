@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -10,6 +11,10 @@ from unittest.mock import patch
 
 from opsloop import publish_archive
 from opsloop.project_control import ProjectGate
+
+
+MINIMAL_PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==")
 
 
 class PublishArchiveTest(unittest.TestCase):
@@ -28,7 +33,7 @@ class PublishArchiveTest(unittest.TestCase):
             assets = {"成片.mp4": b"fixture video", "字幕.srt": b"fixture subtitles"}
             variant["video_file"] = "成片.mp4"
         else:
-            assets = {"正文.md": b"fixture note", "封面.png": b"fixture cover"}
+            assets = {"正文.md": b"fixture note", "封面.png": MINIMAL_PNG}
             variant.update(note_file="正文.md", card_order=["封面.png"])
         for name, content in assets.items():
             (folder / name).write_bytes(content)

@@ -1,0 +1,154 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261219-4941590130388732",
+      "work_ref": "#W221",
+      "planning_work": "#W216",
+      "angle_ref": "rss-angle-auto-c7952e3a5b298b0eaf33cb78@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2215,
+        "sha256": "e06e07d6b75fd15c8500004142cd7d8fb02331a54088d35acf8ec39399609792"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3132,
+        "sha256": "412a5499bb357c978b2f31d5ad1d4d63f23e0fc8d5e04c6e8120d3bc380cb642"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 154979,
+        "sha256": "4595cbfcf1c66214f27b3fd8a6906ba712946b675febacf50f04c45c883072af",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 124693,
+        "sha256": "94f66740de69b34a1254346664c0c090ed6a01f5f3e5793d4ccf13f83f3fa198",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 126936,
+        "sha256": "ff04af92550b84a826de2b418cf5f319334d1aae1fba7b678eb3b058d928551e",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 154069,
+        "sha256": "fb55e0ac2dc3788223f30f6a2e8b390f276124ca61e77b9088a677191bbf4609",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 177034,
+        "sha256": "397a153efb1a6b8ae91c5ce1818e16d40534e9606e65d418d9b99f8f814ba989",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 28843,
+        "sha256": "af288fd8ebb1a304a0591fff04b10001e1c5f728a372568ebf15ba1bc1e5544b"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "右舵自动驾驶出租车：改车与复用AI",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/06",
+    "card_titles": [
+      "右舵自动驾驶出租车：改车与复用AI",
+      "车身布局为什么要调整？",
+      "平台复用，共用哪三项？",
+      "共享平台，不代表通过本地验证",
+      "跨市场规划，列清四项"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "06",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-c7952e3a5b298b0eaf33cb78:announcement@1",
+        "claim": "据IT之家对文远知行相关公告的报道，GXR自动驾驶出租车的左右舵版本虽然车辆布局有所区别，但共用硬件、软件及端到端AI自动驾驶模型。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。",
+        "publisher": "IT之家",
+        "source_title": "文远知行启动右舵版 Robotaxi 自动驾驶出租车量产，首批车辆将面向新加坡及中国香港市场 - IT之家",
+        "source_url": "https://www.ithome.com/1/044/397.htm",
+        "source_locator": "尽管左右舵版本在车辆布局上有所区别，但两者共用硬件、软件以及文远知行端到端 AI 自动驾驶模型。",
+        "source_sha256": "d52caa2474ee879aeac2b68d001a8dfedc9f4d207057244ed1e742cac6ddf079",
+        "source_published_at": "2026-12-19T02:22:27+00:00",
+        "source_ref": "source-rss-auto-c7952e3a5b298b0eaf33cb78:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-c7952e3a5b298b0eaf33cb78:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-22T02:22:27+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-c7952e3a5b298b0eaf33cb78:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-c7952e3a5b298b0eaf33cb78:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-c7952e3a5b298b0eaf33cb78:announcement@1"
+      ],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

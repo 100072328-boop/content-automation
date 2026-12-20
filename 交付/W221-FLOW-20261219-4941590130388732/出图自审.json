@@ -1,0 +1,726 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "车辆结构区分和共用平台可用线框剖视",
+      "limit": "机械线框复杂，真实硬件细节未知",
+      "treatment": "原创车轮廓分橙色左右舵提示，线框下方示意平台，不仿真实车型"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "两种车型版本可作对比图鉴",
+      "limit": "没有许可实拍，且并排旧卡较多",
+      "treatment": "用原创俯视车形的差异图鉴并置，标注同一平台"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "可展示边界与配置变化",
+      "limit": "无真实界面，不用虚构UI或CRT",
+      "treatment": "像素车轮廓及两配置窗仅作抽象示意"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "需要看懂驾驶座和侧滑门对应物理位置",
+      "limit": "近期三次蓝图样式较近；仅布局无尺寸数据",
+      "treatment": "浅灰纸上俯视车辆，红蓝引线标右座左门，平台另作抽象片"
+    },
+    "05": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "末页工程清单可收藏",
+      "limit": "手账装饰可能降低具体车辆结构辨识",
+      "treatment": "雾蓝记事本一幅车身剪贴图与两种工作清单"
+    },
+    "06": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "车辆是具体物件，右座左门与平台差异可用可控原创图解",
+      "limit": "无具体GXR原图许可，任何图需标通用示意，不仿产品",
+      "treatment": "黑银通用俯斜车辆作封面焦点，内页暖白纵向剖面标位置、黑底抽象三层片、暖白测试及许可、黑底开放核对"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "车型发布可用舞台光突出汽车；仅历史观察",
+      "limit": "会变成产品宣发，技术区别不直观",
+      "treatment": "暖金灯下通用车型剪影，下方明确复用清单"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "结构适配有实物主语；仅历史观察",
+      "limit": "无具体产品截图及实拍，不做操作教程",
+      "treatment": "静物车模示意，内页白底放大座位与入口位置"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "道路与乘客入口有具象空间；仅历史观察",
+      "limit": "真实交通环境和部署案例不可伪造",
+      "treatment": "浅纸上用通用车道与车辆插图，暖色批注并将运行许可另列"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "本地道路和乘客上下车；仅历史观察",
+      "limit": "无合规街景，户外作品感可能误作已上路",
+      "treatment": "清爽户外色块构成通用路边简图，车仅示意"
+    },
+    "11": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "工程选择可用纸墨比较；仅历史观察",
+      "limit": "重文字会弱化车型物理部件，前两期有纸墨",
+      "treatment": "以靛墨画车身剖面与手写改造、复用两问"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "发布现场适合杂志构图；仅历史观察",
+      "limit": "无授权现场照片且禁止虚假实拍",
+      "treatment": "仅用原创车身几何线描取代照片，不模拟现场"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "改造与复用区别可用大字逻辑；仅历史观察",
+      "limit": "近期W206已使用大字不等式，物理侧别需具体图",
+      "treatment": "黑底银白双概念，亮黄标右座左门，内页大字区分测试和许可"
+    }
+  },
+  "selected": "06",
+  "selection_scores": {
+    "01": 80.0,
+    "02": 80.0,
+    "03": 66.0,
+    "04": 93.0,
+    "05": 78.0,
+    "06": 97.0,
+    "07": 58.0,
+    "08": 80.0,
+    "09": 87.0,
+    "10": 66.0,
+    "11": 74.0,
+    "12": 52.0,
+    "13": 86.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/06_W111黑银实物图解/card-01.png",
+    "rules": [
+      "银黑具象物件承担唯一主视觉、标题粗白",
+      "暖橙标注贴近具体对象；内页可切暖白剖面",
+      "末页按内容改变结构，用独立提问和留白避免卡墙"
+    ],
+    "avoid": "不复用W111机柜、题名、原图、Logo或具体注位；新画通用车辆，非GXR实拍、工程图、测试结果。"
+  },
+  "plans": [
+    {
+      "task": "首屏讲清核心区别",
+      "question": "两种车型是否要各自重做AI系统？",
+      "must_read": "右舵自动驾驶出租车；车型改造；平台复用",
+      "relation": "两个概念分开，不说明真实架构或验证结果",
+      "disclosure": "IT之家公告报道；通用车型原创示意",
+      "check_360": "标题完整、车头方向和两组批注清楚",
+      "style_rule": "银黑物件、粗白字、暖橙局部批注",
+      "composition": "粗白大题在上，车身大图占中部，车体下方并列两项概念标签且不引线指向具体部件；底部事实及示意说明。"
+    },
+    {
+      "task": "说明具体布局",
+      "question": "右舵与乘客出入口分别在哪一侧？",
+      "must_read": "车头方向；驾驶座右；侧滑门左",
+      "relation": "从车头方向定义左右，通用俯视示意只表达两个部件位置",
+      "disclosure": "报道与企业公告一致；非实际车身工程图",
+      "check_360": "360能辨左右、车头、门和座位，无暗示实测",
+      "style_rule": "暖白纸底，银黑剖面与橙短注",
+      "composition": "暖白纸中央纵向通用俯视车身，车头向上，左门短接左边标签、右驾驶座短接右边标签，左右标识独立；正文下方。"
+    },
+    {
+      "task": "说明复用边界",
+      "question": "共用什么，与车身差异如何区分？",
+      "must_read": "硬件、软件、端到端AI模型；共用不等于配置相同",
+      "relation": "以三块抽象层片表示报道中的三个共用项，不是实际技术拓扑",
+      "disclosure": "IT之家报道；下句为工程解读",
+      "check_360": "三共用项可辨、抽象示意清楚，无型号及数量主张",
+      "style_rule": "黑银立体层片，暖橙点出共同项",
+      "composition": "大面积右上斜叠三块独立银片，左下三类注释，橙签明确非真实架构，正文分行；无实际层级主张。"
+    },
+    {
+      "task": "说明另外两个关口",
+      "question": "为何共享平台仍要独立核对？",
+      "must_read": "区域测试；运营许可；不等同",
+      "relation": "区域测试与运营资格独立，不虚构测试通过或许可",
+      "disclosure": "工程建议；非实际路测或监管结论",
+      "check_360": "识别两关口及未验证状态，示意无真实地图",
+      "style_rule": "暖纸交通简图配黑橙短注",
+      "composition": "上半为原创简化路面与车道箭头，右侧留大字“区域测试”；下半以不规则大纸证件空轮廓配“运营许可”，没有认证章。"
+    },
+    {
+      "task": "给研发团队可复用清单",
+      "question": "如何拆分后续工程问题？",
+      "must_read": "结构调整；共用技术；待验证变化；许可凭证",
+      "relation": "四栏均为建议检查字段，不表示已取得结果",
+      "disclosure": "设计建议；未验证工程成效",
+      "check_360": "360可完整读四个字段及限定",
+      "style_rule": "黑底白字、橙色细编号、银色小物",
+      "composition": "左上标题，右上小型原创车钥匙式抽象标签（无真实品牌），中部按两个类别错位展开四项开放问题，下部独立橙色提示。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "c84e9c1dd5ca3de42b0299e818ce8c604cb8ac4d3a0a6216fe8d104604bd360c",
+        "image_sha256": [
+          "87ec1f935bbfcc7adc239c6afaa86ced7e290bdca658fc801d6379d37001f7f5",
+          "1959326efd0f5f7f2e296760815601683443edf13aef0a5bfb30c9e83cd2c28c",
+          "0f82c8cf3b7d4140d3c93e43f3318be3dd5e7f6edc988116221e9caeb005aa75",
+          "053d0f0395bf6ce7a5ef380fe7edd3ae62dc6e6e23b628da907dd238d75ba2b3",
+          "daabc2def7233f5857b49fe9f6b6d645f6739f5b0c5c1e674d4f6ab89cf2f3c0"
+        ],
+        "reference_path": "小红书开放风格-v3/06_W111黑银实物图解/card-01.png",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "原尺寸和360车辆主体可辨，但平台共用橙标签搭在后轮上且引线指向底盘，可能误读为共用实体部件位置。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "黑银粗白与暖橙、暖纸切换，主标题及正文高对比。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "车身、剖面、抽象层片、道路与空白凭证、提问清单独立构图；近期相似度无提示。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P2左门引线穿越车辆左、右侧标签；P1标签覆盖后轮；P3正文软件断词。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P2方向正确，但引线路径影响左右标签；P3标题哪一层和叠片可能误读真实架构。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "360P2左右标签被引线压过，P3软件断行，P1平台标签占轮。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "按稿核对五页，P3标题/实际抽象结构的关系需更明确"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "IT之家和WeRide官方页面HTTP200"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "两页布局和共用项与报道对照吻合"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "IT之家报道与企业公告交叉核对，建议单列"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "无实际运营、路测或许可结论"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "保留共用不代表无需测试与许可条件"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P1平台标签可能指向底盘，P3层片题名需明示非实际架构"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "各页标示原创及AI辅助"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创通用车辆、无原资料图"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "五页主题、物理、平台、验证、清单"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P2引线穿过左右侧，P3软件断词"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "17码元"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "874码元含来源与AI"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "AI辅助整理文案与原创图卡"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "原尺寸与360实看：橙标签盖住轮，易被当底盘具体部件",
+            "position": "中部车辆右后轮和平台引线",
+            "expected": "平台复用并非一个实体部件所在位置",
+            "edit": "缩小并上移车体，放两个下方独立短语，取消平台引线",
+            "preserve": "题名、车体和归因",
+            "recheck": "原图和360见完整轮廓、不把平台指向实体位置"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "原尺寸与360实看：橙线横跨左侧与右侧标识",
+            "position": "车身左门引线和左右标签",
+            "expected": "左门与右座空间方向明确",
+            "edit": "门标签移至左侧，线在左边短接；将车身略右移并重布局",
+            "preserve": "车头、座右门左、共用限定",
+            "recheck": "360两标签无叠线、左右都可读"
+          },
+          {
+            "page": 3,
+            "result": "fail",
+            "observed": "原尺寸与360实看：哪一层可能暗示实际层级，正文软件跨行",
+            "position": "题头、层片标识和正文",
+            "expected": "三项为共用内容非真实结构",
+            "edit": "新标题共用哪三项，橙签非实际架构，语义断行",
+            "preserve": "三类共用和限定不变",
+            "recheck": "360完整软件及真实架构非披露"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "原尺寸与360实看：区域测试跨行拆词",
+            "position": "底部正文",
+            "expected": "两个独立核对事项",
+            "edit": "按语义分三行",
+            "preserve": "道路、许可示意不变",
+            "recheck": "360读两项限定"
+          },
+          {
+            "page": 5,
+            "result": "fail",
+            "observed": "原尺寸与360实看：当地运营许可被断词",
+            "position": "底部正文",
+            "expected": "读清四字段和后续动作",
+            "edit": "按语义断行",
+            "preserve": "四项及题头不变",
+            "recheck": "360读完整当地运营许可凭证"
+          }
+        ],
+        "blockers": [
+          "P1平台标签位置可能误导为物理部件；P2门引线压左右标识；P3抽象层片需标非实际架构。"
+        ],
+        "similarity_observations": {}
+      },
+      {
+        "snapshot": "436af87e58be866c03f3623e4d0a83c93094bfe25d4dd9b3ea1df61f4b57fe29",
+        "image_sha256": [
+          "4595cbfcf1c66214f27b3fd8a6906ba712946b675febacf50f04c45c883072af",
+          "94f66740de69b34a1254346664c0c090ed6a01f5f3e5793d4ccf13f83f3fa198",
+          "ff04af92550b84a826de2b418cf5f319334d1aae1fba7b678eb3b058d928551e",
+          "fb55e0ac2dc3788223f30f6a2e8b390f276124ca61e77b9088a677191bbf4609",
+          "397a153efb1a6b8ae91c5ce1818e16d40534e9606e65d418d9b99f8f814ba989"
+        ],
+        "reference_path": "小红书开放风格-v3/06_W111黑银实物图解/card-01.png",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "原尺寸与360均见主标题、银色通用车体和两项对照，撤平台指向底盘的引线，声明非GXR实拍可读。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "黑底粗白题、银灰车辆与局部暖橙；P2、P4暖纸黑字对比稳定，信息级别清楚。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1单车焦点、P2纵向俯视左右短注、P3斜向三片、P4道路与空凭证分区、P5四问清单；不同页阅读结构有变化。近期六题差异已实看，复验无阻断。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P1右侧橙签仍轻触后轮下缘，P2车头标注靠近题头且车辆跨行；仅细节余量不足，车辆轮廓、概念与文字可辨，不造成误读。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2车头向上，左滑门左、右驾驶座右，短引线不交叉；P3共用三项，橙签非实际架构；P4通用道路与空证件不表示路测或许可。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实际打开五张原尺寸和五张360图；主题、侧别、三共用项、两个独立验证关口、四项问题均可读，重要限定和AI标识保留。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图及360对照五张定稿，题、正文、驾驶座右/侧滑门左、三共用项、四问题逐项一致，P3-P5断行未改语义。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "W219实际HTTP200读IT之家登记原文与WeRide企业公告；W221 verify登记证据版本、有效期和使用范围未变；正文保留两链接。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "登记claim仅为报道左右舵布局有别、硬件软件模型共用；P2具体座门布局另用企业公告核对，与IT之家报道一致，非独立实测。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "P1-P3注明IT之家报道；P2正文标明与企业公告对照；P4-P5标工程建议；笔记归因与例示完整。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "计划首批部署不等同获许可；无实际上路、测试通过、安全性能、商业成效承诺。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "共用不等于零件位置配置相同；不能推出无需区域测试或获许可；未引用效率、数量或成本数据。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1非GXR实拍，P2非真实车型结构图，P3非实际架构，P4通用道路及空凭证示意，P5为建议清单。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1-P3 IT之家报道与日期；P4-P5 工程建议非测试或许可结果；全部页脚原创示意/AI辅助。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "全组程序绘制的原创车辆、层片、道路与凭证，无第三方原图或品牌素材；不冒充实拍。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "01主题、02布局、03共用、04独立验证许可、05四问题，页码及文件顺序相同。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "五页原图和360无溢出截字，无关键文字压叠。首轮引线已修，普通跨行不影响含义。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "实算标题17个UTF-16码元≤20。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "实算完整正文874个UTF-16码元≤1000，含来源、话题、补充核对与AI声明。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文单列AI参与说明：AI辅助资料整理、文案和原创图卡绘制排版；各图标原创示意/AI辅助。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图与360：封面大题、车型主体和两橙签可辨；共用签轻触轮缘但无指向部件的引线，示意性质及事实归因均在。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原图与360：车头朝上，左门左侧短接、右座右侧短接，无穿越侧别文字；非真实车型工程图可读。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原图与360：端到端AI模型、软件、硬件三个项目清楚，橙签非实际架构，末句限制配置，语义断行完整。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图与360：靠左通用道路和空白凭证分别示意区域测试、运营许可；无认证章或测试结果，建议与限制清楚。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图与360：四项开放核对问题完整，页脚工程建议及非测试许可结果，未虚构任何凭证。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {}
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 87.6,
+      "copy": 88,
+      "blocking": 6
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "436af87e58be866c03f3623e4d0a83c93094bfe25d4dd9b3ea1df61f4b57fe29",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "4595cbfcf1c66214f27b3fd8a6906ba712946b675febacf50f04c45c883072af"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "94f66740de69b34a1254346664c0c090ed6a01f5f3e5793d4ccf13f83f3fa198"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "ff04af92550b84a826de2b418cf5f319334d1aae1fba7b678eb3b058d928551e"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "fb55e0ac2dc3788223f30f6a2e8b390f276124ca61e77b9088a677191bbf4609"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "397a153efb1a6b8ae91c5ce1818e16d40534e9606e65d418d9b99f8f814ba989"
+      }
+    ],
+    "selection_scores": {
+      "01": 80.0,
+      "02": 80.0,
+      "03": 66.0,
+      "04": 93.0,
+      "05": 78.0,
+      "06": 97.0,
+      "07": 58.0,
+      "08": 80.0,
+      "09": 87.0,
+      "10": 66.0,
+      "11": 74.0,
+      "12": 52.0,
+      "13": 86.0
+    },
+    "selected": "06",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W206",
+          "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+        },
+        {
+          "work": "W199",
+          "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+        },
+        {
+          "work": "W193",
+          "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+        },
+        {
+          "work": "W190",
+          "manifest_sha256": "eb020a43da0d6817ed3728e4dc955d1d438369378284cd8f863b1223a448e442"
+        },
+        {
+          "work": "W188",
+          "manifest_sha256": "8693f022326003ec8aa653dd90f3ecff8121b23a4bf65173d95973da22ea32b9"
+        },
+        {
+          "work": "W185",
+          "manifest_sha256": "43081d9e06aa9a1f2f94af298bb432597d6c4382a35884824104897f6d3c344e"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W206",
+          "by_page": [
+            0.278,
+            0.199,
+            0.428,
+            0.285,
+            0.38
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W199",
+          "by_page": [
+            0.17,
+            0.387,
+            0.181,
+            0.416,
+            0.24
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W193",
+          "by_page": [
+            0.376,
+            0.19,
+            0.192,
+            0.31,
+            0.349
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W190",
+          "by_page": [
+            0.443,
+            0.172,
+            0.085,
+            0.41,
+            0.247
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W188",
+          "by_page": [
+            0.56,
+            0.104,
+            0.276,
+            0.322,
+            0.213
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W185",
+          "by_page": [
+            0.396,
+            -0.062,
+            0.127,
+            0.127,
+            0.334
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "看懂车型布局适配与共用平台是两个层面，区域测试与许可不能由平台共用推出。",
+    "structure": "compare",
+    "anchor": "车型改造与平台复用，是两张不同的问题清单。",
+    "trials": {
+      "06": {
+        "cover": "大幅斜向通用车身作为焦点，标题上方，两项概念标签下方不指向真实部件；结论下方。",
+        "key_card": "P2暖白纸面中央纵向通用俯视车身，车头向上，驾驶座位于右前且右侧短注，左门以橙线短连接左侧标签。",
+        "reader_check": "360px通过方向箭头、面积大的实物形态与靠近部件的标签，可直接读车辆的左右；黑银不模拟真实GXR。"
+      },
+      "04": {
+        "cover": "浅灰底纸用车身线框剖图与蓝墨标题，两条红色方签分开布局、技术层。",
+        "key_card": "P2横向图纸左、右两栏，左为通用俯视车身、右为驾驶座与侧滑门文字；红箭头接到各自局部。",
+        "reader_check": "工程标注也能清晰，但网格和两栏与近期W193/W188/W185接近，且线框容易让读者误认为精确工程图。"
+      }
+    },
+    "decision": "06能让车型作为真实可理解的对象而非信息卡，匹配用户认可的实物图解语言。与04同样可讲清关系，06以通用车身、换底色及开放构图表现物理差异，避免蓝图重复与真实规格误读。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W206",
+        "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+      },
+      {
+        "work": "W199",
+        "manifest_sha256": "cdb8ad140c2ba021caa576ff0ecc0b77a4b7245744fe371a208798636e31a596"
+      },
+      {
+        "work": "W193",
+        "manifest_sha256": "5d9667440e1ce53c148c3f90b0b80e99a670b963c639ece79cd9a32aecefdcdc"
+      },
+      {
+        "work": "W190",
+        "manifest_sha256": "eb020a43da0d6817ed3728e4dc955d1d438369378284cd8f863b1223a448e442"
+      },
+      {
+        "work": "W188",
+        "manifest_sha256": "8693f022326003ec8aa653dd90f3ecff8121b23a4bf65173d95973da22ea32b9"
+      },
+      {
+        "work": "W185",
+        "manifest_sha256": "43081d9e06aa9a1f2f94af298bb432597d6c4382a35884824104897f6d3c344e"
+      }
+    ],
+    "concept": "原创通用车辆斜俯视封面，暖白俯视车身只示意右驾驶座和左侧滑门，黑底银色三个共用项层片（非真实架构），暖白道路简图与许可空纸，黑底四问题分组。",
+    "contrasts": {
+      "W206": "旧黑黄纯大字不等式、白票及反相文本；本稿以大幅银色斜向车辆作焦点，暖白俯视剖面、斜叠银片，不复用不等式或票据。",
+      "W199": "旧米纸波形及帧点、朱红竖题；本稿金属车体实体边缘与侧别引线，无声波和竖题条。",
+      "W193": "旧蓝灰显存双框与计算表；本稿通用车身大比例剖面、三共用项独立层片，不画双节点或算式。",
+      "W190": "旧黑底工单卡并列与故障标签；本稿单车物件占中部、左车右注与暖白道路图；没有工单卡墙。",
+      "W188": "旧浅蓝报表邮件双框及审批流程；本稿车身左门右座方向，另画测试及许可两个独立核对点，不复用邮件或审批管线。",
+      "W185": "旧浅蓝GPU双节点拓扑及三类并行图，本稿斜向车辆、车体入口和局部位置；平台片为抽象共用项，不画节点网络。"
+    }
+  }
+}

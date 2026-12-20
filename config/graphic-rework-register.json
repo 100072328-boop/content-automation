@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-20T10:47:13+08:00",
+  "records": [
+    {
+      "work_ref": "W221",
+      "flow_ref": "FLOW-20261219-4941590130388732",
+      "delivery_dir": "交付/W221-FLOW-20261219-4941590130388732",
+      "title": "右舵自动驾驶出租车：改车与复用AI",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "severity": "critical",
+      "hard_gate": "concrete_object_structure",
+      "evidence": {
+        "failed_card": "交付/W221-FLOW-20261219-4941590130388732/card-01.png",
+        "failed_card_page": 1,
+        "failed_card_sha256": "4595cbfcf1c66214f27b3fd8a6906ba712946b675febacf50f04c45c883072af",
+        "manifest": "交付/W221-FLOW-20261219-4941590130388732/成品清单.json",
+        "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0",
+        "visual_review": "交付/W221-FLOW-20261219-4941590130388732/出图自审.json",
+        "visual_review_sha256": "af288fd8ebb1a304a0591fff04b10001e1c5f728a372568ebf15ba1bc1e5544b",
+        "reviewed_at": "2026-12-20T10:47:13+08:00"
+      },
+      "findings": [
+        {
+          "check": "structure",
+          "state": "fail",
+          "detail": "首图车辆由多个多边形拼装，轮子、轮拱、轴距、车身连接和整体结构不成立。"
+        },
+        {
+          "check": "proportion",
+          "state": "fail",
+          "detail": "车辆比例失真，前后轮和车身的相对位置不符合可核对的车型结构。"
+        },
+        {
+          "check": "perspective",
+          "state": "fail",
+          "detail": "车身透视关系不成立，局部部件未处于同一可信空间。"
+        },
+        {
+          "check": "connections",
+          "state": "fail",
+          "detail": "车身、车轮与标签之间出现错误连接和遮挡；橙色标签贴住后轮。"
+        }
+      ],
+      "quality_record": {
+        "previous_receipt_work": "W233",
+        "previous_result_code": "QUALITY_CLEAR",
+        "historical_receipt_preserved": true,
+        "current_release_qualified": false,
+        "reason": "旧回执未覆盖具象主体结构硬检查，不再构成 W221 的发布资格。"
+      },
+      "release_controls": {
+        "original_cards_reusable": false,
+        "old_visual_review_reusable": false,
+        "old_quality_receipt_reusable": false,
+        "publish_allowed": false,
+        "platform_draft_preserved": true,
+        "retirement_record": "config/graphic-retirements.json#discarded_works:W221"
+      },
+      "order_control": {
+        "old_work_ref": "W221",
+        "source_published_at": "2026-12-19T10:22:27+08:00",
+        "production_handoff_deadline_24h": "2026-12-20T10:22:27+08:00",
+        "production_handoff_expired": true,
+        "publish_deadline_36h": "2026-12-20T22:22:27+08:00",
+        "restore_old_order_publish_eligibility": false,
+        "new_order_status": "NOT_CREATED",
+        "required_next_action": "另立新的有效工单返工；不得恢复旧工单或复用 W221 原图、原自审与旧质检回执。"
+      },
+      "rework_rules": [
+        "车辆属于具象物体，结构、比例、透视、连接四项必须逐张核验，任一项 fail 或 unknown 均不得放行。",
+        "制作 Bot（C03）与质检 Bot（C05）必须分别查看实际渲染原图并独立填写 structure_review，不得复制对方结论。",
+        "无法保证车辆结构准确时，改用有可靠依据和许可的素材，或抽象示意图；原创示意图同样不豁免。",
+        "返工稿绑定新图卡页序和每张实际 PNG 的 SHA-256，重新送检并使用 schema 1.1 回执。",
+        "W221 继续保留退役阻断；仅追加新版本交付，不覆盖原图、旧自审、旧质检回执或平台草稿。"
+      ]
+    }
+  ]
+}

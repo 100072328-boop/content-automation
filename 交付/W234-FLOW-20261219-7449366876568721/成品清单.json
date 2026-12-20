@@ -1,0 +1,156 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261219-7449366876568721",
+      "work_ref": "#W234",
+      "planning_work": "#W218",
+      "angle_ref": "rss-angle-auto-b24f4dd455808bd070d9a616@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1854,
+        "sha256": "313875d59e5440d77c02de767a554a856b7661fe767e63aed5f0a26f0316d75e"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2700,
+        "sha256": "61be88e64a61475830715a752a41e2dafc504955ae19f3a4f59b89165c500060"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 123844,
+        "sha256": "aa42c26f830cf62a1f94fe9a1976b7b8d853de5dbb0e4c07ca2e8dbd29b5e447",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 157133,
+        "sha256": "4c3381529d57001dfca66c52d0376615bc51ccfdd5ea14bcdc801a03186868bb",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 153189,
+        "sha256": "2e529dd0277cec0a1f69790fbc8157f9576185b4012b188d88e8eaad7cb6e1fa",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 118957,
+        "sha256": "f90b355aece4a23a7238e77474b62ac7a0d5a58ac31c2b57968a612db4513978",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 156734,
+        "sha256": "0e05401678042e4ac162d18ccaab2735f3a3867e4139c14a5d8ba5feef8c2647",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 27558,
+        "sha256": "0fc65445d1487d6f28cd07a1de3256da3b7172e39db88f1cfd0b88bfa3bdf29a"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "WorkBuddy接入千问，谁能用？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/08",
+    "card_titles": [
+      "接入模型，不等于账号已可用",
+      "把三个状态分开看",
+      "两个人看到同一公告",
+      "后续开放有前提",
+      "把账号权限问清楚"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "08",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-b24f4dd455808bd070d9a616:announcement@1",
+        "claim": "据IT之家报道，据 IT 之家12月19日报道，腾讯 WorkBuddy 宣布正式接入阿里 Qwen4-Max，目前订阅用户优先调用，后续将视资源情况逐步向所有用户开放。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。",
+        "publisher": "IT之家",
+        "source_title": "腾讯 WorkBuddy 接入阿里最新一代千问大模型 Qwen4-Max，未来面向所有用户开放 - IT之家",
+        "source_url": "https://www.ithome.com/1/044/423.htm",
+        "source_locator": "IT之家 12 月 19 日消息，腾讯 WorkBuddy 今天（19 日）宣布，内置模型正式接入阿里的 Qwen4-Max。该模型是最新一代千问大模型，拥有 2.4 万亿参数，具备原生视觉能力，支持百万 token 上下文窗口。\n据悉，因资源紧张，当前订阅用户优先调用，未来有资源会逐步面向所有用户开放。",
+        "source_sha256": "5da623edf8b11111301fd336903267b6dd3d10bf5008e95981c21a1ebdf84d35",
+        "source_published_at": "2026-12-19T04:06:28+00:00",
+        "source_ref": "source-rss-auto-b24f4dd455808bd070d9a616:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-b24f4dd455808bd070d9a616:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-22T04:06:28+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-b24f4dd455808bd070d9a616:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-b24f4dd455808bd070d9a616:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-b24f4dd455808bd070d9a616:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-b24f4dd455808bd070d9a616:announcement@1"
+      ],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地图卡；原参考不作为素材，成品素材使用权仍须质检确认"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}
