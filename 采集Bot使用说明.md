@@ -292,3 +292,11 @@ python3 -m opsloop.collector news --source-id mit-news-ai-public-article --limit
 主依赖见 `requirements-collector.txt`，完整依赖及下载校验哈希见 `requirements-collector.lock`。恢复环境可使用本机 uv 和 Python 3.12 创建上述虚拟环境，再执行 `uv pip install --python "<运行目录>/.venv/bin/python" --require-hashes -r requirements-collector.lock`。更换依赖需重新核对许可证、字段、错误行为及回归结果，并更新冻结版本。
 
 小红书候选 xiaohongshu-mcp 需要独立登录和同账号会话互斥验证，迁移仍待专项验收。RSSHub、WeRSS、yt-dlp 保留为后续路由、订阅与素材阶段的候选组件。部署及实际验证结果见《验收记录/2026-12-10_采集Bot_开源组件优化验收.md》。
+
+## X 公开原帖 RSSHub 轮询（2026-12-20）
+
+现有 57 个指定账号已登记为独立 RSSHub 来源，官方 API 配置另行保留待授权。本机 `local.contentautomation.rsshub` LaunchAgent 仅监听 127.0.0.1:18763，依现有系统网络代理读取公开访客可见原帖。采集统一由现有调度器执行，不直接访问本地动态接口形成额外源站请求。桥接与采集层均核验账号身份、原帖链接及确切发布时间；解析后的数据沿既有增量窗口、去重及 B03 输入流转。
+
+RSSHub 来源共享现行每 24 小时 24 次访问范围上限，全项目及全局仍为 110 次。核心 8 个账号计划每日检查，其他 49 个计划每四天检查，具体执行服从队列和额度；首轮 57 个已纳入 baseline 任务。上游限流或拒绝返回共享冷却信号，连续临时失败触发暂缓。
+
+`python3 -B -m opsloop.industry_coverage` 及 `python3 -B -m opsloop.collector status` 可核对各账号生产状态；未有当前配置成功回执时显示待验收或失败。`curl http://127.0.0.1:18763/health` 仅检查本地服务在线，不触发源站采集。公开访客时间线的范围不包含回复、非公开内容及未展示的历史原帖。

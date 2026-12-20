@@ -30,6 +30,12 @@
           "relationship": "subject",
           "scope": "公开个人博客文章",
           "source_id": "industry-sam-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@sama RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-sama"
         }
       ]
     },
@@ -67,6 +73,12 @@
           "relationship": "affiliated_org",
           "scope": "xAI / SpaceX Super Intelligence 官方新闻",
           "source_id": "industry-news-xai-news"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@elonmusk RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-elonmusk"
         }
       ]
     },
@@ -109,6 +121,12 @@
           "relationship": "affiliated_org",
           "scope": "Anthropic 官方新闻",
           "source_id": "industry-news-anthropic"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@DarioAmodei RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-darioamodei"
         }
       ]
     },
@@ -140,6 +158,12 @@
           "relationship": "affiliated_org",
           "scope": "Google DeepMind 官方新闻",
           "source_id": "industry-deepmind-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@demishassabis RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-demishassabis"
         }
       ]
     },
@@ -161,6 +185,12 @@
           "relationship": "affiliated_org",
           "scope": "OpenAI 官方新闻",
           "source_id": "openai-official-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@gdb RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-gdb"
         }
       ]
     },
@@ -195,6 +225,12 @@
           "relationship": "affiliated_org",
           "scope": "Safe Superintelligence 官方动态",
           "source_id": "industry-news-ssi"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@ilyasut RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-ilyasut"
         }
       ]
     },
@@ -231,6 +267,12 @@
           "relationship": "affiliated_org",
           "scope": "Thinking Machines Lab 官方新闻",
           "source_id": "industry-news-thinkingmachines"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@miramurati RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-miramurati"
         }
       ]
     },
@@ -253,6 +295,12 @@
           "relationship": "affiliated_org",
           "scope": "Meta 官方 AI 新闻（含 Meta Superintelligence Labs）",
           "source_id": "meta-ai-official-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@alexandr_wang RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-alexandr_wang"
         }
       ]
     },
@@ -295,6 +343,12 @@
           "relationship": "affiliated_org",
           "scope": "Microsoft AI 官方新闻",
           "source_id": "industry-news-microsoft-ai"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@mustafasuleyman RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-mustafasuleyman"
         }
       ]
     },
@@ -330,6 +384,12 @@
           "relationship": "affiliated_org",
           "scope": "Perplexity 官方视频范围",
           "source_id": "industry-youtube-perplexity"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@AravSrinivas RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-aravsrinivas"
         }
       ]
     },
@@ -382,6 +442,12 @@
           "relationship": "subject",
           "scope": "Andrej Karpathy 官方公开频道视频元数据",
           "source_id": "industry-youtube-karpathy"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@karpathy RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-karpathy"
         }
       ]
     },
@@ -440,6 +506,12 @@
           "relationship": "subject",
           "scope": "Andrew Ng 个人通讯专栏",
           "source_id": "industry-news-andrew-letters"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@AndrewYNg RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-andrewyng"
         }
       ]
     },
@@ -474,6 +546,12 @@
           "relationship": "affiliated_org",
           "scope": "AMI Labs 官方动态",
           "source_id": "industry-news-ami"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@ylecun RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-ylecun"
         }
       ]
     },
@@ -510,6 +588,12 @@
           "relationship": "affiliated_org",
           "scope": "World Labs 官方研究与资讯",
           "source_id": "industry-news-worldlabs"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@drfeifei RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-drfeifei"
         }
       ]
     },
@@ -548,6 +632,12 @@
           "relationship": "affiliated_org",
           "scope": "Google Research 官方研究新闻",
           "source_id": "industry-google-research-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@JeffDean RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-jeffdean"
         }
       ]
     },
@@ -569,6 +659,12 @@
           "relationship": "affiliated_org",
           "scope": "NVIDIA 官方博客",
           "source_id": "nvidia-blog-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@DrJimFan RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-drjimfan"
         }
       ]
     },
@@ -599,6 +695,12 @@
           "relationship": "subject",
           "scope": "Ahead of AI 作者通讯",
           "source_id": "industry-raschka-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@rasbt RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-rasbt"
         }
       ]
     },
@@ -652,6 +754,12 @@
           "relationship": "affiliated_org",
           "scope": "Transformer Circuits 团队研究文章",
           "source_id": "industry-transformer-circuits-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@ch402 RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-ch402"
         }
       ]
     },
@@ -672,6 +780,12 @@
           "relationship": "subject",
           "scope": "个人 AI 标签公开订阅",
           "source_id": "simon-willison-ai-atom"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@simonw RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-simonw"
         }
       ]
     },
@@ -704,6 +818,12 @@
           "relationship": "subject",
           "scope": "公开个人博客",
           "source_id": "industry-steipete2-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@steipete RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-steipete"
         }
       ]
     },
@@ -725,6 +845,12 @@
           "relationship": "affiliated_org",
           "scope": "Claude Code 官方版本记录",
           "source_id": "industry-anthropic3-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@bcherny RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-bcherny"
         }
       ]
     },
@@ -758,6 +884,12 @@
           "relationship": "affiliated_org",
           "scope": "LangChain 官方软件版本记录",
           "source_id": "industry-langchain2-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@hwchase17 RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-hwchase17"
         }
       ]
     },
@@ -796,6 +928,12 @@
           "relationship": "affiliated_org",
           "scope": "共同创办的 Latent Space 资讯",
           "source_id": "latent-space-ai-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@swyx RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-swyx"
         }
       ]
     },
@@ -831,6 +969,12 @@
           "relationship": "affiliated_org",
           "scope": "Replit 官方产品公开视频",
           "source_id": "industry-youtube-replit"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@amasad RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-amasad"
         }
       ]
     },
@@ -868,6 +1012,12 @@
           "relationship": "subject",
           "scope": "Theo Browne 官方公开频道视频元数据",
           "source_id": "industry-youtube-theo"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@theo RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-theo"
         }
       ]
     },
@@ -884,6 +1034,12 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-goodside"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@goodside RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-goodside"
         }
       ]
     },
@@ -905,6 +1061,12 @@
           "relationship": "affiliated_org",
           "scope": "Gemini 官方产品动态",
           "source_id": "google-gemini-official-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@OfficialLoganK RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-officiallogank"
         }
       ]
     },
@@ -921,6 +1083,12 @@
           "relationship": "original_account",
           "scope": "指定 X 账号原帖（需官方读取授权）",
           "source_id": "industry-x-paulg"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@paulg RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-paulg"
         }
       ]
     },
@@ -958,6 +1126,12 @@
           "relationship": "subject",
           "scope": "Garry Tan 官方公开频道视频元数据",
           "source_id": "industry-youtube-garry"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@garrytan RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-garrytan"
         }
       ]
     },
@@ -989,6 +1163,12 @@
           "relationship": "subject",
           "scope": "本人 Substack 公开通讯",
           "source_id": "industry-marc-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@pmarca RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-pmarca"
         }
       ]
     },
@@ -1043,6 +1223,12 @@
           "relationship": "subject",
           "scope": "Reid Hoffman 官方公开频道视频元数据",
           "source_id": "industry-youtube-reid"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@reidhoffman RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-reidhoffman"
         }
       ]
     },
@@ -1078,6 +1264,12 @@
           "relationship": "affiliated_org",
           "scope": "Nat Friedman 联合发起的 Vesuvius Challenge 研究通讯",
           "source_id": "industry-scrollprize-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@natfriedman RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-natfriedman"
         }
       ]
     },
@@ -1110,6 +1302,12 @@
           "relationship": "subject",
           "scope": "个人网站公开文章",
           "source_id": "industry-naval-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@naval RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-naval"
         }
       ]
     },
@@ -1145,6 +1343,12 @@
           "relationship": "subject",
           "scope": "Sarah Guo 共同主持的 No Priors 官方节目",
           "source_id": "industry-youtube-nopriors"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@saranormous RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-saranormous"
         }
       ]
     },
@@ -1178,6 +1382,12 @@
           "relationship": "affiliated_org",
           "scope": "创办的 The Rundown AI 通讯",
           "source_id": "industry-rundown-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@rowancheung RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-rowancheung"
         }
       ]
     },
@@ -1210,6 +1420,12 @@
           "relationship": "subject",
           "scope": "官方资讯通讯",
           "source_id": "industry-rundown-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@TheRundownAI RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-therundownai"
         }
       ]
     },
@@ -1242,6 +1458,12 @@
           "relationship": "subject",
           "scope": "公开 AI 通讯",
           "source_id": "industry-bensbites-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@bensbites RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-bensbites"
         }
       ]
     },
@@ -1262,6 +1484,12 @@
           "relationship": "subject",
           "scope": "本人 One Useful Thing 文章",
           "source_id": "substack-one-useful-thing"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@emollick RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-emollick"
         }
       ]
     },
@@ -1314,6 +1542,12 @@
           "relationship": "subject",
           "scope": "Lex Fridman 官方公开频道视频元数据",
           "source_id": "industry-youtube-lex"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@lexfridman RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-lexfridman"
         }
       ]
     },
@@ -1366,6 +1600,12 @@
           "relationship": "subject",
           "scope": "Dwarkesh Patel 官方公开频道视频元数据",
           "source_id": "industry-youtube-dwarkesh"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@dwarkesh_sp RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-dwarkesh_sp"
         }
       ]
     },
@@ -1398,6 +1638,12 @@
           "relationship": "subject",
           "scope": "指定账号公开模型列表（仅模型元数据）",
           "source_id": "industry-ak-hub"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@_akhaliq RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-_akhaliq"
         }
       ]
     },
@@ -1435,6 +1681,12 @@
           "relationship": "subject",
           "scope": "Wes Roth 官方公开频道视频元数据",
           "source_id": "industry-youtube-wes"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@WesRoth RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-wesroth"
         }
       ]
     },
@@ -1472,6 +1724,12 @@
           "relationship": "subject",
           "scope": "Matthew Berman 官方公开频道视频元数据",
           "source_id": "industry-youtube-matthew"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@MatthewBerman RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-matthewberman"
         }
       ]
     },
@@ -1492,6 +1750,12 @@
           "relationship": "subject",
           "scope": "官方新闻",
           "source_id": "openai-official-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@OpenAI RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-x-openai-recent-api"
         }
       ]
     },
@@ -1545,6 +1809,12 @@
           "relationship": "subject",
           "scope": "Anthropic 官方新闻",
           "source_id": "industry-news-anthropic"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@AnthropicAI RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-anthropicai"
         }
       ]
     },
@@ -1575,6 +1845,12 @@
           "relationship": "subject",
           "scope": "官方新闻",
           "source_id": "industry-deepmind-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@GoogleDeepMind RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-googledeepmind"
         }
       ]
     },
@@ -1600,6 +1876,12 @@
           "relationship": "subject",
           "scope": "Gemini 官方产品动态",
           "source_id": "google-gemini-official-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@GoogleAI RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-googleai"
         }
       ]
     },
@@ -1637,6 +1919,12 @@
           "relationship": "subject",
           "scope": "xAI / SpaceX Super Intelligence 官方新闻",
           "source_id": "industry-news-xai-news"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@xAI RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-xai"
         }
       ]
     },
@@ -1657,6 +1945,12 @@
           "relationship": "subject",
           "scope": "Meta AI 官方新闻",
           "source_id": "meta-ai-official-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@AIatMeta RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-aiatmeta"
         }
       ]
     },
@@ -1711,6 +2005,12 @@
           "relationship": "subject",
           "scope": "Microsoft AI 官方新闻",
           "source_id": "industry-news-microsoft-ai"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@MicrosoftAI RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-microsoftai"
         }
       ]
     },
@@ -1731,6 +2031,12 @@
           "relationship": "subject",
           "scope": "NVIDIA 官方博客",
           "source_id": "nvidia-blog-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@nvidia RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-nvidia"
         }
       ]
     },
@@ -1787,6 +2093,12 @@
           "relationship": "subject",
           "scope": "Hugging Face 官方公开频道视频元数据",
           "source_id": "industry-youtube-hf"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@huggingface RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-huggingface"
         }
       ]
     },
@@ -1838,6 +2150,12 @@
           "relationship": "subject",
           "scope": "官方新闻与产品发布",
           "source_id": "industry-mistral-news-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@MistralAI RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-mistralai"
         }
       ]
     },
@@ -1875,6 +2193,12 @@
           "relationship": "subject",
           "scope": "Perplexity 官方公开频道视频元数据",
           "source_id": "industry-youtube-perplexity"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@perplexity_ai RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-perplexity_ai"
         }
       ]
     },
@@ -1926,6 +2250,12 @@
           "relationship": "subject",
           "scope": "官方新闻与产品发布",
           "source_id": "industry-stability-news-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@StabilityAI RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-stabilityai"
         }
       ]
     },
@@ -1958,6 +2288,12 @@
           "relationship": "subject",
           "scope": "指定账号公开模型列表（仅模型元数据）",
           "source_id": "industry-runway2-hub"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@runwayml RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-runwayml"
         }
       ]
     },
@@ -1990,6 +2326,12 @@
           "relationship": "subject",
           "scope": "官方博客",
           "source_id": "industry-elevenlabs-rss"
+        },
+        {
+          "limitation": "仅公开原帖与确切发布时间；待生产回执。不包含私密账号、回复或超出公开访客时间线的内容。",
+          "relationship": "original_account_rss",
+          "scope": "@elevenlabsio RSSHub 公开访客原帖，逐次生产验证",
+          "source_id": "rsshub-industry-x-elevenlabsio"
         }
       ]
     },

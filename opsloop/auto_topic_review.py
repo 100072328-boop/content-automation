@@ -20,6 +20,7 @@ from urllib.robotparser import RobotFileParser
 
 from . import analyzer, candidate_review, editorial_handoff, publication, selection, trusted_topics
 from .collector import AllowedHostRedirect, CollectionError, trusted_ssl_context
+from .rsshub_source import is_local_rsshub_x
 from .project_control import ProjectGate, file_lock, read_json, write_json
 
 
@@ -351,16 +352,29 @@ def trusted_article(reader, signal, source, category, config, now):
     if analyzer.freshness(published, now) != "fresh":
         raise WaitingForSource("报道已超出 24 小时复核窗口")
     material = ""
+    rsshub_post = bool(is_local_rsshub_x(source))
     if config.get("collector_db"):
         address = Path(config["collector_db"]).resolve().as_uri() + "?mode=ro"
         with closing(sqlite3.connect(address, uri=True, timeout=5)) as db:
-            row = db.execute("""SELECT v.body FROM raw_signal_versions v JOIN raw_signals r
+            row = db.execute("""SELECT v.body,v.title,v.summary,v.publisher,r.source_published_at,
+                r.source_config_version FROM raw_signal_versions v JOIN raw_signals r
                 ON r.id=v.raw_signal_id AND r.content_version=v.content_version
                 AND r.content_hash=v.content_hash WHERE r.project_id=? AND r.id=?
                 AND r.source_id=? AND v.content_version=? AND v.canonical_url=? AND r.license_status=?""",
                 (selection.PROJECT, signal["id"], signal["source_id"], signal["version"], url,
                  analyzer.LICENSE)).fetchone()
         material = (row[0] or "").strip() if row else ""
+        if rsshub_post:
+            handle = source["rsshub_x_handle"].lower()
+            path = urlsplit(url).path
+            if (not row or not re.fullmatch(r"/" + re.escape(handle) + r"/status/[0-9]+", path)
+                    or (row[3] or "").lower() != handle or row[5] != source["config_version"]
+                    or analyzer.publication_time({"source_published_at": row[4]}) != published
+                    or row[1] != signal["title"] or not row[2] or SENSITIVE.search(row[1] or "")):
+                raise WaitingForSource("RSSHub 原帖快照、账号身份或当前配置版本无法核对")
+            return Evidence(url, source["name"], row[1], published, row[2][:4000], category)
+    if rsshub_post:
+        raise WaitingForSource("RSSHub 原帖缺少当前生产快照")
     title = signal["title"]
     if len(material) < 120:
         final, article = reader.read(url, hosts)

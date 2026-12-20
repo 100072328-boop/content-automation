@@ -56,7 +56,9 @@ def read_snapshot(source, settings, validators, credential_root=None):
     if source.get("json_shape") == "authorized_delivery":
         raise rss.CollectionError("此来源只接收授权本地交付文件")
     url = urlsplit(source["url"])
-    if url.scheme != "https" or url.hostname not in source["allowed_hosts"] or url.username or url.password:
+    local_rsshub = rss.is_local_rsshub_x(source)
+    if not local_rsshub and (url.scheme != "https" or url.hostname not in source["allowed_hosts"]
+                            or url.username or url.password):
         raise rss.CollectionError("数据源地址不在授权 HTTPS 范围内")
     address, authorization = rss.credential_request(source, credential_root)
     accept = {
@@ -89,10 +91,12 @@ def read_snapshot(source, settings, validators, credential_root=None):
         **version_headers,
         **validators,
     })
-    opener = urllib.request.build_opener(NoRedirect())
+    opener = (urllib.request.build_opener(NoRedirect(), urllib.request.ProxyHandler({}))
+              if local_rsshub else urllib.request.build_opener(NoRedirect()))
+    timeout = max(settings["timeout_seconds"], 60) if local_rsshub else settings["timeout_seconds"]
     try:
-        deadline = time.monotonic() + settings["timeout_seconds"]
-        with opener.open(request, timeout=settings["timeout_seconds"]) as response:
+        deadline = time.monotonic() + timeout
+        with opener.open(request, timeout=timeout) as response:
             body = bytearray()
             limit = source.get("max_feed_bytes", settings["max_feed_bytes"])
             while len(body) <= limit:

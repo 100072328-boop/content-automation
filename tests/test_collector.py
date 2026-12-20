@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from opsloop.collector import CollectionError, Collector, parse_edgar_submissions, parse_feed, parse_snapshot
+from opsloop.collector import CollectionError, Collector, parse_edgar_submissions, parse_feed, parse_snapshot, validate_source
 
 
 class CollectorTests(unittest.TestCase):
@@ -39,6 +39,31 @@ class CollectorTests(unittest.TestCase):
 
     def write_config(self):
         self.config_path.write_text(json.dumps(self.config))
+
+    def test_rsshub_x_is_bound_to_loopback_account_and_original_post(self):
+        source = dict(self.source, url="http://127.0.0.1:18763/twitter/user/TestAI",
+                      allowed_hosts=["127.0.0.1"], article_hosts=["x.com", "twitter.com"],
+                      rsshub_x_handle="TestAI", platform_id="x", request_scope="rsshub-x-public",
+                      field_map={"source": ["creator", "author"]},
+                      refresh_interval_seconds=86400)
+        validate_source(source, True)
+        for url in ("http://127.0.0.1:18764/twitter/user/TestAI",
+                    "http://127.0.0.1:18763/twitter/user/Other",
+                    "http://127.0.0.1:18763/twitter/user/TestAI?extra=1"):
+            with self.assertRaises(CollectionError):
+                validate_source(dict(source, url=url), True)
+        payload = (b'<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>TestAI</title><link>https://x.com/TestAI</link>'
+                   b'<item><title>AI update</title><link>https://twitter.com/TestAI/status/123</link>'
+                   b'<dc:creator>TestAI</dc:creator><pubDate>Sat, 19 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>')
+        entries = parse_feed(payload, source)
+        self.assertEqual(entries[0]["canonical_url"], "https://x.com/testai/status/123")
+        self.assertEqual(entries[0]["source_object_id"], "123")
+        self.assertEqual(entries[0]["source_published_at"], "2026-12-19T10:00:00+00:00")
+        self.assertEqual(entries[0]["publisher"], "TestAI")
+        with self.assertRaises(CollectionError):
+            parse_feed(payload.replace(b"TestAI/status", b"Other/status"), source)
+        with self.assertRaises(CollectionError):
+            parse_feed(payload.replace(b"<link>https://x.com/TestAI</link>", b"<link>https://x.com/Other</link>"), source)
 
     def collector(self):
         return Collector(self.config_path, self.root / "collector.db")

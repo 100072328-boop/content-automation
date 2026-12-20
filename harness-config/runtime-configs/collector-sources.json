@@ -7594,6 +7594,2457 @@
       "refresh_interval_seconds": 345600,
       "source_id": "industry-news-kimi-research",
       "url": "https://www.kimi.com/blog/"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "sam-altman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Sam Altman",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 85,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "sama",
+      "source_id": "rsshub-industry-x-sama",
+      "url": "http://127.0.0.1:18763/twitter/user/sama"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "elon-musk",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Elon Musk",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 85,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "elonmusk",
+      "source_id": "rsshub-industry-x-elonmusk",
+      "url": "http://127.0.0.1:18763/twitter/user/elonmusk"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "dario-amodei",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Dario Amodei",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 85,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "DarioAmodei",
+      "source_id": "rsshub-industry-x-darioamodei",
+      "url": "http://127.0.0.1:18763/twitter/user/DarioAmodei"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "demis-hassabis",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Demis Hassabis",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 85,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "demishassabis",
+      "source_id": "rsshub-industry-x-demishassabis",
+      "url": "http://127.0.0.1:18763/twitter/user/demishassabis"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "greg-brockman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Greg Brockman",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "gdb",
+      "source_id": "rsshub-industry-x-gdb",
+      "url": "http://127.0.0.1:18763/twitter/user/gdb"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "ilya-sutskever",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Ilya Sutskever",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "ilyasut",
+      "source_id": "rsshub-industry-x-ilyasut",
+      "url": "http://127.0.0.1:18763/twitter/user/ilyasut"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "mira-murati",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Mira Murati",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "miramurati",
+      "source_id": "rsshub-industry-x-miramurati",
+      "url": "http://127.0.0.1:18763/twitter/user/miramurati"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "alexandr-wang",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Alexandr Wang",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "alexandr_wang",
+      "source_id": "rsshub-industry-x-alexandr_wang",
+      "url": "http://127.0.0.1:18763/twitter/user/alexandr_wang"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "mustafa-suleyman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Mustafa Suleyman",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "mustafasuleyman",
+      "source_id": "rsshub-industry-x-mustafasuleyman",
+      "url": "http://127.0.0.1:18763/twitter/user/mustafasuleyman"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "aravind-srinivas",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Aravind Srinivas",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "AravSrinivas",
+      "source_id": "rsshub-industry-x-aravsrinivas",
+      "url": "http://127.0.0.1:18763/twitter/user/AravSrinivas"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "andrej-karpathy",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Andrej Karpathy",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "karpathy",
+      "source_id": "rsshub-industry-x-karpathy",
+      "url": "http://127.0.0.1:18763/twitter/user/karpathy"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "andrew-ng",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Andrew Ng",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "AndrewYNg",
+      "source_id": "rsshub-industry-x-andrewyng",
+      "url": "http://127.0.0.1:18763/twitter/user/AndrewYNg"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "yann-lecun",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Yann LeCun",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "ylecun",
+      "source_id": "rsshub-industry-x-ylecun",
+      "url": "http://127.0.0.1:18763/twitter/user/ylecun"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "fei-fei-li",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Fei-Fei Li",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "drfeifei",
+      "source_id": "rsshub-industry-x-drfeifei",
+      "url": "http://127.0.0.1:18763/twitter/user/drfeifei"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "jeff-dean",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Jeff Dean",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "JeffDean",
+      "source_id": "rsshub-industry-x-jeffdean",
+      "url": "http://127.0.0.1:18763/twitter/user/JeffDean"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "jim-fan",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Jim Fan",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "DrJimFan",
+      "source_id": "rsshub-industry-x-drjimfan",
+      "url": "http://127.0.0.1:18763/twitter/user/DrJimFan"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "sebastian-raschka",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Sebastian Raschka",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "rasbt",
+      "source_id": "rsshub-industry-x-rasbt",
+      "url": "http://127.0.0.1:18763/twitter/user/rasbt"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "chris-olah",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Chris Olah",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "ch402",
+      "source_id": "rsshub-industry-x-ch402",
+      "url": "http://127.0.0.1:18763/twitter/user/ch402"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "simon-willison",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Simon Willison",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "simonw",
+      "source_id": "rsshub-industry-x-simonw",
+      "url": "http://127.0.0.1:18763/twitter/user/simonw"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "peter-steinberger",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Peter Steinberger",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "steipete",
+      "source_id": "rsshub-industry-x-steipete",
+      "url": "http://127.0.0.1:18763/twitter/user/steipete"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "boris-cherny",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Boris Cherny",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "bcherny",
+      "source_id": "rsshub-industry-x-bcherny",
+      "url": "http://127.0.0.1:18763/twitter/user/bcherny"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "harrison-chase",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Harrison Chase",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "hwchase17",
+      "source_id": "rsshub-industry-x-hwchase17",
+      "url": "http://127.0.0.1:18763/twitter/user/hwchase17"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "swyx",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · swyx",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "swyx",
+      "source_id": "rsshub-industry-x-swyx",
+      "url": "http://127.0.0.1:18763/twitter/user/swyx"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "amjad-masad",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Amjad Masad",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "amasad",
+      "source_id": "rsshub-industry-x-amasad",
+      "url": "http://127.0.0.1:18763/twitter/user/amasad"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "theo-browne",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Theo Browne",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "theo",
+      "source_id": "rsshub-industry-x-theo",
+      "url": "http://127.0.0.1:18763/twitter/user/theo"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "riley-goodside",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Riley Goodside",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "goodside",
+      "source_id": "rsshub-industry-x-goodside",
+      "url": "http://127.0.0.1:18763/twitter/user/goodside"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "logan-kilpatrick",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Logan Kilpatrick",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "OfficialLoganK",
+      "source_id": "rsshub-industry-x-officiallogank",
+      "url": "http://127.0.0.1:18763/twitter/user/OfficialLoganK"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "paul-graham",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Paul Graham",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "paulg",
+      "source_id": "rsshub-industry-x-paulg",
+      "url": "http://127.0.0.1:18763/twitter/user/paulg"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "garry-tan",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Garry Tan",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "garrytan",
+      "source_id": "rsshub-industry-x-garrytan",
+      "url": "http://127.0.0.1:18763/twitter/user/garrytan"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "marc-andreessen",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Marc Andreessen",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "pmarca",
+      "source_id": "rsshub-industry-x-pmarca",
+      "url": "http://127.0.0.1:18763/twitter/user/pmarca"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "reid-hoffman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Reid Hoffman",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "reidhoffman",
+      "source_id": "rsshub-industry-x-reidhoffman",
+      "url": "http://127.0.0.1:18763/twitter/user/reidhoffman"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "nat-friedman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Nat Friedman",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "natfriedman",
+      "source_id": "rsshub-industry-x-natfriedman",
+      "url": "http://127.0.0.1:18763/twitter/user/natfriedman"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "naval",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Naval Ravikant",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "naval",
+      "source_id": "rsshub-industry-x-naval",
+      "url": "http://127.0.0.1:18763/twitter/user/naval"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "no-priors",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Sarah Guo",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "saranormous",
+      "source_id": "rsshub-industry-x-saranormous",
+      "url": "http://127.0.0.1:18763/twitter/user/saranormous"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "rowan-cheung",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Rowan Cheung",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "rowancheung",
+      "source_id": "rsshub-industry-x-rowancheung",
+      "url": "http://127.0.0.1:18763/twitter/user/rowancheung"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "the-rundown-ai",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · The Rundown AI",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "TheRundownAI",
+      "source_id": "rsshub-industry-x-therundownai",
+      "url": "http://127.0.0.1:18763/twitter/user/TheRundownAI"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "bens-bites",
+        "region": "international",
+        "role": "media"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Ben's Bites",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "bensbites",
+      "source_id": "rsshub-industry-x-bensbites",
+      "url": "http://127.0.0.1:18763/twitter/user/bensbites"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "ethan-mollick",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Ethan Mollick",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "emollick",
+      "source_id": "rsshub-industry-x-emollick",
+      "url": "http://127.0.0.1:18763/twitter/user/emollick"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "lex-fridman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Lex Fridman",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "lexfridman",
+      "source_id": "rsshub-industry-x-lexfridman",
+      "url": "http://127.0.0.1:18763/twitter/user/lexfridman"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "dwarkesh-patel",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Dwarkesh Patel",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "dwarkesh_sp",
+      "source_id": "rsshub-industry-x-dwarkesh_sp",
+      "url": "http://127.0.0.1:18763/twitter/user/dwarkesh_sp"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "akhaliq",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · AK",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "_akhaliq",
+      "source_id": "rsshub-industry-x-_akhaliq",
+      "url": "http://127.0.0.1:18763/twitter/user/_akhaliq"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "wes-roth",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Wes Roth",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "WesRoth",
+      "source_id": "rsshub-industry-x-wesroth",
+      "url": "http://127.0.0.1:18763/twitter/user/WesRoth"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "matthew-berman",
+        "region": "international",
+        "role": "specialist"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Matthew Berman",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 60,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "MatthewBerman",
+      "source_id": "rsshub-industry-x-matthewberman",
+      "url": "http://127.0.0.1:18763/twitter/user/MatthewBerman"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "openai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · OpenAI",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 90,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "OpenAI",
+      "source_id": "rsshub-x-openai-recent-api",
+      "url": "http://127.0.0.1:18763/twitter/user/OpenAI"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "anthropic",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Anthropic",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 90,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "AnthropicAI",
+      "source_id": "rsshub-industry-x-anthropicai",
+      "url": "http://127.0.0.1:18763/twitter/user/AnthropicAI"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "google-deepmind",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Google DeepMind",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 90,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "GoogleDeepMind",
+      "source_id": "rsshub-industry-x-googledeepmind",
+      "url": "http://127.0.0.1:18763/twitter/user/GoogleDeepMind"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "google",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Google AI",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "GoogleAI",
+      "source_id": "rsshub-industry-x-googleai",
+      "url": "http://127.0.0.1:18763/twitter/user/GoogleAI"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "xai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · xAI",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 90,
+      "refresh_interval_seconds": 86400,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "xAI",
+      "source_id": "rsshub-industry-x-xai",
+      "url": "http://127.0.0.1:18763/twitter/user/xAI"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "meta",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Meta AI",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "AIatMeta",
+      "source_id": "rsshub-industry-x-aiatmeta",
+      "url": "http://127.0.0.1:18763/twitter/user/AIatMeta"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "microsoft-research",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Microsoft AI",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "MicrosoftAI",
+      "source_id": "rsshub-industry-x-microsoftai",
+      "url": "http://127.0.0.1:18763/twitter/user/MicrosoftAI"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "nvidia",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · NVIDIA",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "nvidia",
+      "source_id": "rsshub-industry-x-nvidia",
+      "url": "http://127.0.0.1:18763/twitter/user/nvidia"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "hugging-face",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Hugging Face",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "huggingface",
+      "source_id": "rsshub-industry-x-huggingface",
+      "url": "http://127.0.0.1:18763/twitter/user/huggingface"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "mistral-ai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Mistral AI",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "MistralAI",
+      "source_id": "rsshub-industry-x-mistralai",
+      "url": "http://127.0.0.1:18763/twitter/user/MistralAI"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "perplexity",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Perplexity",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "perplexity_ai",
+      "source_id": "rsshub-industry-x-perplexity_ai",
+      "url": "http://127.0.0.1:18763/twitter/user/perplexity_ai"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "stability-ai",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Stability AI",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "StabilityAI",
+      "source_id": "rsshub-industry-x-stabilityai",
+      "url": "http://127.0.0.1:18763/twitter/user/StabilityAI"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "runway",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · Runway",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "runwayml",
+      "source_id": "rsshub-industry-x-runwayml",
+      "url": "http://127.0.0.1:18763/twitter/user/runwayml"
+    },
+    {
+      "access_basis": "RSSHub 自托管公开访客时间线，限内部元数据与原帖链接；官方 X API 授权待取得",
+      "allowed_hosts": [
+        "127.0.0.1"
+      ],
+      "article_hosts": [
+        "x.com",
+        "twitter.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-20-rsshub-x-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "pubdate",
+          "published"
+        ],
+        "source": [
+          "creator",
+          "author"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "elevenlabs",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 20,
+      "max_requests_per_day": 2,
+      "name": "X RSSHub · ElevenLabs",
+      "platform_id": "x",
+      "poll_enabled": true,
+      "poll_priority": 70,
+      "refresh_interval_seconds": 345600,
+      "request_scope": "rsshub-x-public",
+      "rsshub_x_handle": "elevenlabsio",
+      "source_id": "rsshub-industry-x-elevenlabsio",
+      "url": "http://127.0.0.1:18763/twitter/user/elevenlabsio"
     }
   ]
 }

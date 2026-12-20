@@ -23,6 +23,7 @@ from xml.etree import ElementTree
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from . import components, project_control
+from .rsshub_source import is_local_rsshub_x
 
 
 class CollectionError(ValueError):
@@ -285,6 +286,11 @@ def parse_feed(payload, source):
         if (root is None or root.findtext(tag) not in (channel, channel[2:])
                 or any(item.findtext(tag) != channel for item in raw_items)):
             raise CollectionError("YouTube 订阅返回的频道身份与配置不符")
+    handle = source.get("rsshub_x_handle")
+    if handle:
+        profile = root.findtext("./channel/link") if root is not None else None
+        if not profile or profile.lower() != f"https://x.com/{handle.lower()}":
+            raise CollectionError("RSSHub 返回的 X 账号身份与配置不符")
     items = parsed["entries"]
     defaults = {
         "title": ["title"], "url": ["link"], "id": ["guid", "id"],
@@ -298,7 +304,16 @@ def parse_feed(payload, source):
     for index, item in enumerate(items):
         raw = raw_items[index] if len(raw_items) == len(items) else None
         entries.append(media_entry(lambda path: feed_value(item, raw, path), source, defaults))
-    return validate_entries(items, entries)
+    valid = validate_entries(items, entries)
+    if handle:
+        for entry in valid:
+            url = urlsplit(entry["canonical_url"])
+            match = re.fullmatch(r"/([A-Za-z0-9_]{1,15})/status/([0-9]+)", url.path)
+            if not match or match[1].lower() != handle.lower() or not entry["source_published_at"]:
+                raise CollectionError("RSSHub 原帖作者、原帖链接或发布时间无法核实")
+            entry["canonical_url"] = f"https://x.com/{handle.lower()}/status/{match[2]}"
+            entry["source_object_id"] = match[2]
+    return valid
 
 
 def component_result(action, payload):
@@ -1514,7 +1529,12 @@ def validate_source(source, has_scheduler):
                 not isinstance(host, str) or not re.fullmatch(r"[a-z0-9.-]+", host) for host in source[key])):
             raise CollectionError(key + " 必须是小写主机名列表")
     url = urlsplit(source["url"])
-    if (url.scheme != "https" or url.hostname not in source["allowed_hosts"]
+    local_rsshub = is_local_rsshub_x(source)
+    if "rsshub_x_handle" in source and (not local_rsshub or not has_scheduler
+            or source.get("capture_body") or source.get("trusted_local_push")
+            or source.get("refresh_interval_seconds", 0) < 21600):
+        raise CollectionError("RSSHub X 来源须绑定指定本地端口、账号原帖及有界调度")
+    if not local_rsshub and (url.scheme != "https" or url.hostname not in source["allowed_hosts"]
             or url.username or url.password or url.fragment or url.port not in (None, 443)):
         raise CollectionError("来源地址必须使用允许范围内的 HTTPS 主机")
     sensitive = {"api-key", "apikey", "access-token", "token", "client-secret", "secret", "password"}

@@ -1,0 +1,9 @@
+{
+  "name": "content-collector-rsshub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "rsshub": "2026.12.20-8898.gc87f8c4"
+  }
+}

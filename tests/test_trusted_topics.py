@@ -6,10 +6,11 @@ from pathlib import Path
 import sqlite3
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from opsloop import selection, trusted_topics
 from opsloop.analyzer import LICENSE
+from opsloop.auto_topic_review import WaitingForSource, trusted_article
 
 
 NOW = datetime(2026, 12, 16, 1, tzinfo=timezone.utc)
@@ -84,6 +85,36 @@ class TrustedTopicsTest(unittest.TestCase):
         self.sources["other"]["intelligence"]["publisher_id"] = "different-author"
         self.write_registry()
         self.assertEqual(self.topics(), [])
+
+    def test_rsshub_trusted_post_uses_matching_production_snapshot_without_refetch(self):
+        db_path = self.root / "post.db"
+        post = "https://x.com/testai/status/123"
+        published = (NOW - timedelta(hours=1)).isoformat()
+        with closing(sqlite3.connect(db_path)) as db, db:
+            db.executescript("""
+                CREATE TABLE raw_signals(id INTEGER PRIMARY KEY, project_id TEXT,source_id TEXT,
+                    content_version INTEGER, content_hash TEXT,source_published_at TEXT,
+                    source_config_version TEXT,license_status TEXT);
+                CREATE TABLE raw_signal_versions(raw_signal_id INTEGER,content_version INTEGER,
+                    content_hash TEXT,canonical_url TEXT,body TEXT,title TEXT,summary TEXT,publisher TEXT);
+            """)
+            db.execute("INSERT INTO raw_signals VALUES (1,?,?,1,'hash',?,'v1',?)",
+                       (PROJECT, "rsshub-test", published, LICENSE))
+            db.execute("INSERT INTO raw_signal_versions VALUES (1,1,'hash',?,NULL,?,?,?)",
+                       (post, "Model update", "Model ships next week.", "TestAI"))
+        source = dict(name="TestAI", url="http://127.0.0.1:18763/twitter/user/TestAI",
+                      rsshub_x_handle="TestAI", platform_id="x", format="rss",
+                      allowed_hosts=["127.0.0.1"], article_hosts=["x.com", "twitter.com"],
+                      request_scope="rsshub-x-public", config_version="v1")
+        signal = dict(id=1, version=1, source_id="rsshub-test", canonical_url=post,
+                      title="Model update", source_published_at=published)
+        reader = Mock()
+        evidence = trusted_article(reader, signal, source, "official", {"collector_db": db_path}, NOW)
+        self.assertEqual(evidence.material, "Model ships next week.")
+        reader.read.assert_not_called()
+        with self.assertRaises(WaitingForSource):
+            trusted_article(reader, signal, dict(source, config_version="v2"), "official",
+                            {"collector_db": db_path}, NOW)
 
     def test_original_publication_window_and_reset(self):
         self.add("company", "Meet Skydive", age=30)
