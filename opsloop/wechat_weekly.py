@@ -27,6 +27,11 @@ DATA = "data/wechat-weekly"
 RUNTIME = Path.home() / "Library/Application Support/ContentWechatWeekly"
 DIMENSIONS = ("evidence", "reader_value", "insight", "relevance", "expression")
 RULES_VERSION = "V03"
+EDITORIAL_POLICY_VERSION = "E01"
+COVER_POLICY_VERSION = "C01"
+COVER_SIZE = (900, 383)
+COVER_SAFE_BOX = (258, 0, 641, 383)
+COVER_SAFE_INNER = (282, 26, 617, 357)
 TITLE_LIMIT = 32
 AUTHOR_LIMIT = 16
 SUMMARY_LIMIT = 120
@@ -248,6 +253,200 @@ def report_text(value):
     return text(value, 4000)
 
 
+QUESTION_PREFIX_RE = re.compile(
+    r"^(?:为什么|为何|如何|怎样|怎么|是否|能否|可否|要不要|该不该|会不会|凭什么|"
+    r"难道|究竟|到底|什么|哪些|哪种|哪类|哪一个|哪一|哪里|哪个|哪家|谁|多少|何时|何处|何以)")
+QUESTION_ANYWHERE_RE = re.compile(
+    r"(为什么|为何|如何|怎样|怎么|是否|能否|可否|要不要|该不该|会不会|凭什么|"
+    r"难道|究竟|到底|哪些|哪种|哪类|哪一个|哪里|哪个|哪家|谁|多少|何时|何处|何以)")
+QUESTION_PARTICLE_RE = re.compile(r"(?:吗|呢|么|没有)$")
+QUESTION_PARTICLE_FALSE_RE = re.compile(r"(?:什么|怎么|那么|这么|多么|要么)$")
+NOMINAL_QUESTION_ENDING_RE = re.compile(
+    r"(?:的方法|的报告|的机制|的逻辑|的边界|的路径|的框架|的策略|的实践|的挑战|的风险|"
+    r"的影响|的原因|的结果|的意义|的价值|的原则|的步骤|的要点|的关键|的误区|的清单|"
+    r"的指南|的复盘|的案例|的实践路径|的治理框架|的评估方式)$")
+REPORTING_QUESTION_CONTEXT_RE = re.compile(
+    r"(?:解析|分析|解读|研究|观察|复盘|拆解|探讨|说明|介绍|梳理|总结|指南|展示|比较|评估|回答|解决)"
+    r"[^，。！？!?]{0,18}(?:为什么|为何|如何|怎样|怎么|是否|能否|可否|要不要|该不该|会不会)")
+CONCESSION_QUESTION_CONTEXT_RE = re.compile(
+    r"(?:无论|不论|不管)[^，。！？!?]{0,24}"
+    r"(?:如何|怎样|怎么|什么|哪些|哪种|是否|多少|谁)")
+QUESTION_CLAUSE_SPLIT_RE = re.compile(r"[，,；;：:]")
+QUESTION_CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]{2,}")
+QUESTION_ASCII_TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9_+.-]{2,}")
+QUESTION_STOP_BIGRAMS = {
+    "为什么", "为何", "如何", "怎样", "怎么", "是否", "能否", "可否", "要不要", "该不该",
+    "会不会", "这个", "那个", "这些", "那些", "一个", "一种", "当前", "目前", "已经", "可以",
+    "能够", "应该", "需要", "通过", "根据", "对于", "关于", "其中", "以及", "或者", "但是",
+    "然而", "并且", "所以", "因为", "如果", "那么", "什么", "哪些", "哪种", "哪里", "哪个",
+    "我们", "他们", "它们", "本文", "文章", "问题", "答案", "结论", "进行", "存在", "具有",
+}
+
+
+def _compact_question_text(value):
+    return re.sub(r"\s+", "", str(value or "")).strip("\"'“”‘’《》()（）[]【】")
+
+
+def is_question_like(value):
+    """Detect interrogative titles and openings without treating nominalized topics as questions."""
+    if not isinstance(value, str) or not value.strip():
+        return False
+    core = _compact_question_text(value)
+    if not core:
+        return False
+    if "?" in core or "？" in core:
+        return True
+    tail = re.sub(r"[。.!！…]+$", "", core)
+    if QUESTION_PARTICLE_RE.search(tail) and not QUESTION_PARTICLE_FALSE_RE.search(tail):
+        return True
+    # Topic phrases such as “如何理解市场变化的方法” are statements about a method.
+    if NOMINAL_QUESTION_ENDING_RE.search(core):
+        return False
+    clauses = [part for part in QUESTION_CLAUSE_SPLIT_RE.split(core) if part]
+    if len(clauses) > 1 and any(QUESTION_PREFIX_RE.match(part) for part in clauses[1:]):
+        return True
+    if any(CONCESSION_QUESTION_CONTEXT_RE.search(part) for part in clauses):
+        return False
+    if QUESTION_PREFIX_RE.match(core):
+        return True
+    if REPORTING_QUESTION_CONTEXT_RE.search(core):
+        return False
+    # A full declarative sentence can mention an interrogative word inside an embedded
+    # clause, e.g. “判断交给哪个模型处理。”. Punctuation and particles above already
+    # separate real questions from such statements.
+    if re.search(r"[。！!]$", core):
+        return False
+    if len(core) <= 48 and QUESTION_ANYWHERE_RE.search(core):
+        return True
+    return False
+
+
+def _first_sentence(value):
+    if not isinstance(value, str):
+        return ""
+    value = value.strip()
+    match = re.search(r"^.+?[。！？!?]", value)
+    if match:
+        return match.group(0)
+    return value[:160]
+
+
+def _answer_overlap_terms(value):
+    normalized = _compact_question_text(value).lower()
+    for token in ("为什么", "为何", "如何", "怎样", "怎么", "是否", "能否", "可否", "要不要",
+                  "该不该", "会不会", "凭什么", "哪些", "哪种", "哪类", "什么"):
+        normalized = normalized.replace(token, "")
+    terms = set(QUESTION_ASCII_TOKEN_RE.findall(normalized))
+    for run in QUESTION_CJK_RUN_RE.findall(normalized):
+        terms.update(run[index:index + 2] for index in range(len(run) - 1))
+    return {term for term in terms if term not in QUESTION_STOP_BIGRAMS}
+
+
+def _question_is_directly_answered(question, answer):
+    question_text = _compact_question_text(question)
+    answer_text = _compact_question_text(answer)
+    if len(re.sub(r"[，。；：、,.!?！？:;\s]", "", answer_text)) < 12:
+        return False
+    if re.match(r"^(?:因为|由于|原因(?:是|在于)|这是因|主要原因是)", answer_text) and \
+            re.search(r"为什么|为何", question_text):
+        return True
+    if re.match(r"^(?:是|否|不能|不可以|可以|应该|不应|需要|无需|不会|会)", answer_text) and \
+            re.search(r"是否|能否|可否|要不要|该不该|会不会", question_text):
+        return True
+    question_terms = _answer_overlap_terms(question_text)
+    answer_terms = _answer_overlap_terms(answer_text)
+    if not question_terms:
+        return bool(re.match(r"^(?:答案|结论|关键在于|取决于|证据显示|数据显示|原因在于)", answer_text))
+    shared = question_terms & answer_terms
+    if len(shared) >= 2:
+        return True
+    if any(len(term) >= 4 for term in shared):
+        return True
+    if any(re.fullmatch(r"[a-z0-9_+.-]{3,}", term) for term in shared):
+        return True
+    return False
+
+
+def structure_basis_specific(value):
+    """Reject empty slogans while leaving topic-specific wording to the editorial model."""
+    if not isinstance(value, str):
+        return False
+    compact = re.sub(r"[\s，。；：、,.!?！？:;]", "", value)
+    if len(compact) < 12:
+        return False
+    generic = re.sub(
+        r"(适合|用于|面向|这个|该|主题|读者|场景|信息|内容|传播|阅读|表达|更好|效果|合适|能够|"
+        r"帮助|提升|增强|选择|采用|使用|结构|方式|形式|具有|可以|需要|比较|更加|自然|清晰|易懂|吸引|所有|通用)",
+        "", compact)
+    return len(generic) >= 5
+
+
+def expression_review(article):
+    """Deterministic check for template-like question framing and structure adaptation."""
+    issues = []
+    title = str(article.get("title") or "")
+    cover_line = str(article.get("cover_line") or "")
+    paragraphs = [item for item in article.get("paragraphs", []) if isinstance(item, dict)]
+    headings = [str(item.get("heading") or "").strip() for item in paragraphs]
+    headings = [item for item in headings if item]
+    title_question, cover_question = is_question_like(title), is_question_like(cover_line)
+    if title_question and cover_question:
+        issues.append("标题和封面短标题同时采用疑问句，整篇形成设问式包装")
+    question_headings = [item for item in headings if is_question_like(item)]
+    if len(headings) >= 2 and len(question_headings) >= 2 and len(question_headings) * 2 >= len(headings):
+        issues.append("多数或全部小标题采用疑问句，形成固定设问骨架")
+    question_openings = [index for index, item in enumerate(paragraphs)
+                         if is_question_like(_first_sentence(str(item.get("text") or "")))]
+    if len(question_openings) >= 2:
+        if any(right - left == 1 for left, right in zip(question_openings, question_openings[1:])):
+            issues.append("连续段落以疑问句开头，形成设问式推进")
+        else:
+            issues.append("多个段落反复以设问开头，形成固定句式骨架")
+    elif len(question_openings) == 1:
+        index = question_openings[0]
+        question = _first_sentence(str(paragraphs[index].get("text") or ""))
+        if index + 1 >= len(paragraphs):
+            issues.append("单个设问位于末段，缺少紧随其后的回答段落")
+        else:
+            following = paragraphs[index + 1]
+            answer = _first_sentence(str(following.get("text") or ""))
+            if is_question_like(answer):
+                issues.append("单个设问后的下一段仍以疑问句推进")
+            elif not isinstance(following.get("refs"), list) or not following.get("refs"):
+                issues.append("单个设问后的回答段落缺少证据引用")
+            elif not _question_is_directly_answered(question, str(following.get("text") or "")):
+                issues.append("单个设问未被下一段直接回答，仍属悬空设问")
+    structure = article.get("structure")
+    basis = article.get("structure_basis")
+    if not isinstance(structure, str) or not structure.strip():
+        issues.append("缺少本文实际采用的表达结构")
+    if not structure_basis_specific(basis):
+        issues.append("缺少针对主题、受众、场景和信息类型的具体适配依据")
+    return {
+        "pass": not issues,
+        "issues": issues,
+        "title_question": title_question,
+        "cover_question": cover_question,
+        "question_heading_count": len(question_headings),
+        "heading_count": len(headings),
+        "question_opening_paragraphs": [index + 1 for index in question_openings],
+    }
+
+
+def issue_expression_review(articles):
+    """Catch issue-wide question sameness and boilerplate structure selection."""
+    issues = []
+    if len(articles) >= 2 and all(is_question_like(str(item.get("title") or "")) for item in articles):
+        issues.append("整期标题全部采用疑问句")
+    if len(articles) >= 2 and all(is_question_like(str(item.get("cover_line") or "")) for item in articles):
+        issues.append("整期封面短标题全部采用疑问句")
+    structures = [re.sub(r"[\s，。；：、,.!?！？:;]+", "", str(item.get("structure") or "")) for item in articles]
+    if (len(articles) >= 2 and structures and all(structures)
+            and len(set(structures)) == 1
+            and all(not structure_basis_specific(item.get("structure_basis")) for item in articles)):
+        issues.append("整期机械套用同一种表达结构，且没有具体的适配依据")
+    return {"pass": not issues, "issues": issues}
+
 def analyze(snapshot, previous):
     brief = summarize(snapshot)
     report = model("B03 分析 Bot", """生成一份周度洞察报告。将事实按共同主题归并，输出 themes 数组，每项包括
@@ -273,11 +472,15 @@ id（短英文）、title、insight、reader_impact、limits（反例、不确�
 def plan(snapshot, report, config, old_titles):
     brief = summarize(snapshot)
     result = model("C02 策划 Bot", """从本周主题报告给出约6–8个不同角度，材料不足时可以少给。
-返回 candidates 数组，每项为 id（英文字符串）、role（main或secondary）、title、thesis（独立核心观点）、reader_question（字符串）、
-outline（一个连续字符串，用分号分隔大纲）、refs（claim_ref列表）、scores（evidence/reader_value/insight/relevance/expression
+返回 candidates 数组，每项为 id（英文字符串）、role（main或secondary）、title、thesis（独立核心观点）、
+structure（本文将实际采用的表达结构，例如机制解释、证据对照、变化追踪、行动拆解或案例分析，不限于这些名称）、
+structure_basis（针对这个主题、目标受众、使用场景和信息类型说明为什么适合该结构，禁止只写“提升价值”“适合读者”等空话）、
+outline（可选，一个连续字符串，用分号分隔大纲）、refs（claim_ref列表）、scores（evidence/reader_value/insight/relevance/expression
 分别为0–25/25/25/15/10的整数）、score_basis（各评分维度的解释），
 single_event_basis（主文只有一个事件时给出重大事件及独立背景依据，否则空字符串）。
-主文综合不同事实，次条独立成文且角度互补，避免近期已发布内容重复。不可围绕未核实信息写稿。
+title 默认使用准确、自然的陈述式表达，不靠疑问句制造悬念。不要为每篇强行设置 reader_question，不要固定套用“问题—回答”骨架。
+主文综合不同事实，次条独立成文且角度互补，避免近期已发布内容重复。不同候选按各自内容需要选择结构，不为了形式差异机械分配。
+不可围绕未核实信息写稿。
 """, {"material": brief, "insights": report, "previous_titles": old_titles})
     return validate_plan(snapshot, result, config)
 
@@ -287,7 +490,7 @@ def validate_plan(snapshot, result, config):
     candidates = result.get("candidates")
     if not isinstance(candidates, list) or len(candidates) > 8:
         raise ValueError("文章候选数组无效")
-    seen, titles, theses, approved = set(), set(), set(), []
+    seen, titles, theses, approved, legacy_flags = set(), set(), set(), [], []
     for item in candidates:
         identity = text(item["id"], 60)
         title, thesis = text(item["title"], 100), text(item["thesis"], 500)
@@ -298,8 +501,21 @@ def validate_plan(snapshot, result, config):
         theses.add(thesis)
         if item["role"] not in ("main", "secondary"):
             raise ValueError("文章角色错误")
-        for key in ("reader_question", "outline"):
-            text(item[key])
+        # Persisted V03 plans may use the former reader_question/outline contract. New
+        # plans must state the actual structure and why it fits this material.
+        legacy_plan = ("structure" not in item and "structure_basis" not in item
+                       and isinstance(item.get("reader_question"), str)
+                       and isinstance(item.get("outline"), str))
+        if legacy_plan:
+            text(item["reader_question"])
+            text(item["outline"])
+        else:
+            structure = text(item.get("structure"), 80)
+            basis = text(item.get("structure_basis"), 500)
+            if not structure_basis_specific(basis):
+                raise ValueError("文章候选缺少具体的内容适配依据")
+        if "outline" in item and str(item["outline"]).strip():
+            text(item["outline"], 2000)
         evidence_refs = refs(item["refs"], brief["evidence"])
         scores = item["scores"]
         if set(scores) != set(DIMENSIONS) or not set(DIMENSIONS) <= set(item["score_basis"]):
@@ -316,8 +532,19 @@ def validate_plan(snapshot, result, config):
             continue
         if score < config["main_min_score" if main else "secondary_min_score"] or scores["evidence"] < 20:
             continue
-        approved.append({**item, "score": score})
-    return {"candidates": sorted(approved, key=lambda item: (-item["score"], item["id"])),
+        legacy_flags.append(legacy_plan)
+        approved.append({**item, "score": score, "_legacy_plan": legacy_plan})
+    if any(legacy_flags) and not all(legacy_flags):
+        raise ValueError("文章候选混用新旧表达契约，需要统一重新策划")
+    if len(approved) >= 2 and all(is_question_like(item.get("title")) for item in approved):
+        raise ValueError("全部文章候选均采用疑问式标题，需要按内容重新选择表达方式")
+    live_structures = [item.get("structure") for item in approved if not item.get("_legacy_plan")]
+    if (len(approved) >= 2 and live_structures and len(live_structures) == len(approved)
+            and len({re.sub(r"\s+", "", item) for item in live_structures}) == 1
+            and all(not structure_basis_specific(item.get("structure_basis")) for item in approved)):
+        raise ValueError("文章候选机械套用同一结构且缺少具体适配依据")
+    public = [{key: value for key, value in item.items() if key != "_legacy_plan"} for item in approved]
+    return {"candidates": sorted(public, key=lambda item: (-item["score"], item["id"])),
             "considered": len(candidates)}
 
 
@@ -336,13 +563,22 @@ def make_article(snapshot, candidate, config, revision, feedback):
 evidence.publisher 的发布主体，对于媒体转述明确注明媒体及原始主体，写清事实发生日期。只陈述 claim 和
 source_locator 已支持的事实，不要额外扩展产品能力、数字或人物信息。正文之外，系统会自动附上正文使用的全部原文
 链接及 AI 辅助说明。输出 title（1–{TITLE_LIMIT}字）、summary（1–{SUMMARY_LIMIT}字，建议50–100字）、
-paragraphs（每项 heading、text、refs）、cover_line（封面短标题，不超过22字）。标题具体准确，摘要简洁，正文不嵌入
-AI声明和来源列表。保持主题、观点及品牌口吻。
+paragraphs（每项 heading、text、refs）、cover_line（封面短标题，不超过22字）、structure（实际采用的结构）、
+structure_basis（该结构为什么适合本次主题、受众、场景和信息类型）。
+遵循 candidate.structure 和 structure_basis，根据内容自然展开；不要固定套用“提出问题—回答问题”或“五个问题”等骨架。
+标题、封面短标题和正文默认使用准确、自然的陈述式表达，不靠疑问句制造悬念；不要连续使用疑问式小标题，也不要让多个
+段落以设问开头。只有在某个具体问题确实有助于说明且下一句立即用证据回答时，才可保留单个真实问题。标题具体准确，
+摘要简洁，正文不嵌入 AI 声明和来源列表。保持主题、观点及品牌口吻。
 """, {"candidate": candidate, "evidence": selected, "revision": revision, "feedback": feedback,
       "partial_preview": snapshot["partial"], "fixed_author": author})
     title = text(answer["title"], TITLE_LIMIT)
     summary = text(answer["summary"], SUMMARY_LIMIT)
     cover_line = text(answer["cover_line"], 22)
+    structure = text(answer["structure"], 80)
+    structure_basis = text(answer["structure_basis"], 500)
+    if not structure_basis_specific(structure_basis):
+        raise ValueError("文章表达结构缺少具体适配依据")
+    thesis = text(candidate.get("thesis") or answer.get("thesis"), 500)
     paragraphs = answer["paragraphs"]
     if not isinstance(paragraphs, list) or not 2 <= len(paragraphs) <= 12:
         raise ValueError("公众号正文结构无效")
@@ -361,7 +597,8 @@ AI声明和来源列表。保持主题、观点及品牌口吻。
         raise ValueError(f"正文字数 {count} 不在 {bounds[0]}–{bounds[1]} 范围内")
     return {**answer, "title": title, "summary": summary, "author": author, "cover_line": cover_line,
             "candidate_id": candidate["id"], "role": candidate["role"], "score": candidate["score"],
-            "word_count": count, "revision": revision, "refs": sorted(used)}
+            "word_count": count, "revision": revision, "refs": sorted(used), "structure": structure,
+            "structure_basis": structure_basis, "thesis": thesis}
 
 
 def quality(snapshot, candidate, article):
@@ -382,33 +619,414 @@ issues（具体问题字符串数组）、requires_human（布尔值）。
             type(result.get("pass")) is not bool or type(result.get("requires_human")) is not bool or
             not isinstance(result.get("issues"), list)):
         raise ValueError("质检报告格式错误")
-    result["pass"] = result["pass"] and all(result["checks"].values()) and not result["requires_human"]
+    local_expression = expression_review(article)
+    for issue in local_expression["issues"]:
+        if issue not in result["issues"]:
+            result["issues"].append(issue)
+    result["expression_review"] = local_expression
+    result["pass"] = (result["pass"] and all(result["checks"].values()) and not result["requires_human"]
+                      and local_expression["pass"])
     return result
+
+
+_COVER_PALETTES = (
+    {"bg": "#EFE7D7", "panel": "#FBF6EC", "ink": "#18242B", "muted": "#56636A",
+     "accent": "#C14B2A", "accent_ink": "#FFFFFF", "soft": "#DDCCB4", "ghost": "#DECBB0"},
+    {"bg": "#0C202A", "panel": "#12313D", "ink": "#F4F8F6", "muted": "#ABC4C9",
+     "accent": "#6FE0CB", "accent_ink": "#0A1E27", "soft": "#163E4B", "ghost": "#1C4958"},
+    {"bg": "#DEE8DA", "panel": "#F5F9F2", "ink": "#173026", "muted": "#4F665A",
+     "accent": "#1F7A55", "accent_ink": "#FFFFFF", "soft": "#BDD2C1", "ghost": "#C1D5C4"},
+    {"bg": "#1C1C1A", "panel": "#282824", "ink": "#FAF4E9", "muted": "#BDB5A5",
+     "accent": "#F2B544", "accent_ink": "#1C1C1A", "soft": "#34332E", "ghost": "#403E37"},
+    {"bg": "#E6ECF5", "panel": "#FBFCFE", "ink": "#16243A", "muted": "#53637D",
+     "accent": "#1F56C7", "accent_ink": "#FFFFFF", "soft": "#C9D6EC", "ghost": "#CCD9EE"},
+    {"bg": "#351620", "panel": "#481D2B", "ink": "#FDF3EE", "muted": "#D6B7BC",
+     "accent": "#FFB38A", "accent_ink": "#2A1218", "soft": "#5A2737", "ghost": "#612B3B"},
+)
+
+_COVER_MOTIFS = ("layers", "flow", "contrast", "evidence", "ripple")
+
+
+def _cover_font_path(bold=False):
+    if bold:
+        candidates = (
+            Path("/System/Library/Fonts/STHeiti Medium.ttc"),
+            Path("/System/Library/Fonts/Hiragino Sans GB.ttc"),
+            Path("/System/Library/Fonts/STHeiti Light.ttc"),
+        )
+    else:
+        candidates = (
+            Path("/System/Library/Fonts/STHeiti Light.ttc"),
+            Path("/System/Library/Fonts/Hiragino Sans GB.ttc"),
+            Path("/System/Library/Fonts/STHeiti Medium.ttc"),
+        )
+    font = next((item for item in candidates if item.exists()), None)
+    if font is None:
+        raise ValueError("缺少中文字体")
+    return font
+
+
+def _cover_latin_font_path(bold=True):
+    if bold:
+        candidates = (
+            Path("/System/Library/Fonts/Avenir Next Condensed.ttc"),
+            Path("/System/Library/Fonts/Avenir Next.ttc"),
+            Path("/System/Library/Fonts/HelveticaNeue.ttc"),
+        )
+    else:
+        candidates = (
+            Path("/System/Library/Fonts/HelveticaNeue.ttc"),
+            Path("/System/Library/Fonts/Avenir Next.ttc"),
+            Path("/System/Library/Fonts/Helvetica.ttc"),
+        )
+    font = next((item for item in candidates if item.exists()), None)
+    if font is None:
+        return _cover_font_path(bold)
+    return font
+
+
+def _cover_wrap_text(draw, value, font, maximum_width):
+    """Wrap by measured glyph width while keeping ASCII words and numbers intact."""
+    tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9_+./%\-]*|[\u4e00-\u9fff]|\s+|.", value)
+    lines, current = [], ""
+    for token in tokens:
+        if not current and token.isspace():
+            continue
+        candidate = current + token
+        if not current or draw.textlength(candidate, font=font) <= maximum_width:
+            current = candidate
+            continue
+        if token.isspace():
+            lines.append(current.rstrip())
+            current = ""
+            continue
+        if draw.textlength(token, font=font) > maximum_width:
+            if current.strip():
+                lines.append(current.rstrip())
+            current = ""
+            for character in token:
+                piece = current + character
+                if current and draw.textlength(piece, font=font) > maximum_width:
+                    lines.append(current.rstrip())
+                    current = character
+                else:
+                    current = piece
+        else:
+            lines.append(current.rstrip())
+            current = token
+    if current.strip():
+        lines.append(current.rstrip())
+    return lines
+
+
+def _fit_cover_text(draw, value, maximum_width, maximum_lines, maximum_size, minimum_size, bold,
+                    font_path=None):
+    from PIL import ImageFont
+    path = Path(font_path) if font_path else _cover_font_path(bold)
+    for size in range(maximum_size, minimum_size - 1, -1):
+        font = ImageFont.truetype(str(path), size)
+        lines = _cover_wrap_text(draw, value, font, maximum_width)
+        if len(lines) <= maximum_lines and all(draw.textlength(line, font=font) <= maximum_width for line in lines):
+            return lines, font, size, int(round(size * (1.18 if bold else 1.30)))
+    raise ValueError("公众号封面文字超出安全区容量")
+
+
+def _cover_excerpt(value, limit):
+    compact = re.sub(r"\s+", " ", str(value or "")).strip()
+    if len(compact) <= limit:
+        return compact
+    return compact[:limit].rstrip("，。；：、,.!！?？:;") + "…"
+
+
+def _cover_motif(article, seed):
+    signal = " ".join(str(article.get(key) or "") for key in
+                      ("structure", "structure_basis", "title", "cover_line", "thesis", "summary"))
+    rules = (
+        ("layers", ("层", "架构", "治理", "框架", "机制", "体系")),
+        ("flow", ("流程", "步骤", "阶段", "路径", "拆解", "操作", "实施")),
+        ("contrast", ("对比", "对照", "辨析", "边界", "差异", "取舍", "误区")),
+        ("evidence", ("证据", "案例", "验证", "观察", "测试", "复盘")),
+    )
+    for motif, tokens in rules:
+        if any(token in signal for token in tokens):
+            return motif
+    return _COVER_MOTIFS[seed % len(_COVER_MOTIFS)]
+
+
+def cover_spec(article, index):
+    """Build a deterministic, content-driven editorial cover inside the 1:1 safe crop."""
+    from PIL import Image, ImageDraw
+    required = ("title", "cover_line", "summary", "author")
+    if any(not isinstance(article.get(key), str) or not article[key].strip() for key in required):
+        raise ValueError("公众号封面缺少真实文章字段")
+    seed_material = {
+        "title": article["title"], "cover_line": article["cover_line"], "structure": article.get("structure", ""),
+        "role": article.get("role", ""), "index": index,
+    }
+    seed_text = digest(seed_material)
+    seed = int(seed_text[:16], 16)
+    palette = _COVER_PALETTES[seed % len(_COVER_PALETTES)]
+    motif = _cover_motif(article, seed // len(_COVER_PALETTES))
+    image = Image.new("RGB", COVER_SIZE, palette["bg"])
+    draw = ImageDraw.Draw(image)
+    left, top, right, bottom = COVER_SAFE_INNER
+    text_x, text_right = left + 2, right - 2
+    maximum_width = text_right - text_x
+    latin_bold = _cover_latin_font_path(True)
+    spec = {
+        "policy_version": COVER_POLICY_VERSION,
+        "size": COVER_SIZE, "safe_box": COVER_SAFE_BOX, "safe_inner": COVER_SAFE_INNER,
+        "palette": palette, "motif": motif, "index": index + 1, "texts": [], "layout": {},
+    }
+
+    def measure(value, maximum_width_value, maximum_lines, maximum_size, minimum_size, bold,
+                font_path=None, align="left", x=text_x):
+        lines, font, size, line_height = _fit_cover_text(
+            draw, value, maximum_width_value, maximum_lines, maximum_size, minimum_size, bold, font_path
+        )
+        if align == "right":
+            widest = max(draw.textlength(line, font=font) for line in lines)
+            x = x + maximum_width_value - widest
+        item = {
+            "role": "", "text": value, "lines": lines, "x": int(round(x)), "size": size,
+            "font": str(font.path), "bold": bold, "color": palette["ink"],
+            "line_height": line_height, "critical": True,
+        }
+        return lines, font, size, line_height, item
+
+    def add_text(role, value, y, maximum_lines, maximum_size, minimum_size, bold=False, color=None,
+                 x=text_x, maximum_width=maximum_width, critical=True, font_path=None,
+                 align="left", tracking=0):
+        lines, font, size, line_height, item = measure(
+            value, maximum_width, maximum_lines, maximum_size, minimum_size, bold,
+            font_path, align, x
+        )
+        item.update(role=role, y=y, color=color or palette["ink"], critical=critical, tracking=tracking)
+        spec["texts"].append(item)
+        return y + len(lines) * line_height
+
+    # Top editorial meta row: accent label block plus issue number.
+    from PIL import ImageFont
+    badge_text = "周度洞察"
+    badge_font = _cover_font_path(True)
+    badge_measure = ImageFont.truetype(str(badge_font), 12)
+    badge_width = int(round(draw.textlength(badge_text, font=badge_measure)))
+    badge_top = top + 1
+    badge_bottom = badge_top + 20
+    spec["layout"]["badge"] = (text_x, badge_top, text_x + badge_width + 16, badge_bottom)
+    add_text("issue_label", badge_text, badge_top + 3, 1, 12, 12, True, palette["accent_ink"],
+             x=text_x + 8, maximum_width=badge_width + 2)
+    add_text("issue_number", f"NO. {index + 1:02d}", badge_top + 4, 1, 13, 13, True,
+             palette["accent"], x=text_right - 72, maximum_width=72,
+             font_path=latin_bold, align="right")
+    divider_y = badge_bottom + 7
+    spec["layout"]["divider_y"] = divider_y
+
+    # Fit one flexible content stack between the top rule and footer rule. The exact same
+    # article always takes the same path; longer real titles shrink before anything is clipped.
+    footer_rule_y = bottom - 42
+    hero_y = divider_y + 10
+    available_bottom = footer_rule_y - 6
+    judgment = article.get("thesis") or article.get("summary")
+    keywords = article.get("keywords")
+    if isinstance(keywords, str):
+        keywords = [keywords]
+    keyword_text = ""
+    if isinstance(keywords, list):
+        labels = [str(item).strip() for item in keywords if isinstance(item, str) and item.strip()][:2]
+        if labels:
+            keyword_text = " · ".join(_cover_excerpt(label, 12) for label in labels)
+
+    def planned_text(role, value, maximum_width_value, maximum_lines, maximum_size,
+                     minimum_size, bold, color, x=text_x, critical=True, font_path=None,
+                     tracking=0):
+        lines, font, size, line_height, item = measure(
+            value, maximum_width_value, maximum_lines, maximum_size, minimum_size,
+            bold, font_path, "left", x
+        )
+        item.update(role=role, color=color, critical=critical, tracking=tracking)
+        return item
+
+    def text_height(item):
+        return len(item["lines"]) * item["line_height"]
+
+    fit = None
+    for step in range(15):
+        ratio = step / 14
+        hero_size = max(24, int(round(44 - 16 * ratio)))
+        title_size = max(15, int(round(22 - 6 * ratio)))
+        judgment_size = max(11, int(round(15 - 4 * ratio)))
+        keyword_size = max(9, int(round(11 - 2 * ratio)))
+        hero_item = planned_text("cover_line", article["cover_line"].strip(), maximum_width,
+                                 2, hero_size, 18, True, palette["ink"])
+        title_item = planned_text("title", article["title"].strip(), maximum_width,
+                                  2, title_size, 13, True, palette["ink"])
+        judgment_item = planned_text("judgment", _cover_excerpt(judgment, 50), maximum_width,
+                                     2, judgment_size, 9, False, palette["muted"])
+        keyword_item = None
+        if keyword_text:
+            keyword_item = planned_text("keywords", keyword_text, maximum_width - 20,
+                                        1, keyword_size, 8, True, palette["accent_ink"],
+                                        x=text_x + 10)
+        rule_gap = 4
+        title_gap = 9
+        judgment_gap = 4
+        keyword_gap = 5
+        chip_height = max(22, text_height(keyword_item) + 10) if keyword_item else 0
+        total_height = (text_height(hero_item) + rule_gap + 3 + title_gap
+                        + text_height(title_item) + judgment_gap
+                        + text_height(judgment_item)
+                        + (keyword_gap + chip_height if keyword_item else 0))
+        if hero_y + total_height <= available_bottom:
+            fit = (hero_item, title_item, judgment_item, keyword_item,
+                   rule_gap, title_gap, judgment_gap, keyword_gap, chip_height)
+            break
+    if fit is None:
+        raise ValueError("公众号封面文字超出安全区容量")
+
+    (hero_item, title_item, judgment_item, keyword_item, rule_gap, title_gap,
+     judgment_gap, keyword_gap, chip_height) = fit
+    hero_y_actual = hero_y
+    for item in (hero_item, title_item, judgment_item):
+        item["y"] = hero_y_actual
+        spec["texts"].append(item)
+        hero_y_actual += text_height(item)
+        if item is hero_item:
+            hero_end = hero_y_actual
+            spec["layout"]["hero_bar"] = (text_x - 14, hero_y_actual - text_height(item) - 1,
+                                          text_x - 8, hero_y_actual - 3)
+            rule_y = hero_end + rule_gap
+            spec["layout"]["hero_rule"] = (text_x, rule_y, text_x + 38, rule_y + 3)
+            hero_y_actual = rule_y + 3 + title_gap
+        elif item is title_item:
+            hero_y_actual += judgment_gap
+    if keyword_item:
+        chip_y = hero_y_actual + keyword_gap
+        chip_width = int(round(draw.textlength(keyword_item["lines"][0],
+                                               font=measure(keyword_item["text"], maximum_width - 20,
+                                                            1, keyword_item["size"], keyword_item["size"],
+                                                            True)[1]))) + 20
+        spec["layout"]["keyword_chip"] = (text_x, chip_y, text_x + chip_width, chip_y + chip_height)
+        keyword_item["y"] = chip_y + max(0, (chip_height - text_height(keyword_item)) // 2)
+        spec["texts"].append(keyword_item)
+
+    # Bottom provenance line inside the square safe area.
+    spec["layout"]["footer_rule_y"] = footer_rule_y
+    footer_y = footer_rule_y + 9
+    author = _cover_excerpt(article["author"], AUTHOR_LIMIT)
+    add_text("author", author, footer_y, 1, 12, 9, False, palette["muted"],
+             maximum_width=205)
+    add_text("footer", "公众号周刊", footer_y, 1, 11, 9, False, palette["muted"],
+             x=text_right - 64, maximum_width=64, align="right")
+
+    # Non-critical wing typography stays outside the 1:1 crop.
+    add_text("masthead", "WEEKLY NOTES", top + 4, 1, 11, 9, True, palette["muted"],
+             x=42, maximum_width=196, critical=False, font_path=latin_bold, tracking=2)
+    add_text("issue_index", f"{index + 1:02d}", 138, 1, 172, 120, True, palette["ghost"],
+             x=26, maximum_width=214, critical=False, font_path=latin_bold)
+    add_text("wing_caption", "跨行业 AI 内容运营", footer_y, 1, 10, 9, False, palette["muted"],
+             x=32, maximum_width=206, critical=False)
+
+    spec["seed"] = seed_text
+    return spec
+
+
+def _draw_cover_motif(draw, palette, motif, box):
+    """Draw one restrained, structure-driven graphic mark in the right wing."""
+    x0, y0, x1, y1 = box
+    if motif == "layers":
+        rail_x = x0 + 12
+        draw.line((rail_x, y0 + 28, rail_x, y1 - 26), fill=palette["panel"], width=4)
+        slabs = (
+            (x0 + 28, y0 + 12, x1 - 38, y0 + 60, palette["panel"]),
+            (x0 + 48, y0 + 72, x1 - 16, y0 + 120, palette["bg"]),
+            (x0 + 20, y0 + 132, x1 - 46, y0 + 180, palette["panel"]),
+            (x0 + 40, y0 + 192, x1 - 24, y0 + 240, palette["accent"]),
+        )
+        for sx0, sy0, sx1, sy1, fill in slabs:
+            draw.rounded_rectangle((sx0, sy0, sx1, sy1), radius=12, fill=fill)
+            dot_color = palette["accent"] if fill != palette["accent"] else palette["accent_ink"]
+            draw.ellipse((rail_x - 6, (sy0 + sy1) // 2 - 6, rail_x + 6, (sy0 + sy1) // 2 + 6),
+                         fill=dot_color)
+    elif motif == "flow":
+        nodes = ((x0 + 30, y0 + 26), (x1 - 34, y0 + 82), (x0 + 26, y0 + 146),
+                 (x1 - 40, y0 + 208))
+        draw.line(nodes, fill=palette["panel"], width=9, joint="curve")
+        draw.line(nodes, fill=palette["accent"], width=2, joint="curve")
+        for position, (cx, cy) in enumerate(nodes):
+            radius = 28 if position == 1 else 22
+            fill = palette["accent"] if position == 1 else palette["panel"]
+            outline = palette["bg"] if position == 1 else palette["accent"]
+            draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius),
+                         fill=fill, outline=outline, width=6)
+    elif motif == "contrast":
+        draw.rounded_rectangle((x0 + 12, y0 + 16, x0 + 142, y0 + 156), radius=22,
+                               fill=palette["panel"], outline=palette["accent"], width=7)
+        draw.rounded_rectangle((x0 + 82, y0 + 88, x1 - 14, y0 + 228), radius=22,
+                               fill=palette["bg"], outline=palette["panel"], width=7)
+        draw.rounded_rectangle((x0 + 82, y0 + 88, x0 + 142, y0 + 156), radius=6,
+                               fill=palette["accent"])
+        draw.ellipse((x1 - 56, y0 + 18, x1 - 22, y0 + 52), fill=palette["accent"])
+    elif motif == "evidence":
+        draw.rounded_rectangle((x0 + 12, y0 + 10, x1 - 12, y1 - 10), radius=22,
+                               fill=palette["panel"], outline=palette["accent"], width=6)
+        for gx in (x0 + 64, x0 + 112, x0 + 160):
+            draw.line((gx, y0 + 28, gx, y1 - 28), fill=palette["soft"], width=2)
+        for gy in (y0 + 72, y0 + 125, y0 + 178):
+            draw.line((x0 + 28, gy, x1 - 28, gy), fill=palette["soft"], width=2)
+        cx, cy = x0 + 112, y0 + 128
+        draw.ellipse((cx - 42, cy - 42, cx + 42, cy + 42), fill=palette["bg"],
+                     outline=palette["accent"], width=8)
+        draw.ellipse((cx - 14, cy - 14, cx + 14, cy + 14), fill=palette["accent"])
+        draw.rounded_rectangle((x0 + 48, y1 - 70, x1 - 48, y1 - 34), radius=8, fill=palette["soft"])
+    else:
+        cx, cy = x0 + 112, y0 + 128
+        for radius, color, width in ((108, palette["panel"], 8), (78, palette["accent"], 9),
+                                     (46, palette["panel"], 6)):
+            draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius),
+                         outline=color, width=width)
+        draw.ellipse((cx - 16, cy - 16, cx + 16, cy + 16), fill=palette["accent"])
+        draw.rounded_rectangle((x1 - 64, y0 + 8, x1 - 8, y0 + 34), radius=6, fill=palette["accent"])
+
+
+def _draw_cover_background(draw, spec):
+    palette = spec["palette"]
+    draw.rectangle((0, 0, COVER_SIZE[0], COVER_SIZE[1]), fill=palette["bg"])
+    draw.rectangle((641, 0, COVER_SIZE[0], COVER_SIZE[1]), fill=palette["soft"])
+    draw.rectangle((32, 30, 36, 44), fill=palette["accent"])
+    _draw_cover_motif(draw, palette, spec["motif"], (660, 55, 884, 330))
+    draw.rectangle((258, 0, 641, COVER_SIZE[1]), fill=palette["panel"])
+    draw.rectangle((258, 0, 264, COVER_SIZE[1]), fill=palette["accent"])
+    layout = spec["layout"]
+    if layout.get("badge"):
+        draw.rounded_rectangle(layout["badge"], radius=3, fill=palette["accent"])
+    draw.line((284, layout["divider_y"], 615, layout["divider_y"]), fill=palette["soft"], width=1)
+    draw.rectangle(layout["hero_bar"], fill=palette["accent"])
+    draw.rectangle(layout["hero_rule"], fill=palette["accent"])
+    if layout.get("keyword_chip"):
+        draw.rounded_rectangle(layout["keyword_chip"], radius=5, fill=palette["accent"])
+    draw.line((284, layout["footer_rule_y"], 615, layout["footer_rule_y"]),
+              fill=palette["soft"], width=1)
 
 
 def cover(path, article, index):
     from PIL import Image, ImageDraw, ImageFont
-    fonts = [Path("/System/Library/Fonts/PingFang.ttc"), Path("/System/Library/Fonts/STHeiti Medium.ttc")]
-    fontfile = next((font for font in fonts if font.exists()), None)
-    if fontfile is None:
-        raise ValueError("缺少中文字体")
-    colors = [("#123448", "#9BE2D4"), ("#183A5A", "#A8D9F0"), ("#403556", "#D5C5F5")]
-    bg, accent = colors[index % len(colors)]
-    image = Image.new("RGB", (1200, 510), bg)
+    spec = cover_spec(article, index)
+    image = Image.new("RGB", COVER_SIZE, spec["palette"]["bg"])
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((850, 40, 1150, 470), radius=40, outline=accent, width=4)
-    for pos in range(3):
-        offset = pos * 52
-        draw.ellipse((874 + offset, 94 + offset, 1050 + offset, 270 + offset), outline=accent, width=4)
-    draw.line((68, 100, 186, 100), fill=accent, width=6)
-    draw.text((70, 45), f"{article['author']} · 周度洞察", font=ImageFont.truetype(str(fontfile), 28), fill=accent)
-    headline = article["cover_line"]
-    font = ImageFont.truetype(str(fontfile), 65)
-    lines = [headline[i:i + 10] for i in range(0, len(headline), 10)]
-    for line_index, line in enumerate(lines):
-        draw.text((68, 155 + line_index * 77), line, font=font, fill="white")
+    _draw_cover_background(draw, spec)
+    for item in spec["texts"]:
+        font = ImageFont.truetype(item["font"], item["size"])
+        for line_index, line in enumerate(item["lines"]):
+            y = item["y"] + line_index * item["line_height"]
+            if item.get("tracking"):
+                x = item["x"]
+                for character in line:
+                    draw.text((x, y), character, font=font, fill=item["color"], anchor="lt")
+                    x += draw.textlength(character, font=font) + item["tracking"]
+            else:
+                draw.text((item["x"], y), line, font=font, fill=item["color"], anchor="lt")
     image.save(path, format="PNG", optimize=True)
-
 
 class _BodyHTMLCheck(HTMLParser):
     ALLOWED_TAGS = {"h2", "p", "hr", "a"}
@@ -500,6 +1118,44 @@ def validate_cover(path):
         raise ValueError("公众号封面无法解码") from error
 
 
+def validate_weekly_cover(path):
+    """Validate the current weekly cover: exact 900×383 PNG within the byte limit."""
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("公众号周度封面缺失或不是普通文件")
+    size = path.stat().st_size
+    if not 0 < size <= COVER_BYTE_LIMIT:
+        raise ValueError("公众号周度封面超过 10 MB 或为空")
+    try:
+        from PIL import Image
+        with Image.open(path) as image:
+            if image.format != "PNG":
+                raise ValueError("公众号周度封面必须是 PNG")
+            if image.size != COVER_SIZE:
+                raise ValueError("公众号周度封面尺寸必须为 900×383")
+            image.verify()
+        with Image.open(path) as image:
+            image.load()
+            if image.format != "PNG" or image.size != COVER_SIZE:
+                raise ValueError("公众号周度封面格式或尺寸无效")
+    except ValueError:
+        raise
+    except Exception as error:
+        raise ValueError("公众号周度封面无法解码") from error
+
+
+def _manifest_policy(manifest):
+    editorial = manifest.get("editorial_policy_version")
+    cover = manifest.get("cover_policy_version")
+    has_editorial = "editorial_policy_version" in manifest
+    has_cover = "cover_policy_version" in manifest
+    if not has_editorial and not has_cover:
+        return "legacy", None
+    if (has_editorial and has_cover and editorial == EDITORIAL_POLICY_VERSION
+            and cover == COVER_POLICY_VERSION):
+        return "current", (editorial, cover)
+    raise ValueError("公众号策略版本字段不完整、未知或组合不一致")
+
+
 def position_info(order, total=None):
     if order == 1:
         return "头条", "头条"
@@ -536,7 +1192,10 @@ def render(issue_dir, snapshot, article, quality_report, index):
         if manifest_path.exists():
             prior = read(manifest_path)
             if (prior.get("rules_version") == RULES_VERSION and prior["article"] == article
-                    and prior["quality"] == quality_report and verify_manifest(issue_dir, prior)):
+                    and prior["quality"] == quality_report
+                    and prior.get("editorial_policy_version") == EDITORIAL_POLICY_VERSION
+                    and prior.get("cover_policy_version") == COVER_POLICY_VERSION
+                    and verify_manifest(issue_dir, prior)):
                 return prior
         raise ValueError("文章交付目录已存在且未通过完整性校验")
     folder.mkdir(exist_ok=False)
@@ -568,12 +1227,15 @@ def render(issue_dir, snapshot, article, quality_report, index):
                f'<h1>{escape(article["title"])}</h1><p>{escape(article["summary"])}</p>{body}</main></html>')
     (folder / "预览.html").write_text(preview, encoding="utf-8")
     cover(folder / "封面.png", article, index)
-    validate_cover(folder / "封面.png")
+    validate_weekly_cover(folder / "封面.png")
     write_json(folder / "标题摘要.json", title_summary(issue_dir.name, article, index + 1))
     write_json(folder / "文章.json", article)
     write_json(folder / "质检.json", quality_report)
     files = {p.name: sha256(p.read_bytes()).hexdigest() for p in folder.iterdir() if p.is_file()}
-    manifest = {"rules_version": RULES_VERSION, "article": article, "quality": quality_report, "files": files,
+    manifest = {"rules_version": RULES_VERSION,
+                "editorial_policy_version": EDITORIAL_POLICY_VERSION,
+                "cover_policy_version": COVER_POLICY_VERSION,
+                "article": article, "quality": quality_report, "files": files,
                 "delivered_at": utcnow().isoformat(), "path": folder.name}
     write_json(folder / "清单.json", manifest)
     if not verify_manifest(issue_dir, manifest):
@@ -603,6 +1265,11 @@ def verify_manifest(issue_dir, manifest):
             if (path.resolve().parent != folder.resolve() or not path.is_file() or path.is_symlink()
                     or sha256(path.read_bytes()).hexdigest() != expected):
                 return False
+        policy, _ = _manifest_policy(manifest)
+        if policy == "current":
+            if "封面.png" not in files:
+                return False
+            validate_weekly_cover(folder / "封面.png")
         return manifest["quality"]["pass"] is True
     except (OSError, KeyError, TypeError, ValueError):
         return False
@@ -693,6 +1360,12 @@ partial_preview 为 true 代表内部试刊，素材仍按实际已经核验的�
       "evidence": {ref: evidence[ref]["source_url"] for article in articles for ref in article["refs"]}})
     if type(response.get("pass")) is not bool or not isinstance(response.get("issues"), list):
         raise ValueError("整期质检格式异常")
+    local_expression = issue_expression_review(articles)
+    for issue in local_expression["issues"]:
+        if issue not in response["issues"]:
+            response["issues"].append(issue)
+    response["expression_review"] = local_expression
+    response["pass"] = response["pass"] and local_expression["pass"]
     return response
 
 
@@ -837,13 +1510,18 @@ def validate_frozen_issue(issue_dir, state, snapshot, config):
     roles = [item.get("article", {}).get("role") for item in articles]
     if roles != ["main"] + ["secondary"] * (len(articles) - 1):
         raise ValueError("整期头条与次条顺序不符合规则")
+    policies = set()
     for manifest in articles:
         if not verify_manifest(issue_dir, manifest):
             raise ValueError("文章成品完整性校验失败")
+        policy, _ = _manifest_policy(manifest)
+        policies.add(policy)
         validate_article(manifest["article"], config)
         folder = issue_dir / manifest["path"]
         validate_body_html((folder / "正文.html").read_text(encoding="utf-8"))
-        validate_cover(folder / "封面.png")
+        (validate_weekly_cover if policy == "current" else validate_cover)(folder / "封面.png")
+    if len(policies) > 1:
+        raise ValueError("整期文章混用不同公众号策略版本")
     return issue
 
 
@@ -912,8 +1590,12 @@ def _handoff_html(issue, snapshot, config, articles):
 def _write_handoff(staging, issue_dir, state, snapshot, config, issue):
     staging.mkdir(exist_ok=False)
     total = len(issue["articles"])
-    article_rows = []
+    article_rows, policies = [], set()
     for order, manifest in enumerate(issue["articles"], 1):
+        if not verify_manifest(issue_dir, manifest):
+            raise ValueError("交接来源文章完整性校验失败")
+        policy, _ = _manifest_policy(manifest)
+        policies.add(policy)
         article = manifest["article"]
         title, summary, author = validate_article(article, config)
         position, folder_name = position_info(order, total)
@@ -925,7 +1607,7 @@ def _write_handoff(staging, issue_dir, state, snapshot, config, issue):
         metadata = title_summary(issue["issue_id"], article, order, total)
         write_json(folder / "标题摘要.json", metadata)
         validate_body_html((folder / "正文.html").read_text(encoding="utf-8"))
-        validate_cover(folder / "封面.png")
+        (validate_weekly_cover if policy == "current" else validate_cover)(folder / "封面.png")
         article_rows.append({
             "order": order, "position": position, "folder": folder_name, "role": article["role"],
             "title": title, "author": author, "summary": summary, "word_count": article["word_count"],
@@ -933,6 +1615,9 @@ def _write_handoff(staging, issue_dir, state, snapshot, config, issue):
             "source_folder": str(source), "body_sha256": sha256((folder / "正文.html").read_bytes()).hexdigest(),
             "cover_sha256": sha256((folder / "封面.png").read_bytes()).hexdigest(),
         })
+    if len(policies) != 1:
+        raise ValueError("刊期文章混用不同公众号策略版本")
+    current_policy = policies == {"current"}
     page = _handoff_html(issue, snapshot, config, article_rows)
     (staging / "发布交接单.html").write_text(page, encoding="utf-8")
     for item in article_rows:
@@ -946,6 +1631,9 @@ def _write_handoff(staging, issue_dir, state, snapshot, config, issue):
         "week_end": snapshot["week_end"], "created_at": utcnow().isoformat(), "articles": article_rows,
         "files": base_files,
     }
+    if current_policy:
+        core.update(editorial_policy_version=EDITORIAL_POLICY_VERSION,
+                    cover_policy_version=COVER_POLICY_VERSION)
     handoff_hash = digest(core)
     template_name = "人工反馈模板.json"
     write_json(staging / template_name,
@@ -984,8 +1672,20 @@ def validate_handoff(folder, expected_issue_hash=None, expected_hash=None, issue
     files = manifest.get("files")
     if not isinstance(files, dict) or not files or "人工反馈模板.json" not in files:
         raise ValueError("人工交接文件清单无效")
+    has_editorial = "editorial_policy_version" in manifest
+    has_cover = "cover_policy_version" in manifest
+    if has_editorial or has_cover:
+        if (not has_editorial or not has_cover
+                or manifest.get("editorial_policy_version") != EDITORIAL_POLICY_VERSION
+                or manifest.get("cover_policy_version") != COVER_POLICY_VERSION):
+            raise ValueError("人工交接清单策略版本无效或不完整")
+        current_policy = True
+    else:
+        current_policy = False
     allowed_keys = {"schema_version", "rules_version", "publish_mode", "status", "issue_id", "issue_hash",
                     "snapshot_hash", "week_start", "week_end", "created_at", "articles", "files", "handoff_hash"}
+    if current_policy:
+        allowed_keys.update({"editorial_policy_version", "cover_policy_version"})
     if set(manifest) != allowed_keys:
         raise ValueError("人工交接清单包含未知字段")
     core = {key: value for key, value in manifest.items() if key not in ("handoff_hash", "files")}
@@ -1046,7 +1746,7 @@ def validate_handoff(folder, expected_issue_hash=None, expected_hash=None, issue
             if metadata.get(key) != item.get(key):
                 raise ValueError("人工交接标题摘要与清单不一致")
         validate_body_html((folder / folder_name / "正文.html").read_text(encoding="utf-8"))
-        validate_cover(folder / folder_name / "封面.png")
+        (validate_weekly_cover if current_policy else validate_cover)(folder / folder_name / "封面.png")
         if sha256((folder / folder_name / "正文.html").read_bytes()).hexdigest() != item.get("body_sha256"):
             raise ValueError("人工交接正文哈希不一致")
         if sha256((folder / folder_name / "封面.png").read_bytes()).hexdigest() != item.get("cover_sha256"):
