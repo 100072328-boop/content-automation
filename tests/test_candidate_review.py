@@ -207,6 +207,51 @@ class CandidateReviewTest(unittest.TestCase):
             gate.save("paused")
             self.assertEqual(auto_topic_review.run_cycle(self.state, gate, status), {"state": "paused"})
 
+    def test_model_hold_reconsiders_once_automatically(self):
+        config = self.root / "config"
+        (config / "b04-auto-review.json").write_text(json.dumps({
+            "project_id": selection.PROJECT, "primary_pages": {}, "discovery_sources": ["internal-rss"],
+        }))
+        (config / "collector-sources.json").write_text(json.dumps({"sources": [{
+            "source_id": "internal-rss", "enabled": True, "license_status": analyzer.LICENSE,
+        }]}))
+        bundle = self.review_package()
+        response = {key: bundle[key] for key in ("title", "audience", "business_question", "angle", "judgements", "checks")}
+        locator = "The issuer now documents support for configurable review queues."
+        response.update(scope=bundle["audience_scope"], claim="发布者说明支持可配置的复核队列。", locator=locator)
+        evidence = auto_topic_review.Evidence("https://issuer.example.test/release", "发行方",
+                                             "Review queues", selection.timestamp(self.source_time), locator)
+        gate = ProjectGate(self.root)
+        status = self.root / "data/b04-auto-review.json"
+        for accepted in (False, True):
+            with self.subTest(accepted=accepted), \
+                    patch.object(auto_topic_review, "first_party", return_value=evidence), \
+                    patch.object(auto_topic_review, "assess", side_effect=[
+                        auto_topic_review.ModelHold("首次认为需要验证功能表现"),
+                        response if accepted else auto_topic_review.ModelHold("仍有真实风险"),
+                    ]) as review, \
+                    patch.object(auto_topic_review.EvidenceReader, "download", return_value=("", "单纯事实消息")), \
+                    patch.object(auto_topic_review, "editorial_command", side_effect=lambda _, *args: self.run_command(*args)):
+                if status.exists():
+                    status.unlink()
+                first = auto_topic_review.run_cycle(self.state, gate, status)
+                self.assertEqual(first["counts"], {"retry": 1})
+                self.assertEqual(review.call_count, 1)
+                auto_topic_review.run_cycle(self.state, gate, status)
+                self.assertEqual(review.call_count, 1)
+                with patch.object(auto_topic_review, "now_utc", return_value=self.now + timedelta(minutes=13)):
+                    second = auto_topic_review.run_cycle(self.state, gate, status)
+                    self.assertEqual(second["counts"], {"admitted" if accepted else "hold": 1})
+                    self.assertEqual(review.call_args.args[-1], "首次认为需要验证功能表现")
+                    auto_topic_review.run_cycle(self.state, gate, status)
+                    self.assertEqual(review.call_count, 2)
+                if accepted:
+                    ledger = candidate_review.load_ledger(self.root / "data/b03-reviews/reviews.json")
+                    _, related = auto_topic_review.ledger_context(ledger, [rows[-1] for rows in ledger.values()], None)
+                    self.assertEqual(related[0]["claim"], response["claim"])
+                    self.assertEqual(related[0]["publisher"], evidence.publisher)
+                    self.assertEqual(related[0]["published_at"], self.source_time)
+
     def test_auto_review_uses_original_date_instead_of_reprint_date(self):
         source = {"article_hosts": ["rss.example.test"]}
         old = (self.now - timedelta(hours=26)).isoformat()
