@@ -5,6 +5,7 @@ import { ProjectControls } from "./ProjectControls.jsx";
 import { TopicPool } from "./TopicPool.jsx";
 import { ContentPreviews } from "./ContentPreviews.jsx";
 import { GraphicGallery } from "./GraphicGallery.jsx";
+import { DataDashboardPage, DATA_ROUTE } from "./DataDashboardPage.jsx";
 import yosoaiMark from "./yosoai-approved-mark-reverse.png";
 import "./dashboard.css";
 
@@ -98,6 +99,20 @@ function useOverview() {
     refresh();
   }
   return { value, error, working, refresh, checks, applyControl };
+}
+
+function readRoute() {
+  return typeof window !== "undefined" && window.location.hash === DATA_ROUTE ? "data" : "overview";
+}
+
+function useHashRoute() {
+  const [route, setRoute] = useState(readRoute);
+  useEffect(() => {
+    const sync = () => setRoute(readRoute());
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  return route;
 }
 
 function Pill({ state }) {
@@ -513,6 +528,7 @@ function WeeklyIssuePanel({ weekly }) {
 
 export function DashboardContent() {
   const { value, error, working, refresh, checks, applyControl } = useOverview();
+  const route = useHashRoute();
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState(null);
   const [openPanel, setOpenPanel] = useState(null);
@@ -522,6 +538,10 @@ export function DashboardContent() {
   useEffect(() => {
     if (openPanel) detailPanel.current?.focus();
   }, [openPanel]);
+
+  if (route === "data") {
+    return <DataDashboardPage value={value} error={error} working={working} refresh={refresh} />;
+  }
 
   function openTopics() {
     if (openPanel === TOPIC_PANEL) detailPanel.current?.focus();
@@ -601,6 +621,17 @@ export function DashboardContent() {
         </button>
       </div>
     </header>
+    <nav className="ops-data-entry" aria-label="数据看板入口">
+      <a className="ops-data-entry-card" href={DATA_ROUTE}>
+        <span className="ops-data-entry-mark" aria-hidden="true"><i /><i /><i /></span>
+        <span className="ops-data-entry-copy">
+          <small>DATA DASHBOARD</small>
+          <strong>数据看板</strong>
+          <span>运行指标、采集趋势、环节状态与受限观察证据</span>
+        </span>
+        <span className="ops-data-entry-arrow" aria-hidden="true">进入 →</span>
+      </a>
+    </nav>
     <ProjectControls control={value?.control} unavailable={error} onApplied={applyControl} />
     {error && <p className="ops-connection-warning" role="status">
       {value ? "暂时无法读取最新状态，当前显示上次成功读取的记录。" : "暂时无法连接数据服务，请重试。"}

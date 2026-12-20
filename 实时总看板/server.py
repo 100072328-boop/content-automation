@@ -1032,6 +1032,9 @@ class Handler(BaseHTTPRequestHandler):
             data = json.dumps(self.server.current(), ensure_ascii=False, separators=(",", ":")).encode()
             self.reply(200, data, "application/json; charset=utf-8", head=head)
             return
+        if path == "/api/dashboard/xhs-observations":
+            self.serve_xhs_observations(head=head)
+            return
         if path.startswith("/wechat-weekly/handoff/"):
             self.serve_weekly_handoff(path, head=head)
             return
@@ -1066,6 +1069,58 @@ class Handler(BaseHTTPRequestHandler):
             return
         mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
         self.reply(200, file.read_bytes(), mime, head=head)
+
+    def serve_xhs_observations(self, *, head=False):
+        from opsloop import xhs_creator_metrics
+        root = self.server.inputs[0]
+        try:
+            payload = xhs_creator_metrics.evidence(root=root)
+        except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+            self.reply_json(503, {"error": "小红书受限观察记录暂不可用。"}, head=head)
+            return
+        items = []
+        for raw in payload.get("items") or []:
+            if not isinstance(raw, dict):
+                continue
+            metrics = []
+            for metric in raw.get("metrics") or []:
+                if not isinstance(metric, dict):
+                    continue
+                metrics.append({
+                    "name": metric.get("native_name"),
+                    "value": metric.get("display_text"),
+                    "available": not metric.get("unavailable", False),
+                    "reason": metric.get("unavailable_reason"),
+                })
+            flags = raw.get("quality_flags")
+            items.append({
+                "platform": raw.get("platform"),
+                "periodLabel": raw.get("period_label"),
+                "periodDays": raw.get("period_days"),
+                "windowDisplay": raw.get("window_display"),
+                "capturedAt": raw.get("captured_at"),
+                "accountId": raw.get("account_id"),
+                "bindingStatus": raw.get("account_binding_status"),
+                "comparability": raw.get("comparability"),
+                "restricted": bool(raw.get("restricted_observation")),
+                "mappedToStandard": bool(raw.get("mapped_to_standard_snapshot")),
+                "productionEligible": False,
+                "authorizedExport": False,
+                "notice": raw.get("page_notice"),
+                "qualityFlags": flags if isinstance(flags, list) else [],
+                "metrics": metrics,
+            })
+        items.sort(key=lambda item: (item.get("periodDays") or 0, item.get("periodLabel") or ""))
+        self.reply_json(200, {
+            "generatedAt": datetime.now(timezone.utc).isoformat(),
+            "available": True,
+            "databaseExists": bool(payload.get("exists")),
+            "count": len(items),
+            "restrictedObservationOnly": True,
+            "productionEligible": False,
+            "authorizedExport": False,
+            "items": items,
+        }, head=head)
 
     def serve_weekly_handoff(self, path, *, head=False):
         from urllib.parse import unquote
