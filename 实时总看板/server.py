@@ -22,7 +22,7 @@ APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent))
 from opsloop import content_expiry, graphic_handoff, publish_archive, quality_receipt, selection, xhs_schedule
 from opsloop.project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
-from opsloop import wechat_weekly
+from opsloop import resilience, wechat_weekly
 from project_actions import ProjectActions
 from opsloop.production_receipt import asset_bytes, graphic_works, package_for
 
@@ -70,7 +70,7 @@ BUSINESS_PENDING = {
     "metrics": "授权指标快照待接入",
     "optimize": "策略回写回执待接入",
     "engage": "评论与私信回执待接入",
-    "monitor": "E01 告警处置回执待接入",
+    "monitor": "E01 告警账本暂不可读",
 }
 
 def utc_now():
@@ -846,6 +846,110 @@ def read_publishing(root):
     return {"stage": stage, "source": source("publish", "小红书发布账本",
                                                hint="每日精选、工单排期和实际发布回执")}
 
+MONITOR_ALERT_TYPES = {
+    "flow_deadline_missing": ("原始线索截止时间缺失", "warning"),
+    "completed_without_valid_result": ("工单完成但有效结果未核实", "critical"),
+    "transient_failure": ("工单执行异常", "critical"),
+    "manual_intervention": ("工单需人工处置", "critical"),
+    "work_stalled": ("工单进度停滞", "warning"),
+    "duplicate_open_work": ("同流程存在重复工单", "warning"),
+    "handoff_not_picked": ("交接待接单", "warning"),
+    "receipt_not_delivered": ("处置回执未送达", "warning"),
+}
+RECOVERY_TYPES = {
+    "completed_result_missing": "补齐有效结果",
+    "transient_failure": "异常恢复",
+    "handoff_not_picked": "恢复交接",
+    "receipt_not_delivered": "补送回执",
+}
+RECOVERY_LABELS = {
+    "queued": "等待处置", "sent": "已通知总控，等待核实",
+    "send_failed": "通知失败，等待重试", "delivery_unconfirmed": "送达待确认",
+    "recovery_rejected": "恢复请求被拒绝", "progressed": "已观察到进展",
+    "recovered": "已核实恢复", "abandoned": "处置已终止", "resolved": "处置已结束",
+    "needs_manual": "需人工处理",
+}
+MONITOR_SCAN_TIMEOUT_SECONDS = 600
+
+
+def monitor_subject(row):
+    work = row["work_ref"] or row["flow"] or row["task_id"]
+    return str(work or "未关联工单")
+
+
+def monitor_recovery_error(row):
+    error = row["last_error"] or ""
+    if not error:
+        return None
+    if "Operation not permitted" in error or "Permission denied" in error:
+        return "后台进程访问受限，请检查项目目录权限"
+    if row["status"] == "delivery_unconfirmed":
+        return "通知结果尚未确认"
+    return "请查阅处置账本中的错误记录"
+
+
+def read_monitor(root, now):
+    # Do not instantiate Resilience here: the dashboard must not migrate or write its ledger.
+    with database(resilience.runtime_directory(root) / "resilience.sqlite") as db:
+        meta = dict(db.execute("SELECT key,value FROM meta WHERE key IN ('last_scan_at','last_cycle_at','last_dispatch_status')"))
+        alert_counts = dict(db.execute("SELECT status,COUNT(*) FROM alerts GROUP BY status"))
+        recovery_counts = dict(db.execute("SELECT status,COUNT(*) FROM recoveries GROUP BY status"))
+        open_rows = db.execute("""SELECT a.alert_id,a.task_id,a.work_ref,a.flow,a.kind,a.last_seen_at,w.role
+            FROM alerts a LEFT JOIN works w ON w.work_id=a.task_id
+            WHERE a.status='open' ORDER BY a.last_seen_at DESC,a.alert_id""").fetchall()
+        recovery_rows = db.execute("""SELECT recovery_id,task_id,work_ref,flow,role,kind,status,attempts,
+            created_at,last_sent_at,next_attempt_at,next_reminder_at,completed_at,last_error
+            FROM recoveries ORDER BY MAX(COALESCE(completed_at,0),COALESCE(last_sent_at,0),created_at) DESC,
+            recovery_id LIMIT 20""").fetchall()
+    scan_at = harness_at(int(meta["last_scan_at"])) if meta.get("last_scan_at") else None
+    cycle_at = harness_at(int(meta["last_cycle_at"])) if meta.get("last_cycle_at") else None
+    fresh = recent(scan_at, now, MONITOR_SCAN_TIMEOUT_SECONDS)
+    active_count = alert_counts.get("open", 0)
+    total = sum(recovery_counts.values())
+    pending = sum(recovery_counts.get(status, 0) for status in
+                  ("queued", "sent", "send_failed", "delivery_unconfirmed"))
+    groups = {}
+    for row in open_rows:
+        label, severity = MONITOR_ALERT_TYPES.get(row["kind"], ("其他监控告警", "warning"))
+        at = harness_at(row["last_seen_at"])
+        group = groups.setdefault(row["kind"], {"id": f'monitor-{row["kind"]}', "stage": "monitor",
+            "title": label, "severity": severity, "at": at, "items": []})
+        role = resilience.ROLE_LABELS.get(row["role"])
+        subject = monitor_subject(row)
+        group["items"].append({"label": f"{subject} · {role}" if role else subject, "at": at})
+    rank = {"critical": 0, "warning": 1, "info": 2}
+    alerts = sorted(groups.values(), key=lambda group: (rank[group["severity"]], -len(group["items"])))
+    if not fresh:
+        alerts.insert(0, status_alert("monitor", "监控巡检超时" if scan_at else "监控巡检尚未确认",
+                                      "critical", scan_at, "E01 后台巡检"))
+    receipts = []
+    for row in recovery_rows:
+        at = max(row["completed_at"] or 0, row["last_sent_at"] or 0, row["created_at"])
+        next_at = row["next_attempt_at"] if row["status"] in {"queued", "send_failed"} else (
+            row["next_reminder_at"] if row["status"] in {"sent", "delivery_unconfirmed"} else None)
+        receipts.append({"id": row["recovery_id"], "subject": monitor_subject(row),
+                         "role": resilience.ROLE_LABELS.get(row["role"], "待核实"),
+                         "kind": RECOVERY_TYPES.get(row["kind"], "其他处置"),
+                         "status": RECOVERY_LABELS.get(row["status"], "状态待核实"),
+                         "attempts": row["attempts"], "at": harness_at(at),
+                         "nextAt": harness_at(next_at), "reason": monitor_recovery_error(row)})
+    status = "offline" if not fresh else "waiting" if active_count or pending else "ok"
+    business = f"{active_count} 条未关闭 · {total} 条处置回执"
+    notice = None if fresh else "处置账本为最后一次已保存结果，等待新的成功巡检"
+    return {"stage": {"business": business, "businessAt": scan_at, "serviceState": status,
+                      "notice": notice, "monitor": {"scanAt": scan_at, "cycleAt": cycle_at,
+                        "lastDispatch": {"disabled": "仅巡检", "idle": "无新增待发送处置", "paused": "项目暂停",
+                                         **RECOVERY_LABELS}.get(meta.get("last_dispatch_status")),
+                        "activeAlerts": active_count, "closedAlerts": alert_counts.get("resolved", 0),
+                        "totalReceipts": total, "pendingReceipts": pending,
+                        "receiptCounts": [{"label": RECOVERY_LABELS.get(key, "状态待核实"), "count": value}
+                                          for key, value in recovery_counts.items()],
+                        "receipts": receipts}},
+            "alerts": alerts, "events": [],
+            "source": source("monitor", "E01 监控与处置", scan_at, "ok" if fresh else "offline",
+                             notice or f"最近巡检 · {active_count} 条未关闭告警")}
+
+
 def snapshot(root, harness_home, analyzer_path, control_mode="running"):
     now = utc_now()
     entries = {}
@@ -861,6 +965,7 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
         "analysis": ("分析运行器", lambda: read_analyzer(analyzer_path, now)),
         "topics": ("选题池", lambda: read_topics(root, now, control_mode)),
         "publish": ("小红书发布账本", lambda: read_publishing(root)),
+        "monitor": ("E01 监控与处置", lambda: read_monitor(root, now)),
     }
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {key: pool.submit(read_part, key, label, read) for key, (label, read) in readers.items()}
@@ -898,6 +1003,8 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
         }
         if role == "publish" and parts["publish"]["source"]["state"] == "unavailable":
             row.update(business="暂时无法读取小红书发布账本", serviceState="unavailable")
+        if role == "monitor" and parts["monitor"]["source"]["state"] == "unavailable":
+            row.update(business="E01 监控与处置账本暂不可读", serviceState="unavailable")
         if collection_runs and role in {"control", "collector"}:
             row["collectionFlow"] = {"id": current_flow, "runs": collection_runs}
         if other_collection_flows and role == "collector":
@@ -913,6 +1020,8 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
         stage_rows.append(row)
 
     alerts = [alert for part in parts.values() for alert in part.get("alerts", [])]
+    if parts["monitor"]["source"]["state"] == "unavailable":
+        alerts.append(status_alert("monitor", "监控账本读取中断", "critical", None, "E01 后台巡检"))
     weekly = None
     if (root / wechat_weekly.CONFIG).is_file():
         try:

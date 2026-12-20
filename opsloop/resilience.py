@@ -1167,7 +1167,9 @@ class Resilience:
         return None
     def detect(self, at=None, stale_seconds=STALE_SECONDS):
         at = now_ms(at)
-        self.sync_works(at)
+        observation = self.sync_works(at)
+        if observation.get("reason") == "harness_missing":
+            raise ValueError("Harness 工单账本暂不可读，保留上一次告警结果")
         project = ProjectGate(self.root).state()
         reset_at = time_ms(project.get("lastResetAt")) if project.get("lastResetAt") else None
         baseline = int(self.meta("baseline_at", str(at)))
@@ -1297,6 +1299,8 @@ class Resilience:
                     if project.get("mode") == "running":
                         recoverable.append({**alert, "call": call})
             self._close_missing_alerts({item["alert_id"] for item in current}, at, db=db)
+            db.execute("""INSERT INTO meta(key,value) VALUES('last_scan_at',?)
+                ON CONFLICT(key) DO UPDATE SET value=excluded.value""", (str(at),))
         return {"alerts": current, "recoverable": recoverable, "project": project}
     def _revalidate(self, db, item, project, at):
         if project.get("mode") != "running":
@@ -1620,6 +1624,9 @@ class Resilience:
             with self.connect() as db:
                 counts = {status: db.execute("SELECT COUNT(*) FROM recoveries WHERE status=?", (status,)).fetchone()[0]
                           for status in RECOVERY_STATUSES}
+                db.executemany("""INSERT INTO meta(key,value) VALUES(?,?)
+                    ON CONFLICT(key) DO UPDATE SET value=excluded.value""",
+                    [("last_cycle_at", str(at)), ("last_dispatch_status", dispatch["status"])])
             return {"status": "ok", "at": iso_time(at), "project": detection["project"]["mode"],
                     "alerts": len(detection["alerts"]), "recoverable": len(detection["recoverable"]),
                     "dispatch": dispatch, "recovery_counts": counts}

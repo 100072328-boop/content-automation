@@ -414,6 +414,54 @@ class ResilienceTest(unittest.TestCase):
         self.assertEqual(recoveries, [])
         self.assertFalse(any(item["work_ref"] == "#W142" for item in detection["alerts"]))
 
+    def test_monitor_scan_receipts_and_missing_harness_preserve_truth(self):
+        from importlib.util import module_from_spec, spec_from_file_location
+        from unittest.mock import patch
+        import sys
+
+        server_path = Path(__file__).resolve().parents[1] / "实时总看板" / "server.py"
+        spec = spec_from_file_location("content_dashboard_test", server_path)
+        dashboard = module_from_spec(spec)
+        with patch.object(sys, "path", [str(server_path.parent), *sys.path]):
+            spec.loader.exec_module(dashboard)
+
+        at = self.now + STALE
+        self.add_work("monitor-test-work", "W999", error_json=json.dumps({"message": "connection reset"}))
+        result = self.engine.cycle(at, dispatch_allowed=True,
+                                   notifier=FakeNotifier(RecoveryRejected("Operation not permitted")))
+        self.assertEqual(result["dispatch"]["status"], "recovery_rejected")
+        self.assertEqual(self.engine.meta("last_scan_at"), str(at))
+        self.assertEqual(self.engine.meta("last_cycle_at"), str(at))
+        before = self.engine.database.read_bytes()
+        current = datetime.fromtimestamp(at / 1000, timezone.utc)
+        view = dashboard.read_monitor(self.root, current)
+        self.assertEqual(view["stage"]["serviceState"], "waiting")
+        monitor = view["stage"]["monitor"]
+        self.assertEqual(monitor["activeAlerts"], 1)
+        self.assertEqual(monitor["totalReceipts"], 1)
+        self.assertEqual(monitor["receipts"][0]["status"], "恢复请求被拒绝")
+        self.assertEqual(view["alerts"][0]["stage"], "monitor")
+        self.assertEqual(before, self.engine.database.read_bytes())
+
+        self.harness.unlink()
+        with self.assertRaisesRegex(ValueError, "Harness 工单账本暂不可读"):
+            self.engine.detect(at + MINUTE)
+        self.assertEqual(self.engine.meta("last_scan_at"), str(at))
+        stale = dashboard.read_monitor(self.root, datetime.fromtimestamp((at + 11 * MINUTE) / 1000, timezone.utc))
+        self.assertEqual(stale["stage"]["serviceState"], "offline")
+        self.assertEqual(stale["stage"]["monitor"]["activeAlerts"], 1)
+        self.assertEqual(stale["alerts"][0]["title"], "监控巡检超时")
+
+        # Closed alerts leave the active list, but the historical receipt remains available.
+        with self.engine.connect() as db:
+            db.execute("UPDATE alerts SET status='resolved',resolved_at=?", (at + MINUTE,))
+        self.engine.set_meta("last_scan_at", at + MINUTE)
+        closed = dashboard.read_monitor(self.root, datetime.fromtimestamp((at + MINUTE) / 1000, timezone.utc))
+        self.assertEqual(closed["alerts"], [])
+        self.assertEqual(closed["stage"]["monitor"]["closedAlerts"], 1)
+        self.assertEqual(closed["stage"]["monitor"]["totalReceipts"], 1)
+        self.assertEqual(closed["stage"]["serviceState"], "ok")
+
     def test_flow_without_a_deadline_alerts_but_never_dispatches_recovery(self):
         self.add_work("missing-deadline", "#W143", title=f"[{MISSING_FLOW} 测试]", error_json="connection reset")
         detection, recoveries = self.prepare(self.now + STALE)

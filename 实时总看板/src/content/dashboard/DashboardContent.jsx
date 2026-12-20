@@ -155,6 +155,7 @@ function StageDetails({ row, onOpenTopics, topicCount }) {
     {row.qualityReceipts?.length > 0 && <QualityReceipts receipts={row.qualityReceipts} />}
     {row.dailySelection && <DailySelection selection={row.dailySelection} />}
     {row.publicationJobs?.length > 0 && <PublicationJobs jobs={row.publicationJobs} />}
+    {row.monitor && <MonitorReceipts monitor={row.monitor} />}
     {row.collectionFlow && <CollectionRuns heading={`本轮采集 · ${row.collectionFlow.id}`} runs={row.collectionFlow.runs} />}
     {row.otherCollectionFlows?.map(flow => <CollectionRuns key={flow.id}
       heading={`其他轮次采集 · ${flow.id}`} runs={flow.runs} />)}
@@ -164,6 +165,31 @@ function StageDetails({ row, onOpenTopics, topicCount }) {
       {topicCount == null ? "查看题池明细" : `查看全部 ${topicCount} 题`} <span aria-hidden="true">↑</span>
     </button>}
   </>;
+}
+
+function MonitorReceipts({ monitor }) {
+  return <section className="stage-receipts">
+    <h4>E01 告警与处置</h4>
+    <dl>
+      <div><dt>最近成功巡检</dt><dd>{stamp(monitor.scanAt, day)}</dd></div>
+      <div><dt>最近处置周期</dt><dd>{stamp(monitor.cycleAt, day)}</dd></div>
+      {monitor.lastDispatch && <div><dt>最近一轮通知结果</dt><dd>{monitor.lastDispatch}</dd></div>}
+      <div><dt>当前未关闭告警</dt><dd>{count(monitor.activeAlerts)}</dd></div>
+      <div><dt>历史已关闭告警</dt><dd>{count(monitor.closedAlerts)}</dd></div>
+      <div><dt>待确认处置</dt><dd>{count(monitor.pendingReceipts)}</dd></div>
+      <div><dt>处置回执总数</dt><dd>{count(monitor.totalReceipts)}</dd></div>
+    </dl>
+    {monitor.receiptCounts.length > 0 && <p>{monitor.receiptCounts.map(item => `${item.label} ${count(item.count)} 条`).join(" · ")}</p>}
+    <details>
+      <summary>近期处置回执（含历史）</summary>
+      {monitor.receipts.length > 0 ? <ol>{monitor.receipts.map(receipt => <li key={receipt.id}>
+        <strong>{receipt.subject} · {receipt.role} · {receipt.kind}</strong>
+        <span>{receipt.status} · {stamp(receipt.at, day)} · 通知尝试 {count(receipt.attempts)} 次</span>
+        {receipt.reason && <span>{receipt.reason}</span>}
+        {receipt.nextAt && <span>下一检查或尝试 {stamp(receipt.nextAt, day)}</span>}
+      </li>)}</ol> : <p>暂无处置回执</p>}
+    </details>
+  </section>;
 }
 
 const PUBLICATION_STATES = {
@@ -438,7 +464,7 @@ function Alerts({ alerts, known }) {
         <summary>
           <span className={`alert-bar ${group.severity}`} aria-hidden="true" />
           <span className="alert-main"><strong>{group.title}</strong>
-            <small>{group.stage === "collector" ? "信息采集" : group.stage === "analysis" ? "热点分析" : "选题管理"}</small>
+            <small>{({ collector: "信息采集", analysis: "热点分析", topics: "选题管理", monitor: "系统监控", "wechat-weekly": "公众号周刊" })[group.stage] || "系统告警"}</small>
           </span>
           <span className={`ops-alert-count ${group.severity}`}>{group.items.length}</span>
           <span className="ops-chevron" aria-hidden="true" />
