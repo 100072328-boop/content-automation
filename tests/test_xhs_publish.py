@@ -338,6 +338,12 @@ class XiaohongshuPublishTest(unittest.TestCase):
         result = publisher.reconcile(self.worker, "xhs-W1", run_browser=lambda _: {"status": "UNKNOWN"})
         self.assertEqual("UNKNOWN", result["status"])
         self.assertEqual([], archive_entries(self.worker))
+        # Reset cannot refund an already submitted attempt or prevent its public receipt from being archived.
+        reset = self.current.isoformat()
+        ProjectGate(self.worker).save("running", lastResetAt=reset)
+        account, _, zone = schedule.account_for(self.worker, None)
+        occupied = schedule.occupied(self.worker, {"job_id": "new-job", "reset": reset}, account, self.current, plans=True)
+        self.assertFalse(schedule.has_capacity(account, zone, self.current, occupied))
         with self.assertRaisesRegex(ValueError, "不匹配"):
             publisher.reconcile(self.worker, "xhs-W1", run_browser=lambda _: {
                 "status": "VERIFIED_PUBLIC", "note_id": "2" * 24})

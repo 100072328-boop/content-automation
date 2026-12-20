@@ -47,6 +47,8 @@ class ProjectControlsTest(unittest.TestCase):
         self.signal = {"source_object_id": "123", "canonical_url": "https://example.org/item",
                        "title": "Example", "summary": "", "language": "en", "source_published_at": fresh}
         with collector.conn:
+            collector.conn.executemany("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                       [("ai-b2b-pilot", "example", fresh), ("other", "example", fresh)])
             collector._store_entries(self.source, [self.signal])
             collector.project = {"project_id": "other"}
             collector._store_entries(self.source, [self.signal])
@@ -60,6 +62,8 @@ class ProjectControlsTest(unittest.TestCase):
             db.execute("INSERT INTO snapshots VALUES(9,3,'hash',?,?)", (fresh, json.dumps({
                 "active": [{"title": "Official"}], "waiting": [{"title": "Backup"}], "capacity": 15})))
         project_control.write_json(self.service.handoff, {"angles": [{}]})
+        (self.root / "data/metric-observation").mkdir()
+        (self.root / "data/metric-observation/observation.db").write_bytes(b"platform data")
         (self.root / "published-record").write_text("Keep this")
         (self.root / "config-record").write_text("Keep this")
 
@@ -91,10 +95,20 @@ class ProjectControlsTest(unittest.TestCase):
         with closing(analyzer.open_results(self.analysis)) as db:
             self.assertEqual(db.execute("SELECT batch_id FROM batches").fetchall(), [("other",)])
             self.assertEqual(db.execute("SELECT call_id FROM calls").fetchall(), [("quota",)])
+            self.assertEqual(analyzer.usage_status(db, datetime.now(timezone.utc))["attempts"], 0)
+            db.execute("INSERT INTO calls VALUES('new',?,'committed')", (datetime.now(timezone.utc).isoformat(timespec="seconds"),))
+            self.assertEqual(analyzer.usage_status(db, datetime.now(timezone.utc))["attempts"], 1)
         db = self.collector.conn
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM source_requests").fetchone()[0], 2)
+        self.assertEqual([tuple(row) for row in db.execute("SELECT project_id FROM quota_source_requests")], [("other",)])
+        with db:
+            db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                       ("ai-b2b-pilot", "example", datetime.now(timezone.utc).isoformat()))
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM quota_source_requests WHERE project_id='ai-b2b-pilot'").fetchone()[0], 1)
         self.assertEqual([tuple(row) for row in db.execute("SELECT project_id FROM raw_signals")], [("other",)])
         self.assertEqual([tuple(row) for row in db.execute("SELECT id,status,staged FROM dispatch_jobs ORDER BY id")],
                          [("old", "cancelled", None), ("other", "pending", "[2]")])
+        self.assertEqual((self.root / "data/metric-observation/observation.db").read_bytes(), b"platform data")
         self.assertTrue((self.root / "published-record").is_file())
         self.assertTrue((self.root / "config-record").is_file())
         self.assertEqual(service.request("resume")["mode"], "running")

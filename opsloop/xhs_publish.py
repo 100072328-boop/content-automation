@@ -495,10 +495,13 @@ def reconcile(root, job_id, note_id=None, run_browser=browser):
             if current["approval_sha256"] != digest:
                 raise ValueError("核准任务与原提交不符")
             reset = gate.state()["lastResetAt"]
-            if reset and aware_time(job["approved_at"]) <= aware_time(reset):
-                return {"job_id": job_id, "status": "BLOCKED", "reason": "PRE_RESET_TASK"}
             receipt_path = RECEIPTS / f"xhs-{job_id}.json"
-            if (root / receipt_path).is_file():
+            has_receipt = (root / receipt_path).is_file()
+            submitted = (current.get("commit_at") or "publish_submit" in current.get("consumed", [])
+                         or current["status"] in {"ACCEPTED", "IN_REVIEW", "VERIFIED_PUBLIC"})
+            if reset and aware_time(job["approved_at"]) <= aware_time(reset) and not (has_receipt or submitted):
+                return {"job_id": job_id, "status": "BLOCKED", "reason": "PRE_RESET_TASK"}
+            if has_receipt:
                 receipt, _ = read_json(confined(root / RECEIPTS, root / receipt_path))
                 if any(receipt.get(key) != job[job_key] for key, job_key in (
                         ("publish_job_id", "job_id"), ("account_id", "account_id"), ("platform", "platform"),

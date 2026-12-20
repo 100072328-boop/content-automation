@@ -74,6 +74,26 @@ class WeeklyRuleTests(unittest.TestCase):
         self.assertEqual(preview["week_start"], "2026-12-21T00:00:00+08:00")
         self.assertEqual(preview["handoff_at"], "2026-12-28T18:00:00+08:00")
 
+    def test_reset_preserves_published_weekly_issue_and_handoff(self):
+        now = datetime(2026, 12, 21, 11, tzinfo=timezone.utc)
+        timing = weekly.schedule(now, self.config)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            gate = weekly.project_gate(root)
+            gate.save("running", lastResetAt=now.isoformat())
+            state_path = root / weekly.DATA / "issues" / timing["issue_id"] / "状态.json"
+            for status in ("MANUALLY_PUBLISHED", "MANUAL_HANDOFF_READY", "VERIFIED_PUBLIC", "READY"):
+                with self.subTest(status=status):
+                    state = {**timing, "reset": None, "status": status}
+                    weekly.write_json(state_path, state)
+                    previous = state_path.read_bytes()
+                    result = weekly.issue_tick(root, self.config, timing, now)
+                    if status == "READY":
+                        self.assertEqual(result["status"], "PRE_RESET_TASK")
+                    else:
+                        self.assertEqual(result["status"], status)
+                        self.assertEqual(state_path.read_bytes(), previous)
+
     def test_title_author_and_summary_boundaries(self):
         accepted = self.article(
             title="题" * weekly.TITLE_LIMIT,

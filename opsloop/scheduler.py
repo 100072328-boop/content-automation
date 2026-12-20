@@ -1207,7 +1207,7 @@ class Scheduler:
                 silent = (row and row[0] and row[0] <= shift(now,-source.get("max_silence_seconds",self._window(source)*3)))
                 failed = row and row[1] >= self.policy["failure_alert_count"]
                 self._alert(source["source_id"],"source_stale","已超过来源检查阈值或失败次数" if active and (silent or failed) else None,now)
-                requests = self.db.execute("""SELECT COUNT(*) FROM source_requests WHERE project_id=?
+                requests = self.db.execute("""SELECT COUNT(*) FROM quota_source_requests WHERE project_id=?
                   AND source_id=? AND requested_at>?""",(*identity,shift(now,-86400))).fetchone()[0]
                 budget = requests * 100 >= self._request_limit(source) * self.policy["budget_warning_percent"]
                 self._alert(source["source_id"],"request_budget","滚动 24 小时请求次数 " + str(requests) if budget else None,now)
@@ -1278,13 +1278,13 @@ class Scheduler:
         return "EXISTS (SELECT 1 FROM dispatch_requests d WHERE d.request_id=r.id AND d.budget_lane='" + lane + "')"
 
     def _budget_release(self, condition, values, cap, now):
-        row = self.db.execute(f"""SELECT r.requested_at FROM source_requests r WHERE {condition}
+        row = self.db.execute(f"""SELECT r.requested_at FROM quota_source_requests r WHERE {condition}
           AND r.requested_at>? ORDER BY r.requested_at DESC,r.id DESC LIMIT 1 OFFSET ?""",
           (*values, shift(now, -DAY), cap - 1)).fetchone()
         return shift(row[0], DAY) if row else None
 
     def _budget_status(self, scope, condition, values, limit, now):
-        count = self.db.execute(f"""SELECT COUNT(*) FROM source_requests r WHERE {condition}
+        count = self.db.execute(f"""SELECT COUNT(*) FROM quota_source_requests r WHERE {condition}
           AND r.requested_at>?""", (*values, shift(now, -DAY))).fetchone()[0]
         return {"scope": scope, "used": count, "limit": limit, "exhausted": count >= limit,
                 "next_capacity_at": self._budget_release(condition, values, limit, now)}
@@ -1384,7 +1384,7 @@ class Scheduler:
                 s.visible_from,s.coverage_end AS last_snapshot_through,
                 (SELECT MIN(g.start) FROM dispatch_gaps g WHERE g.project=s.project AND g.source=s.source
                   AND g.resolved IS NULL) AS earliest_open_gap,
-                (SELECT COUNT(*) FROM source_requests r WHERE r.project_id=s.project AND r.source_id=s.source
+                (SELECT COUNT(*) FROM quota_source_requests r WHERE r.project_id=s.project AND r.source_id=s.source
                   AND r.requested_at>?) AS requests_last_24h
                 FROM dispatch_state s WHERE s.project=? ORDER BY s.source""",
                 (shift(rss.utc_now(),-86400),self.project))],

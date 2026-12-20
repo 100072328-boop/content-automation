@@ -225,6 +225,8 @@ def open_results(path):
           batch_id TEXT NOT NULL REFERENCES batches(batch_id));
         CREATE TABLE IF NOT EXISTS calls (
           call_id TEXT PRIMARY KEY, started_at TEXT NOT NULL, state TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS analysis_quota_reset (
+          singleton INTEGER PRIMARY KEY CHECK(singleton=1), last_call_rowid INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS runtime (
           singleton INTEGER PRIMARY KEY CHECK (singleton = 1), heartbeat TEXT NOT NULL,
           status TEXT NOT NULL, pending INTEGER, next_attempt REAL, message TEXT);
@@ -342,7 +344,9 @@ def usage_status(db, now):
     start = now.astimezone(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     end = start + timedelta(days=1)
     counts = dict(db.execute(
-        "SELECT state,count(*) FROM calls WHERE started_at >= ? AND started_at < ? GROUP BY state",
+        """SELECT state,count(*) FROM calls WHERE started_at >= ? AND started_at < ?
+           AND rowid > COALESCE((SELECT last_call_rowid FROM analysis_quota_reset WHERE singleton=1),0)
+           GROUP BY state""",
         (start.isoformat(timespec="seconds"), end.isoformat(timespec="seconds")),
     ))
     return {

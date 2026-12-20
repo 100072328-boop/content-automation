@@ -108,6 +108,8 @@ def run(root, home, now, action, flow=None, work=None):
         return {"status": "not_eligible", "pool_revision": revision}
     ids = planning.harness_ids(home, root, include_graphic=True)
     plans, graphics = {}, defaultdict(list)
+    reset = project["lastResetAt"]
+    reset_ms = selection.timestamp(reset).timestamp() * 1000 if reset else 0
     with closing(sqlite3.connect((home / "coordination.sqlite").resolve().as_uri() + "?mode=ro",
                                 uri=True, timeout=4)) as db:
         db.row_factory = sqlite3.Row
@@ -117,9 +119,8 @@ def run(root, home, now, action, flow=None, work=None):
                 plans[tag[1]] = row
         for row in call_rows(db, root, ids["control"], ids["article"]):
             tag = GRAPHIC_TAG.match(row["title"])
-            if tag:
+            if tag and row["created_at"] >= reset_ms:
                 graphics[tag[1]].append(row)
-    reset = project["lastResetAt"]
     ready, excluded = [], []
     in_flight = sum(row["status"] == "open" for rows in graphics.values() for row in rows)
     for key, plan in plans.items():

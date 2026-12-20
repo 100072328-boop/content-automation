@@ -1839,6 +1839,12 @@ class Collector:
         CREATE TABLE IF NOT EXISTS source_requests (
           id INTEGER PRIMARY KEY, project_id TEXT NOT NULL, source_id TEXT NOT NULL,
           requested_at TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS collection_quota_reset (
+          project_id TEXT PRIMARY KEY, last_request_id INTEGER NOT NULL);
+        CREATE VIEW IF NOT EXISTS quota_source_requests AS
+          SELECT r.* FROM source_requests r
+          WHERE r.id > COALESCE((SELECT last_request_id FROM collection_quota_reset
+                                WHERE project_id=r.project_id),0);
         CREATE TABLE IF NOT EXISTS source_state (
           project_id TEXT NOT NULL, source_id TEXT NOT NULL, next_allowed_at TEXT,
           cursor_published_at TEXT, lease_token TEXT, lease_until TEXT,
@@ -2037,7 +2043,7 @@ class Collector:
                                       (project_id, source_id)).fetchone()
             if state and state[0] and state[0] > now:
                 raise CollectionError("来源等待恢复时间 " + state[0])
-            requests = self.conn.execute("SELECT COUNT(*) FROM source_requests WHERE project_id=? AND source_id=? AND requested_at>=?",
+            requests = self.conn.execute("SELECT COUNT(*) FROM quota_source_requests WHERE project_id=? AND source_id=? AND requested_at>=?",
                                          (project_id, source_id, day_start)).fetchone()[0]
             if requests >= self.settings["max_requests_per_day"]:
                 raise CollectionError("来源当天请求额度已用完")

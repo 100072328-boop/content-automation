@@ -140,6 +140,11 @@ class ProjectActions:
 
     def clear(self, started):
         with connect(self.collector_db) as db:
+            # Keep request history for source cooldowns and auditing while replenishing project quotas.
+            db.execute("""CREATE TABLE IF NOT EXISTS collection_quota_reset
+                          (project_id TEXT PRIMARY KEY, last_request_id INTEGER NOT NULL)""")
+            db.execute("""INSERT OR REPLACE INTO collection_quota_reset
+                          SELECT ?, COALESCE(MAX(id),0) FROM source_requests WHERE project_id=?""", (PROJECT, PROJECT))
             db.execute("""CREATE TABLE IF NOT EXISTS signal_id_watermark
                           (singleton INTEGER PRIMARY KEY CHECK(singleton=1), last_id INTEGER NOT NULL)""")
             db.execute("""INSERT OR REPLACE INTO signal_id_watermark SELECT 1,
@@ -162,6 +167,10 @@ class ProjectActions:
                 predicate = "json_extract(report,'$.project_id')=?"
                 db.execute(f"DELETE FROM analyzed WHERE batch_id IN (SELECT batch_id FROM batches WHERE {predicate})", (PROJECT,))
                 db.execute(f"DELETE FROM batches WHERE {predicate}", (PROJECT,))
+                db.execute("""CREATE TABLE IF NOT EXISTS analysis_quota_reset
+                              (singleton INTEGER PRIMARY KEY CHECK(singleton=1), last_call_rowid INTEGER NOT NULL)""")
+                db.execute("""INSERT OR REPLACE INTO analysis_quota_reset
+                              SELECT 1, COALESCE(MAX(rowid),0) FROM calls""")
                 db.execute("INSERT OR REPLACE INTO runtime VALUES (1,?,'paused',0,NULL,NULL)", (timestamp(),))
             (self.analyzer_db.parent / "last-model-reply.json").unlink(missing_ok=True)
         self.handoff.unlink(missing_ok=True)

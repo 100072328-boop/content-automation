@@ -85,7 +85,8 @@ function ConfirmAction({ action, onClose, onApplied }) {
         {preview ? <dl className="ops-reset-counts">{PREVIEW.map(([key, label]) =>
           <div key={key}><dt>{label}</dt><dd>{formatCount(preview[key])}</dd></div>
         )}</dl> : !error && <p role="status">正在统计清空范围…</p>}
-        <p>Bot 配置、采集规则、已完成的策划稿和发布记录会保留。</p>
+        <p><strong>额度恢复：</strong>采集、分析、选题、策划、图文制作。</p>
+        <p><strong>保留：</strong>已发布归档、各平台数据、已占用的发布额度、Bot 配置、采集规则和历史工单。</p>
       </>}
       <label className="ops-control-password">管理密码
         <input ref={password} type="password" autoComplete="off" required maxLength={128}

@@ -1250,6 +1250,9 @@ def issue_tick(root, config, timing, now, preview=False):
                 **timing, "reset": control["lastResetAt"], "status": "WAITING", "created_at": now.isoformat()
             }
             state.setdefault("handoff_at", timing["handoff_at"])
+            # Preserve a consumed weekly publication slot and its reconciliation history.
+            if state["status"] in ({"MANUAL_HANDOFF_READY"} | FEEDBACK_STATUSES | LEGACY_PLATFORM_STATES):
+                return state
             if state["reset"] != control["lastResetAt"]:
                 state.update(status="PRE_RESET_TASK", reason="项目已重置", updated_at=now.isoformat())
                 write_json(state_file, state)

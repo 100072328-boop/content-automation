@@ -1,7 +1,7 @@
 """Regression checks for automatic graphic delivery and withdrawn work."""
 
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import sqlite3
@@ -104,6 +104,19 @@ class GraphicHandoffTest(unittest.TestCase):
                 self.add_assignment(300 + i, "control", "article",
                                     f"[{card['flow']} 自动图文制作] 测试", "open")
             self.assertEqual(self.run_bridge()["items"], [])
+
+    def test_pre_reset_open_graphics_do_not_occupy_new_production_slots(self):
+        self.plan(10)
+        for number in (12, 13, 14):
+            self.add_assignment(number, "control", "article", f"[{OLD_FLOW} 自动图文制作] 测试", "open")
+        reset = NOW - timedelta(seconds=1)
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.execute("UPDATE calls SET created_at=? WHERE call_id IN (12,13,14)",
+                       (int((reset - timedelta(seconds=1)).timestamp() * 1000),))
+        graphic_handoff.ProjectGate(self.root).save("running", lastResetAt=reset.isoformat())
+        result = self.run_bridge()
+        self.assertEqual((result["started_today"], result["in_flight"]), (0, 0))
+        self.assertEqual([item["flow"] for item in result["items"]], [FLOW])
 
     def test_verified_launch_is_first_in_graphic_queue_and_keeps_evidence(self):
         self.plan(10)
