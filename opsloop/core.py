@@ -400,7 +400,7 @@ class Loop:
                   "信息类型：%s。%s。可参考的展开方式：%s；行动引导：%s。"
                   "按主题、受众和使用场景自然调整表达，标题、开头、段首、句间和行动引导不默认使用疑问句、反问或连续设问；"
                   "只有确有真实读者问题且有证据作答时才使用问答，不要套用统一结构。"
-                  "仅返回 JSON 对象，包含 title 和 body 两个字符串。不要编造具体数据、引用或功效承诺；末尾留人工核实提示。" %
+                  "最终回复只能是一个完整、严格合法的 JSON 对象，包含 title 和 body 两个字符串；不要使用 Markdown 代码围栏、标题、解释或尾随字符，花括号、方括号、双引号须成对闭合，不得有尾逗号，确保原始回复可直接通过 json.loads 解析，严禁输出半个对象。不要编造具体数据、引用或功效承诺；末尾留人工核实提示。" %
                   (LABELS[platform], topic["title"], _primary_audience(topic), topic["rationale"],
                    plan["label"], plan["opening"], section_guide, plan["cta"]))
         payload = {"model": os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
