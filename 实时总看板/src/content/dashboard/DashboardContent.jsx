@@ -627,7 +627,7 @@ export function DashboardContent() {
         <span className="ops-data-entry-copy">
           <small>DATA DASHBOARD</small>
           <strong>数据看板</strong>
-          <span>运行指标、采集趋势、环节状态与受限观察证据</span>
+          <span>各平台数据呈现与受限观察证据</span>
         </span>
         <span className="ops-data-entry-arrow" aria-hidden="true">进入 →</span>
       </a>
