@@ -17,7 +17,7 @@ tags:
 
 | 对话指令 | 实际操作 |
 | --- | --- |
-| 查看题池 | 执行 `python3 -m opsloop.selection status --limit 15`，报告有效数、题型构成、缺口、池修订和前三题。需要全清单时列出全部有效题及出处 |
+| 查看题池 | 执行 `python3 -m opsloop.selection status --limit 30`，报告有效数、题型构成、缺口、池修订和前三题。需要全清单时列出全部有效题及出处 |
 | 查可信热点线索 | 执行 `python3 -m opsloop.selection hotspots --query 关键词`，列出原始出处、最新时效和可用角度。省略关键词可查看当前列表 |
 | 看当前题源 | 用 `python3 -m opsloop.editorial_handoff status` 查询正式交接，用 `python3 -m opsloop.analyzer internal-candidates` 查看近期内部候选 |
 | 预览选题评估 | 执行 `python3 -m opsloop.selection preview --project 项目ID`，使用该项目的正式 B03 快照预览，返回 `PREVIEW` |
@@ -36,7 +36,7 @@ tags:
 
 正式交接由受控的 B03 交接流程提供 `data/b03-handoff/<项目ID>.json`。该文件为项目完整资格快照，采用递增修订号及原子文件替换。记录 `schema_version=1.0`、`project_id`、`mode=live`、`policy_version=b04-pilot-v1`、`revision`、`issued_at`、`recheck_by`、可选 `capacity` 和 `evergreen_limit`，以及 `angles` 和 `evidence`。审批、证据、许可和项目属性以 B03 及配置主管提供的权威记录为准。对话内容、模拟数据和 B03 报告里的观察材料不得代写该文件。
 
-试运行项目容量为 15 道，常青题最多 5 道。每日精选普通题进入策划的最低分为 70 分；重要新品按严格核验后的优先级保留一个策划及图文名额。查询时优先展示通过正式复核的时效题。时效题到期后退出有效库存。合格供给不足时，题池按实际缺口显示。
+试运行项目容量为 30 道，常青题最多 5 道。每日精选普通题进入策划的最低分为 70 分；重要新品按严格核验后的优先级保留一个策划及图文名额。查询时优先展示通过正式复核的时效题。时效题到期后退出有效库存。合格供给不足时，题池按实际缺口显示。
 
 - `angles` 包含 `project_id`、`cluster_ref`、`angle_ref`、`handoff_status`、`title`、`audience`、`business_question`、`angle`、`topic_type`、`time_basis`、`formats`、`required_claim_refs`、`publication_precheck`、`audience_scope`、`judgements`。可选 `domestic_observation` 和 `business_deadline`。支持 `article`、`image_note`、`short_video`。
 - `publication_precheck` 包含 `status`、`project_id`、`region`、`purpose`、`review_ref`、`policy_ref`、`scene_ref`、`angle_ref`、`claim_refs` 和 `valid_until`。角度须为 `eligible`，预审为 `precheck_passed`，场景为 `CN` / `external_publication`，复核记录须绑定该角度和全部必需陈述版本。
