@@ -246,6 +246,11 @@ def compile_record(review, root, inputs, now):
             "analysis_batch_id": review["batch_id"], "lead_refs": inputs,
             "checks": checks, "final_release_review_required": True,
         })
+    news_value = review.get("news_value")
+    if news_value is not None:
+        if not selection.launch_priority.valid_news_value(news_value):
+            raise ValueError("须填写有效的选题新闻价值等级及依据")
+        angle["news_value"] = news_value
     launch = review.get("major_launch")
     if launch:
         fact_id = launch["fact_id"]
@@ -259,7 +264,7 @@ def compile_record(review, root, inputs, now):
     if set(review["judgements"]) != set(JUDGEMENTS):
         raise ValueError("评分须提供四项可解释依据")
     _, reason = selection.evaluate_angle(angle, {item["claim_ref"]: item for item in cards}, selection.PROJECT, now)
-    if reason not in ("QUALIFIED", "BELOW_SCORE_THRESHOLD"):
+    if reason not in ("QUALIFIED", "BELOW_SCORE_THRESHOLD", "BRAND_ONLY_NO_INDEPENDENT_AI_VALUE"):
         raise ValueError(f"选题交接字段不完整：{reason}")
     return {"status": "approved", "version": version, "submission_digest": digest(review),
             "cluster_id": cluster, "angle_id": key, "angle": angle, "evidence": cards,
@@ -295,6 +300,24 @@ def add_existing_scopes(records, path):
         if ("audience_scope" not in angle and reviewed
                 and reviewed["record_digest"] == digest({"angle": angle, "evidence": record["evidence"]})):
             record = dict(record, angle=dict(angle, audience_scope=reviewed["audience_scope"]))
+        result.append(record)
+    return result
+
+
+def add_existing_news_values(records, path):
+    """Apply version-bound editorial judgements to records reviewed before this ranking policy."""
+    try:
+        values = protected_json(path)
+    except FileNotFoundError:
+        return records
+    result = []
+    for record in records:
+        angle = record["angle"]
+        value = values.get(angle["angle_ref"])
+        if ("news_value" not in angle and value
+                and value["record_digest"] == digest({"angle": angle, "evidence": record["evidence"]})
+                and selection.launch_priority.valid_news_value(value["news_value"])):
+            record = dict(record, angle=dict(angle, news_value=value["news_value"]))
         result.append(record)
     return result
 

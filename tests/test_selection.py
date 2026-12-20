@@ -67,6 +67,23 @@ class SelectionTest(unittest.TestCase):
         active = selection.reconcile_state(data, previous, NOW)["active"]
         self.assertEqual(active[0]["cluster_id"], "ordinary")
 
+    def test_frontier_precedes_routine_and_brand_only_is_excluded(self):
+        routine = example_angle("routine", value=5)
+        routine["news_value"] = {"tier": "routine", "basis": "普通应用更新"}
+        frontier = example_angle("frontier", value=3)
+        frontier["news_value"] = {"tier": "frontier", "basis": "研究推进 AI 能力边界"}
+        brand = example_angle("brand", value=5)
+        brand["news_value"] = {"tier": "brand_only", "basis": "仅商品预约与配置"}
+        data = snapshot([routine, frontier, brand], limit=3)
+        result = selection.reconcile_state(data, {}, NOW)
+        self.assertEqual([slot["cluster_id"] for slot in result["active"]], ["frontier", "routine"])
+        self.assertEqual(result["diagnostics"]["BRAND_ONLY_NO_INDEPENDENT_AI_VALUE"], 1)
+        initial = selection.reconcile_state(snapshot([routine], limit=1), {}, NOW)
+        later = NOW + selection.COOLDOWN + timedelta(seconds=1)
+        result = selection.reconcile_state(snapshot([frontier, routine], limit=1), initial, later)
+        self.assertEqual(result["active"][0]["cluster_id"], "frontier")
+        self.assertEqual(result["changes"][0]["reason"], "NEWS_PRIORITY_REPLACEMENT")
+
     def test_dated_hotspot_leaves_formal_seat_at_24_hours_and_backup_at_36(self):
         old = example_angle("old", value=5)
         old["time_basis"] = (NOW + timedelta(hours=2)).isoformat()

@@ -32,7 +32,7 @@ MODEL_LIMIT = 2
 RETRY = timedelta(minutes=12)
 SOURCE_RETRY = timedelta(hours=2)
 EVIDENCE_VERSION = 3
-REVIEW_POLICY_VERSION = 2
+REVIEW_POLICY_VERSION = 3
 TITLE_WORDS = re.compile(r"[a-z]+[0-9]*|[0-9]+[a-z]*|[\u3400-\u9fff]+")
 COMMON_TITLE_WORDS = set(
     "about across after agent agents announces artificial available based build building chat cloud "
@@ -388,11 +388,13 @@ def assess(config, candidate, evidence, related, previous_hold=None):
 对所有信息类型先区分可核实的公开事件与发布者的待验证主张。发布、披露、预告、预约、论文或预印本公开、测试记录、访谈、公开观点等事件本身可独立成题；准确注明主体、发生事项、阶段、归因与已知限制。报道者或发布者的说法未经独立验证，不妨碍核实其公开陈述；题名、事实、解读不得把说法升级为已证实结果。优先寻找原文直接支持、对具体读者有价值的角度；原建议角度包含证据不足的结论、性能宣传、原始素材使用或其他条件性风险时，先重构角度，删除越界主张和触发相关风险的用途，再逐项检查最终角度的八条预审规则。上游 findings 是待处理的风险提示，必须检查其触发条件是否在最终角度实际存在，不因提示或原角度仅供内部观察就直接否决。保留无法消除的真实风险；对于重大政策、金融、医疗、涉及攻击或生物风险等高风险内容仍执行人工复核要求，不以归因规避。
 判重以具体事件身份为准：核对事件主体、实际发生事项、产品版本或论文/公告等可定位材料及时间。已有记录的相同领域、主题、观点、方法或标题句式相似并不足以判定同一事件。跨机构的独立发布、同机构的不同版本或实质性新事件可分别成题，仍须有具体读者价值。若判重，说明对应的已有原文地址与同一事件依据。
 只有在尝试上述重构后，仍无法从一致、时效合格的原文建立有价值且适合公开的角度，或最终角度实际触发未消除的合规、高风险、地方专属或同事件重复等拦截条件时返回 hold。具体说明无法消除的事实缺口、风险、适用范围或重复依据及无法重构的原因。不得为通过而编造事实、放宽评分或变更事件时间。若提供 previous_hold，独立复核本次证据与最终角度，核查上轮理由是否将条件性风险、未经证实的主张或相似主题误当作事件不能成题的依据；对确实存在的阻断仍返回 hold。
+在判断新闻价值时，按事件是否推进全球 AI 技术、研究或实际能力边界排序，不按报道媒体所在国家判断。news_value.tier 填 frontier（全球前沿的模型、科研、AI 基础设施或有实质能力增量的原创技术，包括具有全球领先价值的国内进展）、industry（有明确跨产品、跨行业应用价值或产业影响的重要进展）、routine（有实际 AI 信息价值但非前沿的日常更新、一般应用案例）、brand_only（商品发布、预售、预约、配置参数、品牌公关等为主要信息，无法用证据说明独立的 AI 技术或应用增量）。国外普通产品更新也只能按实际价值分级。品牌名称或 AI 标签不产生新闻价值；检验去掉品牌或产品名后是否仍有具体、由本次事件支撑的事实增量，禁止从普通产品配置和厂商卖点硬凑泛化科普。对品牌主导的线索，如存在可核实的实质技术创新或跨产品应用发现，重构为以该发现为核心的原创解读，并写清依据、适用条件与限制；避免品牌代言式语气、营销词、促销价格、预约购买引导、卖点清单和品牌海报式素材。仅有营销信息、功能宣称或泛化选型框架的 brand_only 不进入公开题池，返回具体 hold 原因。其他低优先级题仍须通过现有评分和预审。重要新品首发标签仅用于 frontier 或 industry 中有明确能力或行业意义的已开放发布。
 工作题名应根据主题、目标受众、使用场景及信息类型选择自然的表达。产品发布可以直接陈述关键变化，研究或实测可概括发现及适用边界，工具教程可突出任务或具体操作，选型可呈现核心差异和取舍，观点类可保留归因与判断；这些是可选方式，不是固定模板。先确定题名要传递的核心信息，例如变化本身、具体发现、适用条件、操作任务或可证实的判断，直接写出有意义的事实动作、用途或限制。避免用“A的B与C”“主题与相关领域”等空泛并列结构兜底；如果关联、对比或取舍就是本题核心，才自然采用并列表达。题名不要默认使用疑问句、反问、连续设问，也不要反复套用“从……看……”“……有什么区别”“……为什么……”等结构。也不要把疑问句统一替换为“主体：说明”等冒号结构。能用自然的完整短句或名词短语说明主题时直接表达，主副标题之间确有层次时才使用冒号。只有确有读者需要回答的具体问题、证据能直接回答且问句确实更合适时才使用疑问句。business_question 独立表达读者问题，不能因为它是问题就把 title 写成问句。提交前对照same_event_check 中已有同项目题名，若出现连续问句或重复句式，根据本题内容重新组织表达，不设置机械的句式比例，也不为变换表达扩大事实或结论。
 输出一个 JSON 对象。待复核返回 {"decision":"hold","reason":"300 字以内的具体原因"}。
 通过返回 {"decision":"approve","title":"自然中文题目","audience":"具体读者",
 "business_question":"具体读者关心的问题","angle":"原创解读切入点及限制",
 "scope":{"status":"cross_region 或 national","basis":"受众、适用范围及原文支持"},
+"news_value":{"tier":"frontier 或 industry 或 routine","basis":"本次事件可核实的新增 AI 信息、技术或应用价值及分级依据"},
 "claim":"一条直接被原文支持的中文归因陈述","locator":"支持该陈述的原文连续片段，20–350 字",
 "judgements":{"business_value":{"grade":3,"basis":"理由"},"evidence_quality":{"grade":3,"basis":"理由"},
 "differentiation":{"grade":3,"basis":"理由"},"production_feasibility":{"grade":3,"basis":"理由"}},
@@ -427,6 +429,8 @@ business_value 衡量具体读者的实际信息价值，包含个人使用、�
         raise ModelHold(candidate_review.required_text(reason, "留候选原因", 300))
     if response["decision"] != "approve":
         raise ValueError("复核模型返回未知决定")
+    if not selection.launch_priority.valid_news_value(response.get("news_value")):
+        raise ValueError("正式复核缺少新闻价值分级及依据")
     return response
 
 
@@ -453,6 +457,13 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
     internal_only = re.compile(r"仅限内部|仅供内部|只限内部|仅适用于内部观察")
     if any(internal_only.search(item["basis_ref"]) for item in checks.values()):
         raise ModelHold("复核结论仅支持内部观察，请核对能否重构公开角度")
+    news_value = response.get("news_value")
+    if news_value is not None:
+        if not selection.launch_priority.valid_news_value(news_value):
+            raise ValueError("选题新闻价值分级无效")
+        if news_value["tier"] == "brand_only":
+            raise ModelHold("品牌及商品发布为主要内容，缺少独立 AI 技术或应用价值")
+        draft["news_value"] = news_value
     draft.update({field: response[field] for field in ("title", "audience", "business_question", "angle", "judgements")})
     draft.update(cluster_id=key, angle_id=key, version=history[-1]["version"] + 1 if history else 1,
                  event_at=event_at.isoformat(), valid_until=deadline, reviewer=REVIEWER,
@@ -617,7 +628,12 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
         sources = candidate["sources"]
         rank = min(source_priority(item, registry, policy, trusted) for item in sources)
         likely_launch = any(selection.launch_priority.lead_hint(item["title"]) for item in sources)
-        return (not likely_launch, rank != 0 and not matches, rank)
+        international_primary = any(
+            source_priority(item, registry, policy, trusted) == 0
+            and registry.get(item["source_id"], {}).get("intelligence", {}).get("region") == "international"
+            and registry.get(item["source_id"], {}).get("intelligence", {}).get("dedicated_ai")
+            for item in sources)
+        return (not international_primary, not likely_launch, rank != 0 and not matches, rank)
 
     prepared.sort(key=priority)
     reader = EvidenceReader()

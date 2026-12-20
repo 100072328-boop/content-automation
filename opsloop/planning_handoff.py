@@ -236,7 +236,7 @@ def run(root, home, now, requested=None, *, batch=False):
     if project["mode"] != "running":
         return {"status": "paused"}
     revision, slots = live_pool(root, now)
-    cards = sorted(eligible_cards(slots, now, project["lastResetAt"]), key=selection.launch_priority.rank)
+    cards = sorted(eligible_cards(slots, now, project["lastResetAt"]), key=cadence.order)
     prior = history(home, root, cadence.day_start_ms(now, project["lastResetAt"]))
     if requested is None:
         active = [card["flow"] for card in cards
@@ -276,6 +276,8 @@ def ready_payload(card, attempt, revision, prior):
                            for fact in card["evidence"]]
     payload["precheck"] = card["precheck"]["review_ref"]
     payload["editorial_priority"] = card.get("editorial_priority", selection.launch_priority.STANDARD)
+    if "news_value" in card:
+        payload["news_value"] = card["news_value"]
     if "major_launch" in card:
         payload["major_launch"] = card["major_launch"]
     return {"status": "ready", "project_id": PROJECT, "pool_revision": revision, "attempt": attempt,

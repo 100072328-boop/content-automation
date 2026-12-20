@@ -313,6 +313,8 @@ def main(argv=None):
                             write_json(ledger_path, ledger)
                         record_saved = True
                     reviewed = candidate_review.current_records(ledger, config, now, cutoff)
+                    reviewed = candidate_review.add_existing_news_values(
+                        reviewed, base / "config" / "b04-existing-news-values.json")
                     reviewed = candidate_review.add_existing_scopes(
                         reviewed, base / "config" / "b04-existing-topic-scopes.json")
                     if args.action != "refresh":

@@ -25,7 +25,7 @@ def qualified(card):
 def order(card):
     major = not launch_priority.rank(card)
     details = card.get("score_detail", {})
-    return (not major, -card["score"] if not major else 0,
+    return (not major, launch_priority.news_rank(card) if not major else 0, -card["score"] if not major else 0,
             -details.get("business_value", {}).get("grade", 0) if not major else 0,
             -details.get("evidence_quality", {}).get("grade", 0) if not major else 0,
             card["handoff_until"], card["flow"])

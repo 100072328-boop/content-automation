@@ -190,6 +190,12 @@ def evaluate_angle(angle, evidence, project, now):
     if ((domestic_state in ("not_observed", "saturated") and domestic.get("coverage") != "sufficient")
             or domestic.get("coverage") not in ("sufficient", "partial")):
         domestic_state = None
+    news_value = angle.get("news_value")
+    if news_value is not None:
+        if not launch_priority.valid_news_value(news_value):
+            return None, "NEWS_VALUE_INVALID"
+        if news_value["tier"] == "brand_only":
+            return None, "BRAND_ONLY_NO_INDEPENDENT_AI_VALUE"
     ratings = angle["judgements"]
     checked = []
     for dimension in ("business_value", "evidence_quality", "differentiation", "production_feasibility"):
@@ -213,11 +219,14 @@ def evaluate_angle(angle, evidence, project, now):
     card.update(audience_scope=scope, score=score, score_detail=score_detail, evidence=facts, precheck=precheck,
                 domestic_state=domestic_state, valid_until=valid_until.isoformat(),
                 deadline_basis={key: time.isoformat() for key, time in deadlines.items()})
+    if news_value is not None:
+        card["news_value"] = news_value
     if age is not None and age > HOT_WINDOW:
         card["freshness"] = "backup"
         return card, HOT_EVENT_BACKUP
     launch = angle.get("major_launch")
-    if (angle["topic_type"] == "hot_event" and now - baseline <= launch_priority.WINDOW
+    if (angle["topic_type"] == "hot_event" and launch_priority.news_rank(card) < 2
+            and now - baseline <= launch_priority.WINDOW
             and isinstance(launch, dict) and launch_priority.release_statement(launch.get("locator"))
             and any(fact["claim_ref"] == launch.get("claim_ref") and fact["status"] == "verified"
                     and fact.get("source_published_at")
@@ -228,13 +237,13 @@ def evaluate_angle(angle, evidence, project, now):
 
 
 def angle_rank(card):
-    return (launch_priority.rank(card), -card["score"], -card["score_detail"]["business_value"]["grade"],
+    return (launch_priority.rank(card), launch_priority.news_rank(card), -card["score"], -card["score_detail"]["business_value"]["grade"],
             card["angle_ref"])
 
 
 def topic_rank(item):
     card = item["angles"][0]
-    return (*angle_rank(card)[:3], not bool(item.get("entered_at")),
+    return (*angle_rank(card)[:4], not bool(item.get("entered_at")),
             -timestamp(card["valid_until"]).timestamp(), item["cluster_id"])
 
 
@@ -267,7 +276,7 @@ def reconcile_state(data, previous, now):
             rejections[key].add(reason)
         elif card:
             groups[card["cluster_ref"].rsplit("@", 1)[0]].append(card)
-        elif reason in (SCOPE_REGIONAL, SCOPE_REQUIRED, HOT_EVENT_EXPIRED):
+        elif reason in (SCOPE_REGIONAL, SCOPE_REQUIRED, HOT_EVENT_EXPIRED, "BRAND_ONLY_NO_INDEPENDENT_AI_VALUE"):
             rejections[angle["cluster_ref"].rsplit("@", 1)[0]].add(reason)
 
     former = {item["cluster_id"]: item for item in previous.get("active", [])}
@@ -318,14 +327,19 @@ def reconcile_state(data, previous, now):
             if not replaceable:
                 continue
             weakest = max(replaceable, key=topic_rank)
-            if item["angles"][0]["score"] - weakest["angles"][0]["score"] < 8:
+            incoming_card, existing_card = item["angles"][0], weakest["angles"][0]
+            incoming_rank = launch_priority.news_rank(incoming_card)
+            existing_rank = launch_priority.news_rank(existing_card)
+            if incoming_rank > existing_rank:
+                continue
+            if incoming_rank == existing_rank and incoming_card["score"] - existing_card["score"] < 8:
                 continue
             removed = weakest["cluster_id"]
             evergreen_count -= is_evergreen(weakest)
             del current[removed]
-            removals[removed] = "SCORE_REPLACEMENT"
+            removals[removed] = "NEWS_PRIORITY_REPLACEMENT" if incoming_rank < existing_rank else "SCORE_REPLACEMENT"
             cooldowns[removed] = (now + COOLDOWN).isoformat()
-            entries[key] = "SCORE_REPLACEMENT"
+            entries[key] = removals[removed]
         else:
             continue
         item["entered_at"] = now.isoformat()

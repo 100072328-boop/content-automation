@@ -50,3 +50,18 @@ def lead_hint(title, summary=""):
 
 def rank(item):
     return item.get("editorial_priority") != MAJOR
+
+
+NEWS_TIERS = ("frontier", "industry", "routine", "brand_only")
+
+
+def valid_news_value(value):
+    return (isinstance(value, dict) and value.get("tier") in NEWS_TIERS
+            and isinstance(value.get("basis"), str) and 0 < len(value["basis"].strip()) <= 1600)
+
+
+def news_rank(item):
+    value = item.get("news_value")
+    if valid_news_value(value):
+        return NEWS_TIERS.index(value["tier"])
+    return 3 if item.get("topic_type") == "evergreen" else 1
