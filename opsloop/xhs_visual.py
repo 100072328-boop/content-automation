@@ -9,7 +9,7 @@ import re
 import sys
 
 from PIL import Image
-from . import concrete_structure, xhs_diversity
+from . import concrete_structure, external_materials, xhs_diversity
 
 VERSION = "xhs-five-v2"
 OPEN_VERSION = "xhs-open-v3"
@@ -184,7 +184,7 @@ def image_paths(draft, draft_path):
     return paths
 
 
-def inspect(draft, paths, *, history=None):
+def inspect(draft, paths, *, history=None, material_evidence=None):
     protocol = record(draft.get("xhs_visual"), ("version", "candidates", "selected", "reference"), "视觉风格选型")
     scores, winner = selection(protocol, draft=draft)
     if winner is None:
@@ -195,19 +195,27 @@ def inspect(draft, paths, *, history=None):
     if diversity_enabled(protocol):
         validate_composition(draft, history)
         evidence["diversity"] = protocol["diversity"]
+    material_summary = None
+    if material_evidence is not None:
+        external_materials.validate_evidence(material_evidence, page_count=len(paths))
+        material_summary = external_materials.evidence_summary(material_evidence)
     payload = {k: draft[k] for k in ("title", "note", "cards")}
     if draft.get("materials"):
         payload["materials"] = draft["materials"]
+    if material_summary is not None:
+        payload["material_composition"] = material_summary
     payload["xhs_visual"] = evidence
     fingerprint = sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     rows, thumbs = [], []
-    for path in paths:
+    for pos, path in enumerate(paths):
         if not 0 < path.stat().st_size <= 12 * 1024 * 1024:
             raise ValueError(f"{path.name} 须为非空且不超过 12 MiB")
         raw = path.read_bytes()
         digest = sha256(raw).hexdigest()
         if any(row["sha256"] == digest for row in rows):
             raise ValueError("不得重复使用同张图卡")
+        if material_summary is not None and digest != material_summary["pages"][pos]["card_sha256"]:
+            raise ValueError("待自审图卡与真实素材合成证据的最终图哈希不符")
         with Image.open(BytesIO(raw)) as image:
             if image.format != "PNG" or image.size != SIZE or getattr(image, "n_frames", 1) != 1:
                 raise ValueError(f"{path.name} 须为单帧 1080×1440 PNG")
@@ -215,6 +223,8 @@ def inspect(draft, paths, *, history=None):
             thumbs.append(image.convert("RGBA").resize((360, 480), Image.Resampling.LANCZOS))
         rows.append({"image": path.name, "sha256": digest})
     result = {"snapshot": fingerprint, "images": rows, "selection_scores": scores, "selected": winner}
+    if material_summary is not None:
+        result["material_composition"] = material_summary
     if diversity_enabled(protocol):
         result["similarity"] = xhs_diversity.compare(paths, history)
     return result, thumbs
@@ -270,7 +280,12 @@ def assessment(row, count):
     return visual, copy, failures
 
 
-def approved_review(draft, paths, *, history=None):
+def approved_review(draft, paths, *, history=None, material_evidence=None):
+    has_materials = bool(draft.get("materials"))
+    if has_materials and material_evidence is None:
+        raise ValueError("使用真实素材须先完成底图、原件与配方的合成，再对最终图自审")
+    if not has_materials and material_evidence is not None:
+        raise ValueError("没有登记真实素材却提供了素材合成证据")
     review = record(draft["xhs_visual"].get("review"), ("rounds", "chosen"), "实图自审")
     rounds = review["rounds"]
     if not isinstance(rounds, list) or not 1 <= len(rounds) <= 3:
@@ -290,7 +305,7 @@ def approved_review(draft, paths, *, history=None):
         raise ValueError("须选历史最佳完整快照，不得混用不同轮次")
     if not passed(snapshots[best]):
         raise ValueError("视觉自审未达线或有阻断：保留最佳快照供人工复核")
-    rendered, _ = inspect(draft, paths, history=history)
+    rendered, _ = inspect(draft, paths, history=history, material_evidence=material_evidence)
     chosen = rounds[best]
     if chosen["snapshot"] != rendered["snapshot"] or chosen["image_sha256"] != [i["sha256"] for i in rendered["images"]]:
         raise ValueError("当前稿件与所选实渲自审快照不符")
@@ -339,7 +354,23 @@ def main(argv=None):
             if args.out is None:
                 p.error("preview 须提供 --out")
             paths = image_paths(draft, args.draft)
-            result, thumbs = inspect(draft, paths, history=history)
+            material_evidence = None
+            if draft.get("materials") or draft.get("material_recipes") is not None:
+                materials = external_materials.normalized(draft, args.draft)
+                placements = external_materials.recipes(draft, materials, len(paths))
+                if materials:
+                    import tempfile
+                    with tempfile.TemporaryDirectory(prefix="xhs-material-preview-") as temp:
+                        base = Path(temp)
+                        outputs = [base / f"card-{pos:02d}.png" for pos in range(1, len(paths) + 1)]
+                        material_evidence = external_materials.compose_cards(
+                            paths, outputs, materials, placements, page_count=len(paths))
+                        result, thumbs = inspect(draft, outputs, history=history,
+                                                 material_evidence=material_evidence)
+                else:
+                    result, thumbs = inspect(draft, paths, history=history)
+            else:
+                result, thumbs = inspect(draft, paths, history=history)
             args.out.mkdir()
             for pos, thumb in enumerate(thumbs, 1):
                 thumb.save(args.out / f"card-{pos:02d}-360.png")

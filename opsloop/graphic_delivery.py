@@ -77,43 +77,65 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
                   draft_path=None, rework=None):
     title, note, cards = content(draft, item)
     materials = external_materials.normalized(draft, draft_path)
-    audit = None
-    if "xhs_visual" in draft:
-        if item["format"] != "image_note" or card_images is None:
-            raise ValueError("视觉自审仅适用于有实图的小红书图文")
-        audit = xhs_visual.approved_review(draft, card_images, history=history)
-    visual_style = (
-        f"{audit['version']}/{audit['selected']}" if audit else
-        "custom" if card_images is not None else choose_style(draft.get("visual_style"), item)
-    )
+    if "xhs_visual" in draft and (item["format"] != "image_note" or card_images is None):
+        raise ValueError("视觉自审仅适用于有实图的小红书图文")
+    base_style = None
+    if card_images is None and "xhs_visual" not in draft:
+        base_style = choose_style(draft.get("visual_style"), item)
     evidence = {fact["claim_ref"]: fact for fact in item["evidence"]}
     source_lines = [f'- {row["publisher"]} · {row["source_url"]}' for row in evidence.values()]
     body = note + "\n\n## 来源\n\n" + "\n".join(source_lines)
     if item["format"] == "image_note" and (problem := xhs_payload.text_problem(title, body)):
         raise ValueError(f"小红书发布文字预检失败：{problem}，标题≤20、完整正文含来源≤1000，正文须明确 AI 参与说明")
+    folder = Path(folder)
     images = [f"card-{pos:02d}.png" for pos in range(1, len(cards) + 1)]
+    if materials:
+        base_dir = folder / external_materials.BASE_DIR
+        base_dir.mkdir()
+        base_paths = [base_dir / name for name in images]
+    else:
+        base_paths = [folder / name for name in images]
     if card_images is None:
-        for pos, (card, name) in enumerate(zip(cards, images), 1):
-            write_image(folder / name, pos, len(cards), card, evidence, visual_style)
+        for pos, (card, path) in enumerate(zip(cards, base_paths), 1):
+            write_image(path, pos, len(cards), card, evidence, base_style or choose_style(draft.get("visual_style"), item))
     else:
         from PIL import Image
         if len(card_images) != len(images):
             raise ValueError("定制图卡数量与工单要求不一致")
         hashes = set()
-        for pos, (src, name) in enumerate(zip(card_images, images)):
+        for src, path in zip(card_images, base_paths):
             raw = src.read_bytes()
             digest = sha256(raw).digest()
             if digest in hashes or not 0 < len(raw) <= 12 * 1024 * 1024:
                 raise ValueError("图卡重复或超过 12 MiB")
-            if audit and digest.hex() != audit["rendered"]["images"][pos]["sha256"]:
-                raise ValueError("图卡在审核后发生变化，请重新验图")
             hashes.add(digest)
-            target = folder / name
-            target.write_bytes(raw)
-            with Image.open(target) as image:
+            path.write_bytes(raw)
+            with Image.open(path) as image:
                 if image.size != SIZE or image.format != "PNG":
                     raise ValueError("定制图卡须为 1080×1440 PNG")
                 image.load()
+    material_evidence = None
+    material_records, material_files, recipe_files = [], [], []
+    final_paths = base_paths
+    if materials:
+        placements = external_materials.recipes(draft, materials, len(images))
+        final_paths = [folder / name for name in images]
+        material_evidence = external_materials.compose_cards(
+            base_paths, final_paths, materials, placements, page_count=len(images))
+        material_records, material_files = external_materials.stage(folder, materials)
+        recipe_files = [external_materials.write_recipe(folder, material_evidence)]
+    forbidden = set((rework or {}).get("previous_card_sha256", []))
+    for path in final_paths:
+        if sha256(path.read_bytes()).hexdigest() in forbidden:
+            raise ValueError("返工图卡不得复用退回版本的任何图片")
+    audit = None
+    if "xhs_visual" in draft:
+        audit = xhs_visual.approved_review(
+            draft, final_paths, history=history, material_evidence=material_evidence)
+    visual_style = (
+        f"{audit['version']}/{audit['selected']}" if audit else
+        "custom" if card_images is not None else base_style
+    )
     (folder / "正文.md").write_text(f"# {title}\n\n{body}\n",
                                    encoding="utf-8")
     paragraphs = "".join(f"<p>{escape(line.strip())}</p>" for line in note.split("\n") if line.strip())
@@ -130,11 +152,6 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
     audit_files = ("出图自审.json",) if audit else ()
     if audit:
         (folder / audit_files[0]).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    material_records, material_files = external_materials.stage(folder, materials)
-    forbidden = set((rework or {}).get("previous_card_sha256", []))
-    for name in images:
-        if sha256((folder / name).read_bytes()).hexdigest() in forbidden:
-            raise ValueError("返工图卡不得复用退回版本的任何图片")
     entries = []
     for name in ("正文.md", "预览.html", *images, *audit_files):
         data = (folder / name).read_bytes()
@@ -142,7 +159,13 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
         if name in images:
             entry.update(width=SIZE[0], height=SIZE[1])
         entries.append(entry)
+    if materials:
+        for path in base_paths:
+            data = path.read_bytes()
+            entries.append({"path": path.relative_to(folder).as_posix(), "bytes": len(data),
+                            "sha256": sha256(data).hexdigest()})
     entries.extend(material_files)
+    entries.extend(recipe_files)
     manifest = {
         "candidate_result": {"project_id": project, "mode": "internal", "production_status": "local_files_created",
                              "delivery_status": "not_submitted", "service_result_code": None,
@@ -177,6 +200,7 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
         manifest["content_variant"]["material_bindings"] = [
             list(card.get("materials", [])) for card in cards
         ]
+        manifest["material_composition"] = external_materials.manifest_composition(material_evidence)
     if rework:
         manifest["production_check"]["formal_rework"] = {
             "round": rework["round"], "from_manifest_sha256": rework["previous_manifest_sha256"]}

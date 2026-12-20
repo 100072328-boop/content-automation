@@ -671,6 +671,40 @@ def verify_manifest(manifest, folder, entries):
     return [_public_record(item) for item in materials]
 
 
+def manifest_composition(evidence):
+    """Return the small composition summary allowed in a package manifest."""
+    validate_evidence(evidence)
+    return {
+        "renderer": evidence["renderer"],
+        "recipe_file": RECIPE_FILE,
+        "recipe_sha256": evidence["recipe_sha256"],
+        "pages": [dict(row) for row in evidence["pages"]],
+    }
+
+
+def evidence_summary(evidence):
+    """Return a stable digest-bound view for self-review and QC receipts."""
+    validate_evidence(evidence)
+    return {
+        "renderer": evidence["renderer"],
+        "recipe_sha256": evidence["recipe_sha256"],
+        "materials": [
+            {"id": item["id"], "original_sha256": item["original_sha256"],
+             "package_file": item["package_file"]}
+            for item in evidence["materials"]
+        ],
+        "pages": [dict(row) for row in evidence["pages"]],
+    }
+
+
+def composition_digest(composition):
+    """Hash a manifest composition summary in its canonical JSON form."""
+    if not isinstance(composition, dict):
+        raise ValueError("成品清单素材合成证据无效")
+    return sha256(json.dumps(composition, sort_keys=True, ensure_ascii=False,
+                             separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 def license_text(card_images, materials, audit):
     if materials:
         return "本地排版图卡已按固定配方合成登记的真实外部素材；原件、底图、配方、最终图与哈希见 material_sources 和 material_composition"

@@ -1,0 +1,153 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261220-7204787063547133",
+      "work_ref": "#W305",
+      "planning_work": "#W304",
+      "angle_ref": "rss-angle-auto-715fe02654faadc8500d5cee@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1745,
+        "sha256": "5113b890bb931c82c298495827cdff8ce8e8b3edbe82a29cdd0e674786b042d3"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2591,
+        "sha256": "1d8f86046ec479b0cccaf2f1908d08aa21a3ed54c227cd5770a0f13b9ffad0c4"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 152784,
+        "sha256": "738e3492bab4807a813daabc95a50c9d911904a159fcc8f47b0ebe8ff05a15b9",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 146805,
+        "sha256": "e4715958afd8510a49e7f792797bd87b28d6a848f100c421a82a546b0ce598b8",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 124072,
+        "sha256": "9bfdf72ff6d308244b95bcf5724b3fe4d7f521a1276c1c96bffe0fb0ec746adc",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 138312,
+        "sha256": "940e74cfdadbdd167e76cce1e7884c70c1041423c15e41375836434882bc8bd8",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 157919,
+        "sha256": "c59bc093ed044d695b98586687b4b37e5f3d73d459205800aac28d96ac7ec0c8",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 31045,
+        "sha256": "9c68ac5821341baffe0916e5e2f22319b6d34c161736ba1b0203f9ca0238992c"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AI能打电话，能替你办完事吗？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/09",
+    "card_titles": [
+      "拨通不等于办完",
+      "两种任务，两种观察",
+      "拆清三层结果",
+      "遇到中断，保留退路",
+      "给电话代办加三个核对点"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "09",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-715fe02654faadc8500d5cee:announcement@1",
+        "claim": "据BBC News · Technology报道，据 BBC 对 OsmO 电话代理的体验报道，在一次客服咨询任务中，通话记录显示，客服人员要求用户本人接听电话，随后结束了与机器人的通话。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。",
+        "publisher": "BBC News · Technology",
+        "source_title": "AI bot phone calls are turning the tables on call centres",
+        "source_url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
+        "source_locator": "But the chat log showed the call handler wasn't comfortable with this level of delegation and hung up after asking the bot to get me on the line.",
+        "source_sha256": "f4fd119c8c9a8caa2e86ad7a4cc9bc84db9f0fe14f2c5754aabcf7c5922df802",
+        "source_published_at": "2026-12-20T00:40:33+00:00",
+        "source_ref": "source-rss-auto-715fe02654faadc8500d5cee:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-715fe02654faadc8500d5cee:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-23T00:40:33+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-715fe02654faadc8500d5cee:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-715fe02654faadc8500d5cee:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

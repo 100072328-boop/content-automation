@@ -1,0 +1,800 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "断开线路可用机械线稿抽象表现",
+      "limit": "没有真实电话设备素材",
+      "treatment": "硬边线路和状态标记"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "两个体验可并列图鉴",
+      "limit": "没有可获准人物和餐厅照片",
+      "treatment": "黑底两组对话文字窗"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "通话过程可像复古界面但不使用截图",
+      "limit": "容易被误当作产品UI",
+      "treatment": "纯文字像素气泡与断点线"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "接管分支适合技术批注",
+      "limit": "近期三套浅灰蓝图较相似",
+      "treatment": "蓝图断点和人工分支"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "核对项适合收藏",
+      "limit": "手账道具可能抢案例焦点",
+      "treatment": "蓝白纸条记录三层结果"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "电话代办可突出功能点",
+      "limit": "无许可真实手机且需避免具象结构错误",
+      "treatment": "黑银文字标和断开符号"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "强调委托边界可做海报，历史观察",
+      "limit": "舞台语气像功能发布",
+      "treatment": "暖金大字三层结论"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "接管动作可以清晰教程，历史观察",
+      "limit": "无实际产品截图，不适用操作教程",
+      "treatment": "暗橙断点和白底流程"
+    },
+    "09": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "两个真实体验例子最重要，用原创抽象大案例帧讲清差异，历史观察",
+      "limit": "原图未缓存；不可模拟BBC截图或实拍",
+      "treatment": "米灰纸大幅暖色案例窗，下置编辑结论，橙色断点批注"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "体验观察可作作品窗口，历史观察",
+      "limit": "户外与委托边界无关",
+      "treatment": "空窗内展示两例文字情境"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "媒体体验可用问句纸墨，历史观察",
+      "limit": "近期W277采用纸墨问句",
+      "treatment": "大字分段讲接管和委托"
+    },
+    "12": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "访谈/体验适合杂志，历史观察",
+      "limit": "没有授权现场或人物图",
+      "treatment": "文本错位拼贴"
+    },
+    "13": {
+      "grades": {
+        "task": 5,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "三层判断可用高对比大字，历史观察",
+      "limit": "不画排名，案例留白略少",
+      "treatment": "黑银大词及黄签中断提示"
+    }
+  },
+  "selected": "09",
+  "selection_scores": {
+    "01": 71.0,
+    "02": 77.0,
+    "03": 83.0,
+    "04": 88.0,
+    "05": 83.0,
+    "06": 60.0,
+    "07": 66.0,
+    "08": 77.0,
+    "09": 97.0,
+    "10": 66.0,
+    "11": 83.0,
+    "12": 69.0,
+    "13": 91.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/09_浅纸大案例图鉴/TASTE.md",
+    "rules": [
+      "浅米灰纸底，暖色大幅案例图解占主体",
+      "作者及标题可下置，图注贴近案例关系",
+      "橙色小信息区只标关键限制或断点"
+    ],
+    "avoid": "历史观察没有缓存原图，不宣称重新查看；不复制原案例帧、BBC照片、通话转录截图、电话设备、原产品UI、标识或原文。"
+  },
+  "plans": [
+    {
+      "task": "辨认委托中断与通话接通的区别",
+      "question": "拨通电话就算办成了吗？",
+      "must_read": "OsmO、BBC、本人接听、通话结束",
+      "relation": "电话过程与任务目标区别，非实际界面",
+      "disclosure": "单次体验，抽象关系图",
+      "check_360": "三节点与不等号、来源醒目",
+      "style_rule": "米灰纸与暖橙案例大图",
+      "composition": "上部暖灰橙大幅抽象通话链：连接、询问、断开的委托线，主体结论放下部，以明确断开表示客服挂断，不假画手机。"
+    },
+    {
+      "task": "比较两个场景",
+      "question": "为什么能追问却不一定交付？",
+      "must_read": "餐厅、补充询问、宽带、本人接听",
+      "relation": "两个场景独立，不构成成功率",
+      "disclosure": "原文转述，非真实对话截图",
+      "check_360": "两个场景的行为和边界可读",
+      "style_rule": "暖色案例框与深墨文字",
+      "composition": "上方较大餐厅案例文字关系窗，左任务说明右补充追问；下部错位宽带任务窗，橙色标中断并用断线强调。"
+    },
+    {
+      "task": "把三项状态分开",
+      "question": "过程和目标如何分别核对？",
+      "must_read": "拨打、询问、交付",
+      "relation": "三层判断，不是所有产品实际状态",
+      "disclosure": "原创建议",
+      "check_360": "三个层级及对应判断清晰",
+      "style_rule": "浅纸三段图鉴和橙色短注",
+      "composition": "中央大面积三层竖向阶台关系图，三层长度不作数值，每层右边一条验收问句，第三边界用橙线。"
+    },
+    {
+      "task": "理解人工接管及异常退出",
+      "question": "什么情况要停，接不上怎么办？",
+      "must_read": "通知本人、接管、未完成原因",
+      "relation": "建议流程，非 OsmO 实际能力",
+      "disclosure": "原创建议，非产品截图",
+      "check_360": "两个分支端点及触发条件清晰",
+      "style_rule": "暖橙大关系图与留白",
+      "composition": "画中部断点节点，左右两支通向本人接管及无法接管后报告，底部橙色标不虚报完成；不用实际对话UI。"
+    },
+    {
+      "task": "收藏可复用设计问题",
+      "question": "产品如何记录真实进展？",
+      "must_read": "委托范围、接管与退出、结果确认",
+      "relation": "三条设计问题独立",
+      "disclosure": "原创建议，非实际功能",
+      "check_360": "三项问句、单次体验限定清晰",
+      "style_rule": "米灰纸大字和橙注",
+      "composition": "左侧大号三组编号，右侧每组一问一行解释，底部宽暖橙题签收束结果，不用矩形均匀卡墙。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "9e2dbdcdbbe93fc671b4043101293619f7b363509f62e4e72eab03acde85c540",
+        "image_sha256": [
+          "c182486dafaf97eeb9b049449aa0b667daebcf7291428830e664695f4cb263f7",
+          "e4715958afd8510a49e7f792797bd87b28d6a848f100c421a82a546b0ce598b8",
+          "9bfdf72ff6d308244b95bcf5724b3fe4d7f521a1276c1c96bffe0fb0ec746adc",
+          "80d88f60353bf0e13c76ae901288364b0d12e1399a5fc66521e53886d6b45d70",
+          "167e09f93e994494074fecf6de08652cb7efd978e616e90e3fad15ca6e417db6"
+        ],
+        "reference_path": "小红书开放风格-v3/09_浅纸大案例图鉴/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1暖色大窗占上半，下部大标题、橙色拨通不等于完成突出；断点及结果待确认明晰。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "09历史观察的米灰纸、暖色案例窗、下置标题、橙短注，P1/2实际符合；无缓存原图，依据观察文字原创。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1图先标题后、P2错位双案例、P3三层阶台、P4接管分叉、P5编号横线，近期实图无相似提示或阻断。"
+          },
+          "details": {
+            "grade": 3,
+            "evidence": "首轮P4通知用户一行近框底，P5次行贴下缘。"
+          },
+          "diagram": {
+            "grade": 3,
+            "evidence": "P1断点后的灰线没标结果待确认，读者不能直接识别目标状态。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "五页实看360，OsmO、两种任务、三层、接管与退出、三核对点均可辨，无截断。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "实际逐页核对OsmO拼写、BBC Joe Tidy、纯素餐点、宽带涨幅、本人接听、三层建议，符合正文。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "BBC原文HTTP200，datePublished为2026-12-20T00:40:33.830Z，作者Joe Tidy，明示餐厅追问和宽带客服要求本人接听后挂断。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1–2按报道归因并保留单次体验；P3–5明确原创建议，不引用其他增长数据、竞争或行业结论。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文BBC、Joe Tidy和OsmO，P1单次体验；P2转述，逐页页脚来源日期。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1单次体验、P2非原始截图、P3建议判断、P4非OsmO功能说明、P5原创建议，无实际运行功能保证。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不推行业成功率或客服普遍政策、国内可用性，不涉及金融、医疗、身份验证或攻击。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P1灰短线未明确任务结果状态，需补标。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "五页均BBC · Joe Tidy · 12月20日及原创概念图/非实录，原图与360可见。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创文字和抽象几何，无BBC原图、录音、截图、人物或产品标识；Noto OFL字体及SHA记录在制作目录。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "实际01/05至05/05依封面、两场景、三层、接管、核对点。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "未裁切，但P4/P5底部余量需增加。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题15 UTF16，问句非绝对化主张。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整正文687 UTF16含来源、话题和AI说明。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文单列AI参与说明，明确梳理报道、撰文及原创概念图卡排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "P1断点后灰线没有文字，360无法确定其对应状态。",
+            "position": "上部案例窗右侧灰线",
+            "expected": "明确结果尚待确认",
+            "edit": "灰线顶部补结果待确认",
+            "preserve": "接通、提问、本人接听及结束内容",
+            "recheck": "原图与360核对标签不遮挡"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2上浅色窗餐厅询问和补充确认箭头，下错位暖橙窗宽带涨幅、本人接听及通话结束；非原始通话截图、非普遍成功率，360可读。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3三组错位短条分别写拨打、询问、交付和各问句，末层未确认不能标完成，灰箭头表示读序，360清晰，页底明确建议非产品功能。"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "停止框通知用户文字靠底且较小。",
+            "position": "橙框第二行",
+            "expected": "通知用户清楚、保持余量",
+            "edit": "减小主行，增大第二行并上移",
+            "preserve": "两支接管逻辑",
+            "recheck": "360确认通知与分支文字"
+          },
+          {
+            "page": 5,
+            "result": "fail",
+            "observed": "底部浅色框第二行贴下边缘。",
+            "position": "末页底部提示框",
+            "expected": "限定与色块底边留白",
+            "edit": "增高背景框",
+            "preserve": "三核对点及结论",
+            "recheck": "实际360核对框内文字"
+          }
+        ],
+        "blockers": [
+          "P1末端灰线结果待确认语义不明。"
+        ],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "c182486dafaf97eeb9b049449aa0b667daebcf7291428830e664695f4cb263f7",
+            "presence": "none",
+            "evidence": "首轮两矩形、箭头、双斜线及无标签的灰短线，均为二维抽象关系符号。",
+            "objects": [],
+            "no_object_reason": "抽象通话关系和断线，无电话、人物或设备外形。"
+          },
+          {
+            "page": 2,
+            "sha256": "e4715958afd8510a49e7f792797bd87b28d6a848f100c421a82a546b0ce598b8",
+            "presence": "none",
+            "evidence": "上浅色矩形包含两文字标签与箭头，下错位暖橙窗含断线和通话结束矩形。",
+            "objects": [],
+            "no_object_reason": "两个案例用抽象文字表示，无餐点、餐厅实景、设备或肖像。"
+          },
+          {
+            "page": 3,
+            "sha256": "9bfdf72ff6d308244b95bcf5724b3fe4d7f521a1276c1c96bffe0fb0ec746adc",
+            "presence": "none",
+            "evidence": "三枚宽度递减的二维矩形、数字标签与两根短灰箭头。",
+            "objects": [],
+            "no_object_reason": "层级判断为信息分区，不描绘具象台阶或硬件。"
+          },
+          {
+            "page": 4,
+            "sha256": "80d88f60353bf0e13c76ae901288364b0d12e1399a5fc66521e53886d6b45d70",
+            "presence": "none",
+            "evidence": "暖色触发条件框、橙色停止通知框、左右两个矩形及分支箭头。",
+            "objects": [],
+            "no_object_reason": "接管关系用扁平几何节点，不绘人体或设备。"
+          },
+          {
+            "page": 5,
+            "sha256": "167e09f93e994494074fecf6de08652cb7efd978e616e90e3fad15ca6e417db6",
+            "presence": "none",
+            "evidence": "三组编号、横纵分隔线、右侧问题文字及底部浅色矩形。",
+            "objects": [],
+            "no_object_reason": "只呈现设计问题文字，不出现现实物体或实拍。"
+          }
+        ]
+      },
+      {
+        "snapshot": "9e2dbdcdbbe93fc671b4043101293619f7b363509f62e4e72eab03acde85c540",
+        "image_sha256": [
+          "738e3492bab4807a813daabc95a50c9d911904a159fcc8f47b0ebe8ff05a15b9",
+          "e4715958afd8510a49e7f792797bd87b28d6a848f100c421a82a546b0ce598b8",
+          "9bfdf72ff6d308244b95bcf5724b3fe4d7f521a1276c1c96bffe0fb0ec746adc",
+          "940e74cfdadbdd167e76cce1e7884c70c1041423c15e41375836434882bc8bd8",
+          "c59bc093ed044d695b98586687b4b37e5f3d73d459205800aac28d96ac7ec0c8"
+        ],
+        "reference_path": "小红书开放风格-v3/09_浅纸大案例图鉴/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1暖色大窗占上半，下部大标题、橙色拨通不等于完成突出；断点及结果待确认明晰。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "09历史观察的米灰纸、暖色案例窗、下置标题、橙短注，P1/2实际符合；无缓存原图，依据观察文字原创。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1图先标题后、P2错位双案例、P3三层阶台、P4接管分叉、P5编号横线，近期实图无相似提示或阻断。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P1结果标签较小但360可读；P4停止及通知框调整字阶，P5页尾留白改善；全部标题和正文安全边。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1断线标结果待确认、P2两任务独立、P4双分支端点和触发正确，均非真实产品UI。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "五页实看360，OsmO、两种任务、三层、接管与退出、三核对点均可辨，无截断。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "实际逐页核对OsmO拼写、BBC Joe Tidy、纯素餐点、宽带涨幅、本人接听、三层建议，符合正文。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "BBC原文HTTP200，datePublished为2026-12-20T00:40:33.830Z，作者Joe Tidy，明示餐厅追问和宽带客服要求本人接听后挂断。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1–2按报道归因并保留单次体验；P3–5明确原创建议，不引用其他增长数据、竞争或行业结论。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文BBC、Joe Tidy和OsmO，P1单次体验；P2转述，逐页页脚来源日期。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1单次体验、P2非原始截图、P3建议判断、P4非OsmO功能说明、P5原创建议，无实际运行功能保证。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不推行业成功率或客服普遍政策、国内可用性，不涉及金融、医疗、身份验证或攻击。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1橙断点及待确认、P2两类抽象案例、P3/P4建议层级和分支，非实录或产品截图。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "五页均BBC · Joe Tidy · 12月20日及原创概念图/非实录，原图与360可见。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创文字和抽象几何，无BBC原图、录音、截图、人物或产品标识；Noto OFL字体及SHA记录在制作目录。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "实际01/05至05/05依封面、两场景、三层、接管、核对点。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "P1灰线注不遮挡，P4两行清楚，P5底部第二行距色块边缘改善，原图与360均无截断。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题15 UTF16，问句非绝对化主张。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整正文687 UTF16含来源、话题和AI说明。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文单列AI参与说明，明确梳理报道、撰文及原创概念图卡排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1暖色大窗内接通、提出问题两块及箭头，橙双断线、本人接听中断标注、灰线结果待确认；下置大标题、单次体验限定，360清晰。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2上浅色窗餐厅询问和补充确认箭头，下错位暖橙窗宽带涨幅、本人接听及通话结束；非原始通话截图、非普遍成功率，360可读。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3三组错位短条分别写拨打、询问、交付和各问句，末层未确认不能标完成，灰箭头表示读序，360清晰，页底明确建议非产品功能。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4触发条件向下指停止处理及通知用户，再分左右可接管与无法接管，双分支端点清楚；通知用户字距改善，360能读。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5左三组橙色大号编号，右侧三组问题和解释，底部暖色证据提示与非普遍结论，末框余量增加，360可辨。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "738e3492bab4807a813daabc95a50c9d911904a159fcc8f47b0ebe8ff05a15b9",
+            "presence": "none",
+            "evidence": "上部两个平面矩形、单箭头、橙色双斜线及灰直线，下方大字。",
+            "objects": [],
+            "no_object_reason": "抽象通话关系和断线，无电话、人物或设备外形。"
+          },
+          {
+            "page": 2,
+            "sha256": "e4715958afd8510a49e7f792797bd87b28d6a848f100c421a82a546b0ce598b8",
+            "presence": "none",
+            "evidence": "上浅色矩形包含两文字标签与箭头，下错位暖橙窗含断线和通话结束矩形。",
+            "objects": [],
+            "no_object_reason": "两个案例用抽象文字表示，无餐点、餐厅实景、设备或肖像。"
+          },
+          {
+            "page": 3,
+            "sha256": "9bfdf72ff6d308244b95bcf5724b3fe4d7f521a1276c1c96bffe0fb0ec746adc",
+            "presence": "none",
+            "evidence": "三枚宽度递减的二维矩形、数字标签与两根短灰箭头。",
+            "objects": [],
+            "no_object_reason": "层级判断为信息分区，不描绘具象台阶或硬件。"
+          },
+          {
+            "page": 4,
+            "sha256": "940e74cfdadbdd167e76cce1e7884c70c1041423c15e41375836434882bc8bd8",
+            "presence": "none",
+            "evidence": "暖色触发条件框、橙色停止通知框、左右两个矩形及分支箭头。",
+            "objects": [],
+            "no_object_reason": "接管关系用扁平几何节点，不绘人体或设备。"
+          },
+          {
+            "page": 5,
+            "sha256": "c59bc093ed044d695b98586687b4b37e5f3d73d459205800aac28d96ac7ec0c8",
+            "presence": "none",
+            "evidence": "三组编号、横纵分隔线、右侧问题文字及底部浅色矩形。",
+            "objects": [],
+            "no_object_reason": "只呈现设计问题文字，不出现现实物体或实拍。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 87.2,
+      "copy": 92,
+      "blocking": 4
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "9e2dbdcdbbe93fc671b4043101293619f7b363509f62e4e72eab03acde85c540",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "738e3492bab4807a813daabc95a50c9d911904a159fcc8f47b0ebe8ff05a15b9"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "e4715958afd8510a49e7f792797bd87b28d6a848f100c421a82a546b0ce598b8"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "9bfdf72ff6d308244b95bcf5724b3fe4d7f521a1276c1c96bffe0fb0ec746adc"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "940e74cfdadbdd167e76cce1e7884c70c1041423c15e41375836434882bc8bd8"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "c59bc093ed044d695b98586687b4b37e5f3d73d459205800aac28d96ac7ec0c8"
+      }
+    ],
+    "selection_scores": {
+      "01": 71.0,
+      "02": 77.0,
+      "03": 83.0,
+      "04": 88.0,
+      "05": 83.0,
+      "06": 60.0,
+      "07": 66.0,
+      "08": 77.0,
+      "09": 97.0,
+      "10": 66.0,
+      "11": 83.0,
+      "12": 69.0,
+      "13": 91.0
+    },
+    "selected": "09",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W297",
+          "manifest_sha256": "582327348e8bf94b2cd36bd5f354a8e49aa2b6c50e9ee0798fbc283e77a57e5d"
+        },
+        {
+          "work": "W277",
+          "manifest_sha256": "731b45647c2e80c8ba14406aaa3676c02c831f851ea7ad4a0c29c72a584a41b2"
+        },
+        {
+          "work": "W276",
+          "manifest_sha256": "f4d775175b621b61607a91e88d6a0631bc0b5b524efa78893061fccdaf64b8ee"
+        },
+        {
+          "work": "W275",
+          "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+        },
+        {
+          "work": "W255",
+          "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+        },
+        {
+          "work": "W248",
+          "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W297",
+          "by_page": [
+            0.143,
+            0.465,
+            0.421,
+            0.333,
+            0.335
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W277",
+          "by_page": [
+            -0.001,
+            0.332,
+            0.354,
+            0.267,
+            0.334
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W276",
+          "by_page": [
+            0.463,
+            0.481,
+            0.321,
+            0.334,
+            0.438
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W275",
+          "by_page": [
+            0.291,
+            0.48,
+            0.471,
+            0.459,
+            0.422
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W255",
+          "by_page": [
+            0.199,
+            0.11,
+            0.35,
+            0.319,
+            0.539
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W248",
+          "by_page": [
+            0.109,
+            0.389,
+            0.565,
+            0.177,
+            0.485
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "读者能区分拨打、询问、任务交付及识别需人工接管的情形",
+    "structure": "compare",
+    "anchor": "应把电话代办拆成三个层次来看",
+    "trials": {
+      "09": {
+        "cover": "上部大暖色案例图，接通-询问-断点节点；下置大标题与单次体验限定",
+        "key_card": "两案例错位暖色窗，第一项餐厅用任务到核对的概念线，第二项宽带用本人要求与中断的断线，非实录",
+        "reader_check": "360在看结论前能看懂两种情境和断开关系，案例限定贴近各窗"
+      },
+      "13": {
+        "cover": "黑银大字拨通≠办完，黄底标本人参与；三层标题依次排列",
+        "key_card": "黑底两行场景和黄色结果词，版面突出追问和挂断",
+        "reader_check": "手机标题易读，但两案例的委托过程被压成两行，容易忽略对方要求本人参与"
+      }
+    },
+    "decision": "09大幅两类情境关系窗保留任务目标、追问与中断动作，不必假画电话或产品界面，优于13只强调结果。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W297",
+        "manifest_sha256": "582327348e8bf94b2cd36bd5f354a8e49aa2b6c50e9ee0798fbc283e77a57e5d"
+      },
+      {
+        "work": "W277",
+        "manifest_sha256": "731b45647c2e80c8ba14406aaa3676c02c831f851ea7ad4a0c29c72a584a41b2"
+      },
+      {
+        "work": "W276",
+        "manifest_sha256": "f4d775175b621b61607a91e88d6a0631bc0b5b524efa78893061fccdaf64b8ee"
+      },
+      {
+        "work": "W275",
+        "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+      },
+      {
+        "work": "W255",
+        "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+      },
+      {
+        "work": "W248",
+        "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+      }
+    ],
+    "concept": "以暖灰大幅抽象通话链断点、两案例错位关系窗、三层概念台阶、接管分支及短问序列形成原创组图。",
+    "contrasts": {
+      "W297": "旧稿浅蓝灰网格查询矩阵、三状态框和表格；本稿暖色大案例窗、断开的委托线及接管分支。",
+      "W277": "旧稿米纸大谁字、印章三栏及采购表；本稿以具体两项单次体验情境窗及断线，不复用问句印记。",
+      "W276": "旧稿黑青像素散块、放射及分支；本篇宽幅暖色文字案例、交付断点和接管结果，非游戏像素。",
+      "W275": "旧稿BSD公式、红蓝四象限；本稿无数学符号或四象限，以双案例及中断关系为主。",
+      "W255": "旧稿车载AI双轨、NIM和NIH、阶段时序；本稿断开线区分通话状态和交付，非时长或车载概念。",
+      "W248": "旧稿外设和夹板实物、桌面与笔电；本稿没有任何产品或电话实物，以抽象文本窗口替代。"
+    }
+  }
+}

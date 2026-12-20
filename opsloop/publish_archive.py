@@ -78,13 +78,13 @@ def validate_receipt(receipt):
 
 
 def package_name(name):
-    """Return a safe package-relative name; only 素材/ may use one subdirectory."""
+    """Return a safe package-relative name; 底图/ and 素材/ may use one level."""
     if (not isinstance(name, str) or not name or name in {".", ".."}
             or "\\" in name or "\x00" in name or name.startswith("/")
             or Path(name).is_absolute()):
         raise ValueError("成品文件清单无效")
     parts = name.split("/")
-    if len(parts) == 2 and parts[0] == "素材":
+    if len(parts) == 2 and parts[0] in {"底图", "素材"}:
         if not parts[1] or parts[1] in {".", ".."}:
             raise ValueError("成品文件清单无效")
     elif len(parts) != 1 or parts[0] in {"", ".", ".."}:
@@ -133,8 +133,8 @@ def actual_package_files(folder, manifest_name="成品清单.json"):
         if path.is_symlink():
             raise ValueError("成品目录不得包含符号链接")
         if path.is_dir():
-            if rel != "素材":
-                raise ValueError("成品目录包含清单外目录")
+            if rel not in {"底图", "素材"} or not any(path.iterdir()):
+                raise ValueError("成品目录包含清单外或空目录")
             continue
         if not path.is_file():
             raise ValueError("成品目录包含无效文件")
