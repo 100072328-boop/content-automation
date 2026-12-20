@@ -2,6 +2,7 @@
 from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from . import graphic_handoff
 from .project_control import ProjectGate, write_json
 from .publish_archive import aware_time, read_json
 from .xhs_policy import ACCOUNT, Block, EVIDENCE_ERRORS, RUNTIME, WORK, fingerprint, setting
@@ -97,6 +98,9 @@ def occupied(root, intent, account, current, *, plans):
         if path.stem == intent["job_id"] or path.name.endswith(".baseline.json"):
             continue
         row, _ = read_json(path)
+        work = row.get("work") or path.stem.removeprefix("xhs-")
+        if graphic_handoff.retired(root, None, work):
+            continue
         if row["status"] == "BLOCKED_BEFORE_SUBMIT" and not row.get("consumed"):
             continue
         if (row.get("account_id") != account["id"]
@@ -107,6 +111,8 @@ def occupied(root, intent, account, current, *, plans):
     if not plans:
         return timestamps
     for other in intents(root):
+        if graphic_handoff.retired(root, None, other["work"]):
+            continue
         plan = other["plan"]
         if (other["job_id"] == intent["job_id"] or other["reset"] != intent["reset"] or not plan
                 or plan["account_id"] != account["id"] or other["job_id"] in attempted

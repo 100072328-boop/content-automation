@@ -396,6 +396,28 @@ class XiaohongshuPublishTest(unittest.TestCase):
         self.assertEqual("ACCEPTED", publisher.submit(self.worker, "xhs-W1", browser)["status"])
         self.assertEqual("ACCOUNT_QUOTA_OR_INTERVAL", self.request("W2", immediate=True)["reason"])
 
+    def test_discarded_work_does_not_occupy_daily_quota(self):
+        self.request()
+        self.due()
+
+        def browser(options):
+            self.consume(options, "media_upload")
+            return {"status": "BLOCKED_BEFORE_SUBMIT", "reason": "SET_DECLARATION_UNCONFIRMED"}
+
+        blocked = publisher.submit(self.worker, "xhs-W1", browser)
+        self.assertEqual("BLOCKED_BEFORE_SUBMIT", blocked["status"])
+        self.assertEqual(["media_upload"], publisher.attempt_for(self.worker, "xhs-W1")["consumed"])
+        account, _, zone = schedule.account_for(self.worker, None)
+        probe = {"job_id": "new-job", "reset": None}
+        before = schedule.occupied(self.worker, probe, account, self.current, plans=True)
+        self.assertFalse(schedule.has_capacity(account, zone, self.current, before))
+
+        (self.worker / "config").mkdir(exist_ok=True)
+        write_json(self.worker / "config/graphic-retirements.json", {"discarded_works": ["W1"]})
+        after = schedule.occupied(self.worker, probe, account, self.current, plans=True)
+        self.assertEqual([], after)
+        self.assertTrue(schedule.has_capacity(account, zone, self.current, after))
+
     def test_resume_draft_records_submit_once_without_reupload(self):
         self.request(immediate=True)
 
