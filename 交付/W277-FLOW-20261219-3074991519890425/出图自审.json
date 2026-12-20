@@ -1,0 +1,790 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "三栏可作技术核验节点",
+      "limit": "机械主体与方法无关",
+      "treatment": "青色硬边三个证据入口"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "三个维度可并列图鉴",
+      "limit": "无实际产品或案例图",
+      "treatment": "错位蓝青文字展签"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "选型可用界面式问题",
+      "limit": "易被误认实测界面，W276刚用",
+      "treatment": "黑底抽象文字分区"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "任务输入输出和限定可批注",
+      "limit": "近期两期蓝图，结构适合但略硬",
+      "treatment": "三栏笔注和样本字段"
+    },
+    "05": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三栏选型清单适合收藏",
+      "limit": "过多手账物件会分散业务证据",
+      "treatment": "奶油纸、蓝条、短问及留白区"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "产品选择可有焦点",
+      "limit": "没有可授权产品图，不伪造",
+      "treatment": "黑银纯文字"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "大字提醒可做海报，历史观察",
+      "limit": "舞台语气像招商宣传",
+      "treatment": "单主题大字与检查项"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "采购核对可做教程，历史观察",
+      "limit": "无真实界面或工具演示",
+      "treatment": "以文字表单替代截图"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "授权样本与结果可做大示例，历史观察",
+      "limit": "不能给假测试结果",
+      "treatment": "大面中性留空字段"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "作品窗口可放证据，历史观察",
+      "limit": "户外表达与采购问题弱",
+      "treatment": "抽象文字窗口"
+    },
+    "11": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "媒体观点与严谨问句适合纸墨编辑、三栏便于抄录，历史观察",
+      "limit": "本地无历史原图，不用花字或纸实物",
+      "treatment": "米白留白，墨黑主字、靛蓝大问句、少量朱红限定，原创三栏"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "访谈可做杂志叙事，历史观察",
+      "limit": "无授权节目照片和人物",
+      "treatment": "只有错位文字"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "三项可以大字强调，历史观察",
+      "limit": "不能做无数据的榜单",
+      "treatment": "大字和三条问句"
+    }
+  },
+  "selected": "11",
+  "selection_scores": {
+    "01": 71.0,
+    "02": 77.0,
+    "03": 71.0,
+    "04": 83.0,
+    "05": 93.0,
+    "06": 60.0,
+    "07": 66.0,
+    "08": 77.0,
+    "09": 80.0,
+    "10": 66.0,
+    "11": 97.0,
+    "12": 57.0,
+    "13": 86.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+    "rules": [
+      "米白纤维纸视觉语言配墨黑、靛蓝和少量朱红",
+      "大问句为焦点，轻细线与充分留白，不做花字",
+      "以编辑式文字与简单几何分区表现抽象判断，内页变换读序"
+    ],
+    "avoid": "历史观察文字，无缓存原图；不声称实看原图，不复制书法、卷轴、实拍、标识或原文。"
+  },
+  "plans": [
+    {
+      "task": "封面明确三个维度",
+      "question": "除了能力展示还要核查什么？",
+      "must_read": "AI选型、功能兑现、实际使用、风险与防护",
+      "relation": "三栏并列，无排序分数",
+      "disclosure": "媒体观点、时间与非评测",
+      "check_360": "360下三栏关键词和标题可辨",
+      "style_rule": "米白纸墨、靛蓝字、朱红限制",
+      "composition": "大竖排问句与右侧三枚错落印记式纯色字块，底部出处，不画实物。"
+    },
+    {
+      "task": "明确任务与证据",
+      "question": "宣称功能如何核实？",
+      "must_read": "功能承诺、内部任务、实际结果、验收条件",
+      "relation": "从目标到样本证据，非实测流程",
+      "disclosure": "建议、假设示意",
+      "check_360": "三步骤和待核问句清楚",
+      "style_rule": "墨黑主字、靛蓝强调、朱红细注",
+      "composition": "左半大字承诺、验收上下错位，中线连接，右部纵向问句，底部假设任务记录空白区域。"
+    },
+    {
+      "task": "聚焦使用场景",
+      "question": "谁用、怎么用、有什么反馈？",
+      "must_read": "岗位、任务、反馈与人工复核",
+      "relation": "三项独立提问，无假调查数据",
+      "disclosure": "解读建议",
+      "check_360": "每项问题与字段可读",
+      "style_rule": "米白留白、靛蓝大字、细朱红",
+      "composition": "左边大号谁在用，右侧分两块场景和反馈；底部落一句判断，不用人物。"
+    },
+    {
+      "task": "区分风险和防护",
+      "question": "发现风险后该核对什么？",
+      "must_read": "错误输出、敏感数据、越权操作、权限日志确认",
+      "relation": "风险候选与防护候选并列，不宣称逐项充分对应",
+      "disclosure": "建议、非安全保证",
+      "check_360": "列表与限定清晰",
+      "style_rule": "靛蓝深块、左朱红小标",
+      "composition": "中央左右将风险和防护分别大字列出，中间空白等高边界，下部红句。"
+    },
+    {
+      "task": "给读者可收藏的三栏模板",
+      "question": "采购前怎样留证和决策？",
+      "must_read": "三栏、厂商资料、内部验证、负责人、未决问题",
+      "relation": "三列空白核对建议，既无评测分数也无结果",
+      "disclosure": "原创模板，非统一标准",
+      "check_360": "三栏与填什么可辨",
+      "style_rule": "米纸靛蓝栏目签、朱红注",
+      "composition": "主体三列纵向抄写表，仅填提问示例，不模拟实际审批；底部留证提示。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "63a5558759dad2184b01ac2e4b241a6e4c4e82f312870904a53bee59cfd67059",
+        "image_sha256": [
+          "92987022194278bbf25ac7e24913a3e40c96ff4e89fda3b3d980effb461855b6",
+          "938d2adf80d23fc899638977af5a54e63cf5b64cba59e6c094e013e030dd7d06",
+          "0d9ab15f46d9d2a78ce19f0bb03b56984ecab29009bf3476362bfd179db79229",
+          "97cc23c85b2e07a9f789e4cc2800d5de44bd1c9a9eb73c6f1ebaf3f5a84ff2a1",
+          "d610ecb132eaf02c1f9bf710890f6fd67408543b040e1a129210bef61271e0e0"
+        ],
+        "reference_path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1左高对比大问句和下半结论、右侧三枚错位纯色字块，米纸与墨蓝，朱红观点限定突出。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "锁定11纸墨历史观察的文字解析：纹理米白、墨黑靛蓝、少量朱红；不声称已读取历史原图，正文用清晰黑体。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "五页分别为错位标题块、垂直承诺验收、左右大问句、双色独立两栏和三列模板；与近期像素、蓝图、实物、权限界面各有明显区分。"
+          },
+          "details": {
+            "grade": 3,
+            "evidence": "P4首轮底部红框第二行离下边框过近；风险信号敏感数据未具体写风险行为。"
+          },
+          "diagram": {
+            "grade": 3,
+            "evidence": "P4两列表每一条横向对齐且同高分隔线，虽写分别列出再核查，仍容易被读成措施逐项对应每种风险。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "逐张检查360预检实图，P1三维度、P2假设与待验证、P3三问组、P4限制、P5三栏字段可辨。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页实看大标题、三项维度、假设任务字段、岗位问题、风险条目和三栏模板，文字与本篇正文的解释相符。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "The Verge 原文HTTP200，article:published_time和datePublished均为2026-12-19T15:00Z，原文明确产品实际表现、兑现承诺、使用者、风险信号、防护五问。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1仅转述节目观点；P2至P5为原创核实建议和待填示例，未引用其他段落关于年度行业、政治经济或市场表现的说法。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文署The Verge、Decoder、Nilay Patel及Hayden Field；P1署媒体观点，页脚逐页来源及日期。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1明确非标准化评测，P2假设待填、P3问题、P4需核实、P5核对建议，未声称开展实测或验证厂商安全。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文明确清单不是节目统一标准或厂商实测；不把用户量、演示、已有措施等当充分证明。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P4对齐排列可能误导为逐项防护对应，需明确区别；其他页均为抽象建议。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "五页页脚The Verge · Decoder · 12月19日及原创解读/非评测，原图与360均可读取。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "只用本地原创文字和几何，Noto字体SIL OFL1.1，无媒体截图、照片、声音、人物或原图复制。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "01/05至05/05依封面、功能兑现、实际使用、风险防护、采购清单；中间三项编号01至03。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "各页1080图及360图无文字截断或互相遮盖。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题实测14 UTF16，未做绝对化能力判断。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整实发正文含来源、话题、AI参与说明实测796 UTF16。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文结尾明确AI辅助梳理访谈观点、撰文及原创选型图卡排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图左部AI工具怎么选及别只看能力上限，右部三块错位文字印记明确功能兑现、实际使用、风险防护；下方三问及朱红非标准化评测限定在360可见。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原图左侧承诺与验收两块由向下箭头关联，右侧问厂商、测任务、看失败三条问题；下部假设任务记录明确待验证、待核实，360可读。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原图左边巨大的谁字与在用问句，右栏岗位、场景、反馈六个问题，底部适用性结论，360关键问题清楚。"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "第一轮实看两列列表三行等高且分隔线对齐，容易误成逐项对应；红框底部余量不足。",
+            "position": "P4副题、左右列表和底部警示框",
+            "expected": "明确列举两种类别而非一对一保证，风险项具体",
+            "edit": "副题改两类清单不是逐项对应关系，右列错位，敏感数据改敏感数据泄露，增加框内底部余量",
+            "preserve": "红蓝类别、六项核对及已有防护不代表风险消失的结论",
+            "recheck": "原图及360确认两列独立、边框不压字"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图三列问题、三组横向待填线及共同留证提示，未填写虚构结果，360三栏和未解决问题均可见。"
+          }
+        ],
+        "blockers": [
+          "P4视觉对齐易被误读成风险与防护逐项对应。"
+        ],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "92987022194278bbf25ac7e24913a3e40c96ff4e89fda3b3d980effb461855b6",
+            "presence": "none",
+            "evidence": "左侧仅四组大字与红横线，右侧三枚二维实色色块，下方文字和分隔线。",
+            "objects": [],
+            "no_object_reason": "色块是选型类目标签，无实物或肖像。"
+          },
+          {
+            "page": 2,
+            "sha256": "938d2adf80d23fc899638977af5a54e63cf5b64cba59e6c094e013e030dd7d06",
+            "presence": "none",
+            "evidence": "承诺和验收两个平面矩形之间红色箭头；底部细线包围假设任务文本。",
+            "objects": [],
+            "no_object_reason": "纯概念关系与文本字段，不呈现产品和纸张实物。"
+          },
+          {
+            "page": 3,
+            "sha256": "0d9ab15f46d9d2a78ce19f0bb03b56984ecab29009bf3476362bfd179db79229",
+            "presence": "none",
+            "evidence": "左边大号谁字，右边文字条目和横线，底色矩形提示实际适用性。",
+            "objects": [],
+            "no_object_reason": "使用者以问题指代，没有绘制人体、岗位实景或设备。"
+          },
+          {
+            "page": 4,
+            "sha256": "97cc23c85b2e07a9f789e4cc2800d5de44bd1c9a9eb73c6f1ebaf3f5a84ff2a1",
+            "presence": "none",
+            "evidence": "第一轮原图两列文本和对齐分隔线，底部红色空心矩形，仅抽象类别，无具象主体。",
+            "objects": [],
+            "no_object_reason": "仅风险类别与安全措施文字，不模拟设备、锁或实际界面。"
+          },
+          {
+            "page": 5,
+            "sha256": "d610ecb132eaf02c1f9bf710890f6fd67408543b040e1a129210bef61271e0e0",
+            "presence": "none",
+            "evidence": "标题下三栏蓝底栏目、细线边界与待填横线，底部一块浅蓝说明。",
+            "objects": [],
+            "no_object_reason": "抽象采购核对表而非真实审批系统或实体物件。"
+          }
+        ]
+      },
+      {
+        "snapshot": "63a5558759dad2184b01ac2e4b241a6e4c4e82f312870904a53bee59cfd67059",
+        "image_sha256": [
+          "92987022194278bbf25ac7e24913a3e40c96ff4e89fda3b3d980effb461855b6",
+          "938d2adf80d23fc899638977af5a54e63cf5b64cba59e6c094e013e030dd7d06",
+          "0d9ab15f46d9d2a78ce19f0bb03b56984ecab29009bf3476362bfd179db79229",
+          "8ec8eaed677bc65e5b1b457afeaee2721edbd615838736063af212e4d8baf297",
+          "d610ecb132eaf02c1f9bf710890f6fd67408543b040e1a129210bef61271e0e0"
+        ],
+        "reference_path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1左高对比大问句和下半结论、右侧三枚错位纯色字块，米纸与墨蓝，朱红观点限定突出。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "锁定11纸墨历史观察的文字解析：纹理米白、墨黑靛蓝、少量朱红；不声称已读取历史原图，正文用清晰黑体。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "五页分别为错位标题块、垂直承诺验收、左右大问句、双色独立两栏和三列模板；与近期像素、蓝图、实物、权限界面各有明显区分。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "纸纹细微且不压字；页脚字号偏小但原图及360仍可读，主任务字段未受影响。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2箭头只联承诺和验收，P4两列表明确非逐项对应且错位无连接，P5空白线用于记录，所有关系为建议而非结果。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "逐张检查360预检实图，P1三维度、P2假设与待验证、P3三问组、P4限制、P5三栏字段可辨。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页实看大标题、三项维度、假设任务字段、岗位问题、风险条目和三栏模板，文字与本篇正文的解释相符。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "The Verge 原文HTTP200，article:published_time和datePublished均为2026-12-19T15:00Z，原文明确产品实际表现、兑现承诺、使用者、风险信号、防护五问。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1仅转述节目观点；P2至P5为原创核实建议和待填示例，未引用其他段落关于年度行业、政治经济或市场表现的说法。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文署The Verge、Decoder、Nilay Patel及Hayden Field；P1署媒体观点，页脚逐页来源及日期。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1明确非标准化评测，P2假设待填、P3问题、P4需核实、P5核对建议，未声称开展实测或验证厂商安全。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文明确清单不是节目统一标准或厂商实测；不把用户量、演示、已有措施等当充分证明。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "两块关系图、假设任务记录、独立风险与防护列表和三栏模板均明确是原创建议，未用合成实物或伪造数据。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "五页页脚The Verge · Decoder · 12月19日及原创解读/非评测，原图与360均可读取。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "只用本地原创文字和几何，Noto字体SIL OFL1.1，无媒体截图、照片、声音、人物或原图复制。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "01/05至05/05依封面、功能兑现、实际使用、风险防护、采购清单；中间三项编号01至03。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "各页1080图及360图无文字截断或互相遮盖。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题实测14 UTF16，未做绝对化能力判断。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "完整实发正文含来源、话题、AI参与说明实测796 UTF16。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文结尾明确AI辅助梳理访谈观点、撰文及原创选型图卡排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图左部AI工具怎么选及别只看能力上限，右部三块错位文字印记明确功能兑现、实际使用、风险防护；下方三问及朱红非标准化评测限定在360可见。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原图左侧承诺与验收两块由向下箭头关联，右侧问厂商、测任务、看失败三条问题；下部假设任务记录明确待验证、待核实，360可读。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原图左边巨大的谁字与在用问句，右栏岗位、场景、反馈六个问题，底部适用性结论，360关键问题清楚。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图左右朱红风险和靛蓝防护列表错位，无连线，上方明确不是逐项对应关系，底部红框提醒风险不消失，360可辨。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图三列问题、三组横向待填线及共同留证提示，未填写虚构结果，360三栏和未解决问题均可见。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "92987022194278bbf25ac7e24913a3e40c96ff4e89fda3b3d980effb461855b6",
+            "presence": "none",
+            "evidence": "左侧仅四组大字与红横线，右侧三枚二维实色色块，下方文字和分隔线。",
+            "objects": [],
+            "no_object_reason": "色块是选型类目标签，无实物或肖像。"
+          },
+          {
+            "page": 2,
+            "sha256": "938d2adf80d23fc899638977af5a54e63cf5b64cba59e6c094e013e030dd7d06",
+            "presence": "none",
+            "evidence": "承诺和验收两个平面矩形之间红色箭头；底部细线包围假设任务文本。",
+            "objects": [],
+            "no_object_reason": "纯概念关系与文本字段，不呈现产品和纸张实物。"
+          },
+          {
+            "page": 3,
+            "sha256": "0d9ab15f46d9d2a78ce19f0bb03b56984ecab29009bf3476362bfd179db79229",
+            "presence": "none",
+            "evidence": "左边大号谁字，右边文字条目和横线，底色矩形提示实际适用性。",
+            "objects": [],
+            "no_object_reason": "使用者以问题指代，没有绘制人体、岗位实景或设备。"
+          },
+          {
+            "page": 4,
+            "sha256": "8ec8eaed677bc65e5b1b457afeaee2721edbd615838736063af212e4d8baf297",
+            "presence": "none",
+            "evidence": "朱红和靛蓝两列文本及横线，下部红色空心矩形包围两行限定文字。",
+            "objects": [],
+            "no_object_reason": "仅风险类别与安全措施文字，不模拟设备、锁或实际界面。"
+          },
+          {
+            "page": 5,
+            "sha256": "d610ecb132eaf02c1f9bf710890f6fd67408543b040e1a129210bef61271e0e0",
+            "presence": "none",
+            "evidence": "标题下三栏蓝底栏目、细线边界与待填横线，底部一块浅蓝说明。",
+            "objects": [],
+            "no_object_reason": "抽象采购核对表而非真实审批系统或实体物件。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 87.2,
+      "copy": 92,
+      "blocking": 2
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "63a5558759dad2184b01ac2e4b241a6e4c4e82f312870904a53bee59cfd67059",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "92987022194278bbf25ac7e24913a3e40c96ff4e89fda3b3d980effb461855b6"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "938d2adf80d23fc899638977af5a54e63cf5b64cba59e6c094e013e030dd7d06"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "0d9ab15f46d9d2a78ce19f0bb03b56984ecab29009bf3476362bfd179db79229"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "8ec8eaed677bc65e5b1b457afeaee2721edbd615838736063af212e4d8baf297"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "d610ecb132eaf02c1f9bf710890f6fd67408543b040e1a129210bef61271e0e0"
+      }
+    ],
+    "selection_scores": {
+      "01": 71.0,
+      "02": 77.0,
+      "03": 71.0,
+      "04": 83.0,
+      "05": 93.0,
+      "06": 60.0,
+      "07": 66.0,
+      "08": 77.0,
+      "09": 80.0,
+      "10": 66.0,
+      "11": 97.0,
+      "12": 57.0,
+      "13": 86.0
+    },
+    "selected": "11",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W276",
+          "manifest_sha256": "f4d775175b621b61607a91e88d6a0631bc0b5b524efa78893061fccdaf64b8ee"
+        },
+        {
+          "work": "W275",
+          "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+        },
+        {
+          "work": "W255",
+          "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+        },
+        {
+          "work": "W248",
+          "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+        },
+        {
+          "work": "W234",
+          "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+        },
+        {
+          "work": "W221",
+          "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W276",
+          "by_page": [
+            0.325,
+            0.356,
+            0.169,
+            0.164,
+            0.174
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W275",
+          "by_page": [
+            0.327,
+            0.467,
+            0.365,
+            0.456,
+            0.343
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W255",
+          "by_page": [
+            0.355,
+            0.434,
+            0.36,
+            0.173,
+            0.368
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W248",
+          "by_page": [
+            0.225,
+            0.239,
+            0.441,
+            -0.081,
+            0.402
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W234",
+          "by_page": [
+            0.313,
+            0.394,
+            0.398,
+            0.374,
+            0.413
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W221",
+          "by_page": [
+            0.143,
+            0.332,
+            0.323,
+            0.311,
+            0.299
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "选型读者能将功能、实际使用和风险防护拆成可核查问题",
+    "structure": "act",
+    "anchor": "把三栏都写成待核实的问题",
+    "trials": {
+      "11": {
+        "cover": "米白纸上左侧两行大问句，右侧错位三种深浅印记式字块，红色非评测说明",
+        "key_card": "大面积三栏采购问题模板，表头墨蓝，以朱红标未决字段，留出写证据的位置",
+        "reader_check": "三栏仅两行短问题、下部共用证据责任人字段，360能读懂且不误为现成评分"
+      },
+      "05": {
+        "cover": "蓝白纸片相叠，三张蓝签代表三维度，底部奶油黄说明",
+        "key_card": "手账白纸三行核对清单，各行都有待填项与蓝色重点",
+        "reader_check": "易收藏，但夹板剪贴边界压缩三栏同屏空间、看起来偏生活手账"
+      }
+    },
+    "decision": "11的纸墨编辑方式更适合媒体观点与采购核查，保留三栏同屏可比及非评测限定；05可用但会降低信息密度。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W276",
+        "manifest_sha256": "f4d775175b621b61607a91e88d6a0631bc0b5b524efa78893061fccdaf64b8ee"
+      },
+      {
+        "work": "W275",
+        "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+      },
+      {
+        "work": "W255",
+        "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+      },
+      {
+        "work": "W248",
+        "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+      },
+      {
+        "work": "W234",
+        "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+      },
+      {
+        "work": "W221",
+        "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+      }
+    ],
+    "concept": "以原创纸墨问句、承诺验收上下层、谁在用的大字与反馈字段、风险防护左右对开、可抄三栏模板表达采购问题。无具象物体、无截图。",
+    "contrasts": {
+      "W276": "旧稿黑蓝像素块和中心放射及分支，本期米纸问句与文本证据字段，无像素图或网络。",
+      "W275": "旧稿灰格纸巨大BSD及公式框、四象限，本篇米白留白和三栏核对问句，无公式指数或四象限。",
+      "W255": "旧稿蓝图横条双轨及三层阶段，当前承诺到验收的文本对照、三栏采购模板，非时序。",
+      "W248": "旧稿蓝夹板、外设示意及实物，本篇无夹板或物件，主要用墨字提问。",
+      "W234": "旧稿黑橙开关、门、权限提示弹层，今为纸墨证据核对，不展示产品界面或门。",
+      "W221": "历史冻结稿车辆和三层平台、道路；新稿只有平面文字与几何，无车辆和任何旧素材。"
+    }
+  }
+}

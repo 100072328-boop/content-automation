@@ -1,0 +1,795 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "局部任务关系可用硬边节点",
+      "limit": "机械线稿会引出无关设备",
+      "treatment": "大块抽象节点和青色范围线"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "两种观点与五类任务可并列策展",
+      "limit": "无许可案例实拍",
+      "treatment": "错位蓝青文字展签"
+    },
+    "03": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "候选动画与集成条件可用原创像素关系图",
+      "limit": "不复制CRT、人手或假冒真实游戏UI",
+      "treatment": "黑场像素构件、交织节点、三条件分支和阶梯验收"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "五类任务及连接条件可批注",
+      "limit": "连续两期浅格纸，且像素语言更能表达组成关系",
+      "treatment": "浅灰关系节点与三条件引线"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "试用清单可收藏",
+      "limit": "手账物件与开发主题薄弱",
+      "treatment": "蓝白纸条和五项模块"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "系统集成可有主物件",
+      "limit": "不能使用原游戏画面和产品实拍",
+      "treatment": "仅黑银抽象模块"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "完整交付可单主题大字，历史观察",
+      "limit": "舞台像宣传游戏上线",
+      "treatment": "标题和抽象层级"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "试用动作可教程化，历史观察",
+      "limit": "无实际工具界面，不假造操作",
+      "treatment": "文字版试用图示"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "假设动画接入可大示意区，历史观察",
+      "limit": "无游戏帧和案例实拍",
+      "treatment": "大像素关系图与局部批注"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "抽象作品窗口讲组合，历史观察",
+      "limit": "户外画面容易伪装游戏截图",
+      "treatment": "空白窗口及抽象构件"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "观点讨论适合纸墨编辑，历史观察",
+      "limit": "连接关系用像素更直观",
+      "treatment": "纸墨五项和两种立场"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "行业讨论可做编辑拼贴，历史观察",
+      "limit": "无获准人物或现场摄影",
+      "treatment": "只用文本拼贴"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "大字快速辨析五类，历史观察",
+      "limit": "不能做无根据排名",
+      "treatment": "五条信息层级和大字结论"
+    }
+  },
+  "selected": "03",
+  "selection_scores": {
+    "01": 80.0,
+    "02": 77.0,
+    "03": 100.0,
+    "04": 93.0,
+    "05": 83.0,
+    "06": 60.0,
+    "07": 66.0,
+    "08": 77.0,
+    "09": 80.0,
+    "10": 71.0,
+    "11": 83.0,
+    "12": 60.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_2_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "黑底骨白与天蓝高对比，单页一处青色主焦点",
+      "用硬边线框、像素阶梯和少量点阵表达抽象关系",
+      "短句大字与中性黑体正文分层，留黑呼吸"
+    ],
+    "avoid": "不复制原图CRT、键盘、手、活动原文、平台标识或窗口，也不仿制游戏画面"
+  },
+  "plans": [
+    {
+      "task": "独立讲明单项和整体",
+      "question": "生成素材是否等于交付游戏？",
+      "must_read": "The Verge、素材、整款游戏、评论非实测",
+      "relation": "左侧零散像素构件与整体组合关系，不表示真实游戏",
+      "disclosure": "首发日期、评论作者归属",
+      "check_360": "360下两类产出与非实测清楚",
+      "style_rule": "黑场、天蓝硬边像素块、骨白大字",
+      "composition": "封面上部错位小块汇入未填满的大边界，下部两行大标题和来源。"
+    },
+    {
+      "task": "还原观点背景",
+      "question": "谁提出设想、谁发表解读？",
+      "must_read": "Daniel Vogel、Epic Games、Andrew Webster、评论",
+      "relation": "两者归属并列，不冒充直接采访或结果",
+      "disclosure": "The Verge评论，非实测",
+      "check_360": "两者名字和角色可读",
+      "style_rule": "黑底白线框、青色标签",
+      "composition": "左侧大号署名卡、右侧下移作者观点块，沿中间小垂线区分归属。"
+    },
+    {
+      "task": "解释游戏开发的任务框架",
+      "question": "局部产出之外还要核对什么？",
+      "must_read": "素材、世界、交互、任务、体验整合",
+      "relation": "中央体验整合与四类任务连接，不宣称官方架构",
+      "disclosure": "解读建议，抽象关系",
+      "check_360": "五类和连线端点明确",
+      "style_rule": "天蓝像素节点与骨白线",
+      "composition": "中央菱形大字体验整合，四方几何节点分别连接，外围平衡留空，不是步骤。"
+    },
+    {
+      "task": "举例拆清素材与接入",
+      "question": "有了动画还需要验证哪些条件？",
+      "must_read": "候选动画、状态、碰撞、任务、接入测试",
+      "relation": "抽象像素帧与判定分支非真实游戏",
+      "disclosure": "假设例子，无实测",
+      "check_360": "三项接入条件与图示说明可读",
+      "style_rule": "硬矩形、蓝色局部高亮、点阵标记",
+      "composition": "上方三格抽象像素帧，中部一根向下线分三支接入条件，下方合并到测试区。"
+    },
+    {
+      "task": "收束成行动建议",
+      "question": "怎么判断试用有效？",
+      "must_read": "小任务、输入输出、验收、集成测试",
+      "relation": "四个评估动作，非实际工作状态",
+      "disclosure": "解读建议",
+      "check_360": "四行动与结论可读",
+      "style_rule": "骨白重标题、天蓝硬边编号",
+      "composition": "右侧纵向像素阶梯连接四条短句，左下宽青块收束结论。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "7407c68481bf5f5e8aade6ab542911d066b7feec7b3da928c8acec5332fe5511",
+        "image_sha256": [
+          "707d93422c66a2fab86e577fc591b0ab31fce453204b396a08fde40f0db57d5a",
+          "d6ff1117b00bc3ca8ebd78ed11d6759b3013afb14ef4308e93b04ad4bacc2c47",
+          "a9f9fa802ed0a35bcf1e9cb849d8a405259e56c70a4a48a1ba1533ff855ae7d5",
+          "93ba623ea305339cb9c984996e3ee5447392819485bd95cc9ccd9c52ddcd0457",
+          "498f3c042749f316c2fcfa9277ab12f10d9c29ca5c2be3153b4c7e0b371fd687"
+        ],
+        "reference_path": "小红书五风格-v2/03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_2_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "P1只有素材生成标题，AI主体未明确，单独转发可能被读作通用素材开发。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "延续03黑底骨白、天蓝高亮、硬边与像素点阵；全篇无霓虹渐变或假实物；正文中性黑体。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "五页构图分别是横向散块与组合、错位署名、中心辐射、分支汇合、阶梯行动，尺寸均衡，近期相似度无阻断。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P4三帧下缺少组线，需补共同关联。"
+          },
+          "diagram": {
+            "grade": 3,
+            "evidence": "P4只有第二帧有向下线，其他帧未连为整体，可能误读只验证第二帧。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实际逐页读360截图，AI、完整交付、两位名字及五类任务、三项条件、试用结论都可辨。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "实际五页字词与渲染文本一致，P1未明确AI，需要加强主体。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "The Verge原文HTTP200，article:published_time、datePublished同为2026-12-19T14:00Z；评论作者Andrew Webster，原文明确局部素材与完整游戏不同；各页页脚来源日期。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1和P2按评论观点转述；P3-5为工作流框架与假设；无市场排名、开发周期预测或绝对化AI判断。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "首段与P1、P2写The Verge及评论者，Vogel表述归为设想，不作独立测试结论。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1、P2明确非研发实测；P3建议、P4假设、P5试用建议；没有确认已开发或实际试验。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文末段明确不评价具体游戏开发周期、市场表现或AI创作上限；P3非具体架构，P4非实际游戏。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P4三帧只有中央帧与条件连线，组关系表达不够明确。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "每页底部The Verge评论12月19日与原创示意非实测，原图及360实际可读。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创方格和文字关系图，无游戏素材、截图、原始标识和人物照片；Noto字体OFL。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "5页依事件、观点来源、五类框架、假设示例、试用建议，页码01-05。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "所有文本未裁切；问题为P1主体和P4关系语义。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题17 UTF16，提出问题，没有断言游戏AI能力上限。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "全文含来源、话题与AI参与说明实测754 UTF16。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文明确AI辅助梳理评论、撰文和原创关系图排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "首图在360仅显示素材生成，未明确AI。",
+            "position": "P1左上素材标题",
+            "expected": "独立读出AI素材与整款开发区别",
+            "edit": "改左上为AI素材生成并保留安全间距",
+            "preserve": "主体图形、结论、评论日期与归因",
+            "recheck": "360看全题不依赖外部正文"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原图上框Daniel Vogel及Epic身份，下框Andrew Webster媒体评论，错位不遮盖文字，360姓名和观点设想标签清晰。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原图中央体验整合六边形与四方素材、世界、交互、任务矩形连接端点准确；子标签及连线非实际架构提示在360可辨。"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "第一轮实图三个帧中只有中心帧连向接入条件。",
+            "position": "P4三帧和三条件间",
+            "expected": "三帧作为候选动画共同进入三项条件评估",
+            "edit": "新增天蓝括线连接左右帧并与中央线交汇",
+            "preserve": "原像素构件、状态碰撞任务三项、假设提示",
+            "recheck": "实图和360核对共同组线与分支合并"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图01-04四个错位阶梯动作与对应小字，底部青条区分建议与已做测试，360字句无溢出。"
+          }
+        ],
+        "blockers": [
+          "P1独立封面AI主体缺失；P4候选动画组关系不清。"
+        ],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "707d93422c66a2fab86e577fc591b0ab31fce453204b396a08fde40f0db57d5a",
+            "presence": "none",
+            "evidence": "实际可见三组散落方格及边界中的四组几何格块、单箭头和两组标签，无形象化实体。",
+            "objects": [],
+            "no_object_reason": "像素块只是抽象构件对比，不是游戏实景或原始素材。"
+          },
+          {
+            "page": 2,
+            "sha256": "d6ff1117b00bc3ca8ebd78ed11d6759b3013afb14ef4308e93b04ad4bacc2c47",
+            "presence": "none",
+            "evidence": "实际可见两个错位硬边文字框及一条折线，人物仅名字文字，不含肖像。",
+            "objects": [],
+            "no_object_reason": "讨论者仅用署名文字指示，不绘画人物或实物。"
+          },
+          {
+            "page": 3,
+            "sha256": "a9f9fa802ed0a35bcf1e9cb849d8a405259e56c70a4a48a1ba1533ff855ae7d5",
+            "presence": "none",
+            "evidence": "实际可见四个二维矩形、一个蓝色六边形和四根连接线，没有机械设备或真实游戏场景。",
+            "objects": [],
+            "no_object_reason": "工作类目及关联使用扁平几何节点，无具象结构。"
+          },
+          {
+            "page": 4,
+            "sha256": "93ba623ea305339cb9c984996e3ee5447392819485bd95cc9ccd9c52ddcd0457",
+            "presence": "none",
+            "evidence": "第一轮原图三个抽象帧及中间唯一白线分三项条件，无具象主体，连线语义不清属于抽象关系图问题。",
+            "objects": [],
+            "no_object_reason": "假设帧只有非具象方格组合，不模拟实际游戏或角色。"
+          },
+          {
+            "page": 5,
+            "sha256": "498f3c042749f316c2fcfa9277ab12f10d9c29ca5c2be3153b4c7e0b371fd687",
+            "presence": "none",
+            "evidence": "实际可见四个方形编号、灰色阶梯折线、蓝底文字结论，无任何实体。",
+            "objects": [],
+            "no_object_reason": "试用建议由数字和文字组织，不呈现任何设备或道具。"
+          }
+        ]
+      },
+      {
+        "snapshot": "7407c68481bf5f5e8aade6ab542911d066b7feec7b3da928c8acec5332fe5511",
+        "image_sha256": [
+          "87863bc167d811a6e514f151e0439003515bf167bea682825814aaec9a7fae3f",
+          "d6ff1117b00bc3ca8ebd78ed11d6759b3013afb14ef4308e93b04ad4bacc2c47",
+          "a9f9fa802ed0a35bcf1e9cb849d8a405259e56c70a4a48a1ba1533ff855ae7d5",
+          "6c8fc746d3bd7cb4748a8427382eb50003f9a5a562675210c446d1bf8a10d255",
+          "498f3c042749f316c2fcfa9277ab12f10d9c29ca5c2be3153b4c7e0b371fd687"
+        ],
+        "reference_path": "小红书五风格-v2/03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_2_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "封面青白大字、左右散块与边界模块，第二轮明确AI素材生成，底部结论与观点归属都独立可读。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "延续03黑底骨白、天蓝高亮、硬边与像素点阵；全篇无霓虹渐变或假实物；正文中性黑体。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "五页构图分别是横向散块与组合、错位署名、中心辐射、分支汇合、阶梯行动，尺寸均衡，近期相似度无阻断。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "边缘网点克制，P4英文FRAME字略小但非核心，全部中文正常；P4新增括线与白线交接明确。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P3四节点连中央，非具体架构；P4三帧合并后一组接入条件，非游戏画面；P5阶梯仅试用建议。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实际逐页读360截图，AI、完整交付、两位名字及五类任务、三项条件、试用结论都可辨。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "P1 AI与GTA VI、P2两个英文名及身份、P3五类、P4三项接入条件、P5四动作均按实际图文逐页核对。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "The Verge原文HTTP200，article:published_time、datePublished同为2026-12-19T14:00Z；评论作者Andrew Webster，原文明确局部素材与完整游戏不同；各页页脚来源日期。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1和P2按评论观点转述；P3-5为工作流框架与假设；无市场排名、开发周期预测或绝对化AI判断。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "首段与P1、P2写The Verge及评论者，Vogel表述归为设想，不作独立测试结论。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1、P2明确非研发实测；P3建议、P4假设、P5试用建议；没有确认已开发或实际试验。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文末段明确不评价具体游戏开发周期、市场表现或AI创作上限；P3非具体架构，P4非实际游戏。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1原创像素块表示局部与整体；P4抽象像素帧、条件分支和合并，仅说明关系、非游戏画面。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "每页底部The Verge评论12月19日与原创示意非实测，原图及360实际可读。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创方格和文字关系图，无游戏素材、截图、原始标识和人物照片；Noto字体OFL。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "5页依事件、观点来源、五类框架、假设示例、试用建议，页码01-05。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "第二轮P1新标题与右方整款开发留空；P4新括线没有盖字或像素图，全组关键内容未裁切。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题17 UTF16，提出问题，没有断言游戏AI能力上限。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "全文含来源、话题与AI参与说明实测754 UTF16。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文明确AI辅助梳理评论、撰文和原创关系图排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图左AI素材生成，右整款开发，左散块经箭头指向右边界模块；下部做出素材不等于交付游戏及The Verge评论非实测，360立刻可辨。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原图上框Daniel Vogel及Epic身份，下框Andrew Webster媒体评论，错位不遮盖文字，360姓名和观点设想标签清晰。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原图中央体验整合六边形与四方素材、世界、交互、任务矩形连接端点准确；子标签及连线非实际架构提示在360可辨。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "原图三帧下方青色括线把三块连为一组，再分出状态、碰撞、任务，向下合并项目测试。假设例子与非游戏画面在360清楚。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "原图01-04四个错位阶梯动作与对应小字，底部青条区分建议与已做测试，360字句无溢出。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "87863bc167d811a6e514f151e0439003515bf167bea682825814aaec9a7fae3f",
+            "presence": "none",
+            "evidence": "实际可见三组散落方格及边界中的四组几何格块、单箭头和两组标签，无形象化实体。",
+            "objects": [],
+            "no_object_reason": "像素块只是抽象构件对比，不是游戏实景或原始素材。"
+          },
+          {
+            "page": 2,
+            "sha256": "d6ff1117b00bc3ca8ebd78ed11d6759b3013afb14ef4308e93b04ad4bacc2c47",
+            "presence": "none",
+            "evidence": "实际可见两个错位硬边文字框及一条折线，人物仅名字文字，不含肖像。",
+            "objects": [],
+            "no_object_reason": "讨论者仅用署名文字指示，不绘画人物或实物。"
+          },
+          {
+            "page": 3,
+            "sha256": "a9f9fa802ed0a35bcf1e9cb849d8a405259e56c70a4a48a1ba1533ff855ae7d5",
+            "presence": "none",
+            "evidence": "实际可见四个二维矩形、一个蓝色六边形和四根连接线，没有机械设备或真实游戏场景。",
+            "objects": [],
+            "no_object_reason": "工作类目及关联使用扁平几何节点，无具象结构。"
+          },
+          {
+            "page": 4,
+            "sha256": "6c8fc746d3bd7cb4748a8427382eb50003f9a5a562675210c446d1bf8a10d255",
+            "presence": "none",
+            "evidence": "实际可见三个抽象像素帧、三组状态条件文字框和青白连接线，像素图案不构成可辨识的人体、车辆或产品。",
+            "objects": [],
+            "no_object_reason": "假设帧只有非具象方格组合，不模拟实际游戏或角色。"
+          },
+          {
+            "page": 5,
+            "sha256": "498f3c042749f316c2fcfa9277ab12f10d9c29ca5c2be3153b4c7e0b371fd687",
+            "presence": "none",
+            "evidence": "实际可见四个方形编号、灰色阶梯折线、蓝底文字结论，无任何实体。",
+            "objects": [],
+            "no_object_reason": "试用建议由数字和文字组织，不呈现任何设备或道具。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 86.8,
+      "copy": 92,
+      "blocking": 3
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "7407c68481bf5f5e8aade6ab542911d066b7feec7b3da928c8acec5332fe5511",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "87863bc167d811a6e514f151e0439003515bf167bea682825814aaec9a7fae3f"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "d6ff1117b00bc3ca8ebd78ed11d6759b3013afb14ef4308e93b04ad4bacc2c47"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "a9f9fa802ed0a35bcf1e9cb849d8a405259e56c70a4a48a1ba1533ff855ae7d5"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "6c8fc746d3bd7cb4748a8427382eb50003f9a5a562675210c446d1bf8a10d255"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "498f3c042749f316c2fcfa9277ab12f10d9c29ca5c2be3153b4c7e0b371fd687"
+      }
+    ],
+    "selection_scores": {
+      "01": 80.0,
+      "02": 77.0,
+      "03": 100.0,
+      "04": 93.0,
+      "05": 83.0,
+      "06": 60.0,
+      "07": 66.0,
+      "08": 77.0,
+      "09": 80.0,
+      "10": 71.0,
+      "11": 83.0,
+      "12": 60.0,
+      "13": 83.0
+    },
+    "selected": "03",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W275",
+          "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+        },
+        {
+          "work": "W255",
+          "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+        },
+        {
+          "work": "W248",
+          "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+        },
+        {
+          "work": "W234",
+          "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+        },
+        {
+          "work": "W221",
+          "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+        },
+        {
+          "work": "W206",
+          "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W275",
+          "by_page": [
+            0.315,
+            0.466,
+            0.384,
+            0.221,
+            0.216
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W255",
+          "by_page": [
+            0.161,
+            0.29,
+            0.423,
+            0.502,
+            0.455
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W248",
+          "by_page": [
+            0.107,
+            0.391,
+            0.499,
+            0.146,
+            0.279
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W234",
+          "by_page": [
+            0.232,
+            0.44,
+            0.291,
+            0.103,
+            0.418
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W221",
+          "by_page": [
+            0.219,
+            0.164,
+            0.455,
+            0.159,
+            0.351
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W206",
+          "by_page": [
+            0.152,
+            0.318,
+            0.123,
+            0.212,
+            0.382
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "区分生成单项素材与交付整款游戏，并能提出接入验收问题",
+    "structure": "explain",
+    "anchor": "不要把单项产出当作整款游戏已经交付的证据",
+    "trials": {
+      "03": {
+        "cover": "上半独立散落像素块与大轮廓模块，底部大字两类产出对比",
+        "key_card": "三格抽象帧在上，中段分支到状态、碰撞、任务，再汇整测试",
+        "reader_check": "360下无需假UI即可辨识零散素材与集成条件；箭头与文字同时传达关系"
+      },
+      "04": {
+        "cover": "灰纸标题下左小素材卡，右大括线圈定整款游戏",
+        "key_card": "三类条件各白色注释，使用红细线追踪接入范围",
+        "reader_check": "限制易读，但分散批注会增加读者追线时间，像素构件更直接"
+      }
+    },
+    "decision": "03用原创硬边构件直观表达局部与整体，分支清晰，在手机上无需看真实游戏截图；04工程批注可用，但转换成更复杂的注释关系。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W275",
+        "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+      },
+      {
+        "work": "W255",
+        "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+      },
+      {
+        "work": "W248",
+        "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+      },
+      {
+        "work": "W234",
+        "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+      },
+      {
+        "work": "W221",
+        "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0"
+      },
+      {
+        "work": "W206",
+        "manifest_sha256": "ef7b3c6101d2b1c1cc90f7cc8c8ad270dfcd13f33738b2cb9009eceb5e512540"
+      }
+    ],
+    "concept": "用独创抽象散装像素模块、两位署名观点、五类放射关系、候选帧三分支和验收阶梯表达整体开发；绝不画具体游戏场景。",
+    "contrasts": {
+      "W275": "旧稿巨大BSD、公式圈注、四象限；本稿像素块组合、放射节点与分支，黑场硬边。",
+      "W255": "旧稿条带三层、双轨时序和阶段线；新稿中心辐射和分支，不是时间轴。",
+      "W248": "旧稿夹板上外设、实物器材与屏幕；新稿无具象物，纯像素关系。",
+      "W234": "旧稿橙色开关、权限弹层与门；新稿无界面或具象道具，以像素块的组成关系为中心。",
+      "W221": "历史冻结稿车辆、方向盘、三层立体平台与道路；新稿不含车、人或物体，不复用。",
+      "W206": "旧稿黑黄大不等号、白日志及评估清单；本期黑蓝像素组件、五类放射关系、三分支而非日志或大等号。"
+    }
+  }
+}

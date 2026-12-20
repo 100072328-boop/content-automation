@@ -1,0 +1,151 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261219-3074991519890425",
+      "work_ref": "#W277",
+      "planning_work": "#W271",
+      "angle_ref": "rss-angle-auto-a85aea7d7c5bd7140b6117e0@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1961,
+        "sha256": "525b918108e8ffcc1e127c5b87f2f293d670e04c6898a608bc6bc52ed6154f70"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2817,
+        "sha256": "a4fdbc2ee26f8310e968f4254a01d489053a940e88c3304a94ba0b9cb5c261a4"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 147379,
+        "sha256": "92987022194278bbf25ac7e24913a3e40c96ff4e89fda3b3d980effb461855b6",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 152314,
+        "sha256": "938d2adf80d23fc899638977af5a54e63cf5b64cba59e6c094e013e030dd7d06",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 134524,
+        "sha256": "0d9ab15f46d9d2a78ce19f0bb03b56984ecab29009bf3476362bfd179db79229",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 153896,
+        "sha256": "8ec8eaed677bc65e5b1b457afeaee2721edbd615838736063af212e4d8baf297",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 134021,
+        "sha256": "d610ecb132eaf02c1f9bf710890f6fd67408543b040e1a129210bef61271e0e0",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 31461,
+        "sha256": "aca10bc66787b9249010f3fe9106612799f7fefbc6ddb145e5e7b95d7d6c17dd"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AI工具选型，别只看能力上限",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/11",
+    "card_titles": [
+      "选AI先问三件事",
+      "功能兑现：从承诺到验收",
+      "实际使用：谁在什么场景",
+      "风险与防护：分别查证",
+      "把三栏带进采购讨论"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "11",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-a85aea7d7c5bd7140b6117e0:announcement@1",
+        "claim": "据The Verge · AI报道，The Verge 在2026年12月19日发布的 Decoder 年度访谈中提出，评价 AI 产品不仅要考察其实际表现以及能否兑现厂商宣称的功能，还应关注实际使用者、潜在风险和已有的安全防护措施。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。",
+        "publisher": "The Verge · AI",
+        "source_title": "Anthropic, Jensen, and the year of AI’s reputation problem",
+        "source_url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+        "source_locator": "So I think that’s important too. How good are these products? Can they do what they say they’re going to do? Who’s using them? What are the huge red flags in them? What are the safeguards like, if any?",
+        "source_sha256": "87c1055a38cd62a77c022ab92a9dbbbc2cbbf029e7e57593a466cd68e1b3cb37",
+        "source_published_at": "2026-12-19T15:00:00+00:00",
+        "source_ref": "source-rss-auto-a85aea7d7c5bd7140b6117e0:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-a85aea7d7c5bd7140b6117e0:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-22T15:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-a85aea7d7c5bd7140b6117e0:announcement@1"
+      ],
+      "card-02.png": [],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并经质检核验"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

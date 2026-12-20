@@ -1,0 +1,612 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "计算路径与状态可用暗底线框表示",
+      "limit": "机械物与抽象机制无关",
+      "treatment": "细青线包围两组选择路径与状态标签"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "不同机制可设计成对照图鉴",
+      "limit": "原参考实物和人文作品为主，本文无真实设备图",
+      "treatment": "蓝青名称配上下错位抽象连线窗"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "词元与块本身可用像素格解释",
+      "limit": "近期W276像素关系图，容易误为界面或实际权重",
+      "treatment": "用矩阵像素和箭头只写概念"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "定性计算路径与状态更新适合蓝墨工程图和限制批注",
+      "limit": "控制线条密度，近期两期浅蓝但改为查询连接图和竖状态链",
+      "treatment": "灰网格上清晰词元/状态关系、少量红色限定和三维度对照"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三项核对可作收藏提示",
+      "limit": "剪贴道具无关技术机制",
+      "treatment": "蓝白纸条附概念示意与独立核对项"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "可突出某个架构信息点",
+      "limit": "没有授权设备实拍，不能造芯片",
+      "treatment": "黑银大字呈现抽象部件"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "标题短可以海报化，历史观察",
+      "limit": "暖金舞台与工程分析不搭",
+      "treatment": "以三项标题为层级而非活动宣传"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "评估问题可做教程，历史观察",
+      "limit": "无真实软件界面和产品图",
+      "treatment": "把测试问题画成原创文字版操作示意"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "长文编号假设与概念图适合案例对照，历史观察",
+      "limit": "不能使用原研究图或生成实测数据",
+      "treatment": "大块假设语段图与局部批注"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "对比图可作作品窗，历史观察",
+      "limit": "户外氛围不匹配抽象论文机制",
+      "treatment": "在简洁大窗内画概念路径"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "技术解读可用纸墨与大标题，历史观察",
+      "limit": "刚做W277问句手账，较弱的技术关系表达",
+      "treatment": "墨字注释依次解释三项独立维度"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "研发专题可杂志化，历史观察",
+      "limit": "ไม่มี授权研发现场或人物",
+      "treatment": "仅错位文字和抽象注记"
+    },
+    "13": {
+      "grades": {
+        "task": 5,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "三项关键指标适合大字对照，历史观察",
+      "limit": "不可设排名，密度高时状态更新图容易被文字挤压",
+      "treatment": "黑银粗字分三项，黄签标检索限制"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 80.0,
+    "02": 80.0,
+    "03": 83.0,
+    "04": 100.0,
+    "05": 83.0,
+    "06": 60.0,
+    "07": 66.0,
+    "08": 77.0,
+    "09": 85.0,
+    "10": 66.0,
+    "11": 83.0,
+    "12": 57.0,
+    "13": 91.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "浅灰细网格与蓝墨大字，青色标重点、红色只限制",
+      "用蓝图工程关系图配白纸注释卡而非具象物",
+      "标题、图注与箭头分层且保留留白"
+    ],
+    "avoid": "不复制原图人物、手、电视、片段截图、标识或原文；所有词元与状态图为原创抽象示意。"
+  },
+  "plans": [
+    {
+      "task": "封面独立讲清效率和检索取舍",
+      "question": "长上下文省的是计算还是存储？",
+      "must_read": "计算、状态、精确检索",
+      "relation": "不同机制非性能排行",
+      "disclosure": "综述回顾11月10日笔记，非新增研究",
+      "check_360": "标题、两类机制和限定均清晰",
+      "style_rule": "浅灰网格、蓝墨大字、青色图、少量红批注",
+      "composition": "上半主标题横跨纸面，中部一张不规则抽象关系图：左选择部分词元，右固定状态，底部用红色括线写检索需实测。"
+    },
+    {
+      "task": "解释减少注意力计算",
+      "question": "稀疏是否意味着只能看附近？",
+      "must_read": "完整、稀疏、部分位置、远处",
+      "relation": "同一查询对候选位置的抽象对比",
+      "disclosure": "作者综述，示意不代表真实权重",
+      "check_360": "远处选中点和图例在360可辨",
+      "style_rule": "蓝灰线框与红批注",
+      "composition": "左侧并列纵列展签，右侧两个宽图阵，分别以查询点与全选/部分选连线，下面红注远处也可选。"
+    },
+    {
+      "task": "解释状态随输入更新",
+      "question": "历史越来越长，循环层状态怎么办？",
+      "must_read": "固定大小、不断更新、不是整模显存",
+      "relation": "不同位置输入更新同样尺寸状态",
+      "disclosure": "作者综述，概念示意",
+      "check_360": "状态框大小一致，箭头清楚",
+      "style_rule": "浅青大图、蓝墨、红边限定",
+      "composition": "竖向三次状态更新作中心长幅，输入从左侧以三个不同编号接入，右侧括注状态大小固定，顶部不画实际设备。"
+    },
+    {
+      "task": "三维度对照及混合取舍",
+      "question": "计算、状态与检索为何不能互相代替？",
+      "must_read": "三维度、稀疏注意力、循环层、混合",
+      "relation": "定性对照无虚构分值",
+      "disclosure": "综述及本篇解读，非性能排行",
+      "check_360": "列名、限制及混合标注清楚",
+      "style_rule": "白纸嵌图、蓝红标注",
+      "composition": "左侧竖向分节蓝字，主体为白底三行对照表，分别说明计算、状态、检索；底端小条混合策略。"
+    },
+    {
+      "task": "给技术选型可复用测试问题",
+      "question": "怎么避免单一指标误判？",
+      "must_read": "计算、存储、精确检索、假设编号",
+      "relation": "三项独立测量，例题非实测",
+      "disclosure": "原创建议，无模型成绩",
+      "check_360": "例题和三项问题在360可辨",
+      "style_rule": "浅灰底白例题与红注",
+      "composition": "上半幅一条长文的抽象片段串，前部假设编号、末端问句，下面三个不同长短的问题横向错位阶梯，强调单独测试。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "2dde3789f3d9f37fcdf23a3ef2b76d60c46404a1f47fe1b65fb8f0332e73c70b",
+        "image_sha256": [
+          "94b712b135cbbb34ba827a85560a7e4d942aad28fd4a99ec48d78d7c9631c2b6",
+          "07b82ca6cdd903599c56f7522a4326a9fa0fefefbce25dc9ed0b7295a5fbdb49",
+          "a2813518fe9beb0c32f943056e4bec96aa87683c7124c1cebffecf7883397308",
+          "77e95f5a3a7eb56423cd1ccbaee2604dfa6cc75839c05756b36a6ff5d954002b",
+          "124c2d5bd5b0797a8173a595593ea404d151d6009b77f1e13817bdf5bbb60e72"
+        ],
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1网格蓝墨大字直达主题，左右两机制概念图同时可读，底部独立红括注检索限制及综述日期。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "实图对照选定04原图，灰格纸、蓝墨巨字、白纸嵌图、青色信息块和少量红色边框；无直接复制人物实物及标识。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1左右机制、P2上下查询比较、P3纵向状态链、P4定性表、P5假设长文及错位清单，均区别最近六题。程序预检无相似提示/阻断。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P1查询与状态连接线较细但360仍能辨识箭头和位置，页脚小字可辨。P3状态三框尺寸完全相同，局部留空清楚。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2青色选中、箭头指向相应矩形；P3每状态更新输入与前态连线，固定大小非整模；P4表不造分数、P5非实测假设均准确。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "逐图实际打开1080及360尺寸，关键标题、两类效率、固定状态大小、三维度及编号AB-42都可读，无裁切遮挡。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐图比对实际字词，包括P1回顾11.10笔记、P2完整稀疏概念、P3 Gated DeltaNet、P4混合策略、P5假设AB-42，中文与正文范围一致。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "原始综述HTTP200，datePublished与post_date指向2026-12-19T12:51:30Z；From Full to Hybrid Attention in LLMs子节标Nov 10，原文清楚写两种效率与检索取舍。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原文明确稀疏选择词元/块做注意力且仍可查远处，循环层维持固定大小状态、减少内存但压缩历史令精确检索困难、通常与稀疏或完整注意力混合；正文及P1–4保留范围，无排名或全行业推断。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文归因Sebastian Raschka的12月19日笔记综述，标明回顾11月10日笔记；每页来源脚注，P5为本篇假设建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1标明非当日新增研究；各页原创概念图、非实测，P4不等于已证明检索准确；P5假设例题非真实测试。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不宣称混合模型总显存固定、具体效率百分比、检索水平或模型排名，不扩展历史模型发布与商业许可。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "原创新画查询候选矩形、固定状态更新和假设编号文本，无论文图、实测注意力权重/比例；P2选中关系明确说明为概念。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "每页都写Raschka · 12月19日综述及原创概念图/非实测，实际页脚文字可读。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创平面几何与可控排字，未引用作者图表和产品标识；Noto OFL1.1字体哈希及Pillow 11.3.0记录保留。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "首图独立解释、02计算、03状态、04定性取舍、05评估建议，实图页码逐页01/05至05/05。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "五页原尺寸与360核对，P4表格描述和P3红框长句均不裁切；上下留白充分。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "实测标题15 UTF16，无新模型或突破营销断言。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "实测完整正文727 UTF16，含来源、话题及AI说明。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文明确AI辅助梳理综述、撰文和原创抽象机制图排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1原图蓝色大标题和双机制白色嵌图，左边查询箭头指向三枚被选青块，右边三个等宽状态和逐次输入箭头；下方红括注独立评价精确检索和非新增研究，360能读完。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2原图上查询箭头指向七个青色候选，下查询箭头仅指向三枚，首尾位置也选中；非实测权重比例及远距可能选中在360清晰，无宣称真实稀疏度。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3原图三块同尺寸状态S1/S2/S3，左三次输入各有一个进入箭头、纵箭头逐步更新，右红括线说明大小固定；360能读Gated DeltaNet和非整模显存限定。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4原图白底定性表三行，维度计算、状态存储、精确检索及对应机制；下面红边混合通常采用循环层与稀疏或完整注意力，并提示不等于证明检索准确，360无字挤压。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5原图假设例题标识红底，前段AB-42和末尾原样返回要求明确，灰箭头仅表示文档顺序；下三项独立记录阶梯，360例题和测量维度清楚。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "94b712b135cbbb34ba827a85560a7e4d942aad28fd4a99ec48d78d7c9631c2b6",
+            "presence": "none",
+            "evidence": "左侧查询方框和五个扁平词元矩形，右侧三枚输入和三个状态矩形，下部线性批注。",
+            "objects": [],
+            "no_object_reason": "只画抽象计算与状态符号，不表示真实机械或产品。"
+          },
+          {
+            "page": 2,
+            "sha256": "07b82ca6cdd903599c56f7522a4326a9fa0fefefbce25dc9ed0b7295a5fbdb49",
+            "presence": "none",
+            "evidence": "上下两张查询候选关系图，各七枚平面矩形及几何箭头。",
+            "objects": [],
+            "no_object_reason": "词元候选位置为抽象符号，不是现实实体或真实模型界面。"
+          },
+          {
+            "page": 3,
+            "sha256": "a2813518fe9beb0c32f943056e4bec96aa87683c7124c1cebffecf7883397308",
+            "presence": "none",
+            "evidence": "原图中间青色衬板、三枚同尺寸状态矩形、三输入标签和垂直及水平箭头。",
+            "objects": [],
+            "no_object_reason": "循环过程借二维图形表示，不含机械设备或芯片结构。"
+          },
+          {
+            "page": 4,
+            "sha256": "77e95f5a3a7eb56423cd1ccbaee2604dfa6cc75839c05756b36a6ff5d954002b",
+            "presence": "none",
+            "evidence": "蓝墨表头、淡青维度列、三行文字及底部红框。",
+            "objects": [],
+            "no_object_reason": "定性技术表格没有具象物体，无需模拟模型硬件。"
+          },
+          {
+            "page": 5,
+            "sha256": "124c2d5bd5b0797a8173a595593ea404d151d6009b77f1e13817bdf5bbb60e72",
+            "presence": "none",
+            "evidence": "顶部五枚横向对齐的文档概念片段方块和小灰箭头，下方错位编号和标签。",
+            "objects": [],
+            "no_object_reason": "假设文档布局是抽象字段，不是实际文件界面或物件。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "2dde3789f3d9f37fcdf23a3ef2b76d60c46404a1f47fe1b65fb8f0332e73c70b",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "94b712b135cbbb34ba827a85560a7e4d942aad28fd4a99ec48d78d7c9631c2b6"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "07b82ca6cdd903599c56f7522a4326a9fa0fefefbce25dc9ed0b7295a5fbdb49"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "a2813518fe9beb0c32f943056e4bec96aa87683c7124c1cebffecf7883397308"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "77e95f5a3a7eb56423cd1ccbaee2604dfa6cc75839c05756b36a6ff5d954002b"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "124c2d5bd5b0797a8173a595593ea404d151d6009b77f1e13817bdf5bbb60e72"
+      }
+    ],
+    "selection_scores": {
+      "01": 80.0,
+      "02": 80.0,
+      "03": 83.0,
+      "04": 100.0,
+      "05": 83.0,
+      "06": 60.0,
+      "07": 66.0,
+      "08": 77.0,
+      "09": 85.0,
+      "10": 66.0,
+      "11": 83.0,
+      "12": 57.0,
+      "13": 91.0
+    },
+    "selected": "04",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W277",
+          "manifest_sha256": "731b45647c2e80c8ba14406aaa3676c02c831f851ea7ad4a0c29c72a584a41b2"
+        },
+        {
+          "work": "W276",
+          "manifest_sha256": "f4d775175b621b61607a91e88d6a0631bc0b5b524efa78893061fccdaf64b8ee"
+        },
+        {
+          "work": "W275",
+          "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+        },
+        {
+          "work": "W255",
+          "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+        },
+        {
+          "work": "W248",
+          "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+        },
+        {
+          "work": "W234",
+          "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W277",
+          "by_page": [
+            0.278,
+            0.377,
+            0.204,
+            0.555,
+            0.404
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W276",
+          "by_page": [
+            0.082,
+            0.411,
+            0.504,
+            0.149,
+            0.179
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W275",
+          "by_page": [
+            0.626,
+            0.553,
+            0.508,
+            0.255,
+            0.483
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W255",
+          "by_page": [
+            0.578,
+            0.342,
+            0.221,
+            0.277,
+            0.601
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W248",
+          "by_page": [
+            0.551,
+            0.423,
+            0.485,
+            -0.049,
+            0.416
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W234",
+          "by_page": [
+            0.133,
+            0.492,
+            0.438,
+            0.318,
+            0.488
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "区分计算、状态存储和精确检索，能根据问题选择测试维度",
+    "structure": "explain",
+    "anchor": "别把这三项成本和能力混成一个指标",
+    "trials": {
+      "04": {
+        "cover": "大标题下左侧词元选取图、右侧固定状态图；二者底部红括注检索需独立测",
+        "key_card": "浅灰蓝墨三维度表，左边分别指计算、状态、检索，底部给混合及限制",
+        "reader_check": "360下两类图约占半屏而不用照片，空间可容纳不等同总显存与精确检索的限定"
+      },
+      "13": {
+        "cover": "黑银大字省计算、省状态、精确检索三段向下排，黄签标三者不同",
+        "key_card": "三个大号条目依次用一句话讲稀疏、状态、检索，再加黄字混合不保证",
+        "reader_check": "三项短字可迅速读完，但两种机制的连接和状态大小关系被压成抽象文案"
+      }
+    },
+    "decision": "04允许查询连接、固定状态及批注同屏，能更直观说明机制；13更聚焦观点但关系细节不足。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W277",
+        "manifest_sha256": "731b45647c2e80c8ba14406aaa3676c02c831f851ea7ad4a0c29c72a584a41b2"
+      },
+      {
+        "work": "W276",
+        "manifest_sha256": "f4d775175b621b61607a91e88d6a0631bc0b5b524efa78893061fccdaf64b8ee"
+      },
+      {
+        "work": "W275",
+        "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+      },
+      {
+        "work": "W255",
+        "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+      },
+      {
+        "work": "W248",
+        "manifest_sha256": "11187b23c18f783af16df4c658ec25a4c81725c6e1cfeefef8ad416ce7f1ecb1"
+      },
+      {
+        "work": "W234",
+        "manifest_sha256": "fe5d7bd242781e21d06c5b8d47e0224aa45f32a09853a344a774de6963f9a064"
+      }
+    ],
+    "concept": "原创查询词元选择图、竖向状态更新链、三维度定性矩阵和长文编号假设题，无实物、无真实注意力矩阵或结果。",
+    "contrasts": {
+      "W277": "旧稿纸墨问句、错位印记、采购三栏；本稿连接矩阵与纵向状态更新，没有采购表或大谁字。",
+      "W276": "旧稿黑色像素散块、放射节点和动画分支；本稿浅灰独立查询连线图和状态大小，不画像素游戏帧。",
+      "W275": "旧稿BSD大字与公式批注四象限；本稿跨区查询路径与纵状态链，不是公式或四象限。",
+      "W255": "旧稿双轨时序与发布交付节点；本稿一对多查询选择和固定状态更新，非同步时序。",
+      "W248": "旧稿手账夹板、外设和设备示意；本稿无实物或夹板，纯词元与状态关系。",
+      "W234": "旧稿门、权限和开关界面；本稿抽象计算图和状态更新，非界面。"
+    }
+  }
+}

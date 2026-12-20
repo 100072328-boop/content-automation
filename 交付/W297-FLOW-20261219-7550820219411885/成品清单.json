@@ -1,0 +1,157 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261219-7550820219411885",
+      "work_ref": "#W297",
+      "planning_work": "#W295",
+      "angle_ref": "rss-angle-auto-b0e7e284e1cb7f6caf9c3184@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1853,
+        "sha256": "93abd43dc714c2c3d2827e7e46670679adfb2c772b3febae6d30be07c63425a1"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2733,
+        "sha256": "cb30cc08992a6eba2894ff9b15d89896a0be04281326f4cee594ed4e3fde26d9"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 144747,
+        "sha256": "94b712b135cbbb34ba827a85560a7e4d942aad28fd4a99ec48d78d7c9631c2b6",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 117819,
+        "sha256": "07b82ca6cdd903599c56f7522a4326a9fa0fefefbce25dc9ed0b7295a5fbdb49",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 128514,
+        "sha256": "a2813518fe9beb0c32f943056e4bec96aa87683c7124c1cebffecf7883397308",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 163521,
+        "sha256": "77e95f5a3a7eb56423cd1ccbaee2604dfa6cc75839c05756b36a6ff5d954002b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 149430,
+        "sha256": "124c2d5bd5b0797a8173a595593ea404d151d6009b77f1e13817bdf5bbb60e72",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 23812,
+        "sha256": "dee4f164008f0cf890db796e9a156ae9a42f25c446645d539841670b572354ba"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "长上下文：混合注意力省在哪里？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/04",
+    "card_titles": [
+      "处理长上下文，省什么？",
+      "稀疏注意力：少算哪些内容",
+      "循环层：固定大小的状态",
+      "混合架构为何取长补短",
+      "长上下文评估，拆成三项"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-b0e7e284e1cb7f6caf9c3184:announcement@1",
+        "claim": "据Sebastian Raschka · raschka-rss公开说明，Sebastian Raschka 在12月19日发布的技术综述中指出，Gated DeltaNet 等循环层可以通过维持固定大小的状态减少历史上下文的存储需求，但压缩历史信息可能给精确检索带来困难，因此这类循环层通常与传统注意力机制混合使用。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。",
+        "publisher": "Sebastian Raschka · raschka-rss",
+        "source_title": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap",
+        "source_url": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4",
+        "source_locator": "Less memory for retaining context in some architectures, meaning that recurrent layers such as Gated DeltaNet maintain a fixed-size state. Of course, this saves memory, but compressing the history creates challenges for exact retrieval, so they are usually intermixed with traditional attention methods (sparse or full).",
+        "source_sha256": "1ad31eaee7e441f1894c5bb4ba7aff9cadc0daaa225078ce56972d93412d51c5",
+        "source_published_at": "2026-12-19T12:51:30+00:00",
+        "source_ref": "source-rss-auto-b0e7e284e1cb7f6caf9c3184:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-b0e7e284e1cb7f6caf9c3184:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-22T12:51:30+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-b0e7e284e1cb7f6caf9c3184:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-b0e7e284e1cb7f6caf9c3184:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-b0e7e284e1cb7f6caf9c3184:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-b0e7e284e1cb7f6caf9c3184:announcement@1"
+      ],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并经质检核验"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

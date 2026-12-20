@@ -1,0 +1,153 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261219-2872119814477699",
+      "work_ref": "#W276",
+      "planning_work": "#W270",
+      "angle_ref": "rss-angle-auto-b81c9fb89e74e54195daaf99@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1888,
+        "sha256": "be5a453143fe36555ac8a05cd209f5b1b24d2d83c1d676811d63ef949f674148"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2754,
+        "sha256": "911113086afaacc8cd92e180e602fa1fb95266172425d92794dd1d3ae33e8b15"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 112255,
+        "sha256": "87863bc167d811a6e514f151e0439003515bf167bea682825814aaec9a7fae3f",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 133062,
+        "sha256": "d6ff1117b00bc3ca8ebd78ed11d6759b3013afb14ef4308e93b04ad4bacc2c47",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 121474,
+        "sha256": "a9f9fa802ed0a35bcf1e9cb849d8a405259e56c70a4a48a1ba1533ff855ae7d5",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 108442,
+        "sha256": "6c8fc746d3bd7cb4748a8427382eb50003f9a5a562675210c446d1bf8a10d255",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 132987,
+        "sha256": "498f3c042749f316c2fcfa9277ab12f10d9c29ca5c2be3153b4c7e0b371fd687",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 31330,
+        "sha256": "23a69cc654163a044297d4307b67ab68e68f327899f989efedca76bad6b28315"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AI做出游戏素材，就能交付游戏吗？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/03",
+    "card_titles": [
+      "素材生成不等于整款交付",
+      "两个讨论层级",
+      "五类任务分别核对",
+      "候选动画如何进入项目",
+      "让AI试用可验收"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "03",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-b81c9fb89e74e54195daaf99:announcement@1",
+        "claim": "据The Verge · AI报道，The Verge 在2026年12月19日发表的评论中认为，AI 能够制作图像、动画等游戏组成部分，但这与完成一款涉及多个相互关联环节的游戏并不等同。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。",
+        "publisher": "The Verge · AI",
+        "source_title": "Of course AI can’t make GTA VI",
+        "source_url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+        "source_locator": "It’s possible for AI to make parts of a game, like images or animations, but that’s not the same as making an actual game. That’s a complex process with many moving parts, as Epic well knows, given the company also makes the ubiquitous Unreal Engine.",
+        "source_sha256": "5d5dd087d46ffdb295c4ebb6aa1f58a33512ba51282341f145c3a06065f52c86",
+        "source_published_at": "2026-12-19T14:00:00+00:00",
+        "source_ref": "source-rss-auto-b81c9fb89e74e54195daaf99:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-b81c9fb89e74e54195daaf99:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-22T14:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-b81c9fb89e74e54195daaf99:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-b81c9fb89e74e54195daaf99:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并经质检核验"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}
