@@ -246,6 +246,8 @@ def reader_text(value, maximum=2000, label="文本字段"):
     value = text(value, maximum)
     if xhs_payload.has_reader_url(value):
         raise ValueError(f"{label}不得出现来源链接，链接只作为内部证据")
+    if xhs_payload.SOURCE_HEADING.search(value):
+        raise ValueError(f"{label}不得使用来源或参考来源分节标题")
     if xhs_payload.AI_NOTICE.search(value):
         raise ValueError(f"{label}不添加 AI 参与说明")
     return value

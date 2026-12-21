@@ -11,7 +11,9 @@ AI_NOTICE = re.compile(
 READER_URL = re.compile(
     r"(?i)(?:https?://|www\.|//(?:[a-z0-9-]+\.)+[a-z]{2,}(?![a-z0-9-]))"
 )
+SOURCE_HEADING = re.compile(r"(?m)^[ \t]*(?:#{1,6}[ \t]*)?(?:参考来源|来源)[ \t]*[：:]?[ \t]*$")
 SOURCE_LINK_PROBLEM = "SOURCE_LINK_IN_READER_TEXT"
+SOURCE_HEADING_PROBLEM = "SOURCE_HEADING_IN_READER_TEXT"
 AI_NOTICE_PROBLEM = "AI_NOTICE_IN_READER_TEXT"
 
 
@@ -33,6 +35,8 @@ def text_problem(title, body):
         return "PAYLOAD_INVALID"
     if has_reader_url(title) or has_reader_url(body):
         return SOURCE_LINK_PROBLEM
+    if SOURCE_HEADING.search(title) or SOURCE_HEADING.search(body):
+        return SOURCE_HEADING_PROBLEM
     if AI_NOTICE.search(title) or AI_NOTICE.search(body):
         return AI_NOTICE_PROBLEM
     return None

@@ -246,6 +246,7 @@ class TestXhsVisual(unittest.TestCase):
             "图卡正文": lambda copy: copy["cards"][0].update(
                 body="详情见 https://example.test/test，这是一段用来核验测试输入与实际图片打包的合成文字。"),
             "协议相对链接": lambda copy: copy.update(note=copy["note"] + "\n原文见 //example.test/test"),
+            "来源分节": lambda copy: copy.update(note=copy["note"] + "\n## 来源\n发布机构"),
             "AI 参与说明": lambda copy: copy.update(note=copy["note"] + "\n本文使用 AI 辅助撰写。"),
         }
         for label, mutate in mutations.items():
@@ -254,7 +255,7 @@ class TestXhsVisual(unittest.TestCase):
                 mutate(altered)
                 out = self.root / f"blocked-{len(list(self.root.iterdir()))}"
                 out.mkdir()
-                with self.assertRaisesRegex(ValueError, "来源链接|AI 参与说明"):
+                with self.assertRaisesRegex(ValueError, "来源链接|来源分节|参考来源分节|AI 参与说明"):
                     graphic_delivery.write_package(out, "test", "test", "W2", item, altered, card_images=paths)
 
     def test_a_high_score_does_not_override_visual_blocker(self):

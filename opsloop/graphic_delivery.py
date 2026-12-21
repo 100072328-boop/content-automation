@@ -26,6 +26,8 @@ def reader_text(value, label, minimum, maximum):
     value = short_text(value, label, minimum, maximum)
     if xhs_payload.has_reader_url(value):
         raise ValueError(f"{label}不得出现来源链接，链接只作为内部证据")
+    if xhs_payload.SOURCE_HEADING.search(value):
+        raise ValueError(f"{label}不得使用来源或参考来源分节标题")
     if xhs_payload.AI_NOTICE.search(value):
         raise ValueError(f"{label}不添加 AI 参与说明，平台原生类型声明由发布环节处理")
     return value
@@ -85,8 +87,6 @@ def custom_cards(draft, draft_path):
 def write_package(folder, project, flow, work, item, draft, *, card_images=None, history=None,
                   draft_path=None, rework=None):
     title, note, cards = content(draft, item)
-    if xhs_payload.AI_NOTICE.search(note):
-        raise ValueError("正文不添加 AI 参与说明，平台原生类型声明由发布环节处理")
     materials = external_materials.normalized(draft, draft_path)
     if "xhs_visual" in draft and (item["format"] != "image_note" or card_images is None):
         raise ValueError("视觉自审仅适用于有实图的小红书图文")

@@ -251,7 +251,7 @@ def write_image(path, pos, count, card, evidence, visual_style):
             MARGIN, body_top, width, body_limit-body_top, style.ink, centered=centered)
     draw.line((MARGIN, 1310, right, 1310), fill=style.accent, width=2)
     publishers = list(dict.fromkeys(evidence[key]["publisher"] for key in card["claim_refs"]))
-    footer = "发布方  " + " / ".join(publishers) if publishers else "解读与建议"
+    footer = "发布方  " + " / ".join(publishers) if publishers else "观察与分析"
     typeset(draw, footer[:60], FONT_BODY, range(27, 20, -2), MARGIN, 1334, width, 76, style.ink)
     image.save(path, optimize=True)
     with Image.open(path) as check:

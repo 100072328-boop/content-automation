@@ -279,6 +279,10 @@ class XiaohongshuPublishTest(unittest.TestCase):
         blocked = self.request("W3")
         self.assertEqual("BLOCKED", blocked["status"])
         self.assertEqual("AI_NOTICE_IN_READER_TEXT", blocked["reason"])
+        self.delivery("W4", "W14", note="# 隔离验收\n正文。示例来源。\n## 来源\n发布机构")
+        blocked = self.request("W4")
+        self.assertEqual("BLOCKED", blocked["status"])
+        self.assertEqual("SOURCE_HEADING_IN_READER_TEXT", blocked["reason"])
 
     def test_legacy_file_has_no_submission_authority(self):
         write_json(self.worker / policy.RUNTIME / "approved/xhs-W1.json", {"policy_ref": "made-up"})
