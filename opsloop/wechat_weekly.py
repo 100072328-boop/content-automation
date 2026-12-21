@@ -28,10 +28,15 @@ RUNTIME = Path.home() / "Library/Application Support/ContentWechatWeekly"
 DIMENSIONS = ("evidence", "reader_value", "insight", "relevance", "expression")
 RULES_VERSION = "V03"
 EDITORIAL_POLICY_VERSION = "E01"
-COVER_POLICY_VERSION = "C01"
+# C03-C05: cover art must be actually produced by C03 and independently opened
+# and reviewed by C05. The old C01 auto-drawn abstract cover is retired below
+# and only accepted for read-only validation of historical packages.
+COVER_POLICY_VERSION = "C03-C05"
+LEGACY_COVER_POLICY_VERSION = "C01"
 COVER_SIZE = (900, 383)
 COVER_SAFE_BOX = (258, 0, 641, 383)
 COVER_SAFE_INNER = (282, 26, 617, 357)
+COVER_SQUARE_SIZE = (COVER_SAFE_BOX[2] - COVER_SAFE_BOX[0], COVER_SAFE_BOX[3] - COVER_SAFE_BOX[1])
 TITLE_LIMIT = 32
 AUTHOR_LIMIT = 16
 SUMMARY_LIMIT = 120
@@ -45,6 +50,8 @@ PREVIEW_TERMINAL = {"PREVIEW_READY"}
 HANDLED = FINAL | PREVIEW_TERMINAL | LEGACY_PLATFORM_STATES
 FEEDBACK_STATUSES = {"MANUALLY_PUBLISHED", "RETURNED_FOR_REVISION"}
 FORBIDDEN_SOURCE_HEADINGS = {"来源", "参考来源"}
+VISUAL_WAIT_STATES = {"WAITING_C03_VISUAL", "WAITING_C05_REVIEW"}
+VISUAL_PASSED_STATE = "VISUAL_REVIEW_PASSED"
 
 
 def digest(value):
@@ -683,406 +690,6 @@ issues（具体问题字符串数组）、requires_human（布尔值）。
     return result
 
 
-_COVER_PALETTES = (
-    {"bg": "#EFE7D7", "panel": "#FBF6EC", "ink": "#18242B", "muted": "#56636A",
-     "accent": "#C14B2A", "accent_ink": "#FFFFFF", "soft": "#DDCCB4", "ghost": "#DECBB0"},
-    {"bg": "#0C202A", "panel": "#12313D", "ink": "#F4F8F6", "muted": "#ABC4C9",
-     "accent": "#6FE0CB", "accent_ink": "#0A1E27", "soft": "#163E4B", "ghost": "#1C4958"},
-    {"bg": "#DEE8DA", "panel": "#F5F9F2", "ink": "#173026", "muted": "#4F665A",
-     "accent": "#1F7A55", "accent_ink": "#FFFFFF", "soft": "#BDD2C1", "ghost": "#C1D5C4"},
-    {"bg": "#1C1C1A", "panel": "#282824", "ink": "#FAF4E9", "muted": "#BDB5A5",
-     "accent": "#F2B544", "accent_ink": "#1C1C1A", "soft": "#34332E", "ghost": "#403E37"},
-    {"bg": "#E6ECF5", "panel": "#FBFCFE", "ink": "#16243A", "muted": "#53637D",
-     "accent": "#1F56C7", "accent_ink": "#FFFFFF", "soft": "#C9D6EC", "ghost": "#CCD9EE"},
-    {"bg": "#351620", "panel": "#481D2B", "ink": "#FDF3EE", "muted": "#D6B7BC",
-     "accent": "#FFB38A", "accent_ink": "#2A1218", "soft": "#5A2737", "ghost": "#612B3B"},
-)
-
-_COVER_MOTIFS = ("layers", "flow", "contrast", "evidence", "ripple")
-
-
-def _cover_font_path(bold=False):
-    if bold:
-        candidates = (
-            Path("/System/Library/Fonts/STHeiti Medium.ttc"),
-            Path("/System/Library/Fonts/Hiragino Sans GB.ttc"),
-            Path("/System/Library/Fonts/STHeiti Light.ttc"),
-        )
-    else:
-        candidates = (
-            Path("/System/Library/Fonts/STHeiti Light.ttc"),
-            Path("/System/Library/Fonts/Hiragino Sans GB.ttc"),
-            Path("/System/Library/Fonts/STHeiti Medium.ttc"),
-        )
-    font = next((item for item in candidates if item.exists()), None)
-    if font is None:
-        raise ValueError("缺少中文字体")
-    return font
-
-
-def _cover_latin_font_path(bold=True):
-    if bold:
-        candidates = (
-            Path("/System/Library/Fonts/Avenir Next Condensed.ttc"),
-            Path("/System/Library/Fonts/Avenir Next.ttc"),
-            Path("/System/Library/Fonts/HelveticaNeue.ttc"),
-        )
-    else:
-        candidates = (
-            Path("/System/Library/Fonts/HelveticaNeue.ttc"),
-            Path("/System/Library/Fonts/Avenir Next.ttc"),
-            Path("/System/Library/Fonts/Helvetica.ttc"),
-        )
-    font = next((item for item in candidates if item.exists()), None)
-    if font is None:
-        return _cover_font_path(bold)
-    return font
-
-
-def _cover_wrap_text(draw, value, font, maximum_width):
-    """Wrap by measured glyph width while keeping ASCII words and numbers intact."""
-    tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9_+./%\-]*|[\u4e00-\u9fff]|\s+|.", value)
-    lines, current = [], ""
-    for token in tokens:
-        if not current and token.isspace():
-            continue
-        candidate = current + token
-        if not current or draw.textlength(candidate, font=font) <= maximum_width:
-            current = candidate
-            continue
-        if token.isspace():
-            lines.append(current.rstrip())
-            current = ""
-            continue
-        if draw.textlength(token, font=font) > maximum_width:
-            if current.strip():
-                lines.append(current.rstrip())
-            current = ""
-            for character in token:
-                piece = current + character
-                if current and draw.textlength(piece, font=font) > maximum_width:
-                    lines.append(current.rstrip())
-                    current = character
-                else:
-                    current = piece
-        else:
-            lines.append(current.rstrip())
-            current = token
-    if current.strip():
-        lines.append(current.rstrip())
-    return lines
-
-
-def _fit_cover_text(draw, value, maximum_width, maximum_lines, maximum_size, minimum_size, bold,
-                    font_path=None):
-    from PIL import ImageFont
-    path = Path(font_path) if font_path else _cover_font_path(bold)
-    for size in range(maximum_size, minimum_size - 1, -1):
-        font = ImageFont.truetype(str(path), size)
-        lines = _cover_wrap_text(draw, value, font, maximum_width)
-        if len(lines) <= maximum_lines and all(draw.textlength(line, font=font) <= maximum_width for line in lines):
-            return lines, font, size, int(round(size * (1.18 if bold else 1.30)))
-    raise ValueError("公众号封面文字超出安全区容量")
-
-
-def _cover_excerpt(value, limit):
-    compact = re.sub(r"\s+", " ", str(value or "")).strip()
-    if len(compact) <= limit:
-        return compact
-    return compact[:limit].rstrip("，。；：、,.!！?？:;") + "…"
-
-
-def _cover_motif(article, seed):
-    signal = " ".join(str(article.get(key) or "") for key in
-                      ("structure", "structure_basis", "title", "cover_line", "thesis", "summary"))
-    rules = (
-        ("layers", ("层", "架构", "治理", "框架", "机制", "体系")),
-        ("flow", ("流程", "步骤", "阶段", "路径", "拆解", "操作", "实施")),
-        ("contrast", ("对比", "对照", "辨析", "边界", "差异", "取舍", "误区")),
-        ("evidence", ("证据", "案例", "验证", "观察", "测试", "复盘")),
-    )
-    for motif, tokens in rules:
-        if any(token in signal for token in tokens):
-            return motif
-    return _COVER_MOTIFS[seed % len(_COVER_MOTIFS)]
-
-
-def cover_spec(article, index):
-    """Build a deterministic, content-driven editorial cover inside the 1:1 safe crop."""
-    from PIL import Image, ImageDraw
-    validate_reader_fields(article)
-    required = ("title", "cover_line", "summary", "author")
-    if any(not isinstance(article.get(key), str) or not article[key].strip() for key in required):
-        raise ValueError("公众号封面缺少真实文章字段")
-    seed_material = {
-        "title": article["title"], "cover_line": article["cover_line"], "structure": article.get("structure", ""),
-        "role": article.get("role", ""), "index": index,
-    }
-    seed_text = digest(seed_material)
-    seed = int(seed_text[:16], 16)
-    palette = _COVER_PALETTES[seed % len(_COVER_PALETTES)]
-    motif = _cover_motif(article, seed // len(_COVER_PALETTES))
-    image = Image.new("RGB", COVER_SIZE, palette["bg"])
-    draw = ImageDraw.Draw(image)
-    left, top, right, bottom = COVER_SAFE_INNER
-    text_x, text_right = left + 2, right - 2
-    maximum_width = text_right - text_x
-    latin_bold = _cover_latin_font_path(True)
-    spec = {
-        "policy_version": COVER_POLICY_VERSION,
-        "size": COVER_SIZE, "safe_box": COVER_SAFE_BOX, "safe_inner": COVER_SAFE_INNER,
-        "palette": palette, "motif": motif, "index": index + 1, "texts": [], "layout": {},
-    }
-
-    def measure(value, maximum_width_value, maximum_lines, maximum_size, minimum_size, bold,
-                font_path=None, align="left", x=text_x):
-        lines, font, size, line_height = _fit_cover_text(
-            draw, value, maximum_width_value, maximum_lines, maximum_size, minimum_size, bold, font_path
-        )
-        if align == "right":
-            widest = max(draw.textlength(line, font=font) for line in lines)
-            x = x + maximum_width_value - widest
-        item = {
-            "role": "", "text": value, "lines": lines, "x": int(round(x)), "size": size,
-            "font": str(font.path), "bold": bold, "color": palette["ink"],
-            "line_height": line_height, "critical": True,
-        }
-        return lines, font, size, line_height, item
-
-    def add_text(role, value, y, maximum_lines, maximum_size, minimum_size, bold=False, color=None,
-                 x=text_x, maximum_width=maximum_width, critical=True, font_path=None,
-                 align="left", tracking=0):
-        lines, font, size, line_height, item = measure(
-            value, maximum_width, maximum_lines, maximum_size, minimum_size, bold,
-            font_path, align, x
-        )
-        item.update(role=role, y=y, color=color or palette["ink"], critical=critical, tracking=tracking)
-        spec["texts"].append(item)
-        return y + len(lines) * line_height
-
-    # Top editorial meta row: accent label block plus issue number.
-    from PIL import ImageFont
-    badge_text = "周度洞察"
-    badge_font = _cover_font_path(True)
-    badge_measure = ImageFont.truetype(str(badge_font), 12)
-    badge_width = int(round(draw.textlength(badge_text, font=badge_measure)))
-    badge_top = top + 1
-    badge_bottom = badge_top + 20
-    spec["layout"]["badge"] = (text_x, badge_top, text_x + badge_width + 16, badge_bottom)
-    add_text("issue_label", badge_text, badge_top + 3, 1, 12, 12, True, palette["accent_ink"],
-             x=text_x + 8, maximum_width=badge_width + 2)
-    add_text("issue_number", f"NO. {index + 1:02d}", badge_top + 4, 1, 13, 13, True,
-             palette["accent"], x=text_right - 72, maximum_width=72,
-             font_path=latin_bold, align="right")
-    divider_y = badge_bottom + 7
-    spec["layout"]["divider_y"] = divider_y
-
-    # Fit one flexible content stack between the top rule and footer rule. The exact same
-    # article always takes the same path; longer real titles shrink before anything is clipped.
-    footer_rule_y = bottom - 42
-    hero_y = divider_y + 10
-    available_bottom = footer_rule_y - 6
-    judgment = article.get("thesis") or article.get("summary")
-    keywords = article.get("keywords")
-    if isinstance(keywords, str):
-        keywords = [keywords]
-    keyword_text = ""
-    if isinstance(keywords, list):
-        labels = [str(item).strip() for item in keywords if isinstance(item, str) and item.strip()][:2]
-        if labels:
-            keyword_text = " · ".join(_cover_excerpt(label, 12) for label in labels)
-
-    def planned_text(role, value, maximum_width_value, maximum_lines, maximum_size,
-                     minimum_size, bold, color, x=text_x, critical=True, font_path=None,
-                     tracking=0):
-        lines, font, size, line_height, item = measure(
-            value, maximum_width_value, maximum_lines, maximum_size, minimum_size,
-            bold, font_path, "left", x
-        )
-        item.update(role=role, color=color, critical=critical, tracking=tracking)
-        return item
-
-    def text_height(item):
-        return len(item["lines"]) * item["line_height"]
-
-    fit = None
-    for step in range(15):
-        ratio = step / 14
-        hero_size = max(24, int(round(44 - 16 * ratio)))
-        title_size = max(15, int(round(22 - 6 * ratio)))
-        judgment_size = max(11, int(round(15 - 4 * ratio)))
-        keyword_size = max(9, int(round(11 - 2 * ratio)))
-        hero_item = planned_text("cover_line", article["cover_line"].strip(), maximum_width,
-                                 2, hero_size, 18, True, palette["ink"])
-        title_item = planned_text("title", article["title"].strip(), maximum_width,
-                                  2, title_size, 13, True, palette["ink"])
-        judgment_item = planned_text("judgment", _cover_excerpt(judgment, 50), maximum_width,
-                                     2, judgment_size, 9, False, palette["muted"])
-        keyword_item = None
-        if keyword_text:
-            keyword_item = planned_text("keywords", keyword_text, maximum_width - 20,
-                                        1, keyword_size, 8, True, palette["accent_ink"],
-                                        x=text_x + 10)
-        rule_gap = 4
-        title_gap = 9
-        judgment_gap = 4
-        keyword_gap = 5
-        chip_height = max(22, text_height(keyword_item) + 10) if keyword_item else 0
-        total_height = (text_height(hero_item) + rule_gap + 3 + title_gap
-                        + text_height(title_item) + judgment_gap
-                        + text_height(judgment_item)
-                        + (keyword_gap + chip_height if keyword_item else 0))
-        if hero_y + total_height <= available_bottom:
-            fit = (hero_item, title_item, judgment_item, keyword_item,
-                   rule_gap, title_gap, judgment_gap, keyword_gap, chip_height)
-            break
-    if fit is None:
-        raise ValueError("公众号封面文字超出安全区容量")
-
-    (hero_item, title_item, judgment_item, keyword_item, rule_gap, title_gap,
-     judgment_gap, keyword_gap, chip_height) = fit
-    hero_y_actual = hero_y
-    for item in (hero_item, title_item, judgment_item):
-        item["y"] = hero_y_actual
-        spec["texts"].append(item)
-        hero_y_actual += text_height(item)
-        if item is hero_item:
-            hero_end = hero_y_actual
-            spec["layout"]["hero_bar"] = (text_x - 14, hero_y_actual - text_height(item) - 1,
-                                          text_x - 8, hero_y_actual - 3)
-            rule_y = hero_end + rule_gap
-            spec["layout"]["hero_rule"] = (text_x, rule_y, text_x + 38, rule_y + 3)
-            hero_y_actual = rule_y + 3 + title_gap
-        elif item is title_item:
-            hero_y_actual += judgment_gap
-    if keyword_item:
-        chip_y = hero_y_actual + keyword_gap
-        chip_width = int(round(draw.textlength(keyword_item["lines"][0],
-                                               font=measure(keyword_item["text"], maximum_width - 20,
-                                                            1, keyword_item["size"], keyword_item["size"],
-                                                            True)[1]))) + 20
-        spec["layout"]["keyword_chip"] = (text_x, chip_y, text_x + chip_width, chip_y + chip_height)
-        keyword_item["y"] = chip_y + max(0, (chip_height - text_height(keyword_item)) // 2)
-        spec["texts"].append(keyword_item)
-
-    # Bottom provenance line inside the square safe area.
-    spec["layout"]["footer_rule_y"] = footer_rule_y
-    footer_y = footer_rule_y + 9
-    author = _cover_excerpt(article["author"], AUTHOR_LIMIT)
-    add_text("author", author, footer_y, 1, 12, 9, False, palette["muted"],
-             maximum_width=205)
-    add_text("footer", "公众号周刊", footer_y, 1, 11, 9, False, palette["muted"],
-             x=text_right - 64, maximum_width=64, align="right")
-
-    # Non-critical wing typography stays outside the 1:1 crop.
-    add_text("masthead", "WEEKLY NOTES", top + 4, 1, 11, 9, True, palette["muted"],
-             x=42, maximum_width=196, critical=False, font_path=latin_bold, tracking=2)
-    add_text("issue_index", f"{index + 1:02d}", 138, 1, 172, 120, True, palette["ghost"],
-             x=26, maximum_width=214, critical=False, font_path=latin_bold)
-    add_text("wing_caption", "跨行业 AI 内容运营", footer_y, 1, 10, 9, False, palette["muted"],
-             x=32, maximum_width=206, critical=False)
-
-    spec["seed"] = seed_text
-    return spec
-
-
-def _draw_cover_motif(draw, palette, motif, box):
-    """Draw one restrained, structure-driven graphic mark in the right wing."""
-    x0, y0, x1, y1 = box
-    if motif == "layers":
-        rail_x = x0 + 12
-        draw.line((rail_x, y0 + 28, rail_x, y1 - 26), fill=palette["panel"], width=4)
-        slabs = (
-            (x0 + 28, y0 + 12, x1 - 38, y0 + 60, palette["panel"]),
-            (x0 + 48, y0 + 72, x1 - 16, y0 + 120, palette["bg"]),
-            (x0 + 20, y0 + 132, x1 - 46, y0 + 180, palette["panel"]),
-            (x0 + 40, y0 + 192, x1 - 24, y0 + 240, palette["accent"]),
-        )
-        for sx0, sy0, sx1, sy1, fill in slabs:
-            draw.rounded_rectangle((sx0, sy0, sx1, sy1), radius=12, fill=fill)
-            dot_color = palette["accent"] if fill != palette["accent"] else palette["accent_ink"]
-            draw.ellipse((rail_x - 6, (sy0 + sy1) // 2 - 6, rail_x + 6, (sy0 + sy1) // 2 + 6),
-                         fill=dot_color)
-    elif motif == "flow":
-        nodes = ((x0 + 30, y0 + 26), (x1 - 34, y0 + 82), (x0 + 26, y0 + 146),
-                 (x1 - 40, y0 + 208))
-        draw.line(nodes, fill=palette["panel"], width=9, joint="curve")
-        draw.line(nodes, fill=palette["accent"], width=2, joint="curve")
-        for position, (cx, cy) in enumerate(nodes):
-            radius = 28 if position == 1 else 22
-            fill = palette["accent"] if position == 1 else palette["panel"]
-            outline = palette["bg"] if position == 1 else palette["accent"]
-            draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius),
-                         fill=fill, outline=outline, width=6)
-    elif motif == "contrast":
-        draw.rounded_rectangle((x0 + 12, y0 + 16, x0 + 142, y0 + 156), radius=22,
-                               fill=palette["panel"], outline=palette["accent"], width=7)
-        draw.rounded_rectangle((x0 + 82, y0 + 88, x1 - 14, y0 + 228), radius=22,
-                               fill=palette["bg"], outline=palette["panel"], width=7)
-        draw.rounded_rectangle((x0 + 82, y0 + 88, x0 + 142, y0 + 156), radius=6,
-                               fill=palette["accent"])
-        draw.ellipse((x1 - 56, y0 + 18, x1 - 22, y0 + 52), fill=palette["accent"])
-    elif motif == "evidence":
-        draw.rounded_rectangle((x0 + 12, y0 + 10, x1 - 12, y1 - 10), radius=22,
-                               fill=palette["panel"], outline=palette["accent"], width=6)
-        for gx in (x0 + 64, x0 + 112, x0 + 160):
-            draw.line((gx, y0 + 28, gx, y1 - 28), fill=palette["soft"], width=2)
-        for gy in (y0 + 72, y0 + 125, y0 + 178):
-            draw.line((x0 + 28, gy, x1 - 28, gy), fill=palette["soft"], width=2)
-        cx, cy = x0 + 112, y0 + 128
-        draw.ellipse((cx - 42, cy - 42, cx + 42, cy + 42), fill=palette["bg"],
-                     outline=palette["accent"], width=8)
-        draw.ellipse((cx - 14, cy - 14, cx + 14, cy + 14), fill=palette["accent"])
-        draw.rounded_rectangle((x0 + 48, y1 - 70, x1 - 48, y1 - 34), radius=8, fill=palette["soft"])
-    else:
-        cx, cy = x0 + 112, y0 + 128
-        for radius, color, width in ((108, palette["panel"], 8), (78, palette["accent"], 9),
-                                     (46, palette["panel"], 6)):
-            draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius),
-                         outline=color, width=width)
-        draw.ellipse((cx - 16, cy - 16, cx + 16, cy + 16), fill=palette["accent"])
-        draw.rounded_rectangle((x1 - 64, y0 + 8, x1 - 8, y0 + 34), radius=6, fill=palette["accent"])
-
-
-def _draw_cover_background(draw, spec):
-    palette = spec["palette"]
-    draw.rectangle((0, 0, COVER_SIZE[0], COVER_SIZE[1]), fill=palette["bg"])
-    draw.rectangle((641, 0, COVER_SIZE[0], COVER_SIZE[1]), fill=palette["soft"])
-    draw.rectangle((32, 30, 36, 44), fill=palette["accent"])
-    _draw_cover_motif(draw, palette, spec["motif"], (660, 55, 884, 330))
-    draw.rectangle((258, 0, 641, COVER_SIZE[1]), fill=palette["panel"])
-    draw.rectangle((258, 0, 264, COVER_SIZE[1]), fill=palette["accent"])
-    layout = spec["layout"]
-    if layout.get("badge"):
-        draw.rounded_rectangle(layout["badge"], radius=3, fill=palette["accent"])
-    draw.line((284, layout["divider_y"], 615, layout["divider_y"]), fill=palette["soft"], width=1)
-    draw.rectangle(layout["hero_bar"], fill=palette["accent"])
-    draw.rectangle(layout["hero_rule"], fill=palette["accent"])
-    if layout.get("keyword_chip"):
-        draw.rounded_rectangle(layout["keyword_chip"], radius=5, fill=palette["accent"])
-    draw.line((284, layout["footer_rule_y"], 615, layout["footer_rule_y"]),
-              fill=palette["soft"], width=1)
-
-
-def cover(path, article, index):
-    from PIL import Image, ImageDraw, ImageFont
-    spec = cover_spec(article, index)
-    image = Image.new("RGB", COVER_SIZE, spec["palette"]["bg"])
-    draw = ImageDraw.Draw(image)
-    _draw_cover_background(draw, spec)
-    for item in spec["texts"]:
-        font = ImageFont.truetype(item["font"], item["size"])
-        for line_index, line in enumerate(item["lines"]):
-            y = item["y"] + line_index * item["line_height"]
-            if item.get("tracking"):
-                x = item["x"]
-                for character in line:
-                    draw.text((x, y), character, font=font, fill=item["color"], anchor="lt")
-                    x += draw.textlength(character, font=font) + item["tracking"]
-            else:
-                draw.text((item["x"], y), line, font=font, fill=item["color"], anchor="lt")
-    image.save(path, format="PNG", optimize=True)
-
 class _BodyHTMLCheck(HTMLParser):
     ALLOWED_TAGS = {"h2", "p", "hr"}
     ALLOWED_ATTRS = {"style"}
@@ -1213,9 +820,11 @@ def _manifest_policy(manifest):
     has_cover = "cover_policy_version" in manifest
     if not has_editorial and not has_cover:
         return "legacy", None
-    if (has_editorial and has_cover and editorial == EDITORIAL_POLICY_VERSION
-            and cover == COVER_POLICY_VERSION):
-        return "current", (editorial, cover)
+    if has_editorial and has_cover and editorial == EDITORIAL_POLICY_VERSION:
+        if cover == COVER_POLICY_VERSION:
+            return "current", (editorial, cover)
+        if cover == LEGACY_COVER_POLICY_VERSION:
+            return "legacy-c01", (editorial, cover)
     raise ValueError("公众号策略版本字段不完整、未知或组合不一致")
 
 
@@ -1248,8 +857,20 @@ def title_summary(issue_id, article, order, total=None):
     }
 
 
-def render(issue_dir, snapshot, article, quality_report, index):
+def render(issue_dir, snapshot, article, quality_report, index, cover_path=None, provenance=None):
+    """Render the text layout and bind an explicitly supplied C03 cover.
+
+    The old C01 auto-drawn abstract cover is gone from this path. A weekly
+    cover can only come from a C03 delivery that was independently reviewed by
+    C05 (see submit_visual_delivery/submit_visual_review below).
+    """
     validate_reader_fields(article)
+    if cover_path is None:
+        raise ValueError("公众号周刊封面必须由 C03 实际制作并交付、经 C05 独立复核；禁止自动生成 C01 抽象封面")
+    cover_path = Path(cover_path)
+    validate_weekly_cover(cover_path)
+    if provenance is not None and not isinstance(provenance, dict):
+        raise ValueError("封面版本来源记录无效")
     folder = issue_dir / f"article-{index + 1:02d}-v{article['revision']}"
     if folder.exists():
         manifest_path = folder / "清单.json"
@@ -1259,6 +880,8 @@ def render(issue_dir, snapshot, article, quality_report, index):
                     and prior["quality"] == quality_report
                     and prior.get("editorial_policy_version") == EDITORIAL_POLICY_VERSION
                     and prior.get("cover_policy_version") == COVER_POLICY_VERSION
+                    and prior.get("visual_provenance") == provenance
+                    and sha256(cover_path.read_bytes()).hexdigest() == sha256((folder / "封面.png").read_bytes()).hexdigest()
                     and verify_manifest(issue_dir, prior)):
                 return prior
         raise ValueError("文章交付目录已存在且未通过完整性校验")
@@ -1293,7 +916,7 @@ def render(issue_dir, snapshot, article, quality_report, index):
                f'<img src="封面.png" style="width:100%;height:auto" alt="{escape(article["cover_line"], quote=True)}">'
                f'<h1>{escape(article["title"])}</h1><p>{escape(article["summary"])}</p>{body}</main></html>')
     (folder / "预览.html").write_text(preview, encoding="utf-8")
-    cover(folder / "封面.png", article, index)
+    shutil.copyfile(cover_path, folder / "封面.png")
     validate_weekly_cover(folder / "封面.png")
     write_json(folder / "标题摘要.json", title_summary(issue_dir.name, article, index + 1))
     write_json(folder / "文章.json", article)
@@ -1304,6 +927,8 @@ def render(issue_dir, snapshot, article, quality_report, index):
                 "cover_policy_version": COVER_POLICY_VERSION,
                 "article": article, "quality": quality_report, "files": files,
                 "delivered_at": utcnow().isoformat(), "path": folder.name}
+    if provenance is not None:
+        manifest["visual_provenance"] = provenance
     write_json(folder / "清单.json", manifest)
     if not verify_manifest(issue_dir, manifest):
         raise ValueError("文章成品写入后完整性校验失败")
@@ -1333,7 +958,7 @@ def verify_manifest(issue_dir, manifest):
                     or sha256(path.read_bytes()).hexdigest() != expected):
                 return False
         policy, _ = _manifest_policy(manifest)
-        if policy == "current":
+        if policy in ("current", "legacy-c01"):
             if "封面.png" not in files:
                 return False
             validate_weekly_cover(folder / "封面.png")
@@ -1365,12 +990,20 @@ def _verified_published_titles(root, issue_dir, state):
     if (not isinstance(feedback, dict) or feedback.get("status") != "MANUALLY_PUBLISHED"
             or feedback.get("issue_id") != issue_id
             or feedback.get("issue_hash") != state.get("package_hash")
-            or feedback.get("handoff_hash") != state.get("handoff_hash")
             or feedback.get("rules_version") != RULES_VERSION):
         return None
-    folder = root / DATA / "handoffs" / issue_id
-    manifest = validate_handoff(folder, expected_issue_hash=state.get("package_hash"),
-                                expected_hash=state.get("handoff_hash"), issue_id=issue_id)
+    from . import wechat_weekly_versions as weekly_versions
+    active = weekly_versions.resolve_active_version(root, issue_id)
+    if active is not None:
+        folder, manifest, entry = active
+        if feedback.get("handoff_hash") != entry.get("handoff_hash"):
+            return None
+    else:
+        if feedback.get("handoff_hash") != state.get("handoff_hash"):
+            return None
+        folder = root / DATA / "handoffs" / issue_id
+        manifest = validate_handoff(folder, expected_issue_hash=state.get("package_hash"),
+                                    expected_hash=state.get("handoff_hash"), issue_id=issue_id)
     recorded = feedback.get("articles")
     if not isinstance(recorded, list) or len(recorded) != len(manifest["articles"]):
         return None
@@ -1446,6 +1079,11 @@ def build_issue(root, issue_dir, state, snapshot, config, gate):
         if not snapshot["preview"] and utcnow() > local(state["deadline"]):
             raise RuntimeError("本期周刊窗口已过")
 
+    if state.get("status") == VISUAL_PASSED_STATE:
+        complete_visual_issue(root, issue_dir, state, snapshot, config, gate=gate)
+        return
+    if state.get("status") in VISUAL_WAIT_STATES:
+        return
     if len(snapshot["records"]) < 2:
         save("SKIPPED", reason="合格证据不足")
         return
@@ -1503,8 +1141,17 @@ def build_issue(root, issue_dir, state, snapshot, config, gate):
                         if review["requires_human"]:
                             break
                         continue
-                    manifest = render(issue_dir, snapshot, article, review, len(articles))
-                    articles.append(manifest)
+                    validate_article(article, config)
+                    validate_reader_fields(article)
+                    draft_manifest = {
+                        "stage": "draft", "order": len(articles) + 1,
+                        "article": article, "quality": review,
+                        "candidate_id": candidate["id"],
+                        "draft_path": f"drafts/{digest(candidate['id'])[:16]}/v{revision}.json",
+                        "draft_sha256": sha256(revision_file.read_bytes()).hexdigest(),
+                        "article_sha256": digest(article),
+                    }
+                    articles.append(draft_manifest)
                     save("PRODUCING", articles=articles)
                     break
                 except ValueError as error:
@@ -1528,14 +1175,403 @@ def build_issue(root, issue_dir, state, snapshot, config, gate):
                 articles, quality_report = pair, trial
                 break
     write_json(issue_dir / "整期质检.json", quality_report)
-    if not quality_report["pass"] or not all(verify_manifest(issue_dir, item) for item in articles):
+    if not quality_report["pass"] or not all(_valid_draft(issue_dir, item) for item in articles):
         save("SKIPPED", reason="整期质检未通过", issue_quality=quality_report, articles=articles)
         return
-    frozen = {"rules_version": RULES_VERSION, "issue_id": state["issue_id"], "articles": articles,
-              "snapshot_hash": digest(snapshot), "quality": quality_report, "frozen_at": utcnow().isoformat()}
+    brief = visual_brief(issue_dir, state, snapshot, articles, config)
+    write_json(issue_dir / "视觉制作任务.json", brief)
+    save("WAITING_C03_VISUAL", issue_quality=quality_report, articles=articles,
+         visual_brief_sha256=digest(brief),
+         reason="正文与整期文字质检已通过；等待 C03 实际交付本版视觉，C05 独立复核前不冻结、不交接、不发布")
+
+
+def _valid_draft(issue_dir, item):
+    if not isinstance(item, dict) or item.get("stage") != "draft":
+        return False
+    relative = item.get("draft_path")
+    if not isinstance(relative, str) or not relative:
+        return False
+    path = issue_dir / relative
+    if not path.is_file() or path.is_symlink():
+        return False
+    try:
+        raw = read(path)
+        return (raw == {"article": item["article"], "quality": item["quality"]}
+                and sha256(path.read_bytes()).hexdigest() == item.get("draft_sha256")
+                and digest(item["article"]) == item.get("article_sha256"))
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def visual_brief(issue_dir, state, snapshot, articles, config):
+    """Internal C03 production brief derived only from text-approved drafts."""
+    rows = []
+    for item in articles:
+        article = item["article"]
+        rows.append({
+            "order": item["order"], "role": article["role"], "title": article["title"],
+            "summary": article["summary"], "author": article["author"],
+            "cover_line": article["cover_line"], "thesis": article.get("thesis"),
+            "structure": article.get("structure"), "word_count": article["word_count"],
+            "candidate_id": item["candidate_id"], "article": article,
+            "article_sha256": item["article_sha256"], "draft_path": item["draft_path"],
+            "draft_sha256": item["draft_sha256"],
+        })
+    return {
+        "schema_version": 1, "issue_id": state["issue_id"], "rules_version": RULES_VERSION,
+        "editorial_policy_version": EDITORIAL_POLICY_VERSION,
+        "cover_policy_version": COVER_POLICY_VERSION,
+        "generated_at": utcnow().isoformat(), "deadline": state["deadline"],
+        "producer_role": "C03", "reviewer_role": "C05",
+        "required_visuals": {
+            "cover": {"file": "cover-<order>.png", "size": list(COVER_SIZE), "format": "PNG",
+                      "max_bytes": COVER_BYTE_LIMIT},
+            "central_square": {"file": "square-<order>.png", "size": list(COVER_SQUARE_SIZE),
+                               "crop_box": list(COVER_SAFE_BOX), "must_match_cover_pixels": True},
+        },
+        "instructions": (
+            "C03 必须实际制作本版封面并提交 900×383 PNG 与逐像素一致的 383×383 中央方裁；"
+            "C05 必须独立打开原图与方裁、按实际 SHA-256 复核同版图。"
+            "本流程不自动生成 C01 抽象封面；未交付视觉或未通过 C05 时不得冻结、交接或发布。"
+        ),
+        "articles": rows,
+    }
+
+
+def validate_weekly_central_square(cover_path, crop_path):
+    """Require a PNG 383×383 exact crop of the delivered cover's safe box."""
+    if not isinstance(crop_path, Path):
+        crop_path = Path(crop_path)
+    if not crop_path.is_file() or crop_path.is_symlink():
+        raise ValueError("公众号周刊中央方裁缺失或不是普通文件")
+    try:
+        from PIL import Image
+        with Image.open(cover_path) as cover, Image.open(crop_path) as square:
+            if cover.format != "PNG" or cover.size != COVER_SIZE:
+                raise ValueError("公众号周刊封面规格无效，无法核对中央方裁")
+            if square.format != "PNG" or square.size != COVER_SQUARE_SIZE:
+                raise ValueError("公众号周刊中央方裁必须是 383×383 PNG")
+            cover.load()
+            square.load()
+            expected = cover.crop(COVER_SAFE_BOX).convert("RGBA").tobytes()
+            if expected != square.convert("RGBA").tobytes():
+                raise ValueError("公众号周刊中央方裁与封面安全区像素不一致")
+    except ValueError:
+        raise
+    except Exception as error:
+        raise ValueError("公众号周刊中央方裁无法解码") from error
+
+
+def _visual_order_paths(value, count, label):
+    if isinstance(value, dict):
+        mapping = {}
+        for key, path in value.items():
+            try:
+                order = int(key)
+            except (TypeError, ValueError) as error:
+                raise ValueError(f"{label}序号无效") from error
+            mapping[order] = Path(path)
+    elif isinstance(value, (list, tuple)):
+        mapping = {index + 1: Path(path) for index, path in enumerate(value)}
+    else:
+        raise ValueError(f"{label}必须是逐篇路径映射或列表")
+    if set(mapping) != set(range(1, count + 1)):
+        raise ValueError(f"{label}必须逐篇齐全，不能缺漏、重复或超出本期文章")
+    return mapping
+
+
+def _validate_visual_inputs(issue_dir, state):
+    if state.get("status") not in ({VISUAL_PASSED_STATE} | {"WAITING_C05_REVIEW"}):
+        raise ValueError("刊期当前状态不在视觉复核流程中")
+    delivery = state.get("visual_delivery")
+    if not isinstance(delivery, dict):
+        raise ValueError("缺少 C03 视觉交付登记")
+    delivery_id = delivery.get("delivery_id")
+    if not isinstance(delivery_id, str) or not re.fullmatch(r"vdel-[0-9a-f]{16}", delivery_id):
+        raise ValueError("视觉交付标识无效")
+    manifest_path = issue_dir / delivery.get("manifest_path", "")
+    if not manifest_path.is_file() or manifest_path.is_symlink():
+        raise ValueError("C03 视觉交付清单缺失")
+    manifest = read(manifest_path)
+    if digest(manifest) != delivery.get("manifest_digest"):
+        raise ValueError("C03 视觉交付清单哈希不一致")
+    articles = manifest.get("articles")
+    drafts = state.get("articles")
+    if not isinstance(articles, list) or not isinstance(drafts, list) or len(articles) != len(drafts):
+        raise ValueError("视觉交付篇数与当前刊期不一致")
+    delivery_dir = manifest_path.parent
+    if delivery_dir != issue_dir / "视觉交付" / delivery_id:
+        raise ValueError("视觉交付目录越界")
+    for order, (row, draft) in enumerate(zip(articles, drafts), 1):
+        if row.get("order") != order or row.get("article_sha256") != digest(draft["article"]):
+            raise ValueError("视觉交付绑定的文章版本或顺序不一致")
+        cover = delivery_dir / row.get("cover_file", "")
+        square = delivery_dir / row.get("crop_file", "")
+        if cover.name != f"cover-{order:02d}.png" or square.name != f"square-{order:02d}.png":
+            raise ValueError("视觉交付文件名与顺序不符")
+        validate_weekly_cover(cover)
+        if sha256(cover.read_bytes()).hexdigest() != row.get("cover_sha256"):
+            raise ValueError("视觉交付封面哈希不一致")
+        validate_weekly_central_square(cover, square)
+        if sha256(square.read_bytes()).hexdigest() != row.get("crop_sha256"):
+            raise ValueError("视觉交付中央方裁哈希不一致")
+    return manifest, delivery_dir
+
+
+def submit_visual_delivery(root, issue_id, covers, crops, *, work_ref=None, now=None, gate=None):
+    """Register a concrete C03 cover + central-square delivery for the issue.
+
+    Every file is opened, decoded, size-checked, pixel-matched and hashed.
+    This does not approve the visual: the issue then waits for an independent
+    C05 review bound to this delivery's manifest and per-image SHA-256.
+    """
+    now = now or utcnow()
+    issue_dir = root / DATA / "issues" / issue_id
+    state_path = issue_dir / "状态.json"
+    if not state_path.is_file() or state_path.is_symlink():
+        raise ValueError("刊期状态不存在")
+    gate = gate or project_gate(root)
+    with gate.work() as running:
+        if not running:
+            raise ValueError("项目暂停或重置，不能登记新的视觉制作成果")
+        with file_lock(issue_dir / "视觉.lock", fcntl.LOCK_EX | fcntl.LOCK_NB) as locked:
+            if not locked:
+                raise ValueError("该刊期视觉流程正在处理，请稍后")
+            state = read(state_path)
+            if state.get("status") not in (VISUAL_WAIT_STATES | {VISUAL_PASSED_STATE}):
+                raise ValueError("刊期当前状态不接受 C03 视觉交付")
+            drafts = state.get("articles", [])
+            if not isinstance(drafts, list) or not drafts or any(item.get("stage") != "draft" for item in drafts):
+                raise ValueError("刊期缺少待配图的已核验文章草稿")
+            count = len(drafts)
+            cover_map = _visual_order_paths(covers, count, "封面")
+            crop_map = _visual_order_paths(crops, count, "中央方裁")
+            rows, copies = [], []
+            for order, draft in enumerate(drafts, 1):
+                cover = cover_map[order]
+                square = crop_map[order]
+                if not cover.is_file() or cover.is_symlink() or not square.is_file() or square.is_symlink():
+                    raise ValueError("C03 交付的封面或中央方裁缺失、不是普通文件")
+                validate_weekly_cover(cover)
+                validate_weekly_central_square(cover, square)
+                rows.append({
+                    "order": order, "article_sha256": digest(draft["article"]),
+                    "title": draft["article"]["title"],
+                    "cover_file": f"cover-{order:02d}.png",
+                    "cover_sha256": sha256(cover.read_bytes()).hexdigest(),
+                    "crop_file": f"square-{order:02d}.png",
+                    "crop_sha256": sha256(square.read_bytes()).hexdigest(),
+                })
+                copies.extend([(cover, f"cover-{order:02d}.png"), (square, f"square-{order:02d}.png")])
+            delivery_id = "vdel-" + digest([{k: row[k] for k in ("order", "article_sha256", "cover_sha256", "crop_sha256")}
+                                           for row in rows])[:16]
+            delivery_root = issue_dir / "视觉交付"
+            target = delivery_root / delivery_id
+            manifest = {
+                "schema_version": 1, "delivery_id": delivery_id, "issue_id": issue_id,
+                "producer_role": "C03", "work_ref": work_ref, "submitted_at": now.isoformat(),
+                "articles": rows, "cover_size": list(COVER_SIZE),
+                "central_square_size": list(COVER_SQUARE_SIZE),
+                "central_crop_box": list(COVER_SAFE_BOX),
+            }
+            if target.exists():
+                if not target.is_dir() or target.is_symlink():
+                    raise ValueError("已存在同名视觉交付但格式无效")
+                prior = read(target / "交付清单.json")
+                core_keys = set(manifest) - {"submitted_at"}
+                if (not isinstance(prior, dict) or set(prior) != set(manifest)
+                        or any(prior.get(key) != manifest[key] for key in core_keys)):
+                    raise ValueError("已存在同名视觉交付但登记不同，拒绝覆盖")
+                manifest = prior
+            else:
+                delivery_root.mkdir(parents=True, exist_ok=True)
+                staging = Path(tempfile.mkdtemp(prefix=f".{delivery_id}.staging-", dir=delivery_root))
+                try:
+                    for source, name in copies:
+                        shutil.copyfile(source, staging / name)
+                    write_json(staging / "交付清单.json", manifest)
+                    staging.rename(target)
+                except Exception:
+                    if staging.exists():
+                        shutil.rmtree(staging)
+                    raise
+            manifest_digest = digest(manifest)
+            delivery_record = {
+                "delivery_id": delivery_id, "manifest_path": f"视觉交付/{delivery_id}/交付清单.json",
+                "manifest_digest": manifest_digest, "work_ref": work_ref,
+                "submitted_at": now.isoformat(),
+                "articles": [{k: row[k] for k in ("order", "article_sha256", "cover_sha256", "crop_sha256")} for row in rows],
+            }
+            if (state.get("status") == "WAITING_C05_REVIEW"
+                    and state.get("visual_delivery", {}).get("delivery_id") == delivery_id
+                    and state.get("visual_delivery", {}).get("manifest_digest") == manifest_digest):
+                return state
+            state.update(status="WAITING_C05_REVIEW", visual_delivery=delivery_record,
+                         visual_review=None, updated_at=now.isoformat(),
+                         reason="C03 已交付本版封面与中央方裁，等待 C05 独立打开实图复核；尚未冻结、交接或发布")
+            write_json(state_path, state)
+            return state
+
+
+def _review_images_pass(review, delivery, count):
+    verdict = review.get("verdict")
+    if verdict not in ("pass", "needs_revision", "reject"):
+        raise ValueError("C05 复核结论无效")
+    images = review.get("images")
+    if not isinstance(images, list):
+        raise ValueError("C05 复核缺少逐图记录")
+    expected = {}
+    for row in delivery["articles"]:
+        expected[(row["order"], "cover")] = row["cover_sha256"]
+        expected[(row["order"], "central_square")] = row["crop_sha256"]
+    seen = set()
+    for item in images:
+        if not isinstance(item, dict):
+            raise ValueError("C05 逐图记录格式无效")
+        key = (item.get("order"), item.get("kind"))
+        if key not in expected or key in seen:
+            raise ValueError("C05 逐图记录缺漏、重复或超出本版交付")
+        if item.get("opened") is not True or item.get("verdict") not in ("pass", "needs_revision", "reject"):
+            raise ValueError("C05 必须实际打开每张原图并逐图给出结论")
+        if item.get("sha256") != expected[key]:
+            raise ValueError("C05 复核绑定的图像 SHA-256 与本版交付不一致")
+        if verdict == "pass" and item.get("verdict") != "pass":
+            raise ValueError("C05 通过结论不得与逐图未通过并存")
+        seen.add(key)
+    if seen != set(expected):
+        raise ValueError("C05 未覆盖本版全部封面与中央方裁")
+    issues = review.get("issues")
+    if verdict == "pass":
+        if issues not in (None, []):
+            raise ValueError("C05 通过结论不得保留未解决阻断")
+    elif not isinstance(issues, list) or not issues:
+        raise ValueError("C05 未通过必须列出具体问题")
+    return verdict
+
+
+def submit_visual_review(root, issue_id, review, *, now=None, gate=None):
+    """Record C05's bound review; pass finalizes the issue for handoff."""
+    now = now or utcnow()
+    issue_dir = root / DATA / "issues" / issue_id
+    state_path = issue_dir / "状态.json"
+    if not state_path.is_file() or state_path.is_symlink():
+        raise ValueError("刊期状态不存在")
+    if not isinstance(review, dict):
+        raise ValueError("C05 复核必须是 JSON 对象")
+    gate = gate or project_gate(root)
+    with gate.work() as running:
+        if not running:
+            raise ValueError("项目暂停或重置，不能登记新的视觉复核")
+        with file_lock(issue_dir / "视觉.lock", fcntl.LOCK_EX | fcntl.LOCK_NB) as locked:
+            if not locked:
+                raise ValueError("该刊期视觉流程正在处理，请稍后")
+            state = read(state_path)
+            review_sha = digest(review)
+            if (state.get("status") in ({"READY", "PREVIEW_READY", "MANUAL_HANDOFF_READY"} | FINAL)
+                    and isinstance(state.get("visual_review"), dict)
+                    and state["visual_review"].get("review_sha256") == review_sha):
+                return state
+            if state.get("status") != "WAITING_C05_REVIEW":
+                raise ValueError("刊期当前不在等待 C05 复核状态")
+            delivery = state.get("visual_delivery")
+            if not isinstance(delivery, dict):
+                raise ValueError("缺少 C03 视觉交付登记")
+            manifest, delivery_dir = _validate_visual_inputs(issue_dir, {**state, "status": "WAITING_C05_REVIEW"})
+            if (review.get("schema_version") != 1
+                    or review.get("reviewer_role") != "C05"
+                    or review.get("reviewer") != "跨行业内容质检 Bot"
+                    or review.get("issue_id") != issue_id
+                    or review.get("delivery_id") != delivery.get("delivery_id")
+                    or review.get("delivery_manifest_digest") != delivery.get("manifest_digest")):
+                raise ValueError("C05 复核未绑定本项目本刊期本版交付或复核身份无效")
+            verdict = _review_images_pass(review, manifest, len(state["articles"]))
+            review_id = "vreview-" + review_sha[:16]
+            review_path = issue_dir / "视觉复核" / f"{review_id}.json"
+            if not review_path.exists():
+                write_json(review_path, review)
+            elif read(review_path) != review:
+                raise ValueError("视觉复核记录已存在但不一致")
+            record = {
+                "review_id": review_id, "review_sha256": review_sha,
+                "path": f"视觉复核/{review_id}.json", "verdict": verdict,
+                "reviewed_at": review.get("reviewed_at"), "reviewer": review.get("reviewer"),
+                "delivery_id": delivery.get("delivery_id"), "issues": review.get("issues", []),
+            }
+            state["visual_review"] = record
+            state["updated_at"] = now.isoformat()
+            if verdict != "pass":
+                state.update(status="WAITING_C03_VISUAL", reason="C05 独立复核未通过，须由 C03 另交新版本后再复核；旧交付与旧复核仅留历史")
+                write_json(state_path, state)
+                return state
+            state.update(status=VISUAL_PASSED_STATE, reason="C05 独立复核通过，正在生成绑定本版视觉的最终文章与刊期冻结")
+            write_json(state_path, state)
+            snapshot = read(issue_dir / "素材快照.json")
+            return complete_visual_issue(root, issue_dir, state, snapshot, None, gate=gate, now=now, locked=True)
+
+
+def complete_visual_issue(root, issue_dir, state, snapshot, config, *, gate=None, now=None, locked=False):
+    """Render final article folders only from C03 files with a passed C05 review."""
+    now = now or utcnow()
+    if state.get("status") not in ({VISUAL_PASSED_STATE} | {"READY", "PREVIEW_READY"}):
+        raise ValueError("刊期未通过 C05 视觉复核，不能生成最终文章")
+    if state.get("status") in ("READY", "PREVIEW_READY"):
+        return state
+    if gate is not None:
+        if gate.state()["mode"] != "running" or gate.state()["lastResetAt"] != state.get("reset"):
+            raise RuntimeError("项目暂停或重置，停止周刊视觉定稿")
+    if not locked:
+        with file_lock(issue_dir / "视觉.lock", fcntl.LOCK_EX | fcntl.LOCK_NB) as acquired:
+            if not acquired:
+                raise ValueError("该刊期视觉流程正在处理，请稍后")
+            return complete_visual_issue(root, issue_dir, state, snapshot, config, gate=gate, now=now, locked=True)
+    review = state.get("visual_review") or {}
+    if review.get("verdict") != "pass":
+        raise ValueError("C05 尚未通过本版视觉")
+    review_path = issue_dir / review.get("path", "")
+    if not review_path.is_file() or review_path.is_symlink() or digest(read(review_path)) != review.get("review_sha256"):
+        raise ValueError("C05 复核记录缺失或哈希不一致")
+    manifest, delivery_dir = _validate_visual_inputs(issue_dir, {**state, "status": "WAITING_C05_REVIEW"})
+    if not manifest.get("delivery_id") == (state.get("visual_delivery") or {}).get("delivery_id"):
+        raise ValueError("视觉交付与刊期绑定不一致")
+    if not _review_images_pass(read(review_path), manifest, len(state["articles"]) ) == "pass":
+        raise ValueError("C05 复核未通过")
+    quality_report = read(issue_dir / "整期质检.json")
+    if quality_report.get("pass") is not True:
+        raise ValueError("整期文字质检未通过，不能进入定稿")
+    drafts = state["articles"]
+    if not isinstance(drafts, list) or not drafts or any(item.get("stage") != "draft" for item in drafts):
+        raise ValueError("刊期缺少可定稿的文章草稿")
+    manifests = []
+    for index, draft in enumerate(drafts):
+        if not _valid_draft(issue_dir, draft):
+            raise ValueError("文章草稿完整性校验失败")
+        row = manifest["articles"][index]
+        provenance = {
+            "cover_policy_version": COVER_POLICY_VERSION,
+            "visual_delivery_id": manifest["delivery_id"],
+            "visual_manifest_digest": state["visual_delivery"]["manifest_digest"],
+            "visual_review_id": review["review_id"],
+            "visual_review_sha256": review["review_sha256"],
+            "cover_sha256": row["cover_sha256"],
+            "central_square_sha256": row["crop_sha256"],
+            "work_ref": state["visual_delivery"].get("work_ref"),
+        }
+        manifests.append(render(issue_dir, snapshot, draft["article"], draft["quality"], index,
+                                cover_path=delivery_dir / row["cover_file"], provenance=provenance))
+    if not all(verify_manifest(issue_dir, item) for item in manifests):
+        raise ValueError("最终文章完整性校验失败")
+    frozen = {
+        "rules_version": RULES_VERSION, "issue_id": state["issue_id"], "articles": manifests,
+        "snapshot_hash": digest(snapshot), "quality": quality_report, "frozen_at": now.isoformat(),
+        "editorial_policy_version": EDITORIAL_POLICY_VERSION,
+        "cover_policy_version": COVER_POLICY_VERSION,
+    }
     write_json(issue_dir / "刊期清单.json", frozen)
-    save("PREVIEW_READY" if snapshot["preview"] else "READY", issue_quality=quality_report,
-         package_hash=digest(frozen), articles=articles, reason=None)
+    state.update(status="PREVIEW_READY" if snapshot.get("preview") else "READY",
+                 issue_quality=quality_report, package_hash=digest(frozen), articles=manifests,
+                 reason=None, updated_at=now.isoformat())
+    write_json(issue_dir / "状态.json", state)
+    return state
 
 
 def revalidate(root, snapshot, articles):
@@ -1585,7 +1621,7 @@ def validate_frozen_issue(issue_dir, state, snapshot, config):
         validate_article(manifest["article"], config)
         folder = issue_dir / manifest["path"]
         validate_body_html((folder / "正文.html").read_text(encoding="utf-8"))
-        (validate_weekly_cover if policy == "current" else validate_cover)(folder / "封面.png")
+        (validate_weekly_cover if policy in ("current", "legacy-c01") else validate_cover)(folder / "封面.png")
     if len(policies) > 1:
         raise ValueError("整期文章混用不同公众号策略版本")
     return issue
@@ -1662,6 +1698,8 @@ def _write_handoff(staging, issue_dir, state, snapshot, config, issue):
             raise ValueError("交接来源文章完整性校验失败")
         policy, _ = _manifest_policy(manifest)
         policies.add(policy)
+        if policy == "legacy-c01":
+            raise ValueError("旧 C01 扁平抽象封面已冻结，不得生成新交接包或复用")
         article = manifest["article"]
         title, summary, author = validate_article(article, config)
         position, folder_name = position_info(order, total)
@@ -1673,7 +1711,7 @@ def _write_handoff(staging, issue_dir, state, snapshot, config, issue):
         metadata = title_summary(issue["issue_id"], article, order, total)
         write_json(folder / "标题摘要.json", metadata)
         validate_body_html((folder / "正文.html").read_text(encoding="utf-8"))
-        (validate_weekly_cover if policy == "current" else validate_cover)(folder / "封面.png")
+        (validate_weekly_cover if policy in ("current", "legacy-c01") else validate_cover)(folder / "封面.png")
         article_rows.append({
             "order": order, "position": position, "folder": folder_name, "role": article["role"],
             "title": title, "author": author, "summary": summary, "word_count": article["word_count"],
@@ -1743,14 +1781,15 @@ def validate_handoff(folder, expected_issue_hash=None, expected_hash=None, issue
     if has_editorial or has_cover:
         if (not has_editorial or not has_cover
                 or manifest.get("editorial_policy_version") != EDITORIAL_POLICY_VERSION
-                or manifest.get("cover_policy_version") != COVER_POLICY_VERSION):
+                or manifest.get("cover_policy_version") not in (COVER_POLICY_VERSION, LEGACY_COVER_POLICY_VERSION)):
             raise ValueError("人工交接清单策略版本无效或不完整")
-        current_policy = True
+        handoff_policy = "current" if manifest.get("cover_policy_version") == COVER_POLICY_VERSION else "legacy-c01"
     else:
-        current_policy = False
+        handoff_policy = "legacy"
+    current_policy = handoff_policy == "current"
     allowed_keys = {"schema_version", "rules_version", "publish_mode", "status", "issue_id", "issue_hash",
                     "snapshot_hash", "week_start", "week_end", "created_at", "articles", "files", "handoff_hash"}
-    if current_policy:
+    if handoff_policy in ("current", "legacy-c01"):
         allowed_keys.update({"editorial_policy_version", "cover_policy_version"})
     if set(manifest) != allowed_keys:
         raise ValueError("人工交接清单包含未知字段")
@@ -1812,7 +1851,7 @@ def validate_handoff(folder, expected_issue_hash=None, expected_hash=None, issue
             if metadata.get(key) != item.get(key):
                 raise ValueError("人工交接标题摘要与清单不一致")
         validate_body_html((folder / folder_name / "正文.html").read_text(encoding="utf-8"))
-        (validate_weekly_cover if current_policy else validate_cover)(folder / folder_name / "封面.png")
+        (validate_weekly_cover if handoff_policy in ("current", "legacy-c01") else validate_cover)(folder / folder_name / "封面.png")
         if sha256((folder / folder_name / "正文.html").read_bytes()).hexdigest() != item.get("body_sha256"):
             raise ValueError("人工交接正文哈希不一致")
         if sha256((folder / folder_name / "封面.png").read_bytes()).hexdigest() != item.get("cover_sha256"):
@@ -1908,7 +1947,6 @@ def record_feedback(root, issue_id, payload, now=None):
     state_path = issue_dir / "状态.json"
     if not state_path.is_file() or state_path.is_symlink():
         raise ValueError("刊期状态不存在")
-    folder = root / DATA / "handoffs" / issue_id
     with file_lock(issue_dir / "反馈.lock", fcntl.LOCK_EX) as locked:
         if not locked:
             raise ValueError("该刊期正在处理人工反馈，请稍后重试")
@@ -1919,10 +1957,20 @@ def record_feedback(root, issue_id, payload, now=None):
             raise ValueError("刊期状态无效")
         if payload.get("issue_hash") != state.get("package_hash"):
             raise ValueError("人工反馈的刊期哈希不匹配")
-        if handoff_hash != state.get("handoff_hash"):
-            raise ValueError("人工反馈的交接包哈希不匹配")
-        manifest = validate_handoff(folder, expected_issue_hash=state.get("package_hash"),
-                                    expected_hash=handoff_hash, issue_id=issue_id)
+        from . import wechat_weekly_versions as weekly_versions
+        active_version = weekly_versions.resolve_active_version(root, issue_id)
+        if active_version is not None:
+            folder, manifest, active_entry = active_version
+            if handoff_hash != active_entry.get("handoff_hash"):
+                raise ValueError("人工反馈的交接包哈希不匹配当前生效版本")
+            if manifest.get("issue_hash") != state.get("package_hash"):
+                raise ValueError("当前生效版本与刊期哈希不一致")
+        else:
+            folder = root / DATA / "handoffs" / issue_id
+            if handoff_hash != state.get("handoff_hash"):
+                raise ValueError("人工反馈的交接包哈希不匹配")
+            manifest = validate_handoff(folder, expected_issue_hash=state.get("package_hash"),
+                                        expected_hash=handoff_hash, issue_id=issue_id)
         if state.get("status") not in ({"MANUAL_HANDOFF_READY"} | FEEDBACK_STATUSES):
             raise ValueError("该刊期当前状态不接受人工反馈")
 
@@ -2040,6 +2088,8 @@ def issue_tick(root, config, timing, now, preview=False):
                 state.update(status="SKIPPED", reason="项目重置导致本期不是完整自然周", updated_at=now.isoformat())
                 write_json(state_file, state)
                 return state
+            if state["status"] in VISUAL_WAIT_STATES:
+                return state
             if state["status"] not in ("READY", "BLOCKED"):
                 try:
                     build_issue(root, issue_dir, state, snapshot, config, gate)
@@ -2111,26 +2161,52 @@ def dashboard(root, config=None):
                         (mode, path.parent.name, manifest["path"], "预览.html"))
                 articles.append(article)
             handoff_href = None
+            handoff_ready = False
+            handoff_versions, handoff_legacy, handoff_active_version = [], None, None
+            display_status, display_reason = state.get("status"), state.get("reason")
             if mode == "issues":
-                folder = base / "handoffs" / path.parent.name
                 try:
-                    validate_handoff(folder, expected_issue_hash=state.get("package_hash"),
-                                     expected_hash=state.get("handoff_hash"), issue_id=path.parent.name)
-                    handoff_href = "/wechat-weekly/handoff/" + quote(path.parent.name) + "/" + quote("发布交接单.html")
+                    from . import wechat_weekly_versions as weekly_versions
+                    projection = weekly_versions.dashboard_versions(root, path.parent.name, state)
                 except (OSError, ValueError, KeyError, TypeError):
-                    pass
+                    projection = None
+                if projection is not None:
+                    handoff_versions = projection["versions"]
+                    handoff_legacy = projection["legacy"]
+                    active = projection.get("active")
+                    if active is not None:
+                        handoff_href, handoff_ready = active["handoff_href"], True
+                        handoff_active_version = active["version_id"]
+                    elif state.get("status") == "MANUAL_HANDOFF_READY":
+                        display_status = "VERSION_APPROVAL_PENDING"
+                        display_reason = "旧 C01 自动封面交接包已冻结为只读历史；版本化新交接等待用户明确认可后激活。当前不进入人工发布。"
+                        if not handoff_versions or not any(item.get("valid") for item in handoff_versions):
+                            display_status = "BLOCKED"
+                            display_reason = "版本索引存在但没有校验通过的候选交接包，旧 C01 交接包不得用于发布。"
+                else:
+                    folder = base / "handoffs" / path.parent.name
+                    try:
+                        validate_handoff(folder, expected_issue_hash=state.get("package_hash"),
+                                         expected_hash=state.get("handoff_hash"), issue_id=path.parent.name)
+                        handoff_href = "/wechat-weekly/handoff/" + quote(path.parent.name) + "/" + quote("发布交接单.html")
+                        handoff_ready = True
+                    except (OSError, ValueError, KeyError, TypeError):
+                        pass
             candidate_path = path.parent / "候选文章.json"
             candidates = read(candidate_path).get("candidates", []) if candidate_path.exists() else []
             insight_path = path.parent / "洞察报告.json"
             themes = read(insight_path).get("themes", []) if insight_path.exists() else []
             states.append({key: state.get(key) for key in ("issue_id", "week_start", "week_end",
-                           "handoff_at", "deadline", "status", "reason", "candidate_count", "preview",
-                           "updated_at")} |
+                           "handoff_at", "deadline", "candidate_count", "preview", "updated_at")} |
+                          {"status": display_status, "reason": display_reason,
+                           "record_status": state.get("status"),
+                           "handoff_versions": handoff_versions, "handoff_legacy": handoff_legacy,
+                           "handoff_active_version": handoff_active_version} |
                           {"raw_count": snapshot.get("raw_count"), "eligible": len(snapshot.get("records", [])),
                            "themes": [{"title": item["title"], "insight": item["insight"], "evidence_count": len(item["refs"])} for item in themes],
                            "candidates": [{k: item[k] for k in ("title", "role", "score", "thesis")} for item in candidates],
                            "articles": articles, "handoff_href": handoff_href,
-                           "handoff_ready": handoff_href is not None})
+                           "handoff_ready": handoff_ready})
 
     author = config.get("author")
     return {"enabled": config["enabled"], "publish_mode": config.get("publish_mode", "manual_handoff"),
@@ -2145,10 +2221,17 @@ def dashboard(root, config=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("tick", "preview", "status", "feedback"))
+    parser.add_argument("action", choices=("tick", "preview", "status", "feedback",
+                                           "visual-deliver", "visual-review"))
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--issue-id")
     parser.add_argument("--feedback-file", type=Path)
+    parser.add_argument("--cover", action="append", default=[], metavar="ORDER=PATH",
+                        help="visual-deliver：C03 实际交付的 900×383 封面，可重复")
+    parser.add_argument("--crop", action="append", default=[], metavar="ORDER=PATH",
+                        help="visual-deliver：与封面中央安全区逐像素一致的 383×383 方裁，可重复")
+    parser.add_argument("--work", help="关联的真实 Harness 工单号（仅记录实际给出的引用）")
+    parser.add_argument("--review-file", type=Path, help="visual-review：C05 独立复核 JSON")
     args = parser.parse_args()
     root = args.root.resolve()
     config = read(root / CONFIG)
@@ -2159,6 +2242,28 @@ def main():
         if not args.issue_id or not args.feedback_file:
             parser.error("feedback 需要 --issue-id 和 --feedback-file")
         result = record_feedback(root, args.issue_id, read(args.feedback_file), now)
+    elif args.action in ("visual-deliver", "visual-review"):
+        if not args.issue_id:
+            parser.error(f"{args.action} 需要 --issue-id")
+        if not config["enabled"]:
+            result = {"status": "DISABLED"}
+        elif args.action == "visual-deliver":
+            covers, crops = {}, {}
+            for label, values, target in (("--cover", args.cover, covers), ("--crop", args.crop, crops)):
+                for value in values:
+                    if "=" not in value:
+                        parser.error(f"{label} 格式必须为 ORDER=PATH")
+                    order, path = value.split("=", 1)
+                    if not order.isdigit() or not path:
+                        parser.error(f"{label} 格式必须为 ORDER=PATH")
+                    if int(order) in target:
+                        parser.error(f"{label} 同一篇序号重复")
+                    target[int(order)] = Path(path)
+            result = submit_visual_delivery(root, args.issue_id, covers, crops, work_ref=args.work, now=now)
+        else:
+            if not args.review_file:
+                parser.error("visual-review 需要 --review-file")
+            result = submit_visual_review(root, args.issue_id, read(args.review_file), now=now)
     elif not config["enabled"]:
         result = {"status": "DISABLED"}
     elif args.action == "preview":

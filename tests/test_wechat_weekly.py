@@ -10,10 +10,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from PIL import Image, ImageChops
+from PIL import Image
 
 from opsloop import publication
 from opsloop import wechat_weekly as weekly
+from opsloop import wechat_weekly_versions as weekly_versions
 
 
 ISSUE_ID = "ai-b2b-pilot-wechat-2026-12-14"
@@ -31,6 +32,15 @@ def valid_body(extra=""):
 def write_png(path, color=(20, 100, 140), size=(64, 64)):
     path.parent.mkdir(parents=True, exist_ok=True)
     Image.new("RGB", size, color).save(path, format="PNG")
+
+
+def write_visual_pair(root, order, color=None):
+    cover = root / f"c03-cover-{order}.png"
+    square = root / f"c03-square-{order}.png"
+    write_png(cover, color or (37 + 15 * order, 99, 235), size=(900, 383))
+    with Image.open(cover) as image:
+        image.crop((258, 0, 641, 383)).save(square, format="PNG")
+    return cover, square
 
 
 class WeeklyRuleTests(unittest.TestCase):
@@ -546,89 +556,6 @@ class WeeklyRuleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "必须是 PNG"):
                 weekly.validate_weekly_cover(jpeg)
 
-    def test_cover_spec_keeps_maximum_text_inside_square_safe_crop(self):
-        article = self.expression_article(
-            title="题" * weekly.TITLE_LIMIT,
-            cover_line="封" * 22,
-            summary="判" * weekly.SUMMARY_LIMIT,
-            thesis="判" * weekly.SUMMARY_LIMIT,
-            author="作" * weekly.AUTHOR_LIMIT,
-            keywords=["关" * 12, "键" * 12],
-        )
-        spec = weekly.cover_spec(article, 0)
-        self.assertEqual(spec["size"], weekly.COVER_SIZE)
-        self.assertEqual(spec["safe_inner"], weekly.COVER_SAFE_INNER)
-        from PIL import ImageDraw, ImageFont
-        draw = ImageDraw.Draw(Image.new("RGB", weekly.COVER_SIZE))
-        left, top, right, bottom = weekly.COVER_SAFE_INNER
-        critical_roles = {"issue_label", "issue_number", "cover_line", "title", "judgment",
-                          "keywords", "author", "footer"}
-        self.assertEqual({item["role"] for item in spec["texts"] if item["critical"]}, critical_roles)
-        for item in spec["texts"]:
-            self.assertIn("critical", item)
-            font = ImageFont.truetype(item["font"], item["size"])
-            for index, line in enumerate(item["lines"]):
-                box = draw.textbbox((item["x"], item["y"] + index * item["line_height"]), line,
-                                    font=font, anchor="lt")
-                if item["critical"]:
-                    self.assertGreaterEqual(box[0], left, (item["role"], line, box))
-                    self.assertGreaterEqual(box[1], top, (item["role"], line, box))
-                    self.assertLessEqual(box[2], right, (item["role"], line, box))
-                    self.assertLessEqual(box[3], bottom, (item["role"], line, box))
-                else:
-                    self.assertTrue(box[2] <= 258 or box[0] >= 641,
-                                    (item["role"], line, box))
-        cover_sizes = {item["role"]: item["size"] for item in spec["texts"]}
-        self.assertGreater(cover_sizes["cover_line"], cover_sizes["title"])
-        self.assertGreater(cover_sizes["title"], cover_sizes["judgment"])
-        self.assertIn(spec["motif"], weekly._COVER_MOTIFS)
-        self.assertIn("badge", spec["layout"])
-        self.assertIn("hero_bar", spec["layout"])
-        self.assertIn("keyword_chip", spec["layout"])
-        self.assertIn("footer_rule_y", spec["layout"])
-
-    def test_weekly_cover_is_deterministic_and_content_driven(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            article = self.expression_article()
-            first, second, other_path = root / "first.png", root / "second.png", root / "other.png"
-            weekly.cover(first, article, 0)
-            weekly.cover(second, article, 0)
-            self.assertEqual(first.read_bytes(), second.read_bytes())
-            weekly.validate_weekly_cover(first)
-            with Image.open(first) as image:
-                self.assertEqual(image.format, "PNG")
-                self.assertEqual(image.size, weekly.COVER_SIZE)
-
-            other = self.expression_article(
-                title="餐饮门店如何控制高峰时段的出餐节奏",
-                cover_line="高峰时段出餐管理",
-                structure="操作拆解",
-                structure_basis="面向连锁餐饮店长，用操作拆解结构说明高峰时段从排班到备料的具体动作",
-            )
-            weekly.cover(other_path, other, 1)
-            self.assertNotEqual(weekly.sha256(first.read_bytes()), weekly.sha256(other_path.read_bytes()))
-            with Image.open(first) as left_image, Image.open(other_path) as right_image:
-                difference = ImageChops.difference(left_image.convert("RGB"), right_image.convert("RGB")).convert("L")
-                changed = sum(difference.histogram()[1:])
-                self.assertGreater(changed, 0.2 * left_image.width * left_image.height)
-
-        layered = self.expression_article(
-            title="智能体接入业务系统需要分层治理",
-            cover_line="智能体的分层治理",
-            summary="权限、审批与异常监测解决不同问题，需要分别建立机制。",
-            structure="分层治理框架",
-        )
-        procedural = self.expression_article(
-            title="门店高峰出餐需要按步骤拆解操作流程",
-            cover_line="高峰出餐流程",
-            summary="把排班、备料、出餐和复核拆成可执行步骤。",
-            structure="操作流程拆解",
-            structure_basis="面向连锁门店店长，用操作步骤讲清高峰出餐流程的具体执行顺序",
-        )
-        self.assertEqual(weekly.cover_spec(layered, 0)["motif"], "layers")
-        self.assertEqual(weekly.cover_spec(procedural, 0)["motif"], "flow")
-
     def test_render_records_current_policy_and_exact_weekly_cover(self):
         with tempfile.TemporaryDirectory() as tmp:
             issue_dir = Path(tmp) / ISSUE_ID
@@ -646,11 +573,20 @@ class WeeklyRuleTests(unittest.TestCase):
                     {"heading": "", "text": "乙", "refs": ["fact@2"]},
                 ],
             )
-            manifest = weekly.render(issue_dir, self.snapshot(), article, {"pass": True}, 0)
+            with self.assertRaisesRegex(ValueError, "必须由 C03 实际制作"):
+                weekly.render(issue_dir, self.snapshot(), article, {"pass": True}, 0)
+            cover = Path(tmp) / "c03-cover.png"
+            write_png(cover, (37, 99, 235), size=weekly.COVER_SIZE)
+            provenance = {"visual_delivery_id": "vdel-0123456789abcdef", "visual_review_id": "vreview-test"}
+            manifest = weekly.render(issue_dir, self.snapshot(), article, {"pass": True}, 0,
+                                     cover_path=cover, provenance=provenance)
             self.assertEqual(manifest["editorial_policy_version"], weekly.EDITORIAL_POLICY_VERSION)
             self.assertEqual(manifest["cover_policy_version"], weekly.COVER_POLICY_VERSION)
+            self.assertEqual(manifest["cover_policy_version"], "C03-C05")
+            self.assertEqual(manifest["visual_provenance"], provenance)
             folder = issue_dir / manifest["path"]
             weekly.validate_weekly_cover(folder / "封面.png")
+            self.assertEqual((folder / "封面.png").read_bytes(), cover.read_bytes())
             weekly.validate_body_html((folder / "正文.html").read_text(encoding="utf-8"))
             for name in ("正文.html", "正文.md", "预览.html"):
                 reader_output = (folder / name).read_text(encoding="utf-8")
@@ -662,6 +598,232 @@ class WeeklyRuleTests(unittest.TestCase):
             self.assertNotIn("<a", html_output)
             self.assertNotIn("href=", html_output)
             self.assertIn("资料归因", html_output)
+
+
+class WeeklyVisualGateTests(unittest.TestCase):
+    """C03 actual artwork + C05 independent review; no C01 auto abstract cover."""
+
+    def setUp(self):
+        self.config = weekly.read(weekly.ROOT / weekly.CONFIG)
+
+    def draft_article(self, order):
+        words = 800 if order == 1 else 400
+        return {
+            "title": ("主文标题" if order == 1 else f"副文{order}标题"),
+            "summary": "本期核心判断与说明",
+            "author": self.config["author"],
+            "role": "main" if order == 1 else "secondary",
+            "structure": "机制解释" if order == 1 else "操作拆解",
+            "structure_basis": "面向企业负责人说明可执行机制",
+            "paragraphs": [
+                {"heading": "观察", "text": "甲" * (words - 1)},
+                {"heading": "", "text": "乙"},
+            ],
+            "word_count": words, "revision": 1, "candidate_id": f"candidate-{order}",
+            "score": 90 if order == 1 else 80, "cover_line": "周度观察",
+            "thesis": "本期判断", "refs": ["fact@1"],
+        }
+
+    def waiting_issue(self, root, count=2):
+        issue_dir = root / weekly.DATA / "issues" / ISSUE_ID
+        issue_dir.mkdir(parents=True, exist_ok=True)
+        drafts = []
+        for order in range(1, count + 1):
+            article = self.draft_article(order)
+            relative = f"drafts/{weekly.digest(article['candidate_id'])[:16]}/v1.json"
+            path = issue_dir / relative
+            weekly.write_json(path, {"article": article, "quality": {"pass": True}})
+            drafts.append({
+                "stage": "draft", "order": order, "article": article, "quality": {"pass": True},
+                "candidate_id": article["candidate_id"], "draft_path": relative,
+                "draft_sha256": weekly.sha256(path.read_bytes()).hexdigest(),
+                "article_sha256": weekly.digest(article),
+            })
+        fact = {
+            "claim_ref": "fact@1", "claim": "可核验事实", "status": "verified",
+            "publisher": "发布机构", "source_url": SOURCE_URL,
+            "source_published_at": "2026-12-20T09:00:00+08:00",
+            "source_locator": "事实定位", "rights_conditions": "公开事实引用",
+        }
+        snapshot = {
+            "issue_id": ISSUE_ID, "week_start": "2026-12-14T00:00:00+08:00",
+            "week_end": "2026-12-21T00:00:00+08:00", "cutoff": "2026-12-21T09:00:00+08:00",
+            "partial": False, "reset": None, "raw_count": count, "unique_origins": 1,
+            "sources_without_success": [],
+            "records": [{
+                "angle": {"title": "测试角度", "cluster_ref": "cluster@1", "angle": "测试角度",
+                          "audience": "企业负责人", "business_question": "如何落地",
+                          "required_claim_refs": ["fact@1"]},
+                "evidence": [fact],
+            } for _ in range(count)],
+        }
+        state = {
+            "issue_id": ISSUE_ID, "week_start": snapshot["week_start"], "week_end": snapshot["week_end"],
+            "cutoff": snapshot["cutoff"], "handoff_at": "2026-12-21T18:00:00+08:00",
+            "deadline": "2026-12-22T18:00:00+08:00", "reset": None,
+            "status": "WAITING_C03_VISUAL", "articles": drafts,
+            "issue_quality": {"pass": True}, "created_at": "2026-12-21T09:00:00+08:00",
+        }
+        weekly.write_json(issue_dir / "素材快照.json", snapshot)
+        weekly.write_json(issue_dir / "状态.json", state)
+        weekly.write_json(issue_dir / "整期质检.json", {"pass": True})
+        weekly.write_json(issue_dir / "视觉制作任务.json",
+                          weekly.visual_brief(issue_dir, state, snapshot, drafts, self.config))
+        return issue_dir, snapshot, state
+
+    def covers(self, root, count=2, offset=0):
+        pairs = [write_visual_pair(root, order, (37 + 15 * order + offset, 99, 235))
+                 for order in range(1, count + 1)]
+        return ({order: pair[0] for order, pair in enumerate(pairs, 1)},
+                {order: pair[1] for order, pair in enumerate(pairs, 1)})
+
+    def review(self, state, verdict="pass"):
+        delivery = state["visual_delivery"]
+        images = []
+        for row in delivery["articles"]:
+            for kind, key in (("cover", "cover_sha256"), ("central_square", "crop_sha256")):
+                images.append({"order": row["order"], "kind": kind, "sha256": row[key],
+                               "opened": True, "verdict": verdict if verdict != "pass" else "pass"})
+        return {
+            "schema_version": 1, "reviewer_role": "C05", "reviewer": "跨行业内容质检 Bot",
+            "issue_id": ISSUE_ID, "delivery_id": delivery["delivery_id"],
+            "delivery_manifest_digest": delivery["manifest_digest"],
+            "verdict": verdict, "reviewed_at": "2026-12-21T10:00:00+08:00",
+            "images": images,
+            "issues": [] if verdict == "pass" else ["实际打开后仍需 C03 调整构图"],
+        }
+
+    def test_waiting_issue_never_auto_renders_covers_or_hands_off(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            issue_dir, snapshot, state = self.waiting_issue(root)
+            now = datetime(2026, 12, 21, 2, 10, tzinfo=timezone.utc)
+            timing = weekly.schedule(now, self.config)
+            with patch.object(weekly, "render", side_effect=AssertionError("不得自动生成封面")), \
+                    patch.object(weekly, "build_issue", side_effect=AssertionError("不得重跑写作")), \
+                    patch.object(weekly, "prepare_handoff", side_effect=AssertionError("不得未复核交接")):
+                result = weekly.issue_tick(root, self.config, timing, now)
+            self.assertEqual(result["status"], "WAITING_C03_VISUAL")
+            self.assertEqual(weekly.read(issue_dir / "状态.json")["status"], "WAITING_C03_VISUAL")
+            self.assertFalse(list(issue_dir.glob("article-*")))
+            self.assertFalse((issue_dir / "刊期清单.json").exists())
+            self.assertFalse((root / weekly.DATA / "handoffs" / ISSUE_ID).exists())
+
+    def test_c03_delivery_is_validated_and_c05_pass_finalizes_with_bound_hashes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            issue_dir, snapshot, state = self.waiting_issue(root)
+            covers, crops = self.covers(root)
+            with self.assertRaisesRegex(ValueError, "方裁|像素|规格|缺失"):
+                weekly.submit_visual_delivery(root, ISSUE_ID, covers, {1: crops[1], 2: covers[2]},
+                                              now=datetime(2026, 12, 21, 2, 10, tzinfo=timezone.utc))
+            # Missing article, tampered crop pixels and old-state are all rejected.
+            bad_crop = root / "bad-square.png"
+            Image.new("RGB", (383, 383), (0, 0, 0)).save(bad_crop, format="PNG")
+            with self.assertRaisesRegex(ValueError, "像素不一致"):
+                weekly.submit_visual_delivery(root, ISSUE_ID, covers, {1: crops[1], 2: bad_crop})
+            with self.assertRaises(ValueError):
+                weekly.submit_visual_delivery(root, ISSUE_ID, {1: covers[1]}, {1: crops[1]})
+            submitted = weekly.submit_visual_delivery(root, ISSUE_ID, covers, crops, work_ref="W999999",
+                                                     now=datetime(2026, 12, 21, 2, 11, tzinfo=timezone.utc))
+            self.assertEqual(submitted["status"], "WAITING_C05_REVIEW")
+            self.assertFalse((issue_dir / "刊期清单.json").exists())
+            delivery = submitted["visual_delivery"]
+            delivery_dir = issue_dir / "视觉交付" / delivery["delivery_id"]
+            self.assertEqual(len(list(delivery_dir.iterdir())), 5)
+            original_hashes = {name: weekly.sha256((delivery_dir / name).read_bytes()).hexdigest()
+                               for name in ("cover-01.png", "cover-02.png", "square-01.png", "square-02.png")}
+
+            review = self.review(submitted)
+            forged = copy.deepcopy(review)
+            forged["reviewer_role"] = "C02"
+            with self.assertRaisesRegex(ValueError, "C05"):
+                weekly.submit_visual_review(root, ISSUE_ID, forged)
+            wrong_sha = copy.deepcopy(review)
+            wrong_sha["images"][0]["sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                weekly.submit_visual_review(root, ISSUE_ID, wrong_sha)
+            unopened = copy.deepcopy(review)
+            unopened["images"][0]["opened"] = False
+            with self.assertRaisesRegex(ValueError, "实际打开"):
+                weekly.submit_visual_review(root, ISSUE_ID, unopened)
+            with self.assertRaisesRegex(ValueError, "未覆盖"):
+                incomplete = copy.deepcopy(review)
+                incomplete["images"] = incomplete["images"][:-1]
+                weekly.submit_visual_review(root, ISSUE_ID, incomplete)
+            self.assertEqual(weekly.read(issue_dir / "状态.json")["status"], "WAITING_C05_REVIEW")
+
+            final = weekly.submit_visual_review(root, ISSUE_ID, review,
+                                                now=datetime(2026, 12, 21, 2, 12, tzinfo=timezone.utc))
+            self.assertEqual(final["status"], "READY")
+            frozen = weekly.read(issue_dir / "刊期清单.json")
+            self.assertEqual(frozen["cover_policy_version"], "C03-C05")
+            self.assertEqual(final["package_hash"], weekly.digest(frozen))
+            self.assertEqual(len(frozen["articles"]), 2)
+            for index, manifest in enumerate(frozen["articles"], 1):
+                self.assertEqual(manifest["cover_policy_version"], "C03-C05")
+                proof = manifest["visual_provenance"]
+                self.assertEqual(proof["visual_delivery_id"], delivery["delivery_id"])
+                self.assertEqual(proof["visual_review_id"], final["visual_review"]["review_id"])
+                self.assertEqual(proof["cover_sha256"], delivery["articles"][index - 1]["cover_sha256"])
+                self.assertTrue(weekly.verify_manifest(issue_dir, manifest))
+                self.assertEqual((issue_dir / manifest["path"] / "封面.png").read_bytes(),
+                                 (delivery_dir / f"cover-{index:02d}.png").read_bytes())
+                self.assertEqual(original_hashes[f"cover-{index:02d}.png"],
+                                 weekly.sha256((issue_dir / manifest["path"] / "封面.png").read_bytes()).hexdigest())
+            self.assertTrue(weekly.validate_frozen_issue(issue_dir, final, snapshot, self.config))
+            # Duplicate delivery of the identical C05 review is idempotent, not a second render.
+            again = weekly.submit_visual_review(root, ISSUE_ID, review)
+            self.assertEqual(again["package_hash"], final["package_hash"])
+            self.assertEqual(weekly.read(issue_dir / "状态.json")["status"], "READY")
+
+    def test_c05_needs_revision_returns_to_c03_and_keeps_rejected_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            issue_dir, snapshot, state = self.waiting_issue(root)
+            covers, crops = self.covers(root)
+            submitted = weekly.submit_visual_delivery(root, ISSUE_ID, covers, crops)
+            old_delivery = submitted["visual_delivery"]["delivery_id"]
+            failed = weekly.submit_visual_review(root, ISSUE_ID, self.review(submitted, verdict="needs_revision"),
+                                                 now=datetime(2026, 12, 21, 2, 12, tzinfo=timezone.utc))
+            self.assertEqual(failed["status"], "WAITING_C03_VISUAL")
+            self.assertFalse((issue_dir / "刊期清单.json").exists())
+            self.assertTrue((issue_dir / "视觉交付" / old_delivery / "交付清单.json").is_file())
+            self.assertEqual(failed["visual_review"]["verdict"], "needs_revision")
+
+            new_covers, new_crops = self.covers(root / "new", offset=100)
+            second = weekly.submit_visual_delivery(root, ISSUE_ID, new_covers, new_crops)
+            self.assertEqual(second["status"], "WAITING_C05_REVIEW")
+            self.assertNotEqual(second["visual_delivery"]["delivery_id"], old_delivery)
+            self.assertTrue((issue_dir / "视觉交付" / old_delivery / "交付清单.json").is_file())
+            passed = weekly.submit_visual_review(root, ISSUE_ID, self.review(second))
+            self.assertEqual(passed["status"], "READY")
+            self.assertNotEqual(passed["visual_review"]["review_id"], failed["visual_review"]["review_id"])
+            # The old reviewed delivery cannot be presented as the passed version anymore.
+            stale = self.review({"visual_delivery": submitted["visual_delivery"]})
+            self.assertEqual(stale["delivery_id"], old_delivery)
+            with self.assertRaises(ValueError):
+                weekly.submit_visual_review(root, ISSUE_ID, stale)
+
+    def test_prepared_handoff_from_c03_c05_flow_uses_new_policy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            weekly.write_json(root / weekly.CONFIG, self.config)
+            issue_dir, snapshot, state = self.waiting_issue(root)
+            covers, crops = self.covers(root)
+            weekly.submit_visual_delivery(root, ISSUE_ID, covers, crops)
+            state = weekly.submit_visual_review(root, ISSUE_ID, self.review(weekly.read(issue_dir / "状态.json")))
+            # Tie the snapshot to the records the fixture actually declared.
+            now = datetime(2026, 12, 21, 2, 20, tzinfo=timezone.utc)
+            with patch.object(weekly, "revalidate", return_value={"evidence": []}):
+                prepared = weekly.prepare_handoff(root, self.config, issue_dir, state, snapshot, now=now)
+            self.assertEqual(prepared["status"], "MANUAL_HANDOFF_READY")
+            handoff = root / weekly.DATA / "handoffs" / ISSUE_ID
+            manifest = weekly.validate_handoff(handoff)
+            self.assertEqual(manifest["cover_policy_version"], "C03-C05")
+            self.assertEqual(manifest["cover_policy_version"], weekly.COVER_POLICY_VERSION)
+            self.assertTrue(all(item["role"] == "main" for item in manifest["articles"][:1]))
 
 
 class HandoffPackageTests(unittest.TestCase):
@@ -717,10 +879,8 @@ class HandoffPackageTests(unittest.TestCase):
             weekly.write_json(folder / "标题摘要.json", weekly.title_summary(issue_id, article, index, count))
             if with_body:
                 (folder / "正文.html").write_text(body, encoding="utf-8")
-            if current:
-                weekly.cover(folder / "封面.png", article, index - 1)
-            else:
-                write_png(folder / "封面.png", (10 * index, 80, 120))
+            write_png(folder / "封面.png", (10 * index, 80, 120),
+                      size=weekly.COVER_SIZE if current else (64, 64))
             files = {
                 path.name: weekly.sha256(path.read_bytes()).hexdigest()
                 for path in folder.iterdir() if path.is_file()
@@ -856,6 +1016,26 @@ class HandoffPackageTests(unittest.TestCase):
                              weekly.EDITORIAL_POLICY_VERSION)
             self.assertEqual(state["articles"][0]["cover_policy_version"], weekly.COVER_POLICY_VERSION)
             weekly.validate_frozen_issue(issue_dir, state, snapshot, self.config)
+
+    def test_legacy_c01_is_read_only_compatible_but_cannot_be_a_new_handoff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            issue_dir, snapshot, state, frozen = self.source_issue(root, current=True)
+            for old in frozen["articles"]:
+                old["cover_policy_version"] = weekly.LEGACY_COVER_POLICY_VERSION
+                weekly.write_json(issue_dir / old["path"] / "清单.json", old)
+            weekly.write_json(issue_dir / "刊期清单.json", frozen)
+            state["package_hash"] = weekly.digest(frozen)
+            self.assertTrue(weekly.verify_manifest(issue_dir, frozen["articles"][0]))
+            weekly.validate_frozen_issue(issue_dir, state, snapshot, self.config)
+            with self.assertRaisesRegex(ValueError, "旧 C01"):
+                weekly.build_handoff(root, issue_dir, state, snapshot, self.config, frozen)
+            self.assertFalse((root / weekly.DATA / "handoffs" / ISSUE_ID).exists())
+
+            folder, manifest, *_ = self.write_package(root / "handoff", current=True)
+            manifest["cover_policy_version"] = weekly.LEGACY_COVER_POLICY_VERSION
+            self.rehash_handoff(folder, manifest)
+            self.assertEqual(weekly.validate_handoff(folder)["cover_policy_version"], "C01")
 
     def test_current_article_manifest_rejects_policy_and_cover_tampering(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1152,6 +1332,173 @@ class HandoffPackageTests(unittest.TestCase):
                 server.weekly_handoff_file(root, ISSUE_ID, [".."])
             with self.assertRaises(ValueError):
                 server.weekly_handoff_file(root, ISSUE_ID, ["未登记.txt"])
+
+    def version_fixture(self, root):
+        issue_dir, snapshot, state = self.prepared_root(root)
+        old_package = root / weekly.DATA / "handoffs" / ISSUE_ID
+        old_files = {p.relative_to(old_package).as_posix(): p.read_bytes()
+                     for p in old_package.rglob("*") if p.is_file()}
+        old_state = (issue_dir / "状态.json").read_bytes()
+        source = root / "交付" / "公众号周刊-测试-v9"
+        assets = source / "图片"
+        articles = []
+        pairs = [write_visual_pair(assets, order, (40 + 20 * order, 90, 210))
+                 for order in (1, 2)]
+        reviewed = []
+        for order, (cover, square) in enumerate(pairs, 1):
+            body_dir = source / "逐篇"
+            body_dir.mkdir(parents=True, exist_ok=True)
+            body = body_dir / f"0{order}-正文.html"
+            body.write_text(
+                f"<!doctype html><html><head><meta charset='utf-8'><title>第{order}篇</title></head>"
+                f"<body><h1>版本测试文章{order}</h1><p>正文事实，仅作版本交接界面测试。</p>"
+                "<p>发布机构 · 2026-12-21</p></body></html>", encoding="utf-8")
+            articles.append({
+                "order": order,
+                "body_source": body.relative_to(source).as_posix(),
+                "cover_source": cover.relative_to(source).as_posix(),
+                "crop_source": square.relative_to(source).as_posix(),
+            })
+            reviewed.extend([
+                {"order": order, "kind": "cover", "source": cover.relative_to(source).as_posix()},
+                {"order": order, "kind": "central_square", "source": square.relative_to(source).as_posix()},
+            ])
+        full = source / "整期发布.html"
+        full.write_text("<!doctype html><html><head><meta charset='utf-8'></head><body>"
+                        "<h1>整期发布稿</h1><p>按头条、次条顺序发布。</p>"
+                        "<img src='图片/c03-cover-1.png' alt='封面'></body></html>", encoding="utf-8")
+        review_path = root / "交付" / "C05复核.json"
+        review = {
+            "issue_id": ISSUE_ID,
+            "reviewer": "跨行业内容质检 Bot（C05｜独立复核）",
+            "verdict": "pass", "blocking_issues": [],
+            "reviewed_at": "2026-12-21T17:50:00+08:00",
+            "files": [
+                {**item, "sha256": weekly.sha256((source / item["source"]).read_bytes()).hexdigest(),
+                 "hash_matches_anchor": True}
+                for item in reviewed
+            ],
+            "concrete_structure_gate": {"schema_version": "1.1", "result": "pass",
+                                        "structure_review": [{"page": 1, "sha256": weekly.sha256(
+                                            (source / reviewed[0]["source"]).read_bytes()).hexdigest()}]},
+        }
+        weekly.write_json(review_path, review)
+        spec = {"articles": articles, "full_issue_source": "整期发布.html", "reviewed_assets": reviewed}
+        return {
+            "issue_dir": issue_dir, "state": state, "source": source, "review_path": review_path,
+            "spec": spec, "old_package": old_package, "old_files": old_files,
+            "old_state": old_state, "review": review,
+        }
+
+    def test_versioned_handoff_preserves_old_package_and_gates_activation_on_user(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fx = self.version_fixture(root)
+            registered = weekly_versions.register_handoff_version(
+                root, ISSUE_ID, "v9", fx["source"], fx["spec"], fx["review_path"],
+                work_ref="W999999", now=datetime(2026, 12, 21, 18, 0, tzinfo=timezone.utc))
+            self.assertEqual(registered["version"]["status"], "candidate")
+            self.assertIsNone(registered["index"]["active_version"])
+            # Original old package and state are byte-for-byte retained.
+            self.assertEqual(
+                {p.relative_to(fx["old_package"]).as_posix(): p.read_bytes()
+                 for p in fx["old_package"].rglob("*") if p.is_file()},
+                fx["old_files"])
+            self.assertEqual((fx["issue_dir"] / "状态.json").read_bytes(), fx["old_state"])
+            self.assertEqual(weekly_versions.read_index(root, ISSUE_ID)["active_version"], None)
+            # C05 pass but no user approval: candidate is visible for review, not ready for publishing.
+            projected = weekly.dashboard(root, self.config)["issues"][0]
+            self.assertEqual(projected["status"], "VERSION_APPROVAL_PENDING")
+            self.assertEqual(projected["handoff_ready"], False)
+            self.assertIsNone(projected["handoff_href"])
+            self.assertEqual(projected["handoff_legacy"]["status"], "superseded_legacy")
+            candidate = projected["handoff_versions"][0]
+            self.assertEqual(candidate["status"], "candidate")
+            self.assertTrue(candidate["valid"])
+            self.assertIn("/wechat-weekly/handoff-version/", candidate["handoff_href"])
+            self.assertEqual(projected["record_status"], "MANUAL_HANDOFF_READY")
+
+            with self.assertRaisesRegex(ValueError, "用户明确认可"):
+                weekly_versions.activate_handoff_version(root, ISSUE_ID, "v9", "")
+            activated = weekly_versions.activate_handoff_version(
+                root, ISSUE_ID, "v9", "用户 2026-12-21 18:05 确认认可 v9 供人工发布", now=datetime(2026, 12, 21, 18, 5, tzinfo=timezone.utc))
+            self.assertEqual(activated["active_version"], "v9")
+            self.assertEqual((fx["issue_dir"] / "状态.json").read_bytes(), fx["old_state"])
+            self.assertEqual(
+                {p.relative_to(fx["old_package"]).as_posix(): p.read_bytes()
+                 for p in fx["old_package"].rglob("*") if p.is_file()},
+                fx["old_files"])
+            dashboard = weekly.dashboard(root, self.config)["issues"][0]
+            self.assertEqual(dashboard["handoff_active_version"], "v9")
+            self.assertTrue(dashboard["handoff_ready"])
+            self.assertEqual(dashboard["handoff_href"], candidate["handoff_href"])
+            self.assertEqual(dashboard["handoff_versions"][0]["status"], "active")
+            self.assertEqual(dashboard["handoff_legacy"]["status"], "superseded_legacy")
+
+            # Dashboard route serves only registered version files and can mark downloads.
+            sys.path.insert(0, str(weekly.ROOT / "实时总看板"))
+            try:
+                import server  # noqa: PLC0415
+            finally:
+                sys.path.pop(0)
+            payload, mime = server.weekly_handoff_version_file(
+                root, ISSUE_ID, "v9", ["交付原件", "图片", "c03-cover-1.png"])
+            self.assertEqual(mime, "image/png")
+            self.assertEqual(payload, (fx["source"] / "图片" / "c03-cover-1.png").read_bytes())
+            with self.assertRaises(ValueError):
+                server.weekly_handoff_version_file(root, ISSUE_ID, "v9", [".."])
+            with self.assertRaises(ValueError):
+                server.weekly_handoff_version_file(root, ISSUE_ID, "v9", ["未登记.txt"])
+
+            # Manual feedback binds the active version hash, not the superseded legacy hash.
+            folder = root / registered["version"]["handoff_path"]
+            template = weekly.read(folder / "人工反馈模板.json")
+            template.update(status="MANUALLY_PUBLISHED", reported_by="值班编辑",
+                            published_at="2026-12-21T18:10:00+08:00",
+                            article_urls=["https://mp.weixin.qq.com/s/version-main",
+                                          "https://mp.weixin.qq.com/s/version-secondary"])
+            now = datetime(2026, 12, 21, 10, 15, tzinfo=timezone.utc)
+            with self.assertRaises(ValueError):
+                old_payload = dict(template, handoff_hash=self.feedback_payload(root)["handoff_hash"])
+                weekly.record_feedback(root, ISSUE_ID, old_payload, now=now)
+            recorded = weekly.record_feedback(root, ISSUE_ID, template, now=now)
+            self.assertEqual(recorded["status"], "MANUALLY_PUBLISHED")
+            self.assertEqual(weekly.published_titles(root), ["主文标题", "副文2标题"])
+            replay = weekly.record_feedback(root, ISSUE_ID, template, now=now)
+            self.assertEqual(replay["status"], "MANUALLY_PUBLISHED")
+
+    def test_version_registration_requires_valid_c05_and_rejects_tampered_package(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fx = self.version_fixture(root)
+            bad_review = copy.deepcopy(fx["review"])
+            bad_review["verdict"] = "needs_revision"
+            bad_path = root / "交付" / "C05复核-未通过.json"
+            weekly.write_json(bad_path, bad_review)
+            with self.assertRaisesRegex(ValueError, "不是 pass"):
+                weekly_versions.register_handoff_version(root, ISSUE_ID, "v9", fx["source"], fx["spec"], bad_path)
+            self.assertFalse((root / weekly.DATA / "handoff-versions" / ISSUE_ID / "v9").exists())
+            # Concrete subjects require a full 1.1 pass gate.
+            no_gate = copy.deepcopy(fx["review"])
+            no_gate["concrete_structure_gate"] = {"schema_version": "1.0", "result": "pass"}
+            p = root / "交付" / "C05复核-旧门禁.json"
+            weekly.write_json(p, no_gate)
+            with self.assertRaisesRegex(ValueError, "1\\.1"):
+                weekly_versions.register_handoff_version(
+                    root, ISSUE_ID, "v9c", fx["source"], fx["spec"], p,
+                    require_concrete_structure=True)
+            registered = weekly_versions.register_handoff_version(
+                root, ISSUE_ID, "v9", fx["source"], fx["spec"], fx["review_path"])
+            folder = root / registered["version"]["handoff_path"]
+            victim = folder / "交付原件" / "图片" / "c03-cover-1.png"
+            write_png(victim, (0, 0, 0), size=weekly.COVER_SIZE)
+            with self.assertRaisesRegex(ValueError, "完整性校验失败"):
+                weekly_versions.validate_handoff_version(folder, issue_id=ISSUE_ID, version_id="v9")
+            with self.assertRaises(ValueError):
+                weekly_versions.activate_handoff_version(root, ISSUE_ID, "v9", "用户认可")
+            dashboard = weekly.dashboard(root, self.config)["issues"][0]
+            self.assertEqual(dashboard["handoff_ready"], False)
+            self.assertEqual(dashboard["status"], "BLOCKED")
 
     def test_no_wechat_auto_publish_module_or_credentials_are_configured(self):
         self.assertIsNone(importlib.util.find_spec("opsloop.wechat_mass_api"))

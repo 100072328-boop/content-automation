@@ -22,7 +22,7 @@ APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent))
 from opsloop import content_expiry, graphic_handoff, publish_archive, quality_receipt, selection, xhs_schedule
 from opsloop.project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
-from opsloop import resilience, wechat_weekly
+from opsloop import resilience, wechat_weekly, wechat_weekly_versions
 from project_actions import ProjectActions
 from opsloop.production_receipt import asset_bytes, graphic_works, package_for
 
@@ -115,6 +115,8 @@ WEEKLY_HANDOFF_MIME = {
     ".jpeg": "image/jpeg",
     ".gif": "image/gif",
     ".bmp": "image/bmp",
+    ".md": "text/plain; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8",
 }
 
 
@@ -155,6 +157,53 @@ def weekly_handoff_file(root, issue_id, parts):
     mime = WEEKLY_HANDOFF_MIME.get(path.suffix.lower())
     if mime is None:
         raise ValueError("交接文件类型不受支持")
+    return path.read_bytes(), mime
+
+
+def weekly_handoff_version_file(root, issue_id, version_id, parts):
+    """Read one registered file from an immutable, hash-verified handoff version."""
+    root = Path(root)
+    if root.resolve() == LIVE_ROOT.resolve() and (wechat_weekly.RUNTIME / wechat_weekly.CONFIG).exists():
+        root = wechat_weekly.RUNTIME
+    if not isinstance(issue_id, str) or not re.fullmatch(r"ai-b2b-pilot-wechat-\d{4}-\d{2}-\d{2}", issue_id):
+        raise ValueError("刊期无效")
+    if not isinstance(version_id, str) or not wechat_weekly_versions.VERSION_RE.fullmatch(version_id):
+        raise ValueError("版本标识无效")
+    if (not isinstance(parts, (list, tuple)) or not parts
+            or any(not isinstance(part, str) or not part or part in (".", "..")
+                   or any(token in part for token in ("/", "\\", "\x00")) for part in parts)):
+        raise ValueError("交接文件路径无效")
+    base = root / wechat_weekly.DATA
+    issue_dir = base / "issues" / issue_id
+    state_path = issue_dir / "状态.json"
+    if issue_dir.is_symlink() or not state_path.is_file() or state_path.is_symlink():
+        raise ValueError("刊期状态不存在")
+    state = wechat_weekly.read(state_path)
+    if not isinstance(state, dict) or state.get("issue_id") != issue_id:
+        raise ValueError("刊期状态无效")
+    gate_state = wechat_weekly.project_gate(root).state()
+    if (state.get("reset") != gate_state.get("lastResetAt")
+            or state.get("status") in ("EXPIRED", "PRE_RESET_TASK", "SKIPPED")):
+        raise ValueError("刊期已失效")
+    index = wechat_weekly_versions.read_index(root, issue_id)
+    if not index:
+        raise ValueError("版本索引不存在")
+    matched = [item for item in index["versions"] if item.get("version_id") == version_id]
+    if len(matched) != 1:
+        raise ValueError("版本未登记")
+    entry = matched[0]
+    folder = root / wechat_weekly_versions._safe_rel(entry["handoff_path"])
+    manifest = wechat_weekly_versions.validate_handoff_version(
+        folder, issue_id=issue_id, version_id=version_id, expected_hash=entry.get("handoff_hash"))
+    relative = "/".join(parts)
+    if relative not in set(manifest["files"]) | {wechat_weekly_versions.MANIFEST}:
+        raise ValueError("版本交接文件未登记")
+    path = folder.joinpath(*parts)
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("版本交接文件不可读取")
+    mime = WEEKLY_HANDOFF_MIME.get(path.suffix.lower())
+    if mime is None:
+        raise ValueError("版本交接文件类型不受支持")
     return path.read_bytes(), mime
 
 
@@ -1075,13 +1124,15 @@ class DashboardServer(ThreadingHTTPServer):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def reply(self, status, payload, mime, *, cache="no-store", head=False):
+    def reply(self, status, payload, mime, *, cache="no-store", head=False, download_name=None):
         self.send_response(status)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(len(payload)))
         self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        if download_name:
+            self.send_header("Content-Disposition", "attachment; filename*=UTF-8''" + quote(download_name))
         self.end_headers()
         if not head:
             self.wfile.write(payload)
@@ -1146,6 +1197,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path.startswith("/wechat-weekly/handoff/"):
             self.serve_weekly_handoff(path, head=head)
+            return
+        if path.startswith("/wechat-weekly/handoff-version/"):
+            self.serve_weekly_handoff_version(path, head=head)
             return
         if path.startswith("/wechat-weekly/"):
             self.serve_weekly(path, head=head)
@@ -1244,6 +1298,23 @@ class Handler(BaseHTTPRequestHandler):
             self.reply_json(404, {"error": "公众号人工交接文件暂不可用"}, head=head)
             return
         self.reply(200, payload, mime, head=head)
+
+    def serve_weekly_handoff_version(self, path, *, head=False):
+        from urllib.parse import parse_qs, unquote
+        try:
+            encoded = path.removeprefix("/wechat-weekly/handoff-version/").split("/")
+            if len(encoded) < 3:
+                raise ValueError("版本交接文件路径无效")
+            parts = [unquote(part) for part in encoded]
+            issue_id, version_id, relative_parts = parts[0], parts[1], parts[2:]
+            payload, mime = weekly_handoff_version_file(
+                self.server.inputs[0], issue_id, version_id, relative_parts)
+        except (OSError, ValueError, KeyError, TypeError):
+            self.reply_json(404, {"error": "公众号版本化人工交接文件暂不可用"}, head=head)
+            return
+        download = parse_qs(urlsplit(self.path).query).get("download") == ["1"]
+        self.reply(200, payload, mime, head=head,
+                   download_name=relative_parts[-1] if download else None)
 
     def serve_weekly(self, path, *, head=False):
         from urllib.parse import unquote

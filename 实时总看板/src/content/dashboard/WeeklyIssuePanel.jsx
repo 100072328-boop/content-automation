@@ -4,6 +4,10 @@ import "./weekly-issue.css";
 
 const STATUSES = {
   WAITING: "待开始", ANALYZING: "周度分析中", PLANNING: "策划中", PRODUCING: "制作及质检中",
+  WAITING_C03_VISUAL: "等待 C03 实际交付本版视觉",
+  WAITING_C05_REVIEW: "等待 C05 独立打开实图复核",
+  VISUAL_REVIEW_PASSED: "C05 已通过，正在生成绑定本版的成品",
+  VERSION_APPROVAL_PENDING: "新版本 C05 已复核，待用户认可激活（旧版已冻结）",
   READY: "本地网页排版完成，待生成人工交接包", PREVIEW_READY: "本地试刊已完成",
   MANUAL_HANDOFF_READY: "人工交接包已生成，待人工发布",
   MANUALLY_PUBLISHED: "人工已回填发布", RETURNED_FOR_REVISION: "人工退回修改",
@@ -12,9 +16,18 @@ const STATUSES = {
 };
 const STATUS_TONES = {
   ANALYZING: "cyan", PLANNING: "cyan", PRODUCING: "cyan", READY: "cyan",
+  WAITING_C03_VISUAL: "cyan", WAITING_C05_REVIEW: "cyan", VISUAL_REVIEW_PASSED: "cyan",
+  VERSION_APPROVAL_PENDING: "amber",
   PREVIEW_READY: "mint", MANUAL_HANDOFF_READY: "mint", MANUALLY_PUBLISHED: "mint",
   VERIFIED_PUSH: "mint", BLOCKED: "amber", RETRY: "amber", RETURNED_FOR_REVISION: "amber",
   SKIPPED: "amber", EXPIRED: "amber",
+};
+const VERSION_STATUS_LABELS = {
+  candidate: "C05 已复核通过 · 待用户明确认可后激活",
+  active: "当前生效版本 · 已获用户认可 · 可人工发布",
+  superseded: "历史版本 · 已被替代 · 只读",
+  published: "历史版本 · 人工已回填发布",
+  returned: "历史版本 · 人工已退回",
 };
 const date = value => value?.slice(0, 10) || "—";
 const number = value => value == null ? "—" : value.toLocaleString("zh-CN");
@@ -45,6 +58,33 @@ function IssueDetails({ issue }) {
       {issue.handoff_href && <a className="weekly-link" href={issue.handoff_href} target="_blank" rel="noreferrer">打开人工交接单 ↗</a>}
     </div>
     {issue.reason && <p className="weekly-issue-reason">{issue.reason}</p>}
+    {!!issue.handoff_versions?.length && <div className="weekly-version-list" aria-label="版本化人工交接">
+      <strong>版本化人工交接</strong>
+      <ul>{issue.handoff_versions.map(version => <li key={version.version_id}>
+        <div className="weekly-version-head">
+          <strong>{version.version_id}</strong>
+          <span className="weekly-status" data-tone={version.status === "active" ? "mint" : version.status === "candidate" ? "amber" : "cyan"}>
+            {VERSION_STATUS_LABELS[version.status] || version.status}
+          </span>
+          {!version.valid && <span className="weekly-status" data-tone="amber">交接包校验未通过</span>}
+        </div>
+        {version.user_approval_ref && <p>用户认可依据：{version.user_approval_ref}</p>}
+        <p className="weekly-version-hash">版本包哈希：{version.handoff_hash?.slice(0, 16)}…</p>
+        <div className="weekly-version-links">
+          {version.handoff_href && <a className="weekly-link" href={version.handoff_href} target="_blank" rel="noreferrer">
+            {version.status === "candidate" ? "查看候选交接资料 ↗" : "打开版本交接单 ↗"}
+          </a>}
+          {version.download_href && <a className="weekly-link" href={version.download_href}>下载交接单 HTML</a>}
+          {version.manifest_href && <a className="weekly-link" href={version.manifest_href}>下载版本清单（SHA-256）</a>}
+          {version.review_href && <a className="weekly-link" href={version.review_href}>下载 C05 独立复核报告</a>}
+        </div>
+      </li>)}</ul>
+    </div>}
+    {issue.handoff_legacy && <details className="weekly-inner-details">
+      <summary>旧交接包历史 <span>只读留存，不参与当前发布</span></summary>
+      <p>{issue.handoff_legacy.label}</p>
+      {issue.handoff_legacy.handoff_hash && <p className="weekly-version-hash">旧包哈希：{issue.handoff_legacy.handoff_hash.slice(0, 16)}…</p>}
+    </details>}
     {!!issue.themes?.length && <details className="weekly-inner-details">
       <summary>周度洞察主题 <span>{issue.themes.length} 个</span></summary>
       <ul>{issue.themes.map((theme, index) => <li key={`${theme.title}-${index}`}>
