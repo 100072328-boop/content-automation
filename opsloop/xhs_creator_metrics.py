@@ -737,12 +737,13 @@ def _parse_sheet(
     raw_rows = data_el.findall(f"{{{SPREADSHEET_NS}}}row") if data_el is not None else []
 
     header_cells: List[Dict[str, Any]] = []
+    preamble_rows: List[Dict[str, Any]] = []
     rows: List[Dict[str, Any]] = []
     headers_by_column: Dict[int, str] = {}
     header_row_index: Optional[int] = None
     previous_row = 0
 
-    for row_list_index, row_el in enumerate(raw_rows):
+    for row_el in raw_rows:
         row_attr = row_el.attrib.get("r")
         if row_attr is not None:
             if not ASCII_DIGITS.fullmatch(row_attr) or int(row_attr) < 1:
@@ -754,7 +755,7 @@ def _parse_sheet(
             raise MetricError("METRIC_XLSX_ROW_INVALID", "XLSX 行顺序无效")
         previous_row = row_index
 
-        is_header = row_list_index == 0
+        is_header = header_row_index is None
         parsed_cells: List[Dict[str, Any]] = []
         used_columns = set()
         previous_column = 0
@@ -770,14 +771,20 @@ def _parse_sheet(
                 raise MetricError("METRIC_XLSX_CELL_DUPLICATE", "同一行存在重复列")
             used_columns.add(column_number)
             previous_column = column_number
-            if is_header:
-                header_text = "" if detail["raw_value"] is None else str(detail["raw_value"])
-                headers_by_column[column_number] = header_text
-                detail["header"] = header_text
-                header_cells.append(detail)
             parsed_cells.append(detail)
 
         if is_header:
+            values = [str(cell["raw_value"]) for cell in parsed_cells if cell["raw_value"] not in ("", None)]
+            if not preamble_rows and values and all(value == "最多导出排序后前1000条笔记" for value in values):
+                preamble_rows.append({"row_index": row_index, "cells": parsed_cells})
+                continue
+            if preamble_rows and values[:3] != ["笔记标题", "首次发布时间", "体裁"]:
+                raise MetricError("METRIC_XLSX_HEADER_INVALID", "笔记明细导出缺少预期表头")
+            for detail in parsed_cells:
+                header_text = "" if detail["raw_value"] is None else str(detail["raw_value"])
+                headers_by_column[_column_number(detail["column"])] = header_text
+                detail["header"] = header_text
+                header_cells.append(detail)
             header_row_index = row_index
         else:
             for detail in parsed_cells:
@@ -810,6 +817,7 @@ def _parse_sheet(
         "header_row_index": header_row_index,
         "headers": headers,
         "header_cells": header_cells,
+        "preamble_rows": preamble_rows,
         "rows": rows,
         "data_row_count": len(rows),
         "empty": len(rows) == 0,

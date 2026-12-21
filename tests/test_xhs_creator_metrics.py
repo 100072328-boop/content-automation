@@ -97,6 +97,29 @@ class XhsCreatorPageObservationTest(unittest.TestCase):
         self.db_path = self.root / xcm.OBSERVATION_DB
         self.standard_path = self.root / xcm.STANDARD_METRIC_DB
 
+    def test_native_note_export_preserves_notice_and_uses_actual_headers(self):
+        from xml.etree import ElementTree as ET
+        sheet = ET.fromstring(f"""
+            <worksheet xmlns="{xcm.SPREADSHEET_NS}"><sheetData>
+              <row r="1"><c r="A1" t="inlineStr"><is><t>最多导出排序后前1000条笔记</t></is></c></row>
+              <row r="2">
+                <c r="A2" t="inlineStr"><is><t>笔记标题</t></is></c>
+                <c r="B2" t="inlineStr"><is><t>首次发布时间</t></is></c>
+                <c r="C2" t="inlineStr"><is><t>体裁</t></is></c>
+                <c r="D2" t="inlineStr"><is><t>曝光</t></is></c>
+              </row>
+              <row r="3">
+                <c r="A3" t="inlineStr"><is><t>测试笔记</t></is></c>
+                <c r="D3" t="n"><v>21</v></c>
+              </row>
+            </sheetData></worksheet>""")
+        result = xcm._parse_sheet(sheet, shared_strings=[], name="Sheet1", sheet_index=1)
+        self.assertEqual(result["header_row_index"], 2)
+        self.assertEqual(result["headers"], ["笔记标题", "首次发布时间", "体裁", "曝光"])
+        self.assertEqual(result["data_row_count"], 1)
+        self.assertEqual(result["preamble_rows"][0]["row_index"], 1)
+        self.assertEqual(result["rows"][0]["cells"][1]["header"], "曝光")
+
     def test_import_page_records_two_restricted_periods(self):
         result = xcm.import_page(
             self.root, self.observation, account_id="YoSoAi", now=NOW

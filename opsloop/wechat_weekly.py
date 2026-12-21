@@ -479,7 +479,7 @@ outline（可选，一个连续字符串，用分号分隔大纲）、refs（cla
 分别为0–25/25/25/15/10的整数）、score_basis（各评分维度的解释），
 single_event_basis（主文只有一个事件时给出重大事件及独立背景依据，否则空字符串）。
 title 默认使用准确、自然的陈述式表达，不靠疑问句制造悬念。不要为每篇强行设置 reader_question，不要固定套用“问题—回答”骨架。
-主文综合不同事实，次条独立成文且角度互补，避免近期已发布内容重复。不同候选按各自内容需要选择结构，不为了形式差异机械分配。
+主文综合不同事实，次条独立成文且角度互补，避免近期已发布内容重复。材料支持时提供至少两个独立的主文备选，便于主文质检退回后继续制作。不同候选按各自内容需要选择结构，不为了形式差异机械分配。
 不可围绕未核实信息写稿。
 """, {"material": brief, "insights": report, "previous_titles": old_titles})
     return validate_plan(snapshot, result, config)
@@ -557,8 +557,12 @@ def make_article(snapshot, candidate, config, revision, feedback):
     selected = {ref: evidence[ref] for ref in candidate["refs"]}
     bounds = config["main_words" if candidate["role"] == "main" else "secondary_words"]
     author = text(config["author"], AUTHOR_LIMIT)
+    paragraph_target = 5 if candidate["role"] == "main" else 4
+    target_per_paragraph = (bounds[0] + (bounds[1] - bounds[0]) // 3) // paragraph_target
     answer = model("C03 图文 Bot", f"""创作公众号 {candidate['role']} 文章，正文严格 {bounds[0]}–{bounds[1]} 个非空白字
-（不计标题、摘要和来源清单），目标约 {sum(bounds)//2} 字，完成后自行精简至范围。以一个有价值的核心判断开头，
+（只统计 paragraphs 各 text 字段中所有非空白字符，包括中文标点、数字和英文字母；不计 heading、标题、摘要和来源清单）。
+建议约 {paragraph_target} 段，每段约 {target_per_paragraph} 个非空白字符，留出篇幅余量，避免接近上限。
+收到超长反馈时必须实质删减重复论证和背景细节，重新核算全部段落长度，保留有证据支持的核心事实。以一个有价值的核心判断开头，
 控制信息密度，明确事实及推断，具体业务启示。每个段落必须提供 refs（证据引用，纯建议段用 []）。正文准确使用每项
 evidence.publisher 的发布主体，对于媒体转述明确注明媒体及原始主体，写清事实发生日期。只陈述 claim 和
 source_locator 已支持的事实，不要额外扩展产品能力、数字或人物信息。正文之外，系统会自动附上正文使用的全部原文
@@ -1444,6 +1448,7 @@ def build_issue(root, issue_dir, state, snapshot, config, gate):
                     break
                 except ValueError as error:
                     feedback = [str(error)]
+                    write_json(draft_dir / f"v{revision}-validation-error.json", {"issues": feedback})
             attempted.add(candidate["id"])
             save("PRODUCING", attempted=sorted(attempted), articles=articles)
     if len(articles) < config["min_articles"] or articles[0]["article"]["role"] != "main":
