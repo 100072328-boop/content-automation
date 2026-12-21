@@ -11,7 +11,7 @@ import { TopicPool } from "./TopicPool.jsx";
 import { WeeklyIssuePanel } from "./WeeklyIssuePanel.jsx";
 import { PlatformObservations } from "./DataDashboardPage.jsx";
 import { ProjectControls } from "./ProjectControls.jsx";
-import { Heartbeat } from "./RuntimeSignals.jsx";
+import { Heartbeat, RuntimeOrb, RuntimeParticles } from "./RuntimeSignals.jsx";
 import yosoaiMark from "./yosoai-approved-mark-reverse.png";
 import "./workspace.css";
 
@@ -101,7 +101,7 @@ function CoreMetrics({value,model,history,openHistory,go}){
     </DataComponent>
   </>;
 }
-function RuntimeStrip({value,model,go,openHistory}){
+function RuntimeStrip({value,model,go,openHistory,liveState}){
   const {metrics,sources,collectionRows}=model;
   const success=sum(collectionRows,r=>r.status==="success"),failed=sum(collectionRows,r=>r.status==="failed");
   return <div className="ws-runtime-strip">
@@ -109,7 +109,7 @@ function RuntimeStrip({value,model,go,openHistory}){
     <button onClick={()=>go("bots","running")}><span>执行中环节</span><b>{num(metrics.running)}</b></button>
     <button onClick={()=>go("bots","waiting")}><span>Harness 待处理</span><b>{num(metrics.waiting)}</b></button>
     <button onClick={()=>openHistory({category:"collection"})}><span>采集成功率<span className="ws-mini-label"> 周期</span></span><b>{pct(success!=null&&failed!=null&&success+failed?success/(success+failed):null)}</b></button>
-    <button onClick={()=>go("monitor")}><span>正常连接来源</span><b>{value?num(sources.filter(s=>s.state==="ok").length):"—"} <small>/ {value?num(sources.length):"—"}</small></b></button>
+    <button className="ws-runtime-connection" onClick={()=>go("monitor","sources")}><RuntimeOrb state={liveState} compact/><span className="ws-runtime-connection-copy"><span>正常连接来源</span><b>{value?num(sources.filter(s=>s.state==="ok").length):"—"} <small>/ {value?num(sources.length):"—"}</small></b></span><span className="ws-runtime-arrow" aria-hidden="true">→</span></button>
   </div>;
 }
 function TrendPanel({model,category,setCategory,metric,setMetric,openHistory}){
@@ -163,10 +163,10 @@ function AccountSummary({model,value,go}){
     <div className="ad-conversion"><div><span>曝光 / 互动 / 转化</span><strong>—</strong><small>官方数据及转化事件待接入</small></div><div><span>真实自动化完成率</span><strong>—</strong><small>人工介入记录待接入</small></div></div>
   </Panel>;
 }
-function Overview({value,error,model,history,go,openHistory,trendProps}){
+function Overview({value,error,model,history,go,openHistory,trendProps,liveState}){
   return <>
     <CoreMetrics value={value} model={model} history={history} go={go} openHistory={openHistory}/>
-    <RuntimeStrip value={value} model={model} go={go} openHistory={openHistory}/>
+    <RuntimeStrip value={value} model={model} go={go} openHistory={openHistory} liveState={liveState}/>
     <SectionLabel title="趋势与异常" note={model.previous?"对比期 "+rangeLabel(model.previous):"北京时间 · 自然日统计"}/>
     <div className="ws-overview-primary"><TrendPanel model={model} {...trendProps} openHistory={openHistory}/><PriorityAlerts value={value} error={error} model={model} go={go}/></div>
     <SectionLabel title="业务运行" note="实时快照（与周期筛选独立）"/>
@@ -264,10 +264,10 @@ function AccountsWorkspace({value,error,model,sub,go}){
     {active==="conversion"&&<Panel title="业务转化与数据授权" sub="当前官方授权及业务事件接入情况"><div className="ws-conversion-grid">{[["曝光量","平台授权指标待接入"],["互动量","平台授权指标待接入"],["获客线索","转化事件待接入"],["转化率","转化事件及可比口径待接入"],["自动化完成率","人工介入标记待接入"]].map(([name,reason])=><div key={name}><span>{name}</span><strong>—</strong><small>{reason}</small></div>)}</div><ViewLink onClick={()=>go("accounts","observations")}>查看受限观察的原始窗口</ViewLink></Panel>}
   </>;
 }
-function SourcesPanel({sources}){
-  return <Panel title="数据连接" sub="按现有账本心跳及状态实时读取"><div className="ws-source-list">{sources.map(s=><div key={s.id}><span><strong>{s.label}</strong><small>{s.hint||"等待数据"}</small></span><time>{stamp(s.at)}</time><Badge tone={statusTone(s.state)}>{STATUS[s.state]||s.state}</Badge></div>)}{!sources.length&&<p className="ad-empty">等待首次连接</p>}</div></Panel>;
+function SourcesPanel({sources,liveState,projectStatus}){
+  return <Panel title="数据连接" sub="按现有账本心跳及状态实时读取"><div className="ws-source-body"><div className="ws-source-signal"><RuntimeOrb state={liveState}/><div><span className={"ad-live "+(liveState==="ok"?"good":liveState==="offline"?"bad":"warn")}><i/>{projectStatus}</span><strong>{sources.length?num(sources.filter(s=>s.state==="ok").length):"—"} <small>/ {sources.length?num(sources.length):"—"}</small></strong><span>正常连接来源</span></div></div><div className="ws-source-list">{sources.map(s=><div key={s.id}><span><strong>{s.label}</strong><small>{s.hint||"等待数据"}</small></span><time>{stamp(s.at)}</time><Badge tone={statusTone(s.state)}>{STATUS[s.state]||s.state}</Badge></div>)}{!sources.length&&<p className="ad-empty">等待首次连接</p>}</div></div></Panel>;
 }
-function MonitoringWorkspace({value,error,model,sub,go,checks}){
+function MonitoringWorkspace({value,error,model,sub,go,checks,liveState,projectStatus}){
   const {sources,alerts,critical,warnings,stages}=model,monitor=stageBy(stages,"monitor")?.monitor;
   return <>
     <SmallKpis items={[
@@ -278,7 +278,7 @@ function MonitoringWorkspace({value,error,model,sub,go,checks}){
     ]}/>
     <div className="ws-two-col ws-align-start">
       <div className="ws-stack" id="ws-alerts"><LiveAlerts key={sub} alerts={alerts} known={Boolean(value)&&!error&&sources.every(s=>!["offline","unavailable"].includes(s.state))} initialFilter={["critical","warning","info"].includes(sub)?sub:"all"}/></div>
-      <div className="ws-stack" id="ws-sources"><SourcesPanel sources={sources}/><div className="ops-dashboard ws-legacy"><Heartbeat checks={checks} stamp={stamp}/></div></div>
+      <div className="ws-stack" id="ws-sources"><SourcesPanel sources={sources} liveState={liveState} projectStatus={projectStatus}/><div className="ops-dashboard ws-legacy"><Heartbeat checks={checks} stamp={stamp}/></div></div>
     </div>
     <Panel title="E01 监控与恢复处置" sub="实际巡检、通知、恢复及历史回执" className="ws-receipt-panel"><div id="ws-receipts" className="ops-dashboard ws-legacy">{monitor?<MonitorReceipts monitor={monitor}/>:<p className="ad-empty">E01 处置账本暂不可读</p>}</div></Panel>
     <RecentEvents events={value?.events||[]}/>
@@ -326,20 +326,21 @@ export function WorkspaceDashboard({value,error,working,refresh,checks,applyCont
     graphic:sum(workRows,r=>r.role==="article"&&r.status==="done"),prevGraphic:sum(prevRows,r=>r.role==="article"&&r.status==="done"),elapsed:elapsedInfo(workRows),
   };
   const projectStatus=error?"连接中断":!value?"正在连接":value.control?.mode!=="running"?(CONTROLS[value.control?.mode]||"状态待核实"):sources.some(s=>["offline","unavailable"].includes(s.state))?"部分来源中断":"系统在线";
+  const liveState=error?"offline":projectStatus==="系统在线"?"ok":"attention";
   const page=NAV.find(n=>n.id===route.id)||NAV[0],showPeriod=["overview","data-dashboard","accounts"].includes(route.id),trendProps={category,setCategory,metric,setMetric};
   return <div className="ad-dashboard ws-dashboard notranslate" lang="zh-CN" translate="no" data-dashboard-layout="full-width">
     <Sidebar route={route} go={go} stats={model} value={value} error={error}/>
     <div className="ws-main">
-      <header className="ws-header"><div className="ws-header-copy"><div className="ws-breadcrumb">内容运营 / {page.label}</div><div className="ad-title-row"><h1>{page.label}</h1>{value?.preview&&<Badge tone="blue">独立预览</Badge>}</div><p>{page.description}</p></div><div className="ws-header-actions"><span className={"ad-live "+(projectStatus==="系统在线"?"good":error?"bad":"warn")}><i/>{projectStatus}</span><small>{value?"更新 "+stamp(value.generatedAt)+"（北京时间）":"等待数据"}</small><button className="ad-button" onClick={()=>{refresh();history.reload();}} disabled={working}>↻ 刷新</button></div></header>
+      <header className="ws-header" data-status={liveState}><RuntimeParticles/><div className="ws-header-copy"><div className="ws-breadcrumb">内容运营 / {page.label}</div><div className="ad-title-row"><h1>{page.label}</h1>{value?.preview&&<Badge tone="blue">独立预览</Badge>}</div><p>{page.description}</p></div><div className="ws-header-actions"><span className={"ad-live "+(projectStatus==="系统在线"?"good":error?"bad":"warn")}><i/>{projectStatus}</span><small>{value?"更新 "+stamp(value.generatedAt)+"（北京时间）":"等待数据"}</small><button className="ad-button" onClick={()=>{refresh();history.reload();}} disabled={working}>↻ 刷新</button></div></header>
       {error&&<p className="ad-notice bad" role="status">实时连接中断，部分内容可能为上次读取结果。</p>}
       {showPeriod&&<PeriodSelector {...{preset,range,draft,setDraft,compare,setCompare,setPeriod,selectRange,today}}/>}
       <div className="ws-page" data-view={route.id}>
-        {route.id==="overview"&&<Overview {...{value,error,model,history,go,openHistory,trendProps}}/>}
+        {route.id==="overview"&&<Overview {...{value,error,model,history,go,openHistory,trendProps,liveState}}/>}
         {route.id==="data-dashboard"&&<AnalyticsPage {...{value,model,history,go,openHistory,trendProps,range,compare,detail,setDetail,historyRef}}/>}
         {route.id==="content-production"&&<ContentWorkspace {...{value,error,model,sub:route.sub,go}}/>}
         {route.id==="bots"&&<BotWorkspace key={route.sub} {...{value,model,sub:route.sub,go,openHistory}}/>}
         {route.id==="accounts"&&<AccountsWorkspace key={route.sub} {...{value,error,model,sub:route.sub,go}}/>}
-        {route.id==="monitor"&&<MonitoringWorkspace {...{value,error,model,sub:route.sub,go,checks}}/>}
+        {route.id==="monitor"&&<MonitoringWorkspace {...{value,error,model,sub:route.sub,go,checks,liveState,projectStatus}}/>}
         {route.id==="settings"&&<ManagementWorkspace {...{value,error,applyControl}}/>}
       </div>
       <footer className="ws-footer"><span>内容运营系统 · ai-b2b-pilot</span><span>北京时间 · 实时状态每 5 秒刷新 · 周期统计每 15 秒刷新</span></footer>

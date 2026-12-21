@@ -3,6 +3,24 @@ import React, { useEffect, useRef } from "react";
 export const POLL_SECONDS = 5;
 export const HEARTBEAT_LIMIT = 12;
 
+const HEADER_PARTICLES = Array.from({ length: 72 }, (_, index) => {
+  const lane = index % 4;
+  const position = (Math.floor(index / 4) + lane * .22) / 17.75;
+  const height = 49 + Math.sin(position * Math.PI * 4.2 + lane * .35) * 19 + (lane - 1.5) * 12;
+  return {
+    "--particle-x": `${(position * 100).toFixed(2)}%`,
+    "--particle-y": `${height.toFixed(2)}%`,
+    "--particle-size": `${[2, 3, 2.5, 2][lane]}px`,
+    "--particle-delay": `${(-position * 5.2 - lane * .13).toFixed(2)}s`,
+  };
+});
+
+export function RuntimeParticles() {
+  return <div className="ops-hero-particles ws-header-particles" aria-hidden="true">
+    {HEADER_PARTICLES.map((style, index) => <i key={index} style={style} />)}
+  </div>;
+}
+
 const ORB_SIZE = 480;
 const MIDPOINT = ORB_SIZE / 2;
 const ORB_RADIUS = 176;
@@ -24,13 +42,14 @@ const ORB_POINTS = Array.from({ length: POINT_COUNT }, (_, index) => {
     size: .76 + .24 * Math.sin(angle * .65 + y * 14),
   };
 });
+const COMPACT_ORB_POINTS = ORB_POINTS.filter((_, index) => index % 3 === 0);
 const ORB_COLORS = {
   ok: ["#244d46", "#30775e", "#459875", "#70c69b", "#bfebc8"],
   attention: ["#493629", "#785236", "#ac7750", "#d79d68", "#ebbe89"],
   offline: ["#332c36", "#583a42", "#82545b", "#a76872", "#c1848a"],
 };
 
-function drawOrb(context, palette, motion, magnet) {
+function drawOrb(context, palette, motion, magnet, compact) {
   const sinYaw = Math.sin(motion.angle);
   const cosYaw = Math.cos(motion.angle);
   const baseRadius = ORB_RADIUS + 3.5 * Math.sin(motion.seconds * 1.65);
@@ -44,7 +63,7 @@ function drawOrb(context, palette, motion, magnet) {
   const layers = palette.map(() => []);
   const trails = [];
   context.clearRect(0, 0, ORB_SIZE, ORB_SIZE);
-  for (const point of ORB_POINTS) {
+  for (const point of compact ? COMPACT_ORB_POINTS : ORB_POINTS) {
     const x = point.x * cosYaw + point.z * sinYaw;
     const depth = point.z * cosYaw - point.x * sinYaw;
     const y = point.y * COS_TILT - depth * SIN_TILT;
@@ -77,7 +96,7 @@ function drawOrb(context, palette, motion, magnet) {
     const pulse = .045 * Math.sin(motion.seconds * 2.4 - y * 3);
     const light = Math.max(0, .48 + front * .41 - x * .16 - y * .11 + pulse + influence * .7);
     const layer = Math.min(palette.length - 1, Math.floor(light * palette.length));
-    const size = (1.14 + Math.max(0, front) * 1.28) * point.size;
+    const size = (1.14 + Math.max(0, front) * 1.28) * point.size * (compact ? 1.7 : 1);
     layers[layer].push([px, py, size * (1 + influence * .42)]);
     if (influence > .15) {
       trails.push([px, py, px - (offsetX - projectedX) * .42, py - (offsetY - projectedY) * .42]);
@@ -106,7 +125,7 @@ function drawOrb(context, palette, motion, magnet) {
   }
 }
 
-export function RuntimeOrb({ state }) {
+export function RuntimeOrb({ state, compact = false }) {
   const field = useRef(null);
   const canvas = useRef(null);
   const motion = useRef({ angle: .35, seconds: 0 });
@@ -141,7 +160,7 @@ export function RuntimeOrb({ state }) {
         const seconds = step / 1000;
         motion.current.angle = (motion.current.angle + seconds * (.21 - .14 * magnet.power)) % (2 * Math.PI);
         motion.current.seconds += seconds;
-        drawOrb(context, palette, motion.current, magnet);
+        drawOrb(context, palette, motion.current, magnet, compact);
         last = now;
       }
       frame = requestAnimationFrame(tick);
@@ -173,10 +192,10 @@ export function RuntimeOrb({ state }) {
       }
       target.power = 0;
       magnet.power = 0;
-      drawOrb(context, palette, motion.current, magnet);
+      drawOrb(context, palette, motion.current, magnet, compact);
     }
 
-    drawOrb(context, palette, motion.current, magnet);
+    drawOrb(context, palette, motion.current, magnet, compact);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       syncMotion();
@@ -198,11 +217,11 @@ export function RuntimeOrb({ state }) {
       reduced.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", syncMotion);
     };
-  }, [state]);
+  }, [state, compact]);
 
-  return <div ref={field} className="ops-orb" data-status={state} aria-hidden="true">
+  return <span ref={field} className="ops-orb" data-status={state} aria-hidden="true">
     <canvas ref={canvas} width={ORB_SIZE} height={ORB_SIZE} />
-  </div>;
+  </span>;
 }
 
 export function Heartbeat({ checks, stamp }) {
