@@ -1,0 +1,176 @@
+{
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "formal_root": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14",
+  "article_refs": [
+    {
+      "order": 1,
+      "title": "AI越快越强，企业越需要重新设计任务验收标准",
+      "source_version": "article-01-v1",
+      "article_json_sha256": "3521995055ac4327882e2c51c454d4766f8ebcf2f3dc2b84b9bd131bfae9493f",
+      "title_summary_json_sha256": "932cb1ada1faa018e7930a118ad322d48427448f415d21a8bfa1b26b45a628f3",
+      "body_md_sha256": "a99c2ae0f343560fa4a128b52ac557b0a857e864e54bd94ffccee49a9a0056fd",
+      "paragraph_claim_refs": [
+        {
+          "heading": "模型能力不等于业务交付质量",
+          "refs": [
+            "claim-rss-auto-adb56d28425f87e50cf4ae20:announcement@1"
+          ]
+        },
+        {
+          "heading": "关键错误应当拥有一票否决权",
+          "refs": [
+            "claim-rss-auto-81e43a0091b2e750cdd4c889:announcement@1"
+          ]
+        },
+        {
+          "heading": "效率提升需要与信息覆盖同步验证",
+          "refs": [
+            "claim-rss-auto-1ae887d25b8b887ff3923d29:announcement@1"
+          ]
+        },
+        {
+          "heading": "先验证业务基线，再决定技术投入",
+          "refs": [
+            "claim-rss-auto-34ab640d1e328724647cbb6e:announcement@1",
+            "claim-rss-auto-5c8705cb6d8039fa293b716e:announcement@1"
+          ]
+        },
+        {
+          "heading": "建立四层业务验收框架",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "实时AI的新变化：说话时仍能观察画面",
+      "source_version": "article-02-v1",
+      "article_json_sha256": "919f29ffdd2d17faf328503088d42e0bb2ab083282b89fc3878ad2ff71071c77",
+      "title_summary_json_sha256": "7b0cce44cd9611024b38aaccea7269ac527d03212d7a24cd3346b3033c11cf6e",
+      "body_md_sha256": "a92cf4803756c6ad267a2eac07a26242a8f55d20cb11a6c03eef81aa5a89cdbd",
+      "paragraph_claim_refs": [
+        {
+          "heading": "看见画面与持续观察的区别",
+          "refs": [
+            "claim-rss-auto-2116446ef99f492f99a4868d:announcement@1"
+          ]
+        },
+        {
+          "heading": "从全双工音频扩展到视频",
+          "refs": [
+            "claim-rss-auto-232d65084e092ef08236e405:announcement@1",
+            "claim-rss-auto-2116446ef99f492f99a4868d:announcement@1"
+          ]
+        },
+        {
+          "heading": "用一次屏幕操作理解差别",
+          "refs": [
+            "claim-rss-auto-2116446ef99f492f99a4868d:announcement@1",
+            "claim-rss-auto-232d65084e092ef08236e405:announcement@1"
+          ]
+        },
+        {
+          "heading": "把交互时序纳入产品验收",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "从机器人演示到自动驾驶路测，真实交付仍有门槛",
+      "source_version": "article-03-v1",
+      "article_json_sha256": "7310f2142cff7de579d0de82e861eb9d2defb46e2b599fe545f815f9c37f689b",
+      "title_summary_json_sha256": "36dbb647f4ba4403013772fa764378927f82153385541c87d86a91f57245314a",
+      "body_md_sha256": "af2f19946dbea9459a7ed8a05c63038df52d7ddaed19e6aa6541c9c04771a0b9",
+      "paragraph_claim_refs": [
+        {
+          "heading": "完成演示不等于实现自主作业",
+          "refs": [
+            "claim-rss-voxel-home-robot-public-demo:announcement@1"
+          ]
+        },
+        {
+          "heading": "工业机器人更需要验证持续作业",
+          "refs": [
+            "claim-rss-auto-40fd25c059000f692a9f8e12:announcement@1"
+          ]
+        },
+        {
+          "heading": "公开路测与商业交付存在区别",
+          "refs": [
+            "claim-rss-geely-gasd-road-testing:announcement@1"
+          ]
+        },
+        {
+          "heading": "建立多维度的部署评价标准",
+          "refs": [
+            "claim-rss-auto-c7952e3a5b298b0eaf33cb78:announcement@1"
+          ]
+        }
+      ]
+    }
+  ],
+  "formal_pre_handoff_evidence_sha256": "c4f36304e0bba4391e3619b39d54fdc2d516973ae041b6bb3fe55bba5c8bdf13",
+  "formal_pre_handoff_evidence": {
+    "checked_at": "2026-12-21T02:05:58.707725+00:00",
+    "evidence": [
+      {
+        "ref": "claim-rss-auto-1ae887d25b8b887ff3923d29:announcement@1",
+        "source_url": "https://www.ithome.com/1/044/412.htm",
+        "source_sha256": "589a43e422210965051d92178220bf475ac526c0586c62b3f9cbca4b13a6623b"
+      },
+      {
+        "ref": "claim-rss-auto-2116446ef99f492f99a4868d:announcement@1",
+        "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "source_sha256": "aa7d911b9d5846503d49eb94eaaa6fc4d769e121a8d39ba2c8dd8fd9d29fc90a"
+      },
+      {
+        "ref": "claim-rss-auto-232d65084e092ef08236e405:announcement@1",
+        "source_url": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "source_sha256": "411b2144037f2eb1441c77abc12fe4e0fee796f0188ba8adf1b09a86845d3ac0"
+      },
+      {
+        "ref": "claim-rss-auto-34ab640d1e328724647cbb6e:announcement@1",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+        "source_sha256": "b347b84ba824d5e639d9713dd4a002ec7033955ad48819ab3fe0ac9e81aad67b"
+      },
+      {
+        "ref": "claim-rss-auto-40fd25c059000f692a9f8e12:announcement@1",
+        "source_url": "https://www.ithome.com/1/044/595.htm",
+        "source_sha256": "20ed3e7f33a670f28630a7f038bcae94f09952ca4dc33f6b1dd886fe8562cf32"
+      },
+      {
+        "ref": "claim-rss-auto-5c8705cb6d8039fa293b716e:announcement@1",
+        "source_url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+        "source_sha256": "a9a25a9f88be6c72b3a0804e4829f46c9a5c724d5a2f5ab63fb8b3825a6a56c2"
+      },
+      {
+        "ref": "claim-rss-auto-81e43a0091b2e750cdd4c889:announcement@1",
+        "source_url": "https://www.qbitai.com/2026/12/517972.html",
+        "source_sha256": "39ff7b6243a2963d00288230290208e2f959e1b72703f46780ed54d915c7f5f0"
+      },
+      {
+        "ref": "claim-rss-auto-adb56d28425f87e50cf4ae20:announcement@1",
+        "source_url": "https://www.ithome.com/1/044/395.htm",
+        "source_sha256": "2c6c6305ed9ad9182eb2fa1fa569f72c478310994b9d4f8945f1d29f49426b93"
+      },
+      {
+        "ref": "claim-rss-auto-c7952e3a5b298b0eaf33cb78:announcement@1",
+        "source_url": "https://www.ithome.com/1/044/397.htm",
+        "source_sha256": "d52caa2474ee879aeac2b68d001a8dfedc9f4d207057244ed1e742cac6ddf079"
+      },
+      {
+        "ref": "claim-rss-geely-gasd-road-testing:announcement@1",
+        "source_url": "https://www.ithome.com/1/042/459.htm",
+        "source_sha256": "f9a27c7caa976f129fd4eee45c304686946680504d10d4a42703f8826c118189"
+      },
+      {
+        "ref": "claim-rss-voxel-home-robot-public-demo:announcement@1",
+        "source_url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+        "source_sha256": "8ae775ad5ce6a68ed7eb9ceacc04a6c3fee430261912c0b296e4f7bc78127b2c"
+      }
+    ],
+    "rules_version": "V03"
+  },
+  "scope": "只读复制既有证据引用与哈希，W353 未重新核验全部外部新闻事件。"
+}

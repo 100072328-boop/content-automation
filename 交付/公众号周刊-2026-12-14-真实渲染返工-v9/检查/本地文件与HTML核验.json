@@ -1,0 +1,381 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-21T17:12:22+08:00",
+  "work": "W353",
+  "deterministic_result": "pass",
+  "images": [
+    {
+      "order": 1,
+      "cover": {
+        "file": "封面/01-验收标准-封面-900x383.png",
+        "bytes": 243901,
+        "sha256": "e1a8944ac95fca1ca0cc8d61a84ffa8d3e42b55d19482433c8fc2a6ccdfe0bde",
+        "width": 900,
+        "height": 383,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "crop": {
+        "file": "封面/01-验收标准-中央方裁-383x383.png",
+        "bytes": 128967,
+        "sha256": "f863a3aa2dd3a75f993dd1b43c9fc7df1b10b86c075177f06aa1e4a955528e06",
+        "width": 383,
+        "height": 383,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "crop_box": [
+        258,
+        0,
+        641,
+        383
+      ],
+      "crop_pixel_equal": true,
+      "body": {
+        "file": "正文配图/01-四层业务验收框架.png",
+        "bytes": 268881,
+        "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+        "width": 1200,
+        "height": 760,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      }
+    },
+    {
+      "order": 2,
+      "cover": {
+        "file": "封面/02-持续观察-封面-900x383.png",
+        "bytes": 384055,
+        "sha256": "71fc97cc410f10579947969c68c9a815e60202dd8ea4b81c81e3f111b5b087cc",
+        "width": 900,
+        "height": 383,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "crop": {
+        "file": "封面/02-持续观察-中央方裁-383x383.png",
+        "bytes": 130296,
+        "sha256": "b8d4713da9cff5a7829e3a3ba05bc71f80bd2d1f9bf1f100091cc699e1adf5fa",
+        "width": 383,
+        "height": 383,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "crop_box": [
+        258,
+        0,
+        641,
+        383
+      ],
+      "crop_pixel_equal": true,
+      "body": {
+        "file": "正文配图/02-说话时仍观察机制.png",
+        "bytes": 312193,
+        "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+        "width": 1200,
+        "height": 760,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      }
+    },
+    {
+      "order": 3,
+      "cover": {
+        "file": "封面/03-物理AI交付-封面-900x383.png",
+        "bytes": 155078,
+        "sha256": "b9fc716a0b82f99f7440da9c34440c0e72671c9f1d380d66be3737353d763492",
+        "width": 900,
+        "height": 383,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "crop": {
+        "file": "封面/03-物理AI交付-中央方裁-383x383.png",
+        "bytes": 126884,
+        "sha256": "d0a4053047b49829e875317a766431389e519582e7187ab0fd8991ef7284b65c",
+        "width": 383,
+        "height": 383,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "crop_box": [
+        258,
+        0,
+        641,
+        383
+      ],
+      "crop_pixel_equal": true,
+      "body": {
+        "file": "正文配图/03-物理AI部署四维.png",
+        "bytes": 292296,
+        "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+        "width": 1200,
+        "height": 760,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      }
+    }
+  ],
+  "html": [
+    {
+      "file": "逐篇发布/01-AI越快越强-任务验收标准.html",
+      "bytes": 8415,
+      "sha256": "d8a0b839d838979221affc9b6b2279184c91b997811e5d1d64c07b1def901f4a",
+      "characters": 5539,
+      "orders": [
+        1
+      ],
+      "formal_title_summary_author_body_exact": true,
+      "reader_html_validator": "pass",
+      "no_url_link_source_heading_ai_notice": "pass",
+      "local_images": [
+        "封面/01-验收标准-封面-900x383.png",
+        "正文配图/01-四层业务验收框架.png"
+      ],
+      "local_image_count": 2,
+      "rendered_browser_layout": "not_verified_in_W353"
+    },
+    {
+      "file": "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+      "bytes": 6735,
+      "sha256": "0bf2eca6b195264503b8d25a885a7da3c15e49b272bedbc686dd9b2f90b5e5c5",
+      "characters": 4891,
+      "orders": [
+        2
+      ],
+      "formal_title_summary_author_body_exact": true,
+      "reader_html_validator": "pass",
+      "no_url_link_source_heading_ai_notice": "pass",
+      "local_images": [
+        "封面/02-持续观察-封面-900x383.png",
+        "正文配图/02-说话时仍观察机制.png"
+      ],
+      "local_image_count": 2,
+      "rendered_browser_layout": "not_verified_in_W353"
+    },
+    {
+      "file": "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html",
+      "bytes": 7211,
+      "sha256": "7d56790311303033304d2ff445ebdecf7072622d2188200e12b4a21b7f1e2ef6",
+      "characters": 5099,
+      "orders": [
+        3
+      ],
+      "formal_title_summary_author_body_exact": true,
+      "reader_html_validator": "pass",
+      "no_url_link_source_heading_ai_notice": "pass",
+      "local_images": [
+        "封面/03-物理AI交付-封面-900x383.png",
+        "正文配图/03-物理AI部署四维.png"
+      ],
+      "local_image_count": 2,
+      "rendered_browser_layout": "not_verified_in_W353"
+    },
+    {
+      "file": "整期发布.html",
+      "bytes": 16473,
+      "sha256": "a924accc500c7f39d6c0ff0d58dbabb892f0b60abda7c3487a516cdc387340cd",
+      "characters": 9547,
+      "orders": [
+        1,
+        2,
+        3
+      ],
+      "formal_title_summary_author_body_exact": true,
+      "reader_html_validator": "pass",
+      "no_url_link_source_heading_ai_notice": "pass",
+      "local_images": [
+        "封面/01-验收标准-封面-900x383.png",
+        "正文配图/01-四层业务验收框架.png",
+        "封面/02-持续观察-封面-900x383.png",
+        "正文配图/02-说话时仍观察机制.png",
+        "封面/03-物理AI交付-封面-900x383.png",
+        "正文配图/03-物理AI部署四维.png"
+      ],
+      "local_image_count": 6,
+      "rendered_browser_layout": "not_verified_in_W353"
+    },
+    {
+      "file": "整期预览.html",
+      "bytes": 16708,
+      "sha256": "570af163fce59cc0e7d8aa6afc6cb2a72611c7459258acd272a2b81a156728e1",
+      "characters": 9679,
+      "orders": [
+        1,
+        2,
+        3
+      ],
+      "formal_title_summary_author_body_exact": true,
+      "reader_html_validator": "pass",
+      "no_url_link_source_heading_ai_notice": "pass",
+      "local_images": [
+        "封面/01-验收标准-封面-900x383.png",
+        "正文配图/01-四层业务验收框架.png",
+        "封面/02-持续观察-封面-900x383.png",
+        "正文配图/02-说话时仍观察机制.png",
+        "封面/03-物理AI交付-封面-900x383.png",
+        "正文配图/03-物理AI部署四维.png"
+      ],
+      "local_image_count": 6,
+      "rendered_browser_layout": "not_verified_in_W353"
+    }
+  ],
+  "mobile_previews": [
+    {
+      "file": "手机预览/01-四层业务验收框架-600px实宽.png",
+      "bytes": 112173,
+      "sha256": "32b8a1b2236b4ade92682571a381ef9108aebbe99f885907d820e33836a33141",
+      "width": 600,
+      "height": 380,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/02-说话时仍观察机制-600px实宽.png",
+      "bytes": 136565,
+      "sha256": "ec46f49cb8cffed40d1ecfa09e214b95f3857bd0b06e032bb22180e3173dd1da",
+      "width": 600,
+      "height": 380,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/03-物理AI部署四维-600px实宽.png",
+      "bytes": 122032,
+      "sha256": "df773aa7e446231de4bb549c0ecd6f7a14c1d96626e9f49290424e22156c846a",
+      "width": 600,
+      "height": 380,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/中央方裁三张-原寸并排.png",
+      "bytes": 401581,
+      "sha256": "a31c5b8e6cf07ad0d8ab39d18d5b235487f43986124a48ff6e338e1e75f2f467",
+      "width": 1200,
+      "height": 458,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/单张-360px/01-验收标准-360px.png",
+      "bytes": 53426,
+      "sha256": "ba42dabcf6054e548dbfdea2305b13978a3d9d57e92e64d7f9fab3996a20e5dc",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/单张-360px/02-持续观察-360px.png",
+      "bytes": 72529,
+      "sha256": "ad2570734afa89cc2caa48cd0cbd9505ae3fee135e198492055062b561a36a32",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/单张-360px/03-物理AI交付-360px.png",
+      "bytes": 41744,
+      "sha256": "2e8a472455dd28e851f982a7e64f21a1ab5c6f27138a04ef265187af8725af70",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/正文图600px实宽合览.png",
+      "bytes": 419862,
+      "sha256": "de78b40cbca5b915189b1073ce5aed6ec915b89c131926a118fb2f0c6b3410f4",
+      "width": 660,
+      "height": 1418,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机宽度合览.png",
+      "bytes": 406833,
+      "sha256": "809fe1c6bb71cab78074c440de04523f56aeced2338fd426c4f6aff61de0dc26",
+      "width": 820,
+      "height": 916,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "old_w352_files_unchanged_count": 43,
+  "old_w352_files_unchanged": [
+    "整期预览.html",
+    "发布顺序与标题摘要.json",
+    "手机宽度合览.png",
+    "发布顺序与标题摘要.md",
+    "整期发布.html",
+    "检查/封面渲染日志.txt",
+    "检查/正文图渲染日志.txt",
+    "手机预览/01-四层业务验收框架-600px实宽.png",
+    "手机预览/02-说话时仍观察机制-600px实宽.png",
+    "手机预览/正文图600px实宽合览.png",
+    "手机预览/03-物理AI部署四维-600px实宽.png",
+    "手机预览/中央方裁三张-原寸并排.png",
+    "封面/02-持续观察-中央方裁-383x383.png",
+    "封面/02-持续观察-封面-900x383.png",
+    "封面/01-验收标准-中央方裁-383x383.png",
+    "封面/03-物理AI交付-中央方裁-383x383.png",
+    "封面/03-物理AI交付-封面-900x383.png",
+    "封面/01-验收标准-封面-900x383.png",
+    "原始素材/01-asawin-CC0-original.jpg",
+    "原始素材/02-usda-wic-PDM-original.jpg",
+    "原始素材/Optimus-showroom_960x1707.jpg",
+    "原始素材/Cybercab_1280x852.jpg",
+    "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+    "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html",
+    "逐篇发布/01-AI越快越强-任务验收标准.html",
+    "制作脚本/make_cutouts.py",
+    "制作脚本/render_body_v9.py",
+    "制作脚本/build_mobile_previews_v9.py",
+    "制作脚本/foreground_mask.swift",
+    "制作脚本/build_publish_html_v9.py",
+    "制作脚本/render_covers_v9.py",
+    "正文配图/01-四层业务验收框架.png",
+    "正文配图/03-物理AI部署四维.png",
+    "正文配图/02-说话时仍观察机制.png",
+    "制作素材/蒙版/Cybercab-all.png",
+    "制作素材/蒙版/Optimus-instance-1.png",
+    "制作素材/蒙版/Optimus-all.png",
+    "制作素材/蒙版/Cybercab-instance-1.png",
+    "制作素材/抠像/Optimus-抠像-RGBA.png",
+    "制作素材/抠像/Cybercab-抠像-RGBA.png",
+    "手机预览/单张-360px/01-验收标准-360px.png",
+    "手机预览/单张-360px/02-持续观察-360px.png",
+    "手机预览/单张-360px/03-物理AI交付-360px.png"
+  ],
+  "backup": "/Users/luoxiaorong/Desktop/内容自动化/work/wechat-2026-12-14-visual-rework-v9-backup-1702",
+  "formal_content_match": "pass",
+  "concrete_structure_review": "pass",
+  "overall_production_status": "local_candidate_needs_review_or_revision",
+  "c05_status": "not_reviewed",
+  "unverified": [
+    "公众号后台粘贴及实际移动端渲染",
+    "正式公开许可履约",
+    "用户视觉认可",
+    "C05独立质检"
+  ]
+}

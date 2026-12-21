@@ -24,12 +24,12 @@ STYLE = """
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif;line-height:1.9}
 .page{max-width:820px;margin:0 auto;padding:32px 22px 64px}
-.article,.issue-head{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:42px 52px 44px;box-shadow:0 16px 44px rgba(23,41,64,.055)}
+.story,.issue-head{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:42px 52px 44px;box-shadow:0 16px 44px rgba(23,41,64,.055)}
 .issue-head{margin-bottom:22px;padding:36px 52px 32px}
 .story+.story{margin-top:28px}
 .kicker,.issue-kicker{margin:0 0 8px;color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.13em}
 .issue-kicker{font-size:15px}
-.article h1,.issue-head h1{font-size:36px;line-height:1.42;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+.story h1,.issue-head h1{font-size:36px;line-height:1.42;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
 .issue-head h1{font-size:40px;letter-spacing:-.025em}
 .summary{font-size:17px;line-height:1.8;color:var(--sub);margin:0 0 14px}
 .byline{font-size:13px;color:var(--muted);margin:0;letter-spacing:.02em}
@@ -53,8 +53,8 @@ figcaption{font-size:12.5px;line-height:1.75;color:var(--muted);margin:10px 0 0;
 .internal-banner strong{color:#fff}
 @media(max-width:700px){
   .page{padding:14px 10px 34px}
-  .article,.issue-head{padding:27px 20px 30px;border-radius:14px}
-  .article h1{font-size:28px}
+  .story,.issue-head{padding:27px 20px 30px;border-radius:14px}
+  .story h1{font-size:28px}
   .issue-head h1{font-size:30px}
   .summary{font-size:16px}
   .story-body h2{font-size:21px;margin-top:27px}
@@ -66,7 +66,7 @@ figcaption{font-size:12.5px;line-height:1.75;color:var(--muted);margin:10px 0 0;
 @media print{
   body{background:#fff}
   .page{max-width:none;padding:0}
-  .article,.issue-head{box-shadow:none;border:0;border-radius:0;padding:0;margin:0 0 24px}
+  .story,.issue-head{box-shadow:none;border:0;border-radius:0;padding:0;margin:0 0 24px}
   .story{break-inside:auto}
   .internal-banner{display:none}
 }
@@ -187,11 +187,10 @@ def main():
     full_body = []
     full_body.append('<header class="issue-head">')
     full_body.append('<p class="issue-kicker">公众号周刊</p>')
-    full_body.append('<h1>AI 怎么改变工作，不只是一张评分表</h1>')
-    full_body.append('<p class="summary">从任务验收、实时交互到物理 AI 部署，本期把三件独立的技术进展放在同一张“交付”桌前。</p>')
+    full_body.append('<h1>AI 周度观察：验收、实时交互与物理 AI</h1>')
     full_body.append('<p class="issue-meta">2026-12-14 · 本期共三篇 · 按头条、次条、次条-2 编排</p>')
     full_body.append('<ol class="toc">')
-    for article, spec in zip(data, ARTICLES):
+    for (article, meta), spec in zip(data, ARTICLES):
         full_body.append(f'<li>{esc(article["title"])}</li>')
     full_body.append('</ol>')
     full_body.append('</header>')

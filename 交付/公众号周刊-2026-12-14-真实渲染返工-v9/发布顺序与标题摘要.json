@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "version": "v9",
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "issue_date": "2026-12-14",
+  "publish_mode": "manual_handoff",
+  "status": "C03 local candidate pending C05 independent review; not published",
+  "issue_html": "整期发布.html",
+  "issue_preview_html": "整期预览.html",
+  "articles": [
+    {
+      "order": 1,
+      "position": "头条",
+      "role": "main",
+      "title": "AI越快越强，企业越需要重新设计任务验收标准",
+      "summary": "模型综合评分、生成速度和实际业务质量并非同一指标。从模型可靠性、金融任务评测、新闻写作研究到模型定制流程，企业需要建立一套兼顾关键错误、交付质量、核验成本与资源投入的验收体系。",
+      "author": "远朔科技",
+      "cover": "封面/01-验收标准-封面-900x383.png",
+      "cover_square": "封面/01-验收标准-中央方裁-383x383.png",
+      "inline_figure": "正文配图/01-四层业务验收框架.png",
+      "publish_html": "逐篇发布/01-AI越快越强-任务验收标准.html",
+      "source_position": 1,
+      "publish_order": 1
+    },
+    {
+      "order": 2,
+      "position": "次条",
+      "role": "secondary",
+      "title": "实时AI的新变化：说话时仍能观察画面",
+      "summary": "能够读取画面，不等于在说话时仍能持续感知画面。从Google和OpenAI的最新模型发布看实时交互的机制变化，以及AI助手需要重新验证的三项体验指标。",
+      "author": "远朔科技",
+      "cover": "封面/02-持续观察-封面-900x383.png",
+      "cover_square": "封面/02-持续观察-中央方裁-383x383.png",
+      "inline_figure": "正文配图/02-说话时仍观察机制.png",
+      "publish_html": "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+      "source_position": 2,
+      "publish_order": 2
+    },
+    {
+      "order": 3,
+      "position": "次条-2",
+      "role": "secondary",
+      "title": "从机器人演示到自动驾驶路测，真实交付仍有门槛",
+      "summary": "机器人现场演示、工业新品发布与自动驾驶公开道路测试，分别代表不同性质的技术进展。判断物理AI产品的实际价值，需要区分自主程度、环境适配、运行可靠性与交付条件。",
+      "author": "远朔科技",
+      "cover": "封面/03-物理AI交付-封面-900x383.png",
+      "cover_square": "封面/03-物理AI交付-中央方裁-383x383.png",
+      "inline_figure": "正文配图/03-物理AI部署四维.png",
+      "publish_html": "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html",
+      "source_position": 3,
+      "publish_order": 3
+    }
+  ]
+}

@@ -267,8 +267,10 @@ def draw_02(out: Path) -> None:
 
     # observation rail spans the same interval as speech
     a.rr((94, 553, 1102, 583), 15, fill=(215, 240, 236))
-    a.line([(112, 568), (1078, 568)], TEAL, 3.2)
-    a.polygon([(1093, 568), (1075, 560), (1075, 576)], TEAL)
+    # The rail is a filled band; draw the arrow strictly in the empty gap.
+    # Do not draw a line through either text label.
+    a.line([(542, 568), (632, 568)], TEAL, 2.4)
+    a.polygon([(646, 568), (632, 561), (632, 575)], TEAL)
     a.ellipse((108, 562, 120, 574), fill=TEAL)
     a.text(132, 558, "持续观察（示意）：画面仍在输入", 22, TEAL_DK, "bold")
     a.text(779, 558, "变化发生在说话期间", 22, TEAL_DK, "bold")

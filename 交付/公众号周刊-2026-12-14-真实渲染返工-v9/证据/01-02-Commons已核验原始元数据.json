@@ -1,0 +1,194 @@
+{
+  "record_type": "subset_of_actual_prior_api_response",
+  "source_path": "/Users/luoxiaorong/Desktop/内容自动化/work/wechat-2026-12-14-cover-rework-v4/授权原件/三件素材-Commons实时核验.json",
+  "source_sha256": "3016d8cd497aca77028e0fa557dbbdc3b71d203ba9d4dc149e352125e3a958b6",
+  "captured_on": "2026-12-21 (v4)",
+  "query": {
+    "pages": [
+      {
+        "pageid": 164578467,
+        "ns": 6,
+        "title": "File:Journey-achievement-arms-business-businessman-calculating-1575617.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "timestamp": "2025-05-02T23:28:26Z",
+            "user": "Lojwe",
+            "size": 10625021,
+            "width": 6000,
+            "height": 4000,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Journey-achievement-arms-business-businessman-calculating-1575617.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Journey-achievement-arms-business-businessman-calculating-1575617.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/164578467",
+            "sha1": "f4d41a9dc220e13bd2317ac3517d983f04050d70",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2025-05-02 23:28:26",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "Journey-achievement-arms-business-businessman-calculating-1575617",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "CC-Zero|Entrepreneurs|Freelancers",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "Hand business woman pointing paper data analyze chart on desk at office room.young girl writing into her diary about recipient address on mailing envelope,female hands sending letter,business concept",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2019-02-13",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://pxhere.com/es/photo/1575617\">https://pxhere.com/es/photo/1575617</a>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://pxhere.com/es/photographer/2102671\">asawin</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Zero, Public Domain Dedication",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "false",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      },
+      {
+        "pageid": 184626954,
+        "ns": 6,
+        "title": "File:WIC, Seattle, Washington (20241113-USDA-FNS-UNK-0029).jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "timestamp": "2026-02-21T06:06:26Z",
+            "user": "OptimusPrimeBot",
+            "size": 27478022,
+            "width": 8100,
+            "height": 5403,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/WIC%2C_Seattle%2C_Washington_%2820241113-USDA-FNS-UNK-0029%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:WIC,_Seattle,_Washington_(20241113-USDA-FNS-UNK-0029).jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184626954",
+            "sha1": "b317b8827088c6c3f527751b279e7bd1e2d677d9",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2026-02-21 06:06:26",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "WIC, Seattle, Washington (20241113-USDA-FNS-UNK-0029)",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "WIC|PD USDA|Flickr images missing SDC creator|United States photographs taken on 2024-11-13|Flickr images reviewed by FlickreviewR 2|Files from U.S. Department of Agriculture Flickr stream|U.S. Department of Agriculture Flickr files uploaded by OptimusPrimeBot|Flickr images missing SDC published in",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "WIC staff member with headset looks at computer screen in WIC clinic in Seattle, WA. (September 2024).",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "Taken on 13 November 2024, 15:03:54",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/usdagov/54294330137\">20241113-USDA-FNS-UNK-0029</a>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/usdagov/\">USDAgov</a>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "Public domain",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Public domain",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "false",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Copyrighted": {
+                "value": "False",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "pd",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

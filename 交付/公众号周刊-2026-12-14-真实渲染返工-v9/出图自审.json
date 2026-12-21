@@ -1,0 +1,753 @@
+{
+  "schema_version": "1.1",
+  "work": "W353",
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "reviewer": "C03 跨行业内容图文 Bot",
+  "reviewed_at": "2026-12-21T17:12:22+08:00",
+  "scope": "打开九张发布候选 PNG 原图、真实素材、360px 封面合览与600px 正文合览；本次不重新设计，非 C05。",
+  "production_verdict": "needs_revision_for_release",
+  "concrete_structure_review": "pass",
+  "concrete_structure_scope": "逐图可见面积与原片对照；并不表示方裁主视觉完整性或出版许可通过。",
+  "structure_review": [
+    {
+      "order": 1,
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "sha256": "e1a8944ac95fca1ca0cc8d61a84ffa8d3e42b55d19482433c8fc2a6ccdfe0bde",
+      "presence": "present",
+      "objects": [
+        {
+          "name": "持笔手及前臂",
+          "kind": "human",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "可见拇指与食指/中指自然夹握笔杆，手掌与腕部连续接前臂及袖口，指节无错连；手、笔在近处，前臂向右上延展，比例和前后关系与原片相同。",
+          "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "金属笔与纸面",
+          "kind": "object",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "笔杆笔尖轴线连续，手指在笔杆前后包握；笔尖接近下缘纸面，未漂浮或穿透，报表与桌面斜线保持原片透视。",
+          "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "桌面、窗框及局部文件",
+          "kind": "scene",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "窗框横向延伸、文件叠放于桌面，右侧身体被自然裁边；无额外几何生成或错误连接。",
+          "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "order": 2,
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "sha256": "f863a3aa2dd3a75f993dd1b43c9fc7df1b10b86c075177f06aa1e4a955528e06",
+      "presence": "present",
+      "objects": [
+        {
+          "name": "员工作业的手腕与持笔手可见部分",
+          "kind": "human",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "可见食指/拇指夹握、手掌与腕部到袖口连贯，指尖在左边缘自然离画，并非额外或畸形手指；前臂斜向与实图一致。",
+          "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "笔杆、纸面与窗框可见部分",
+          "kind": "object",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "笔杆斜向连续、握持自然；笔尖在左下边界之外，纸面及窗台原始透视未发生拉伸，裁切不等于部件缺失。",
+          "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "order": 3,
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "sha256": "71fc97cc410f10579947969c68c9a815e60202dd8ea4b81c81e3f111b5b087cc",
+      "presence": "present",
+      "objects": [
+        {
+          "name": "WIC工作人员侧脸",
+          "kind": "human",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "可见眼睑、鼻梁、嘴唇与下颌自然侧视轮廓，耳麦覆盖耳部；眼睛朝左屏幕、肤色和发际线自然，颈部与头部连贯，未造面部或变形。",
+          "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "头戴式耳麦及话筒",
+          "kind": "device",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "头梁在头顶部延伸至圆形耳罩，麦杆从耳罩斜向嘴旁，末端完整且未刺入鼻口；耳罩圆形受视角影响、比例与实图一致。",
+          "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "显示器及背景办公环境",
+          "kind": "device",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "左下屏幕边框矩形、失焦画面连贯，显示器与人物保持前后关系；柜体/墙面不见错接，显示器底部在画布外。",
+          "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "order": 4,
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "sha256": "b8d4713da9cff5a7829e3a3ba05bc71f80bd2d1f9bf1f100091cc699e1adf5fa",
+      "presence": "present",
+      "objects": [
+        {
+          "name": "工作人员可见侧脸",
+          "kind": "human",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "眼睑、鼻尖、嘴唇、下颌呈原片同一侧脸轮廓；头部右侧被边界自然裁掉，未拉伸，脸部比例与横图精确裁切一致。",
+          "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "耳麦麦杆可见部分",
+          "kind": "device",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "麦杆末端在嘴旁，向右上延伸出画，没有错误断裂或穿脸；耳罩及头梁在裁区外，完整连接可在同版横图及原片核对，方图不推断不可见部分。",
+          "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "失焦电脑显示器可见部分",
+          "kind": "device",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "上边框与屏幕右缘仍是正常平直透视，人在右、屏幕在左；下框出画，无异常变形。",
+          "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "order": 5,
+      "file": "封面/03-物理AI交付-封面-900x383.png",
+      "sha256": "b9fc716a0b82f99f7440da9c34440c0e72671c9f1d380d66be3737353d763492",
+      "presence": "present",
+      "objects": [
+        {
+          "name": "Tesla Optimus",
+          "kind": "robot",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "正面黑色镜面头部连颈、白胸壳与肩关节对称；左右上臂—肘—前臂—双手连贯，盆骨—两腿—膝—小腿—脚连接自然；保留原片支撑杆和展台，脚在底座上，未改机器人比例。",
+          "reference": "原始素材/Optimus-showroom_960x1707.jpg；Commons 真实 Tesla 展示机器人，正面。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "Tesla Cybercab",
+          "kind": "vehicle",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "金色车身、连续弧形车顶/玻璃、车门侧面、细长前灯带、前后可见轮胎均对应原片；近前轮大、远后轮小，轮胎位于原轮拱，车窗与车身边线相接自然；后轮区域边缘有摄影抠像细小不整齐，但未破坏部件连接。",
+          "reference": "原始素材/Cybercab_1280x852.jpg；Commons 真实 Tesla 展示车辆左前 3/4 视图。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "机器人实拍展台与支撑杆",
+          "kind": "exhibit",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "原片中央黑支撑杆自两腿之间延至圆形脚座；底部多边形展台与说明牌完整，顶面/侧面透视匹配原片。底座并非机器人脚部变形。",
+          "reference": "原始素材/Optimus-showroom_960x1707.jpg；Commons 真实 Tesla 展示机器人，正面。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "order": 6,
+      "file": "封面/03-物理AI交付-中央方裁-383x383.png",
+      "sha256": "d0a4053047b49829e875317a766431389e519582e7187ab0fd8991ef7284b65c",
+      "presence": "present",
+      "objects": [
+        {
+          "name": "Tesla Optimus",
+          "kind": "robot",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "黑头、白胸、双肩双肘、手指轮廓、两腿和脚及支撑杆可见，头到脚保持原片正面比例；底座下缘完整。",
+          "reference": "原始素材/Optimus-showroom_960x1707.jpg；Commons 真实 Tesla 展示机器人，正面。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "Tesla Cybercab",
+          "kind": "vehicle",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "车顶、侧门、前灯条与前后可见轮胎保持原图相接，前轮较大对应原图近大远小；车鼻贴右界是精确横图裁切，轮胎及车身关系未扭曲。",
+          "reference": "原始素材/Cybercab_1280x852.jpg；Commons 真实 Tesla 展示车辆左前 3/4 视图。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        },
+        {
+          "name": "Optimus 展台",
+          "kind": "exhibit",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "脚落在圆台，支架自两腿之间延至脚座，前牌位于台座前端，台面与侧面保留原透视。",
+          "reference": "原始素材/Optimus-showroom_960x1707.jpg；Commons 真实 Tesla 展示机器人，正面。",
+          "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "order": 7,
+      "file": "正文配图/01-四层业务验收框架.png",
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "presence": "none",
+      "objects": [],
+      "result": "not_applicable_no_concrete_subject"
+    },
+    {
+      "order": 8,
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "presence": "none",
+      "objects": [],
+      "result": "not_applicable_no_concrete_subject"
+    },
+    {
+      "order": 9,
+      "file": "正文配图/03-物理AI部署四维.png",
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "presence": "none",
+      "objects": [],
+      "result": "not_applicable_no_concrete_subject"
+    }
+  ],
+  "images": [
+    {
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "bytes": 243901,
+      "sha256": "e1a8944ac95fca1ca0cc8d61a84ffa8d3e42b55d19482433c8fc2a6ccdfe0bde",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "order": 1,
+      "kind": "封面01 横版",
+      "opened_original": true,
+      "layout_observation": "上方深海军蓝、白色两行主标题和浅蓝副题；标题同左缘，照片在下方，文字与手部不重叠，先读验收再看实景。",
+      "mobile_observation": "360px 主标题清楚，副题细小；手、笔与报表可见，但画面仍属于纸质财务式核阅隐喻，并非 AI 业务验收真实工作流。",
+      "theme_and_crop_verdict": "needs_revision",
+      "remaining_risk": "主题贴合度有限：仍是用户此前指出的报表/握笔语义；非直接 AI 应用验收。",
+      "structure_review": {
+        "presence": "present",
+        "objects": [
+          {
+            "name": "持笔手及前臂",
+            "kind": "human",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "可见拇指与食指/中指自然夹握笔杆，手掌与腕部连续接前臂及袖口，指节无错连；手、笔在近处，前臂向右上延展，比例和前后关系与原片相同。",
+            "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "金属笔与纸面",
+            "kind": "object",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "笔杆笔尖轴线连续，手指在笔杆前后包握；笔尖接近下缘纸面，未漂浮或穿透，报表与桌面斜线保持原片透视。",
+            "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "桌面、窗框及局部文件",
+            "kind": "scene",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "窗框横向延伸、文件叠放于桌面，右侧身体被自然裁边；无额外几何生成或错误连接。",
+            "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          }
+        ],
+        "result": "pass",
+        "reason": "逐张实看；真实照片对应可见主体的结构、比例、透视、连接；不把裁出画框的区域写为已观察。"
+      }
+    },
+    {
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "bytes": 128967,
+      "sha256": "f863a3aa2dd3a75f993dd1b43c9fc7df1b10b86c075177f06aa1e4a955528e06",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "order": 2,
+      "kind": "封面01 方裁",
+      "opened_original": true,
+      "layout_observation": "主标题、副题均完整；照片由下部进入，手掌和笔杆保留，左侧指尖与笔尖被边框自然裁掉，尚能读作核阅。",
+      "mobile_observation": "原寸方裁主标题清楚，副题可读；不能作为无遮挡完整手势，图本身仍偏普通审表。",
+      "theme_and_crop_verdict": "needs_revision",
+      "remaining_risk": "方裁裁掉笔尖/部分手指，主题仅靠标题和可见动作，非完整审阅场景。",
+      "structure_review": {
+        "presence": "present",
+        "objects": [
+          {
+            "name": "员工作业的手腕与持笔手可见部分",
+            "kind": "human",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "可见食指/拇指夹握、手掌与腕部到袖口连贯，指尖在左边缘自然离画，并非额外或畸形手指；前臂斜向与实图一致。",
+            "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "笔杆、纸面与窗框可见部分",
+            "kind": "object",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "笔杆斜向连续、握持自然；笔尖在左下边界之外，纸面及窗台原始透视未发生拉伸，裁切不等于部件缺失。",
+            "reference": "原始素材/01-asawin-CC0-original.jpg；实际打开真实手持笔摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          }
+        ],
+        "result": "pass",
+        "reason": "逐张实看；真实照片对应可见主体的结构、比例、透视、连接；不把裁出画框的区域写为已观察。"
+      }
+    },
+    {
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "bytes": 384055,
+      "sha256": "71fc97cc410f10579947969c68c9a815e60202dd8ea4b81c81e3f111b5b087cc",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "order": 3,
+      "kind": "封面02 横版",
+      "opened_original": true,
+      "layout_observation": "照片满幅，文字在偏左暗区，右侧人物朝左看显示器；标题与眼睛隔开，话筒斜向嘴边不遮主标题；屏幕不带可读客户资料。",
+      "mobile_observation": "360px 双行短标题清楚，副题较细；可读眼睛、耳麦和屏幕，静态闭口不证明在说话或同时感知。",
+      "theme_and_crop_verdict": "needs_revision",
+      "remaining_risk": "仍是 WIC 诊所日常办公照，不是当代实时 AI 视觉交互画面；主标题弥补了静态照片语义。",
+      "structure_review": {
+        "presence": "present",
+        "objects": [
+          {
+            "name": "WIC工作人员侧脸",
+            "kind": "human",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "可见眼睑、鼻梁、嘴唇与下颌自然侧视轮廓，耳麦覆盖耳部；眼睛朝左屏幕、肤色和发际线自然，颈部与头部连贯，未造面部或变形。",
+            "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "头戴式耳麦及话筒",
+            "kind": "device",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "头梁在头顶部延伸至圆形耳罩，麦杆从耳罩斜向嘴旁，末端完整且未刺入鼻口；耳罩圆形受视角影响、比例与实图一致。",
+            "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "显示器及背景办公环境",
+            "kind": "device",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "左下屏幕边框矩形、失焦画面连贯，显示器与人物保持前后关系；柜体/墙面不见错接，显示器底部在画布外。",
+            "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          }
+        ],
+        "result": "pass",
+        "reason": "逐张实看；真实照片对应可见主体的结构、比例、透视、连接；不把裁出画框的区域写为已观察。"
+      }
+    },
+    {
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "bytes": 130296,
+      "sha256": "b8d4713da9cff5a7829e3a3ba05bc71f80bd2d1f9bf1f100091cc699e1adf5fa",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "order": 4,
+      "kind": "封面02 方裁",
+      "opened_original": true,
+      "layout_observation": "标题完整、屏幕保留，面部位于最右边缘；眼睛、鼻口轮廓与麦杆末端可辨，但耳罩已出画。",
+      "mobile_observation": "383px 原寸和手机合览能读标题和眼睛对屏幕的朝向，完整耳麦不在方裁，观察—发声关系比横幅弱。",
+      "theme_and_crop_verdict": "needs_revision",
+      "remaining_risk": "脸位于最右侧、耳罩缺于裁区，主视觉不够独立完整；没有伪造结构。",
+      "structure_review": {
+        "presence": "present",
+        "objects": [
+          {
+            "name": "工作人员可见侧脸",
+            "kind": "human",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "眼睑、鼻尖、嘴唇、下颌呈原片同一侧脸轮廓；头部右侧被边界自然裁掉，未拉伸，脸部比例与横图精确裁切一致。",
+            "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "耳麦麦杆可见部分",
+            "kind": "device",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "麦杆末端在嘴旁，向右上延伸出画，没有错误断裂或穿脸；耳罩及头梁在裁区外，完整连接可在同版横图及原片核对，方图不推断不可见部分。",
+            "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "失焦电脑显示器可见部分",
+            "kind": "device",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "上边框与屏幕右缘仍是正常平直透视，人在右、屏幕在左；下框出画，无异常变形。",
+            "reference": "原始素材/02-usda-wic-PDM-original.jpg；实际打开 USDA 真实办公摄影。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          }
+        ],
+        "result": "pass",
+        "reason": "逐张实看；真实照片对应可见主体的结构、比例、透视、连接；不把裁出画框的区域写为已观察。"
+      }
+    },
+    {
+      "file": "封面/03-物理AI交付-封面-900x383.png",
+      "bytes": 155078,
+      "sha256": "b9fc716a0b82f99f7440da9c34440c0e72671c9f1d380d66be3737353d763492",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "order": 5,
+      "kind": "封面03 横版",
+      "opened_original": true,
+      "layout_observation": "深蓝虚拟摄影棚，Optimus 左、Cybercab 右，白色标题与副题在顶部；两个产品互不遮挡，真实金色车身和机器人黑白材质保留；阴影分别落在底部，标题不侵入产品。",
+      "mobile_observation": "360px 主标题可读，两件实物形态可辨；副题较细，机器人较小；并排尺度为编辑合成，不代表真实同场尺度。",
+      "theme_and_crop_verdict": "pass",
+      "remaining_risk": "仅独立照片合成，不是实际同场拍摄；不得暗示 Tesla 交付。",
+      "structure_review": {
+        "presence": "present",
+        "objects": [
+          {
+            "name": "Tesla Optimus",
+            "kind": "robot",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "正面黑色镜面头部连颈、白胸壳与肩关节对称；左右上臂—肘—前臂—双手连贯，盆骨—两腿—膝—小腿—脚连接自然；保留原片支撑杆和展台，脚在底座上，未改机器人比例。",
+            "reference": "原始素材/Optimus-showroom_960x1707.jpg；Commons 真实 Tesla 展示机器人，正面。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "Tesla Cybercab",
+            "kind": "vehicle",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "金色车身、连续弧形车顶/玻璃、车门侧面、细长前灯带、前后可见轮胎均对应原片；近前轮大、远后轮小，轮胎位于原轮拱，车窗与车身边线相接自然；后轮区域边缘有摄影抠像细小不整齐，但未破坏部件连接。",
+            "reference": "原始素材/Cybercab_1280x852.jpg；Commons 真实 Tesla 展示车辆左前 3/4 视图。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "机器人实拍展台与支撑杆",
+            "kind": "exhibit",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "原片中央黑支撑杆自两腿之间延至圆形脚座；底部多边形展台与说明牌完整，顶面/侧面透视匹配原片。底座并非机器人脚部变形。",
+            "reference": "原始素材/Optimus-showroom_960x1707.jpg；Commons 真实 Tesla 展示机器人，正面。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          }
+        ],
+        "result": "pass",
+        "reason": "逐张实看；真实照片对应可见主体的结构、比例、透视、连接；不把裁出画框的区域写为已观察。"
+      }
+    },
+    {
+      "file": "封面/03-物理AI交付-中央方裁-383x383.png",
+      "bytes": 126884,
+      "sha256": "d0a4053047b49829e875317a766431389e519582e7187ab0fd8991ef7284b65c",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "order": 6,
+      "kind": "封面03 方裁",
+      "opened_original": true,
+      "layout_observation": "标题完整、机器人含原底座在左，Cybercab 左前侧在右；车鼻前缘贴近右边界，主体仍辨认，最外侧少量车鼻/阴影靠边；没有标题压主体。",
+      "mobile_observation": "原寸方裁主标题清楚，产品辨识优于手机横幅；边缘留量偏紧。",
+      "theme_and_crop_verdict": "pass",
+      "remaining_risk": "车鼻接近边缘，视觉留量偏紧；需 C05 判断方裁是否满足完整性。",
+      "structure_review": {
+        "presence": "present",
+        "objects": [
+          {
+            "name": "Tesla Optimus",
+            "kind": "robot",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "黑头、白胸、双肩双肘、手指轮廓、两腿和脚及支撑杆可见，头到脚保持原片正面比例；底座下缘完整。",
+            "reference": "原始素材/Optimus-showroom_960x1707.jpg；Commons 真实 Tesla 展示机器人，正面。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "Tesla Cybercab",
+            "kind": "vehicle",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "车顶、侧门、前灯条与前后可见轮胎保持原图相接，前轮较大对应原图近大远小；车鼻贴右界是精确横图裁切，轮胎及车身关系未扭曲。",
+            "reference": "原始素材/Cybercab_1280x852.jpg；Commons 真实 Tesla 展示车辆左前 3/4 视图。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          },
+          {
+            "name": "Optimus 展台",
+            "kind": "exhibit",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "脚落在圆台，支架自两腿之间延至脚座，前牌位于台座前端，台面与侧面保留原透视。",
+            "reference": "原始素材/Optimus-showroom_960x1707.jpg；Commons 真实 Tesla 展示机器人，正面。",
+            "scope": "仅画面可见部分；被自然裁切的区域不从像素推断其形态。"
+          }
+        ],
+        "result": "pass",
+        "reason": "逐张实看；真实照片对应可见主体的结构、比例、透视、连接；不把裁出画框的区域写为已观察。"
+      }
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "bytes": 268881,
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "order": 7,
+      "kind": "正文01",
+      "opened_original": true,
+      "layout_observation": "标题与副题在上，四条验收层纵向编号并统一左缘；关键错误红徽章在第一层右侧，第四层成本收益同排右侧，未压字；图注在独立底部。",
+      "mobile_observation": "600px 看到四层标题、每项分解和红门槛，底注较小但清楚；无外部图形或数值。",
+      "theme_and_crop_verdict": "pass",
+      "remaining_risk": "关键错误是一票否决，后三层权衡；无虚构权重、分数或比例。",
+      "structure_review": {
+        "presence": "none",
+        "objects": [],
+        "result": "not_applicable_no_concrete_subject",
+        "reason": "实际原图仅含文字、卡片、几何线条、抽象界面占位，不存在真实人体、车辆、建筑或设备实体。"
+      }
+    },
+    {
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "bytes": 312193,
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "order": 8,
+      "kind": "正文02",
+      "opened_original": true,
+      "layout_observation": "A 灰色假设与 B 青绿持续观察分区自上而下；帧间箭头位于留白；B 观察横带的箭头在两段文字间，竖标记在界面新状态右缘，不穿文字；蓝语音条单独分层。",
+      "mobile_observation": "600px 比较两方案、箭头和双条语义清楚，脚注较细；“官方描述≠实测”“感知基础≠必然及时纠正”均可读。",
+      "theme_and_crop_verdict": "pass",
+      "remaining_risk": "原抽象界面仅占位，不是实际 UI。W352 已修复导线穿字；W353 原样检查修正版。",
+      "structure_review": {
+        "presence": "none",
+        "objects": [],
+        "result": "not_applicable_no_concrete_subject",
+        "reason": "实际原图仅含文字、卡片、几何线条、抽象界面占位，不存在真实人体、车辆、建筑或设备实体。"
+      }
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维.png",
+      "bytes": 292296,
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "order": 9,
+      "kind": "正文03",
+      "opened_original": true,
+      "layout_observation": "四列分别为操作方式/自主程度、环境适配、运行可靠性、实际交付条件；同样的问答层级、分隔线和内边距；各段文字无跨列、错指、叠压。",
+      "mobile_observation": "600px 主要维度与重点结论可读，底部声明较小；四列不是分值或序列达成状态。",
+      "theme_and_crop_verdict": "pass",
+      "remaining_risk": "“分别核对证据”“不等于商业交付”，没有替换正式原文企业案例或制造成绩。",
+      "structure_review": {
+        "presence": "none",
+        "objects": [],
+        "result": "not_applicable_no_concrete_subject",
+        "reason": "实际原图仅含文字、卡片、几何线条、抽象界面占位，不存在真实人体、车辆、建筑或设备实体。"
+      }
+    }
+  ],
+  "publication_blockers": [
+    "01/02 为既有许可摄影重新排版，主题视觉仍较通用；01/02 方裁削弱完整动作/耳麦。W353 指定仅收尾不重做，留总控及 C05 独立评价。",
+    "03 CC BY-SA 对外有效许可文本/链接及独立分发署名安排尚未落实；不得把内部证据等同公开履约。"
+  ],
+  "no_external_publication": true
+}
