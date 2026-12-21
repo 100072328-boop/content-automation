@@ -1691,7 +1691,7 @@
       "article_hosts": [
         "www.toutiao.com"
       ],
-      "config_version": "2026-12-10-browser-headlines-v1",
+      "config_version": "2026-12-21-browser-headlines-v2",
       "enabled": true,
       "format": "browser_headlines",
       "intelligence": {
@@ -1751,7 +1751,7 @@
         "www.bilibili.com"
       ],
       "browser_limit": 5,
-      "config_version": "2026-12-10-bilibili-profile-v2",
+      "config_version": "2026-12-21-bilibili-profile-v3",
       "enabled": true,
       "format": "browser_profile",
       "intelligence": {

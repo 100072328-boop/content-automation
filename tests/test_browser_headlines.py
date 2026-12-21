@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from opsloop.browser_headlines import read_headlines, read_profile
-from opsloop.collector import CollectionError
+from opsloop.collector import CollectionError, TemporarySourceError
 
 
 class BrowserHeadlinesTests(unittest.TestCase):
@@ -25,6 +25,17 @@ class BrowserHeadlinesTests(unittest.TestCase):
         self.assertEqual(json.loads(payload), result)
         self.assertIsNone(etag)
         self.assertIsNone(modified)
+
+    def test_navigation_error_allows_bounded_scheduler_retry(self):
+        def execute(command, **kwargs):
+            payload = {"error": "browser_read_failed", "phase": "navigation"}
+            kwargs["stdout"].write(b"CONTENT_COLLECTOR_RESULT=" + json.dumps(payload).encode() + b"\n")
+            return SimpleNamespace(returncode=0)
+
+        with patch("opsloop.browser_headlines.Path.is_file", return_value=True), \
+                patch("opsloop.browser_headlines.subprocess.run", side_effect=execute):
+            with self.assertRaises(TemporarySourceError):
+                read_headlines({"timeout_seconds":30,"max_feed_bytes":1500000})
 
     def test_timeout_requires_operator_recovery(self):
         with patch("opsloop.browser_headlines.Path.is_file", return_value=True), \

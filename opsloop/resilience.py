@@ -1172,6 +1172,25 @@ class Resilience:
                     "key": f"{call['call_id']}:receipt_not_delivered", "progress_signature": None,
                     "detail": alert["detail"]}
         return None
+    def _verified_quota_retry(self, work, works, roles):
+        """Recognize a later, explicitly linked manual retry with a real business result."""
+        ref = str(work["work_ref"] or "").lstrip("#")
+        if not re.fullmatch(r"W[0-9]+", ref):
+            return None
+        link = re.compile(r"^重试[：:].*?重新执行\s+#?" + re.escape(ref) + r"(?![0-9])")
+        for candidate in works:
+            if candidate["bot_id"] != work["bot_id"] or candidate["status"] != "done":
+                continue
+            if candidate["created_at"] <= work["updated_at"] or not link.search(candidate["title"] or ""):
+                continue
+            live = self._inspect_live_work(candidate["work_id"], roles)
+            if (not live or live["status"] != "done" or live["privacy_scoped"]
+                    or live["workspace_dir"] != str(self.root) or not live["verification"].get("verified")):
+                continue
+            return {"replacement_work_ref": live["work_ref"], "replacement_work_id": live["work_id"],
+                    "verification": live["verification"]}
+        return None
+
     def detect(self, at=None, stale_seconds=STALE_SECONDS):
         at = now_ms(at)
         observation = self.sync_works(at)
@@ -1245,6 +1264,13 @@ class Resilience:
                         recoverable.append({**alert, "work": work})
                 elif work["status"] == "failed":
                     detail = {"fault": fault, "status": work["status"], "error": work["error_json"]}
+                    replacement = self._verified_quota_retry(work, works, roles) if fault == "quota_exceeded" else None
+                    if replacement:
+                        detail["verified_retry"] = replacement
+                        db.execute("""UPDATE alerts SET status='resolved',resolved_at=?,resolution=?,detail_json=?
+                            WHERE task_id=? AND kind='manual_intervention' AND status='open'""",
+                                   (at, "verified_manual_retry", encode(_redact_value(detail)), work["work_id"]))
+                        continue
                     current.append(self._alert(work["work_id"], work["work_ref"], work["flow"], "manual_intervention", at, detail, db=db))
                 elif work["status"] in ACTIVE_WORK_STATUSES and stale:
                     current.append(self._alert(work["work_id"], work["work_ref"], work["flow"], "work_stalled", at,

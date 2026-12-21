@@ -5,6 +5,7 @@ const existing = spaces.find((space) => space.name === name);
 let task;
 let result;
 let preserve = false;
+let phase = "navigation";
 
 try {
   if (existing && existing.ownership !== "agent") {
@@ -12,12 +13,14 @@ try {
   } else {
     task = await taskSpace(existing ? existing.id : name);
     const page = (await task.pages())[0] || task.page("p1");
-    await page.goto("https://www.toutiao.com/", { timeout: 15000 });
+    await page.goto("https://www.toutiao.com/", { timeout: 15000, waitUntil: "domcontentloaded" });
+    phase = "content_wait";
     await page.waitForFunction(
       () => document.querySelector('[role="main"] .feed-five-wrapper a[href*="/article/"]'),
       undefined,
       { timeout: 5000 },
     );
+    phase = "extract";
     result = await page.evaluate(() => {
       if (location.origin !== "https://www.toutiao.com" || location.pathname !== "/") {
         return { error: "unexpected_page" };
@@ -47,9 +50,9 @@ try {
 } catch (error) {
   // A user takeover must remain under user control.
   preserve = /USER_CONTROL|TASK_SPACE_INACTIVE|NOT_ASSIGNED/i.test(String(error.code || ""));
-  result = { error: preserve ? "browser_control_required" : "browser_read_failed" };
+  result = { error: preserve ? "browser_control_required" : "browser_read_failed", phase };
 } finally {
-  if (task && !preserve) {
+  if (task && !preserve && (!result?.error || (result.error === "browser_read_failed" && phase === "navigation"))) {
     try {
       await task.finish({ keep: [] });
     } catch {

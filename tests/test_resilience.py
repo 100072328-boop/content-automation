@@ -368,6 +368,26 @@ class ResilienceTest(unittest.TestCase):
         self.assertEqual(detection["recoverable"], [])
         self.assertEqual(recoveries, [])
 
+    def test_quota_alert_resolves_only_after_verified_explicit_manual_retry(self):
+        self.add_work("quota-original", "W111", error_json='{"message":"quota_exceeded"}')
+        first = self.engine.detect(self.now + 2000)
+        self.assertEqual([row["work_ref"] for row in first["alerts"]], ["W111"])
+        self.add_work("wrong-retry", "W112", status="done", title="重试：重新执行 W1110",
+                      created=self.now + 3000, result_summary="原始证据核验已完成并写入复核报告")
+        self.add_work("empty-retry", "W113", status="done", title="重试：重新执行 W111",
+                      created=self.now + 4000, result_summary="完成")
+        second = self.engine.detect(self.now + 5000)
+        self.assertIn("W111", [row["work_ref"] for row in second["alerts"]])
+        self.add_work("verified-retry", "W114", status="done", title="重试：配额恢复后重新执行 W111 的原始复核",
+                      created=self.now + 6000, result_summary="已核实来源并完成原始证据复核报告")
+        third = self.engine.detect(self.now + 7000)
+        self.assertNotIn("W111", [row["work_ref"] for row in third["alerts"]])
+        with self.engine.connect() as db:
+            row = db.execute("SELECT status,resolution,detail_json FROM alerts WHERE work_ref='W111'").fetchone()
+        self.assertEqual(row["status"], "resolved")
+        self.assertEqual(row["resolution"], "verified_manual_retry")
+        self.assertEqual(json.loads(row["detail_json"])["verified_retry"]["replacement_work_ref"], "W114")
+
     def test_context_overflow_wins_over_an_abort_wording(self):
         self.add_work("work-context", "#W114", error_json=json.dumps({
             "message": "context_length_exceeded; user_aborted",

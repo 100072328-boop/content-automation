@@ -449,7 +449,7 @@ def issue_expression_review(articles):
 
 def analyze(snapshot, previous):
     brief = summarize(snapshot)
-    report = model("B03 分析 Bot", """生成一份周度洞察报告。将事实按共同主题归并，输出 themes 数组，每项包括
+    report = model("B03 分析 Bot", """生成一份周度洞察报告。将事实按共同主题归并，输出 themes 数组。主题总数最多12个，优先归并同类事实形成约6–10个有独立证据的主题；材料不足时可以更少。输出前检查 themes 数组长度，超过12个必须先合并或筛选，确保不超过12个。每项包括
 id（短英文）、title、insight、reader_impact、limits（反例、不确定性或覆盖限制）、refs（证据 claim_ref 列表）。
 仅允许已有事实，主体归因准确。没有可比历史则明确仅为观察，不推断长期市场趋势。
 不同事件才计独立事实支点。输出结构示例 {"overall":"总体观察及其边界","themes":[{"id":"theme-a","title":"主题名称","insight":"结论","reader_impact":"业务影响","limits":"观察局限","refs":["输入中的claim_ref"]}]}。除 refs 数组外，所有字段为字符串。

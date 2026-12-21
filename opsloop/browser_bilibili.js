@@ -4,6 +4,7 @@ const existing = (await listTaskSpaces()).find((space) => space.name === name);
 let task;
 let result;
 let preserve = false;
+let phase = "navigation";
 
 try {
   if (existing && existing.ownership !== "agent") {
@@ -11,16 +12,19 @@ try {
   } else {
     task = await taskSpace(existing ? existing.id : name);
     const page = (await task.pages())[0] || task.page("p1");
-    await page.goto(collectorOptions.url, { timeout: 15000 });
+    await page.goto(collectorOptions.url, { timeout: 15000, waitUntil: "domcontentloaded" });
+    phase = "content_wait";
     await page.waitForSelector('.upload-video-card__main .bili-video-card__title a[href]',
       { state: "visible", timeout: 5000 });
     // This optional login prompt has a normal close control on the public list.
+    phase = "dismiss";
     const optionalLogin = await page.evaluate(() =>
       !!document.querySelector('.bili-mini-close-icon')?.getClientRects().length);
     if (optionalLogin) await page.click('.bili-mini-close-icon',
       { label: "关闭可选登录提示" });
     if (optionalLogin) await page.waitForSelector('.bili-mini-close-icon',
       { state: "hidden", timeout: 3000 });
+    phase = "extract";
     result = await page.evaluate(({ url, browser_limit }) => {
       const visible = (node) => node && node.getClientRects().length > 0;
       if (location.origin + location.pathname !== url) return { error: "unexpected_page" };
@@ -53,9 +57,9 @@ try {
   }
 } catch (error) {
   preserve = /USER_CONTROL|TASK_SPACE_INACTIVE|NOT_ASSIGNED/i.test(String(error.code || ""));
-  result = { error: preserve ? "browser_control_required" : "browser_read_failed" };
+  result = { error: preserve ? "browser_control_required" : "browser_read_failed", phase };
 } finally {
-  if (task && !preserve && !result?.error) {
+  if (task && !preserve && (!result?.error || (result.error === "browser_read_failed" && phase === "navigation"))) {
     try {
       await task.finish({ keep: [] });
     } catch {
