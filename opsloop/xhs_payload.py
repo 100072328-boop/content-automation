@@ -9,8 +9,6 @@ def text_problem(title, body):
     if (not body.strip() or len(body.encode("utf-16-le")) // 2 > 1000
             or not title.strip() or len(title.encode("utf-16-le")) // 2 > 20):
         return "PAYLOAD_INVALID"
-    if not AI_NOTICE.search(body):
-        return "AI_DISCLOSURE_MISSING"
     return None
 
 

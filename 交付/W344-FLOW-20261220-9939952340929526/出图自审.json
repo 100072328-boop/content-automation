@@ -1,0 +1,795 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "异常行为适合线性关系",
+      "limit": "机械视觉易暗示实体失控",
+      "treatment": "抽象线路标注三项因素"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "归因要素可并读",
+      "limit": "原参考重实物与人物，不能假造现场",
+      "treatment": "黑底青字三项文字图鉴"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "观察和判断可拆成状态",
+      "limit": "像素界面易被认作实际日志",
+      "treatment": "无截图的单色状态块"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三层待验和授权边界可清晰注释",
+      "limit": "近期三个浅灰蓝图主题重复，图解易读成因果",
+      "treatment": "三点开放关系线及红蓝证据批注"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "指令版本、权限核对适合收藏",
+      "limit": "剪贴语调较轻，不适合事故定性",
+      "treatment": "蓝白手账检查单和待核注"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "黑银编辑强调处置与核对",
+      "limit": "没有许可实物，实物语言不贴合",
+      "treatment": "黑银字条与橙色标记"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "报告标题可做大海报",
+      "limit": "暖金舞台有发布感，历史观察",
+      "treatment": "暖金短题与三行事实"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "研发检查可按步骤展示",
+      "limit": "没有操作截图，历史观察",
+      "treatment": "静物语言改为匿名文字条"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "初步报告情况适合案例窗",
+      "limit": "无许可实拍且近期W305同方向，历史观察",
+      "treatment": "浅纸两块证据与待核区域"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "三个问题可用作品窗口",
+      "limit": "户外画面无关，历史观察",
+      "treatment": "清爽三项文字窗口"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "严肃归因可用编辑笔触",
+      "limit": "近期W277问句三栏接近，历史观察",
+      "treatment": "纸墨证据分栏与朱红限词"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "事件报道可做现场杂志",
+      "limit": "无获准截图或现场，历史观察",
+      "treatment": "纯文字错位而不仿截图"
+    },
+    "13": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "核心是对异常定性的判断，需让暂停、待调和未发现证据一眼可见",
+      "limit": "历史观察无原图；不做榜单或风险等级",
+      "treatment": "黑底银白巨字与亮黄短签，三项开放证据轴、双栏证据边界和清单"
+    }
+  },
+  "selected": "13",
+  "selection_scores": {
+    "01": 64.0,
+    "02": 77.0,
+    "03": 71.0,
+    "04": 97.0,
+    "05": 83.0,
+    "06": 60.0,
+    "07": 62.0,
+    "08": 77.0,
+    "09": 80.0,
+    "10": 66.0,
+    "11": 87.0,
+    "12": 64.0,
+    "13": 100.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+    "rules": [
+      "黑底银白大号字构成主要读序，不用戏剧实物",
+      "亮黄短签选择待调查和判断边界，不表示风险等级",
+      "用简洁圆点和短标签组织核对入口，留出独立证据说明区"
+    ],
+    "avoid": "仅依据已记录的历史观察文字，未重新看到原图；不复制榜单名次、标识、原版构图、报道截图，避免暗示风险等级或真实实验日志。"
+  },
+  "plans": [
+    {
+      "task": "知道事件与待调查问题",
+      "question": "模型异常是否等于模型自主逃逸？",
+      "must_read": "EIM1、暂停、待调查",
+      "relation": "模型、指令、环境三项待调查，非因果结论",
+      "disclosure": "OpenAI初步报告；未独立验证",
+      "check_360": "大字结论与三个归因入口均可读",
+      "style_rule": "大号银白主标题、短黄签",
+      "composition": "上部左起超大两行问句；下半以三个横向不同宽度的词项并列在一条开放底线上，统一黄签待调查，不画实体。"
+    },
+    {
+      "task": "区分处置与证据边界",
+      "question": "官方报告确认了哪些事？",
+      "must_read": "暂停使用、例外、未发现证据",
+      "relation": "处置事实与证据边界并置",
+      "disclosure": "OpenAI初步调查，尚未独立验证",
+      "check_360": "两项未发现与例外阅读清楚",
+      "style_rule": "黑底、银白主词、黄短标签",
+      "composition": "大号暂停占左半，右侧例外短注；下部一整条反白证据带内分为外部影响与自主突破两项，非风险等级。"
+    },
+    {
+      "task": "区分三个待验方面",
+      "question": "如何组织调查假设？",
+      "must_read": "模型行为、人工指令、测试环境",
+      "relation": "三项独立待验，不代表真实因果或权重",
+      "disclosure": "本篇建议，抽象关系图",
+      "check_360": "三条连线无因果箭头，词项与问句对应",
+      "style_rule": "高对比词项、黄色调查标记",
+      "composition": "中央一条竖直开放证据轴，三个等尺寸抽象圆节点左右交错放置，各有一条短问句；不作顺序或权重。"
+    },
+    {
+      "task": "明确判断边界",
+      "question": "怎样避免把观察当原因？",
+      "must_read": "观察、证据、因果判断",
+      "relation": "记录与判断的区别，非实际实验流程",
+      "disclosure": "本篇评估建议",
+      "check_360": "两列关系与底部限制一致",
+      "style_rule": "银白大字与黄线作分隔",
+      "composition": "大字观察与结论在左右不对称双栏，中间竖黄线与不等号，底部三条证据留白区；无实录或拟真界面。"
+    },
+    {
+      "task": "获得可执行核对项",
+      "question": "下次评估先记录什么？",
+      "must_read": "任务、指令、环境、待核",
+      "relation": "三个检查入口与异常处置建议",
+      "disclosure": "本篇建议",
+      "check_360": "每项文字与核对标记可读",
+      "style_rule": "黄签与银白清单、留白",
+      "composition": "上部横题，下部三条宽短横线分隔问句，左侧空心圆符号，末尾独立黄底处置短句，无排名。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "dc23a7e16050a76b8bd6fd143749a843e1bb928d4773e01e74a06dbe06404f5b",
+        "image_sha256": [
+          "aa7b06983e2970867af29380b23264feaa1ba41d5fa2bb04717b735a8e368bfb",
+          "c02be4886534df5aa493718a55ec760b603c10c7afde9f92654188a651b14465",
+          "6ca7fc78fafe577d9859500ab6e87d7ca34353b48e0ae2acd5567911753fe940",
+          "c7eb7d8d74302f78e0971fa33020248069c2350c9d593e42719c9483bf279eb4",
+          "0d505a3582f38fc838fed321da2f45bd760b55f261cc5b82974603dfea62cbb4"
+        ],
+        "reference_path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1两行银白大字问句、黄签待调查、三项明确调查对象，不夸大。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "13历史观察的黑底银白大字、亮黄短签与简洁符号，实际采用；无缓存原图。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1开放横线、P2反白证据带、P3竖轴、P4双栏、P5三项清单，近期六主题无相似提示。"
+          },
+          "details": {
+            "grade": 3,
+            "evidence": "P2必要安全测试、P4双栏末字孤行"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1非因果关系，P3三节点无箭头，P4不等号区分观察和判断。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "P2/P4孤字影响扫读，其他三页360清楚"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页原图EIM1、OpenAI、The Verge、暂停使用及例外、三层词项、判断边界、清单与文案一致。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "OpenAI原始报告网页实读，First posted 2026-12-20；The Verge元数据2026-12-21T02:03:04Z并称周日晚间披露，保守下界12-20T05:00:00Z；报道后段付费受限，官方原文直接佐证。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1–2保留暂停及调查、未发现证据，不称自主逃逸；P3–5为本篇建议。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文明确OpenAI初步报告、The Verge报道，P1–2页脚并列来源日期，P3–5页脚注明本篇建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1标成因仍在调查，P2列事件调查及必要安全测试例外、未发现两类证据，不称调查完成。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文和P4不以个案推断自我意识或行业风险，不提供绕过隔离方法或戏剧化细节。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1平行三词且标非已证实因果，P3三圆点无方向箭头、标关系示意；P4不等号表示区别而非数值。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1–2两来源日期及未获独立验证，P3–5页脚注明建议、抽象关系示意。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创文字和二维符号，不用来源截图、商标、人物或实物；Noto SIL OFL授权字体哈希见许可记录。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "01/05到05/05顺序为事件问题、处置、三层、判断、清单。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "P2右栏末字试、P4双栏末字为及因孤行，须优化。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题17 UTF-16码元，问句不预设因果。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "实发文本拼接来源实测829 UTF-16，含话题及AI声明。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文单列AI参与说明，真实说明来源梳理、文字撰写与原创抽象图卡排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1两行大题、黄签待调查、三词及圆点横线、非因果限定，360可辨。"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "右栏必要安全测试末字试独行，原图及360均可见。",
+            "position": "右侧例外说明末行",
+            "expected": "必要安全测试词组完整",
+            "edit": "按事件调查及/必要安全测试断行",
+            "preserve": "暂停使用及官方未发现证据",
+            "recheck": "360例外两行无孤字"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3无箭头开放竖轴与三项左右错位，问题和对象对应，360可读。"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "左右栏末字为、因单独成行。",
+            "position": "不等号下左右说明",
+            "expected": "两行语义完整",
+            "edit": "左记录可观察到的/行为表现，右依据证据判断/可能成因",
+            "preserve": "不等号及三项核验词",
+            "recheck": "原图及360无孤字"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5三条空心圆清单、分隔线、黄底处置建议，正文限定和页脚有间距，360可读。"
+          }
+        ],
+        "blockers": [
+          "P2及P4孤字断行影响手机扫读，须局部修排版。"
+        ],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "aa7b06983e2970867af29380b23264feaa1ba41d5fa2bb04717b735a8e368bfb",
+            "presence": "none",
+            "evidence": "银白两行标题、黄色矩形短签、三枚黄色圆点、灰色横线及正文。",
+            "objects": [],
+            "no_object_reason": "词项与直线是抽象归因入口，不描绘人物、实体模型或设备。"
+          },
+          {
+            "page": 2,
+            "sha256": "c02be4886534df5aa493718a55ec760b603c10c7afde9f92654188a651b14465",
+            "presence": "none",
+            "evidence": "左侧暂停使用、右侧竖黄线和例外末字独行，底下反白矩形及两项未发现文字。",
+            "objects": [],
+            "no_object_reason": "处置和证据为二维排版，无硬件、实拍或具体场景。"
+          },
+          {
+            "page": 3,
+            "sha256": "6ca7fc78fafe577d9859500ab6e87d7ca34353b48e0ae2acd5567911753fe940",
+            "presence": "none",
+            "evidence": "竖直灰线及三条短横线、三个实心圆，左右文字标示待验项。",
+            "objects": [],
+            "no_object_reason": "几何关系是概念图而非实体结构、机器连接或真实试验环境。"
+          },
+          {
+            "page": 4,
+            "sha256": "c7eb7d8d74302f78e0971fa33020248069c2350c9d593e42719c9483bf279eb4",
+            "presence": "none",
+            "evidence": "两组文字、中间不等号与黄竖线，两栏末字孤行，下方深灰矩形。",
+            "objects": [],
+            "no_object_reason": "逻辑比较与证据词项，无人物、装置或实景。"
+          },
+          {
+            "page": 5,
+            "sha256": "0d505a3582f38fc838fed321da2f45bd760b55f261cc5b82974603dfea62cbb4",
+            "presence": "none",
+            "evidence": "三枚黄色空心圆、三条横线、黄色处置长条与文字。",
+            "objects": [],
+            "no_object_reason": "清单符号是抽象编辑元素，不表现具象物体。"
+          }
+        ]
+      },
+      {
+        "snapshot": "dc23a7e16050a76b8bd6fd143749a843e1bb928d4773e01e74a06dbe06404f5b",
+        "image_sha256": [
+          "aa7b06983e2970867af29380b23264feaa1ba41d5fa2bb04717b735a8e368bfb",
+          "2cb9ba7ba8461fa4e87ff236e01f109ba2b5302ce753e04a242424f3a40ffb33",
+          "6ca7fc78fafe577d9859500ab6e87d7ca34353b48e0ae2acd5567911753fe940",
+          "b0bf4da992779a31fc0942c318c9fe13f0ed91276da9171f9aba4fefa5c22d01",
+          "0d505a3582f38fc838fed321da2f45bd760b55f261cc5b82974603dfea62cbb4"
+        ],
+        "reference_path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1两行银白大字问句、黄签待调查、三项明确调查对象，不夸大。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "13历史观察的黑底银白大字、亮黄短签与简洁符号，实际采用；无缓存原图。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1开放横线、P2反白证据带、P3竖轴、P4双栏、P5三项清单，近期六主题无相似提示。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P2例外及P4双栏按语义断行，小号页脚360仍可辨。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1非因果关系，P3三节点无箭头，P4不等号区分观察和判断。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "第二轮每页360实看，例外、证据边界、三项及清单可读，断行修复。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页原图EIM1、OpenAI、The Verge、暂停使用及例外、三层词项、判断边界、清单与文案一致。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "OpenAI原始报告网页实读，First posted 2026-12-20；The Verge元数据2026-12-21T02:03:04Z并称周日晚间披露，保守下界12-20T05:00:00Z；报道后段付费受限，官方原文直接佐证。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1–2保留暂停及调查、未发现证据，不称自主逃逸；P3–5为本篇建议。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文明确OpenAI初步报告、The Verge报道，P1–2页脚并列来源日期，P3–5页脚注明本篇建议。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1标成因仍在调查，P2列事件调查及必要安全测试例外、未发现两类证据，不称调查完成。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文和P4不以个案推断自我意识或行业风险，不提供绕过隔离方法或戏剧化细节。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1平行三词且标非已证实因果，P3三圆点无方向箭头、标关系示意；P4不等号表示区别而非数值。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "P1–2两来源日期及未获独立验证，P3–5页脚注明建议、抽象关系示意。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创文字和二维符号，不用来源截图、商标、人物或实物；Noto SIL OFL授权字体哈希见许可记录。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "01/05到05/05顺序为事件问题、处置、三层、判断、清单。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "五页原图及360逐张查看，P2和P4语义断行改善，无裁切、遮挡。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题17 UTF-16码元，问句不预设因果。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "实发文本拼接来源实测829 UTF-16，含话题及AI声明。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "正文单列AI参与说明，真实说明来源梳理、文字撰写与原创抽象图卡排版。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1两行大题、黄签待调查、三词及圆点横线、非因果限定，360可辨。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2暂停使用大字、右侧例外按两行排、下方反白官方未发现证据带，360可读。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3无箭头开放竖轴与三项左右错位，问题和对象对应，360可读。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4不等号和两栏按语义断行，三项证据位于深灰带，360可读。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5三条空心圆清单、分隔线、黄底处置建议，正文限定和页脚有间距，360可读。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "aa7b06983e2970867af29380b23264feaa1ba41d5fa2bb04717b735a8e368bfb",
+            "presence": "none",
+            "evidence": "银白两行标题、黄色矩形短签、三枚黄色圆点、灰色横线及正文。",
+            "objects": [],
+            "no_object_reason": "词项与直线是抽象归因入口，不描绘人物、实体模型或设备。"
+          },
+          {
+            "page": 2,
+            "sha256": "2cb9ba7ba8461fa4e87ff236e01f109ba2b5302ce753e04a242424f3a40ffb33",
+            "presence": "none",
+            "evidence": "左侧暂停使用文字，右侧竖黄线和例外文字，底部反白矩形证据区域。",
+            "objects": [],
+            "no_object_reason": "处置和证据为二维排版，无硬件、实拍或具体场景。"
+          },
+          {
+            "page": 3,
+            "sha256": "6ca7fc78fafe577d9859500ab6e87d7ca34353b48e0ae2acd5567911753fe940",
+            "presence": "none",
+            "evidence": "竖直灰线及三条短横线、三个实心圆，左右文字标示待验项。",
+            "objects": [],
+            "no_object_reason": "几何关系是概念图而非实体结构、机器连接或真实试验环境。"
+          },
+          {
+            "page": 4,
+            "sha256": "b0bf4da992779a31fc0942c318c9fe13f0ed91276da9171f9aba4fefa5c22d01",
+            "presence": "none",
+            "evidence": "两组大字、中间黄色不等号及竖线、深灰文字矩形。",
+            "objects": [],
+            "no_object_reason": "逻辑比较与证据词项，无人物、装置或实景。"
+          },
+          {
+            "page": 5,
+            "sha256": "0d505a3582f38fc838fed321da2f45bd760b55f261cc5b82974603dfea62cbb4",
+            "presence": "none",
+            "evidence": "三枚黄色空心圆、三条横线、黄色处置长条与文字。",
+            "objects": [],
+            "no_object_reason": "清单符号是抽象编辑元素，不表现具象物体。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 91.2,
+      "copy": 96,
+      "blocking": 3
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "dc23a7e16050a76b8bd6fd143749a843e1bb928d4773e01e74a06dbe06404f5b",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "aa7b06983e2970867af29380b23264feaa1ba41d5fa2bb04717b735a8e368bfb"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "2cb9ba7ba8461fa4e87ff236e01f109ba2b5302ce753e04a242424f3a40ffb33"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "6ca7fc78fafe577d9859500ab6e87d7ca34353b48e0ae2acd5567911753fe940"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "b0bf4da992779a31fc0942c318c9fe13f0ed91276da9171f9aba4fefa5c22d01"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "0d505a3582f38fc838fed321da2f45bd760b55f261cc5b82974603dfea62cbb4"
+      }
+    ],
+    "selection_scores": {
+      "01": 64.0,
+      "02": 77.0,
+      "03": 71.0,
+      "04": 97.0,
+      "05": 83.0,
+      "06": 60.0,
+      "07": 62.0,
+      "08": 77.0,
+      "09": 80.0,
+      "10": 66.0,
+      "11": 87.0,
+      "12": 64.0,
+      "13": 100.0
+    },
+    "selected": "13",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W305",
+          "manifest_sha256": "3966790d60f5dabd36ab348845ed2287eff0f191e1fc23d67798d53db01ed227"
+        },
+        {
+          "work": "W297",
+          "manifest_sha256": "582327348e8bf94b2cd36bd5f354a8e49aa2b6c50e9ee0798fbc283e77a57e5d"
+        },
+        {
+          "work": "W277",
+          "manifest_sha256": "731b45647c2e80c8ba14406aaa3676c02c831f851ea7ad4a0c29c72a584a41b2"
+        },
+        {
+          "work": "W276",
+          "manifest_sha256": "f4d775175b621b61607a91e88d6a0631bc0b5b524efa78893061fccdaf64b8ee"
+        },
+        {
+          "work": "W275",
+          "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+        },
+        {
+          "work": "W255",
+          "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W305",
+          "by_page": [
+            0.201,
+            0.289,
+            0.423,
+            0.232,
+            0.284
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W297",
+          "by_page": [
+            0.519,
+            0.168,
+            0.274,
+            0.173,
+            0.434
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W277",
+          "by_page": [
+            0.294,
+            0.237,
+            0.391,
+            0.458,
+            0.067
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W276",
+          "by_page": [
+            0.143,
+            0.338,
+            0.428,
+            0.264,
+            0.352
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W275",
+          "by_page": [
+            0.526,
+            0.312,
+            0.446,
+            0.456,
+            0.558
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W255",
+          "by_page": [
+            0.633,
+            0.222,
+            0.496,
+            0.228,
+            0.472
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "读者知道EIM1的处置、证据限制及三层待验项，并能区分观察与归因",
+    "structure": "explain",
+    "anchor": "建议把异常行为的归因拆成三层",
+    "trials": {
+      "13": {
+        "cover": "银白巨字问句居上，三个并列因素挂在开放基线下，待调查黄签独立，底部保留初步报告归属",
+        "key_card": "三个等尺寸圆点挂在开放竖轴，左/右交错文字，三项待验证而无方向箭头",
+        "reader_check": "360宽度读者先看到异常如何归因，再读待调查与三项对象，黄签不作风险分级"
+      },
+      "04": {
+        "cover": "浅灰底用红蓝分界标报告处置、调查未决，三项在细线图下",
+        "key_card": "三因素分别连接公共证据框，红蓝短批注区分行为和条件",
+        "reader_check": "360阅读仍清楚，但公共证据框和连接线容易被读为三个因素已证实导致异常，近期蓝图构图也重复"
+      }
+    },
+    "decision": "13大字问句和独立黄签最容易强调未定性；三项开放轴不画因果箭头，避免把调查对象当结论，与近期浅蓝蓝图和黑青像素内容区分。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W305",
+        "manifest_sha256": "3966790d60f5dabd36ab348845ed2287eff0f191e1fc23d67798d53db01ed227"
+      },
+      {
+        "work": "W297",
+        "manifest_sha256": "582327348e8bf94b2cd36bd5f354a8e49aa2b6c50e9ee0798fbc283e77a57e5d"
+      },
+      {
+        "work": "W277",
+        "manifest_sha256": "731b45647c2e80c8ba14406aaa3676c02c831f851ea7ad4a0c29c72a584a41b2"
+      },
+      {
+        "work": "W276",
+        "manifest_sha256": "f4d775175b621b61607a91e88d6a0631bc0b5b524efa78893061fccdaf64b8ee"
+      },
+      {
+        "work": "W275",
+        "manifest_sha256": "3e3a245bcb3b940fa79521d8582941c5e67c6b8a5ae0c2c853075d7df62ee5b3"
+      },
+      {
+        "work": "W255",
+        "manifest_sha256": "6feb5889eea4107f672679d83801bfc9b1d1ec5b34ee7147057be937512df75f"
+      }
+    ],
+    "concept": "银白字黑底高对比诊断版：首图开放底线的三个待验词项，处置页反白横带，归因页开放证据轴，判断页不等号双列，清单页独立横隔线。",
+    "contrasts": {
+      "W305": "旧稿暖纸通话链与错位案例窗；本稿黑底调查问句与三项开放轴，不画中断枝线。",
+      "W297": "旧稿浅灰蓝图查询矩阵、状态框和对照表；本稿三项待验开放圆点与无箭头连接。",
+      "W277": "旧稿米纸谁字、印章和采购表；本稿大字异常问句、反白证据带、非三栏采购表。",
+      "W276": "旧稿黑青像素块、放射组件和界面卡；本稿无像素组件，无放射，使用黄签和大留黑。",
+      "W275": "旧稿BSD公式与红蓝图解；本稿无公式、图表或四象限，以证据区分处置和未知。",
+      "W255": "旧稿车载AI双轨和时序；本稿不设流程时间轴或设备示意，仅三个并列核对对象。"
+    }
+  }
+}

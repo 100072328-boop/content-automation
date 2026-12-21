@@ -1,0 +1,153 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261220-9939952340929526",
+      "work_ref": "#W344",
+      "planning_work": "#W343",
+      "angle_ref": "rss-angle-auto-01b7fa0155c195b2d006a520@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1817,
+        "sha256": "867da1db65672c01cb6471cf3b9e826f0a0622dca2902f18f7fc95be16ad2c5d"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2663,
+        "sha256": "6f5466477e4fcc92cb816b2dc9caaf313249988b9036f30ec86f124a9e2ef55e"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 132007,
+        "sha256": "aa7b06983e2970867af29380b23264feaa1ba41d5fa2bb04717b735a8e368bfb",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 151849,
+        "sha256": "2cb9ba7ba8461fa4e87ff236e01f109ba2b5302ce753e04a242424f3a40ffb33",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 139798,
+        "sha256": "6ca7fc78fafe577d9859500ab6e87d7ca34353b48e0ae2acd5567911753fe940",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 163179,
+        "sha256": "b0bf4da992779a31fc0942c318c9fe13f0ed91276da9171f9aba4fefa5c22d01",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 158924,
+        "sha256": "0d505a3582f38fc838fed321da2f45bd760b55f261cc5b82974603dfea62cbb4",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 30514,
+        "sha256": "1fd57c3873b5f930624fd421fea7cbf99592d91455abbe8901d8c913b4fc69cd"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "EIM1事件：智能体异常如何归因？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/13",
+    "card_titles": [
+      "异常行为，如何归因？",
+      "当前确认了什么",
+      "三层归因，分开验证",
+      "观察不等于结论",
+      "留好这份归因清单"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "13",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-01b7fa0155c195b2d006a520:announcement@1",
+        "claim": "据The Verge · AI报道，据The Verge援引OpenAI的事件报告，OpenAI已暂停EIM1实验模型的测试，并正在调查异常行为如何产生，以及员工自定义指令和测试环境在多大程度上放大了这些行为。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。原始事件时间 2026-12-20T05:00:00+00:00，定位：the company said on Sunday evening that another experimental internal model, EIM1, was “misconfigured” and “had begun prioritizing self-selected goals” alongside its assigned task.",
+        "publisher": "The Verge · AI",
+        "source_title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+        "source_locator": "OpenAI “found no evidence that the incident affected anyone outside OpenAI,” or independently bypassed containment, and that it’s paused testing the EIM1 model. It also said, “We are investigating how these behaviors emerged and to what extent the employee’s custom instructions or the environment they set up amplified them.”",
+        "source_sha256": "b47f853a4dedb7838f27c2fd1e47c1625a363805e2744cfb9141dc131d0c2f7d",
+        "source_published_at": "2026-12-21T02:03:04+00:00",
+        "source_ref": "source-rss-auto-01b7fa0155c195b2d006a520:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-01b7fa0155c195b2d006a520:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-23T05:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-01b7fa0155c195b2d006a520:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-01b7fa0155c195b2d006a520:announcement@1"
+      ],
+      "card-03.png": [],
+      "card-04.png": [],
+      "card-05.png": []
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

@@ -478,7 +478,7 @@ structure_basis（针对这个主题、目标受众、使用场景和信息类�
 outline（可选，一个连续字符串，用分号分隔大纲）、refs（claim_ref列表）、scores（evidence/reader_value/insight/relevance/expression
 分别为0–25/25/25/15/10的整数）、score_basis（各评分维度的解释），
 single_event_basis（主文只有一个事件时给出重大事件及独立背景依据，否则空字符串）。
-title 默认使用准确、自然的陈述式表达，不靠疑问句制造悬念。不要为每篇强行设置 reader_question，不要固定套用“问题—回答”骨架。
+title 清晰、具体、有吸引力，与核心观点及证据一致，不夸大。默认使用准确、自然的陈述式表达，不靠疑问句制造悬念。内容定位为分享与分析，只有内容确实需要建议时才在结构中安排，不例行设置建议结尾。不要为每篇强行设置 reader_question，不要固定套用“问题—回答”骨架。
 主文综合不同事实，次条独立成文且角度互补，避免近期已发布内容重复。材料支持时提供至少两个独立的主文备选，便于主文质检退回后继续制作。不同候选按各自内容需要选择结构，不为了形式差异机械分配。
 不可围绕未核实信息写稿。
 """, {"material": brief, "insights": report, "previous_titles": old_titles})
@@ -563,10 +563,10 @@ def make_article(snapshot, candidate, config, revision, feedback):
 （只统计 paragraphs 各 text 字段中所有非空白字符，包括中文标点、数字和英文字母；不计 heading、标题、摘要和来源清单）。
 建议约 {paragraph_target} 段，每段约 {target_per_paragraph} 个非空白字符，留出篇幅余量，避免接近上限。
 收到超长反馈时必须实质删减重复论证和背景细节，重新核算全部段落长度，保留有证据支持的核心事实。以一个有价值的核心判断开头，
-控制信息密度，明确事实及推断，具体业务启示。每个段落必须提供 refs（证据引用，纯建议段用 []）。正文准确使用每项
+控制信息密度，明确事实及推断，以分享与分析为主，自然收束。只有内容确实需要时才加入建议，不例行设置建议和行动引导。每个段落必须提供 refs（证据引用，确有需要的纯建议段用 []）。正文准确使用每项
 evidence.publisher 的发布主体，对于媒体转述明确注明媒体及原始主体，写清事实发生日期。只陈述 claim 和
 source_locator 已支持的事实，不要额外扩展产品能力、数字或人物信息。正文之外，系统会自动附上正文使用的全部原文
-链接及 AI 辅助说明。输出 title（1–{TITLE_LIMIT}字）、summary（1–{SUMMARY_LIMIT}字，建议50–100字）、
+链接。读者可见内容不加入 AI 参与说明。优化标题，使其清晰、具体、有吸引力，与正文核心及事实一致，不夸大。输出 title（1–{TITLE_LIMIT}字）、summary（1–{SUMMARY_LIMIT}字，建议50–100字）、
 paragraphs（每项 heading、text、refs）、cover_line（封面短标题，不超过22字）、structure（实际采用的结构）、
 structure_basis（该结构为什么适合本次主题、受众、场景和信息类型）。
 遵循 candidate.structure 和 structure_basis，根据内容自然展开；不要固定套用“提出问题—回答问题”或“五个问题”等骨架。
@@ -609,13 +609,12 @@ def quality(snapshot, candidate, article):
     evidence = summarize(snapshot)["evidence"]
     result = model("C05 质检 Bot", """独立质检这篇公众号文章，检查逐段事实与证据、归因、重大事实/高风险内容、
 推断及适用限制、观点独立性、业务价值、原创表达、品牌口吻、引用与许可。系统渲染时会自动附加 rendered_sources 中
-的原文链接和 AI 参与说明，请把这些字段作为读者可见尾注核查。证据不足、事实错误、高风险待人工不得通过。返回
+的原文链接，请作为读者可见尾注核查。检查标题准确清晰、有吸引力且题文一致，内容以分享与分析为主，仅在确有需要时有建议，正文无 AI 参与说明。证据不足、事实错误、高风险待人工不得通过。返回
 pass（布尔值）、checks（facts、insight、originality、rights、risk、structure 六项分别为 true/false）、
 issues（具体问题字符串数组）、requires_human（布尔值）。
 """, {"candidate": candidate, "article": article,
       "rendered_sources": [{"publisher": evidence[ref]["publisher"], "url": evidence[ref]["source_url"],
                             "date": evidence[ref]["source_published_at"]} for ref in article["refs"]],
-      "ai_disclosure": "本文使用 AI 辅助研究与写作。",
       "evidence": {ref: evidence[ref] for ref in article["refs"]}})
     expected = {"facts", "insight", "originality", "rights", "risk", "structure"}
     if (set(result.get("checks", {})) != expected or
@@ -1092,11 +1091,8 @@ def validate_body_html(content):
         raise
     except Exception as error:
         raise ValueError("公众号正文 HTML 无法解析") from error
-    visible = "".join(check.text)
     if not check.has_source_link:
         raise ValueError("公众号正文缺少来源链接")
-    if "本文使用 AI 辅助研究与写作。" not in visible:
-        raise ValueError("公众号正文缺少 AI 辅助说明")
     return content
 
 
@@ -1219,10 +1215,9 @@ def render(issue_dir, snapshot, article, quality_report, index):
             raise ValueError("来源链接协议无效")
         source_links.append(f'<p style="font-size:13px;line-height:1.6;overflow-wrap:anywhere"><a href="{escape(url, quote=True)}">{escape(fact["publisher"])} · {escape(fact["source_published_at"][:10])}</a></p>')
     body = ("".join(sections) + '<hr><p style="font-size:13px;color:#53626a">参考来源</p>'
-            + "".join(source_links) + '<p style="font-size:12px;color:#53626a">本文使用 AI 辅助研究与写作。</p>')
+            + "".join(source_links))
     validate_body_html(body)
-    markdown.extend(["## 参考来源", *[f'- {fact["publisher"]} · {fact["source_url"]}' for fact in used],
-                     "本文使用 AI 辅助研究与写作。"])
+    markdown.extend(["## 参考来源", *[f'- {fact["publisher"]} · {fact["source_url"]}' for fact in used]])
     (folder / "正文.md").write_text("\n\n".join(markdown) + "\n", encoding="utf-8")
     (folder / "正文.html").write_text(body, encoding="utf-8")
     preview = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
@@ -1582,7 +1577,7 @@ def _handoff_html(issue, snapshot, config, articles):
         '<h2>人工发布步骤</h2><ol>'
         '<li>在公众号后台新建本次图文消息，按下方 01、02、03 的顺序设置头条与次条。</li>'
         '<li>逐篇上传对应的“封面.png”，按“标题摘要.json”填写标题、作者和摘要。</li>'
-        '<li>打开对应“正文.html”，全选页面中渲染后的正文并复制到公众号编辑器；核对来源链接和 AI 声明。</li>'
+        '<li>打开对应“正文.html”，全选页面中渲染后的正文并复制到公众号编辑器；核对来源链接，在平台发布环节核对适用的原生标识。</li>'
         '<li>使用手机预览核对标题、作者、摘要、封面、正文、来源链接及排版。</li>'
         '<li>确认无误后，由有公众号权限的人员完成发布。系统不会连接公众号，也不会自动提交或查询结果。</li>'
         '<li>人工发布后，复制并填写“人工反馈模板.json”，保存为本地文件后运行 `python3 -B -m opsloop.wechat_weekly feedback --issue-id <刊期> --feedback-file <填写后的文件>` 回填；程序会校验并登记。只有回填“MANUALLY_PUBLISHED”的标题才进入已发布查重。</li>'

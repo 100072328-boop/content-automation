@@ -191,13 +191,13 @@ class WeeklyRuleTests(unittest.TestCase):
 
     def test_rendered_body_html_validation_rejects_dangerous_or_incomplete_markup(self):
         weekly.validate_body_html(valid_body())
+        weekly.validate_body_html(f'<a href="{SOURCE_URL}">来源</a><p>正文</p>')
         invalid = {
             "标签": valid_body().replace("<p>", "<script>alert(1)</script><p>", 1),
             "事件属性": valid_body().replace("<p>", '<p onclick="alert(1)">', 1),
             "危险样式": valid_body().replace("<p>", '<p style="background:url(https://evil.test/x)">', 1),
             "非安全链接": valid_body().replace(SOURCE_URL, "javascript:alert(1)"),
             "缺少来源链接": f"<p>{AI_DISCLOSURE}</p>",
-            "缺少AI说明": f'<a href="{SOURCE_URL}">来源</a><p>正文</p>',
         }
         for label, content in invalid.items():
             with self.subTest(label=label):
@@ -647,6 +647,8 @@ class WeeklyRuleTests(unittest.TestCase):
             folder = issue_dir / manifest["path"]
             weekly.validate_weekly_cover(folder / "封面.png")
             weekly.validate_body_html((folder / "正文.html").read_text(encoding="utf-8"))
+            self.assertNotIn(AI_DISCLOSURE, (folder / "正文.html").read_text(encoding="utf-8"))
+            self.assertNotIn(AI_DISCLOSURE, (folder / "正文.md").read_text(encoding="utf-8"))
 
 
 class HandoffPackageTests(unittest.TestCase):

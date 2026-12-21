@@ -41,7 +41,7 @@ class TestXhsVisual(unittest.TestCase):
                     "仅供合成测试，不评价设计质量"),
             })
         draft = {"xhs_visual": self.protocol, "cards": cards,
-                 "title": "隔离测试五风格交付", "note": "仅测试文档和图片打包。" * 20 + "\nAI 参与说明：AI 辅助编写测试材料。"}
+                 "title": "隔离测试五风格交付", "note": "仅测试文档和图片打包。" * 20}
         paths = xhs_visual.image_paths(draft, self.root / "draft.json")
         rendered, thumbs = xhs_visual.inspect(draft, paths)
         self.assertTrue(all(t.size == (360, 480) for t in thumbs))

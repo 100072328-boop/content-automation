@@ -76,6 +76,8 @@ def custom_cards(draft, draft_path):
 def write_package(folder, project, flow, work, item, draft, *, card_images=None, history=None,
                   draft_path=None, rework=None):
     title, note, cards = content(draft, item)
+    if xhs_payload.AI_NOTICE.search(note):
+        raise ValueError("正文不添加 AI 参与说明，平台原生类型声明由发布环节处理")
     materials = external_materials.normalized(draft, draft_path)
     if "xhs_visual" in draft and (item["format"] != "image_note" or card_images is None):
         raise ValueError("视觉自审仅适用于有实图的小红书图文")
@@ -86,7 +88,7 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
     source_lines = [f'- {row["publisher"]} · {row["source_url"]}' for row in evidence.values()]
     body = note + "\n\n## 来源\n\n" + "\n".join(source_lines)
     if item["format"] == "image_note" and (problem := xhs_payload.text_problem(title, body)):
-        raise ValueError(f"小红书发布文字预检失败：{problem}，标题≤20、完整正文含来源≤1000，正文须明确 AI 参与说明")
+        raise ValueError(f"小红书发布文字预检失败：{problem}，标题≤20、完整正文含来源≤1000")
     folder = Path(folder)
     images = [f"card-{pos:02d}.png" for pos in range(1, len(cards) + 1)]
     if materials:

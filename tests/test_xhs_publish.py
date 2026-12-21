@@ -78,7 +78,7 @@ class XiaohongshuPublishTest(unittest.TestCase):
     def delivery(self, work, review_work, flow="FLOW-20261217-01", priority="standard", source_published_at=None):
         folder = self.root / "交付" / work
         folder.mkdir(parents=True)
-        note = "# 隔离验收\n正文。示例来源 https://example.invalid/\n\nAI 参与说明：隔离样件。"
+        note = "# 隔离验收\n正文。示例来源 https://example.invalid/"
         assets = {"正文.md": note.encode(), "首图.png": FIRST_PNG, "尾图.png": SECOND_PNG}
         variant = {"project_id": publisher.PROJECT, "title": "隔离验收", "format": "image_note",
                    "note_file": "正文.md", "card_order": ["首图.png", "尾图.png"]}
@@ -293,7 +293,7 @@ class XiaohongshuPublishTest(unittest.TestCase):
             self.assertEqual(["首图.png", "尾图.png"], [Path(path).name for path in payload["images"]])
             self.assertEqual("公开可见", payload["visibility"])
             self.assertTrue(payload["is_ai_generated"])
-            self.assertIn("AI 参与说明", payload["content"])
+            self.assertNotIn("AI 参与说明", payload["content"])
             raise policy.Block("MCP_SERVICE_UNAVAILABLE")
 
         with patch.object(publisher.mcp, "account") as account, patch.object(
