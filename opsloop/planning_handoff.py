@@ -27,18 +27,24 @@ ROLE_NAMES = {
 FLOW_PATTERN = re.compile(r"^\[(FLOW-\d{8}-\d{16}) (?:自动选题交接|策划直交)\]")
 
 
-def live_pool(root, now):
+def live_pool_state(root, now):
+    """Return the verified current pool, or None when its source cannot be matched."""
     storage = selection.store_root(root)
     path = storage / "data/selection" / f"{PROJECT}.sqlite"
     source = storage / "data/b03-handoff" / f"{PROJECT}.json"
     if not path.is_file() or not source.is_file():
-        return 0, []
+        return 0, None
     with closing(selection.connect(path, readonly=True)) as db:
         revision, _, fingerprint, _, state = selection.latest(db)
     incoming, current = selection.read_snapshot(source, PROJECT, "live", now, omit_stale_approvals=True)
     if not fingerprint or current != fingerprint:
-        return revision, []
-    return revision, selection.current_slots(state, incoming, now).get("active", [])
+        return revision, None
+    return revision, selection.current_slots(state, incoming, now)
+
+
+def live_pool(root, now):
+    revision, state = live_pool_state(root, now)
+    return revision, (state or {}).get("active", [])
 
 
 def handoff_window(card):

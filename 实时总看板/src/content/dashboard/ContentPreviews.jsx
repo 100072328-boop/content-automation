@@ -109,10 +109,16 @@ function GraphicPreviews({ title, stage, unavailable, format }) {
       : passedOnly ? "暂无质检通过的成品" : stage.business || "暂无成品交付"}
     render={(receipt, key) => <PreviewItem key={key} receipt={receipt} meta={<>
       <span className="ops-preview-tag">{receipt.delivery}</span>
-      {receipt.qualityPassed && <span className="ops-preview-tag ops-preview-tag-passed">质检通过</span>}
-      {receipt.topicCurrent === false && <span className="ops-preview-tag" data-returned="true">选题待复核</span>}
+      {(receipt.qualityStatus || receipt.qualityPassed) && <span
+        className={`ops-preview-tag${receipt.qualityPassed ? " ops-preview-tag-passed" : ""}`}
+        data-returned={!receipt.qualityPassed}>{receipt.qualityStatus || "质检通过"}</span>}
+      {receipt.topicStatus && receipt.topicState !== "active" &&
+        <span className="ops-preview-tag" data-returned="true">{receipt.topicStatus}</span>}
+      {receipt.topicStatus == null && receipt.topicCurrent === false &&
+        <span className="ops-preview-tag" data-returned="true">选题状态待核实</span>}
       {receipt.cards && <span>{receipt.cards.length} 张图卡</span>}
-      <PreviewTime value={receipt.deliveredAt} format={format} />
+      <span>交付 <PreviewTime value={receipt.deliveredAt} format={format} /></span>
+      {receipt.expiresAt && <span>预览保留至 <PreviewTime value={receipt.expiresAt} format={format} /></span>}
     </>}>
       {receipt.videoHref ? <a href={receipt.videoHref}>下载视频成品</a> : <div className="ops-preview-graphic">
         <section className="ops-preview-prose" aria-label="图文正文">

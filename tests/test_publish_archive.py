@@ -125,7 +125,7 @@ class PublishArchiveTest(unittest.TestCase):
             "delivered_at": 1, "created_at": 1,
             "result_summary": "图文回执 " + json.dumps({"manifest": str(package)}),
         } for package in packages]
-        matches = {name: (name, name, 0) for name in ("article", "video", "control", "publish")}
+        matches = {name: (name, name, 0) for name in ("article", "video", "control", "quality", "publish")}
         class EmptyDB:
             def execute(self, *args):
                 return self
@@ -133,12 +133,17 @@ class PublishArchiveTest(unittest.TestCase):
             def fetchall(self):
                 return []
 
-        def read(archived, approved=("FLOW-20261216-01",), *, now=datetime.fromtimestamp(1, timezone.utc)):
+        flow = "FLOW-20261216-01"
+
+        def read(archived, approved=(flow,), *, topic_states=None, quality=(),
+                 now=datetime.fromtimestamp(1, timezone.utc)):
+            topics = ({key: "active" for key in approved} if topic_states is None else topic_states)
             with patch.dict(bindings, {
                 "project_bots": lambda *args: matches, "harness_host_online": lambda *args: True,
                 "database": lambda *args: nullcontext(EmptyDB()), "flow_receipts": lambda *args: {},
                 "graphic_works": lambda *args, role="article": rows[:2] if role == "article" else rows[2:],
-            }), patch.object(bindings["graphic_handoff"], "active_flows", return_value=set(approved)):
+                "preview_topic_states": lambda *args: topics if topics is not False else None,
+            }), patch.object(bindings["quality_receipt"], "receipts", return_value=list(quality)):
                 return module["read_harness"](self.root, self.root, now, archived)["stages"]
 
         initial = read(set())
@@ -148,6 +153,25 @@ class PublishArchiveTest(unittest.TestCase):
         self.assertEqual(["#W1", "#W2"], [row["work"] for row in inactive["article"]["graphicPreviews"]])
         self.assertTrue(all(row["topicCurrent"] is False for row in inactive["article"]["graphicPreviews"]))
         self.assertTrue(all(row["topicCurrent"] is False for row in inactive["video"]["videoPreviews"]))
+        self.assertTrue(all(row["topicStatus"] == "已退出题池" for row in inactive["article"]["graphicPreviews"]))
+        self.assertTrue(all(row["qualityStatus"] == "待送检" for row in initial["article"]["graphicPreviews"]))
+        quality = [{"flow": flow, "sourceWork": "W1", "work": "W4", "at": 500,
+                    "code": "QUALITY_CLEAR", "label": "内部质检通过", "structured": True,
+                    "packageIdentity": initial["article"]["graphicPreviews"][0]["identity"]}]
+        source_end = datetime.fromtimestamp(1, timezone.utc) + timedelta(hours=20)
+        with patch.object(bindings["content_expiry"], "flow_deadlines", return_value={flow: source_end}):
+            backed = read(set(), topic_states={flow: "backup"}, quality=quality)
+        first, second = backed["article"]["graphicPreviews"]
+        self.assertEqual("已转备选", first["topicStatus"])
+        self.assertEqual("质检通过", first["qualityStatus"])
+        self.assertTrue(first["qualityPassed"])
+        self.assertEqual(source_end.isoformat(), first["expiresAt"])
+        self.assertEqual("待送检", second["qualityStatus"])
+        self.assertEqual("已交付成品 2 份 · 质检通过 1 · 待送检 1 · 已转备选 2", backed["article"]["business"])
+        self.assertEqual("#W1", backed["article"]["graphicReceipt"]["work"])
+        self.assertEqual("已转备选", backed["video"]["videoPreviews"][0]["topicStatus"])
+        unknown = read(set(), topic_states=False)
+        self.assertTrue(all(row["topicStatus"] == "选题状态待核实" for row in unknown["article"]["graphicPreviews"]))
         expired = read(set(), now=datetime.fromtimestamp(.001, timezone.utc) + timedelta(hours=36, seconds=1))
         self.assertEqual([], expired["article"]["graphicPreviews"])
         self.assertEqual([], expired["video"]["videoPreviews"])

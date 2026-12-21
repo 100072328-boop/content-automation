@@ -335,6 +335,10 @@ function GraphicReceipt({ receipt }) {
   return <section className="stage-receipts">
     <h4>图文交付记录</h4>
     <div>{receipt.work} · {receipt.flow}{receipt.delivery && ` · ${receipt.delivery}`}</div>
+    {(receipt.qualityStatus || receipt.topicStatus) && <div>
+      {[receipt.qualityStatus, receipt.topicStatus,
+        receipt.expiresAt && `预览保留至 ${stamp(receipt.expiresAt, day)}`].filter(Boolean).join(" · ")}
+    </div>}
     {receipt.title && <strong>{receipt.title}</strong>}
     {receipt.textHref && <a className="ops-graphic-link" href={receipt.textHref}
       target="_blank" rel="noopener noreferrer">查看正文</a>}

@@ -20,7 +20,7 @@ from urllib.parse import quote, urlsplit
 
 APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent))
-from opsloop import content_expiry, graphic_handoff, publish_archive, quality_receipt, selection, xhs_schedule
+from opsloop import content_expiry, graphic_handoff, planning_handoff, publish_archive, quality_receipt, selection, xhs_schedule
 from opsloop.project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
 from opsloop import resilience, wechat_weekly, wechat_weekly_versions
 from project_actions import ProjectActions
@@ -247,6 +247,60 @@ def preview_current(row, flow, package, deadlines, reviewed, now):
         return False
     key = (flow, f'#{row["work_ref"]}', package["identity"])
     return key in reviewed or not content_expiry.expired(content_expiry.work_deadline(row["delivered_at"]), now)
+
+
+TOPIC_PREVIEW_LABELS = {
+    "active": "选题有效",
+    "backup": "已转备选",
+    "removed": "已退出题池",
+    "unknown": "选题状态待核实",
+}
+
+
+def preview_topic_states(root, now):
+    project = ProjectGate(root).state()
+    if project["mode"] in ("resetting", "reset_failed"):
+        return None
+    try:
+        _, pool = planning_handoff.live_pool_state(root, now)
+        if pool is None:
+            return None
+        return {
+            planning_handoff.flow_for(card, project["lastResetAt"]): status
+            for category, status in (("active", "active"), ("backups", "backup"))
+            for slot in pool.get(category, []) for card in slot["angles"]
+        }
+    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+        return None
+
+
+def annotate_preview(preview, package, deadlines, reviewed, topics, quality_by_work, quality_available):
+    flow = preview["flow"]
+    work = preview["work"].removeprefix("#")
+    identity = package["identity"]
+    topic_state = topics.get(flow, "removed") if topics is not None else "unknown"
+    quality = quality_by_work.get((flow, work), {})
+    if quality.get("structured") and quality.get("packageIdentity") != identity:
+        quality = {}
+    passed = quality.get("code") == "QUALITY_CLEAR"
+    label = ("质检通过" if passed else quality.get("label")
+             or ("待送检" if quality_available else "质检状态待核实"))
+    source_deadline = content_expiry.source_deadline(flow, deadlines, package)
+    review_deadline = content_expiry.work_deadline(package.get("deliveredAt")) if (
+        flow, preview["work"], identity) not in reviewed else None
+    expiry = min((value for value in (source_deadline, review_deadline) if value is not None), default=None)
+    preview.update(topicCurrent=topic_state == "active", topicState=topic_state,
+                   topicStatus=TOPIC_PREVIEW_LABELS[topic_state],
+                   qualityPassed=passed, qualityStatus=label,
+                   expiresAt=iso(expiry) if expiry else None)
+
+
+def preview_summary(previews):
+    quality_counts = Counter(item["qualityStatus"] for item in previews)
+    topic_counts = Counter(item["topicStatus"] for item in previews if item["topicState"] != "active")
+    return " · ".join([f"已交付成品 {len(previews)} 份"]
+                      + [f"{label} {count}" for label, count in quality_counts.items()]
+                      + [f"{label} {count}" for label, count in topic_counts.items()])
 
 
 def graphic_stage(row, root, package=None):
@@ -491,10 +545,7 @@ def read_harness(home, root, now, archived=frozenset()):
             article = graphic_works(db, matches, root)
             video = graphic_works(db, matches, root, role="video")
             quality = quality_receipt.receipts(db, matches, root, limit=None, now=now, deadlines=deadlines)
-        passed = {
-            (item["flow"], f'#{item["sourceWork"]}', item["packageIdentity"])
-            for item in quality if item.get("code") == "QUALITY_CLEAR"
-        }
+        quality_by_work = {(item["flow"], item["sourceWork"]): item for item in quality}
         reviewed = {(item["flow"], f'#{item["sourceWork"]}', item["packageIdentity"])
                     for item in quality if item.get("structured")}
         if "quality" in matches:
@@ -511,10 +562,8 @@ def read_harness(home, root, now, archived=frozenset()):
                 receipts["quality"].update(business=latest_quality["label"], businessAt=latest_quality["at"],
                                            serviceState=state)
         if "article" in matches or "video" in matches:
-            try:
-                approved = graphic_handoff.active_flows(root, now) if article or video else set()
-            except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
-                approved = set()
+            topics = preview_topic_states(root, now) if article or video else {}
+            approved = {flow for flow, status in (topics or {}).items() if status == "active"}
         if "article" in matches:
             # The active topic pool governs new work; completed files remain readable after a topic leaves it.
             deliveries = []
@@ -528,18 +577,23 @@ def read_harness(home, root, now, archived=frozenset()):
                 if package and not preview_current(row, flow, package, deadlines, reviewed, now):
                     continue
                 if flow in approved or quality_receipt.delivered(row):
-                    deliveries.append(graphic_stage(row, root, package))
+                    stage = graphic_stage(row, root, package)
+                    if package:
+                        annotate_preview(stage["graphicReceipt"], {**package, "deliveredAt": row["delivered_at"]},
+                                         deadlines, reviewed, topics, quality_by_work, "quality" in matches)
+                    deliveries.append(stage)
             pending = [item for item in deliveries if item.get("graphicReceipt", {}).get("identity") not in archived]
             previews = [
                 item["graphicReceipt"] for item in pending if item.get("graphicReceipt", {}).get("textHref")
             ]
-            for preview in previews:
-                preview["topicCurrent"] = preview["flow"] in approved
-                preview["qualityPassed"] = (preview["flow"], preview["work"], preview["identity"]) in passed
             active_pending = [item for item in pending if item.get("graphicReceipt", {}).get("flow") in approved]
             latest = active_pending[0] if active_pending else graphic_stage(None, root)
-            if not active_pending and previews:
-                latest = {"business": f"已交付成品 {len(previews)} 份 · 选题待复核", "serviceState": "waiting"}
+            if previews:
+                if not active_pending:
+                    latest = next(item for item in pending if item.get("graphicReceipt", {}).get("textHref"))
+                latest = {**latest, "business": preview_summary(previews),
+                          "businessAt": previews[0]["deliveredAt"],
+                          "serviceState": "ok" if any(item["topicCurrent"] for item in previews) else "waiting"}
             elif deliveries and not pending:
                 latest = {"business": "当前图文成品已归档", "serviceState": "idle"}
             receipts["article"] = {**latest, "graphicPreviews": previews}
@@ -552,13 +606,14 @@ def read_harness(home, root, now, archived=frozenset()):
                     flow = FLOW_TAG.match(row["title"])[1]
                     if not preview_current(row, flow, package, deadlines, reviewed, now):
                         continue
-                    video_previews.append({
+                    preview = {
                         "flow": flow, "work": f"#{ref}", "title": package["title"],
                         "deliveredAt": harness_at(row["delivered_at"]), "videoHref": f"/api/dashboard/videos/{ref}",
-                        "topicCurrent": flow in approved,
-                        "qualityPassed": (flow, f"#{ref}", package["identity"]) in passed,
-                        "delivery": "视频审阅稿",
-                    })
+                        "identity": package["identity"], "delivery": "视频审阅稿",
+                    }
+                    annotate_preview(preview, {**package, "deliveredAt": row["delivered_at"]},
+                                     deadlines, reviewed, topics, quality_by_work, "quality" in matches)
+                    video_previews.append(preview)
             receipts["video"] = {"videoPreviews": video_previews}
         for row in rows:
             by_bot.setdefault(row["bot_id"], []).append(row)
