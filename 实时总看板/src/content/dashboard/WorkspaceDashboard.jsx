@@ -13,6 +13,8 @@ import { PlatformObservations } from "./DataDashboardPage.jsx";
 import { ProjectControls } from "./ProjectControls.jsx";
 import { Heartbeat, RuntimeOrb, RuntimeParticles } from "./RuntimeSignals.jsx";
 import yosoaiMark from "./yosoai-approved-mark-reverse.png";
+import xiaohongshuLogo from "./xiaohongshu-logo.png";
+import wechatOfficialAccountsLogo from "./wechat-official-accounts-logo.png";
 import "./workspace.css";
 
 const NAV = [
@@ -259,8 +261,8 @@ function AccountsWorkspace({value,error,model,sub,go}){
       {title:"业务转化率",value:"—",caption:"官方转化事件待接入",onClick:()=>go("accounts","conversion")},
     ]}/>
     <Panel title="平台账号" sub="实际接入与数据授权状态"><div className="ws-account-grid">
-      <div className="ws-account-card"><span className="ws-platform-icon xhs">红</span><div><h3>小红书</h3><p>已接入发布账本 · 运营指标待授权</p></div><Badge tone="warn">待数据授权</Badge></div>
-      <div className="ws-account-card"><span className="ws-platform-icon wx">微</span><div><h3>微信公众号</h3><p>{value?.wechatWeekly?.account_status||"刊期账本待接入"}</p></div><Badge tone={value?.wechatWeekly?"good":"neutral"}>{value?.wechatWeekly?"刊期已接入":"待接入"}</Badge></div>
+      <div className="ws-account-card"><img className="ws-platform-icon xhs" src={xiaohongshuLogo} alt=""/><div><h3>小红书</h3><p>已接入发布账本 · 运营指标待授权</p></div><Badge tone="warn">待数据授权</Badge></div>
+      <div className="ws-account-card"><img className="ws-platform-icon wx" src={wechatOfficialAccountsLogo} alt=""/><div><h3>微信公众号</h3><p>{value?.wechatWeekly?.account_status||"刊期账本待接入"}</p></div><Badge tone={value?.wechatWeekly?"good":"neutral"}>{value?.wechatWeekly?"刊期已接入":"待接入"}</Badge></div>
     </div></Panel>
     <PageTabs label="账号与发布分类" tabs={[{id:"release",label:"发布排期",count:jobs?.length},{id:"archive",label:"已发布归档",count:archives?.length},{id:"observations",label:"平台受限观察"},{id:"conversion",label:"转化与授权"}]} active={active} onChange={id=>go("accounts",id)}/>
     {active==="release"&&<div className="ws-two-col ws-align-start">

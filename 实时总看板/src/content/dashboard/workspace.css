@@ -179,8 +179,8 @@
 .ws-account-card>div{flex:1;min-width:0}
 .ws-account-card h3{font-size:13px;margin:0 0 3px;font-weight:660}
 .ws-account-card p{font-size:11px;color:#75869b;line-height:1.4;overflow-wrap:anywhere}
-.ws-platform-icon{width:34px;height:34px;flex:none;display:grid;place-content:center;border-radius:8px;color:#fff;font-size:15px;font-weight:750}
-.ws-platform-icon.xhs{background:#e45463}.ws-platform-icon.wx{background:#21a576}
+.ws-platform-icon{width:34px;height:34px;flex:none;display:block;object-fit:contain;border-radius:8px}
+.ws-platform-icon.wx{background:#fff;border:1px solid #e3e9ec}
 .ws-conversion-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .ws-conversion-grid>div{display:grid;gap:5px;background:#f6f8fb;border:1px solid #edf0f4;border-radius:7px;padding:12px;min-width:0}
 .ws-conversion-grid span{font-size:12px;color:#64748b}
