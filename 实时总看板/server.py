@@ -1072,7 +1072,7 @@ class DashboardServer(ThreadingHTTPServer):
     def current(self):
         if self.preview:
             with urlopen("http://127.0.0.1:8793/api/dashboard/overview", timeout=5) as response:
-                return json.load(response)
+                return {**json.load(response), "preview": True}
         control = self.actions.status()
         with self.refresh_lock:
             if self.latest is None or time.monotonic() - self.checked > 1 or self.latest.get("control") != control:
@@ -1155,6 +1155,13 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, data, "application/json; charset=utf-8", head=head)
             return
         if path == "/api/dashboard/xhs-observations":
+            if self.server.preview:
+                try:
+                    with urlopen("http://127.0.0.1:8793/api/dashboard/xhs-observations", timeout=5) as response:
+                        self.reply_json(200, json.load(response), head=head)
+                except (OSError, ValueError):
+                    self.reply_json(503, {"error": "小红书受限观察记录暂不可用。"}, head=head)
+                return
             self.serve_xhs_observations(head=head)
             return
         if path.startswith("/wechat-weekly/handoff/"):
@@ -1177,7 +1184,11 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/project/reset-preview":
             if self.server.preview:
-                self.reply_json(403, {"error": "预览仅支持只读查询。"}, head=head)
+                try:
+                    with urlopen("http://127.0.0.1:8793/api/project/reset-preview", timeout=5) as response:
+                        self.reply_json(200, json.load(response), head=head)
+                except (OSError, ValueError):
+                    self.reply_json(503, {"error": "暂时无法读取清空范围"}, head=head)
                 return
             try:
                 self.reply_json(200, self.server.actions.preview(), head=head)

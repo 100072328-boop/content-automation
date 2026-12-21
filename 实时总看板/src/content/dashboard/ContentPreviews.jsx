@@ -141,7 +141,7 @@ function ArchivedPreviews({ title, stage, unavailable, format }) {
     </PreviewItem>} />;
 }
 
-export function ContentPreviews({ planning, graphic, video, archive, unavailable, format }) {
+export function ContentPreviews({ planning, graphic, video, archive, unavailable, format, only }) {
   const [open, setOpen] = useState(null);
   const pending = graphic || video ? {
     business: graphic?.business,
@@ -156,6 +156,14 @@ export function ContentPreviews({ planning, graphic, video, archive, unavailable
     { id: "ops-published-archive", title: "已发布归档", stage: archive, tone: "violet",
       count: archive?.length, List: ArchivedPreviews },
   ];
+  if (only) {
+    const panel = panels.find(item => item.id === only);
+    if (!panel) return null;
+    const { List, title, stage } = panel;
+    return <section className="ops-content-previews" aria-label={title}>
+      <List title={title} stage={stage} unavailable={unavailable} format={format} />
+    </section>;
+  }
   return <section className="ops-content-previews" aria-label="内容预览">
     <div className="ops-preview-switches">
       {panels.map(({ id, title, count, tone }) => <button key={id} type="button" data-tone={tone}

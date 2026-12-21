@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AnalyticsDashboard } from "./AnalyticsDashboard.jsx";
 import "./dashboard.css";
 
 export const DATA_ROUTE = "#/data-dashboard";
@@ -100,8 +99,7 @@ function RestrictedObservation({ state }) {
   </section>;
 }
 
-export function DataDashboardPage({ value, error, working, refresh }) {
+export function PlatformObservations() {
   const observations = useObservations();
-  return <AnalyticsDashboard value={value} error={error} working={working} refresh={refresh}
-    observations={<RestrictedObservation state={observations} />} />;
+  return <RestrictedObservation state={observations} />;
 }

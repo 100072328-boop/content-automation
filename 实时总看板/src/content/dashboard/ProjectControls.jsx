@@ -24,7 +24,7 @@ function formatCount(value) {
   return value.toLocaleString("zh-CN");
 }
 
-function ConfirmAction({ action, onClose, onApplied }) {
+function ConfirmAction({ action, onClose, onApplied, readOnlyPreview }) {
   const dialog = useRef(null);
   const password = useRef(null);
   const [preview, setPreview] = useState(null);
@@ -52,7 +52,7 @@ function ConfirmAction({ action, onClose, onApplied }) {
 
   async function submit(event) {
     event.preventDefault();
-    if (busy || (action === "reset" && !preview)) return;
+    if (readOnlyPreview || busy || (action === "reset" && !preview)) return;
     const entered = password.current.value;
     password.current.value = "";
     setBusy(true);
@@ -88,27 +88,28 @@ function ConfirmAction({ action, onClose, onApplied }) {
         <p><strong>额度恢复：</strong>采集、分析、选题、策划、图文制作。</p>
         <p><strong>保留：</strong>已发布归档、各平台数据、已占用的发布额度、Bot 配置、采集规则和历史工单。</p>
       </>}
-      <label className="ops-control-password">管理密码
-        <input ref={password} type="password" autoComplete="off" required maxLength={128}
-          readOnly={busy} autoFocus={action !== "reset"} />
-      </label>
+      {readOnlyPreview ? <p className="ops-preview-control-note" role="note">只读预览 · 正式替换后按原管理密码验证流程执行。</p> :
+        <label className="ops-control-password">管理密码
+          <input ref={password} type="password" autoComplete="off" required maxLength={128}
+            readOnly={busy} autoFocus={action !== "reset"} />
+        </label>}
       {error && <p className="ops-control-error" role="alert">{error}</p>}
       <div className="ops-control-dialog-actions">
         <button type="button" className="ops-control-button" disabled={busy} onClick={onClose}>取消</button>
         <button type="submit" className="ops-control-button" data-danger={action === "reset"}
-          disabled={busy || (action === "reset" && !preview)}>{busy ? "正在验证…" : item.confirm}</button>
+          disabled={readOnlyPreview || busy || (action === "reset" && !preview)}>{busy ? "正在验证…" : item.confirm}</button>
       </div>
     </form>
   </dialog>;
 }
 
-export function ProjectControls({ control, unavailable, onApplied }) {
+export function ProjectControls({ control, unavailable, onApplied, readOnlyPreview = false }) {
   const [action, setAction] = useState(null);
   if (!control) return null;
   const { mode, passwordReady, cleared, lastResetAt } = control;
   const runAction = mode === "running" ? "pause" : "resume";
   const runLabel = ACTIONS[runAction].title;
-  const canOperate = !unavailable && passwordReady && mode !== "resetting";
+  const canOperate = !unavailable && (passwordReady || readOnlyPreview) && mode !== "resetting";
   return <div className="ops-project-controls">
     <div className="ops-project-actions" aria-label="项目管理">
       <button type="button" className="ops-control-button" onClick={() => setAction(runAction)}
@@ -120,6 +121,6 @@ export function ProjectControls({ control, unavailable, onApplied }) {
       <p className="ops-control-note" role="status">{!passwordReady ? "请先设置管理密码。" :
         mode === "reset_failed" ? "重置未完成，项目继续暂停。可重新确认重置。" :
           `上次重置清空 ${formatCount(cleared.signals)} 条线索、${formatCount(cleared.officialTopics)} 道正式选题。`}</p>}
-    {action && <ConfirmAction action={action} onClose={() => setAction(null)} onApplied={onApplied} />}
+    {action && <ConfirmAction action={action} onClose={() => setAction(null)} onApplied={onApplied} readOnlyPreview={readOnlyPreview} />}
   </div>;
 }

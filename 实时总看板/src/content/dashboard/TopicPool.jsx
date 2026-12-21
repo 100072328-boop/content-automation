@@ -61,7 +61,7 @@ export function TopicPool({ pool, open, unavailable, onClose, panelRef }) {
   return <div id="ops-topic-pool" ref={panelRef} tabIndex={-1} hidden={!open}>
     {open && <DataComponent id="operations-topic-pool" queryId="active-topics" title="有效选题明细"
       kind="custom" variant="plain" className="ops-panel ops-topic-pool" sourceRows={sourceRows}
-      headerControls={<button type="button" className="ops-text-button" onClick={onClose} aria-label="收起有效选题明细">收起明细</button>}>
+      headerControls={onClose ? <button type="button" className="ops-text-button" onClick={onClose} aria-label="收起有效选题明细">收起明细</button> : null}>
       {Boolean(pool) && <p className="topic-pool-meta">
         {items.length} 道有效选题
         {pool.revision > 0 && <span>题池修订 {pool.revision}</span>}
