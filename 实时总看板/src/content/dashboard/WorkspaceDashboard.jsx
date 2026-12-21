@@ -285,7 +285,7 @@ function MonitoringWorkspace({value,error,model,sub,go,checks,liveState,projectS
       {title:"正常连接来源",value:value?num(sources.filter(s=>s.state==="ok").length):"—",suffix:value?" / "+sources.length:"",caption:"实时 · 当前连接状态",onClick:()=>go("monitor","sources")},
       {title:"监控待确认处置",value:num(monitor?.pendingReceipts),caption:"E01 监控账本",tone:"orange",onClick:()=>go("monitor","receipts")},
     ]}/>
-    <div className="ws-two-col ws-align-start">
+    <div className="ws-two-col ws-monitor-grid">
       <div className="ws-stack" id="ws-alerts"><LiveAlerts key={sub} alerts={alerts} known={Boolean(value)&&!error&&sources.every(s=>!["offline","unavailable"].includes(s.state))} initialFilter={["critical","warning","info"].includes(sub)?sub:"all"}/></div>
       <div className="ws-stack" id="ws-sources"><SourcesPanel sources={sources} liveState={liveState} projectStatus={projectStatus}/><div className="ops-dashboard ws-legacy"><Heartbeat checks={checks} stamp={stamp}/></div></div>
     </div>
