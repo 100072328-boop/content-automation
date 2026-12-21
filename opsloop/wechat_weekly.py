@@ -1989,13 +1989,8 @@ def issue_tick(root, config, timing, now, preview=False):
                     write_json(state_file, state)
                     return state
             if not preview and state["status"] in ("READY", "BLOCKED"):
-                if now >= local(state.get("handoff_at", timing["handoff_at"])):
-                    prepare_handoff(root, config, issue_dir, state, snapshot, now)
-                    write_json(state_file, state)
-                elif state["status"] == "READY":
-                    state.update(status="READY", reason="本地网页排版已完成，等待生成人工交接包",
-                                 updated_at=now.isoformat())
-                    write_json(state_file, state)
+                prepare_handoff(root, config, issue_dir, state, snapshot, now)
+                write_json(state_file, state)
             return state
 
 

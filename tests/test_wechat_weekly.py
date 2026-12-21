@@ -1104,11 +1104,11 @@ class HandoffPackageTests(unittest.TestCase):
             self.assertEqual(returned["status"], result["status"])
             self.assertEqual((issue_dir / "状态.json").read_bytes(), before)
 
-    def test_issue_tick_stops_at_manual_handoff_ready(self):
+    def test_issue_tick_prepares_handoff_before_target_time(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.source_issue(root)
-            now = datetime(2026, 12, 21, 10, 10, tzinfo=timezone.utc)
+            now = datetime(2026, 12, 21, 2, 10, tzinfo=timezone.utc)
             timing = weekly.schedule(now, self.config)
             with patch.object(
                 weekly,

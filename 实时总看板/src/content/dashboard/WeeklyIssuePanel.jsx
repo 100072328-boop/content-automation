@@ -89,7 +89,7 @@ export function WeeklyIssuePanel({ weekly }) {
           <p className="weekly-period">本周素材窗口 <time dateTime={weekly.week_start}>{date(weekly.week_start)}</time> <span>至</span> <time dateTime={weekly.week_end}>{date(weekly.week_end)}</time></p>
         </div>
         <div className="weekly-handoff">
-          <span>下次人工交接 <small>北京时间</small></span>
+          <span>下期交付目标 <small>北京时间</small></span>
           <time dateTime={weekly.next_handoff}>{manualHandoff}</time>
         </div>
       </header>
