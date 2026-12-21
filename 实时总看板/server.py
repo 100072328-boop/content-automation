@@ -16,7 +16,9 @@ import subprocess
 import sys
 import threading
 import time
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urlsplit, parse_qs
+from urllib.request import urlopen
+import dashboard_analytics
 
 APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent))
@@ -1057,15 +1059,20 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
 
 
 class DashboardServer(ThreadingHTTPServer):
-    def __init__(self, address, handler, root, harness_home, analyzer_path):
+    def __init__(self, address, handler, root, harness_home, analyzer_path, preview=False):
         super().__init__(address, handler)
         self.inputs = root, harness_home, analyzer_path
         self.refresh_lock = threading.Lock()
         self.latest = None
         self.checked = 0.0
-        self.actions = ProjectActions(root, analyzer_path, functools.partial(project_harness_busy, harness_home, root))
+        self.preview = preview
+        self.analytics_cache = {}
+        self.actions = None if preview else ProjectActions(root, analyzer_path, functools.partial(project_harness_busy, harness_home, root))
 
     def current(self):
+        if self.preview:
+            with urlopen("http://127.0.0.1:8793/api/dashboard/overview", timeout=5) as response:
+                return json.load(response)
         control = self.actions.status()
         with self.refresh_lock:
             if self.latest is None or time.monotonic() - self.checked > 1 or self.latest.get("control") != control:
@@ -1101,6 +1108,9 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(status, body, "application/json; charset=utf-8", head=head)
 
     def do_POST(self):
+        if self.server.preview:
+            self.reply_json(403, {"error": "预览仅支持只读查询。"})
+            return
         if not self.valid_host() or self.headers.get("Origin") != f'http://{self.headers["Host"]}':
             self.reply_json(403, {"error": "请从本机总看板操作。"})
             return
@@ -1137,6 +1147,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(403)
             return
         path = urlsplit(self.path).path
+        if path in ("/api/dashboard/analytics", "/api/dashboard/analytics/details"):
+            self.serve_analytics(path, head=head)
+            return
         if path == "/api/dashboard/overview":
             data = json.dumps(self.server.current(), ensure_ascii=False, separators=(",", ":")).encode()
             self.reply(200, data, "application/json; charset=utf-8", head=head)
@@ -1163,6 +1176,9 @@ class Handler(BaseHTTPRequestHandler):
             self.serve_archive(archive_match[1], int(archive_match[2]), head=head)
             return
         if path == "/api/project/reset-preview":
+            if self.server.preview:
+                self.reply_json(403, {"error": "预览仅支持只读查询。"}, head=head)
+                return
             try:
                 self.reply_json(200, self.server.actions.preview(), head=head)
             except (OSError, ValueError, KeyError, sqlite3.Error):
@@ -1178,6 +1194,42 @@ class Handler(BaseHTTPRequestHandler):
             return
         mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
         self.reply(200, file.read_bytes(), mime, head=head)
+
+    def serve_analytics(self, path, *, head=False):
+        query = parse_qs(urlsplit(self.path).query)
+        def get(name, default=""):
+            return query.get(name, [default])[0]
+        try:
+            root, home, _ = self.server.inputs
+            ranges = dashboard_analytics.period(get("start"), get("end"), utc_now(), get("compare", "previous"))
+            try:
+                matches = project_bots(home, root)
+            except (OSError, ValueError, KeyError):
+                matches = {}
+            if path.endswith("/details"):
+                page = int(get("page", "1"))
+                if not 1 <= page <= 100000:
+                    raise ValueError("分页超出范围")
+                export = get("export") == "1"
+                result = dashboard_analytics.details(root, home, PROJECT, matches, collector_names(root), database,
+                    ranges[0], get("category", "works"), get("status"), get("role"), get("search")[:200],
+                    get("order"), 1 if export else page, 10000 if export else 20)
+            else:
+                key = (get("start"), get("end"), get("compare", "previous"))
+                with self.server.refresh_lock:
+                    cached = self.server.analytics_cache.get(key)
+                    if cached and time.monotonic() - cached[0] < 15:
+                        result = cached[1]
+                    else:
+                        result = dashboard_analytics.aggregates(root, home, PROJECT, matches, database, ranges)
+                        if len(self.server.analytics_cache) >= 16:
+                            self.server.analytics_cache.clear()
+                        self.server.analytics_cache[key] = (time.monotonic(), result)
+            self.reply_json(200, result, head=head)
+        except ValueError:
+            self.reply_json(400, {"error": "日期、筛选或分页参数无效"}, head=head)
+        except (OSError, sqlite3.Error, KeyError):
+            self.reply_json(503, {"error": "统计账本暂不可读"}, head=head)
 
     def serve_xhs_observations(self, *, head=False):
         from opsloop import xhs_creator_metrics
@@ -1359,9 +1411,10 @@ def main():
     parser.add_argument("--project-root", type=Path, default=APP_DIR.parent)
     parser.add_argument("--harness-home", type=Path, default=Path.home() / ".dsh/bot")
     parser.add_argument("--analyzer-db", type=Path, default=Path.home() / "Library/Application Support/ContentAnalyzer/analysis.sqlite")
+    parser.add_argument("--preview", action="store_true", help="只读预览，实时概况沿用现行服务")
     args = parser.parse_args()
     with DashboardServer(("127.0.0.1", args.port), Handler, args.project_root.resolve(), args.harness_home,
-                         args.analyzer_db) as server:
+                         args.analyzer_db, preview=args.preview) as server:
         print(f"Dashboard http://127.0.0.1:{server.server_port}/", flush=True)
         server.serve_forever()
 

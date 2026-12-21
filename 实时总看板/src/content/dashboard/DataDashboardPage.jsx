@@ -1,9 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import yosoaiMark from "./yosoai-approved-mark-reverse.png";
+import { AnalyticsDashboard } from "./AnalyticsDashboard.jsx";
 import "./dashboard.css";
 
 export const DATA_ROUTE = "#/data-dashboard";
-const OVERVIEW_ROUTE = "#/overview";
 
 const time = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
@@ -103,43 +102,6 @@ function RestrictedObservation({ state }) {
 
 export function DataDashboardPage({ value, error, working, refresh }) {
   const observations = useObservations();
-  const liveState = error ? "offline" : !value ? "attention" : "ok";
-  const statusLabel = error ? "连接中断" : !value ? "读取中" : "数据已更新";
-  const refreshing = working || observations.loading;
-
-  function refreshAll() {
-    refresh();
-    observations.reload();
-  }
-
-  return <div className="ops-dashboard ops-data-page notranslate" lang="zh-CN" translate="no" data-dashboard-layout="full-width">
-    <header className="ops-hero ops-data-hero" data-status={liveState}>
-      <div className="ops-hero-context">
-        <div className="ops-brand">
-          <img src={yosoaiMark} alt="远朔科技 Logo" width="532" height="553" />
-          <div className="ops-brand-name"><strong>YoSoAi</strong><small>远朔科技</small></div>
-        </div>
-        <div>
-          <a className="ops-data-back" href={OVERVIEW_ROUTE}>← 返回总览</a>
-          <h1>数据看板</h1>
-          <div className="ops-project">各平台数据呈现 <span>{value?.project || "本机只读记录"}</span></div>
-        </div>
-      </div>
-      <div className="ops-hero-live">
-        <div className="ops-hero-status">
-          <div className="ops-hero-label" role="status"><i aria-hidden="true" />{statusLabel}</div>
-          <small>{value ? `更新于 ${stamp(value.generatedAt)} · 北京时间` : error ? "等待数据服务恢复" : "等待首份运行记录"}</small>
-        </div>
-        <button type="button" className="ops-refresh" onClick={refreshAll} aria-label="刷新数据看板" disabled={refreshing}>
-          <span aria-hidden="true" className={refreshing ? "is-refreshing" : ""}>↻</span> 刷新
-        </button>
-      </div>
-    </header>
-    {error && <p className="ops-connection-warning" role="status">
-      {value ? "暂时无法读取最新状态，当前显示上次成功读取的记录。" : "暂时无法连接数据服务，请重试。"}
-    </p>}
-    <div className="ops-data-content">
-      <RestrictedObservation state={observations} />
-    </div>
-  </div>;
+  return <AnalyticsDashboard value={value} error={error} working={working} refresh={refresh}
+    observations={<RestrictedObservation state={observations} />} />;
 }

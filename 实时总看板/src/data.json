@@ -108,6 +108,13 @@
           }
         ]
       }
+    },
+    "analytics-period": {
+      "rows": [],
+      "source": {
+        "title": "项目周期统计",
+        "description": "采集账本 source_runs 按完成时间和项目ID分组；Harness works 限定本项目工作区、已匹配角色和直接可见非隐私工单，按终态完成时间汇总。数据不足时不计算增幅。"
+      }
     }
   },
   "surface": "dashboard",
