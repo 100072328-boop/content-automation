@@ -1463,16 +1463,14 @@ def _prepare_note_spec(
     if not receipt_verified:
         restrictions.append("NO_VERIFIED_PUBLIC_CONTENT_SNAPSHOT")
 
-    business_key = _business_key(
-        account,
-        SOURCE_NOTE,
-        {
-            "object_type": "CONTENT",
-            "object_id": content_id,
-            "scope": "creator_note_observation",
-            "target_window": target_window,
-        },
-    )
+    note_scope = {
+        "object_type": "CONTENT",
+        "object_id": content_id,
+        "scope": "creator_note_observation",
+        "target_window": target_window,
+    }
+    legacy_business_key = _business_key(account, SOURCE_NOTE, note_scope)
+    business_key = _business_key(account, SOURCE_NOTE, {**note_scope, "captured_at": _utc_timestamp(captured)})
     canonical_source = {
         "content_id": content_id,
         "title": title,
@@ -1542,6 +1540,7 @@ def _prepare_note_spec(
     return {
         "source_type": SOURCE_NOTE,
         "evidence_version": EVIDENCE_VERSION,
+        "legacy_business_key": legacy_business_key,
         "business_key": business_key,
         "evidence_sha256": evidence_sha,
         "evidence_id": evidence_id,
@@ -1663,6 +1662,18 @@ def _apply_spec(
     existing = connection.execute(
         "SELECT * FROM observation_evidence WHERE business_key = ?", (spec["business_key"],)
     ).fetchone()
+    if existing is None and spec.get("legacy_business_key"):
+        legacy = connection.execute(
+            "SELECT * FROM observation_evidence WHERE business_key = ?", (spec["legacy_business_key"],)
+        ).fetchone()
+        if legacy and _parse_time(legacy["captured_at"], "captured_at") == _parse_time(spec["captured_at"], "captured_at"):
+            # Replays of the original observation retain its historical identity; a different
+            # acquisition time is independent evidence even within the same target window.
+            legacy_key = legacy["business_key"]
+            identity = _evidence_id(spec["source_type"], legacy_key, spec["evidence_sha256"])
+            spec = {**spec, "business_key": legacy_key, "evidence_id": identity}
+            result.update(business_key=legacy_key, evidence_id=identity)
+            existing = legacy
     if existing is not None:
         if existing["evidence_sha256"] == spec["evidence_sha256"]:
             stored = json.loads(existing["result_json"])
@@ -1975,6 +1986,7 @@ def status(root: Any = ROOT, *, db_path: Any = None) -> Dict[str, Any]:
         "standard_metric_store": _relative_label(root_path / STANDARD_METRIC_DB, root_path),
         "counts": {"evidence": 0, "quarantine": 0},
         "by_source_type": {},
+        "restricted_note_observations": {"matched_public_receipts": 0, "not_yet_due": 0},
         "blocking_conditions": [
             "OFFICIAL_DATA_PERMISSION_NOT_GRANTED",
             "PRODUCTION_DICTIONARY_NOT_APPROVED",
@@ -1999,6 +2011,12 @@ def status(root: Any = ROOT, *, db_path: Any = None) -> Dict[str, Any]:
             "SELECT source_type, COUNT(*) FROM observation_evidence GROUP BY source_type"
         ).fetchall()
         base["by_source_type"] = {row[0]: row[1] for row in rows}
+        matched, pending = connection.execute(
+            "SELECT COUNT(DISTINCT CASE WHEN receipt_status = 'VERIFIED_PUBLIC' THEN receipt_ref END), "
+            "COUNT(CASE WHEN window_status = 'NOT_YET_DUE' THEN 1 END) "
+            "FROM observation_evidence WHERE source_type = ?", (SOURCE_NOTE,)
+        ).fetchone()
+        base["restricted_note_observations"] = {"matched_public_receipts": matched, "not_yet_due": pending}
         if evidence_count:
             latest = connection.execute(
                 "SELECT source_type, evidence_id, captured_at, task_status, window_status, comparability "

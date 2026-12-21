@@ -120,6 +120,30 @@ class XhsCreatorPageObservationTest(unittest.TestCase):
         self.assertEqual(result["preamble_rows"][0]["row_index"], 1)
         self.assertEqual(result["rows"][0]["cells"][1]["header"], "曝光")
 
+    def test_note_observations_at_distinct_times_remain_independent(self):
+        observation = {"content_id": "note123", "title": "测试笔记", "published_at": "2026-12-18T15:00:00+08:00",
+                       "captured_at": "2026-12-19T10:00:00+08:00", "target_window": "24h", "metrics": {"曝光": 20}}
+        # Simulate evidence imported before capture time became part of the business key.
+        legacy = xcm._prepare_note_spec(self.root.resolve(), observation, account_id="YoSoAi",
+                                        account_binding_status="CALLER_SUPPLIED_UNVERIFIED", now_dt=xcm._now(NOW))
+        key = legacy["legacy_business_key"]
+        identity = xcm._evidence_id(legacy["source_type"], key, legacy["evidence_sha256"])
+        legacy.update(business_key=key, evidence_id=identity)
+        legacy["result"].update(business_key=key, evidence_id=identity)
+        first = xcm._store_specs(self.root.resolve(), [legacy], None)[0]
+        self.assertEqual(first["window_status"], "NOT_YET_DUE")
+        replay = xcm.observe_note(self.root, observation, account_id="YoSoAi", now=NOW)
+        self.assertTrue(replay["idempotent"])
+        self.assertEqual(replay["evidence_id"], identity)
+        later = dict(observation, captured_at="2026-12-19T15:05:00+08:00", metrics={"曝光": 32})
+        second = xcm.observe_note(self.root, later, account_id="YoSoAi", now="2026-12-19T15:06:00+08:00")
+        self.assertEqual(second["status"], "RECORDED")
+        self.assertNotEqual(first["business_key"], second["business_key"])
+        self.assertFalse(second["production_eligible"])
+        conflict = xcm.observe_note(self.root, dict(later, metrics={"曝光": 33}), account_id="YoSoAi", now="2026-12-19T15:06:00+08:00")
+        self.assertEqual(conflict["status"], "QUARANTINED")
+        self.assertEqual(xcm.status(self.root)["counts"], {"evidence": 2, "quarantine": 1})
+
     def test_import_page_records_two_restricted_periods(self):
         result = xcm.import_page(
             self.root, self.observation, account_id="YoSoAi", now=NOW
