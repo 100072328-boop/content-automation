@@ -44,9 +44,9 @@ const ORB_POINTS = Array.from({ length: POINT_COUNT }, (_, index) => {
 });
 const COMPACT_ORB_POINTS = ORB_POINTS.filter((_, index) => index % 3 === 0);
 const ORB_COLORS = {
-  ok: ["#244d46", "#30775e", "#459875", "#70c69b", "#bfebc8"],
-  attention: ["#493629", "#785236", "#ac7750", "#d79d68", "#ebbe89"],
-  offline: ["#332c36", "#583a42", "#82545b", "#a76872", "#c1848a"],
+  ok: ["#a6cfc2", "#75b5a2", "#419c84", "#18866d", "#0c7059"],
+  attention: ["#e0cba5", "#d0ac72", "#c08d42", "#aa701b", "#8c5411"],
+  offline: ["#e4c3c7", "#d69aa4", "#c77884", "#b65060", "#a33d50"],
 };
 
 function drawOrb(context, palette, motion, magnet, compact) {
@@ -96,7 +96,7 @@ function drawOrb(context, palette, motion, magnet, compact) {
     const pulse = .045 * Math.sin(motion.seconds * 2.4 - y * 3);
     const light = Math.max(0, .48 + front * .41 - x * .16 - y * .11 + pulse + influence * .7);
     const layer = Math.min(palette.length - 1, Math.floor(light * palette.length));
-    const size = (1.14 + Math.max(0, front) * 1.28) * point.size * (compact ? 1.7 : 1);
+    const size = (1.14 + Math.max(0, front) * 1.28) * point.size * (compact ? 1.9 : 1.2);
     layers[layer].push([px, py, size * (1 + influence * .42)]);
     if (influence > .15) {
       trails.push([px, py, px - (offsetX - projectedX) * .42, py - (offsetY - projectedY) * .42]);
