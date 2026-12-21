@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.1",
+  "work": "W371",
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "version": "v11",
+  "checked_at": "2026-12-21T23:04:52.258791+08:00",
+  "external_materials": [
+    {
+      "name": "Tesla Optimus",
+      "author": "Sikander",
+      "credit": "Sikander Iqbal",
+      "page_title": "File:Optimus bot at Tesla showroom - 20251118 - 01.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "local": {
+        "file": "原始素材/Optimus-showroom_960x1707.jpg",
+        "bytes": 315322,
+        "sha256": "78bcb8b3a10d9590eaf83a3ded8c7b928349ef1405d1956409a6ac14ee789f00",
+        "width": 960,
+        "height": 1707,
+        "mode": "RGB",
+        "format": "JPEG",
+        "decode": "pass"
+      },
+      "correction": "输入作者 Solomon203 错误；采用实际页要求署名 Sikander Iqbal。",
+      "visual_match_to_page_and_source": "原实图与页面主体/文件题名一致；本地输入哈希与参考清单/实际文件一致；完整原始分辨率文件未重新下载验证。",
+      "license_evidence": [
+        "证据/W362-Commons实时页面核验.json",
+        "证据/03-Tesla-Commons浏览器实时核验摘录.json",
+        "许可伴随件/CC-BY-SA-4.0-International-完整许可.txt"
+      ],
+      "changes": "继承原抠像与等比合成，v11仅精修双腕腿间地面背景alpha，机器人RGB和几何、位置不变。",
+      "outputs": [
+        {
+          "file": "封面/03-物理AI交付-封面-900x383-定稿.png",
+          "bytes": 168770,
+          "sha256": "1a45260eaf285c04b98291be62a49cf1faaa569735731888242ae21e901419cb",
+          "width": 900,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        },
+        {
+          "file": "封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+          "bytes": 147730,
+          "sha256": "c230ef0d19b98d544f5064020c74613fe458e8a3fb001c892cc21e0217c1396e",
+          "width": 383,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        }
+      ],
+      "derivative_license": "CC BY-SA 4.0",
+      "release_assessment": "W362已核验来源页作者与许可，本次仅复核本地原件和既有证据字节，未联网复核。两图像素作者/改动/同许可/许可URI及七项iTXt、独立ZIP与官方完整许可本地核验；实际公众号渠道履约与Tesla第三方权益未知，授权责任人及D01待确认。"
+    },
+    {
+      "name": "Tesla Cybercab",
+      "author": "Lcaa9",
+      "credit": "Lcaa9",
+      "page_title": "File:Tesla Cybercab Front Three-Quarter.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_Front_Three-Quarter.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Tesla_Cybercab_Front_Three-Quarter.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "local": {
+        "file": "原始素材/Cybercab_1280x852.jpg",
+        "bytes": 197976,
+        "sha256": "cb208027663ca4d4b2ebdd387b32de96819f22a71a4921a08726bbc3b33f77b4",
+        "width": 1280,
+        "height": 852,
+        "mode": "RGB",
+        "format": "JPEG",
+        "decode": "pass"
+      },
+      "correction": "输入作者 Kogamuka、CC BY-SA 3.0 均与页面不符；采用 Lcaa9 / CC BY-SA 4.0。",
+      "visual_match_to_page_and_source": "原实图与页面主体/文件题名一致；本地输入哈希与参考清单/实际文件一致；完整原始分辨率文件未重新下载验证。",
+      "license_evidence": [
+        "证据/W362-Commons实时页面核验.json",
+        "证据/03-Tesla-Commons浏览器实时核验摘录.json",
+        "许可伴随件/CC-BY-SA-4.0-International-完整许可.txt"
+      ],
+      "changes": "沿用v10原车抠像、位置与合成像素，未修改车辆。",
+      "outputs": [
+        {
+          "file": "封面/03-物理AI交付-封面-900x383-定稿.png",
+          "bytes": 168770,
+          "sha256": "1a45260eaf285c04b98291be62a49cf1faaa569735731888242ae21e901419cb",
+          "width": 900,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        },
+        {
+          "file": "封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+          "bytes": 147730,
+          "sha256": "c230ef0d19b98d544f5064020c74613fe458e8a3fb001c892cc21e0217c1396e",
+          "width": 383,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        }
+      ],
+      "derivative_license": "CC BY-SA 4.0",
+      "release_assessment": "W362已核验来源页作者与许可，本次仅复核本地原件和既有证据字节，未联网复核。两图像素作者/改动/同许可/许可URI及七项iTXt、独立ZIP与官方完整许可本地核验；实际公众号渠道履约与Tesla第三方权益未知，授权责任人及D01待确认。"
+    }
+  ],
+  "removed_v9_materials": [
+    "asawin CC0 泛财务照（B1）",
+    "USDA WIC PDM 诊所照片（B2/B5；不承继肖像权）"
+  ],
+  "original_scenes": [
+    {
+      "name": "业务任务核验",
+      "tool": "SceneKit + Metal + Pillow（仅本地，无外部生图）",
+      "assets": "从零创建通用显示器、支座、键盘、鼠标、业务自拟示例文字与图层；无外部照片或产品UI",
+      "outputs": [
+        {
+          "file": "封面/01-验收标准-封面-900x383.png",
+          "bytes": 97640,
+          "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+          "width": 900,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        },
+        {
+          "file": "封面/01-验收标准-中央方裁-383x383.png",
+          "bytes": 81693,
+          "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+          "width": 383,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        }
+      ],
+      "source_scripts": [
+        "制作脚本/render_scenes_v10-r3.swift",
+        "制作脚本/paint_screen_textures_v10.py"
+      ]
+    },
+    {
+      "name": "说话时持续观察",
+      "tool": "SceneKit + Metal + Pillow（仅本地）",
+      "assets": "从零创建终端、圆柱扬声器、白板和原创立方/圆柱双帧，不含可识别人脸、品牌、真实UI或测试记录",
+      "outputs": [
+        {
+          "file": "封面/02-持续观察-封面-900x383.png",
+          "bytes": 103561,
+          "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+          "width": 900,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        },
+        {
+          "file": "封面/02-持续观察-中央方裁-383x383.png",
+          "bytes": 80133,
+          "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+          "width": 383,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        }
+      ],
+      "source_scripts": [
+        "制作脚本/render_scenes_v10-r3.swift",
+        "制作脚本/render_scenes_v10-r2.swift",
+        "制作脚本/paint_screen_textures_v10.py"
+      ]
+    }
+  ],
+  "original_diagrams": [
+    {
+      "name": "正文配图/01-四层业务验收框架.png",
+      "kind": "本地原创机制示意",
+      "external_image": false,
+      "tool": "Pillow / NumPy 本地绘制；Noto Sans CJK SC 字体栅格化",
+      "output": {
+        "file": "正文配图/01-四层业务验收框架.png",
+        "bytes": 268881,
+        "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+        "width": 1200,
+        "height": 760,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "rights": "C03 本地原创排版/抽象图示；未使用外部照片或真实产品UI。字体文件未随包分发；字体许可文件及发布渠道合规性由项目既有资产记录核验。",
+      "inherited_from": "v9 identical"
+    },
+    {
+      "name": "正文配图/02-说话时仍观察机制.png",
+      "kind": "本地原创机制示意",
+      "external_image": false,
+      "tool": "Pillow / NumPy 本地绘制；Noto Sans CJK SC 字体栅格化",
+      "output": {
+        "file": "正文配图/02-说话时仍观察机制.png",
+        "bytes": 312193,
+        "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+        "width": 1200,
+        "height": 760,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "rights": "C03 本地原创排版/抽象图示；未使用外部照片或真实产品UI。字体文件未随包分发；字体许可文件及发布渠道合规性由项目既有资产记录核验。",
+      "inherited_from": "v9 identical"
+    },
+    {
+      "name": "正文配图/03-物理AI部署四维.png",
+      "kind": "本地原创机制示意",
+      "external_image": false,
+      "tool": "Pillow / NumPy 本地绘制；Noto Sans CJK SC 字体栅格化",
+      "output": {
+        "file": "正文配图/03-物理AI部署四维.png",
+        "bytes": 292296,
+        "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+        "width": 1200,
+        "height": 760,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "rights": "C03 本地原创排版/抽象图示；未使用外部照片或真实产品UI。字体文件未随包分发；字体许可文件及发布渠道合规性由项目既有资产记录核验。",
+      "inherited_from": "v9 identical"
+    }
+  ],
+  "fonts": [
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/LICENSE",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Bold.otf",
+      "bytes": 17002248,
+      "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Regular.otf",
+      "bytes": 16437364,
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/NotoSansMonoCJKsc-Regular.otf",
+      "bytes": 16393784,
+      "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7"
+    }
+  ],
+  "font_license": {
+    "file": "证据/Noto-Sans-CJK-SIL-OFL-1.1.txt",
+    "bytes": 4301,
+    "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+  },
+  "distribution_companions": [
+    {
+      "file": "许可伴随件/CC-BY-SA-4.0-International-完整许可.txt",
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "file": "许可伴随件/独立封面与方裁-分发条件.md",
+      "bytes": 1929,
+      "sha256": "37900555a8bb661e8f11d6af631a2aac0a9701f43510d1cbb0e34160d19ef8ab"
+    },
+    {
+      "file": "许可伴随件/03-横版封面-许可完整伴随.zip",
+      "bytes": 162536,
+      "sha256": "8f1ec4f62dcb9e7df2bee8df2cc1a66ab9e63d32c0ce8d9cf20c0ab686311a55"
+    },
+    {
+      "file": "许可伴随件/03-中央方裁-许可完整伴随.zip",
+      "bytes": 141774,
+      "sha256": "7d67ac151b1221f880a505e6a79f3cd92e76a442cce4d59d2c9022d430aa8715"
+    }
+  ],
+  "publication_status": "internal_only_pending_C05_user_and_rights_owner",
+  "parent_version": "v10",
+  "license_evidence_inherited_from": "W362 verified source pages; W371 local byte/hash rechecks only; no live web re-fetch."
+}

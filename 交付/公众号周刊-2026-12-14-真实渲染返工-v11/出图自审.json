@@ -1,0 +1,625 @@
+{
+  "schema_version": "1.1",
+  "work": "W371",
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "version": "v11",
+  "parent_version": "v10",
+  "source_quality_work": "W370",
+  "checked_at": "2026-12-21T23:04:52.258791+08:00",
+  "production_verdict": "internal_candidate_pending_C05_rights_owner",
+  "structure_gate": "pass",
+  "structure_review": [
+    {
+      "page": 1,
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "presence": "present",
+      "evidence": "900×383实际原图：两行大标题位于屏上，细副题与黑框不叠；左侧普通队列和右侧人工复核要求对照，红条关键错误拒收，构图清楚。360px大标题和红条可认，屏细字需方裁/正文。",
+      "objects": [
+        {
+          "name": "显示器与支架",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "矩形面屏外黑边厚度清楚，屏体轻斜透视，银色竖支柱从屏下接脚座，脚座位于键盘后，未穿透桌面。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/01-业务核验-写实场景-r3.png；通用屏幕、平板键盘、鼠标几何。"
+        },
+        {
+          "name": "键盘",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "深色多排键帽落在薄银底板，宽度小于屏，前缘与桌面平行，后部与脚座相邻而非穿入。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/01-业务核验-写实场景-r3.png；通用屏幕、平板键盘、鼠标几何。"
+        },
+        {
+          "name": "鼠标",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "右下深色弧壳和接台底缘独立，远小于键盘，位于台面同一深度区域，未与其他物体相接。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/01-业务核验-写实场景-r3.png；通用屏幕、平板键盘、鼠标几何。"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "presence": "present",
+      "evidence": "900×383实际原图：浅青实时AI短签、白标题与屏分开；A青柱左蓝块右、B蓝块左青柱右，语音条横跨两帧下方，前景物与B吻合；自拟场景非实测，360px主体和语音条清楚，内屏细字小。",
+      "objects": [
+        {
+          "name": "持续观察终端与支架",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "深框矩形面屏上边略斜，屏内两帧和语音波形未出边，底部银色柱和扁平脚座连续；左前扬声器不是屏支脚。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "圆柱扬声器",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "左前深青立柱顶有青绿椭圆面，侧壁向下接桌面，低于屏，后方另有银色支座。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "前景蓝块",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "蓝方块显示顶与两侧，边不扭曲，底面贴白板，在青柱左侧且不相穿。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "前景青柱",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "青柱的椭圆顶面和直立侧面透视相符，底部落在白板右区，和蓝块之间有间隔。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "前景白托板",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "白薄板圆角和厚度可见，托住两物，前边随桌面方向延伸，不穿过前景柱。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "画面A内蓝块、青柱与托板",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "A帧左青圆柱右蓝方块，顶部及侧面方向一致，各自底与白板接合，白板独立承托；非实际屏摄。",
+          "reference": "制作素材/帧1.png 与本地原创物组几何。"
+        },
+        {
+          "name": "画面B内蓝块、青柱与托板",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "B帧交换位置，左蓝块右青柱，三面与椭圆顶仍成立，白托板接触两物底面，与前景排列一致。",
+          "reference": "制作素材/帧2.png 与本地原创物组几何。"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "file": "封面/03-物理AI交付-封面-900x383-定稿.png",
+      "sha256": "1a45260eaf285c04b98291be62a49cf1faaa569735731888242ae21e901419cb",
+      "presence": "present",
+      "evidence": "900×383实际原图：双行标题与非同场实测限定完整，左机器人和展台、右车互不遮挡。本轮两腕腿间灰褐桥去除，依据原照和洋红诊断而非缩略图；署名条不碰主体，360px许可文字约4–5px很小。",
+      "objects": [
+        {
+          "name": "Tesla Optimus",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "黑镜面头、白胸肩、肘部护甲、腕轴及白腕带和黑掌、髋与双腿脚连续。原照左拇指与腿投影近接保留，右拇指内侧开放缝延续到尖下；五背景采样alpha全0；未改RGB及机械轮廓，先前臂腰通空保留。",
+          "reference": "原始素材/Optimus-showroom_960x1707.jpg；制作素材/Optimus-人工精修-r4-RGBA.png；检查/left-源照-旧蒙版-新蒙版.png、检查/right-源照-旧蒙版-新蒙版.png、检查/Optimus-v11完整蒙版洋红底.png。"
+        },
+        {
+          "name": "Optimus 原展台及脚座支撑",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "多边平台金属正侧面、原铭牌都在；两脚落黑圆座，中部细黑竖杆是原展台支撑，横隔离绳来自原照片；未因去腕腿背景损伤底座。",
+          "reference": "原始素材/Optimus-showroom_960x1707.jpg；制作素材/Optimus-人工精修-r4-RGBA.png；检查/left-源照-旧蒙版-新蒙版.png、检查/right-源照-旧蒙版-新蒙版.png、检查/Optimus-v11完整蒙版洋红底.png。"
+        },
+        {
+          "name": "Tesla Cybercab",
+          "kind": "vehicle",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "源照车顶弧面、窗框、门板、灯带及底裙连续，近端前轮大、远端后轮小并落原轮拱；整车没有拉伸或与机器人相接，实际差分区域不在车辆上。",
+          "reference": "原始素材/Cybercab_1280x852.jpg；检查/Cybercab-v10实际完整蒙版洋红底.png（同一车抠像及原始三分之四视角，本轮再次打开）。"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "presence": "present",
+      "evidence": "383×383实际方裁：标题两行完整、屏幕左右留边，人工复核和红条可读，键鼠及支撑完整，没有裁掉核心对照或盖字。",
+      "objects": [
+        {
+          "name": "显示器与支架",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "裁区黑框四边完整，上下显示面保持矩形透视，银立柱从底框向下连横脚座，均在画面内。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/01-业务核验-写实场景-r3.png；通用屏幕、平板键盘、鼠标几何。"
+        },
+        {
+          "name": "键盘",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "屏下前部可见多排暗键和银色薄底，左右完整而非截断，落桌且和屏支座分层。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/01-业务核验-写实场景-r3.png；通用屏幕、平板键盘、鼠标几何。"
+        },
+        {
+          "name": "鼠标",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "键盘右侧另有暗色小弧体完整轮廓，前端圆润、底贴桌面，大小与键盘一致合理。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/01-业务核验-写实场景-r3.png；通用屏幕、平板键盘、鼠标几何。"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "presence": "present",
+      "evidence": "383×383实际方裁：屏框、上方主标题、A/B帧、青语音条及前方两物完整；左右都留空间，扬声器和银支脚可区分，底部无裁断，非真实产品界面。",
+      "objects": [
+        {
+          "name": "持续观察终端与支架",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "黑框左、右及上边均留在裁区，屏面斜边一致；银立柱在屏下接薄脚座，前景小物不穿屏。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "圆柱扬声器",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "裁区左下圆柱保全，青绿椭圆顶部与黑侧壁连续，底落台面，不与银脚座连成一体。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "前景蓝块",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "方块右下位于青柱左，顶面、正侧面可辨，底落白板，轮廓无切边。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "前景青柱",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "白托板最右青色圆柱有完整椭圆顶及侧面，底接白板，和旁边蓝块分开。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "前景白托板",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "薄白底盘完整可见前缘与右圆角，两物均在盘面上，无悬浮或穿透。",
+          "reference": "制作脚本/render_scenes_v10-r3.swift；制作素材/02-持续观察-写实场景-r3.png；原创终端与几何物。"
+        },
+        {
+          "name": "屏内A帧物组",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "左帧白板上左青柱右蓝块都完整，底与板面相接，大小与同帧透视协调。",
+          "reference": "制作素材/帧1.png；本地几何渲染。"
+        },
+        {
+          "name": "屏内B帧物组",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "右帧蓝块左、青柱右，白板相同承托关系，顶面和侧壁方向协调，与前景物序一致。",
+          "reference": "制作素材/帧2.png；本地几何渲染。"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "file": "封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+      "sha256": "c230ef0d19b98d544f5064020c74613fe458e8a3fb001c892cc21e0217c1396e",
+      "presence": "present",
+      "evidence": "383×383实际方裁：机器人左展台边约22px、车鼻右边约25px；双主体与三行许可条完整。两侧腕腿间局部通过实际高反差放大及原照核对，蓝背景开口连续，未扩大真实投影重叠。",
+      "objects": [
+        {
+          "name": "Tesla Optimus",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "方裁保留头到两脚、实际肩肘腕轮廓及髋连杆。左掌内缘到大腿的源背景已去、真实拇指投影相邻保留；右腕带下拇指边与腿之间露蓝背景；洋红诊断逐点复核，手部没有被削成断裂。",
+          "reference": "原始素材/Optimus-showroom_960x1707.jpg；制作素材/Optimus-人工精修-r4-RGBA.png；检查/left-源照-旧蒙版-新蒙版.png、检查/right-源照-旧蒙版-新蒙版.png、检查/Optimus-v11完整蒙版洋红底.png。"
+        },
+        {
+          "name": "Optimus 展台、圆脚座及支撑",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "左下原多面金属台完整，黑圆脚座承托双脚，细杆下接原底座，隔离杆及铭牌仍在，方裁没有截去台角。",
+          "reference": "原始素材/Optimus-showroom_960x1707.jpg；制作素材/Optimus-人工精修-r4-RGBA.png；检查/left-源照-旧蒙版-新蒙版.png、检查/right-源照-旧蒙版-新蒙版.png、检查/Optimus-v11完整蒙版洋红底.png。"
+        },
+        {
+          "name": "Tesla Cybercab",
+          "kind": "vehicle",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "完整车鼻灯带、侧窗、车门与两可见轮；近前轮和远后轮在各自轮拱，比例与源照一致，右留边不变；未跟展台穿插。",
+          "reference": "原始素材/Cybercab_1280x852.jpg；检查/Cybercab-v10实际完整蒙版洋红底.png（同一车抠像及原始三分之四视角，本轮再次打开）。"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "file": "正文配图/01-四层业务验收框架.png",
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "presence": "none",
+      "evidence": "1200×760实际原图和600px实宽：红色一票否决独立突出，后三层质量/成本/资源依序，双向箭头与成本质量收益同组，配色层级清楚，未引入权重或数据。底部说明可读。",
+      "objects": [],
+      "no_object_reason": "四层机制为纯文字色带、数字序号与关系箭头，不画具象物品。"
+    },
+    {
+      "page": 8,
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "presence": "none",
+      "evidence": "1200×760原图与600px：A灰色假设和B绿色观察上下分区，箭头未穿字，状态节点顺序正确，语音输出条与持续观察条分明；原注明确非实测、感知不等于必然及时纠正。",
+      "objects": [],
+      "no_object_reason": "纯状态矩形、抽象界面占位与箭头，不描摹真实屏幕或设备。"
+    },
+    {
+      "page": 9,
+      "file": "正文配图/03-物理AI部署四维.png",
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "presence": "none",
+      "evidence": "1200×760原图与600px：四列操作、环境、可靠性、交付条件对应各自核验问题，红色不等号强调非商业交付，底注说明四类问题非评分；无数据，文字边距与间距正常。",
+      "objects": [],
+      "no_object_reason": "四列文字问题框架，无车辆、机械产品、人物或实际建筑。"
+    }
+  ],
+  "files": [
+    {
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "bytes": 97640,
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "bytes": 103561,
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-封面-900x383-定稿.png",
+      "bytes": 168770,
+      "sha256": "1a45260eaf285c04b98291be62a49cf1faaa569735731888242ae21e901419cb",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "bytes": 81693,
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "bytes": 80133,
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+      "bytes": 147730,
+      "sha256": "c230ef0d19b98d544f5064020c74613fe458e8a3fb001c892cc21e0217c1396e",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "bytes": 268881,
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "bytes": 312193,
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维.png",
+      "bytes": 292296,
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "blocking_resolution": [
+    {
+      "id": "B1",
+      "status": "v10_pass_unchanged_current_C03_rechecked_pending_C05",
+      "evidence": "两张01实图及360px重新实际检查，自拟业务场景、完整中央构图、原验收关系不变。"
+    },
+    {
+      "id": "B2",
+      "status": "v10_pass_unchanged_current_C03_rechecked_pending_C05",
+      "evidence": "两张02实图重新查看，两原创帧/语音同屏、前景物对应、无线索人物；保持原作完整。"
+    },
+    {
+      "id": "B3",
+      "status": "c03_fixed_pending_c05",
+      "evidence": "源照精确追踪双腕内缘与大腿之间背景，5个W370指定alpha点255→0，旧访客4点1/0/0/0保持，1129 alpha像素变化，RGB无改，实际横幅仅152 RGB像素变化，方裁逐像素一致。左拇指与大腿真实投影近接不制造假空洞，右侧连续背景缝已清除残片。",
+      "new_mask": {
+        "file": "制作素材/Optimus-人工精修-r4-RGBA.png",
+        "bytes": 1835912,
+        "sha256": "d50a209b28eeecd720b5b57915d2423637c3889bba8753a3a20d019e70190693",
+        "width": 960,
+        "height": 1707,
+        "mode": "RGBA",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "points": [
+        {
+          "xy": [
+            332,
+            823
+          ],
+          "old": 255,
+          "new": 0
+        },
+        {
+          "xy": [
+            336,
+            830
+          ],
+          "old": 255,
+          "new": 0
+        },
+        {
+          "xy": [
+            337,
+            835
+          ],
+          "old": 255,
+          "new": 0
+        },
+        {
+          "xy": [
+            570,
+            840
+          ],
+          "old": 255,
+          "new": 0
+        },
+        {
+          "xy": [
+            571,
+            845
+          ],
+          "old": 255,
+          "new": 0
+        },
+        {
+          "xy": [
+            550,
+            583
+          ],
+          "old": 1,
+          "new": 1
+        },
+        {
+          "xy": [
+            555,
+            600
+          ],
+          "old": 0,
+          "new": 0
+        },
+        {
+          "xy": [
+            550,
+            650
+          ],
+          "old": 0,
+          "new": 0
+        },
+        {
+          "xy": [
+            545,
+            695
+          ],
+          "old": 0,
+          "new": 0
+        }
+      ],
+      "diagnostics": [
+        "检查/left-源照-旧蒙版-新蒙版.png",
+        "检查/right-源照-旧蒙版-新蒙版.png",
+        "检查/Optimus-v11完整蒙版洋红底.png",
+        "检查/腕腿蒙版像素核验.json",
+        "检查/封面局部像素复算.json"
+      ]
+    },
+    {
+      "id": "B4",
+      "status": "local_distribution_artifacts_completed_external_compliance_pending",
+      "evidence": "原许可全文、分发条件及像素告知保留，两张实际PNG七个iTXt字段核验、独立ZIP CRC及实际文件同字节，均绑定v11；公众号实际压缩、独立分发许可保留及条款仍unknown，由授权责任人和D01确认。"
+    },
+    {
+      "id": "B5",
+      "status": "unknown_third_party_rights_pending",
+      "evidence": "原肖像问题随v10两张原创场景移除、实际两张03没有可识别访客；Tesla商标/外观与第三方权益独立于CC许可，未获适用地域、渠道、用途的权责确认。"
+    }
+  ],
+  "visual_scope": "实际逐张打开九张最终原图、360px合览、方裁原寸及600px正文合览、源照、r4实际蒙版、洋红底与局部对照；本地C03自审并非C05独立判决，程序仅确认字段与绑定。",
+  "publication_status": "not_registered_not_activated_not_published",
+  "not_verified": [
+    "实际公众号压缩与独立分发渠道履约、平台条款",
+    "Tesla商标与产品外观等第三方权利",
+    "C05对v11独立复核与用户认可",
+    "本轮未联网重新核许可来源，继承W362已核页面和本地原件，其完整原始分辨率未重下"
+  ],
+  "observed_360px": "360px实际横幅主标题和产品/机制可辨；01/02内屏细字小，03像素许可约4–5px，不舒适阅读，需保留原尺寸方裁、HTML文字告知、独立许可ZIP；实际渠道无法确保可访问许可不得发布。"
+}

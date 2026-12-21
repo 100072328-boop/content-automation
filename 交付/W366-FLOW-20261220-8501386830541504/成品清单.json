@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261220-8501386830541504",
+      "work_ref": "#W366",
+      "planning_work": "#W365",
+      "angle_ref": "rss-angle-auto-6d3d248bd1bb83d91ab7ab24@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1442,
+        "sha256": "9f30565c9a2b54401d83d8b86b2bff2d6cce019656a97513e9e878a3ef91537b"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2270,
+        "sha256": "0585ace29ded3558b1f0cbacda29eff279ac64e9f837b34ec39385061a4436fd"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 131301,
+        "sha256": "54182cbb7bf7a30c03a7bfd083b584a277b82bce981476d204c8ab58a0811b8c",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 130788,
+        "sha256": "1ffc1cd9c226e6f8088bea4bd9633a638903c51ec80ea5f026bc2201d9d61e2c",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 129222,
+        "sha256": "7d48167111e5276c0e6af90d6be34ce0fd2497a1e355ec2f1e5dbc88d4f62149",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 126896,
+        "sha256": "acdd285030c9326ef011f7a0b046ac83288afc56938cface260d67bd14168048",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 125286,
+        "sha256": "21e3139c9dc6d8d52f021b454c7a0ea1d95cacd94acfbb4f8ed8f54827c53e0c",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 41656,
+        "sha256": "5bddb8cda8c63d51d8fdd6c9035caed468f0b0f7a753b7bfd519fa4fb4bcf871"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "三星HBM4E：扩产计划不等于供货",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/13",
+    "card_titles": [
+      "三星扩产的两条上游路径",
+      "两条路径，两组晶圆数字",
+      "1c DRAM为何是上游",
+      "晶圆产能不等于产品供给",
+      "披露的计划并非投产结果"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "13",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-6d3d248bd1bb83d91ab7ab24:announcement@1",
+        "claim": "据 IT之家援引韩国经济新闻的报道，业内人士于2026年12月21日透露，三星电子计划新建用于 HBM4E 的 1c DRAM 产线，并将部分现有通用 DRAM 产线改造为 1c DRAM 产线。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。原始事件时间 2026-12-20T15:00:00+00:00，定位：业内人士 21 日透露，三星电子计划在其位于京畿道平泽市的 P4 和 P5 半导体工厂内，新建用于生产 10 纳米级第六代（1c）DRAM 的产线 —— 这是制造第七代 HBM 的核心基础组件。",
+        "publisher": "IT之家",
+        "source_title": "创同类投资规模之最，消息称三星将投超 20 万亿韩元用于 HBM4E 产线 - IT之家",
+        "source_url": "https://www.ithome.com/1/045/196.htm",
+        "source_locator": "业内人士 21 日透露，三星电子计划在其位于京畿道平泽市的 P4 和 P5 半导体工厂内，新建用于生产 10 纳米级第六代（1c）DRAM 的产线 —— 这是制造第七代 HBM 的核心基础组件。这两条产线合计月产能将达到 11 万至 12 万片晶圆。\n此外，三星还计划将平泽 P3 工厂内目前用于生产通用 DRAM 的部分产线进行改造，转而生产 1c DRAM，此举将额外增加 3 万 ~4 万片晶圆的月产能。",
+        "source_sha256": "21a4bf111fad75aee934d22f8108bc304f5db6a0f5496656caf6e24d8f646212",
+        "source_published_at": "2026-12-21T09:22:31+00:00",
+        "source_ref": "source-rss-auto-6d3d248bd1bb83d91ab7ab24:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-6d3d248bd1bb83d91ab7ab24:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-23T15:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-6d3d248bd1bb83d91ab7ab24:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-6d3d248bd1bb83d91ab7ab24:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-6d3d248bd1bb83d91ab7ab24:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-6d3d248bd1bb83d91ab7ab24:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-6d3d248bd1bb83d91ab7ab24:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

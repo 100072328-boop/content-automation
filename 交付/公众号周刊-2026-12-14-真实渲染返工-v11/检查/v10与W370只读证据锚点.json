@@ -1,0 +1,120 @@
+{
+  "parent_version": "v10",
+  "parent_dir": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10",
+  "parent_manifest_sha256": "a1d83676667eb4723a76f8ed4d6644ff8a6cdc8e0b9552b2f2d5390d82c50ee6",
+  "parent_sha256sums_sha256": "a36f9b369b494252a78d59654c00be1a8b09bea4cb59b1a1bef83e74fee2ec35",
+  "parent_actual_files": 84,
+  "parent_manifest_entries_verified": 81,
+  "prior_reports": [
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-C05独立复核报告-v10-W370/公众号周刊配图v10-C05独立复核报告.json",
+      "sha256": "4be517393212e0334d85c29103675d9079fc9aae986b1aafd90e9a2d6a0138a4"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-C05独立复核报告-v10-W370/公众号周刊配图v10-C05独立复核报告.md",
+      "sha256": "41f17369e6885e3f828cc77b169cb679f49f0af0bb344a87177579e7d651cb43"
+    }
+  ],
+  "historical_replaced": [
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/README.md",
+      "sha256": "72b44a8f766a0118319e35cee97f9aeeacdcb8a91e7a4a22e0e9dc1dbb0d393e"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/SHA256SUMS.txt",
+      "sha256": "a36f9b369b494252a78d59654c00be1a8b09bea4cb59b1a1bef83e74fee2ec35"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/出图自审.json",
+      "sha256": "d7038b9be73a1fc81547c28b8d5c00017cfb7c8736d00ff62a36ee3850010d09"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/发布顺序与标题摘要.json",
+      "sha256": "8869176c9326653c5da065585201b1da03ab5d54d7235f25c27899494c412390"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/发布顺序与标题摘要.md",
+      "sha256": "5d027d366e06b9cdbe38b591ba4e560c08d70c00e85a6549877032d107faa576"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+      "sha256": "46e0d300b00e9463b0113b77daba0863a2e89138cf77451ab56d1bd69a7a57b2"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/封面/03-物理AI交付-封面-900x383-定稿.png",
+      "sha256": "e7987420975bafca6b23cd45d5411f9d252f2aceab488907cfb09ae8c4aa56c4"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/手机宽度合览.png",
+      "sha256": "c1dc486424f7ce0d7df0465655344983cd0fba018e0d3b02b7e4d14b69274f5b"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/手机预览/中央方裁原寸合览.png",
+      "sha256": "eb4be5ce12890fb10c55d1a081a76170c334c1edd8892f4caec4dd5cab8af90a"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/手机预览/单张-360px/03-封面-360px.png",
+      "sha256": "59b563215489caa841e432f736825104443f21d56325ae77b77e1144f452189e"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/整期预览.html",
+      "sha256": "de081824a46561e7e2e0c314807ef84c6913ff851e04fc3954c07a018545ef15"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/文件清单.json",
+      "sha256": "a1d83676667eb4723a76f8ed4d6644ff8a6cdc8e0b9552b2f2d5390d82c50ee6"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/文件清单.md",
+      "sha256": "0f0fcbfc342a56c2d3891e5a19019ad6f4f37daf4f1bb019bf9327dfa5ae159a"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/来源与许可.json",
+      "sha256": "18c9276f57c99c0347dedbe534a1552cc4a1df0a36c52d59bb95c08a7e099e1f"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/来源与许可.md",
+      "sha256": "3906aafd30937876ad13a806d04fbde898e2a6dca90363def1e553136448863a"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/检查/本地文件与HTML核验.json",
+      "sha256": "c7c17f7d6caa46ee310507dd3faa2f217f964ce72495beaf87fbd829bf01ed25"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/检查/索引更新记录.json",
+      "sha256": "e4f0da80965b893c88ea69aff192b0b452567f0541196b201c4c3a51542f6d54"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/检查/继承文件.json",
+      "sha256": "e2f0e95c31017cdf5dd1a32f30d8543d87e38aefe7f43a0d9dd44fe9de7130a8"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/正文配图规划与落位.md",
+      "sha256": "cc53d71f566364283039a47cb707e425d517ad0d0cb69c65f8a92d7092689314"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/版本登记规格.json",
+      "sha256": "3c0e6c6f5723fe8be27043390c57546947a38eb6559774b5c913ccd4f39ef1c6"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/素材清单.json",
+      "sha256": "da01e899e65cf6482491864a82ef3626570e6777487ed9157c9eb59952703fa0"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/素材清单.md",
+      "sha256": "5cbbaa40048a1e9f085b136882201b06234d45a7f15dcefcd470932edff20e22"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/许可伴随件/03-中央方裁-许可完整伴随.zip",
+      "sha256": "28e12bc2751e673d8b9bfb0f553389fe72a512a14bea373f96c069766c9d7690"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/许可伴随件/03-横版封面-许可完整伴随.zip",
+      "sha256": "9213b53a01ffa51a4d29fb2e32bc4aa95709049214c9ce254d56a647a0aee850"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/逐图自审.md",
+      "sha256": "e6eb8ec2f32ca580c90bb45b55b6695d94cb1b67995986c91855fbb850c27b4d"
+    }
+  ]
+}

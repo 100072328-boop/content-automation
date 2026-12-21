@@ -1,0 +1,832 @@
+{
+  "schema_version": "1.0",
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "work": "W371",
+  "version": "v11",
+  "parent_version": "v10",
+  "source_review": "W370",
+  "checked_at": "2026-12-21T23:04:52.258791+08:00",
+  "file_count_excluding_manifest_and_digest_indexes": 94,
+  "file_count_total_including_indexes": 97,
+  "self_reference_exclusions": [
+    "文件清单.json",
+    "文件清单.md",
+    "SHA256SUMS.txt"
+  ],
+  "final_candidate_files": [
+    "发布顺序与标题摘要.json",
+    "发布顺序与标题摘要.md",
+    "封面/01-验收标准-中央方裁-383x383.png",
+    "封面/01-验收标准-封面-900x383.png",
+    "封面/02-持续观察-中央方裁-383x383.png",
+    "封面/02-持续观察-封面-900x383.png",
+    "封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+    "封面/03-物理AI交付-封面-900x383-定稿.png",
+    "整期发布.html",
+    "整期预览.html",
+    "正文配图/01-四层业务验收框架.png",
+    "正文配图/02-说话时仍观察机制.png",
+    "正文配图/03-物理AI部署四维.png",
+    "正文配图规划与落位.md",
+    "版本登记规格.json",
+    "许可伴随件/03-中央方裁-许可完整伴随.zip",
+    "许可伴随件/03-横版封面-许可完整伴随.zip",
+    "许可伴随件/CC-BY-SA-4.0-International-完整许可.txt",
+    "许可伴随件/独立封面与方裁-分发条件.md",
+    "逐篇发布/01-AI越快越强-任务验收标准.html",
+    "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+    "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html"
+  ],
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 1582,
+      "sha256": "db6fb712a2cb1226565b315d8ae8a3e4dfcb9af562c8354ab6eae6cc6b2595ac",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "出图自审.json",
+      "bytes": 26739,
+      "sha256": "546e670e0611890f06a237e4db79e045422d2e70662ab5fc32293c7fd8eb542e",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/01-screen.png",
+      "bytes": 83473,
+      "sha256": "a8061e5dc9d3df4782888ca75de65b612f34df4fda763c2b9a37c3cd70fb8c5d",
+      "width": 1488,
+      "height": 810,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/01-业务核验-写实场景-r3.png",
+      "bytes": 274977,
+      "sha256": "aabe0a1a23c9a1671319efc97e1b6a13c696b06903d43920502936337a96b156",
+      "width": 1800,
+      "height": 766,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/01-业务核验-写实场景.png",
+      "bytes": 216103,
+      "sha256": "a8d3b8879b56f3c2872044a1f56b91f346a0907a47e04a23f84bdb3600904f80",
+      "width": 1800,
+      "height": 766,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/02-screen.png",
+      "bytes": 140713,
+      "sha256": "f55040b8712738110b4a39f9be849db42c9f37cb87e8f0e2ad18228894d5b260",
+      "width": 1254,
+      "height": 708,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/02-持续观察-写实场景-r3.png",
+      "bytes": 313177,
+      "sha256": "612351ec98c10159b34b71edf71533dae8240d6a24a18384999ed057badce340",
+      "width": 1800,
+      "height": 766,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/02-持续观察-写实场景.png",
+      "bytes": 240368,
+      "sha256": "ee8828aa5f52d38f2827af41a6e65010e50956848fd2bef4f470360d3ee9f505",
+      "width": 1800,
+      "height": 766,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/Cybercab-已核验透明抠像.png",
+      "bytes": 1415401,
+      "sha256": "7a19366e2a35a8e8f03f871dc7e563d937eb1dca69ef19b15d677b3c6a48a2eb",
+      "width": 1280,
+      "height": 852,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/Optimus-人工精修-RGBA.png",
+      "bytes": 1836252,
+      "sha256": "681648a2b3853ce4a90d9b72985e8d4cd30a1f129f1ad4dbdb7637bd851a8f57",
+      "width": 960,
+      "height": 1707,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/Optimus-人工精修-r2-RGBA.png",
+      "bytes": 1836066,
+      "sha256": "21982a5b37513ac608848b2a04a67b657048d4893dc312e0ba109dbf4b10f6f1",
+      "width": 960,
+      "height": 1707,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/Optimus-人工精修-r4-RGBA.png",
+      "bytes": 1835912,
+      "sha256": "d50a209b28eeecd720b5b57915d2423637c3889bba8753a3a20d019e70190693",
+      "width": 960,
+      "height": 1707,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/帧1.png",
+      "bytes": 60918,
+      "sha256": "263a0bcf0e6f456285baedc301de8989f9ef4261901fbe7377493f70bd8716aa",
+      "width": 640,
+      "height": 440,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作素材/帧2.png",
+      "bytes": 60177,
+      "sha256": "530b2e8e847d520dea8c84aec7ab62b5a41ac40a92248096cf69944d8af58325",
+      "width": 640,
+      "height": 440,
+      "mode": "RGBA",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/audit_v10.py",
+      "bytes": 22495,
+      "sha256": "b71ed11179582ca3e58314975de415ba6a0256a2c796b6bbc42cff7365294998",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/build_covers_v10.py",
+      "bytes": 5656,
+      "sha256": "d20684e085c1d5372d1a0569a2beb1498b76f2890167228eebdf4247de3730aa",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/finalize_03_credit_v10.py",
+      "bytes": 1452,
+      "sha256": "8def14cea00ea0996dc2015213e9255d31e9fa63a0769f7f4228792f83f78e4d",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/package_v10.py",
+      "bytes": 8257,
+      "sha256": "724250a183f4659acbe4bcf4392a9d541bbca40ca74f5245bf5185469075ee1e",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/paint_screen_textures_v10.py",
+      "bytes": 2563,
+      "sha256": "bc93f4c649a37efd7578b9aa3fd03ca548cdf0a41754e5dad280434a377bcf01",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/refine_optimum_mask_v10-r2.py",
+      "bytes": 2506,
+      "sha256": "19eee5a8d2ed045db90b5b13d09d4e708b3537a953a505a7fed9891aada3d854",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/refine_optimum_mask_v10.py",
+      "bytes": 2503,
+      "sha256": "7da12b04a8ceafa68c9ce63e348923f55456eae01d21ab7715075d755b258a87",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/render_scenes_v10-r2.swift",
+      "bytes": 7145,
+      "sha256": "ed38f67b4441a588a67580ab537287792ca1772bcf48c0f77e363cd38ab211d1",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/render_scenes_v10-r3.swift",
+      "bytes": 7151,
+      "sha256": "bd8543d5582356728b13310111a8aa803604fe8d7ec4dd444e8be4a2ef94dc22",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/render_scenes_v10.swift",
+      "bytes": 7201,
+      "sha256": "82c5fb6b7f5d95bd7b134353803f9e12dd29d9cfe833052c1ebfbf177e82f2c6",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/封面03局部重合成.py",
+      "bytes": 4485,
+      "sha256": "f541d49523d6cebad2cd1f1b3b56092692e5bce98e50cccc6d5acab94788b70b",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/核验与封包v11.py",
+      "bytes": 28205,
+      "sha256": "c2a92edc39df5afe2e692b13753c4aeee66cb30ac2f5524bc2653fa427bddd3a",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/精修双腕间隙-r4.py",
+      "bytes": 3932,
+      "sha256": "5e0756e7516ca658687aa17cfae0ce985860dbf03fec8d27bc6d7b5ac6b3c6f0",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "制作脚本/组装v11候选.py",
+      "bytes": 5509,
+      "sha256": "f9a69e15a078930ee13c470b98a41022c93180391e5fdaedc3a68532349d1874",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "原始素材/Cybercab_1280x852.jpg",
+      "bytes": 197976,
+      "sha256": "cb208027663ca4d4b2ebdd387b32de96819f22a71a4921a08726bbc3b33f77b4",
+      "width": 1280,
+      "height": 852,
+      "mode": "RGB",
+      "format": "JPEG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "原始素材/Optimus-showroom_960x1707.jpg",
+      "bytes": 315322,
+      "sha256": "78bcb8b3a10d9590eaf83a3ded8c7b928349ef1405d1956409a6ac14ee789f00",
+      "width": 960,
+      "height": 1707,
+      "mode": "RGB",
+      "format": "JPEG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "发布顺序与标题摘要.json",
+      "bytes": 2759,
+      "sha256": "6514f0ea153647692b70da1d9d29896f7d3dcd6e496c74c12c07d480242e92ac",
+      "use": "final_candidate"
+    },
+    {
+      "file": "发布顺序与标题摘要.md",
+      "bytes": 2109,
+      "sha256": "53b543fc0504d6b23f565237be6c26a16a4071799a2aff1f23c5c952217c8d73",
+      "use": "final_candidate"
+    },
+    {
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "bytes": 81693,
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "final_candidate"
+    },
+    {
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "bytes": 97640,
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "final_candidate"
+    },
+    {
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "bytes": 80133,
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "final_candidate"
+    },
+    {
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "bytes": 103561,
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "final_candidate"
+    },
+    {
+      "file": "封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+      "bytes": 147730,
+      "sha256": "c230ef0d19b98d544f5064020c74613fe458e8a3fb001c892cc21e0217c1396e",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "final_candidate"
+    },
+    {
+      "file": "封面/03-物理AI交付-封面-900x383-定稿.png",
+      "bytes": 168770,
+      "sha256": "1a45260eaf285c04b98291be62a49cf1faaa569735731888242ae21e901419cb",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "final_candidate"
+    },
+    {
+      "file": "手机宽度合览.png",
+      "bytes": 112692,
+      "sha256": "272d5ac97404bc47ae918ac233d9f3da58c0037d0e6f3b2ad97275fed3188cb3",
+      "width": 392,
+      "height": 595,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "手机预览/01-四层业务验收框架-600px实宽.png",
+      "bytes": 113029,
+      "sha256": "fb52c3fb04415be864fd8bf2744756d471f320644a5eb57cba0f9088b8f8e91d",
+      "width": 600,
+      "height": 380,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "手机预览/02-说话时仍观察机制-600px实宽.png",
+      "bytes": 137101,
+      "sha256": "037c7292cc26ed4319062fa665d170b1a235b198db2962dc8fa9f7c2fb9e8712",
+      "width": 600,
+      "height": 380,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "手机预览/03-物理AI部署四维-600px实宽.png",
+      "bytes": 122753,
+      "sha256": "1f4cb0cc083d5fdca14f3683fc83ec8fd9c11f1779a7123e5fa63bf192a50dea",
+      "width": 600,
+      "height": 380,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "手机预览/中央方裁原寸合览.png",
+      "bytes": 312575,
+      "sha256": "4ee2ed9afbc750f31b91b8c1b439ef5376495bbbd49838511300b2d845b9758d",
+      "width": 415,
+      "height": 1285,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "手机预览/单张-360px/01-封面-360px.png",
+      "bytes": 28850,
+      "sha256": "ef7a09232b3fe1c28d9fea4004bef97ebaf8f45011f41d3e602296a7aba8ef1e",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "手机预览/单张-360px/02-封面-360px.png",
+      "bytes": 31736,
+      "sha256": "291e1b8f62e614b859459b2335cbe094eee54ba55cc87a694ac42d309b4c7b37",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "手机预览/单张-360px/03-封面-360px.png",
+      "bytes": 40659,
+      "sha256": "92f9f32a3544d766cd23b4ab0303ad0ff6d82d3f884cecbb893ea3b6814256c6",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "手机预览/正文图600px实宽合览.png",
+      "bytes": 384663,
+      "sha256": "5e1898298c096a7180ef8f2f6439782fd310f020868bbcd113449baa6f11f164",
+      "width": 632,
+      "height": 1276,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "整期发布.html",
+      "bytes": 16525,
+      "sha256": "db88726e1bda5fdb89525fb12ba22c30e2816c5e67e65940e7eb45f785cb854f",
+      "use": "final_candidate"
+    },
+    {
+      "file": "整期预览.html",
+      "bytes": 16762,
+      "sha256": "1bf555afb0741cdbb964c1c2e4b33fde5b14ca3283ce3e585dcdc32b457b921b",
+      "use": "final_candidate"
+    },
+    {
+      "file": "来源与许可.json",
+      "bytes": 12272,
+      "sha256": "2ddfcdde77b0d76ed1a19d15dfdcb5308d4caf0953b6cfbc8d798b9c75912902",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "来源与许可.md",
+      "bytes": 2896,
+      "sha256": "10e35ca9b3ebed87de8ffaa99e2927b943cf5cb76594b6d1c2b0542eb1711ee1",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/03-横版腕腿局部-v10-v11像素对比.png",
+      "bytes": 8346,
+      "sha256": "316c2b73134abe9036239e02c5aacbeccf1ebe90270bd752a4c1a54ebb8f97e9",
+      "width": 700,
+      "height": 175,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/Cybercab-v10实际完整蒙版洋红底.png",
+      "bytes": 624975,
+      "sha256": "d0cbc556a69c76267cb8f79d00809fea703616f8eee2e795185d2d697236fef5",
+      "width": 1280,
+      "height": 852,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/Optimus-v10实际完整蒙版洋红底.png",
+      "bytes": 650173,
+      "sha256": "7d31ba99181a820d7fd66d481a224deb9e23673ab09fbc25b279e98667e38df5",
+      "width": 960,
+      "height": 1707,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/Optimus-v11内臂局部洋红底.png",
+      "bytes": 230821,
+      "sha256": "d954624070f0917c2b5f94fbc859ce2739a9465d76cc357fbc11b09f70912e4c",
+      "width": 770,
+      "height": 980,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/Optimus-v11完整蒙版洋红底.png",
+      "bytes": 649168,
+      "sha256": "34b8d818930f903b03b267a112a14957afa2defc3a4a927f197b4880380345f6",
+      "width": 960,
+      "height": 1707,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/Optimus-内臂局部-v10-r2洋红底.png",
+      "bytes": 232352,
+      "sha256": "957b8fc4bc1654c0a8f2f188871e5026797e15c41753adc2f95158ea916dbb5a",
+      "width": 770,
+      "height": 980,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/Optimus-内臂局部-v10洋红底.png",
+      "bytes": 233436,
+      "sha256": "47c4947ba6e7d69044f55efcb8b8b478f35a49fa5f75d6162fc2fdfc68a94bf1",
+      "width": 770,
+      "height": 980,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/Optimus-内臂局部-v9洋红底.png",
+      "bytes": 246897,
+      "sha256": "6e9ef1bafdb5a8c5d6e41eac3a7d88557f91995013ac24bd252c1a882160d658",
+      "width": 770,
+      "height": 980,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/Optimus-内臂局部-源照.png",
+      "bytes": 281244,
+      "sha256": "73847f83405b26ce70f36ac27e0faba61c0a37791131a08db049da874967e30c",
+      "width": 770,
+      "height": 980,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/left-源照-旧蒙版-新蒙版.png",
+      "bytes": 58395,
+      "sha256": "ff225de15f0107bc4b7e2a32c56fc5c7728e837b52e98463a2a1041cdc979aba",
+      "width": 1260,
+      "height": 800,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/right-源照-旧蒙版-新蒙版.png",
+      "bytes": 63214,
+      "sha256": "57c85a0d1510684c9caafa22234af55e7a39e265e3764bde4ea46f42d8e4d837",
+      "width": 1485,
+      "height": 750,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/v10与W370只读证据锚点.json",
+      "bytes": 7066,
+      "sha256": "6c9aad7005cb5a0b96458802b572fbaa92a675608e0cee9d94d7b74ef7070a88",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/封面局部像素复算.json",
+      "bytes": 921,
+      "sha256": "3d4480c563d98db94d11632cf0d495cd9c46075c69c14981d68e172c4fd4743d",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/本地文件与HTML核验.json",
+      "bytes": 12085,
+      "sha256": "7f8674b28b24c479fcf23f06f6aceb83173bbc43fa9e70baeb07e998adb8ba0c",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/索引更新记录.json",
+      "bytes": 3680,
+      "sha256": "acdf3d95cfda1d6c6f47ade22cc30385ba767d8a646d2975b067da5dce89d5d7",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/继承文件.json",
+      "bytes": 20746,
+      "sha256": "1f2c403188ce92cc9c9ecc6afd29952a0c765018bbc18da2a1448d2413cfbf3a",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/继承索引原件/发布顺序与标题摘要.json",
+      "bytes": 2740,
+      "sha256": "1855a6e7674a298fc54717ceff9a42876599f5f27bdfe4f370cd15134e69f2c7",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/继承索引原件/发布顺序与标题摘要.md",
+      "bytes": 2058,
+      "sha256": "eb16bddb17fdb6970d939da1bc8138c964aa5f76eff5e700cdd6d2b04005e029",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/继承索引原件/正文配图规划与落位.md",
+      "bytes": 877,
+      "sha256": "270f00c7806eafc6800ad81e88cd3de00366264a912ec1832c539f8574adb299",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/继承索引原件/继承文件.json",
+      "bytes": 1639,
+      "sha256": "85d1253cbd4c9309c689e70b13f43d7583b8849a902ac5f776839e271939b63f",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/腕腿蒙版像素核验.json",
+      "bytes": 5357,
+      "sha256": "623b9847221d6cec819896b2f05b8b167f3a39c18ca9f41941c55b55d9f6d898",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/过程稿/03-物理AI交付-中央方裁-383x383.png",
+      "bytes": 148645,
+      "sha256": "fc771a70830bb178d6d3e436140a229d5a53c96813ee847790f5b727c7d3ef7f",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/过程稿/03-物理AI交付-封面-900x383.png",
+      "bytes": 169825,
+      "sha256": "28775d8e4bd2cb235df8da9753be676b3534e509c5a5dd36ca0573025c2ac610",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "检查/过程稿保留记录.json",
+      "bytes": 1195,
+      "sha256": "c77078a4da2ffbe49929170282a6d7dd0566ed6209e2e2cb68b4d9648934612d",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "bytes": 268881,
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "final_candidate"
+    },
+    {
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "bytes": 312193,
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "final_candidate"
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维.png",
+      "bytes": 292296,
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass",
+      "use": "final_candidate"
+    },
+    {
+      "file": "正文配图规划与落位.md",
+      "bytes": 929,
+      "sha256": "365722998d01d07794dd4e9ec348352871624d5a11be887c7bf836042210c345",
+      "use": "final_candidate"
+    },
+    {
+      "file": "版本登记规格.json",
+      "bytes": 2880,
+      "sha256": "c864d1e12238a5420900a746716ba9b832a8aada861695d94845245b4e65dd8c",
+      "use": "final_candidate"
+    },
+    {
+      "file": "素材清单.json",
+      "bytes": 17178,
+      "sha256": "2b945184d965742618ca22ee68fe6b68107888c0099879919f0e45ec08a5fddd",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "素材清单.md",
+      "bytes": 4090,
+      "sha256": "864fac332a420fed40bac33702180579309a414745c2739169bea55775d7951f",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "许可伴随件/03-中央方裁-许可完整伴随.zip",
+      "bytes": 141774,
+      "sha256": "7d67ac151b1221f880a505e6a79f3cd92e76a442cce4d59d2c9022d430aa8715",
+      "use": "final_candidate"
+    },
+    {
+      "file": "许可伴随件/03-横版封面-许可完整伴随.zip",
+      "bytes": 162536,
+      "sha256": "8f1ec4f62dcb9e7df2bee8df2cc1a66ab9e63d32c0ce8d9cf20c0ab686311a55",
+      "use": "final_candidate"
+    },
+    {
+      "file": "许可伴随件/CC-BY-SA-4.0-International-完整许可.txt",
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "use": "final_candidate"
+    },
+    {
+      "file": "许可伴随件/独立封面与方裁-分发条件.md",
+      "bytes": 1929,
+      "sha256": "37900555a8bb661e8f11d6af631a2aac0a9701f43510d1cbb0e34160d19ef8ab",
+      "use": "final_candidate"
+    },
+    {
+      "file": "证据/03-Tesla-Commons浏览器实时核验摘录.json",
+      "bytes": 4404,
+      "sha256": "c0e3f9ae393138670b49e10cecc0f2507bbe8c219fb2a6edec401301ddfdbd25",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "证据/Noto-Sans-CJK-SIL-OFL-1.1.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "证据/W362-Commons实时页面核验.json",
+      "bytes": 4410,
+      "sha256": "e5005ac006e6560189cdd87eb13cb7aae283e9abe8c90097419ff6f2bfb7524f",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "证据/正式刊期文章与证据绑定.json",
+      "bytes": 7424,
+      "sha256": "346a5c024398a883c8b0bbe9735e26a7fadb4bac75914c90920545ad97f0ae29",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "逐图自审.md",
+      "bytes": 14636,
+      "sha256": "d121a754fb376c66daab2201d7e9b768c5d638f105c645e7dc244b6cb8b703f2",
+      "use": "internal_evidence_or_process"
+    },
+    {
+      "file": "逐篇发布/01-AI越快越强-任务验收标准.html",
+      "bytes": 8471,
+      "sha256": "4970eb2ef41f418ddd8f10ec7b9844a444c5444c80a0d9a433623999c55a5564",
+      "use": "final_candidate"
+    },
+    {
+      "file": "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+      "bytes": 6624,
+      "sha256": "f74042e9baac98dedc9a54133004689b1dae9a87986496aa6856b0f6c1dc1a52",
+      "use": "final_candidate"
+    },
+    {
+      "file": "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html",
+      "bytes": 7318,
+      "sha256": "2527b0730723400260e4a6516bf43e8d0d2b349c0bd3944b234474528a47bcef",
+      "use": "final_candidate"
+    }
+  ],
+  "publication_status": "internal_only_pending_C05_user_rights_owner_D01_not_registered"
+}

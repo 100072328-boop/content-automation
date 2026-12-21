@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261221-2770477393273829",
+      "work_ref": "#W369",
+      "planning_work": "#W368",
+      "angle_ref": "rss-angle-auto-254b66d948e268db598a15a1@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2007,
+        "sha256": "6828f8f53d32a14096354510b52d692d27b55bb5d70c368c0cdd7dd2855cb320"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2821,
+        "sha256": "d6e9452e0f0d18da03aa74f00aaefeb00fdca27c2a4023597e7151831d65b1d4"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 234732,
+        "sha256": "c790800127348cf33b130641f782d0c1da8a8bbd5420fbefaf95d156218e6990",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 249131,
+        "sha256": "a0617b10e6994ddc1d70e82bd0ab0db8d699f9c1fcfa54ce246d4806dd296e92",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 307271,
+        "sha256": "597799866df2e103c1c929538fcb43fdb1ff5a8eafcd18f7029eb48df230687b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 295159,
+        "sha256": "464570d9a2b63a74d2de3d866b0b5605059cc2b2f677447ec24e702b3625031d",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 260985,
+        "sha256": "92a33cf4020d5d6a7a636f0c39cad6b58e227b5a4b29316831eff8e8d08b29d0",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 29864,
+        "sha256": "c544a2db1309b067f5f196a97ed24ec5b886a57175236324d3b01021ffdcd651"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "小团子：小模型为主，大模型按需",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/05",
+    "card_titles": [
+      "小模型为主，大模型按需",
+      "小模型负责什么",
+      "Harness管理信息与成员",
+      "不同判断如何校正",
+      "端侧与性能的边界"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "05",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-254b66d948e268db598a15a1:announcement@1",
+        "claim": "据 IT之家此次采访报道，李笛介绍，小团子采用混合模型架构，一次群体协作只有一两个环节需要动用更大规模的模型。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。原始事件时间 2026-12-21T09:13:41+00:00，定位：上周五，我们赶在小团子 App 正式亮相之际上手体验了一番，也借此机会和李笛聊了聊。",
+        "publisher": "IT之家",
+        "source_title": "小冰之父李笛新作实测：4B 端侧模型搭多智能体 Harness，30 日留存跑出 40%+ - IT之家",
+        "source_url": "https://www.ithome.com/1/045/194.htm",
+        "source_locator": "据李笛介绍，在小团子采用的混合架构中，一次群体协作只有一两个环节需要动用更大规模的模型。",
+        "source_sha256": "b010d80dc496801972006e3e02669776b206ccfffa2596c962cc059f0007cd65",
+        "source_published_at": "2026-12-21T09:13:41+00:00",
+        "source_ref": "source-rss-auto-254b66d948e268db598a15a1:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-254b66d948e268db598a15a1:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T09:13:41+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-254b66d948e268db598a15a1:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-254b66d948e268db598a15a1:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-254b66d948e268db598a15a1:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-254b66d948e268db598a15a1:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-254b66d948e268db598a15a1:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

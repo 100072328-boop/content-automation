@@ -1,0 +1,382 @@
+{
+  "work": "W371",
+  "mode": "internal",
+  "version": "v11",
+  "parent_version": "v10",
+  "parent_v10_checksums_verified": 83,
+  "formal_bindings": [
+    {
+      "file": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-01-v1/文章.json",
+      "sha256": "3521995055ac4327882e2c51c454d4766f8ebcf2f3dc2b84b9bd131bfae9493f"
+    },
+    {
+      "file": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-01-v1/标题摘要.json",
+      "sha256": "932cb1ada1faa018e7930a118ad322d48427448f415d21a8bfa1b26b45a628f3"
+    },
+    {
+      "file": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-01-v1/正文.md",
+      "sha256": "a99c2ae0f343560fa4a128b52ac557b0a857e864e54bd94ffccee49a9a0056fd"
+    },
+    {
+      "file": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-02-v1/文章.json",
+      "sha256": "919f29ffdd2d17faf328503088d42e0bb2ab083282b89fc3878ad2ff71071c77"
+    },
+    {
+      "file": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-02-v1/标题摘要.json",
+      "sha256": "7b0cce44cd9611024b38aaccea7269ac527d03212d7a24cd3346b3033c11cf6e"
+    },
+    {
+      "file": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-02-v1/正文.md",
+      "sha256": "a92cf4803756c6ad267a2eac07a26242a8f55d20cb11a6c03eef81aa5a89cdbd"
+    },
+    {
+      "file": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-03-v1/文章.json",
+      "sha256": "7310f2142cff7de579d0de82e861eb9d2defb46e2b599fe545f815f9c37f689b"
+    },
+    {
+      "file": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-03-v1/标题摘要.json",
+      "sha256": "36dbb647f4ba4403013772fa764378927f82153385541c87d86a91f57245314a"
+    },
+    {
+      "file": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-03-v1/正文.md",
+      "sha256": "af2f19946dbea9459a7ed8a05c63038df52d7ddaed19e6aa6541c9c04771a0b9"
+    }
+  ],
+  "formal_pre_handoff_evidence_sha256": "c4f36304e0bba4391e3619b39d54fdc2d516973ae041b6bb3fe55bba5c8bdf13",
+  "html": [
+    {
+      "file": "整期发布.html",
+      "sha256": "db88726e1bda5fdb89525fb12ba22c30e2816c5e67e65940e7eb45f785cb854f",
+      "old_sha256": "db88726e1bda5fdb89525fb12ba22c30e2816c5e67e65940e7eb45f785cb854f",
+      "image_refs": [
+        "封面/01-验收标准-封面-900x383.png",
+        "正文配图/01-四层业务验收框架.png",
+        "封面/02-持续观察-封面-900x383.png",
+        "正文配图/02-说话时仍观察机制.png",
+        "封面/03-物理AI交付-封面-900x383-定稿.png",
+        "正文配图/03-物理AI部署四维.png"
+      ],
+      "formal_content_unchanged": true,
+      "reader_html": "pass"
+    },
+    {
+      "file": "整期预览.html",
+      "sha256": "1bf555afb0741cdbb964c1c2e4b33fde5b14ca3283ce3e585dcdc32b457b921b",
+      "old_sha256": "de081824a46561e7e2e0c314807ef84c6913ff851e04fc3954c07a018545ef15",
+      "image_refs": [
+        "封面/01-验收标准-封面-900x383.png",
+        "正文配图/01-四层业务验收框架.png",
+        "封面/02-持续观察-封面-900x383.png",
+        "正文配图/02-说话时仍观察机制.png",
+        "封面/03-物理AI交付-封面-900x383-定稿.png",
+        "正文配图/03-物理AI部署四维.png"
+      ],
+      "formal_content_unchanged": true,
+      "reader_html": "pass"
+    },
+    {
+      "file": "逐篇发布/01-AI越快越强-任务验收标准.html",
+      "sha256": "4970eb2ef41f418ddd8f10ec7b9844a444c5444c80a0d9a433623999c55a5564",
+      "old_sha256": "4970eb2ef41f418ddd8f10ec7b9844a444c5444c80a0d9a433623999c55a5564",
+      "image_refs": [
+        "../封面/01-验收标准-封面-900x383.png",
+        "../正文配图/01-四层业务验收框架.png"
+      ],
+      "formal_content_unchanged": true,
+      "reader_html": "pass"
+    },
+    {
+      "file": "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+      "sha256": "f74042e9baac98dedc9a54133004689b1dae9a87986496aa6856b0f6c1dc1a52",
+      "old_sha256": "f74042e9baac98dedc9a54133004689b1dae9a87986496aa6856b0f6c1dc1a52",
+      "image_refs": [
+        "../封面/02-持续观察-封面-900x383.png",
+        "../正文配图/02-说话时仍观察机制.png"
+      ],
+      "formal_content_unchanged": true,
+      "reader_html": "pass"
+    },
+    {
+      "file": "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html",
+      "sha256": "2527b0730723400260e4a6516bf43e8d0d2b349c0bd3944b234474528a47bcef",
+      "old_sha256": "2527b0730723400260e4a6516bf43e8d0d2b349c0bd3944b234474528a47bcef",
+      "image_refs": [
+        "../封面/03-物理AI交付-封面-900x383-定稿.png",
+        "../正文配图/03-物理AI部署四维.png"
+      ],
+      "formal_content_unchanged": true,
+      "reader_html": "pass"
+    }
+  ],
+  "images": [
+    {
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "bytes": 97640,
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "bytes": 103561,
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-封面-900x383-定稿.png",
+      "bytes": 168770,
+      "sha256": "1a45260eaf285c04b98291be62a49cf1faaa569735731888242ae21e901419cb",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "bytes": 81693,
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "bytes": 80133,
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+      "bytes": 147730,
+      "sha256": "c230ef0d19b98d544f5064020c74613fe458e8a3fb001c892cc21e0217c1396e",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "bytes": 268881,
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "bytes": 312193,
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维.png",
+      "bytes": 292296,
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "central_crop_pixel_equal": true,
+  "seven_images_unchanged": true,
+  "previews": [
+    {
+      "file": "手机预览/单张-360px/01-封面-360px.png",
+      "bytes": 28850,
+      "sha256": "ef7a09232b3fe1c28d9fea4004bef97ebaf8f45011f41d3e602296a7aba8ef1e",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/01-四层业务验收框架-600px实宽.png",
+      "bytes": 113029,
+      "sha256": "fb52c3fb04415be864fd8bf2744756d471f320644a5eb57cba0f9088b8f8e91d",
+      "width": 600,
+      "height": 380,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/单张-360px/02-封面-360px.png",
+      "bytes": 31736,
+      "sha256": "291e1b8f62e614b859459b2335cbe094eee54ba55cc87a694ac42d309b4c7b37",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/02-说话时仍观察机制-600px实宽.png",
+      "bytes": 137101,
+      "sha256": "037c7292cc26ed4319062fa665d170b1a235b198db2962dc8fa9f7c2fb9e8712",
+      "width": 600,
+      "height": 380,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/单张-360px/03-封面-360px.png",
+      "bytes": 40659,
+      "sha256": "92f9f32a3544d766cd23b4ab0303ad0ff6d82d3f884cecbb893ea3b6814256c6",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/03-物理AI部署四维-600px实宽.png",
+      "bytes": 122753,
+      "sha256": "1f4cb0cc083d5fdca14f3683fc83ec8fd9c11f1779a7123e5fa63bf192a50dea",
+      "width": 600,
+      "height": 380,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "preview_composites_exact": true,
+  "concrete_structure_schema_validation": {
+    "passed": true,
+    "blocking": [],
+    "failed": false,
+    "unknown": false
+  },
+  "mask_pixel_changes": 1129,
+  "mask_rgb_unchanged": true,
+  "mask_points": [
+    {
+      "xy": [
+        332,
+        823
+      ],
+      "old": 255,
+      "new": 0
+    },
+    {
+      "xy": [
+        336,
+        830
+      ],
+      "old": 255,
+      "new": 0
+    },
+    {
+      "xy": [
+        337,
+        835
+      ],
+      "old": 255,
+      "new": 0
+    },
+    {
+      "xy": [
+        570,
+        840
+      ],
+      "old": 255,
+      "new": 0
+    },
+    {
+      "xy": [
+        571,
+        845
+      ],
+      "old": 255,
+      "new": 0
+    },
+    {
+      "xy": [
+        550,
+        583
+      ],
+      "old": 1,
+      "new": 1
+    },
+    {
+      "xy": [
+        555,
+        600
+      ],
+      "old": 0,
+      "new": 0
+    },
+    {
+      "xy": [
+        550,
+        650
+      ],
+      "old": 0,
+      "new": 0
+    },
+    {
+      "xy": [
+        545,
+        695
+      ],
+      "old": 0,
+      "new": 0
+    }
+  ],
+  "wide_rgb_changed_pixels": 152,
+  "wide_rgb_changed_bbox": [
+    319,
+    214,
+    359,
+    235
+  ],
+  "license_companions": [
+    {
+      "file": "许可伴随件/CC-BY-SA-4.0-International-完整许可.txt",
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "file": "许可伴随件/独立封面与方裁-分发条件.md",
+      "bytes": 1929,
+      "sha256": "37900555a8bb661e8f11d6af631a2aac0a9701f43510d1cbb0e34160d19ef8ab"
+    },
+    {
+      "file": "许可伴随件/03-横版封面-许可完整伴随.zip",
+      "bytes": 162536,
+      "sha256": "8f1ec4f62dcb9e7df2bee8df2cc1a66ab9e63d32c0ce8d9cf20c0ab686311a55"
+    },
+    {
+      "file": "许可伴随件/03-中央方裁-许可完整伴随.zip",
+      "bytes": 141774,
+      "sha256": "7d67ac151b1221f880a505e6a79f3cd92e76a442cce4d59d2c9022d430aa8715"
+    }
+  ],
+  "license_zip_crc_and_contents": "pass",
+  "png_license_metadata": "pass",
+  "publication_status": "pending independent C05, user approval and actual rights/channel verification"
+}

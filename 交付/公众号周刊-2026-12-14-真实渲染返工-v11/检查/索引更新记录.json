@@ -1,0 +1,129 @@
+{
+  "work": "W371",
+  "version": "v11",
+  "parent": "v10",
+  "reason": "W370 B3定向精修；新版本重绑实际图、蒙版、预览、许可证包及自审。",
+  "new_mask": {
+    "file": "制作素材/Optimus-人工精修-r4-RGBA.png",
+    "bytes": 1835912,
+    "sha256": "d50a209b28eeecd720b5b57915d2423637c3889bba8753a3a20d019e70190693",
+    "width": 960,
+    "height": 1707,
+    "mode": "RGBA",
+    "format": "PNG",
+    "decode": "pass"
+  },
+  "new_cover_files": [
+    {
+      "file": "封面/03-物理AI交付-封面-900x383-定稿.png",
+      "bytes": 168770,
+      "sha256": "1a45260eaf285c04b98291be62a49cf1faaa569735731888242ae21e901419cb",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+      "bytes": 147730,
+      "sha256": "c230ef0d19b98d544f5064020c74613fe458e8a3fb001c892cc21e0217c1396e",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "changed_rgb_pixels": 152,
+  "inherited_unchanged_images": [
+    {
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "bytes": 97640,
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "bytes": 103561,
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "bytes": 81693,
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "bytes": 80133,
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "bytes": 268881,
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "bytes": 312193,
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维.png",
+      "bytes": 292296,
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "new_index_files": [
+    "出图自审.json",
+    "逐图自审.md",
+    "来源与许可.json",
+    "来源与许可.md",
+    "素材清单.json",
+    "素材清单.md",
+    "README.md",
+    "检查/本地文件与HTML核验.json",
+    "检查/继承文件.json",
+    "检查/索引更新记录.json",
+    "制作脚本/核验与封包v11.py",
+    "文件清单.json",
+    "文件清单.md",
+    "SHA256SUMS.txt"
+  ],
+  "parent_report_remains_unchanged": true,
+  "status": "reference_only_not_registered"
+}

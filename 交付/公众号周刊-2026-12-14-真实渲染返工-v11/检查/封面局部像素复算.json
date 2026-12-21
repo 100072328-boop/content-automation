@@ -1,0 +1,39 @@
+{
+  "prior_reference": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v10/封面/03-物理AI交付-封面-900x383-定稿.png",
+  "old_sha256": "e7987420975bafca6b23cd45d5411f9d252f2aceab488907cfb09ae8c4aa56c4",
+  "new_sha256": "1a45260eaf285c04b98291be62a49cf1faaa569735731888242ae21e901419cb",
+  "new_crop_sha256": "c230ef0d19b98d544f5064020c74613fe458e8a3fb001c892cc21e0217c1396e",
+  "changed_rgb_pixel_count": 152,
+  "changed_bbox": [
+    319,
+    214,
+    359,
+    235
+  ],
+  "outside_delta_pixels_identical": true,
+  "old_local_reconstruction_exact": true,
+  "placements_unchanged": [
+    [
+      280,
+      127,
+      112,
+      199
+    ],
+    [
+      400,
+      186,
+      216,
+      140
+    ]
+  ],
+  "exact_crop": true,
+  "metadata_keys": [
+    "Author",
+    "Copyright",
+    "License",
+    "LicenseText",
+    "Source",
+    "Disclaimer",
+    "Modification"
+  ]
+}
