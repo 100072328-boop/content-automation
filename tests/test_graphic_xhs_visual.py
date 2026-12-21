@@ -216,6 +216,12 @@ class TestXhsVisual(unittest.TestCase):
         self.assertIn("出图自审.json", [row["path"] for row in manifest["package_manifest"]["files"]])
         self.assertEqual(manifest["production_check"]["concrete_structure_review"], "pass")
         self.assertEqual((out / "card-01.png").read_bytes(), paths[0].read_bytes())
+        note = (out / "正文.md").read_text(encoding="utf-8")
+        preview = (out / "预览.html").read_text(encoding="utf-8")
+        self.assertNotIn("## 来源", note)
+        self.assertNotIn("<h2>来源</h2>", preview)
+        self.assertIn("https://example.test/test", note)
+        self.assertIn("https://example.test/test", preview)
         altered = copy.deepcopy(draft)
         altered["cards"][0]["body"] += "换稿。"
         with self.assertRaisesRegex(ValueError, "自审快照不符"):

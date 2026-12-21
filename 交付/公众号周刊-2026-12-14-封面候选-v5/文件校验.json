@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "生成时间": "2026-12-21T14:50:18+08:00",
+  "项目": "内容自动化",
+  "刊期": "ai-b2b-pilot-wechat-2026-12-14",
+  "版本": "v5 内部审阅候选包",
+  "成品目录": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-封面候选-v5",
+  "图片数": 10,
+  "images": [
+    {
+      "file": "01-先过闸门再谈分-封面.png",
+      "role": "cover_wide_01",
+      "format": "PNG",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "bytes": 287906,
+      "sha256": "4b02f8a8b5e44bafaaffd1b469891d8ffb80c905266a2b8074dd0c6f95d3c870"
+    },
+    {
+      "file": "01-先过闸门再谈分-中央方裁.png",
+      "role": "cover_square_01",
+      "format": "PNG",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "bytes": 132779,
+      "sha256": "d479c9220730cc6d7f71f266bf93fa580308d4f5aea540f992941fd981571824"
+    },
+    {
+      "file": "02-说话时仍在看-封面.png",
+      "role": "cover_wide_02",
+      "format": "PNG",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "bytes": 273613,
+      "sha256": "a356003622264ce5278d9e6333ea8d12c807f4e250c855ddb7a690bb82d5af20"
+    },
+    {
+      "file": "02-说话时仍在看-中央方裁.png",
+      "role": "cover_square_02",
+      "format": "PNG",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "bytes": 127689,
+      "sha256": "8c978997edd57b8e92c25441bcc6f1278129d2284c58bc0f9f31ef04fce67b8b"
+    },
+    {
+      "file": "03-过了演示还有四道门-封面.png",
+      "role": "cover_wide_03",
+      "format": "PNG",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "bytes": 269871,
+      "sha256": "0fe76371e1a111d4236e76941ed3fe8c8ab53e3b226cadf0447ace2024604ef9"
+    },
+    {
+      "file": "03-过了演示还有四道门-中央方裁.png",
+      "role": "cover_square_03",
+      "format": "PNG",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "bytes": 131183,
+      "sha256": "8eb2f8b30e4de251434841a6518f12a4246eb47a31b0b260736ed39a0fbcec1e"
+    },
+    {
+      "file": "手机宽度合览.png",
+      "role": "phone_review_sheet",
+      "format": "PNG",
+      "width": 800,
+      "height": 1336,
+      "mode": "RGB",
+      "bytes": 586934,
+      "sha256": "7cf5204598e7a95e50988d830c1f6341a4b49b888e2de5a7aa60c026b991874c"
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "role": "inline_01",
+      "format": "PNG",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "bytes": 819200,
+      "sha256": "b4fe4ed63b29b4659fecc27e7194b9e592da88aedcd2c8b478bbeff3247cfecf"
+    },
+    {
+      "file": "正文配图/02-持续观察与语音时序.png",
+      "role": "inline_02",
+      "format": "PNG",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "bytes": 781485,
+      "sha256": "bd51a080b74d7ac52edb2ffc3880a2d46c4c2dd35db43fc62a69dc891240a38f"
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维评价.png",
+      "role": "inline_03",
+      "format": "PNG",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "bytes": 824016,
+      "sha256": "97eb902588a2f8e42dad98b709bf3975b5eaa70a784cc96e27637f61f256e920"
+    }
+  ],
+  "检查": {
+    "PNG实际解码": "通过（10/10）",
+    "封面横图_900x383_RGB": true,
+    "中央方裁_383x383_RGB": true,
+    "正文配图_1200x760_RGB": true,
+    "方裁与横版中央裁剪逐像素一致": [
+      {
+        "编号": "01",
+        "wide": "01-先过闸门再谈分-封面.png",
+        "square": "01-先过闸门再谈分-中央方裁.png",
+        "square_equals_wide_crop_258_0_641_383": true
+      },
+      {
+        "编号": "02",
+        "wide": "02-说话时仍在看-封面.png",
+        "square": "02-说话时仍在看-中央方裁.png",
+        "square_equals_wide_crop_258_0_641_383": true
+      },
+      {
+        "编号": "03",
+        "wide": "03-过了演示还有四道门-封面.png",
+        "square": "03-过了演示还有四道门-中央方裁.png",
+        "square_equals_wide_crop_258_0_641_383": true
+      }
+    ],
+    "手机宽度合览": {
+      "尺寸": [
+        800,
+        1336
+      ],
+      "对照": [
+        {
+          "编号": 0,
+          "wide_at_360x153_match": true,
+          "square_at_360x360_match": true
+        },
+        {
+          "编号": 1,
+          "wide_at_360x153_match": true,
+          "square_at_360x360_match": true
+        },
+        {
+          "编号": 2,
+          "wide_at_360x153_match": true,
+          "square_at_360x360_match": true
+        }
+      ]
+    },
+    "正文预览": {
+      "file": "正文预览.html",
+      "bytes": 18786,
+      "sha256": "7497a4343e3bb69fca0b1741a3d887563e76c1251a25e6cea36a14de2bdd7337",
+      "img_count": 6,
+      "img_srcs": [
+        "01-先过闸门再谈分-封面.png",
+        "正文配图/01-四层业务验收框架.png",
+        "02-说话时仍在看-封面.png",
+        "正文配图/02-持续观察与语音时序.png",
+        "03-过了演示还有四道门-封面.png",
+        "正文配图/03-物理AI部署四维评价.png"
+      ],
+      "linked_files_exist": true,
+      "all_imgs_in_v5_final_assets": true,
+      "external_image_refs": false,
+      "h2_visible": [
+        "本期三篇",
+        "模型能力不等于业务交付质量",
+        "关键错误应当拥有一票否决权",
+        "效率提升需要与信息覆盖同步验证",
+        "先验证业务基线，再决定技术投入",
+        "建立四层业务验收框架",
+        "看见画面与持续观察的区别",
+        "从全双工音频扩展到视频",
+        "用一次屏幕操作理解差别",
+        "把交互时序纳入产品验收",
+        "完成演示不等于实现自主作业",
+        "工业机器人更需要验证持续作业",
+        "公开路测与商业交付存在区别",
+        "建立多维度的部署评价标准"
+      ],
+      "reader_visible_参考来源_heading": false,
+      "source_links": 11,
+      "article_count": 3,
+      "reader_visible_AI_process_statement": false
+    },
+    "严格逐张人工查看": "已查看最终10张（其中3张正文图另见600px实宽合览；3张封面另见手机360px合览）；仅为制作自审，不代替C05"
+  },
+  "正式刊期只读校验": {
+    "快照": "/Users/luoxiaorong/Desktop/内容自动化/work/wechat-2026-12-14-cover-rework/原刊期只读校验.json",
+    "快照文件数": 39,
+    "核对一致": 39,
+    "缺失或变更": [],
+    "一致": true
+  },
+  "v4留存只读校验": {
+    "依据": "/Users/luoxiaorong/Desktop/内容自动化/work/wechat-2026-12-14-cover-rework-v4/v4文件校验.json",
+    "核对文件数": 7,
+    "缺失或变更": [],
+    "一致": true,
+    "范围说明": "仅核验v4根目录7个最终交付图与手机合览仍与v4登记哈希一致；未改动v4目录或其过程文件。"
+  },
+  "项目状态": {
+    "mode": "running",
+    "changedAt": null,
+    "lastResetAt": null
+  },
+  "检查边界": "本文件是C03制作侧完整性检查，不是C05质检报告，不代表可发布。",
+  "总判定": "pass"
+}

@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0",
+  "version": "v5 内部审阅候选",
+  "generated_at": "2026-12-21T14:42:44+08:00",
+  "project": "内容自动化",
+  "task_work": "W349",
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "package_root": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-封面候选-v5",
+  "scope": "只读依据正式刊期与旧版，新建v5内部审阅候选包。本包不写入正式刊期、交接包或发布状态；许可记录仅说明图像来源与许可依据，不代表发布审核通过。",
+  "external_asset_summary": {
+    "external_photos_used": 0,
+    "external_screenshots_used": 0,
+    "official_logos_or_trademarks_used": 0,
+    "third_party_illustrations_used": 0,
+    "external_fonts_embedded_or_redistributed": 0,
+    "paid_generation_or_Canva_used": false,
+    "network_image_downloads_used": false,
+    "conclusion": "最终10张PNG（3横版+3方裁+3正文图+1手机合览）全部由本包脚本本地绘制，无外部图片素材需要署名或付费许可；因此不存在“图库授权待补”的问题，但仍受事实边界与原创性审阅约束。"
+  },
+  "original_assets": [
+    {
+      "file": "01-先过闸门再谈分-封面.png",
+      "type": "cover / wide master",
+      "sha256": "4b02f8a8b5e44bafaaffd1b469891d8ffb80c905266a2b8074dd0c6f95d3c870",
+      "bytes": 287906,
+      "purpose": "以四条彩色质量带冲向红色闸门表达“关键错误先于质量评分”；落点：关键错误是闸门，不被其他质量平均掉。",
+      "factual_boundary": "依据正文第1节“关键错误应当拥有一票否决权”和第5节“建立四层业务验收框架”。画面为原创抽象示意；不含任何公司、产品、车型、界面或实测。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03 原创制作（本地程序绘制）",
+      "creation_method": "Pillow + NumPy 本地程序化原创编辑示意；纸感、半调、阴影、文字与几何均由 render_lib.py 及各 render 脚本生成。未调用外部生图、付费服务、Canva、图库下载或网络素材。",
+      "license_basis": "本包原创；不含任何外部摄影、产品截图、官方标识、人物肖像、地图、数据集或第三方插画。可追溯性以本包脚本、源文字出处与哈希为限；未授予对外再授权。",
+      "modifications": "本包内从零生成；封面方裁由最终横版逐像素裁出。见制作脚本与文件校验.json。"
+    },
+    {
+      "file": "01-先过闸门再谈分-中央方裁.png",
+      "type": "cover / exact centre crop",
+      "sha256": "d479c9220730cc6d7f71f266bf93fa580308d4f5aea540f992941fd981571824",
+      "bytes": 132779,
+      "purpose": "由入选封面按(258,0,641,383)逐像素裁出。",
+      "factual_boundary": "同上；方裁内保留短标题、质量带与闸门标签。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03 原创制作（本地程序绘制）",
+      "creation_method": "Pillow + NumPy 本地程序化原创编辑示意；纸感、半调、阴影、文字与几何均由 render_lib.py 及各 render 脚本生成。未调用外部生图、付费服务、Canva、图库下载或网络素材。",
+      "license_basis": "本包原创；不含任何外部摄影、产品截图、官方标识、人物肖像、地图、数据集或第三方插画。可追溯性以本包脚本、源文字出处与哈希为限；未授予对外再授权。",
+      "modifications": "本包内从零生成；封面方裁由最终横版逐像素裁出。见制作脚本与文件校验.json。"
+    },
+    {
+      "file": "02-说话时仍在看-封面.png",
+      "type": "cover / wide master",
+      "sha256": "a356003622264ce5278d9e6333ea8d12c807f4e250c855ddb7a690bb82d5af20",
+      "bytes": 273613,
+      "purpose": "以三个抽象界面帧、贯穿其间的青色观察线和不中断的橙红语音线，表达说话期间仍观察与输出并行。",
+      "factual_boundary": "依据正文第1–3节对Google／OpenAI官方功能描述的整理；视觉是机制抽象示意，不是任何产品页面，不表示时延、准确率或必然纠错。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03 原创制作（本地程序绘制）",
+      "creation_method": "Pillow + NumPy 本地程序化原创编辑示意；纸感、半调、阴影、文字与几何均由 render_lib.py 及各 render 脚本生成。未调用外部生图、付费服务、Canva、图库下载或网络素材。",
+      "license_basis": "本包原创；不含任何外部摄影、产品截图、官方标识、人物肖像、地图、数据集或第三方插画。可追溯性以本包脚本、源文字出处与哈希为限；未授予对外再授权。",
+      "modifications": "本包内从零生成；封面方裁由最终横版逐像素裁出。见制作脚本与文件校验.json。"
+    },
+    {
+      "file": "02-说话时仍在看-中央方裁.png",
+      "type": "cover / exact centre crop",
+      "sha256": "8c978997edd57b8e92c25441bcc6f1278129d2284c58bc0f9f31ef04fce67b8b",
+      "bytes": 127689,
+      "purpose": "由入选封面按(258,0,641,383)逐像素裁出。",
+      "factual_boundary": "同上；方裁内保留三帧、双线、短标题“说话时仍在看”和底部并发提示。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03 原创制作（本地程序绘制）",
+      "creation_method": "Pillow + NumPy 本地程序化原创编辑示意；纸感、半调、阴影、文字与几何均由 render_lib.py 及各 render 脚本生成。未调用外部生图、付费服务、Canva、图库下载或网络素材。",
+      "license_basis": "本包原创；不含任何外部摄影、产品截图、官方标识、人物肖像、地图、数据集或第三方插画。可追溯性以本包脚本、源文字出处与哈希为限；未授予对外再授权。",
+      "modifications": "本包内从零生成；封面方裁由最终横版逐像素裁出。见制作脚本与文件校验.json。"
+    },
+    {
+      "file": "03-过了演示还有四道门-封面.png",
+      "type": "cover / wide master",
+      "sha256": "0fe76371e1a111d4236e76941ed3fe8c8ab53e3b226cadf0447ace2024604ef9",
+      "bytes": 269871,
+      "purpose": "以金线穿行于操作、适配、可靠三道开放拱门并停在红色“交付”门前，表达演示之后仍有交付门槛。",
+      "factual_boundary": "依据正文第1–4节关于演示、工业机器人定位、公开路测和平台复用的区分；四维为正文评价框架的概括，不是对任一公司已达成某项能力的判断。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03 原创制作（本地程序绘制）",
+      "creation_method": "Pillow + NumPy 本地程序化原创编辑示意；纸感、半调、阴影、文字与几何均由 render_lib.py 及各 render 脚本生成。未调用外部生图、付费服务、Canva、图库下载或网络素材。",
+      "license_basis": "本包原创；不含任何外部摄影、产品截图、官方标识、人物肖像、地图、数据集或第三方插画。可追溯性以本包脚本、源文字出处与哈希为限；未授予对外再授权。",
+      "modifications": "本包内从零生成；封面方裁由最终横版逐像素裁出。见制作脚本与文件校验.json。"
+    },
+    {
+      "file": "03-过了演示还有四道门-中央方裁.png",
+      "type": "cover / exact centre crop",
+      "sha256": "8eb2f8b30e4de251434841a6518f12a4246eb47a31b0b260736ed39a0fbcec1e",
+      "bytes": 131183,
+      "purpose": "由入选封面按(258,0,641,383)逐像素裁出。",
+      "factual_boundary": "同上；方裁内保留标题、四重门、金线及“路测 ≠ 商业交付”提示。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03 原创制作（本地程序绘制）",
+      "creation_method": "Pillow + NumPy 本地程序化原创编辑示意；纸感、半调、阴影、文字与几何均由 render_lib.py 及各 render 脚本生成。未调用外部生图、付费服务、Canva、图库下载或网络素材。",
+      "license_basis": "本包原创；不含任何外部摄影、产品截图、官方标识、人物肖像、地图、数据集或第三方插画。可追溯性以本包脚本、源文字出处与哈希为限；未授予对外再授权。",
+      "modifications": "本包内从零生成；封面方裁由最终横版逐像素裁出。见制作脚本与文件校验.json。"
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "type": "body illustration / inline",
+      "sha256": "b186571a0388534462e8fec91a80a8f3d603edbf45f8363e45ff0aeb5becf2dc",
+      "bytes": 798378,
+      "purpose": "四层横带：01关键错误（一票否决）、02基本质量、03核验成本、04资源投入；页脚注明先设闸门与其余三层一起权衡。",
+      "factual_boundary": "严格按正文第5节四层框架归纳；不含数值、比例、权重、评分或模型排名。每层的关键词来自原文，未添加新指标。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03 原创制作（本地程序绘制）",
+      "creation_method": "Pillow + NumPy 本地程序化原创编辑示意；纸感、半调、阴影、文字与几何均由 render_lib.py 及各 render 脚本生成。未调用外部生图、付费服务、Canva、图库下载或网络素材。",
+      "license_basis": "本包原创；不含任何外部摄影、产品截图、官方标识、人物肖像、地图、数据集或第三方插画。可追溯性以本包脚本、源文字出处与哈希为限；未授予对外再授权。",
+      "modifications": "本包内从零生成；封面方裁由最终横版逐像素裁出。见制作脚本与文件校验.json。"
+    },
+    {
+      "file": "正文配图/02-持续观察与语音时序.png",
+      "type": "body illustration / inline",
+      "sha256": "d47b6bb0382a0bac4dd7f39f3a0332b293d7bd49b8fa51fb8d7c74fa153b4326",
+      "bytes": 762392,
+      "purpose": "上下对照：A只依据开口前单帧的假设情形；B在说话期间持续观察，画面变化仍进入感知，但能否及时调整需验证。底部并列显示语音尚未停止。",
+      "factual_boundary": "依据正文第1–4节及Google／OpenAI官方功能描述整理；A为假设对照，未指称任何点名产品实际如此；不是产品截图或实测，不含时延／准确率数字，并明确“感知基础 ≠ 必然及时纠正”。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03 原创制作（本地程序绘制）",
+      "creation_method": "Pillow + NumPy 本地程序化原创编辑示意；纸感、半调、阴影、文字与几何均由 render_lib.py 及各 render 脚本生成。未调用外部生图、付费服务、Canva、图库下载或网络素材。",
+      "license_basis": "本包原创；不含任何外部摄影、产品截图、官方标识、人物肖像、地图、数据集或第三方插画。可追溯性以本包脚本、源文字出处与哈希为限；未授予对外再授权。",
+      "modifications": "本包内从零生成；封面方裁由最终横版逐像素裁出。见制作脚本与文件校验.json。"
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维评价.png",
+      "type": "body illustration / inline",
+      "sha256": "9f5573824f2bd3e6a487ebb333dddb2800cadf01fcf4167c4ce5c5e7558f02a9",
+      "bytes": 813024,
+      "purpose": "四列评价维度：操作方式／自主程度、环境适配、运行可靠性、实际交付条件；每列给出对应追问与“待证据”。",
+      "factual_boundary": "按正文第1–4节归纳；用于逐项追问，不是成熟度评分、产品排名或某公司已达成的结论；不含虚构数值，四组空心圆仅作“待证据”的视觉记号，不代表打分。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03 原创制作（本地程序绘制）",
+      "creation_method": "Pillow + NumPy 本地程序化原创编辑示意；纸感、半调、阴影、文字与几何均由 render_lib.py 及各 render 脚本生成。未调用外部生图、付费服务、Canva、图库下载或网络素材。",
+      "license_basis": "本包原创；不含任何外部摄影、产品截图、官方标识、人物肖像、地图、数据集或第三方插画。可追溯性以本包脚本、源文字出处与哈希为限；未授予对外再授权。",
+      "modifications": "本包内从零生成；封面方裁由最终横版逐像素裁出。见制作脚本与文件校验.json。"
+    },
+    {
+      "file": "手机宽度合览.png",
+      "type": "review artifact / phone proof sheet",
+      "sha256": "7cf5204598e7a95e50988d830c1f6341a4b49b888e2de5a7aa60c026b991874c",
+      "bytes": 586934,
+      "purpose": "仅用于内部复查三张封面在360px宽与360×360方裁下的可读性，以及成组风格。",
+      "factual_boundary": "复审拼版，不是新增封面、不是发布素材。",
+      "external_asset_inputs": [],
+      "creator": "本包 C03",
+      "creation_method": "由最终6张封面/方裁 LANCZOS 缩至360px重排；与文件校验中的对应像素区域逐字节核对。",
+      "license_basis": "同最终封面原件。",
+      "modifications": "仅缩放、拼版并加内部审阅标签。"
+    }
+  ],
+  "font_licenses": [
+    {
+      "font": "Noto Sans CJK SC Bold",
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Bold.otf",
+      "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+      "license": "SIL Open Font License 1.1",
+      "license_evidence": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/LICENSE",
+      "license_evidence_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "use": "用于PNG栅格渲染中的文字；随交付只保留渲染后的PNG，未在v5目录分发字体文件。"
+    },
+    {
+      "font": "Noto Sans CJK SC Regular",
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Regular.otf",
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "license": "SIL Open Font License 1.1",
+      "license_evidence": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/LICENSE",
+      "license_evidence_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "use": "用于PNG栅格渲染中的文字；随交付只保留渲染后的PNG，未在v5目录分发字体文件。"
+    },
+    {
+      "font": "Noto Sans Mono CJK SC Regular",
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/NotoSansMonoCJKsc-Regular.otf",
+      "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+      "license": "SIL Open Font License 1.1",
+      "license_evidence": "/Users/luoxiaorong/Desktop/内容自动化/work/W128_MetaMuse质检返工/字体/LICENSE",
+      "license_evidence_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "use": "用于PNG栅格渲染中的文字；随交付只保留渲染后的PNG，未在v5目录分发字体文件。"
+    }
+  ],
+  "factual_basis": [
+    {
+      "article_no": "01",
+      "title": "AI越快越强，企业越需要重新设计任务验收标准",
+      "source_text_path": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-01-v1/正文.md",
+      "source_title_summary_path": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-01-v1/标题摘要.json",
+      "paragraphs_used_for_visuals": [
+        1,
+        4
+      ],
+      "paragraph_headings": [
+        "关键错误应当拥有一票否决权",
+        "建立四层业务验收框架"
+      ],
+      "factual_limits": [
+        "“关键错误—基本质量—核验成本—资源投入”是正文归纳的评价框架，不是行业标准、实测结果或统计分布。",
+        "视觉中的“一票否决／闸门／不参与加权”是正文所引FLE机制的编辑化表达，不是对所有模型的评分结果。",
+        "正文出现的具体数字仅存于文字，未进入图示；图示不含59%、28、27、89、7.6%、6%等任何数值结论或比例。"
+      ],
+      "references": [
+        {
+          "label": "IT之家",
+          "url": "https://www.ithome.com/1/044/412.htm"
+        },
+        {
+          "label": "Amazon Web Services",
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/"
+        },
+        {
+          "label": "Google Research",
+          "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+        },
+        {
+          "label": "量子位",
+          "url": "https://www.qbitai.com/2026/12/517972.html"
+        },
+        {
+          "label": "IT之家",
+          "url": "https://www.ithome.com/1/044/395.htm"
+        }
+      ]
+    },
+    {
+      "article_no": "02",
+      "title": "实时AI的新变化：说话时仍能观察画面",
+      "source_text_path": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-02-v1/正文.md",
+      "source_title_summary_path": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-02-v1/标题摘要.json",
+      "paragraphs_used_for_visuals": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "paragraph_headings": [
+        "看见画面与持续观察的区别",
+        "从全双工音频扩展到视频",
+        "用一次屏幕操作理解差别",
+        "把交互时序纳入产品验收"
+      ],
+      "factual_limits": [
+        "官方功能描述是能力依据，不是实测证据；不表达任何具体时延、准确率、识别率、帧率或“必然纠错”。",
+        "A“只在开口前看一次”是用于解释机制差别的假设情形，未点名任何产品实际如此；B“说话期间持续观察”不代表已及时调整。",
+        "界面块、圆点、放大镜与色条是原创抽象占位，不是Google、OpenAI或其他真实产品UI；不出现型号图标、商标或肖像。"
+      ],
+      "references": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        }
+      ]
+    },
+    {
+      "article_no": "03",
+      "title": "从机器人演示到自动驾驶路测，真实交付仍有门槛",
+      "source_text_path": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-03-v1/正文.md",
+      "source_title_summary_path": "/Users/luoxiaorong/Library/Application Support/ContentWechatWeekly/data/wechat-weekly/issues/ai-b2b-pilot-wechat-2026-12-14/article-03-v1/标题摘要.json",
+      "paragraphs_used_for_visuals": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "paragraph_headings": [
+        "完成演示不等于实现自主作业",
+        "工业机器人更需要验证持续作业",
+        "公开路测与商业交付存在区别",
+        "建立多维度的部署评价标准"
+      ],
+      "factual_limits": [
+        "四维为正文归纳的部署评价框架，不是成熟度等级、行业评分或产品排名。",
+        "四道门并不表示四家公司分别达到某个阶段，也不表示某公司已具备自主、适配、可靠或商业交付能力。",
+        "画面没有车辆、机械臂、机器人、人形或具体工业场景；全部为几何门与线条的抽象隐喻。"
+      ],
+      "references": [
+        {
+          "label": "IT之家",
+          "url": "https://www.ithome.com/1/044/595.htm"
+        },
+        {
+          "label": "IT之家",
+          "url": "https://www.ithome.com/1/044/397.htm"
+        },
+        {
+          "label": "吉利汽车集团公告，经 IT 之家转载",
+          "url": "https://www.ithome.com/1/042/459.htm"
+        },
+        {
+          "label": "TechCrunch，现场演示报道",
+          "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
+        }
+      ]
+    }
+  ],
+  "candidates_and_process": {
+    "candidate_sets": "候选比较/ 与 候选比较/修订2/、候选比较/终审候选/ 为过程稿；候选比较/终选/为最终入选版（A方案收束，去掉大号装饰编号）；全部为本地原创，未使用外部图。",
+    "initial_final_backup": "检查/封面初版含装饰编号/ 保留首次拼装后的6张封面/方裁和手机合览，仅作过程追溯，不进入最终清单。",
+    "first_preview_backup": "检查/正文预览-初版含来源标题.html 保留含读者可见“参考来源”标题的预览初稿；检查/正文预览-封面初版含装饰编号.html 保留引用封面初版的预览。当前根目录正文预览.html已去除读者可见来源标题并引用终选封面。"
+  },
+  "boundaries_and_limits": [
+    "全部图片是原创抽象示意，不是照片、官方发布、产品截图、实测曲线或已发表研究的重绘。不得将它们宣称为模型评分、成熟度等级、公司能力达成、及时纠错证据或任何产品界面。",
+    "未做外部事实复核（该职责属C05及上游证据链）；本包只依据已读正式正文归纳和已提供的官方功能描述。",
+    "C03逐图查看与哈希绑定属于制作自审，不是C05通过或发布许可。",
+    "全部读者可见文字未含“AI参与说明”；来源链接与事实限定保留。图像内不出现“本文使用AI”等创作过程声明。"
+  ]
+}

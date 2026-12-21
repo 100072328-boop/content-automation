@@ -86,7 +86,7 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
         base_style = choose_style(draft.get("visual_style"), item)
     evidence = {fact["claim_ref"]: fact for fact in item["evidence"]}
     source_lines = [f'- {row["publisher"]} · {row["source_url"]}' for row in evidence.values()]
-    body = note + "\n\n## 来源\n\n" + "\n".join(source_lines)
+    body = note + ("\n\n" + "\n".join(source_lines) if source_lines else "")
     if item["format"] == "image_note" and (problem := xhs_payload.text_problem(title, body)):
         raise ValueError(f"小红书发布文字预检失败：{problem}，标题≤20、完整正文含来源≤1000")
     folder = Path(folder)
@@ -148,8 +148,9 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
         f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
         f'<title>{escape(title)}</title><style>body{{max-width:48rem;margin:auto;padding:24px;'
         'font:18px/1.75 system-ui,sans-serif;color:#202d29;background:#f5f2e9}'
-        'figure{margin:24px 0}img{width:100%;height:auto;border-radius:12px}li{overflow-wrap:anywhere}</style>'
-        f'<main><h1>{escape(title)}</h1>{paragraphs}<h2>来源</h2><ul>{sources}</ul>{gallery}</main></html>',
+        'figure{margin:24px 0}img{width:100%;height:auto;border-radius:12px}li{overflow-wrap:anywhere}'
+        'ul.sources{margin-top:24px}</style>'
+        f'<main><h1>{escape(title)}</h1>{paragraphs}<ul class="sources">{sources}</ul>{gallery}</main></html>',
         encoding="utf-8")
     audit_files = ("出图自审.json",) if audit else ()
     if audit:
