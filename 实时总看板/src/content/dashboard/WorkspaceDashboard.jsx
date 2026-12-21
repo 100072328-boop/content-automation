@@ -101,7 +101,7 @@ function CoreMetrics({value,model,history,openHistory,go}){
     </DataComponent>
   </>;
 }
-function RuntimeStrip({value,model,go,openHistory,liveState}){
+function RuntimeStrip({value,model,go,openHistory}){
   const {metrics,sources,collectionRows}=model;
   const success=sum(collectionRows,r=>r.status==="success"),failed=sum(collectionRows,r=>r.status==="failed");
   return <div className="ws-runtime-strip">
@@ -109,7 +109,16 @@ function RuntimeStrip({value,model,go,openHistory,liveState}){
     <button onClick={()=>go("bots","running")}><span>执行中环节</span><b>{num(metrics.running)}</b></button>
     <button onClick={()=>go("bots","waiting")}><span>Harness 待处理</span><b>{num(metrics.waiting)}</b></button>
     <button onClick={()=>openHistory({category:"collection"})}><span>采集成功率<span className="ws-mini-label"> 周期</span></span><b>{pct(success!=null&&failed!=null&&success+failed?success/(success+failed):null)}</b></button>
-    <button className="ws-runtime-connection" onClick={()=>go("monitor","sources")}><RuntimeOrb state={liveState} compact/><span className="ws-runtime-connection-copy"><span>正常连接来源</span><b>{value?num(sources.filter(s=>s.state==="ok").length):"—"} <small>/ {value?num(sources.length):"—"}</small></b></span><span className="ws-runtime-arrow" aria-hidden="true">→</span></button>
+    <button className="ws-runtime-connection" onClick={()=>go("monitor","sources")}>
+      <span className="ws-runtime-connection-copy">
+        <span className="ws-runtime-connection-label">正常连接来源 <b>{value?num(sources.filter(s=>s.state==="ok").length):"—"} <small>/ {value?num(sources.length):"—"}</small></b></span>
+        <span className="ws-connection-segments" aria-label={sources.length?sources.map(s=>s.label+" "+(STATUS[s.state]||s.state)).join("，"):"等待连接数据"}>
+          {sources.map(s=><i key={s.id} className={statusTone(s.state)} title={s.label+" · "+(STATUS[s.state]||s.state)}/>)}
+          {!sources.length&&<i className="neutral"/>}
+        </span>
+      </span>
+      <span className="ws-runtime-arrow" aria-hidden="true">→</span>
+    </button>
   </div>;
 }
 function TrendPanel({model,category,setCategory,metric,setMetric,openHistory}){
@@ -163,10 +172,10 @@ function AccountSummary({model,value,go}){
     <div className="ad-conversion"><div><span>曝光 / 互动 / 转化</span><strong>—</strong><small>官方数据及转化事件待接入</small></div><div><span>真实自动化完成率</span><strong>—</strong><small>人工介入记录待接入</small></div></div>
   </Panel>;
 }
-function Overview({value,error,model,history,go,openHistory,trendProps,liveState}){
+function Overview({value,error,model,history,go,openHistory,trendProps}){
   return <>
     <CoreMetrics value={value} model={model} history={history} go={go} openHistory={openHistory}/>
-    <RuntimeStrip value={value} model={model} go={go} openHistory={openHistory} liveState={liveState}/>
+    <RuntimeStrip value={value} model={model} go={go} openHistory={openHistory}/>
     <SectionLabel title="趋势与异常" note={model.previous?"对比期 "+rangeLabel(model.previous):"北京时间 · 自然日统计"}/>
     <div className="ws-overview-primary"><TrendPanel model={model} {...trendProps} openHistory={openHistory}/><PriorityAlerts value={value} error={error} model={model} go={go}/></div>
     <SectionLabel title="业务运行" note="实时快照（与周期筛选独立）"/>
@@ -335,7 +344,7 @@ export function WorkspaceDashboard({value,error,working,refresh,checks,applyCont
       {error&&<p className="ad-notice bad" role="status">实时连接中断，部分内容可能为上次读取结果。</p>}
       {showPeriod&&<PeriodSelector {...{preset,range,draft,setDraft,compare,setCompare,setPeriod,selectRange,today}}/>}
       <div className="ws-page" data-view={route.id}>
-        {route.id==="overview"&&<Overview {...{value,error,model,history,go,openHistory,trendProps,liveState}}/>}
+        {route.id==="overview"&&<Overview {...{value,error,model,history,go,openHistory,trendProps}}/>}
         {route.id==="data-dashboard"&&<AnalyticsPage {...{value,model,history,go,openHistory,trendProps,range,compare,detail,setDetail,historyRef}}/>}
         {route.id==="content-production"&&<ContentWorkspace {...{value,error,model,sub:route.sub,go}}/>}
         {route.id==="bots"&&<BotWorkspace key={route.sub} {...{value,model,sub:route.sub,go,openHistory}}/>}

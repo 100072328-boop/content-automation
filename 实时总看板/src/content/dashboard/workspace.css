@@ -81,9 +81,15 @@
 .ws-page .ad-kpi-foot{font-size:11px;min-height:25px}
 .ws-page .ad-kpi .ad-delta{font-size:10px}
 .ws-runtime-strip{background:white;border:1px solid var(--ad-border);border-radius:9px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(182px,1.45fr);padding:8px;gap:3px;align-items:stretch}
-.ws-runtime-strip button.ws-runtime-connection{display:flex;justify-content:flex-start;gap:9px;padding:0 5px 0 9px;border-radius:7px}
-.ws-runtime-connection-copy{display:grid;gap:3px;min-width:0;flex:1}
-.ws-runtime-connection-copy>span{font-size:11px;line-height:1.4;color:#52677e}
+.ws-runtime-strip button.ws-runtime-connection{display:flex;justify-content:flex-start;gap:10px;padding:6px 9px;border-radius:7px}
+.ws-runtime-connection-copy{display:grid;gap:8px;min-width:0;flex:1}
+.ws-runtime-connection-label{display:flex;justify-content:space-between;align-items:baseline;gap:5px;font-size:11px;line-height:1.4;color:#52677e;white-space:nowrap}
+.ws-connection-segments{display:flex;gap:3px;height:6px;align-items:stretch}
+.ws-connection-segments i{flex:1;min-width:0;border-radius:3px;background:#c8d2df}
+.ws-connection-segments i.good{background:#299871}
+.ws-connection-segments i.warn{background:#d69a3c}
+.ws-connection-segments i.bad{background:#d65e69}
+.ws-connection-segments i.neutral{background:#c8d2df}
 .ws-runtime-connection .ws-runtime-arrow{color:#718da9;font-size:15px;margin-left:auto}
 .ws-dashboard .ops-orb{
   --orb-glow:#89d4be40;--orb-ring:#66ad9c54;
@@ -93,7 +99,6 @@
 .ws-dashboard .ops-orb[data-status="attention"]{--orb-glow:#efc68833;--orb-ring:#c99d6255}
 .ws-dashboard .ops-orb[data-status="offline"]{--orb-glow:#e8a2af33;--orb-ring:#c47b8d55}
 .ws-dashboard .ops-orb[data-status="ok"]:hover{background-color:transparent}
-.ws-runtime-connection .ops-orb{width:92px}
 .ws-source-body{display:grid;grid-template-columns:minmax(110px,168px) minmax(0,1fr);align-items:center;gap:17px}
 .ws-source-signal{display:grid;justify-items:center;gap:12px;text-align:center;min-width:0}
 .ws-source-signal .ops-orb{width:min(100%,168px)}
@@ -275,7 +280,7 @@ dl.ws-management-rules{padding:0}
   .ws-page .ad-kpi{min-height:112px;padding:11px 9px;gap:5px}.ws-page .ad-kpi-title{font-size:11.5px}
   .ws-page .ad-kpi>strong{font-size:26px}.ws-page .ad-kpi-foot{font-size:10px;min-height:20px}.ws-page .ad-kpi>strong small{font-size:10px}
   .ws-page .ad-section-label{gap:5px}.ws-page .ad-section-label h2{font-size:14px}.ws-page .ad-section-label>span{font-size:9px}
-  .ws-runtime-strip{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 2px;gap:6px}.ws-runtime-strip button{padding:4px 7px}.ws-runtime-strip button:nth-child(3){border:0}.ws-runtime-strip button>span{font-size:10px}.ws-runtime-strip b{font-size:16px}.ws-runtime-strip button.ws-runtime-connection{grid-column:span 2;padding:2px 7px;gap:6px}.ws-runtime-connection .ops-orb{width:62px}.ws-runtime-connection-copy>span{font-size:10px}
+  .ws-runtime-strip{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 2px;gap:6px}.ws-runtime-strip button{padding:4px 7px}.ws-runtime-strip button:nth-child(3){border:0}.ws-runtime-strip button>span{font-size:10px}.ws-runtime-strip b{font-size:16px}.ws-runtime-strip button.ws-runtime-connection{grid-column:span 2;padding:6px 7px;gap:8px}.ws-runtime-connection-label{font-size:10px}
   .ws-two-col,.ws-bot-side,.ws-account-grid,.ws-overview-primary{grid-template-columns:minmax(0,1fr);gap:10px}.ws-bot-area,.ws-stack{gap:10px}
   .ws-page .ad-panel,.ws-dashboard .ws-legacy .ops-panel{padding:12px 11px}
   .ws-page .ad-panel-head h2{font-size:14px}.ws-page .ad-panel-head p{font-size:10px}
