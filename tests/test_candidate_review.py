@@ -287,7 +287,7 @@ class CandidateReviewTest(unittest.TestCase):
         bundle = self.review_package()
         response = {key: bundle[key] for key in ("title", "audience", "business_question", "angle", "judgements", "checks")}
         response.update(scope=bundle["audience_scope"], claim="项目宣布开放可配置审查队列。", locator=locator,
-                        major_launch_locator=locator)
+                        major_launch_locator=locator, event_at=self.source_time, event_time_locator=locator)
         with patch.object(auto_topic_review, "first_party") as first_party, \
                 patch.object(auto_topic_review.EvidenceReader, "read", return_value=(self.signal["canonical_url"], page)), \
                 patch.object(auto_topic_review, "assess", return_value=response), \
@@ -301,6 +301,18 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertTrue(record["evidence"][0]["claim"].startswith("据合成权威媒体报道"))
         self.assertNotIn("major_launch", record["angle"])
 
+    def test_recent_media_reprint_requires_original_event_time(self):
+        old = self.now - timedelta(hours=30)
+        locator = f"The project was originally released at {old.isoformat()}."
+        evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "媒体", "报道",
+                                              selection.timestamp(self.source_time), locator, "media")
+        draft = {"lead_refs": [{"source_published_at": self.source_time}]}
+        with self.assertRaisesRegex(auto_topic_review.Hold, "原始事件时间依据"):
+            auto_topic_review.build_review(draft, {}, evidence, "", self.root, {}, self.now)
+        response = {"event_at": old.isoformat(), "event_time_locator": locator}
+        with self.assertRaisesRegex(auto_topic_review.Hold, "事件首发已超出"):
+            auto_topic_review.build_review(draft, response, evidence, "", self.root, {}, self.now)
+
     def test_trusted_article_uses_original_article_date_and_stored_body(self):
         source = {"name": "媒体", "allowed_hosts": ["rss.example.test"]}
         reader = Mock()
@@ -312,10 +324,10 @@ class CandidateReviewTest(unittest.TestCase):
             auto_topic_review.trusted_article(reader, self.signal, source, "media", {}, self.now)
         db_path = self.root / "collector.db"
         with closing(sqlite3.connect(db_path)) as db, db:
-            db.execute("CREATE TABLE raw_signals (id INTEGER, project_id TEXT, source_id TEXT, content_version INTEGER, content_hash TEXT, license_status TEXT)")
-            db.execute("CREATE TABLE raw_signal_versions (raw_signal_id INTEGER, content_version INTEGER, content_hash TEXT, canonical_url TEXT, body TEXT)")
-            db.execute("INSERT INTO raw_signals VALUES (?,?,?,?,?,?)", (50, selection.PROJECT, "internal-rss", 1, "hash", analyzer.LICENSE))
-            db.execute("INSERT INTO raw_signal_versions VALUES (?,?,?,?,?)", (50, 1, "hash", self.signal["canonical_url"], body))
+            db.execute("CREATE TABLE raw_signals (id INTEGER, project_id TEXT, source_id TEXT, content_version INTEGER, content_hash TEXT, license_status TEXT, source_published_at TEXT, source_config_version INTEGER)")
+            db.execute("CREATE TABLE raw_signal_versions (raw_signal_id INTEGER, content_version INTEGER, content_hash TEXT, canonical_url TEXT, body TEXT, title TEXT, summary TEXT, publisher TEXT)")
+            db.execute("INSERT INTO raw_signals VALUES (?,?,?,?,?,?,?,?)", (50, selection.PROJECT, "internal-rss", 1, "hash", analyzer.LICENSE, self.source_time, 1))
+            db.execute("INSERT INTO raw_signal_versions VALUES (?,?,?,?,?,?,?,?)", (50, 1, "hash", self.signal["canonical_url"], body, self.signal["title"], body, "媒体"))
         reader.reset_mock()
         evidence = auto_topic_review.trusted_article(reader, self.signal, source, "media", {"collector_db": str(db_path)}, self.now)
         self.assertEqual(evidence.material, body.strip())
