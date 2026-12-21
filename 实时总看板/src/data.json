@@ -4,6 +4,13 @@
   "buildStatus": "complete",
   "filters": [],
   "queries": {
+    "wechat-weekly": {
+      "rows": [],
+      "source": {
+        "title": "公众号周刊账本",
+        "description": "本周滚动素材快照、来源覆盖待核对清单、历史刊期和本地试刊记录。随实时总看板刷新，只读查询。"
+      }
+    },
     "harness-stages": {
       "rows": [],
       "source": {
