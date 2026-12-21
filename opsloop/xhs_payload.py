@@ -2,13 +2,39 @@
 import re
 
 
-AI_NOTICE = re.compile(r"(?m)^AI\s*参与说明[：:]\s*\S|(?:^|[。；\n])\s*AI\s*辅助撰写(?=[与、及，。\n]|$)")
+AI_NOTICE = re.compile(
+    r"(?im)^\s*AI\s*参与说明[：:]\s*\S"
+    r"|(?:^|[。；\n])\s*AI\s*辅助撰写(?=[与、及，。\n]|$)"
+    r"|(?:本文|本篇|本稿|以上内容|全文|正文)(?:内容)?(?:由|使用|经|采用|借助)"
+    r"[^。；\n]{0,12}AI[^。；\n]{0,12}(?:辅助|参与|生成|撰写|写作|研究|整理|制作)"
+)
+READER_URL = re.compile(
+    r"(?i)(?:https?://|www\.|//(?:[a-z0-9-]+\.)+[a-z]{2,}(?![a-z0-9-]))"
+)
+SOURCE_LINK_PROBLEM = "SOURCE_LINK_IN_READER_TEXT"
+AI_NOTICE_PROBLEM = "AI_NOTICE_IN_READER_TEXT"
+
+
+def reader_url(value):
+    """Return the first reader-visible source link found in the text, if any."""
+    if not isinstance(value, str):
+        return None
+    match = READER_URL.search(value)
+    return match.group(0) if match else None
+
+
+def has_reader_url(value):
+    return reader_url(value) is not None
 
 
 def text_problem(title, body):
     if (not body.strip() or len(body.encode("utf-16-le")) // 2 > 1000
             or not title.strip() or len(title.encode("utf-16-le")) // 2 > 20):
         return "PAYLOAD_INVALID"
+    if has_reader_url(title) or has_reader_url(body):
+        return SOURCE_LINK_PROBLEM
+    if AI_NOTICE.search(title) or AI_NOTICE.search(body):
+        return AI_NOTICE_PROBLEM
     return None
 
 

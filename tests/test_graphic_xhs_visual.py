@@ -220,8 +220,13 @@ class TestXhsVisual(unittest.TestCase):
         preview = (out / "预览.html").read_text(encoding="utf-8")
         self.assertNotIn("## 来源", note)
         self.assertNotIn("<h2>来源</h2>", preview)
-        self.assertIn("https://example.test/test", note)
-        self.assertIn("https://example.test/test", preview)
+        for reader_visible in (note, preview):
+            self.assertNotIn("https://example.test/test", reader_visible)
+            self.assertNotIn("example.test", reader_visible)
+            self.assertNotIn("TEST", reader_visible)
+            self.assertNotIn("<a", reader_visible)
+            self.assertNotIn("href=", reader_visible)
+        self.assertEqual("https://example.test/test", manifest["citation_map"]["note"][0]["source_url"])
         altered = copy.deepcopy(draft)
         altered["cards"][0]["body"] += "换稿。"
         with self.assertRaisesRegex(ValueError, "自审快照不符"):
@@ -229,6 +234,28 @@ class TestXhsVisual(unittest.TestCase):
         Image.new("RGB", xhs_visual.SIZE, "red").save(paths[0])
         with self.assertRaisesRegex(ValueError, "自审快照不符"):
             xhs_visual.approved_review(draft, paths)
+
+    def test_reader_visible_source_links_and_ai_notices_block_delivery(self):
+        draft, paths = self.draft_with_review()
+        item = {"format": "image_note", "planning_work": "W1", "angle_ref": "test",
+                "evidence": [{"claim_ref": "test", "publisher": "TEST", "source_url": "https://example.test/test"}]}
+        mutations = {
+            "标题": lambda copy: copy.update(title="隔离测试 https://example.test/test"),
+            "正文": lambda copy: copy.update(note=copy["note"] + "\n原文见 https://example.test/test"),
+            "图卡标题": lambda copy: copy["cards"][0].update(title="交付测试 www.example.test 第1页"),
+            "图卡正文": lambda copy: copy["cards"][0].update(
+                body="详情见 https://example.test/test，这是一段用来核验测试输入与实际图片打包的合成文字。"),
+            "协议相对链接": lambda copy: copy.update(note=copy["note"] + "\n原文见 //example.test/test"),
+            "AI 参与说明": lambda copy: copy.update(note=copy["note"] + "\n本文使用 AI 辅助撰写。"),
+        }
+        for label, mutate in mutations.items():
+            with self.subTest(label=label):
+                altered = copy.deepcopy(draft)
+                mutate(altered)
+                out = self.root / f"blocked-{len(list(self.root.iterdir()))}"
+                out.mkdir()
+                with self.assertRaisesRegex(ValueError, "来源链接|AI 参与说明"):
+                    graphic_delivery.write_package(out, "test", "test", "W2", item, altered, card_images=paths)
 
     def test_a_high_score_does_not_override_visual_blocker(self):
         draft, paths = self.draft_with_review()

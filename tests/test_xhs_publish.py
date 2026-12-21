@@ -75,10 +75,10 @@ class XiaohongshuPublishTest(unittest.TestCase):
                          when, when if status == "done" else None, result))
         self.db.commit()
 
-    def delivery(self, work, review_work, flow="FLOW-20261217-01", priority="standard", source_published_at=None):
+    def delivery(self, work, review_work, flow="FLOW-20261217-01", priority="standard", source_published_at=None,
+                 note="# 隔离验收\n正文。示例来源。"):
         folder = self.root / "交付" / work
         folder.mkdir(parents=True)
-        note = "# 隔离验收\n正文。示例来源 https://example.invalid/"
         assets = {"正文.md": note.encode(), "首图.png": FIRST_PNG, "尾图.png": SECOND_PNG}
         variant = {"project_id": publisher.PROJECT, "title": "隔离验收", "format": "image_note",
                    "note_file": "正文.md", "card_order": ["首图.png", "尾图.png"]}
@@ -269,6 +269,16 @@ class XiaohongshuPublishTest(unittest.TestCase):
         revised = self.request(at="2026-12-17T06:45:00+00:00")
         self.assertEqual("xhs-W1:plan:2", revised["plan_ref"])
         self.assertEqual("2026-12-17T14:45:00+08:00", revised["starts_at"])
+
+    def test_reader_visible_source_link_or_ai_notice_blocks_request(self):
+        self.delivery("W2", "W12", note="# 隔离验收\n正文。示例来源 https://example.invalid/")
+        blocked = self.request("W2")
+        self.assertEqual("BLOCKED", blocked["status"])
+        self.assertEqual("SOURCE_LINK_IN_READER_TEXT", blocked["reason"])
+        self.delivery("W3", "W13", note="# 隔离验收\n正文。示例来源。\nAI 参与说明：文案由 AI 辅助完成。")
+        blocked = self.request("W3")
+        self.assertEqual("BLOCKED", blocked["status"])
+        self.assertEqual("AI_NOTICE_IN_READER_TEXT", blocked["reason"])
 
     def test_legacy_file_has_no_submission_authority(self):
         write_json(self.worker / policy.RUNTIME / "approved/xhs-W1.json", {"policy_ref": "made-up"})

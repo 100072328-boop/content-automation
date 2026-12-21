@@ -151,7 +151,7 @@ def content(evidence, current):
         for citation in citations:
             if (citation["status"] != "verified" or citation["use_scope"] != "external_reference_allowed"
                     or not citation["rights_ref"] or not citation["publisher"] or citation["publisher"] not in body
-                    or not citation["source_url"] or citation["source_url"] not in body):
+                    or not citation["source_url"]):
                 raise Block("SOURCE_RIGHTS_INVALID")
             deadlines.append(aware_time(citation["valid_until"]))
         if not deadlines:

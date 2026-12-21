@@ -24,8 +24,7 @@ SOURCE_URL = "https://example.com/source"
 def valid_body(extra=""):
     return (
         "<p>正文" + extra + "</p>"
-        f'<a href="{SOURCE_URL}">来源</a>'
-        f"<p>{AI_DISCLOSURE}</p>"
+        "<hr><p>资料归因</p><p>发布机构 · 2026-12-21</p>"
     )
 
 
@@ -191,13 +190,19 @@ class WeeklyRuleTests(unittest.TestCase):
 
     def test_rendered_body_html_validation_rejects_dangerous_or_incomplete_markup(self):
         weekly.validate_body_html(valid_body())
-        weekly.validate_body_html(f'<a href="{SOURCE_URL}">来源</a><p>正文</p>')
+        weekly.validate_body_html("<p>正文</p><h2>资料归因</h2><p>发布机构 · 2026-12-21</p>")
         invalid = {
             "标签": valid_body().replace("<p>", "<script>alert(1)</script><p>", 1),
             "事件属性": valid_body().replace("<p>", '<p onclick="alert(1)">', 1),
             "危险样式": valid_body().replace("<p>", '<p style="background:url(https://evil.test/x)">', 1),
-            "非安全链接": valid_body().replace(SOURCE_URL, "javascript:alert(1)"),
-            "缺少来源链接": f"<p>{AI_DISCLOSURE}</p>",
+            "链接标签": f'<a href="{SOURCE_URL}">来源</a><p>正文</p>',
+            "href属性": f'<p href="{SOURCE_URL}">正文</p>',
+            "裸链接": f"<p>正文 {SOURCE_URL}</p>",
+            "实体编码链接": "<p>正文 https&#58;//example.com/source</p>",
+            "协议相对链接": "<p>正文 //example.com/source</p>",
+            "来源小标题": "<h2>来源</h2><p>正文</p>",
+            "参考来源小标题": "<h2>参考来源：</h2><p>正文</p>",
+            "AI参与说明": f"<p>{AI_DISCLOSURE}</p>",
         }
         for label, content in invalid.items():
             with self.subTest(label=label):
@@ -206,7 +211,7 @@ class WeeklyRuleTests(unittest.TestCase):
 
     def test_body_html_strict_character_and_byte_boundaries(self):
         prefix = "<p>"
-        suffix = f'</p><a href="{SOURCE_URL}">来源</a><p>{AI_DISCLOSURE}</p>'
+        suffix = "</p><p>资料归因</p><p>发布机构 · 2026-12-21</p>"
 
         def by_chars(total):
             size = total - len(prefix) - len(suffix)
@@ -647,8 +652,16 @@ class WeeklyRuleTests(unittest.TestCase):
             folder = issue_dir / manifest["path"]
             weekly.validate_weekly_cover(folder / "封面.png")
             weekly.validate_body_html((folder / "正文.html").read_text(encoding="utf-8"))
-            self.assertNotIn(AI_DISCLOSURE, (folder / "正文.html").read_text(encoding="utf-8"))
-            self.assertNotIn(AI_DISCLOSURE, (folder / "正文.md").read_text(encoding="utf-8"))
+            for name in ("正文.html", "正文.md", "预览.html"):
+                reader_output = (folder / name).read_text(encoding="utf-8")
+                self.assertNotIn(SOURCE_URL, reader_output)
+                self.assertNotIn(AI_DISCLOSURE, reader_output)
+                self.assertNotIn("## 来源", reader_output)
+                self.assertNotIn("## 参考来源", reader_output)
+            html_output = (folder / "正文.html").read_text(encoding="utf-8")
+            self.assertNotIn("<a", html_output)
+            self.assertNotIn("href=", html_output)
+            self.assertIn("资料归因", html_output)
 
 
 class HandoffPackageTests(unittest.TestCase):
@@ -826,7 +839,8 @@ class HandoffPackageTests(unittest.TestCase):
             self.assertIn("在公众号后台新建本次图文消息", page)
             positions = [page.index(text) for text in ("01 · 头条 · 主文标题", "02 · 次条 · 副文2标题", "03 · 次条-2 · 副文3标题")]
             self.assertEqual(positions, sorted(positions))
-            self.assertIn("本文使用 AI 辅助研究与写作。", page)
+            self.assertNotIn("本文使用 AI 辅助研究与写作。", page)
+            self.assertNotIn(SOURCE_URL, page)
 
     def test_historical_and_current_issue_policies_remain_compatible(self):
         with tempfile.TemporaryDirectory() as tmp:

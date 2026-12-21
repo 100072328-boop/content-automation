@@ -16,7 +16,7 @@ import subprocess
 import tempfile
 from urllib.parse import quote, urlsplit
 
-from . import analyzer, auto_topic_review, candidate_review, publication, selection
+from . import analyzer, auto_topic_review, candidate_review, publication, selection, xhs_payload
 from .project_control import LIVE_ROOT, ProjectGate, file_lock, write_json
 
 ROOT = selection.ROOT
@@ -44,6 +44,7 @@ LEGACY_PLATFORM_STATES = {"SUBMITTING", "ACCEPTED", "PUSH_CONFIRMED", "UNKNOWN",
 PREVIEW_TERMINAL = {"PREVIEW_READY"}
 HANDLED = FINAL | PREVIEW_TERMINAL | LEGACY_PLATFORM_STATES
 FEEDBACK_STATUSES = {"MANUALLY_PUBLISHED", "RETURNED_FOR_REVISION"}
+FORBIDDEN_SOURCE_HEADINGS = {"来源", "参考来源"}
 
 
 def digest(value):
@@ -239,6 +240,53 @@ def text(value, maximum=2000):
     if not isinstance(value, str) or not value.strip() or len(value) > maximum:
         raise ValueError("文本字段缺失或超长")
     return value.strip()
+
+
+def reader_text(value, maximum=2000, label="文本字段"):
+    value = text(value, maximum)
+    if xhs_payload.has_reader_url(value):
+        raise ValueError(f"{label}不得出现来源链接，链接只作为内部证据")
+    if xhs_payload.AI_NOTICE.search(value):
+        raise ValueError(f"{label}不添加 AI 参与说明")
+    return value
+
+
+def source_heading(value):
+    return isinstance(value, str) and value.strip().rstrip("：:") in FORBIDDEN_SOURCE_HEADINGS
+
+
+def validate_reader_fields(article):
+    if not isinstance(article, dict):
+        raise ValueError("文章字段格式无效")
+    title = reader_text(article.get("title"), TITLE_LIMIT, "文章标题")
+    summary = reader_text(article.get("summary"), SUMMARY_LIMIT, "文章摘要")
+    cover_line = reader_text(article.get("cover_line"), 22, "封面短标题")
+    author = reader_text(article.get("author"), AUTHOR_LIMIT, "作者")
+    paragraphs = article.get("paragraphs")
+    if not isinstance(paragraphs, list):
+        raise ValueError("公众号正文结构无效")
+    for paragraph in paragraphs:
+        if not isinstance(paragraph, dict):
+            raise ValueError("公众号段落结构无效")
+        heading = paragraph.get("heading")
+        if heading not in (None, ""):
+            reader_text(heading, 40, "段落标题")
+            if source_heading(heading):
+                raise ValueError("读者正文不得使用来源或参考来源作小标题")
+        reader_text(paragraph.get("text"), 2000, "段落正文")
+    if article.get("thesis") not in (None, ""):
+        reader_text(article["thesis"], 500, "封面判断")
+    keywords = article.get("keywords")
+    if isinstance(keywords, str):
+        if keywords.strip():
+            reader_text(keywords, 2000, "封面关键词")
+    elif isinstance(keywords, list):
+        for keyword in keywords:
+            if not isinstance(keyword, str):
+                raise ValueError("封面关键词格式无效")
+            if keyword.strip():
+                reader_text(keyword, 2000, "封面关键词")
+    return title, summary, author
 
 
 def refs(value, evidence):
@@ -560,37 +608,37 @@ def make_article(snapshot, candidate, config, revision, feedback):
     paragraph_target = 5 if candidate["role"] == "main" else 4
     target_per_paragraph = (bounds[0] + (bounds[1] - bounds[0]) // 3) // paragraph_target
     answer = model("C03 图文 Bot", f"""创作公众号 {candidate['role']} 文章，正文严格 {bounds[0]}–{bounds[1]} 个非空白字
-（只统计 paragraphs 各 text 字段中所有非空白字符，包括中文标点、数字和英文字母；不计 heading、标题、摘要和来源清单）。
+（只统计 paragraphs 各 text 字段中所有非空白字符，包括中文标点、数字和英文字母；不计 heading、标题、摘要和资料归因）。
 建议约 {paragraph_target} 段，每段约 {target_per_paragraph} 个非空白字符，留出篇幅余量，避免接近上限。
 收到超长反馈时必须实质删减重复论证和背景细节，重新核算全部段落长度，保留有证据支持的核心事实。以一个有价值的核心判断开头，
 控制信息密度，明确事实及推断，以分享与分析为主，自然收束。只有内容确实需要时才加入建议，不例行设置建议和行动引导。每个段落必须提供 refs（证据引用，确有需要的纯建议段用 []）。正文准确使用每项
 evidence.publisher 的发布主体，对于媒体转述明确注明媒体及原始主体，写清事实发生日期。只陈述 claim 和
-source_locator 已支持的事实，不要额外扩展产品能力、数字或人物信息。正文之外，系统会自动附上正文使用的全部原文
-链接。读者可见内容不加入 AI 参与说明。优化标题，使其清晰、具体、有吸引力，与正文核心及事实一致，不夸大。输出 title（1–{TITLE_LIMIT}字）、summary（1–{SUMMARY_LIMIT}字，建议50–100字）、
+source_locator 已支持的事实，不要额外扩展产品能力、数字或人物信息。来源 URL 和可点击链接只作为内部证据，
+不得写入标题、摘要、正文、封面或尾注；系统会在文末仅列发布机构和日期作为资料归因。读者可见内容不加入 AI 参与说明。优化标题，使其清晰、具体、有吸引力，与正文核心及事实一致，不夸大。输出 title（1–{TITLE_LIMIT}字）、summary（1–{SUMMARY_LIMIT}字，建议50–100字）、
 paragraphs（每项 heading、text、refs）、cover_line（封面短标题，不超过22字）、structure（实际采用的结构）、
 structure_basis（该结构为什么适合本次主题、受众、场景和信息类型）。
 遵循 candidate.structure 和 structure_basis，根据内容自然展开；不要固定套用“提出问题—回答问题”或“五个问题”等骨架。
 标题、封面短标题和正文默认使用准确、自然的陈述式表达，不靠疑问句制造悬念；不要连续使用疑问式小标题，也不要让多个
 段落以设问开头。只有在某个具体问题确实有助于说明且下一句立即用证据回答时，才可保留单个真实问题。标题具体准确，
-摘要简洁，正文不嵌入 AI 声明和来源列表。保持主题、观点及品牌口吻。
+摘要简洁，正文不嵌入 AI 声明、来源链接或「来源」分节。保持主题、观点及品牌口吻。
 """, {"candidate": candidate, "evidence": selected, "revision": revision, "feedback": feedback,
       "partial_preview": snapshot["partial"], "fixed_author": author})
-    title = text(answer["title"], TITLE_LIMIT)
-    summary = text(answer["summary"], SUMMARY_LIMIT)
-    cover_line = text(answer["cover_line"], 22)
+    title = reader_text(answer["title"], TITLE_LIMIT, "文章标题")
+    summary = reader_text(answer["summary"], SUMMARY_LIMIT, "文章摘要")
+    cover_line = reader_text(answer["cover_line"], 22, "封面短标题")
     structure = text(answer["structure"], 80)
     structure_basis = text(answer["structure_basis"], 500)
     if not structure_basis_specific(structure_basis):
         raise ValueError("文章表达结构缺少具体适配依据")
-    thesis = text(candidate.get("thesis") or answer.get("thesis"), 500)
+    thesis = reader_text(candidate.get("thesis") or answer.get("thesis"), 500, "封面判断")
     paragraphs = answer["paragraphs"]
     if not isinstance(paragraphs, list) or not 2 <= len(paragraphs) <= 12:
         raise ValueError("公众号正文结构无效")
     used = set()
     for paragraph in paragraphs:
-        text(paragraph["text"], 2000)
+        reader_text(paragraph["text"], 2000, "段落正文")
         if paragraph["heading"]:
-            text(paragraph["heading"], 40)
+            reader_text(paragraph["heading"], 40, "段落标题")
         if not isinstance(paragraph["refs"], list) or not set(paragraph["refs"]) <= selected.keys():
             raise ValueError("文章证据引用超出简报")
         used.update(paragraph["refs"])
@@ -608,8 +656,9 @@ structure_basis（该结构为什么适合本次主题、受众、场景和信�
 def quality(snapshot, candidate, article):
     evidence = summarize(snapshot)["evidence"]
     result = model("C05 质检 Bot", """独立质检这篇公众号文章，检查逐段事实与证据、归因、重大事实/高风险内容、
-推断及适用限制、观点独立性、业务价值、原创表达、品牌口吻、引用与许可。系统渲染时会自动附加 rendered_sources 中
-的原文链接，请作为读者可见尾注核查。检查标题准确清晰、有吸引力且题文一致，内容以分享与分析为主，仅在确有需要时有建议，正文无 AI 参与说明。证据不足、事实错误、高风险待人工不得通过。返回
+推断及适用限制、观点独立性、业务价值、原创表达、品牌口吻、引用与许可。rendered_sources 是内部证据，用于核对事实、归因与许可，
+不得要求把原文链接加入读者可见内容。检查标题、摘要、正文、封面和尾注没有来源链接，也不出现「来源」或「参考来源」分节。
+检查标题准确清晰、有吸引力且题文一致，内容以分享与分析为主，仅在确有需要时有建议，正文无 AI 参与说明。证据不足、事实错误、高风险待人工不得通过。返回
 pass（布尔值）、checks（facts、insight、originality、rights、risk、structure 六项分别为 true/false）、
 issues（具体问题字符串数组）、requires_human（布尔值）。
 """, {"candidate": candidate, "article": article,
@@ -759,6 +808,7 @@ def _cover_motif(article, seed):
 def cover_spec(article, index):
     """Build a deterministic, content-driven editorial cover inside the 1:1 safe crop."""
     from PIL import Image, ImageDraw
+    validate_reader_fields(article)
     required = ("title", "cover_line", "summary", "author")
     if any(not isinstance(article.get(key), str) or not article[key].strip() for key in required):
         raise ValueError("公众号封面缺少真实文章字段")
@@ -1032,13 +1082,13 @@ def cover(path, article, index):
     image.save(path, format="PNG", optimize=True)
 
 class _BodyHTMLCheck(HTMLParser):
-    ALLOWED_TAGS = {"h2", "p", "hr", "a"}
-    ALLOWED_ATTRS = {"style", "href"}
+    ALLOWED_TAGS = {"h2", "p", "hr"}
+    ALLOWED_ATTRS = {"style"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.text = []
-        self.has_source_link = False
+        self.heading = None
 
     def inspect(self, tag, attrs):
         if tag not in self.ALLOWED_TAGS:
@@ -1048,10 +1098,6 @@ class _BodyHTMLCheck(HTMLParser):
             value = value or ""
             if name not in self.ALLOWED_ATTRS or name.startswith("on"):
                 raise ValueError("公众号正文包含不允许的属性")
-            if name == "href":
-                if tag != "a" or urlsplit(value).scheme not in ("http", "https"):
-                    raise ValueError("公众号正文链接无效")
-                self.has_source_link = True
             if name == "style":
                 lowered = re.sub(r"\s+", "", value).lower()
                 if any(token in lowered for token in ("url(", "expression(", "@import", "javascript:")):
@@ -1059,12 +1105,22 @@ class _BodyHTMLCheck(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self.inspect(tag, attrs)
+        if tag == "h2":
+            self.heading = []
 
     def handle_startendtag(self, tag, attrs):
         self.inspect(tag, attrs)
 
+    def handle_endtag(self, tag):
+        if tag == "h2" and self.heading is not None:
+            if source_heading("".join(self.heading)):
+                raise ValueError("公众号正文不得使用来源或参考来源作小标题")
+            self.heading = None
+
     def handle_data(self, data):
         self.text.append(data)
+        if self.heading is not None:
+            self.heading.append(data)
 
     def handle_comment(self, data):
         raise ValueError("公众号正文不允许注释")
@@ -1091,8 +1147,13 @@ def validate_body_html(content):
         raise
     except Exception as error:
         raise ValueError("公众号正文 HTML 无法解析") from error
-    if not check.has_source_link:
-        raise ValueError("公众号正文缺少来源链接")
+    if check.heading is not None:
+        raise ValueError("公众号正文 HTML 标签未闭合")
+    visible = "".join(check.text)
+    if xhs_payload.has_reader_url(visible):
+        raise ValueError("公众号正文不得出现来源链接，链接只作为内部证据")
+    if xhs_payload.AI_NOTICE.search(visible):
+        raise ValueError("公众号正文不添加 AI 参与说明")
     return content
 
 
@@ -1186,6 +1247,7 @@ def title_summary(issue_id, article, order, total=None):
 
 
 def render(issue_dir, snapshot, article, quality_report, index):
+    validate_reader_fields(article)
     folder = issue_dir / f"article-{index + 1:02d}-v{article['revision']}"
     if folder.exists():
         manifest_path = folder / "清单.json"
@@ -1208,16 +1270,20 @@ def render(issue_dir, snapshot, article, quality_report, index):
             markdown.append("## " + part["heading"])
         sections.append(f'<p style="font-size:16px;line-height:1.9;margin:0 0 14px;color:#25313a">{escape(part["text"])}</p>')
         markdown.append(part["text"])
-    source_links = []
+    attributions = []
     for fact in used:
-        url = fact["source_url"]
-        if urlsplit(url).scheme not in ("http", "https"):
-            raise ValueError("来源链接协议无效")
-        source_links.append(f'<p style="font-size:13px;line-height:1.6;overflow-wrap:anywhere"><a href="{escape(url, quote=True)}">{escape(fact["publisher"])} · {escape(fact["source_published_at"][:10])}</a></p>')
-    body = ("".join(sections) + '<hr><p style="font-size:13px;color:#53626a">参考来源</p>'
-            + "".join(source_links))
+        if urlsplit(fact["source_url"]).scheme not in ("http", "https"):
+            raise ValueError("内部来源证据链接协议无效")
+        attributions.append(f'{fact["publisher"]} · {fact["source_published_at"][:10]}')
+    attributions = list(dict.fromkeys(attributions))
+    attribution_html = ""
+    if attributions:
+        attribution_html = ('<hr><p style="font-size:13px;color:#53626a">资料归因</p>'
+                            + "".join(f'<p style="font-size:13px;line-height:1.6">{escape(item)}</p>'
+                                      for item in attributions))
+        markdown.extend(["## 资料归因", *[f"- {item}" for item in attributions]])
+    body = "".join(sections) + attribution_html
     validate_body_html(body)
-    markdown.extend(["## 参考来源", *[f'- {fact["publisher"]} · {fact["source_url"]}' for fact in used]])
     (folder / "正文.md").write_text("\n\n".join(markdown) + "\n", encoding="utf-8")
     (folder / "正文.html").write_text(body, encoding="utf-8")
     preview = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
@@ -1275,9 +1341,7 @@ def verify_manifest(issue_dir, manifest):
 
 
 def validate_article(article, config):
-    title = text(article.get("title"), TITLE_LIMIT)
-    summary = text(article.get("summary"), SUMMARY_LIMIT)
-    author = text(article.get("author"), AUTHOR_LIMIT)
+    title, summary, author = validate_reader_fields(article)
     if author != config["author"]:
         raise ValueError("文章作者与配置不一致")
     role = article.get("role")
@@ -1577,8 +1641,8 @@ def _handoff_html(issue, snapshot, config, articles):
         '<h2>人工发布步骤</h2><ol>'
         '<li>在公众号后台新建本次图文消息，按下方 01、02、03 的顺序设置头条与次条。</li>'
         '<li>逐篇上传对应的“封面.png”，按“标题摘要.json”填写标题、作者和摘要。</li>'
-        '<li>打开对应“正文.html”，全选页面中渲染后的正文并复制到公众号编辑器；核对来源链接，在平台发布环节核对适用的原生标识。</li>'
-        '<li>使用手机预览核对标题、作者、摘要、封面、正文、来源链接及排版。</li>'
+        '<li>打开对应“正文.html”，全选页面中渲染后的正文并复制到公众号编辑器；确认读者正文不含来源链接或 AI 参与说明，并在平台发布环节核对适用的原生标识。</li>'
+        '<li>使用手机预览核对标题、作者、摘要、封面、正文及排版；来源链接只保存在内部证据记录中。</li>'
         '<li>确认无误后，由有公众号权限的人员完成发布。系统不会连接公众号，也不会自动提交或查询结果。</li>'
         '<li>人工发布后，复制并填写“人工反馈模板.json”，保存为本地文件后运行 `python3 -B -m opsloop.wechat_weekly feedback --issue-id <刊期> --feedback-file <填写后的文件>` 回填；程序会校验并登记。只有回填“MANUALLY_PUBLISHED”的标题才进入已发布查重。</li>'
         '</ol>'

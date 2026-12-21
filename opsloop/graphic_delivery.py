@@ -22,9 +22,18 @@ def short_text(value, label, minimum, maximum):
     return value.strip()
 
 
+def reader_text(value, label, minimum, maximum):
+    value = short_text(value, label, minimum, maximum)
+    if xhs_payload.has_reader_url(value):
+        raise ValueError(f"{label}不得出现来源链接，链接只作为内部证据")
+    if xhs_payload.AI_NOTICE.search(value):
+        raise ValueError(f"{label}不添加 AI 参与说明，平台原生类型声明由发布环节处理")
+    return value
+
+
 def content(draft, item):
-    title = short_text(draft["title"], "标题", 6, 64)
-    note = short_text(draft["note"], "正文", 150, 2800)
+    title = reader_text(draft["title"], "标题", 6, 64)
+    note = reader_text(draft["note"], "正文", 150, 2800)
     count = 5 if item["format"] == "image_note" else 3
     cards = draft["cards"]
     if not isinstance(cards, list) or len(cards) != count:
@@ -32,8 +41,8 @@ def content(draft, item):
     references = {fact["claim_ref"] for fact in item["evidence"]}
     used = set()
     for card in cards:
-        short_text(card["title"], "图卡标题", 4, 38)
-        short_text(card["body"], "图卡正文", 18, 115)
+        reader_text(card["title"], "图卡标题", 4, 38)
+        reader_text(card["body"], "图卡正文", 18, 115)
         refs = card["claim_refs"]
         if not isinstance(refs, list) or not set(refs) <= references:
             raise ValueError("图卡引用超出本工单范围")
@@ -85,10 +94,9 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
     if card_images is None and "xhs_visual" not in draft:
         base_style = choose_style(draft.get("visual_style"), item)
     evidence = {fact["claim_ref"]: fact for fact in item["evidence"]}
-    source_lines = [f'- {row["publisher"]} · {row["source_url"]}' for row in evidence.values()]
-    body = note + ("\n\n" + "\n".join(source_lines) if source_lines else "")
+    body = note
     if item["format"] == "image_note" and (problem := xhs_payload.text_problem(title, body)):
-        raise ValueError(f"小红书发布文字预检失败：{problem}，标题≤20、完整正文含来源≤1000")
+        raise ValueError(f"小红书发布文字预检失败：{problem}，标题≤20、正文≤1000，读者可见内容不含来源链接")
     folder = Path(folder)
     images = [f"card-{pos:02d}.png" for pos in range(1, len(cards) + 1)]
     if materials:
@@ -141,16 +149,14 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
     (folder / "正文.md").write_text(f"# {title}\n\n{body}\n",
                                    encoding="utf-8")
     paragraphs = "".join(f"<p>{escape(line.strip())}</p>" for line in note.split("\n") if line.strip())
-    sources = "".join(f'<li>{escape(line[2:])}</li>' for line in source_lines)
     gallery = "".join(f'<figure><img src="{name}" alt="{escape(card["title"], quote=True)}"></figure>'
                       for name, card in zip(images, cards))
     (folder / "预览.html").write_text(
         f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
         f'<title>{escape(title)}</title><style>body{{max-width:48rem;margin:auto;padding:24px;'
         'font:18px/1.75 system-ui,sans-serif;color:#202d29;background:#f5f2e9}'
-        'figure{margin:24px 0}img{width:100%;height:auto;border-radius:12px}li{overflow-wrap:anywhere}'
-        'ul.sources{margin-top:24px}</style>'
-        f'<main><h1>{escape(title)}</h1>{paragraphs}<ul class="sources">{sources}</ul>{gallery}</main></html>',
+        'figure{margin:24px 0}img{width:100%;height:auto;border-radius:12px}</style>'
+        f'<main><h1>{escape(title)}</h1>{paragraphs}{gallery}</main></html>',
         encoding="utf-8")
     audit_files = ("出图自审.json",) if audit else ()
     if audit:
