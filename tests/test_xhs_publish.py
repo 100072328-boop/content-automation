@@ -137,6 +137,25 @@ class XiaohongshuPublishTest(unittest.TestCase):
         self.assertIsNone(schedule.get_intent(self.worker, "W2"))
         self.assertIsNone(publisher.attempt_for(self.worker, "xhs-W1"))
 
+    def test_background_publication_uses_hash_bound_receipt_mirror(self):
+        line, = self.db.execute("SELECT result_summary FROM calls WHERE call_id='W11'").fetchone()
+        receipt = json.loads(line[len(policy.quality.PREFIX):])
+        source = policy.source_evidence(self.root, "W1", None, require_review=False)
+        with (patch.object(policy.quality, "LIVE_ROOT", self.root),
+              patch.object(policy.quality, "PUBLISH_RUNTIME", self.worker)):
+            link = policy.quality.save_receipt(self.root, self.flow, "W11", source, receipt)
+        self.db.execute("UPDATE calls SET result_summary=? WHERE call_id='W11'", (link,))
+        self.db.commit()
+        digest = json.loads(link[len(policy.quality.FILE_PREFIX):])["sha256"]
+        original = policy.quality.receipt_file(self.root, "W11", digest)
+        mirror = policy.quality.receipt_file(self.worker, "W11", digest)
+        self.assertEqual(original.read_bytes(), mirror.read_bytes())
+        original.unlink()  # The background worker cannot read the Desktop receipt.
+        self.assertEqual("SCHEDULED", self.request()["status"])
+        mirror.write_bytes(mirror.read_bytes() + b" ")
+        with self.assertRaisesRegex(policy.Block, "QUALITY_RECEIPT_INVALID"):
+            policy.source_evidence(self.worker, "W1", None)
+
     def test_original_source_deadline_blocks_expired_unpublished_content(self):
         source = self.current - timedelta(hours=37)
         self.delivery("W2", "W12", source_published_at=source.isoformat())

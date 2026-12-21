@@ -107,7 +107,11 @@ def source_evidence(root, work, reset, *, home=None, workspace=None, require_rev
                                                   datetime.fromtimestamp(review["delivered_at"] / 1000, timezone.utc))):
                     raise Block("QUALITY_REVIEW_EXPIRED")
                 line = (review["result_summary"] or "").strip().partition("\n")[0].strip()
-                receipt = quality.parse_receipt(line, flow, review["work_ref"], binding, root=workspace)
+                # Background publication runs outside the Desktop project. Read the
+                # mirrored receipt by its authoritative Harness hash, with legacy fallback.
+                receipt = quality.parse_receipt(line, flow, review["work_ref"], binding, root=root)
+                if receipt is None and root != workspace:
+                    receipt = quality.parse_receipt(line, flow, review["work_ref"], binding, root=workspace)
                 if not receipt:
                     raise Block("QUALITY_RECEIPT_INVALID")
                 if receipt["code"] != "QUALITY_CLEAR":

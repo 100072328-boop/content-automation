@@ -11,7 +11,7 @@ import sys
 
 from . import concrete_structure, content_expiry, external_materials, graphic_handoff, planning_handoff, publish_archive, xhs_payload
 from .production_receipt import asset_bytes, graphic_works, package_for
-from .project_control import PROJECT, ProjectGate, write_json
+from .project_control import LIVE_ROOT, PROJECT, PUBLISH_RUNTIME, ProjectGate, write_json
 
 FLOW = r"FLOW-\d{8}-\d{2,}"
 SOURCE_TITLE = re.compile(rf"^\[({FLOW})(?=\s|[｜|\]])")
@@ -127,12 +127,16 @@ def save_receipt(root, flow, work, source, receipt):
     if not parse_receipt(PREFIX + payload, flow, work, source):
         raise ValueError("完整质检回执未通过结构、成品哈希或结果校验")
     digest = sha256(payload.encode("utf-8")).hexdigest()
-    path = receipt_file(root, work, digest)
-    if path.exists():
-        if path.read_bytes() != payload.encode("utf-8"):
-            raise ValueError("现有质检回执文件与哈希不一致")
-    else:
-        write_json(path, receipt)
+    destinations = [root]
+    if root == LIVE_ROOT and PUBLISH_RUNTIME.is_dir():
+        destinations.append(PUBLISH_RUNTIME)
+    for destination in destinations:
+        path = receipt_file(destination, work, digest)
+        if path.exists():
+            if path.read_bytes() != payload.encode("utf-8"):
+                raise ValueError("现有质检回执文件与哈希不一致")
+        else:
+            write_json(path, receipt)
     return FILE_PREFIX + json.dumps({"sha256": digest}, separators=(",", ":"))
 
 
