@@ -1,0 +1,52 @@
+[
+  {
+    "path": "正文配图/01-四层业务验收框架.png",
+    "from": "v9",
+    "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329"
+  },
+  {
+    "path": "正文配图/02-说话时仍观察机制.png",
+    "from": "v9",
+    "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19"
+  },
+  {
+    "path": "正文配图/03-物理AI部署四维.png",
+    "from": "v9",
+    "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956"
+  },
+  {
+    "path": "发布顺序与标题摘要.json",
+    "from": "v9",
+    "sha256": "1855a6e7674a298fc54717ceff9a42876599f5f27bdfe4f370cd15134e69f2c7"
+  },
+  {
+    "path": "发布顺序与标题摘要.md",
+    "from": "v9",
+    "sha256": "eb16bddb17fdb6970d939da1bc8138c964aa5f76eff5e700cdd6d2b04005e029"
+  },
+  {
+    "path": "正文配图规划与落位.md",
+    "from": "v9",
+    "sha256": "270f00c7806eafc6800ad81e88cd3de00366264a912ec1832c539f8574adb299"
+  },
+  {
+    "path": "原始素材/Optimus-showroom_960x1707.jpg",
+    "from": "v9",
+    "sha256": "78bcb8b3a10d9590eaf83a3ded8c7b928349ef1405d1956409a6ac14ee789f00"
+  },
+  {
+    "path": "原始素材/Cybercab_1280x852.jpg",
+    "from": "v9",
+    "sha256": "cb208027663ca4d4b2ebdd387b32de96819f22a71a4921a08726bbc3b33f77b4"
+  },
+  {
+    "path": "证据/正式刊期文章与证据绑定.json",
+    "from": "v9",
+    "sha256": "346a5c024398a883c8b0bbe9735e26a7fadb4bac75914c90920545ad97f0ae29"
+  },
+  {
+    "path": "证据/03-Tesla-Commons浏览器实时核验摘录.json",
+    "from": "v9",
+    "sha256": "c0e3f9ae393138670b49e10cecc0f2507bbe8c219fb2a6edec401301ddfdbd25"
+  }
+]

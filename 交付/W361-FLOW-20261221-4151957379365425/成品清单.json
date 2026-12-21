@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261221-4151957379365425",
+      "work_ref": "#W361",
+      "planning_work": "#W360",
+      "angle_ref": "rss-angle-auto-3ad91e5a940dee678f712dc7@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1784,
+        "sha256": "4a417d7cf5867ec1393a81ebe78707b8234a9402c898270239137f8f2740a192"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2621,
+        "sha256": "4b524d4e6fc0315519cc38296d716a20d8a482c4133214691b8dd17fd64f8f74"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 119813,
+        "sha256": "e145156d616713cab33ed2e1209d40f22b28aefa1b0cb5d9120b38a807cb2789",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 136625,
+        "sha256": "8d14b23262bdb84cf215a2599189a36a12c3987d9c92c220a291c2693cf94658",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 160179,
+        "sha256": "0a19e510d479e19e3858603066691c0054c8dee6bc9ff7f6118084eb8a01b32b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 133622,
+        "sha256": "f4ab0a32c10815d33bd3c04c8cc8539530717a18cee828e6693197171fd67fce",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 119246,
+        "sha256": "8c087392d75c8e3333bbf3cca3e517d0ac15e1cacd5c6258941deab9e4c17788",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 35619,
+        "sha256": "342d99fdba8ba715c6b404bee328aeaa818ef7588ad8acb3e9ce2ec0b40681e5"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "英伟达NOCA：把权限管控放在模型外",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/04",
+    "card_titles": [
+      "把权限管控放在模型外",
+      "权限分离，观察绑定",
+      "三种保护处理不同风险",
+      "原生环境与Lite模式",
+      "实验载体不等于安全实证"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-3ad91e5a940dee678f712dc7:announcement@1",
+        "claim": "据 IT之家报道，英伟达于2026年12月21日宣布开源电脑操作智能体研究框架 NOCA，该框架支持研究人员测试和比较五种管控机制，通过模型外部的程序限制智能体权限和操作。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。原始事件时间 2026-12-20T16:00:00+00:00，定位：IT之家 12 月 21 日消息，英伟达今日宣布开源其 Computer Use Agent 研究框架“NVIDIA Open Computer Agent”（NOCA）。该项目以 Apache License 2.0 许可证分发，允许研究人员测试和比较五种管控机制，通过模型之外的程序限制智能体权限和操作。",
+        "publisher": "IT之家",
+        "source_title": "英伟达开源电脑操作智能体框架 NOCA：从模型外部限制 AI 权限 - IT之家",
+        "source_url": "https://www.ithome.com/1/045/055.htm",
+        "source_locator": "IT之家 12 月 21 日消息，英伟达今日宣布开源其 Computer Use Agent 研究框架“NVIDIA Open Computer Agent”（NOCA）。该项目以 Apache License 2.0 许可证分发，允许研究人员测试和比较五种管控机制，通过模型之外的程序限制智能体权限和操作。",
+        "source_sha256": "78bf074b2681382bcb004eafbe974bab903a1955aac56f3b3045f2c5326ec248",
+        "source_published_at": "2026-12-21T07:14:35+00:00",
+        "source_ref": "source-rss-auto-3ad91e5a940dee678f712dc7:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-3ad91e5a940dee678f712dc7:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-23T16:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-3ad91e5a940dee678f712dc7:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-3ad91e5a940dee678f712dc7:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-3ad91e5a940dee678f712dc7:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-3ad91e5a940dee678f712dc7:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-3ad91e5a940dee678f712dc7:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

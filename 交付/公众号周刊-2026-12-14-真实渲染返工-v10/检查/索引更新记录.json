@@ -1,0 +1,26 @@
+[
+  {
+    "path": "发布顺序与标题摘要.json",
+    "before_sha256": "1855a6e7674a298fc54717ceff9a42876599f5f27bdfe4f370cd15134e69f2c7",
+    "backup": "检查/继承索引原件/发布顺序与标题摘要.json",
+    "after_sha256": "8869176c9326653c5da065585201b1da03ab5d54d7235f25c27899494c412390"
+  },
+  {
+    "path": "发布顺序与标题摘要.md",
+    "before_sha256": "eb16bddb17fdb6970d939da1bc8138c964aa5f76eff5e700cdd6d2b04005e029",
+    "backup": "检查/继承索引原件/发布顺序与标题摘要.md",
+    "after_sha256": "5d027d366e06b9cdbe38b591ba4e560c08d70c00e85a6549877032d107faa576"
+  },
+  {
+    "path": "正文配图规划与落位.md",
+    "before_sha256": "270f00c7806eafc6800ad81e88cd3de00366264a912ec1832c539f8574adb299",
+    "backup": "检查/继承索引原件/正文配图规划与落位.md",
+    "after_sha256": "cc53d71f566364283039a47cb707e425d517ad0d0cb69c65f8a92d7092689314"
+  },
+  {
+    "path": "检查/继承文件.json",
+    "before_sha256": "85d1253cbd4c9309c689e70b13f43d7583b8849a902ac5f776839e271939b63f",
+    "backup": "检查/继承索引原件/继承文件.json",
+    "after_sha256": "e2f0e95c31017cdf5dd1a32f30d8543d87e38aefe7f43a0d9dd44fe9de7130a8"
+  }
+]

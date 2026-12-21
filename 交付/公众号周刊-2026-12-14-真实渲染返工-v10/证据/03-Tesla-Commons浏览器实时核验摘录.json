@@ -1,0 +1,82 @@
+{
+  "record_type": "C03 transcription of actual browser snapshots, not raw API response",
+  "date": "2026-12-21",
+  "records": [
+    {
+      "name": "Tesla Optimus",
+      "file": "原始素材/Optimus-showroom_960x1707.jpg",
+      "input_file": "Tesla-Optimus-showroom.jpg",
+      "input_author": "Solomon203",
+      "input_license": "CC BY-SA 4.0",
+      "page_title": "File:Optimus bot at Tesla showroom - 20251118 - 01.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+      "author": "Sikander",
+      "credit": "Sikander Iqbal",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "date": "18 November 2025, 18:49:33",
+      "description": "Optimus bot at Tesla showroom",
+      "original_dimensions": [
+        2268,
+        4032
+      ],
+      "original_page_sha1": "6021a8f40ab540638574ee0fed085a6a25f3c1da",
+      "camera": "Google Pixel 7 Pro",
+      "observed_at": "2026-12-21 16:17–16:47 +08:00, W352 browser observation; later page reopened 16:46",
+      "evidence": "Summary: Source Own work; Author Sikander; Licensing: Attribution-Share Alike 4.0 International; Attribution: Sikander Iqbal; You are free to share and remix; conditions attribution, link to license, indicate changes, share alike and no endorsement. Page lists a 960 × 1707 derivative.",
+      "correction": "输入作者 Solomon203 错误；采用实际页要求署名 Sikander Iqbal。",
+      "local": {
+        "file": "原始素材/Optimus-showroom_960x1707.jpg",
+        "bytes": 315322,
+        "sha256": "78bcb8b3a10d9590eaf83a3ded8c7b928349ef1405d1956409a6ac14ee789f00",
+        "width": 960,
+        "height": 1707,
+        "mode": "RGB",
+        "format": "JPEG",
+        "decode": "pass"
+      },
+      "input_sha256": "78bcb8b3a10d9590eaf83a3ded8c7b928349ef1405d1956409a6ac14ee789f00",
+      "local_is_resized_reference_not_full_original": true,
+      "visual_match_to_page_and_source": "原实图与页面主体/文件题名一致；本地输入哈希与参考清单/实际文件一致；完整原始分辨率文件未重新下载验证。"
+    },
+    {
+      "name": "Tesla Cybercab",
+      "file": "原始素材/Cybercab_1280x852.jpg",
+      "input_file": "Tesla-Cybercab.jpg",
+      "input_author": "Kogamuka",
+      "input_license": "CC BY-SA 3.0",
+      "page_title": "File:Tesla Cybercab Front Three-Quarter.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_Front_Three-Quarter.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Tesla_Cybercab_Front_Three-Quarter.jpg",
+      "author": "Lcaa9",
+      "credit": "Lcaa9",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "date": "5 December 2026, 18:17:54",
+      "description": "Tesla Cybercab",
+      "original_dimensions": [
+        4592,
+        3056
+      ],
+      "camera": "SONY NEX-5",
+      "observed_at": "2026-12-21 16:19 +08:00, W352 browser_open, archived part 9 #3353",
+      "evidence": "Summary: Source Own work; Author Lcaa9; Licensing: Attribution-Share Alike 4.0 International; You are free to share and remix; attribution, link to license, identify changes, share alike and no endorsement; file history current 12 December 2026 by Lcaa9.",
+      "correction": "输入作者 Kogamuka、CC BY-SA 3.0 均与页面不符；采用 Lcaa9 / CC BY-SA 4.0。",
+      "local": {
+        "file": "原始素材/Cybercab_1280x852.jpg",
+        "bytes": 197976,
+        "sha256": "cb208027663ca4d4b2ebdd387b32de96819f22a71a4921a08726bbc3b33f77b4",
+        "width": 1280,
+        "height": 852,
+        "mode": "RGB",
+        "format": "JPEG",
+        "decode": "pass"
+      },
+      "input_sha256": "cb208027663ca4d4b2ebdd387b32de96819f22a71a4921a08726bbc3b33f77b4",
+      "local_is_resized_reference_not_full_original": true,
+      "visual_match_to_page_and_source": "原实图与页面主体/文件题名一致；本地输入哈希与参考清单/实际文件一致；完整原始分辨率文件未重新下载验证。"
+    }
+  ],
+  "warning": "curl API未成功；本记录来自实际打开 Commons 页面，与输入清单冲突以页面为准。"
+}
