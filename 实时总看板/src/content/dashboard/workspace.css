@@ -181,6 +181,8 @@ dl.ws-management-rules{padding:0}
 .ws-dashboard .ws-legacy .stage-receipts>ol{display:grid;gap:8px}
 .ws-dashboard .ws-legacy .stage-receipts>ol>li{border-bottom:1px solid #e8edf4;padding-bottom:9px}
 .ws-dashboard .ws-legacy .stage-receipts>ol>li:last-child{border:0}
+.ws-dashboard .ws-legacy .topic-score{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;min-width:44px;padding:3px 6px;background:#e4edff;color:#1947a6;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.ws-dashboard .ws-legacy .topic-score small{color:inherit;font-size:10px;font-weight:600}
 .ws-dashboard .ws-legacy .ops-preview-toggle{background:#f6f9ff}
 .ws-dashboard .ws-legacy .ops-preview-tag{background:#e8f0ff;color:#225cc6}
 .ws-dashboard .ws-legacy .ops-preview-tag[data-returned="true"]{background:#fff0d6;color:#986013}
