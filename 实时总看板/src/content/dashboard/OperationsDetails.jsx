@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { DataComponent } from "../../data-app-public.jsx";
 import { GraphicGallery } from "./GraphicGallery.jsx";
+import { Badge } from "./AnalyticsDashboard.jsx";
 import "./dashboard.css";
 
 const time = new Intl.DateTimeFormat("zh-CN", {
@@ -134,6 +135,7 @@ const PUBLICATION_REASONS = {
   UPLOAD_MEDIA_UNCONFIRMED: "等待图片上传完成超时",
   FORM_CHANGED_BEFORE_SUBMIT: "编辑器内容发生变化，已停止提交",
   REVIEW_FORM_UNCONFIRMED: "编辑页信息未能全部核对",
+  SET_DECLARATION_UNCONFIRMED: "内容声明尚未确认",
   RESUME_DRAFT_NOT_OPEN: "需要在 Ego Lite 打开对应草稿",
   EXISTING_SAME_TITLE: "创作后台已有同标题笔记，已停止提交",
   CREATOR_REVIEW_PENDING: "创作后台显示待审核",
@@ -152,12 +154,23 @@ const DAILY_SELECTION_STATES = {
   ready: "已评估候选",
 };
 
-export function DailySelection({ selection }) {
+export function DailySelection({ selection, compact = false }) {
+  const status = DAILY_SELECTION_STATES[selection.status] || selection.status;
   return <section className="stage-receipts">
     <h4>今日自动精选</h4>
-    <p>{selection.account} · 每日最多 {selection.daily_limit} 篇 · 普通稿至少 {selection.minimum_score} 分</p>
-    <p>{DAILY_SELECTION_STATES[selection.status] || selection.status} · {selection.candidates.length} 篇候选</p>
-    {selection.checked_at && <p>最近检查 {stamp(selection.checked_at, day)} 北京时间</p>}
+    {compact ? <div className="ws-selection-summary">
+      <div className="ws-selection-status"><Badge tone={selection.status === "registration_blocked" ? "warn" : "blue"}>{status}</Badge><span><strong>{count(selection.candidates.length)}</strong> 篇候选</span></div>
+      <div className="ws-release-facts">
+        <div><span>发布账号</span><strong>{selection.account || "—"}</strong></div>
+        <div><span>每日上限</span><strong>{count(selection.daily_limit)} 篇</strong></div>
+        <div><span>普通稿最低评分</span><strong>{count(selection.minimum_score)} 分</strong></div>
+      </div>
+      {selection.checked_at && <small>最近检查 {stamp(selection.checked_at, day)}（北京时间）</small>}
+    </div> : <>
+      <p>{selection.account} · 每日最多 {selection.daily_limit} 篇 · 普通稿至少 {selection.minimum_score} 分</p>
+      <p>{status} · {selection.candidates.length} 篇候选</p>
+      {selection.checked_at && <p>最近检查 {stamp(selection.checked_at, day)} 北京时间</p>}
+    </>}
     {selection.candidates.length > 0 && <ol>{selection.candidates.map((item, index) => <li key={item.work}>
       <strong>{index === 0 ? "当前首选" : "备选"} · #{item.work} · {item.title}</strong>
       <span>{item.score} 分 · 质检 #{item.quality_ref}{item.editorial_priority === "major_launch" && " · 重要新品"}</span>
@@ -165,6 +178,48 @@ export function DailySelection({ selection }) {
     </li>)}</ol>}
     {selection.registration?.reason && <p>{PUBLICATION_REASONS[selection.registration.reason] || selection.registration.reason}</p>}
   </section>;
+}
+
+function publicationReason(job) {
+  return job.reason && job.reason !== "CREATOR_CONFIRMED_RECORD" &&
+    job.reason !== "PLATFORM_CONFIRMED_SUBMIT" && job.status !== "VERIFIED_PUBLIC"
+    ? PUBLICATION_REASONS[job.reason] || job.reason : null;
+}
+
+function publicationPhase(job) {
+  return PUBLICATION_PHASES[job.phase] && job.status !== "VERIFIED_PUBLIC"
+    ? PUBLICATION_PHASES[job.phase] + (job.phase_at ? " · " + stamp(job.phase_at, shortTime) : "") : null;
+}
+
+function publicationTone(status) {
+  if (status === "VERIFIED_PUBLIC") return "good";
+  if (status === "FAILED") return "bad";
+  if (["BLOCKED", "BLOCKED_BEFORE_SUBMIT", "UNKNOWN"].includes(status)) return "warn";
+  if (["SCHEDULED", "SUBMITTING", "ACCEPTED", "IN_REVIEW"].includes(status)) return "blue";
+  return "neutral";
+}
+
+export function PublicationJobsTable({ jobs }) {
+  return <div className="ws-publication-table">
+    <table role="table" aria-label="小红书发布工单">
+      <thead role="rowgroup"><tr role="row">
+        {["发布工单", "状态", "排期窗口", "质检", "最近尝试", "进度与原因"].map(label =>
+          <th role="columnheader" scope="col" key={label}>{label}</th>
+        )}
+      </tr></thead>
+      <tbody role="rowgroup">{jobs.map(job => {
+        const phase = publicationPhase(job), reason = publicationReason(job);
+        return <tr role="row" key={job.job_id}>
+          <td role="cell" data-label="发布工单"><strong>{job.title || "#" + job.work}</strong>{job.title && <small>#{job.work}</small>}</td>
+          <td role="cell" data-label="状态"><Badge tone={publicationTone(job.status)}>{PUBLICATION_STATES[job.status] || job.status}</Badge>{(job.account || job.historical) && <small>{[job.account, job.historical && "历史工单"].filter(Boolean).join(" · ")}</small>}</td>
+          <td role="cell" data-label="排期窗口">{job.starts_at ? <><time dateTime={job.starts_at}>{stamp(job.starts_at, day)}</time><small>至 {stamp(job.expires_at, shortTime)}</small></> : "—"}</td>
+          <td role="cell" data-label="质检">{job.quality_ref ? <>#{job.quality_ref}{job.archived && <small>已归档</small>}</> : "—"}</td>
+          <td role="cell" data-label="最近尝试"><time dateTime={job.attempted_at}>{stamp(job.attempted_at, day)}</time></td>
+          <td role="cell" data-label="进度与原因" className={phase || reason ? undefined : "ws-empty-publication-detail"}>{phase || reason ? <>{phase && <span>{phase}</span>}{reason && <small className="ws-publication-reason" title={job.reason}>{reason}</small>}</> : "—"}</td>
+        </tr>;
+      })}</tbody>
+    </table>
+  </div>;
 }
 
 export function PublicationJobs({ jobs }) {
@@ -177,12 +232,8 @@ export function PublicationJobs({ jobs }) {
       {job.starts_at && <span>排期 {stamp(job.starts_at, day)} 至 {stamp(job.expires_at, shortTime)} 北京时间</span>}
       {job.quality_ref && <span>质检 #{job.quality_ref}{job.archived && " · 已归档"}</span>}
       {job.attempted_at && <span>尝试 {stamp(job.attempted_at, day)} 北京时间</span>}
-      {PUBLICATION_PHASES[job.phase] && job.status !== "VERIFIED_PUBLIC" && <span>
-        {PUBLICATION_PHASES[job.phase]}{job.phase_at && ` · ${stamp(job.phase_at, shortTime)}`}
-      </span>}
-      {job.reason && job.reason !== "CREATOR_CONFIRMED_RECORD" &&
-        job.reason !== "PLATFORM_CONFIRMED_SUBMIT" && job.status !== "VERIFIED_PUBLIC" &&
-        <p>{PUBLICATION_REASONS[job.reason] || job.reason}</p>}
+      {publicationPhase(job) && <span>{publicationPhase(job)}</span>}
+      {publicationReason(job) && <p>{publicationReason(job)}</p>}
     </li>)}</ol>
   </section>;
 }

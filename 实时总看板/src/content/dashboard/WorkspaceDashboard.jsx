@@ -5,7 +5,7 @@ import {
   elapsedInfo, covered, terminalRate, rangeLabel, after, getRange, useRemote,
   Badge, Panel, Kpi, change, Trend, BotBars, HistoryTable, LiveAlerts, RecentEvents,
 } from "./AnalyticsDashboard.jsx";
-import { StageTable, CollectorTrend, MonitorReceipts, DailySelection, PublicationJobs, QualityReceipts } from "./OperationsDetails.jsx";
+import { StageTable, CollectorTrend, MonitorReceipts, DailySelection, PublicationJobsTable, QualityReceipts } from "./OperationsDetails.jsx";
 import { ContentPreviews } from "./ContentPreviews.jsx";
 import { TopicPool } from "./TopicPool.jsx";
 import { WeeklyIssuePanel } from "./WeeklyIssuePanel.jsx";
@@ -265,11 +265,21 @@ function AccountsWorkspace({value,error,model,sub,go}){
       <div className="ws-account-card"><img className="ws-platform-icon wx" src={wechatOfficialAccountsLogo} alt=""/><div><h3>微信公众号</h3><p>{value?.wechatWeekly?.account_status||"刊期账本待接入"}</p></div><Badge tone={value?.wechatWeekly?"good":"neutral"}>{value?.wechatWeekly?"刊期已接入":"待接入"}</Badge></div>
     </div></Panel>
     <PageTabs label="账号与发布分类" tabs={[{id:"release",label:"发布排期",count:jobs?.length},{id:"archive",label:"已发布归档",count:archives?.length},{id:"observations",label:"平台受限观察"},{id:"conversion",label:"转化与授权"}]} active={active} onChange={id=>go("accounts",id)}/>
-    {active==="release"&&<div className="ws-two-col ws-align-start">
-      <Panel title="今日自动精选" sub="小红书 · 按现行授权与发布窗口" className="ws-receipt-panel"><div className="ops-dashboard ws-legacy">{publish?.dailySelection?<DailySelection selection={publish.dailySelection}/>:<p className="ad-empty">暂无今日精选账本</p>}</div></Panel>
-      <Panel title="小红书发布工单" sub="排期、提交、平台回执及原因" className="ws-receipt-panel"><div className="ops-dashboard ws-legacy">{jobs?.length?<PublicationJobs jobs={jobs}/>:<p className="ad-empty">暂无可见发布工单</p>}</div></Panel>
-      <Panel title="公众号周刊" sub="刊期和人工交接由周刊页面统一呈现"><MetricLine label="刊期窗口" value={value?.wechatWeekly?.week_start||"—"}/><ViewLink onClick={()=>go("content-production","weekly")}>查看周刊及人工交接</ViewLink></Panel>
-    </div>}
+    {active==="release"&&<>
+      <div className="ws-two-col ws-release-summary">
+        <Panel title="今日自动精选" sub="小红书 · 按现行授权与发布窗口" className="ws-receipt-panel"><div className="ops-dashboard ws-legacy">{publish?.dailySelection?<DailySelection selection={publish.dailySelection} compact/>:<p className="ad-empty">暂无今日精选账本</p>}</div></Panel>
+        <Panel title="公众号周刊" sub="刊期与人工交接" action={<Badge tone={value?.wechatWeekly?"good":"neutral"}>{value?.wechatWeekly?"刊期已接入":"待接入"}</Badge>}>
+          <div className="ws-weekly-summary">
+            <div><span>本周素材窗口</span><strong>{value?.wechatWeekly?.week_start?.slice(0,10)||"—"}{value?.wechatWeekly?.week_end&&" 至 "+value.wechatWeekly.week_end.slice(0,10)}</strong></div>
+            <div><span>下期交付目标（北京时间）</span><strong>{value?.wechatWeekly?.next_handoff?stamp(value.wechatWeekly.next_handoff):"—"}</strong></div>
+          </div>
+          <ViewLink onClick={()=>go("content-production","weekly")}>查看周刊及人工交接</ViewLink>
+        </Panel>
+      </div>
+      <Panel title="小红书发布工单" sub="排期、提交、平台回执及原因 · 北京时间" action={<span className="ws-note">{jobs?num(jobs.length)+" 单":""}</span>}>
+        {jobs?.length?<PublicationJobsTable jobs={jobs}/>:<p className="ad-empty">暂无可见发布工单</p>}
+      </Panel>
+    </>}
     {active==="archive"&&<div className="ws-stack"><div className="ws-list-toolbar"><label>归档范围 <select aria-label="归档范围" value={archiveScope} onChange={e=>setArchiveScope(e.target.value)}><option value="all">累计全部</option><option value="period">所选统计周期</option></select></label><span className="ws-note">按验证公开时间筛选 · 公开时间未获知时保留原始状态</span></div><div className="ops-dashboard ws-legacy"><ContentPreviews archive={archiveScope==="period"?verified:archives} unavailable={error||!value} format={stamp} only="ops-published-archive"/></div></div>}
     {active==="observations"&&<div className="ops-dashboard ws-legacy"><PlatformObservations/></div>}
     {active==="conversion"&&<Panel title="业务转化与数据授权" sub="当前官方授权及业务事件接入情况"><div className="ws-conversion-grid">{[["曝光量","平台授权指标待接入"],["互动量","平台授权指标待接入"],["获客线索","转化事件待接入"],["转化率","转化事件及可比口径待接入"],["自动化完成率","人工介入标记待接入"]].map(([name,reason])=><div key={name}><span>{name}</span><strong>—</strong><small>{reason}</small></div>)}</div><ViewLink onClick={()=>go("accounts","observations")}>查看受限观察的原始窗口</ViewLink></Panel>}
