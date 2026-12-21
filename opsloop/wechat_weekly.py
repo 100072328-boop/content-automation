@@ -2185,13 +2185,34 @@ def dashboard(root, config=None):
                             display_reason = "版本索引存在但没有校验通过的候选交接包，旧 C01 交接包不得用于发布。"
                 else:
                     folder = base / "handoffs" / path.parent.name
+                    legacy_manifest = None
                     try:
-                        validate_handoff(folder, expected_issue_hash=state.get("package_hash"),
-                                         expected_hash=state.get("handoff_hash"), issue_id=path.parent.name)
+                        legacy_manifest = validate_handoff(
+                            folder, expected_issue_hash=state.get("package_hash"),
+                            expected_hash=state.get("handoff_hash"), issue_id=path.parent.name)
+                    except (OSError, ValueError, KeyError, TypeError):
+                        legacy_manifest = None
+                    legacy_policy = None
+                    if legacy_manifest is not None:
+                        try:
+                            legacy_policy = _manifest_policy(legacy_manifest)[0]
+                        except ValueError:
+                            legacy_policy = None
+                    if legacy_manifest is not None and legacy_policy == "current":
                         handoff_href = "/wechat-weekly/handoff/" + quote(path.parent.name) + "/" + quote("发布交接单.html")
                         handoff_ready = True
-                    except (OSError, ValueError, KeyError, TypeError):
-                        pass
+                    elif state.get("status") == "MANUAL_HANDOFF_READY":
+                        handoff_legacy = {
+                            "version_id": "旧 C01 自动封面交接包",
+                            "status": "frozen_legacy",
+                            "label": "旧 C01 自动抽象封面交接包（已冻结为只读历史，不再用于发布）",
+                            "handoff_hash": state.get("handoff_hash"),
+                            "valid": legacy_manifest is not None and legacy_policy == "current",
+                        }
+                        display_status = "LEGACY_HANDOFF_FROZEN"
+                        display_reason = (
+                            "旧 C01 自动抽象封面交接包已冻结为只读历史；等待 C03 实际交付本版与 C05 独立复核后"
+                            "再按版本登记，当前不可供人工发布。")
             candidate_path = path.parent / "候选文章.json"
             candidates = read(candidate_path).get("candidates", []) if candidate_path.exists() else []
             insight_path = path.parent / "洞察报告.json"

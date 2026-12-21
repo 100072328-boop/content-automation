@@ -1394,6 +1394,12 @@ class HandoffPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             fx = self.version_fixture(root)
+            frozen = weekly.dashboard(root, self.config)["issues"][0]
+            self.assertEqual(frozen["status"], "LEGACY_HANDOFF_FROZEN")
+            self.assertEqual(frozen["handoff_ready"], False)
+            self.assertIsNone(frozen["handoff_href"])
+            self.assertEqual(frozen["handoff_legacy"]["status"], "frozen_legacy")
+            self.assertEqual(frozen["handoff_legacy"]["handoff_hash"], fx["state"]["handoff_hash"])
             registered = weekly_versions.register_handoff_version(
                 root, ISSUE_ID, "v9", fx["source"], fx["spec"], fx["review_path"],
                 work_ref="W999999", now=datetime(2026, 12, 21, 18, 0, tzinfo=timezone.utc))
