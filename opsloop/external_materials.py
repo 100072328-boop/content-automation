@@ -20,7 +20,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 MAX_MATERIALS = 12
 MAX_BYTES = 10 * 1024 * 1024
-MAX_PAGES = 18
+MAX_PAGES = 6
 MAX_IMAGE_PIXELS = 40_000_000
 WIDTH, HEIGHT = 1080, 1440
 EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}

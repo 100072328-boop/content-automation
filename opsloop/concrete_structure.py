@@ -34,7 +34,7 @@ def validate_structure_review(entries, image_hashes, *, label="具象主体结�
     complete review may still contain ``fail`` or ``unknown`` states; those are
     returned as blocking findings so callers cannot average them into a pass.
     """
-    if (not isinstance(image_hashes, list) or not 1 <= len(image_hashes) <= 18
+    if (not isinstance(image_hashes, list) or not 1 <= len(image_hashes) <= 6
             or any(not isinstance(value, str) or len(value) != 64
                    or any(ch not in "0123456789abcdef" for ch in value) for value in image_hashes)
             or len(set(image_hashes)) != len(image_hashes)):

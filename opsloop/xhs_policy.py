@@ -142,7 +142,7 @@ def content(evidence, current):
     cards = variant["card_order"]
     if problem := xhs_payload.text_problem(evidence["title"], body):
         raise Block(problem)
-    if (not 1 <= len(cards) <= 18
+    if (not 1 <= len(cards) <= 6
             or any(Path(card).suffix.lower() not in {".png", ".jpg", ".jpeg"} for card in cards)):
         raise Block("PAYLOAD_INVALID")
     try:

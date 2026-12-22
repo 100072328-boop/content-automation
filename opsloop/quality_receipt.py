@@ -96,7 +96,7 @@ def review_source(root, work, package):
         result["material_sources"] = materials
     if variant["format"] == "image_note":
         cards = variant.get("card_order")
-        if (not isinstance(cards, list) or not 1 <= len(cards) <= 18
+        if (not isinstance(cards, list) or not 1 <= len(cards) <= 6
                 or len(set(cards)) != len(cards) or any(name not in entries for name in cards)):
             raise ValueError("送检图卡页序无效")
         result["card_order"] = list(cards)

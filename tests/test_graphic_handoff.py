@@ -215,7 +215,7 @@ class GraphicHandoffTest(unittest.TestCase):
                  "note": "明确核对工作流程和复核责任的具体方法。" * 12}
         for format_name in ("article", "image_note"):
             item = dict(self.card, format=format_name)
-            for count in (1, 3, 5, 7, 8, 18, 0, 19):
+            for count in (1, 3, 5, 6, 0, 7):
                 with self.subTest(format=format_name, count=count):
                     draft["cards"] = [
                         {"title": f"核对工作流程第{index + 1}步",
@@ -223,10 +223,10 @@ class GraphicHandoffTest(unittest.TestCase):
                          "claim_refs": ["fact@1"]}
                         for index in range(count)
                     ]
-                    if 1 <= count <= 18:
+                    if 1 <= count <= 6:
                         self.assertEqual(len(graphic_delivery.content(draft, item)[2]), count)
                     else:
-                        with self.assertRaisesRegex(ValueError, "1–18"):
+                        with self.assertRaisesRegex(ValueError, "1–6"):
                             graphic_delivery.content(draft, item)
 
     def test_review_package_contains_decodable_cards(self):

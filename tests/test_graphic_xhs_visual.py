@@ -181,7 +181,8 @@ class TestXhsVisual(unittest.TestCase):
         base.mkdir()
         for work, flow, mtime, count in (("W1", ids[0], 100, 5),
                                          ("W2", ids[0], 200, 5),
-                                         ("W3", ids[1], 300, 6)):
+                                         ("W3", ids[1], 300, 6),
+                                         ("W4", ids[0], 400, 7)):
             folder = base / f"{work}-{flow}"
             folder.mkdir()
             names, files = [], []

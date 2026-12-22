@@ -8,6 +8,8 @@ import re
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
+from .external_materials import MAX_PAGES
+
 LIMIT = 6
 METHOD = "layout-grid-v1"
 
@@ -30,7 +32,7 @@ def recent(root, project, flow, limit=LIMIT):
                     or path.parent.name != f"{work}-{other}"):
                 continue
             names = variant["card_order"]
-            if (not isinstance(names, list) or not 1 <= len(names) <= 18
+            if (not isinstance(names, list) or not 1 <= len(names) <= MAX_PAGES
                     or any(not isinstance(name, str) for name in names)
                     or len(set(names)) != len(names)):
                 continue
