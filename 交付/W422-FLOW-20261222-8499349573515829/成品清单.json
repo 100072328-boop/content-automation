@@ -1,0 +1,171 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261222-8499349573515829",
+      "work_ref": "#W422",
+      "planning_work": "#W414",
+      "angle_ref": "rss-angle-auto-355a36e8ec0dafe771b0cf94@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2443,
+        "sha256": "c600818b2d2578b9805b126b624bff8506d3a3446650f2a5b6baf00b069efda6"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3322,
+        "sha256": "bf5132beeed4dc03fb4cf16e7bc63d5cf2ac93aa7fef22eb7076078989e08f70"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 175506,
+        "sha256": "0036e422b9be0a2c2612a2f29613c85805cf9ab5c5796b2a07774167864f9a61",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 181037,
+        "sha256": "b50ac27c788b90d7af264b911ffa8125e9a200f8f95d750d36c3f1c6ad764f00",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 229507,
+        "sha256": "7e84f011999f3134fd24e9caa7608b0442fcb6ac8bcd6024db04903bef20aa29",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 272573,
+        "sha256": "6275d1c1e33d4f56c1b341b66ebd6d2207000f8eda7e156723f1bd75d1b31901",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 245301,
+        "sha256": "ab7ba5bace2ba790fd69aee7930c138244da71ce2192fd5e59056ed8e08d762e",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-06.png",
+        "bytes": 231369,
+        "sha256": "43fccb69a19342c55d4ba75c329deefd80d358143ff4700c93036619c14fe302",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 98003,
+        "sha256": "2a9e492ab8695246b54c3e74c6367048914512893b728f62d04034a837f33067"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AWS EFAv5：AI互连不只看带宽",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png",
+      "card-06.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/02",
+    "card_titles": [
+      "互连，不只看带宽",
+      "先看公告确认了什么",
+      "五个维度看互连",
+      "训练、推理、存储，压力不同",
+      "第五代，新在哪里？",
+      "厂商主张，不是独立验证"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "02",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-355a36e8ec0dafe771b0cf94:announcement@1",
+        "claim": "据 AWS 于2026年12月21日发布的官方公告，第五代弹性网络适配器 EFAv5 基于 AWS Nitro System 构建，已在搭载 NVIDIA Vera Rubin NVL72 的 EC2 P7n UltraServers 以及 Trn3SR、Trn4 和 C9gn 实例中提供。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "Introducing EFAv5: Nearly a decade of engineering on AWS Nitro | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/",
+        "source_locator": "We are pleased to introduce the fifth generation of the AWS Elastic Fabric Adapter (EFA), built on the AWS Nitro System. EFAv5 is available on Amazon Elastic Compute Cloud (Amazon EC2) P7n UltraServers, accelerated by NVIDIA Vera Rubin NVL72, along with the Trn3SR, Trn4, and C9gn instances.",
+        "source_sha256": "319b3d48be989f3b6300288110816da9c18e2713c1b221b4771aa62925da4a49",
+        "source_published_at": "2026-12-21T19:01:49+00:00",
+        "source_ref": "source-rss-auto-355a36e8ec0dafe771b0cf94:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-355a36e8ec0dafe771b0cf94:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T19:01:49+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-355a36e8ec0dafe771b0cf94:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-355a36e8ec0dafe771b0cf94:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-355a36e8ec0dafe771b0cf94:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-355a36e8ec0dafe771b0cf94:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-355a36e8ec0dafe771b0cf94:announcement@1"
+      ],
+      "card-06.png": [
+        "claim-rss-auto-355a36e8ec0dafe771b0cf94:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

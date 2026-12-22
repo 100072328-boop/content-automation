@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261221-0207085192396623",
+      "work_ref": "#W425",
+      "planning_work": "#W404",
+      "angle_ref": "rss-angle-auto-da5172dc76d08a5bc5fbb83e@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1411,
+        "sha256": "00937ea13063b7c1f7ce5bfbdaf448a1df513bf56d74f6326bc13e3a3d03df05"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2233,
+        "sha256": "51fbe50985cb4f5af5eee664eab10a541cb0fe3cc5ab98d155094efa55d3dd4d"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 165861,
+        "sha256": "cf2ffd629d646212853880470a373d158302ca7cfb2a913d58d464e6319516c1",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 163269,
+        "sha256": "ec8381b3d704f31d2373ffa1dcc96a50cbbd9884ed33a45853b84a2f43691fe4",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 159003,
+        "sha256": "48eff9f9f3683faa8696c0b6bf8c1947efa4d09ce46ca5576be1b83322c2ce55",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 159605,
+        "sha256": "44287bad9248f8c4ac2ec0ab44a9783b7d9e83ea567d3eef6a5baed4d549c777",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 164571,
+        "sha256": "4a099c9d652770070a9fb90db94bf2bed20e29db6d675e5ceacd469151926c10",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 75605,
+        "sha256": "a147cbbd07f29c23e0a78e11b6fe312ed3bde248fbe0cae01ebda88c69f332fb"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Claude的3D模型，离打印还差几步？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/05",
+    "card_titles": [
+      "会生成3D模型，就能打印？",
+      "3D Builds是什么？",
+      "从一句话到CAD，有哪几步？",
+      "能导出CAD，就能直接打印？",
+      "打印前，还有哪5个问号？"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "05",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-da5172dc76d08a5bc5fbb83e:announcement@1",
+        "claim": "据 IT之家对 Anthropic 新模型发布的报道，Claude Sonnet 5.6 和 Opus 5.6 此次更新引入了名为 3D Builds 的交互式内容类型，支持通过自然语言描述生成 3D 模型，并进行编辑、分享或导出至独立的 CAD 软件继续处理。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。原始事件时间 2026-12-21T08:00:00+00:00，定位：IT之家 12 月 22 日消息，Anthropic 当地时间周一正式发布了 Claude Sonnet 5.6 和 Opus 5.6 两款新模型，距离今年 9 月推出上一代 5.5 版本仅过去约三个月。",
+        "publisher": "IT之家",
+        "source_title": "Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6：一段话就能生成可供 3D 打印的模型 - IT之家",
+        "source_url": "https://www.ithome.com/1/045/428.htm",
+        "source_locator": "此次更新的一大亮点是两款模型均增强了 3D 建模能力。Anthropic 为此推出了一种名为“3D Builds”的全新交互式内容类型（Artifact）。\n与 Claude 此前支持创建电子表格、演示文稿等内容的功能类似，用户只需描述想要制作的物品，Claude 就能生成相应的 3D 模型。用户还可以对模型进行编辑、分享，或将其导出至独立的计算机辅助设计（CAD）软件中继续处理。",
+        "source_sha256": "879ca4b803778910388887da2d186a356cc79c787aecda6e0998df095fc047ef",
+        "source_published_at": "2026-12-21T23:06:08+00:00",
+        "source_ref": "source-rss-auto-da5172dc76d08a5bc5fbb83e:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-da5172dc76d08a5bc5fbb83e:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T08:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-da5172dc76d08a5bc5fbb83e:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-da5172dc76d08a5bc5fbb83e:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-da5172dc76d08a5bc5fbb83e:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-da5172dc76d08a5bc5fbb83e:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-da5172dc76d08a5bc5fbb83e:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}
