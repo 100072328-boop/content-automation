@@ -13,7 +13,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
-from . import graphic_handoff, xhs_mcp as mcp, xhs_policy as policy, xhs_schedule as schedule
+from . import graphic_handoff, planning_handoff, xhs_mcp as mcp, xhs_policy as policy, xhs_schedule as schedule
 from .xhs_policy import Block, RUNTIME
 from .project_control import LIVE_ROOT, PROJECT, PUBLISH_RUNTIME, ROOT, ProjectGate, file_lock, write_json
 from .publish_archive import (
@@ -225,6 +225,11 @@ def evidence_for(root, intent):
     evidence = policy.source_evidence(root, intent["work"], intent["reset"])
     if any(evidence[key] != value for key, value in intent["delivery"].items()):
         raise Block("PACKAGE_CHANGED")
+    angle_ref = evidence.get("manifest_data", {}).get("package_manifest", {}).get("inputs", {}).get("angle_ref")
+    if angle_ref:
+        reason = planning_handoff.publication_event_status(root, angle_ref, now(), intent["job_id"])
+        if reason:
+            raise Block(reason)
     return evidence
 
 
@@ -261,6 +266,9 @@ def prepare(root, intent, current):
         return grant, payload
     except Block as error:
         intent.update(status="BLOCKED", reason=str(error))
+        if str(error) in ("EVENT_SUPERSEDED", "EVENT_ALREADY_SUBMITTED") and intent["plan"]:
+            intent["plan_history"] = [*intent.get("plan_history", []), intent["plan"]]
+            intent["plan"] = None
         if intent != previous:
             schedule.save_intent(root, intent)
         return None

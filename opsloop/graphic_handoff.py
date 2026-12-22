@@ -84,6 +84,8 @@ def task_payload(card, brief, plan_ref, attempt):
         "format": "image_note" if "image_note" in card["formats"] else "article",
         "request_id": f"{flow}-C03-{attempt}" if attempt else None,
         "score": card["score"], "score_detail": card.get("score_detail", {}),
+        "priority_score": card.get("priority_score"), "event_context": card.get("event_context"),
+        "member_titles": card.get("member_titles", []),
         "news_value": card.get("news_value"),
         "handoff_until": card["handoff_until"], "brief": brief, "audience_scope": card["audience_scope"],
         "audience": card["audience"], "angle": card["angle"], "evidence": card["evidence"],

@@ -11,7 +11,7 @@ import sqlite3
 import stat
 from urllib.parse import urlsplit, urlunsplit
 
-from . import analyzer, publication, selection
+from . import analyzer, hot_topics, publication, selection
 from .intelligence import clean_link
 
 
@@ -59,7 +59,8 @@ def lookup(state_dir, config, batch_id, signal_id, now, reset=None):
     report = json.loads(row[1])
     if report["project_id"] != selection.PROJECT:
         raise ValueError("分析批次与试运行项目不符")
-    cluster = next((item for item in report["topic_clusters"] if signal_id in item["members"]), None)
+    cluster = next((item for item in analyzer.review_clusters(report["topic_clusters"])
+                    if signal_id in item["members"]), None)
     if cluster is None:
         raise ValueError("线索未出现在指定分析批次")
     saved = [signal_ref(item) for item in report["input_refs"] if item["id"] in cluster["members"]]
@@ -246,6 +247,11 @@ def compile_record(review, root, inputs, now):
             "analysis_batch_id": review["batch_id"], "lead_refs": inputs,
             "checks": checks, "final_release_review_required": True,
         })
+    context = review.get("event_context")
+    if context is not None:
+        if not hot_topics.valid_context(context) or selection.timestamp(context["anchor_at"]) > event_at:
+            raise ValueError("聚合事件缺少有效原发锚点或主体")
+        angle["event_context"] = context
     news_value = review.get("news_value")
     if news_value is not None:
         if not selection.launch_priority.valid_news_value(news_value):
@@ -322,13 +328,35 @@ def add_existing_news_values(records, path):
     return result
 
 
+def add_existing_event_groups(records, path):
+    """Apply documented migration of individually reviewed, pre-upgrade event members."""
+    try:
+        values = protected_json(path)
+    except FileNotFoundError:
+        return records
+    result = []
+    for record in records:
+        angle = record["angle"]
+        item = values.get(angle["angle_ref"])
+        if ("event_context" not in angle and item
+                and item["record_digest"] == digest({"angle": angle, "evidence": record["evidence"]})
+                and hot_topics.valid_context(item["event_context"])):
+            record = dict(record, angle=dict(angle, event_context=item["event_context"]))
+        result.append(record)
+    return result
+
+
 def stale_approvals(angles, ledger_path, now, reset):
-    refs = {angle["angle_ref"] for angle in angles
-            if angle["angle_ref"].startswith("rss-angle-")
-            and selection.timestamp(angle["publication_precheck"]["valid_until"]) > now}
-    if not refs:
+    required = {}
+    for angle in angles:
+        if selection.timestamp(angle["publication_precheck"]["valid_until"]) <= now:
+            continue
+        refs = angle.get("member_angle_refs") or ([angle["angle_ref"]] if angle["angle_ref"].startswith("rss-angle-") else [])
+        if refs:
+            required[angle["angle_ref"]] = set(refs)
+    if not required:
         return set()
     ledger = load_ledger(ledger_path)
     config = json.loads((analyzer.BASE / "config.json").read_text())
-    active = current_records(ledger, config, now, reset)
-    return refs - {item["angle"]["angle_ref"] for item in active}
+    active = {item["angle"]["angle_ref"] for item in current_records(ledger, config, now, reset)}
+    return {ref for ref, components in required.items() if not components <= active}

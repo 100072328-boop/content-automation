@@ -12,7 +12,7 @@ import sqlite3
 import sys
 
 
-from . import launch_priority
+from . import hot_topics, launch_priority
 from .project_control import LIVE_ROOT, TOPIC_RUNTIME, ProjectGate, managed_work
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,8 +86,11 @@ def read_snapshot(path, project, mode, now, *, omit_stale_approvals=False):
     if not isinstance(data["angles"], list) or not isinstance(data["evidence"], list):
         raise ValueError("角度和证据必须是列表")
     storage = store_root(ROOT)
+    live_storage = store_root(LIVE_ROOT)
+    if path == live_storage / "data" / "b03-handoff" / f"{PROJECT}.json":
+        storage = live_storage
     if project == PROJECT and path == storage / "data" / "b03-handoff" / f"{PROJECT}.json":
-        reset_at = ProjectGate(ROOT).state()["lastResetAt"]
+        reset_at = ProjectGate(LIVE_ROOT if storage == live_storage else ROOT).state()["lastResetAt"]
         if reset_at and (timestamp(data["issued_at"]) <= timestamp(reset_at)
                          or any(timestamp(angle["publication_precheck"]["reviewed_at"]) <= timestamp(reset_at)
                                 for angle in data["angles"])):
@@ -100,6 +103,7 @@ def read_snapshot(path, project, mode, now, *, omit_stale_approvals=False):
                 raise ValueError("RSS 复核记录或采集版本已变化，请同步正式交接")
             data["angles"] = [angle for angle in data["angles"] if angle["angle_ref"] not in stale]
             data["stale_approval_count"] = len(stale)
+        data["attention"] = hot_topics.attention_data(storage, project, data["angles"], data["evidence"], now)
     return data, hashlib.sha256(raw).hexdigest()
 
 
@@ -124,7 +128,7 @@ def hot_event_age(angle, facts, baseline, now):
     return now - min(baseline, *published) if published else None
 
 
-def evaluate_angle(angle, evidence, project, now):
+def evaluate_angle(angle, evidence, project, now, attention=None):
     if angle["project_id"] != project:
         return None, "PROJECT_FORBIDDEN"
     if angle["handoff_status"] != "eligible":
@@ -169,6 +173,9 @@ def evaluate_angle(angle, evidence, project, now):
         return None, scope_reason
 
     baseline = timestamp(angle["time_basis"])
+    context = angle.get("event_context")
+    if hot_topics.valid_context(context):
+        baseline = min(baseline, timestamp(context["anchor_at"]))
     if baseline > now:
         return None, "TIME_BASIS_UNVERIFIED"
     age = hot_event_age(angle, facts, baseline, now)
@@ -206,7 +213,7 @@ def evaluate_angle(angle, evidence, project, now):
         checked.append(grade)
     value, quality, difference, feasibility = checked
     grades = (freshness, value, DOMESTIC[domestic_state], quality, difference, feasibility, 3)
-    basis = (angle["time_basis"], ratings["business_value"]["basis"], domestic if domestic_state else "UNKNOWN",
+    basis = (baseline.isoformat(), ratings["business_value"]["basis"], domestic if domestic_state else "UNKNOWN",
              ratings["evidence_quality"]["basis"], ratings["differentiation"]["basis"],
              ratings["production_feasibility"]["basis"], "NO_COMPARABLE_FEEDBACK")
     score_detail = {name: {"grade": grade, "points": grade * weight // 5, "basis": reason}
@@ -221,6 +228,11 @@ def evaluate_angle(angle, evidence, project, now):
                 deadline_basis={key: time.isoformat() for key, time in deadlines.items()})
     if news_value is not None:
         card["news_value"] = news_value
+    for field in ("event_context", "member_angle_refs", "member_titles"):
+        if field in angle:
+            card[field] = angle[field]
+    if attention is not None:
+        card["priority_score"], card["priority_detail"] = hot_topics.priority(card, attention, now)
     if age is not None and age > HOT_WINDOW:
         card["freshness"] = "backup"
         return card, HOT_EVENT_BACKUP
@@ -237,8 +249,11 @@ def evaluate_angle(angle, evidence, project, now):
 
 
 def angle_rank(card):
-    return (launch_priority.rank(card), launch_priority.news_rank(card), -card["score"], -card["score_detail"]["business_value"]["grade"],
-            card["angle_ref"])
+    if "priority_score" in card:
+        return (launch_priority.rank(card), -card["priority_score"], launch_priority.news_rank(card),
+                -card["score_detail"]["business_value"]["grade"], card["angle_ref"])
+    return (launch_priority.rank(card), launch_priority.news_rank(card), -card["score"],
+            -card["score_detail"]["business_value"]["grade"], card["angle_ref"])
 
 
 def topic_rank(item):
@@ -268,7 +283,8 @@ def reconcile_state(data, previous, now):
         if angle_ref in seen_angles:
             raise ValueError("B03 快照重复提供相同角度版本")
         seen_angles.add(angle_ref)
-        card, reason = evaluate_angle(angle, evidence, project, now)
+        card, reason = evaluate_angle(angle, evidence, project, now,
+                                      data.get("attention", {}).get(angle_ref))
         diagnostics[reason] += 1
         if reason == HOT_EVENT_BACKUP:
             key = card["cluster_ref"].rsplit("@", 1)[0]
@@ -330,10 +346,14 @@ def reconcile_state(data, previous, now):
             incoming_card, existing_card = item["angles"][0], weakest["angles"][0]
             incoming_rank = launch_priority.news_rank(incoming_card)
             existing_rank = launch_priority.news_rank(existing_card)
-            if incoming_rank > existing_rank:
-                continue
-            if incoming_rank == existing_rank and incoming_card["score"] - existing_card["score"] < 8:
-                continue
+            if "priority_score" in incoming_card and "priority_score" in existing_card:
+                if hot_topics.rank_score(incoming_card) - hot_topics.rank_score(existing_card) < 8:
+                    continue
+            else:
+                if incoming_rank > existing_rank:
+                    continue
+                if incoming_rank == existing_rank and incoming_card["score"] - existing_card["score"] < 8:
+                    continue
             removed = weakest["cluster_id"]
             evergreen_count -= is_evergreen(weakest)
             del current[removed]
@@ -394,7 +414,8 @@ def current_slots(state, data, now):
     for angle in data["angles"]:
         cluster = angle["cluster_ref"].rsplit("@", 1)[0]
         if cluster in occupied or cluster in backed:
-            card, reason = evaluate_angle(angle, evidence, data["project_id"], now)
+            card, reason = evaluate_angle(angle, evidence, data["project_id"], now,
+                                          data.get("attention", {}).get(angle["angle_ref"]))
             if reason == HOT_EVENT_BACKUP:
                 backups[cluster].append(card)
             elif card and cluster in occupied:

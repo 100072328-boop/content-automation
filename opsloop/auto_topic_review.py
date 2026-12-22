@@ -18,7 +18,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, HTTPSHandler, Request
 from urllib.robotparser import RobotFileParser
 
-from . import analyzer, candidate_review, editorial_handoff, publication, selection, trusted_topics
+from . import analyzer, candidate_review, editorial_handoff, hot_topics, publication, selection, trusted_topics
 from .collector import AllowedHostRedirect, CollectionError, trusted_ssl_context
 from .rsshub_source import is_local_rsshub_x
 from .project_control import ProjectGate, file_lock, read_json, write_json
@@ -33,7 +33,7 @@ MODEL_LIMIT = 2
 RETRY = timedelta(minutes=12)
 SOURCE_RETRY = timedelta(hours=2)
 EVIDENCE_VERSION = 3
-REVIEW_POLICY_VERSION = 5
+REVIEW_POLICY_VERSION = 6
 TITLE_WORDS = re.compile(r"[a-z]+[0-9]*|[0-9]+[a-z]*|[\u3400-\u9fff]+")
 COMMON_TITLE_WORDS = set(
     "about across after agent agents announces artificial available based build building chat cloud "
@@ -403,6 +403,7 @@ def assess(config, candidate, evidence, related, previous_hold=None):
 判重以具体事件身份为准：核对事件主体、实际发生事项、产品版本或论文/公告等可定位材料及时间。已有记录的相同领域、主题、观点、方法或标题句式相似并不足以判定同一事件。跨机构的独立发布、同机构的不同版本或实质性新事件可分别成题，仍须有具体读者价值。若判重，说明对应的已有原文地址与同一事件依据。
 只有在尝试上述重构后，仍无法从一致、时效合格的原文建立有价值且适合公开的角度，或最终角度实际触发未消除的合规、高风险、地方专属或同事件重复等拦截条件时返回 hold。具体说明无法消除的事实缺口、风险、适用范围或重复依据及无法重构的原因。不得为通过而编造事实、放宽评分或变更事件时间。若提供 previous_hold，独立复核本次证据与最终角度，核查上轮理由是否将条件性风险、未经证实的主张或相似主题误当作事件不能成题的依据；对确实存在的阻断仍返回 hold。
 在判断新闻价值时，按事件是否推进全球 AI 技术、研究或实际能力边界排序，不按报道媒体所在国家判断。news_value.tier 填 frontier（全球前沿的模型、科研、AI 基础设施或有实质能力增量的原创技术，包括具有全球领先价值的国内进展）、industry（有明确跨产品、跨行业应用价值或产业影响的重要进展）、routine（有实际 AI 信息价值但非前沿的日常更新、一般应用案例）、brand_only（商品发布、预售、预约、配置参数、品牌公关等为主要信息，无法用证据说明独立的 AI 技术或应用增量）。对于全球前沿科学问题或 AI 能力边界的新研究、预印本和明确的技术主张，只要公开披露及主张的范围有证据可核，即可按 frontier 排序，即使成果尚未经过独立验证。frontier 衡量报道事件的全球前沿意义，证据核验只允许准确归因、明确状态及限制，不能由于研究主张尚待验证就自动降为 industry，也不能把前沿优先写成成果获证实。国外普通产品更新也只能按实际价值分级。品牌名称或 AI 标签不产生新闻价值；检验去掉品牌或产品名后是否仍有具体、由本次事件支撑的事实增量，禁止从普通产品配置和厂商卖点硬凑泛化科普。对品牌主导的线索，如存在可核实的实质技术创新或跨产品应用发现，重构为以该发现为核心的原创解读，并写清依据、适用条件与限制；避免品牌代言式语气、营销词、促销价格、预约购买引导、卖点清单和品牌海报式素材。仅有营销信息、功能宣称或泛化选型框架的 brand_only 不进入公开题池，返回具体 hold 原因。其他低优先级题仍须通过现有评分和预审。重要新品首发标签仅用于 frontier 或 industry 中有明确能力或行业意义的已开放发布。
+热点聚合：核对 same_event_check 已复核材料与本次公开原文，若同一具体模型、产品版本或核心公告在同一轮披露中有合作计划、研发案例、实测或应用材料，应关联同一事件锚点。不同品牌、版本、日期或实质新事件分别立题。独立原文的可核实新增案例仍通过本次复核，进入综合题的证据，不把它当同一原文重复拒绝。通过时填写 event_context，含 entity（原文可定位的具体型号或产品/事件名称）、entity_locator（包含该名称的连续原文，最多350字）、anchor_url（本次原文或 same_event_check 中已建立相同事件的锚点地址）、headline（以核心对象为主的综合传播题名）、basis（证明本次材料与核心事件关联的具体依据）。无法可靠识别主体就填 null。不要把同品牌、相似主题或独立的新发布强行合并。官方披露的重要研究模型、定向开放与研究预览可评为 frontier，并准确说明开放范围。
 工作题名应根据主题、目标受众、使用场景及信息类型选择自然的表达。产品发布可以直接陈述关键变化，研究或实测可概括发现及适用边界，工具教程可突出任务或具体操作，选型可呈现核心差异和取舍，观点类可保留归因与判断；这些是可选方式，不是固定模板。先确定题名要传递的核心信息，例如变化本身、具体发现、适用条件、操作任务或可证实的判断，直接写出有意义的事实动作、用途或限制。避免用“A的B与C”“主题与相关领域”等空泛并列结构兜底；如果关联、对比或取舍就是本题核心，才自然采用并列表达。题名不要默认使用疑问句、反问、连续设问，也不要反复套用“从……看……”“……有什么区别”“……为什么……”等结构。也不要把疑问句统一替换为“主体：说明”等冒号结构。能用自然的完整短句或名词短语说明主题时直接表达，主副标题之间确有层次时才使用冒号。只有确有读者需要回答的具体问题、证据能直接回答且问句确实更合适时才使用疑问句。business_question 独立表达读者问题，不能因为它是问题就把 title 写成问句。提交前对照same_event_check 中已有同项目题名，若出现连续问句或重复句式，根据本题内容重新组织表达，不设置机械的句式比例，也不为变换表达扩大事实或结论。
 输出一个 JSON 对象。待复核返回 {"decision":"hold","reason":"300 字以内的具体原因"}。
 通过返回 {"decision":"approve","title":"自然中文题目","audience":"具体读者",
@@ -448,7 +449,7 @@ business_value 衡量具体读者的实际信息价值，包含个人使用、�
     return response
 
 
-def build_review(draft, response, evidence, rights_text, directory, versions, now):
+def build_review(draft, response, evidence, rights_text, directory, versions, now, related=()):
     key = "auto-" + candidate_review.digest(candidate_review.source_identity(evidence.url))[:24]
     history = versions.get(key, [])
     if history and (history[-1]["status"] == "withdrawn"
@@ -495,6 +496,30 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
                  event_at=event_at.isoformat(), valid_until=deadline, reviewer=REVIEWER,
                  audience_scope=response["scope"], formats=["article", "image_note"],
                  checks={rule: dict(value, evidence_ref=["announcement"]) for rule, value in checks.items()})
+    context = response.get("event_context")
+    if context:
+        entity = candidate_review.required_text(context["entity"], "事件主体", 100)
+        locator = candidate_review.required_text(context["entity_locator"], "主体原文", 350)
+        if plain(locator) not in plain(evidence.material) or not hot_topics.contains(locator, entity):
+            raise ModelHold("聚合主体无法定位至原文")
+        requested_anchor = hot_topics.canonical(context["anchor_url"])
+        own_url = hot_topics.canonical(evidence.url)
+        anchor_at = event_at
+        if requested_anchor != own_url:
+            matching = next((item["event_context"] for item in related
+                             if hot_topics.valid_context(item.get("event_context"))
+                             and hot_topics.canonical(item["event_context"]["anchor_url"]) == requested_anchor
+                             and hot_topics.normalized(item["event_context"]["entity"]) == hot_topics.normalized(entity)), None)
+            if not matching:
+                raise ModelHold("聚合锚点不是已有同一主体的已复核事件")
+            anchor_at = min(event_at, selection.timestamp(matching["anchor_at"]))
+            context = dict(context, entity=matching["entity"], headline=matching["headline"])
+        draft["event_context"] = {"entity": context["entity"], "anchor_url": requested_anchor,
+                                  "anchor_at": anchor_at.isoformat(),
+                                  "headline": candidate_review.required_text(context["headline"], "综合题名", 180),
+                                  "basis": candidate_review.required_text(context["basis"], "事件关联依据")}
+        if not hot_topics.contains(draft["event_context"]["headline"], entity):
+            raise ModelHold("综合题名缺少热点主体")
     claim = response["claim"]
     basis = "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。"
     if evidence.category != "official":
@@ -559,7 +584,9 @@ def ledger_context(ledger, current, cutoff):
             fact = latest["evidence"][0]
             related.append({"title": latest["angle"]["title"], "url": fact["source_url"],
                             "publisher": fact["publisher"], "published_at": fact["source_published_at"],
-                            "claim": fact["claim"], "source_title": fact["source_title"]})
+                            "claim": fact["claim"], "source_title": fact["source_title"],
+                            "event_context": next((item["angle"].get("event_context") for item in current
+                                                   if item["angle_id"] == key), None)})
     return covered, related
 
 
@@ -599,7 +626,7 @@ def check_candidate(candidate, config, state_dir, cutoff, registry, policy, read
     _, rights_text = reader.download(RIGHTS_URL, [rights_host], 512 * 1024)
     with TemporaryDirectory(prefix="b04-review-") as temporary:
         draft = candidate_review.draft(candidate["batch_id"], signal["id"], cluster, inputs)
-        path = build_review(draft, response, evidence, rights_text, Path(temporary).resolve(), ledger, now_utc())
+        path = build_review(draft, response, evidence, rights_text, Path(temporary).resolve(), ledger, now_utc(), related)
         outcome = editorial_command(state_dir, "review-submit", str(path))
     return outcome
 
@@ -615,6 +642,37 @@ def source_priority(item, registry, policy, trusted=None):
     if trusted and key in trusted:
         return 1
     return 2 if key in policy["discovery_sources"] else 3
+
+
+def refresh_hotspot(base, now, previous):
+    """Queue one verified frontier event through the existing collector quota and cooldown."""
+    from .project_control import APP_SUPPORT
+    old = previous.get("hotspot_refresh") or {}
+    retry_after = timedelta(minutes=2 if old.get("status") == "collector_unavailable" else 30)
+    if old.get("checked_at") and now - selection.timestamp(old["checked_at"]) < retry_after:
+        return old
+    path = base / "data/b03-handoff" / f"{selection.PROJECT}.json"
+    collector = APP_SUPPORT / "ContentCollector"
+    try:
+        snapshot, _ = selection.read_snapshot(path, selection.PROJECT, "live", now, omit_stale_approvals=True)
+        observations = snapshot.get("attention", {})
+        angles = [angle for angle in snapshot["angles"] if hot_topics.valid_context(angle.get("event_context"))
+                  and angle.get("news_value", {}).get("tier") == "frontier"
+                  and selection.timestamp(angle["event_context"]["anchor_at"]) <= now
+                  < selection.timestamp(angle["event_context"]["anchor_at"]) + timedelta(hours=24)]
+        if not angles:
+            return {"checked_at": now.isoformat(), "status": "no_verified_frontier_event"}
+        angle = max(angles, key=lambda item: (observations.get(item["angle_ref"], {}).get("points", 15), item["time_basis"]))
+        entity = angle["event_context"]["entity"]
+        run = subprocess.run([str(collector / ".venv/bin/python"), "-B", "-m", "opsloop.collector", "hotspots",
+                              "--query", entity, "--hours", "24", "--limit", "1", "--refresh"],
+                             cwd=collector, text=True, capture_output=True, timeout=20)
+        if run.returncode:
+            return {"checked_at": now.isoformat(), "entity": entity, "status": "collector_unavailable"}
+        return {"checked_at": now.isoformat(), "entity": entity, "status": "checked",
+                "tasks": json.loads(run.stdout).get("refresh_tasks", [])}
+    except (OSError, KeyError, ValueError, TypeError, subprocess.SubprocessError):
+        return {"checked_at": now.isoformat(), "status": "collector_unavailable"}
 
 
 def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
@@ -642,6 +700,7 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
     ledger_path = base / "data" / "b03-reviews" / "reviews.json"
     ledger = candidate_review.load_ledger(ledger_path)
     current = candidate_review.current_records(ledger, config, start, cutoff)
+    current = candidate_review.add_existing_event_groups(current, base / "config" / "b04-existing-event-groups.json")
     covered, related = ledger_context(ledger, current, cutoff)
 
     saved = read_json(status_path, {})
@@ -711,6 +770,7 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
                                  angle_id=review["angle_id"], revision=outcome["pool"]["pool_revision"])
             ledger = candidate_review.load_ledger(ledger_path)
             current = candidate_review.current_records(ledger, config, now_utc(), cutoff)
+            current = candidate_review.add_existing_event_groups(current, base / "config" / "b04-existing-event-groups.json")
             covered, related = ledger_context(ledger, current, cutoff)
         except WaitingForSource as exc:
             statuses[key] = dict(initial, state="hold", reason=str(exc), waiting_source=True,
@@ -742,6 +802,8 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
         "candidates": statuses,
     }
     if not dry_run:
+        if gate.state()["mode"] == "running":
+            result["hotspot_refresh"] = refresh_hotspot(base, now_utc(), previous)
         write_json(status_path, result)
     return result
 

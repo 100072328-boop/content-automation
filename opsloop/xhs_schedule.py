@@ -225,6 +225,7 @@ def summary(root, intent):
         "plan_ref": plan.get("ref"), "quality_ref": receipt.get("quality_ref"),
         "policy_ref": intent.get("policy_ref"), "status": status, "reason": reason, "historical": historical,
         "daily_selection_score": (intent.get("daily_selection") or {}).get("score"),
+        "daily_priority_score": (intent.get("daily_selection") or {}).get("priority_score"),
         "attempted_at": attempt.get("attempted_at"), "archived": attempt.get("archived", False),
         "phase": attempt.get("phase"), "phase_at": attempt.get("phase_at"),
         "submission_reason": attempt.get("submission_reason"), "reconcile_reason": attempt.get("reconcile_reason"),

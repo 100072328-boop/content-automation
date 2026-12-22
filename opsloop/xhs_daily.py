@@ -4,7 +4,7 @@ from datetime import datetime, time, timedelta
 import sqlite3
 
 from . import editorial_cadence as cadence, planning_handoff as planning
-from . import quality_receipt as quality, xhs_policy as policy, xhs_schedule as schedule
+from . import hot_topics, quality_receipt as quality, xhs_policy as policy, xhs_schedule as schedule
 from .production_receipt import graphic_works
 from .project_control import ProjectGate
 from .publish_archive import aware_time
@@ -48,6 +48,7 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
                 latest.setdefault(tag[1], row["work_ref"])
         managed = {prior.get(intent["work"]) for intent in existing}
         reviews = quality.receipts(db, roles, root, limit=1000)
+    submitted = planning.event_already_submitted(cards.values(), worker)
     # A current review and the exact reviewed asset bytes are rechecked independently by the publisher.
     seen = set()
     for receipt in reviews:
@@ -57,6 +58,11 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
         if receipt.get("code") != "QUALITY_CLEAR":
             continue
         card = cards[flow]
+        context = card.get("event_context")
+        event_id = hot_topics.identity(context) if hot_topics.valid_context(context) else None
+        if flow in submitted:
+            result["excluded"].append({"work": work, "reason": "EVENT_ALREADY_MANAGED"})
+            continue
         try:
             evidence = policy.source_evidence(root, work, reset, home=home)
             _, rights_end = policy.content(evidence, now)
@@ -76,6 +82,8 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
         seen.add(flow)
         result["candidates"].append({"work": work, "flow": flow, "title": evidence["title"],
                                      "quality_ref": evidence["quality_ref"], "score": card["score"],
+                                     "priority_score": card.get("priority_score"), "priority_detail": card.get("priority_detail"),
+                                     "event_id": event_id, "member_angle_refs": card.get("member_angle_refs", []),
                                      "editorial_priority": evidence["editorial_priority"],
                                      "decision_not_before": not_before.isoformat(),
                                      "starts_at": start.astimezone(zone).isoformat(),

@@ -8,7 +8,7 @@ import re
 import sqlite3
 import sys
 
-from . import content_expiry, editorial_cadence as cadence, graphic_handoff, planning_handoff, publish_archive
+from . import content_expiry, editorial_cadence as cadence, graphic_handoff, hot_topics, planning_handoff, publish_archive
 from .production_receipt import graphic_works
 from .project_control import PROJECT, ProjectGate, read_json
 from .quality_receipt import REVIEW_TITLE, ROLE_NAMES, SOURCE_TITLE, delivered, source_for, source_package, truncated_receipt
@@ -82,7 +82,7 @@ def batch(root, home, now):
     if not {"control", "quality"} <= matches.keys() or not {"article", "video"} & matches.keys():
         raise ValueError("所需总控、质检或制作角色未匹配")
     _, pool = planning_handoff.live_pool(root, now)
-    scores = {planning_handoff.flow_for(card, reset_at): card["score"]
+    scores = {planning_handoff.flow_for(card, reset_at): hot_topics.rank_score(card)
               for slot in pool for card in slot["angles"]}
     active = set(scores)
     uri = (home / "coordination.sqlite").resolve().as_uri() + "?mode=ro"

@@ -183,6 +183,18 @@ def display_cluster(project, cluster, signals, reviews):
     return checked
 
 
+def review_clusters(clusters):
+    """Keep distinct original materials reviewable even when B03 links one event."""
+    for cluster in clusters:
+        for origin in cluster.get("origins", [cluster["members"]]):
+            group = set(origin)
+            findings = [dict(item, signal_ids=[key for key in item["signal_ids"] if key in group])
+                        for item in cluster.get("screening_findings", []) if group.intersection(item["signal_ids"])]
+            yield dict(cluster, members=origin, origins=[origin],
+                       facts=[fact for fact in cluster["facts"] if fact["signal_id"] in group],
+                       screening_findings=findings)
+
+
 def internal_candidates(db, config, now):
     """Supply fresh, attributed observations for B04 to screen for internal planning."""
     cutoff = (now - MAIN_WINDOW).isoformat(timespec="seconds")
@@ -194,6 +206,7 @@ def internal_candidates(db, config, now):
     fields = ("id", "version", "event_id", "source_id", "title", "source_published_at", "canonical_url")
     candidates, seen = [], set()
     for report in reports:
+        report = dict(report, topic_clusters=list(review_clusters(report["topic_clusters"])))
         report = scope_report(report, active, now, include_backup=False)
         inputs = {item["id"]: item for item in report["input_refs"]}
         for cluster in report["topic_clusters"]:
@@ -314,6 +327,7 @@ def analyze(config, signals):
         raise ValueError("线索文本超出运行上限")
     rules = as_json({"policy_version": publication.POLICY_VERSION, "scene": publication.SCENE,
                      "screening_rules": publication.RULES})
+    policy += "\n同一核心事件的多个独立官方公告、研发案例或公开实测应分别保留为 origins 原始材料组；同一原文转载归同一组。B04 分组核验事实后再汇总为综合选题。"
     prompt = f"{policy}\n{as_json(SCHEMA_EXAMPLE)}\n\n预审规则\n{rules}\n\nRawSignal JSON\n{as_json(metadata)}"
     completed = subprocess.run([str(HARNESS), "--profile", "headless", "--patch", config["profile_patch"],
                                 "--permission-mode", "read-only", "--approval-policy", "never", "-"],

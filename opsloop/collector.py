@@ -2300,7 +2300,7 @@ def main(argv=None):
                     parser.error("定向检查需要指定已配置的热点并启用调度")
                 if query:
                     resolved = None
-                    if not args.refresh and intelligence.resolve_watch(collector, query)[0] is None:
+                    if not args.refresh and intelligence.resolve_watch(collector, query, now)[0] is None:
                         resolved = next(((key, watch)
                             for key, watch in intelligence.discovered_watches(collector, now, args.hours)
                             if query.casefold() == key or any(intelligence.alias_pattern(alias).fullmatch(query)

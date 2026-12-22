@@ -1,5 +1,6 @@
 """Internal AI news discovery and evidence from the collector's normal ledger."""
 import hashlib
+import json
 import re
 from datetime import datetime, timedelta
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -186,12 +187,62 @@ def coverage_snapshot(collector, as_of):
 
 def alias_pattern(alias):
     return gpt_version_query(alias) or re.compile(
-        r"(?<![a-zA-Z0-9])" + re.escape(alias) + r"(?![a-zA-Z0-9])"
+        r"(?<![a-zA-Z0-9])" + re.escape(alias).replace(r"\-", r"[- ‐‑‒–—−]") + r"(?![a-zA-Z0-9])"
         if alias.isascii() else re.escape(alias), re.I)
 
 
-def resolve_watch(collector, query):
-    for key, watch in collector.config.get("ai_watch", {}).items():
+def reviewed_watches(collector, now):
+    """Derive targeted checks from current verified frontier event identities."""
+    from . import hot_topics, project_control
+    if (collector.project["project_id"] != project_control.PROJECT
+            or collector.db_path != project_control.LIVE_DB):
+        return []
+    path = project_control.APP_SUPPORT / "ContentTopicReview/data/b03-handoff" / f"{project_control.PROJECT}.json"
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return []
+    state = project_control.ProjectGate(project_control.LIVE_ROOT).state()
+    if (data.get("project_id") != project_control.PROJECT or state["mode"] != "running"
+            or state.get("lastResetAt") and data["issued_at"] <= state["lastResetAt"]):
+        return []
+    facts = {fact["claim_ref"]: fact for fact in data.get("evidence", [])}
+    source_profiles = profiles(collector)
+    watched = {}
+    for angle in data.get("angles", []):
+        precheck = angle.get("publication_precheck", {})
+        if precheck.get("status") != "precheck_passed" or datetime.fromisoformat(precheck["valid_until"]) <= now:
+            continue
+        context = angle.get("event_context")
+        if not hot_topics.valid_context(context) or angle.get("news_value", {}).get("tier") != "frontier":
+            continue
+        if not datetime.fromisoformat(context["anchor_at"]) <= now < datetime.fromisoformat(context["anchor_at"]) + timedelta(hours=24):
+            continue
+        urls = [facts[ref]["source_url"] for ref in angle["required_claim_refs"] if ref in facts]
+        origin_hosts = {urlsplit(url).hostname for url in urls}
+        eligible = [source for source in collector.config["sources"] if source.get("enabled")
+                    and source.get("poll_enabled", True) and source.get("format") in ("rss", "atom", "rsshub_x")
+                    and source_profiles.get(source["source_id"], {}).get("role") in ("media", "specialist")
+                    and urlsplit(source.get("url", "")).hostname not in origin_hosts]
+        def rank(source):
+            profile = source_profiles[source["source_id"]]
+            return (profile["role"] != "media", not profile.get("dedicated_ai"), -source.get("poll_priority", 0), source["source_id"])
+        domestic = sorted((source for source in eligible if source_profiles[source["source_id"]]["region"] == "domestic"), key=rank)
+        international = sorted((source for source in eligible if source_profiles[source["source_id"]]["region"] == "international"), key=rank)
+        selected = domestic[:3] + international[:3]
+        originals = [profile["publisher_id"] for sid, profile in source_profiles.items()
+                     if profile["role"] == "primary" and any(urlsplit(source.get("url", "")).hostname in origin_hosts
+                     for source in collector.config["sources"] if source["source_id"] == sid)]
+        watched["reviewed-" + hot_topics.identity(context)] = {"name": context["entity"], "aliases": [context["entity"]],
+                    "origin": list(dict.fromkeys(originals)), "refresh_sources": [source["source_id"] for source in selected]}
+    return list(watched.items())
+
+
+def resolve_watch(collector, query, now=None):
+    watches = list(collector.config.get("ai_watch", {}).items())
+    if now is not None:
+        watches += reviewed_watches(collector, now)
+    for key, watch in watches:
         if query.casefold() in (key, watch["name"].casefold()) or any(
                 alias_pattern(alias).fullmatch(query) for alias in watch["aliases"]):
             return key, watch
@@ -225,7 +276,7 @@ def discovered_watches(collector, now, hours):
 
 
 def event(collector, now, query, hours, limit, resolved=None):
-    key, watch = resolved or resolve_watch(collector, query)
+    key, watch = resolved or resolve_watch(collector, query, now)
     aliases = [alias_pattern(alias) for alias in watch["aliases"]]
     source_profiles = profiles(collector)
     groups = {label: [] for label in EVIDENCE}
@@ -308,7 +359,7 @@ def publisher_sample(items, limit):
 def request_refresh(collector, query, now, evidence=None):
     from .scheduler import Scheduler
 
-    key, watch = resolve_watch(collector, query)
+    key, watch = resolve_watch(collector, query, now)
     if not key:
         raise CollectionError("定向检查需要配置中的热点 ID 或别名")
     scheduler = Scheduler(collector)
@@ -316,6 +367,8 @@ def request_refresh(collector, query, now, evidence=None):
         return [{"status": "project_inactive"}]
     evidence = evidence if evidence is not None else event(collector, now, query, 168, 1)
     gaps = set(evidence["gaps"])
+    if key.startswith("reviewed-"):
+        gaps.add("independent_reporting")
     if not gaps:
         return [{"status": "evidence_complete"}]
 

@@ -833,6 +833,8 @@ def topic_angle_detail(angle):
         "question": angle.get("business_question"), "angle": angle.get("angle"), "formats": angle.get("formats", []),
         "type": angle.get("topic_type"), "score": angle.get("score"), "validUntil": angle.get("valid_until"),
         "editorialPriority": angle.get("editorial_priority"),
+        "priorityScore": angle.get("priority_score"), "priorityDetail": angle.get("priority_detail"),
+        "memberTitles": angle.get("member_titles", []),
         "evidence": [
             {"id": evidence["claim_ref"], "claim": evidence["claim"], "publisher": evidence.get("publisher"),
              "url": topic_source_link(evidence.get("source_url")), "locator": evidence.get("source_locator")}

@@ -265,7 +265,7 @@ function DailySelection({ selection }) {
     {selection.checked_at && <p>最近检查 {stamp(selection.checked_at, day)} 北京时间</p>}
     {selection.candidates.length > 0 && <ol>{selection.candidates.map((item, index) => <li key={item.work}>
       <strong>{index === 0 ? "当前首选" : "备选"} · #{item.work} · {item.title}</strong>
-      <span>{item.score} 分 · 质检 #{item.quality_ref}{item.editorial_priority === "major_launch" && " · 重要新品"}</span>
+      <span>{item.priority_score != null ? `发布优先级 ${item.priority_score} 分 · 资格 ${item.score}` : item.score} 分 · 质检 #{item.quality_ref}{item.editorial_priority === "major_launch" && " · 重要新品"}</span>
       <span>可用窗口 {stamp(item.starts_at, day)} 至 {stamp(item.expires_at, shortTime)} 北京时间</span>
     </li>)}</ol>}
     {selection.registration?.reason && <p>{PUBLICATION_REASONS[selection.registration.reason] || selection.registration.reason}</p>}

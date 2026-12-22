@@ -14,7 +14,7 @@ import sys
 import tempfile
 from urllib.parse import urlparse
 
-from . import analyzer, candidate_review, publication, selection
+from . import analyzer, candidate_review, hot_topics, publication, selection
 from .project_control import ProjectGate, write_json
 
 
@@ -78,7 +78,7 @@ def load_catalogue(path, now, *, allow_expired=False):
     return data
 
 
-def snapshot(data, now, revision, reviewed=()):
+def snapshot(data, now, revision, reviewed=(), previous_angles=()):
     project = data["project_id"]
     expires = selection.timestamp(data["expires_at"])
     output = {"schema_version": "1.0", "project_id": project, "mode": "live",
@@ -116,7 +116,11 @@ def snapshot(data, now, revision, reviewed=()):
              if field in topic},
             project_id=project, claim_ref=claim, status="verified", use_scope="external_reference_allowed",
             rights_ref=f"rights-{key}@{version}", source_ref=f"doc-{key}@{version}", valid_until=expires.isoformat()))
+    qualified, ineligible = [], []
     for record in reviewed:
+        card, _ = selection.evaluate_angle(record["angle"], {fact["claim_ref"]: fact for fact in record["evidence"]}, project, now)
+        (qualified if card is not None else ineligible).append(record)
+    for record in hot_topics.merge_records(qualified, previous_angles) + ineligible:
         angle = record["angle"]
         if selection.scope_rejection(angle.get("audience_scope")):
             continue
@@ -143,7 +147,7 @@ def refresh_locked(catalogue, target, now, reviewed=()):
     if previous and previous.get("source_system") != CHANNEL:
         raise ValueError("现有交接由其他 B03 入口维护，保留原文件")
     revision = previous["revision"] if previous else 0
-    current = snapshot(catalogue, now, revision + 1, reviewed)
+    current = snapshot(catalogue, now, revision + 1, reviewed, (previous or {}).get("angles", []))
     if (previous and previous.get("capacity", 15) == current.get("capacity", 15)
             and previous.get("evergreen_limit") == current.get("evergreen_limit")
             and all(previous.get(field) == current[field] for field in ("angles", "evidence", "recheck_by"))):
@@ -313,6 +317,8 @@ def main(argv=None):
                             write_json(ledger_path, ledger)
                         record_saved = True
                     reviewed = candidate_review.current_records(ledger, config, now, cutoff)
+                    reviewed = candidate_review.add_existing_event_groups(
+                        reviewed, base / "config" / "b04-existing-event-groups.json")
                     reviewed = candidate_review.add_existing_news_values(
                         reviewed, base / "config" / "b04-existing-news-values.json")
                     reviewed = candidate_review.add_existing_scopes(
@@ -337,9 +343,9 @@ def main(argv=None):
             result["review"] = {key: record[key] for key in ("angle_id", "version", "status")}
             angle_ref = record.get("angle", {}).get("angle_ref")
             if angle_ref is not None:
-                in_pool = any(card["angle_ref"] == angle_ref
+                in_pool = any(card["angle_ref"] == angle_ref or angle_ref in card.get("member_angle_refs", [])
                               for slot in pool["active"] for card in slot["angles"])
-                exported = any(angle["angle_ref"] == angle_ref for angle in current["angles"])
+                exported = any(angle["angle_ref"] == angle_ref or angle_ref in angle.get("member_angle_refs", []) for angle in current["angles"])
                 angle = next((item for item in current["angles"] if item["angle_ref"] == angle_ref),
                              record["angle"])
                 _, reason = selection.evaluate_angle(angle, {

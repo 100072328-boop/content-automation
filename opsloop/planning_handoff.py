@@ -9,8 +9,8 @@ import re
 import sqlite3
 import sys
 
-from . import editorial_cadence as cadence, selection
-from .project_control import ProjectGate
+from . import editorial_cadence as cadence, hot_topics, selection
+from .project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
 
 ROOT = selection.ROOT
 PROJECT = selection.PROJECT
@@ -194,6 +194,65 @@ def historical_cards(root, flows, reset_at):
     return found
 
 
+def event_already_submitted(cards, worker, *, ignore_job_id=None):
+    """A submitted event keeps its editorial place even if its consolidated version changes."""
+    from . import xhs_schedule as schedule
+    refs, events = set(), set()
+    for intent in schedule.intents(worker):
+        if intent["job_id"] == ignore_job_id:
+            continue
+        attempt = schedule.read_optional(worker / schedule.ATTEMPTS / f'{intent["job_id"]}.json')
+        if not attempt or (attempt["status"] == "BLOCKED_BEFORE_SUBMIT" and not attempt.get("consumed")):
+            continue
+        daily = intent.get("daily_selection") or {}
+        if daily.get("event_id"):
+            events.add(daily["event_id"])
+        refs.update(daily.get("member_angle_refs", []))
+        delivery = intent.get("delivery") or {}
+        try:
+            manifest_path = (worker / delivery["manifest"]).resolve(strict=True)
+            if not manifest_path.is_relative_to(worker.resolve()):
+                continue
+            raw = manifest_path.read_bytes()
+            if sha256(raw).hexdigest() == delivery["package_sha256"]:
+                refs.add(json.loads(raw)["package_manifest"]["inputs"]["angle_ref"])
+        except (OSError, KeyError, ValueError, TypeError):
+            continue
+    blocked = set()
+    for card in cards:
+        context = card.get("event_context")
+        if not hot_topics.valid_context(context):
+            continue
+        if (hot_topics.identity(context) in events or card["angle_ref"] in refs
+                or refs.intersection(card.get("member_angle_refs", []))):
+            blocked.add(card["flow"])
+    return blocked
+
+
+def publication_event_status(root, angle_ref, now, job_id=None):
+    """Check event versions against the verified handoff and already submitted jobs."""
+    workspace = LIVE_ROOT if root == PUBLISH_RUNTIME else root
+    path = selection.store_root(workspace) / "data/b03-handoff" / f"{PROJECT}.json"
+    if not path.is_file():
+        return None
+    incoming, _ = selection.read_snapshot(path, PROJECT, "live", now, omit_stale_approvals=True)
+    for angle in incoming["angles"]:
+        refs = angle.get("member_angle_refs", [])
+        if angle_ref == angle["angle_ref"]:
+            if not hot_topics.valid_context(angle.get("event_context")):
+                return None
+            worker = PUBLISH_RUNTIME if workspace == LIVE_ROOT else root
+            candidate = dict(angle, flow=angle_ref)
+            if event_already_submitted([candidate], worker, ignore_job_id=job_id):
+                return "EVENT_ALREADY_SUBMITTED"
+            return None
+        if angle_ref in refs or (
+                angle_ref.startswith("event-angle-") and refs
+                and angle_ref.split("@", 1)[0] == angle["angle_ref"].split("@", 1)[0]):
+            return "EVENT_SUPERSEDED"
+    return None
+
+
 def daily_allocation(root, cards, prior, now, reset_at):
     attempted = {flow for flow, chain in prior.items() if chain["started_today"]}
     known = {card["flow"]: card for card in cards if card["flow"] in attempted}
@@ -244,6 +303,9 @@ def run(root, home, now, requested=None, *, batch=False):
     revision, slots = live_pool(root, now)
     cards = sorted(eligible_cards(slots, now, project["lastResetAt"]), key=cadence.order)
     prior = history(home, root, cadence.day_start_ms(now, project["lastResetAt"]))
+    if root == LIVE_ROOT:
+        blocked = event_already_submitted(cards, PUBLISH_RUNTIME)
+        cards = [card for card in cards if card["flow"] not in blocked]
     if requested is None:
         active = [card["flow"] for card in cards
                   if any(status not in FINISHED_STATUSES
@@ -278,7 +340,7 @@ def ready_payload(card, attempt, revision, prior):
               "source_published_at", "handoff_until")
     payload = {key: card[key] for key in fields}
     payload["evidence"] = [{key: fact[key] for key in ("claim_ref", "source_url", "source_locator",
-                                                      "claim", "status", "use_scope") if key in fact}
+                                                      "claim", "status", "use_scope", "publisher", "source_published_at") if key in fact}
                            for fact in card["evidence"]]
     payload["precheck"] = card["precheck"]["review_ref"]
     payload["editorial_priority"] = card.get("editorial_priority", selection.launch_priority.STANDARD)
@@ -286,6 +348,9 @@ def ready_payload(card, attempt, revision, prior):
         payload["news_value"] = card["news_value"]
     if "major_launch" in card:
         payload["major_launch"] = card["major_launch"]
+    for field in ("event_context", "member_angle_refs", "member_titles", "priority_score", "priority_detail"):
+        if field in card:
+            payload[field] = card[field]
     return {"status": "ready", "project_id": PROJECT, "pool_revision": revision, "attempt": attempt,
             "already_delivered": bool(prior.get(card["flow"], {}).get("planning")), "topic": payload}
 
