@@ -1,0 +1,171 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261222-7766266824853917",
+      "work_ref": "#W432",
+      "planning_work": "#W418",
+      "angle_ref": "rss-angle-auto-06b16b3eb4eda7332b24982a@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1638,
+        "sha256": "d901500d42a677d157fda610c459a3a3ab3c303fdd21d5d39ccf5cf22884cc4d"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2535,
+        "sha256": "7ec696ffbba01dcc36eddcd22b5148ae5651184bf80cc2a2cd3ddf517d5fcc3c"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 143088,
+        "sha256": "f48477185e424fb91a1e9070003874cb1b5487c9a4c79088738cf4d1f68642e5",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 155230,
+        "sha256": "fc5af7640d022e9fb87fcbb39154382095c7bb341945c68809b3065eacb23464",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 174297,
+        "sha256": "525cfec82c545438d42028ea6b8bfe7dde388e700674cc37348a3a0c9ed19007",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 175880,
+        "sha256": "96edc33439fd28d089075325e1ce1dec42cbd061cfa3ce4ef898f38ad7c858cc",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 173732,
+        "sha256": "a98086a73aea1448f24919bf3afcdd42a46e1b31a0e3fe59dc5112ff67f22806",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-06.png",
+        "bytes": 191046,
+        "sha256": "60ed4183d3c52231c215e9eb791313c2f784372ae0540e934c12943e02fac680",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 75577,
+        "sha256": "9037012249f598f2ab565b6e191d073bc88a5c2fea7b20ecefd71988f2a0fce2"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Claude 5.6上AWS：分区与留存",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png",
+      "card-06.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/04",
+    "card_titles": [
+      "同一代 Claude，先分清条件",
+      "可用 profile：Sonnet 多出 India",
+      "两个入口，一个服务名",
+      "Opus 5.6 的默认留存与审查",
+      "EFS 零留存：先看准入条件",
+      "主模型交任务，小任务交给它"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-06b16b3eb4eda7332b24982a:announcement@1",
+        "claim": "据 AWS 官方公告，Claude Opus 5.6 和 Claude Sonnet 5.6 已于2026年12月21日通过 Amazon Bedrock 的跨区域推理配置正式开放调用，其中 Sonnet 5.6 较 Opus 5.6 多支持 India 推理配置。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+        "source_locator": "Claude Opus 5.6 and Claude Sonnet 5.6 are available today on Amazon Bedrock through cross-Region inference (CRIS) profiles on bedrock-runtime. Claude Opus 5.6 is available through the Global, US, and AWS GovCloud (US) profiles. Claude Sonnet 5.6 is available through the Global, US, India, and AWS GovCloud (US) profiles.",
+        "source_sha256": "303b552011e2b2564405a1c664c4f4714835973d74d7e33323abaefb87699fdf",
+        "source_published_at": "2026-12-21T19:58:28+00:00",
+        "source_ref": "source-rss-auto-06b16b3eb4eda7332b24982a:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-06b16b3eb4eda7332b24982a:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T19:58:28+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-06b16b3eb4eda7332b24982a:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-06b16b3eb4eda7332b24982a:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-06b16b3eb4eda7332b24982a:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-06b16b3eb4eda7332b24982a:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-06b16b3eb4eda7332b24982a:announcement@1"
+      ],
+      "card-06.png": [
+        "claim-rss-auto-06b16b3eb4eda7332b24982a:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

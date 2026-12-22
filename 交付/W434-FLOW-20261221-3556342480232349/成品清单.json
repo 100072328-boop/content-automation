@@ -1,0 +1,171 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261221-3556342480232349",
+      "work_ref": "#W434",
+      "planning_work": "#W407",
+      "angle_ref": "rss-angle-auto-18dcb9e87c97f95da506ed9d@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2116,
+        "sha256": "a3eb9a3cef2d68ba5a88eb67355799705f04ef03cdd14d3517c7c7fa3f91e006"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3011,
+        "sha256": "38335d9dd0949d52153833ea80dcae860e0dd86b42460f82a570fb0ac1a1f570"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 164767,
+        "sha256": "810b550ab9809019d3f97afa204c7c0060c43672925fbfecf79d0a410435e52f",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 193985,
+        "sha256": "515d11e23a072be0e925810df9cc58a7e573026d7a9b973d7f01efb7f8e10698",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 193377,
+        "sha256": "c4223d93c494091675e98c3302b9dce5e1d8a37d2ceb59c34787aa39229c1de3",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 176647,
+        "sha256": "b2f23d5dcda1949d2d461cdd620142b94bf4a4b92ba95391c628e9f0dc823df1",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 241492,
+        "sha256": "2e46aae4a4ce1d3eeabd4095d5fa3ca9134948b699f20777325e866115ab2937",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-06.png",
+        "bytes": 262620,
+        "sha256": "2dd084cae0048cde4920395b158c448be3d89b28a46b9fe48ff6ca673c6646cc",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 112869,
+        "sha256": "06eb59c49578f440c4a3a4a8404b261d77bf146517366895e1e2812c646d0d17"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "回答之后又追问：两个维度看信息请求",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png",
+      "card-06.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/11",
+    "card_titles": [
+      "回答之后，又追问？",
+      "三款，都追问了",
+      "回答、追问，还是补信息？",
+      "相关？必要？",
+      "任务所需，还是额外披露？",
+      "个人体验，不是系统评测"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "11",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-18dcb9e87c97f95da506ed9d:announcement@1",
+        "claim": "据The Verge · AI报道，据The Verge于2026年12月21日发表的原创评论，作者在体验Claude、ChatGPT和Gemini时观察到，三款聊天机器人均在回答过程中进一步询问任务背景或请求补充相关信息。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。原始事件时间 2026-12-21T12:00:00+00:00，定位：I wanted to look deeply and directly into this apparently intoxicating mirror and experience how AI talks to us about ourselves, but I didn’t want to tell any of these chatbots anything about my life or relationships. So I pulled tarot cards and had Claude, ChatGPT, and Gemini tell me about the spreads.",
+        "publisher": "The Verge · AI",
+        "source_title": "When we look at AI all we see is ourselves",
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
+        "source_locator": "ChatGPT asks me to “deepen the reading” by providing more information about the relationship I’m asking about. Gemini asks if I’m “looking at this spread through the lens of a specific life area.” Claude gives me some prompts for self-reflection — then asks for more details on what I was addressing in the spread.",
+        "source_sha256": "dee2d2d932280c73020093bb4ee69c1f63135d744a2d35f10449e23b0d902e86",
+        "source_published_at": "2026-12-21T12:00:00+00:00",
+        "source_ref": "source-rss-auto-18dcb9e87c97f95da506ed9d:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-18dcb9e87c97f95da506ed9d:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T12:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-18dcb9e87c97f95da506ed9d:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-18dcb9e87c97f95da506ed9d:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-18dcb9e87c97f95da506ed9d:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-18dcb9e87c97f95da506ed9d:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-18dcb9e87c97f95da506ed9d:announcement@1"
+      ],
+      "card-06.png": [
+        "claim-rss-auto-18dcb9e87c97f95da506ed9d:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}
