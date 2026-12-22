@@ -179,11 +179,13 @@ class TestXhsVisual(unittest.TestCase):
         ids = ("FLOW-20261218-0000000000000001", "FLOW-20261218-0000000000000002")
         base = self.root / "交付"
         base.mkdir()
-        for work, flow, mtime in (("W1", ids[0], 100), ("W2", ids[0], 200), ("W3", ids[1], 300)):
+        for work, flow, mtime, count in (("W1", ids[0], 100, 5),
+                                         ("W2", ids[0], 200, 5),
+                                         ("W3", ids[1], 300, 6)):
             folder = base / f"{work}-{flow}"
             folder.mkdir()
             names, files = [], []
-            for i in range(5):
+            for i in range(count):
                 name = f"card-{i}.png"
                 p = folder / name
                 Image.new("RGB", (20, 20), (i, 0, 0)).save(p)
@@ -198,6 +200,15 @@ class TestXhsVisual(unittest.TestCase):
         self.assertEqual([r["work"] for r in xhs_diversity.recent(self.root, "test", ids[1])], ["W2"])
         rows = xhs_diversity.recent(self.root, "test", "new")
         self.assertEqual([r["work"] for r in rows], ["W3", "W2"])
+        self.assertEqual([len(r["images"]) for r in rows], [6, 5])
+        contact = self.root / "contact"
+        xhs_diversity.contact_sheet(rows, contact)
+        with Image.open(contact / "近期成品.png") as image:
+            self.assertEqual(image.size, (720, 648))
+        report = json.loads((contact / "近期成品.json").read_text())
+        self.assertEqual(len(report["notes"]), 2)
+        self.assertEqual(report["references"], xhs_diversity.references(rows))
+        self.assertEqual([note["work"] for note in report["notes"]], ["W3", "W2"])
         plan = {"recent": xhs_diversity.references(rows), "concept": "原创构图",
                 "contrasts": {"W2": "布局差异 A", "W3": "布局差异 B"}}
         xhs_diversity.validate_plan(plan, rows)

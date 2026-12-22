@@ -30,7 +30,9 @@ def recent(root, project, flow, limit=LIMIT):
                     or path.parent.name != f"{work}-{other}"):
                 continue
             names = variant["card_order"]
-            if len(names) != 5 or len(set(names)) != 5:
+            if (not isinstance(names, list) or not 1 <= len(names) <= 18
+                    or any(not isinstance(name, str) for name in names)
+                    or len(set(names)) != len(names)):
                 continue
             files = {row["path"]: row["sha256"] for row in package["files"]}
             images = []
@@ -58,13 +60,20 @@ def references(rows):
 
 def contact_sheet(rows, out):
     out.mkdir()
-    canvas = Image.new("RGB", (5 * 144, max(1, len(rows)) * 216), "white")
+    columns, cell_width, cell_height, label_height = 5, 144, 216, 24
+    row_heights = [max(1, (len(row["images"]) + columns - 1) // columns) for row in rows]
+    canvas = Image.new("RGB", (columns * cell_width,
+                              max(1, sum(row_heights or [1])) * cell_height), "white")
     draw = ImageDraw.Draw(canvas)
-    for i, row in enumerate(rows):
-        draw.text((5, i * 216 + 5), f"{row['work']} | {row['style']}", fill="black")
-        for j, path in enumerate(row["images"]):
+    top = 0
+    for row, row_height in zip(rows, row_heights):
+        draw.text((5, top + 5), f"{row['work']} | {row['style']}", fill="black")
+        for index, path in enumerate(row["images"]):
+            line, column = divmod(index, columns)
             with Image.open(path) as image:
-                canvas.paste(image.convert("RGB").resize((144, 192)), (j * 144, i * 216 + 24))
+                canvas.paste(image.convert("RGB").resize((cell_width, cell_height - label_height)),
+                             (column * cell_width, top + line * cell_height + label_height))
+        top += row_height * cell_height
     if not rows:
         draw.text((5, 5), "No other verified image notes", fill="black")
     canvas.save(out / "近期成品.png")
