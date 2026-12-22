@@ -1661,8 +1661,8 @@ class Resilience:
                            (count, at, next_reminder, 1 if next_reminder is not None else 0,
                             self.rules.fingerprint("control"), row["recovery_id"]))
         return {"status": "sent", "sent": len(due), "candidates": len(due), "notifier_result": result}
-    def claim(self, at=None):
-        """Called inside the established control Bot schedule, with actual project access."""
+    def claim(self, at=None, *, preview=False):
+        """Check or claim due recoveries with actual project access; a preview never reserves them."""
         at = now_ms(at)
         # Do not claim on the background mirror: it cannot verify the current project rules.
         if self.root == LIVE_ROOT.resolve():
@@ -1701,6 +1701,8 @@ class Resilience:
                     return {"status": "idle", "count": 0}
                 if ProjectGate(self.root).state() != project:
                     return {"status": "project_changed", "count": 0}
+                if preview:
+                    return {"status": "ready", "count": len(due)}
                 # Preserve evidence of the actual delivery attempt before writing stdout.
                 # If the agent loses the response, wait for a reminder; do not repeat initial delivery.
                 claim_id = uuid.uuid4().hex

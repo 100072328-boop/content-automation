@@ -631,6 +631,10 @@ class ResilienceTest(unittest.TestCase):
         at = self.now + STALE
         self.assertEqual(self.engine.dispatch(at=at)["status"], "queued")
         self.assertEqual(self.engine.recoveries()[0]["attempts"], 0)
+        preview = self.engine.claim(at, preview=True)
+        self.assertEqual(preview, {"status": "ready", "count": 1})
+        self.assertEqual(self.engine.recoveries()[0]["attempts"], 0)
+        self.assertEqual(self.engine.recoveries()[0]["reminders"], 0)
         first = self.engine.claim(at)
         self.assertEqual(first["status"], "claimed")
         self.assertEqual(self.engine.claim(at + 29 * MINUTE)["status"], "idle")

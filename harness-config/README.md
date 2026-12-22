@@ -23,3 +23,17 @@ Codex 本机定时任务每小时检查一次项目；主分支有合格的文�
 迁移时将冻结清单复制到部署目录，使用 `pnpm install --frozen-lockfile --ignore-scripts --config.block-exotic-subdeps=false` 安装固定依赖。上游 `@jocmp/mercury-parser` 的 `difflib` 依赖已锁定到具体 Git 提交。将桥接脚本复制为 `bridge.mjs`，由本地 LaunchAgent `local.contentautomation.rsshub` 调用官方 Node 二进制运行，仅监听 `127.0.0.1:18763`。网络配置沿目标机器现有系统代理，当前不使用登录 Cookie 或 X 官方 API 凭证。
 
 `/health` 只检查本地桥接状态。实际账号读取必须经现有采集调度器，沿 160 次滚动请求上限和 X 共享访问范围额度执行。`opsloop.industry_coverage` 中 `original_account_rss` 逐条记录真实生产验收，原有 `original_account` 路线仍记录官方 API 授权情况。
+
+## 总控五分钟程序预检
+
+总控 Bot 使用 `content-control-preflight` 本地 stdio MCP 常驻能力。命令为 `/usr/bin/python3`，每行一个参数：
+
+```text
+-B
+-c
+import sys; sys.path.insert(0, "/Users/luoxiaorong/Desktop/内容自动化"); from opsloop.control_preflight import main; main()
+```
+
+迁移时按实际项目目录调整路径，仅绑定总控 Bot。检查脚本定时任务「正式题池自动交接（程序预检）」每 5 分钟调用 `control-preflight.schedule.js`。该脚本在确认项目暂停或全部业务无动作时静默结束，待恢复、过期、质检、图文、策划或发布登记有动作，以及接口失败时，唤醒总控执行原完整交接。发布执行、派工、审批和质量规则沿用原链路。
+
+回退时暂停检查脚本任务，恢复原指令任务「正式题池自动交策划」（每 5 分钟）；原任务保留供回退。避免同时开启两个定时任务。迁移或升级后先通过 Harness 的测试脚本入口确认本地工具正常返回，再切换任务。

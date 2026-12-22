@@ -589,7 +589,7 @@ def reconcile(root, job_id, note_id=None, run_browser=browser):
                     "archive": archived, **matched}
 
 
-def daily_pick(root, worker, *, preview=False):
+def daily_pick(root, worker, *, preview=False, wake_for_registration=False):
     from .xhs_daily import shortlist
 
     if preview:
@@ -598,7 +598,10 @@ def daily_pick(root, worker, *, preview=False):
     with gate.work() as running:
         if not running:
             return {"status": "paused", "candidates": []}
-        with file_lock(worker / RUNTIME / "browser.lock", fcntl.LOCK_EX):
+        mode = fcntl.LOCK_EX | fcntl.LOCK_NB if wake_for_registration else fcntl.LOCK_EX
+        with file_lock(worker / RUNTIME / "browser.lock", mode) as locked:
+            if not locked:
+                return {"status": "publication_busy", "candidates": []}
             current = now()
             result = shortlist(root, worker, current)
             account, _, _ = schedule.account_for(worker, None)
@@ -610,6 +613,9 @@ def daily_pick(root, worker, *, preview=False):
                     result["status"] = "collecting_until_11"
                 elif aware_time(selected["starts_at"]) > current + timedelta(minutes=5):
                     result["status"] = "waiting_for_window"
+                elif wake_for_registration:
+                    # The control Bot must execute the existing registration step in its normal round.
+                    return dict(result, status="registration_due")
                 else:
                     result["registration"] = register_intent(root, worker, selected["work"], account["id"],
                         None, False, gate.state()["lastResetAt"], current, auto_selection=selected)
