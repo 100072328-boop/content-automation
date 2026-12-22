@@ -210,6 +210,25 @@ class GraphicHandoffTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "visual_style"):
             graphic_design.choose_style("invalid", {})
 
+    def test_graphic_card_count_follows_content(self):
+        draft = {"title": "各地团队如何查证工作流程",
+                 "note": "明确核对工作流程和复核责任的具体方法。" * 12}
+        for format_name in ("article", "image_note"):
+            item = dict(self.card, format=format_name)
+            for count in (1, 3, 5, 7, 8, 18, 0, 19):
+                with self.subTest(format=format_name, count=count):
+                    draft["cards"] = [
+                        {"title": f"核对工作流程第{index + 1}步",
+                         "body": "用相同条件比对流程，明确引用及核实边界。",
+                         "claim_refs": ["fact@1"]}
+                        for index in range(count)
+                    ]
+                    if 1 <= count <= 18:
+                        self.assertEqual(len(graphic_delivery.content(draft, item)[2]), count)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "1–18"):
+                            graphic_delivery.content(draft, item)
+
     def test_review_package_contains_decodable_cards(self):
         try:
             from PIL import Image

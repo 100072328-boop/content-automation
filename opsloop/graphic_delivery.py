@@ -36,10 +36,10 @@ def reader_text(value, label, minimum, maximum):
 def content(draft, item):
     title = reader_text(draft["title"], "标题", 6, 64)
     note = reader_text(draft["note"], "正文", 150, 2800)
-    count = 5 if item["format"] == "image_note" else 3
     cards = draft["cards"]
-    if not isinstance(cards, list) or len(cards) != count:
-        raise ValueError(f"本工单需要 {count} 张图")
+    if not isinstance(cards, list) or not 1 <= len(cards) <= external_materials.MAX_PAGES:
+        raise ValueError(f"图卡须为 1–{external_materials.MAX_PAGES} 张")
+    count = len(cards)
     references = {fact["claim_ref"] for fact in item["evidence"]}
     used = set()
     for card in cards:
