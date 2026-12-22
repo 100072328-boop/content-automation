@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实时AI的新变化：说话时仍能观察画面</title>
+<style>
+:root{--bg:#eef3f9;--paper:#fbfcfe;--ink:#172940;--sub:#475569;--muted:#64748b;--line:#d7e2ee;--blue:#2563eb;--teal:#268a82}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif;line-height:1.9}
+.page{max-width:820px;margin:0 auto;padding:32px 22px 64px}
+.story,.issue-head{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:42px 52px 44px;box-shadow:0 16px 44px rgba(23,41,64,.055)}
+.issue-head{margin-bottom:22px;padding:36px 52px 32px}
+.story+.story{margin-top:28px}
+.kicker,.issue-kicker{margin:0 0 8px;color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.13em}
+.issue-kicker{font-size:15px}
+.story h1,.issue-head h1{font-size:36px;line-height:1.42;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+.issue-head h1{font-size:40px;letter-spacing:-.025em}
+.summary{font-size:17px;line-height:1.8;color:var(--sub);margin:0 0 14px}
+.byline{font-size:13px;color:var(--muted);margin:0;letter-spacing:.02em}
+.issue-meta{font-size:13px;color:var(--muted);margin:-3px 0 22px}
+.toc{margin:0;padding-left:1.35em;color:var(--sub);font-size:15px;line-height:1.9}
+.toc li{padding-left:3px}
+.hero{margin:27px 0 30px}
+figure{margin:30px 0}
+img{display:block;max-width:100%;height:auto;border-radius:10px}
+img.cover{width:100%;aspect-ratio:900/383;object-fit:cover;background:#172940}
+img.inline-art{width:100%;background:#f5f7fb}
+figcaption{font-size:12.5px;line-height:1.75;color:var(--muted);margin:10px 0 0;padding:0 2px}
+.story-body h2{font-size:24px;line-height:1.5;margin:32px 0 10px;letter-spacing:-.01em}
+.story-body p{font-size:16.5px;line-height:2;margin:0 0 17px;text-align:justify}
+.inline-figure{margin:32px 0 8px;padding-top:2px}
+.article-end{margin-top:32px}
+.article-end hr{border:0;border-top:1px solid var(--line);margin:0 0 14px}
+.attribution{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.issue-rule{border:0;border-top:1px solid var(--line);margin:16px 0 28px}
+.internal-banner{margin:0 0 20px;padding:11px 18px;border-radius:10px;background:#172940;color:#e8f0ff;font-size:13px;line-height:1.7;letter-spacing:.02em}
+.internal-banner strong{color:#fff}
+@media(max-width:700px){
+  .page{padding:14px 10px 34px}
+  .story,.issue-head{padding:27px 20px 30px;border-radius:14px}
+  .story h1{font-size:28px}
+  .issue-head h1{font-size:30px}
+  .summary{font-size:16px}
+  .story-body h2{font-size:21px;margin-top:27px}
+  .story-body p{font-size:16px;line-height:1.95}
+  .kicker{font-size:12px}
+  figcaption{font-size:12px}
+  .attribution{font-size:12px}
+}
+@media print{
+  body{background:#fff}
+  .page{max-width:none;padding:0}
+  .story,.issue-head{box-shadow:none;border:0;border-radius:0;padding:0;margin:0 0 24px}
+  .story{break-inside:auto}
+  .internal-banner{display:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<article class="story" data-publish-order="2">
+<header class="article-header">
+<h1>实时AI的新变化：说话时仍能观察画面</h1>
+<p class="summary">能够读取画面，不等于在说话时仍能持续感知画面。从Google和OpenAI的最新模型发布看实时交互的机制变化，以及AI助手需要重新验证的三项体验指标。</p>
+<p class="byline">远朔科技</p>
+</header>
+<figure class="hero"><img class="cover" src="../封面/02-持续观察-封面-900x383.png" width="900" height="383" alt="封面：说话时仍在观察。写实三维终端显示两个发生变化的观测画面和同步语音输出提示；前方台面有相同蓝色方块、青绿色圆柱与扬声器。"><figcaption>封面｜原创场景示意：蓝色方块与青绿色圆柱的位置变化进入连续观察画面，同时显示语音输出。不是任何真实产品界面或测试记录，不代表能够及时纠正或测得时延、准确率。</figcaption></figure>
+<div class="story-body">
+<section><h2>看见画面与持续观察的区别</h2><p>实时AI助手的体验，不仅取决于它能接收哪些信息，还取决于它在回答期间能否继续感知变化。2026年12月16日，Google发布说明称，两款Gemini Live模型在获得授权后均可读取摄像头或共享屏幕画面，而Gemini Live Duplex 1在说话期间仍会继续观察画面。</p></section>
+<section><h2>从全双工音频扩展到视频</h2><p>2026年12月18日，OpenAI发布说明称，GPT-Live-1.2将此前的全双工音频架构扩展至实时视频，使模型能够同时听取语音、输出语音和感知画面。这与Google此次发布指向相近的交互设计方向，但并不意味着两款产品的实际表现相同。</p></section>
+<section><h2>用一次屏幕操作理解差别</h2><p>假设用户共享电脑屏幕，请AI指导软件操作。助手开始讲解后，用户提前点击按钮，界面随即发生变化。如果助手只依据回答前的画面，就可能继续给出已经不适用的指令；如果它在说话期间仍能感知画面，就具备了根据变化调整指导内容的感知基础，但未必能够及时调整。</p></section>
+<figure class="inline-figure"><img class="inline-art" src="../正文配图/02-说话时仍观察机制.png" width="1200" height="760" alt="两种观察的机制对照示意：上方 A 为只在开口前读取一帧的假设，下方 B 为说话期间持续观察，显示语音与画面输入同时进行，并注明感知不等于必然及时纠正。"><figcaption>图｜说话时仍观察的机制对照（原创示意，非实测）。A 是正文中“只依据开口前一帧”的假设；B 对应官方功能描述指向的说话期间持续观察。界面图形为抽象占位，不代表任何真实产品页面，也不表示实测时延、准确率或必然及时纠正。</figcaption></figure>
+<section><h2>把交互时序纳入产品验收</h2><p>设计或选用实时AI助手时，建议重点测试三项体验：一是说话期间能否准确识别画面变化；二是能否选择合适的响应时机，给用户留出操作和思考时间；三是发现用户误操作后能否及时纠正。官方功能描述可以作为制定测试方案的依据，却不能代替真实场景中的体验验证。</p></section>
+</div>
+<footer class="article-end"><hr><p class="attribution">资料归因：Google（2026-12-16）；OpenAI（2026-12-18）。</p></footer>
+</article>
+</div>
+</body>
+</html>

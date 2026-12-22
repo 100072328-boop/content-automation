@@ -1,0 +1,1268 @@
+{
+  "schema_version": "1.1",
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "project_id": "ai-b2b-pilot",
+  "reviewer": "跨行业内容质检 Bot（C05）",
+  "reviewer_role": "C05｜事实品牌媒体与版权",
+  "mode": "internal",
+  "review_work": "W410",
+  "source_work": "W400",
+  "version_id": "v12",
+  "parent_version": "v11",
+  "source_dir": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-真实渲染返工-v12",
+  "source_manifest": "文件清单.json",
+  "package_sha256": "8810c6386697dc27838b90778f9153a1a11417524d4dcc89a101ef0aab963d3b",
+  "reviewed_at": "2026-12-22T10:06:06+08:00",
+  "verdict": "pass",
+  "blocking_count": 0,
+  "blocking_issues": [],
+  "issues": [],
+  "task_status": "internal_c05_review_complete_candidate_only",
+  "publication_status": "not_registered_not_activated_not_published",
+  "verdict_summary": "v12以本地原创、无第三方素材的第三篇封面03及方裁替换旧实拍合成图；本轮独立逐张重开九张最终图并检查，9页结构门禁pass，继承的01/02封面及三张正文图、五份HTML、三篇正文和全56文件绑定均通过。旧B4/B5因相应第三方素材及权利对象从候选移除而关闭，并非取得旧许可或第三方权利确认；无内容阻断。内部C05通过不等同用户最终认可、登记、激活、发布或网关放行。",
+  "reviewed_assets": [
+    {
+      "kind": "cover",
+      "order": 1,
+      "source": "封面/01-验收标准-封面-900x383.png",
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b"
+    },
+    {
+      "kind": "cover",
+      "order": 2,
+      "source": "封面/02-持续观察-封面-900x383.png",
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884"
+    },
+    {
+      "kind": "cover",
+      "order": 3,
+      "source": "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2"
+    },
+    {
+      "kind": "central_square",
+      "order": 4,
+      "source": "封面/01-验收标准-中央方裁-383x383.png",
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5"
+    },
+    {
+      "kind": "central_square",
+      "order": 5,
+      "source": "封面/02-持续观察-中央方裁-383x383.png",
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9"
+    },
+    {
+      "kind": "central_square",
+      "order": 6,
+      "source": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8"
+    },
+    {
+      "kind": "body_image",
+      "order": 7,
+      "source": "正文配图/01-四层业务验收框架.png",
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329"
+    },
+    {
+      "kind": "body_image",
+      "order": 8,
+      "source": "正文配图/02-说话时仍观察机制.png",
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19"
+    },
+    {
+      "kind": "body_image",
+      "order": 9,
+      "source": "正文配图/03-物理AI部署四维.png",
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956"
+    }
+  ],
+  "files": [
+    {
+      "kind": "cover",
+      "order": 1,
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "bytes": 97640,
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "cover",
+      "order": 2,
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "bytes": 103561,
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "cover",
+      "order": 3,
+      "file": "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "bytes": 171744,
+      "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "central_square",
+      "order": 4,
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "bytes": 81693,
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "central_square",
+      "order": 5,
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "bytes": 80133,
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "central_square",
+      "order": 6,
+      "file": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "bytes": 112983,
+      "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "body_image",
+      "order": 7,
+      "file": "正文配图/01-四层业务验收框架.png",
+      "bytes": 268881,
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "body_image",
+      "order": 8,
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "bytes": 312193,
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "body_image",
+      "order": 9,
+      "file": "正文配图/03-物理AI部署四维.png",
+      "bytes": 292296,
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "record",
+      "file": "README.md",
+      "bytes": 2386,
+      "sha256": "656479006205731dfda4ea28007640e5bba4f5a803ceeb2987137fc76fd04106",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "manifest",
+      "file": "SHA256SUMS.txt",
+      "bytes": 5671,
+      "sha256": "a32f00e8c76e84dbba6c3c1e0384461f3c55836d978cc3a9d4379b7a0b29d94e",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "self_review",
+      "file": "出图自审.json",
+      "bytes": 26547,
+      "sha256": "5e7bc66503fd603867aa93fcc77a1e1c4ca2dd8135d1ab7792689d872cc174da",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "source_asset",
+      "file": "制作素材/01-screen.png",
+      "bytes": 83473,
+      "sha256": "a8061e5dc9d3df4782888ca75de65b612f34df4fda763c2b9a37c3cd70fb8c5d",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "source_asset",
+      "file": "制作素材/01-业务核验-写实场景-r3.png",
+      "bytes": 274977,
+      "sha256": "aabe0a1a23c9a1671319efc97e1b6a13c696b06903d43920502936337a96b156",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "source_asset",
+      "file": "制作素材/02-screen.png",
+      "bytes": 140713,
+      "sha256": "f55040b8712738110b4a39f9be849db42c9f37cb87e8f0e2ad18228894d5b260",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "source_asset",
+      "file": "制作素材/02-持续观察-写实场景-r3.png",
+      "bytes": 313177,
+      "sha256": "612351ec98c10159b34b71edf71533dae8240d6a24a18384999ed057badce340",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "source_asset",
+      "file": "制作素材/03-原创机制封面-2x原稿.png",
+      "bytes": 302197,
+      "sha256": "944381c70f9b3bc2ed6852e93703b98ae28c1879d4738fd9c6089d9630db69f0",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "source_asset",
+      "file": "制作素材/帧1.png",
+      "bytes": 60918,
+      "sha256": "263a0bcf0e6f456285baedc301de8989f9ef4261901fbe7377493f70bd8716aa",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "source_asset",
+      "file": "制作素材/帧2.png",
+      "bytes": 60177,
+      "sha256": "530b2e8e847d520dea8c84aec7ab62b5a41ac40a92248096cf69944d8af58325",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "script",
+      "file": "制作脚本/generate_original_cover03.py",
+      "bytes": 13789,
+      "sha256": "880cdf84aa9710d6b4bdbede06102cdbe6c15ad504fee0fc70b3c52472433a61",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "script",
+      "file": "制作脚本/paint_screen_textures_v10.py",
+      "bytes": 2563,
+      "sha256": "bc93f4c649a37efd7578b9aa3fd03ca548cdf0a41754e5dad280434a377bcf01",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "script",
+      "file": "制作脚本/render_scenes_v10-r3.swift",
+      "bytes": 7151,
+      "sha256": "bd8543d5582356728b13310111a8aa803604fe8d7ec4dd444e8be4a2ef94dc22",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "script",
+      "file": "制作脚本/核验与封包v12.py",
+      "bytes": 54340,
+      "sha256": "c5306f68b447cf5bb3a0f725294ee7e2d79105bd8b2eb7e153bfa1d53e5d280f",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "script",
+      "file": "制作脚本/组装v12候选.py",
+      "bytes": 12136,
+      "sha256": "aea152a060767d48a0ce9f0d31e80155e0a36af0a55c227be27a48e93744d6fe",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "record",
+      "file": "发布顺序与标题摘要.json",
+      "bytes": 2793,
+      "sha256": "f29c450954b8124528300c7c3875934eae08f51ffc3199844959e4bee853e0e1",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "record",
+      "file": "发布顺序与标题摘要.md",
+      "bytes": 2128,
+      "sha256": "8be2bc41753adc927c2108dceb8679f21d9620ba9df66d176c874cfe9bd84555",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机宽度合览.png",
+      "bytes": 120801,
+      "sha256": "c8a178b704e802687c1c50513dcb1da63313b071789fd86c7799d5d29bce5b3a",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机预览/01-四层业务验收框架-600px实宽.png",
+      "bytes": 113029,
+      "sha256": "fb52c3fb04415be864fd8bf2744756d471f320644a5eb57cba0f9088b8f8e91d",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机预览/02-说话时仍观察机制-600px实宽.png",
+      "bytes": 137101,
+      "sha256": "037c7292cc26ed4319062fa665d170b1a235b198db2962dc8fa9f7c2fb9e8712",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机预览/03-物理AI部署四维-600px实宽.png",
+      "bytes": 122753,
+      "sha256": "1f4cb0cc083d5fdca14f3683fc83ec8fd9c11f1779a7123e5fa63bf192a50dea",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机预览/中央方裁原寸合览.png",
+      "bytes": 295171,
+      "sha256": "113710ab8878a2735cf12372adeffbe6c89db8fb48eed8a23f2a252c9abf8143",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机预览/单张-360px/01-封面-360px.png",
+      "bytes": 28850,
+      "sha256": "ef7a09232b3fe1c28d9fea4004bef97ebaf8f45011f41d3e602296a7aba8ef1e",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机预览/单张-360px/02-封面-360px.png",
+      "bytes": 31736,
+      "sha256": "291e1b8f62e614b859459b2335cbe094eee54ba55cc87a694ac42d309b4c7b37",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机预览/单张-360px/03-封面-360px.png",
+      "bytes": 48724,
+      "sha256": "ff56afdb366759c1a2f6eadb1867c41bcc419dc72c8892021cbb192a9e1ac7d5",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机预览/单张-600px/03-封面-600px.png",
+      "bytes": 102805,
+      "sha256": "d9b79dc18dcd6b1ae68313c2d28132315be2ad82d4549377d9758ba2e6d74b58",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "preview",
+      "file": "手机预览/正文图600px实宽合览.png",
+      "bytes": 384663,
+      "sha256": "5e1898298c096a7180ef8f2f6439782fd310f020868bbcd113449baa6f11f164",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "html",
+      "file": "整期发布.html",
+      "bytes": 16423,
+      "sha256": "d0854c337f0649568c6805b004d71eb9cf242a3487cec74168551acd7589732d",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "html",
+      "file": "整期预览.html",
+      "bytes": 16660,
+      "sha256": "429c36a42a612d34f9ff9a33a58517888a0faeafb6a125e3e86ae8dfee500469",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "manifest",
+      "file": "文件清单.json",
+      "bytes": 15743,
+      "sha256": "8810c6386697dc27838b90778f9153a1a11417524d4dcc89a101ef0aab963d3b",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "manifest",
+      "file": "文件清单.md",
+      "bytes": 8745,
+      "sha256": "2bf73127dbc37521fc967b94312e3b30dfb469a810fa68cc719bec36a7e3d101",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "license",
+      "file": "来源与许可.json",
+      "bytes": 8895,
+      "sha256": "6d44beb56f9a98f609cd395e3be52e066b28116ae6e642109b2ff099c228c0a7",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "license",
+      "file": "来源与许可.md",
+      "bytes": 3588,
+      "sha256": "7550375d9aef841b7cf8263e99d01fb43577c11aba9ef1d2669f4a40392c0a79",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "evidence",
+      "file": "检查/v11只读锚点.json",
+      "bytes": 1764,
+      "sha256": "d640de81762f2a6d0636e1356582d60dea7d75d690a001eb0486b99b5b704ff9",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "evidence",
+      "file": "检查/本地文件与HTML核验.json",
+      "bytes": 11266,
+      "sha256": "f742b0459af246f552ae097f98fd49b694a71bec2587767befffcb2b7e96c042",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "evidence",
+      "file": "检查/索引更新记录.json",
+      "bytes": 5400,
+      "sha256": "273d94ac1240536f56bac6e2c735678cf5d8e1f05dfbc4b84f01af605475be75",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "evidence",
+      "file": "检查/继承文件.json",
+      "bytes": 10689,
+      "sha256": "5c1ad39966b3df36c4e9bca3f2cb4b7ec9cb628aef4d3c5c7980034e411a375e",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "record",
+      "file": "正文配图规划与落位.md",
+      "bytes": 946,
+      "sha256": "a3bb6259c23212cfcc12393b182054a0c56dfe72a6ce350f8227614fef692aec",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "record",
+      "file": "版本登记规格.json",
+      "bytes": 2964,
+      "sha256": "f36fd7940cf6c14d96064e67e223857760f0533f824ba780e624b7aa9d3e0df3",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "license",
+      "file": "素材清单.json",
+      "bytes": 15187,
+      "sha256": "48914dc34ff7d48512fe66a9b4306459936deb6751b6a6bc58988dc001548c0b",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "license",
+      "file": "素材清单.md",
+      "bytes": 3687,
+      "sha256": "7fe4e90a7f46ab8f77d7d76991d12d77effebc3c4213fd301ad6ce729fbf3d4c",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "license",
+      "file": "证据/Noto-Sans-CJK-SIL-OFL-1.1.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "evidence",
+      "file": "证据/正式刊期文章与证据绑定.json",
+      "bytes": 7424,
+      "sha256": "346a5c024398a883c8b0bbe9735e26a7fadb4bac75914c90920545ad97f0ae29",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "self_review",
+      "file": "逐图自审.md",
+      "bytes": 14825,
+      "sha256": "57d71a5fa797cf94fc9e16e6cf93a58999d499d4fb27f723ce32e3a65d0840a1",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "html",
+      "file": "逐篇发布/01-AI越快越强-任务验收标准.html",
+      "bytes": 8471,
+      "sha256": "4970eb2ef41f418ddd8f10ec7b9844a444c5444c80a0d9a433623999c55a5564",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "html",
+      "file": "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+      "bytes": 6624,
+      "sha256": "f74042e9baac98dedc9a54133004689b1dae9a87986496aa6856b0f6c1dc1a52",
+      "hash_matches_anchor": true
+    },
+    {
+      "kind": "html",
+      "file": "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html",
+      "bytes": 7216,
+      "sha256": "e1b62f5065461deaa3bb99262c86e472895996caebb9812b3841ad21f6810d01",
+      "hash_matches_anchor": true
+    }
+  ],
+  "concrete_structure_gate": {
+    "schema_version": "1.1",
+    "result": "pass",
+    "scope": "C05 W410独立阅读v12九张实际最终PNG后填写；未照抄C03自审或v11报告。",
+    "card_order": [
+      "封面/01-验收标准-封面-900x383.png",
+      "封面/02-持续观察-封面-900x383.png",
+      "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "封面/01-验收标准-中央方裁-383x383.png",
+      "封面/02-持续观察-中央方裁-383x383.png",
+      "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "正文配图/01-四层业务验收框架.png",
+      "正文配图/02-说话时仍观察机制.png",
+      "正文配图/03-物理AI部署四维.png"
+    ],
+    "card_sha256": [
+      "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+      "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+      "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956"
+    ],
+    "structure_review": [
+      {
+        "page": 1,
+        "order": 1,
+        "kind": "cover",
+        "file": "封面/01-验收标准-封面-900x383.png",
+        "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+        "width": 900,
+        "height": 383,
+        "presence": "present",
+        "structure": "pass",
+        "proportion": "pass",
+        "perspective": "pass",
+        "connections": "pass",
+        "evidence": "实际打开第1页900×383原图：深蓝背景、双行标题与红色拒收提示齐全；左侧AI输出“高风险投诉→普通队列”与右侧“人工复核”对照清楚，底部“关键错误·不予验收”未截断；屏幕、支架、键盘和鼠标的空间关系连续，文字未压住主体。",
+        "objects": [
+          {
+            "name": "显示器及支架",
+            "kind": "equipment",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "成品中屏体外框四边连续闭合，前框与右侧厚度方向一致；屏底中央银灰立柱下接扁平底座，连接清楚，底座位于键盘后方的桌面；屏幕与支撑体量正常，无弯折、错位或漂浮。",
+            "reference": "实际打开第1页及同包1800×766的“制作素材/01-业务核验-写实场景-r3.png”；以矩形屏壳、立柱与脚座的承托连接和同一桌面透视方向作结构参照。"
+          },
+          {
+            "name": "键盘",
+            "kind": "product",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "画面下部横置键盘的暗色键帽成排落于较浅薄底板，键列方向与底板一致；底板在屏座前方，与屏座有正常前后遮挡而非融接，未见键列错位或外壳断裂。",
+            "reference": "实际打开第1页及同包1800×766原场景；依据成排键帽落在薄底板、底板落在桌面且与屏座前后错开的结构核验。"
+          },
+          {
+            "name": "鼠标",
+            "kind": "product",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "右下小型鼠标外缘连续呈圆弧壳，位于键盘右侧并与键盘留有间距；体量显著小于键盘，底缘贴合同一桌面，未见连到键盘、支架或底座。",
+            "reference": "实际打开第1页及同包1800×766原场景；依据独立小型弧壳与同一桌面接触、并与键鼠其余部件分离的空间关系。"
+          }
+        ],
+        "notes": "第1页为继承自v11的原创通用几何场景；这里按本轮实际成品独立查看，不引用C03结论。"
+      },
+      {
+        "page": 2,
+        "order": 2,
+        "kind": "cover",
+        "file": "封面/02-持续观察-封面-900x383.png",
+        "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+        "width": 900,
+        "height": 383,
+        "presence": "present",
+        "structure": "pass",
+        "proportion": "pass",
+        "perspective": "pass",
+        "connections": "pass",
+        "evidence": "实际打开第2页900×383原图：“说话时仍在观察”标题与副标题完整；屏内A窗左青柱/右蓝块、B窗左蓝块/右青柱的换位可读，底部青色语音条、左前扬声器、右前白托板及板上蓝块/青柱均在画内，前景与屏幕层次明确，无重叠截断。",
+        "objects": [
+          {
+            "name": "持续观察终端与支架",
+            "kind": "equipment",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "成品中终端外框四边直、边角连续，A/B两窗与语音条都在显示面内；银灰立柱从屏底向下接横向脚座，脚座位于左前扬声器后方；屏体、立柱与脚座方向一致，无断裂或错位。",
+            "reference": "实际打开第2页及同包1800×766的“制作素材/02-持续观察-写实场景-r3.png”；以屏框、中央立柱与扁底座连接及桌面前后关系为参照，并对照内部“帧1.png／帧2.png”。"
+          },
+          {
+            "name": "左前圆柱扬声器",
+            "kind": "product",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "左前深青圆柱扬声器的椭圆顶面、青色环、侧壁和椭圆底缘连续；它直立于台面，与后方银灰屏脚座分离，不是显示器支脚；高度低于屏体，体量与位置正常。",
+            "reference": "实际打开第2页及1800×766原场景；以圆柱体顶面椭圆、竖直侧壁、底缘闭合以及独立落桌关系核验，并与后方屏座区分。"
+          },
+          {
+            "name": "前景蓝色方块",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "右前白托板上的蓝色方块可见顶面与两个侧面，直棱在各面汇聚一致；底面落在白托板左半，与右侧青绿圆柱留有间隔，未穿入托板、屏幕或扬声器。",
+            "reference": "实际打开第2页及1800×766原场景；依据方块三面直棱的平行/汇聚关系与白板实际承托位置。"
+          },
+          {
+            "name": "前景青绿色圆柱",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "白托板右半的青绿圆柱有完整椭圆顶面、竖直侧壁与底缘，落在托板平面；与左侧蓝块并排而留缝，圆柱顶面椭圆倾向与全场景一致，未见扭曲或悬浮。",
+            "reference": "实际打开第2页及1800×766原场景；依据圆柱顶面椭圆、直立侧壁、底缘与托板接触关系。"
+          },
+          {
+            "name": "前景白色托板",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "右下白色托板可见圆角、前缘和右侧厚度；蓝块与青绿圆柱实际由它承托，呈共同平面；托板在显示器脚座右前方，不连接屏体或左侧扬声器，边缘连续。",
+            "reference": "实际打开第2页及1800×766原场景；以薄板厚度、圆角闭合及其对两个前景几何体的承托关系为结构依据。"
+          },
+          {
+            "name": "屏内A窗物组",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "A窗浅色小托板上有左青绿圆柱、右蓝方块；圆柱椭圆顶与侧壁、蓝块顶面与侧面均连续，两者底部在小托板内，被A窗边框正常限定，没有越窗框或互相穿插。",
+            "reference": "实际打开第2页屏内A窗，并核对同包“制作素材/帧1.png”和本地SceneKit通用几何；以共用托板的承托、物体的椭圆/直棱及窗框限制为基准。"
+          },
+          {
+            "name": "屏内B窗物组",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "B窗内换为左蓝方块、右青绿圆柱，换位清楚；蓝块三向棱边与青柱椭圆顶、直立侧壁完整，两者都落在同一浅色小托板，未越出B窗或遮住下方语音条。",
+            "reference": "实际打开第2页屏内B窗，并核对同包“制作素材/帧2.png”和本地SceneKit通用几何；以前后两窗的对应几何与窗框边界作基准。"
+          }
+        ],
+        "notes": "第2页是继承自v11的原创通用几何场景；A/B窗的换位对应变化，前景物组与屏内物组分属不同空间层。"
+      },
+      {
+        "page": 3,
+        "order": 3,
+        "kind": "cover",
+        "file": "封面/03-物理AI交付-原创机制封面-900x383.png",
+        "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+        "width": 900,
+        "height": 383,
+        "presence": "none",
+        "objects": [],
+        "structure": "not_applicable",
+        "proportion": "not_applicable",
+        "perspective": "not_applicable",
+        "connections": "not_applicable",
+        "evidence": "实际打开第3页900×383原图：标题“从演示到交付／还有几道门槛”、副题、01–04四道圆角关卡及四组维度标签完整；画面仅深蓝渐变、文字、圆角框、点线光路、光点和装饰性英文，无真实或仿真的具象主体。",
+        "no_object_reason": "全页是平面抽象机制/文字排版：四道等宽圆角矩形门、编号、四组标签、点线和光路都属图形符号，不是车辆、机器人、人体、建筑、机械、设备或可识别的产品外观。",
+        "notes": "新封面03为W400本地从零绘制；本页无具象主体，四个结构检查不适用，不能把抽象关卡误记为结构pass或漏记具象物。"
+      },
+      {
+        "page": 4,
+        "order": 4,
+        "kind": "central_square",
+        "file": "封面/01-验收标准-中央方裁-383x383.png",
+        "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+        "width": 383,
+        "height": 383,
+        "presence": "present",
+        "structure": "pass",
+        "proportion": "pass",
+        "perspective": "pass",
+        "connections": "pass",
+        "evidence": "实际打开第4页383×383方裁原图：主副标题、完整屏框、支架底座、键盘和鼠标均在画内，右侧鼠标有留边，屏体四边与支撑连接保留；本页独立判断，与第1页对应裁区逐像素一致仅作辅助。",
+        "objects": [
+          {
+            "name": "显示器及支架",
+            "kind": "equipment",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "方裁中屏幕四边、右侧边角与厚度均仍可见；屏底中间立柱接至扁底座，底座位于键盘后方。屏幕未切边，立柱与底座没有脱接，屏体/支架比例及透视与整机场景一致。",
+            "reference": "本页实际方裁；并对照同包1800×766的“制作素材/01-业务核验-写实场景-r3.png”以及该页对应宽版裁区(258,0,641,383)。"
+          },
+          {
+            "name": "键盘",
+            "kind": "product",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "方裁画面下部可见较浅薄底板和成排暗色键帽，键列方向一致；键盘位于支架底座前方，正常前后遮挡仍可辨，未被裁掉关键键区，未见底板断裂或键帽错位。",
+            "reference": "本页实际方裁；并对照同包1800×766原场景及通用键盘的薄底板—成排键帽结构。"
+          },
+          {
+            "name": "鼠标",
+            "kind": "product",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "方裁右下角仍见完整的小鼠标弧壳，与键盘之间留有间距且右侧留边；底缘位于桌面，大小显著小于键盘，不与键盘或屏座相接。",
+            "reference": "本页实际方裁；并对照同包1800×766原场景中独立放置的小型弧壳。"
+          }
+        ],
+        "notes": "方裁与第1页宽版对应裁区(258,0,641,383)逐像素一致；方裁内各关键主体及连接完整。"
+      },
+      {
+        "page": 5,
+        "order": 5,
+        "kind": "central_square",
+        "file": "封面/02-持续观察-中央方裁-383x383.png",
+        "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+        "width": 383,
+        "height": 383,
+        "presence": "present",
+        "structure": "pass",
+        "proportion": "pass",
+        "perspective": "pass",
+        "connections": "pass",
+        "evidence": "实际打开第5页383×383方裁原图：标题、屏体A/B两窗、语音条、左前扬声器及右前白托板/蓝块/青柱均在画内，显示器支架仍连接，各物未被切掉关键部位；本页独立判断，裁剪像素一致仅作辅助。",
+        "objects": [
+          {
+            "name": "持续观察终端与支架",
+            "kind": "equipment",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "方裁内屏框四边仍闭合，屏底银灰立柱直落至扁底座；脚座位于左前扬声器后、白托板左后。A/B窗与底部语音条都留在显示面内，比例和透视一致，没有裁断支撑或窗框。",
+            "reference": "本页实际方裁；并对照同包1800×766的“制作素材/02-持续观察-写实场景-r3.png”与对应宽版裁区(258,0,641,383)。"
+          },
+          {
+            "name": "左前圆柱扬声器",
+            "kind": "product",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "左侧深青圆柱的椭圆顶面、青色环、侧壁和底缘在方裁中完整；独立直立落于台面，与屏右下脚座及前景白托板分开，体量正常，未见裁切、扭曲或悬浮。",
+            "reference": "本页实际方裁；并对照同包1800×766原场景中扬声器与后方屏座分离的圆柱几何。"
+          },
+          {
+            "name": "前景蓝色方块",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "右前白托板左半的蓝方块顶面及侧面直棱可见，棱线方向一致；底面落在白板上、与右侧青柱留缝，未穿入白板或屏幕，物体未被方裁边缘切断。",
+            "reference": "本页实际方裁；并对照同包1800×766原场景里由白托板承托的方块几何。"
+          },
+          {
+            "name": "前景青绿色圆柱",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "右前白托板上的青绿圆柱具有完整椭圆顶、直立侧壁和底缘，立在托板右半；与左边蓝块留出间隔，顶面朝向与其他圆柱一致，未见倾斜、断裂或出框。",
+            "reference": "本页实际方裁；并对照同包1800×766原场景里同托板上的圆柱几何与相邻蓝块间距。"
+          },
+          {
+            "name": "前景白色托板",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "白托板在方裁中仍见圆角前缘、右缘和厚度，蓝块与青柱由它共同承托；托板位于屏座右前方，与左侧扬声器、后方屏体均分开，轮廓闭合且未切边。",
+            "reference": "本页实际方裁；并对照同包1800×766原场景中的薄板圆角、厚度与承托关系。"
+          },
+          {
+            "name": "屏内A窗物组",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "A窗浅色小托板、左青绿圆柱和右蓝方块在方裁里仍可辨；圆柱椭圆顶与侧壁、蓝块直棱连续，两者底部处在A窗托板内，受窗框限定，未溢到B窗或语音条。",
+            "reference": "本页实际方裁；并对照同包“制作素材/帧1.png”和A/B整屏布局。"
+          },
+          {
+            "name": "屏内B窗物组",
+            "kind": "other",
+            "checks": {
+              "structure": "pass",
+              "proportion": "pass",
+              "perspective": "pass",
+              "connections": "pass"
+            },
+            "evidence": "B窗为左蓝方块、右青绿圆柱，与A窗换位关系在方裁内仍清楚；蓝块各面棱线、青柱椭圆顶及侧壁完整，均落入浅色托板，不越出B窗，也没有与前景物组混接。",
+            "reference": "本页实际方裁；并对照同包“制作素材/帧2.png”和A/B整屏布局。"
+          }
+        ],
+        "notes": "方裁与第2页宽版对应裁区(258,0,641,383)逐像素一致；前景与屏内物体均保留。"
+      },
+      {
+        "page": 6,
+        "order": 6,
+        "kind": "central_square",
+        "file": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+        "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+        "width": 383,
+        "height": 383,
+        "presence": "none",
+        "objects": [],
+        "structure": "not_applicable",
+        "proportion": "not_applicable",
+        "perspective": "not_applicable",
+        "connections": "not_applicable",
+        "evidence": "实际打开第6页383×383方裁原图：双行主标题、副题、01–04四关及“自主程度／环境适配／运行可靠性／交付条件”四组标签全部入画，两侧有留边，无切字、重叠或漏项；纯平面文字、圆角框、光路线和点状装饰，无具象物。",
+        "no_object_reason": "本页是抽象四关机制的文字/图形排版；圆角关卡、编号、箭头、光路、背景英文/光点均非真实或仿真的车辆、机器人、人体、建筑、设备或产品外观，不适用具象结构四项。",
+        "notes": "新封面03方裁继承同轮本地原创Pillow图案；无任何第三方照片、人物、品牌标识、车辆或产品外观。"
+      },
+      {
+        "page": 7,
+        "order": 7,
+        "kind": "body_image",
+        "file": "正文配图/01-四层业务验收框架.png",
+        "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+        "width": 1200,
+        "height": 760,
+        "presence": "none",
+        "objects": [],
+        "structure": "not_applicable",
+        "proportion": "not_applicable",
+        "perspective": "not_applicable",
+        "connections": "not_applicable",
+        "evidence": "实际打开第7页1200×760原图：冷白底上的四层横带按01–04排列，“关键错误”红标“一票否决”及“触发即不得进入后续业务流程”清楚，后三层说明与底部“纯示意：无数值、比例、权重或模型排名”无遮挡；只有文字、色带、编号、箭头。",
+        "no_object_reason": "全页为四层业务验收框架的二维文字与色带示意，没有人物、车辆、设备、建筑或其他具象物；彩色横带与箭头是分类图形，不是真实场景结构。",
+        "notes": "本页与v11逐字节一致；仍由本轮重新打开实际1200×760原图和600px预览判断。"
+      },
+      {
+        "page": 8,
+        "order": 8,
+        "kind": "body_image",
+        "file": "正文配图/02-说话时仍观察机制.png",
+        "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+        "width": 1200,
+        "height": 760,
+        "presence": "none",
+        "objects": [],
+        "structure": "not_applicable",
+        "proportion": "not_applicable",
+        "perspective": "not_applicable",
+        "connections": "not_applicable",
+        "evidence": "实际打开第8页1200×760原图：上方A灰区“假设：只依据开口前的一帧”与下方B绿区“说话期间持续观察”分层清楚；卡片、青色连线/箭头、绿色观察条和蓝色语音条有序，“非实测”及“感知基础≠及时纠正”未被遮挡；均为抽象占位线框、色块和文字。",
+        "no_object_reason": "只有二维机制对照的文字卡片、色块、箭头和UI占位线框，用来表示观察时序；没有真实设备、真实界面、人物、车辆或其他具象主体，不能把示意卡片当作实体结构。",
+        "notes": "本页与v11逐字节一致；A为正文假设、B对应官方功能描述指向的机制，非实验记录。"
+      },
+      {
+        "page": 9,
+        "order": 9,
+        "kind": "body_image",
+        "file": "正文配图/03-物理AI部署四维.png",
+        "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+        "width": 1200,
+        "height": 760,
+        "presence": "none",
+        "objects": [],
+        "structure": "not_applicable",
+        "proportion": "not_applicable",
+        "perspective": "not_applicable",
+        "connections": "not_applicable",
+        "evidence": "实际打开第9页1200×760原图：“能演示≠能交付”标题下四张白卡等宽排列，01操作方式/自主程度、02环境适配、03运行可靠性、04实际交付条件及各自“先问/核验什么”文字齐全，底部说明完整；仅文字卡片与符号，无车辆、机器人或真实设备。",
+        "no_object_reason": "全页是物理AI部署四维的文字卡片和抽象符号，未绘制车辆、机器人、设备、人物或任何真实产品/场景；四卡并列是核验问题，不是量化图表或具象主体。",
+        "notes": "本页与v11逐字节一致；画面和HTML图注均限定并非成熟度评分、产品排名或企业已达阶段。"
+      }
+    ],
+    "coverage": "九页全部覆盖：第1–3页三横版封面，第4–6页对应中央方裁，第7–9页三正文图；逐页独立绑定实际SHA-256。present页逐物四项均pass，none页objects为空并写明无具象理由。",
+    "limitations": "只读静态图与本地预览；未做真实公众号客户端压缩、渲染或发布测试。结构审查针对本页实际可见物体，不将平面圆形/抽象文字误记为具象主体。"
+  },
+  "checks": [
+    {
+      "item": "项目运行状态",
+      "status": "pass",
+      "evidence": "写入前实际运行python3 -B -m opsloop.project_control status，mode=running，changedAt=lastResetAt=null。"
+    },
+    {
+      "item": "送检锚点与全56文件绑定",
+      "status": "pass",
+      "evidence": "文件清单.json SHA与任务给定8810c638…963d3b一致；出图自审.json与版本登记规格.json的实际SHA也分别匹配任务锚点。清单53条、SHA256SUMS 55条全部逐字节重算匹配；两索引文件与SHA自身三个自引用排除项按实际文件单独实算，合计56文件全部列入本报告files。"
+    },
+    {
+      "item": "九张最终PNG解码、尺寸与哈希",
+      "status": "pass",
+      "evidence": "九张由Pillow实际解码为RGB PNG，尺寸依次三组900×383/383×383/1200×760；SHA-256逐张实算并与送检锚点及任务给定新封面03双锚一致。"
+    },
+    {
+      "item": "方裁与手机预览",
+      "status": "pass",
+      "evidence": "三组方裁分别与对应900×383封面(258,0,641,383)逐字节RGB一致；三个360预览、03的600预览、三个正文600px实宽预览分别与LANCZOS精确缩放逐像素一致。实际打开三张360、03的600、三张正文600、手机宽度合览、正文合览及中央方裁原寸合览。"
+    },
+    {
+      "item": "独立视觉与1.1结构硬门禁",
+      "status": "pass",
+      "evidence": "本轮实际逐张打开九张最终PNG，并查看1800×766业务核验/持续观察原场景及03原创2x原稿。present页为第1、2、4、5页，共20个逐物记录，structure/proportion/perspective/connections均pass；第3、6、7、8、9页无具象主体。项目validate_structure_review实际返回passed=true、blocking=[]、failed=false、unknown=false。"
+    },
+    {
+      "item": "新旧版本范围及旧版只读",
+      "status": "pass",
+      "evidence": "v11实际97文件、v12实际56文件；同路径48中25逐字节同、23改；v11独有49，v12新增8。九张最终图中七张与v11逐字节一致（封面01/02及两组方裁、三正文图），新03横版/方裁为v12新文件；逐篇01/02 HTML逐字节同。v11清单/SHA与W374两报告实际SHA匹配任务历史锚点，仍只读保留。"
+    },
+    {
+      "item": "五份读者可见HTML与引用",
+      "status": "pass",
+      "evidence": "解析整期发布、整期预览和三篇逐篇HTML：无a/href、script、iframe、外部CSS/资源；可见文本及原始HTML无http/www/外链来源，无来源链接分节、无AI参与说明。所有img引用（整期各6张、逐篇各2张）均解析到v12实际文件。文本diff显示相对v11只改第三篇封面路径/alt/图注及内部预览版号文字。"
+    },
+    {
+      "item": "事实、归因与限定",
+      "status": "pass",
+      "evidence": "逐篇读全三篇最终正文和图注：关键数字、主体、日期与报道层级均有归因；模型评测、官方描述、产品定位、路测阶段、平台复用等限定保留，没有把机制示意变为实测或商业结果。新03为四维并列核验关卡，图注和HTML均注明非成熟度评分、非排名、非企业已达阶段。"
+    },
+    {
+      "item": "标题、摘要、作者与字数",
+      "status": "pass",
+      "evidence": "最终HTML重算三篇标题22/18/22、摘要88/75/79、作者远朔科技、正文非空白1131/496/575，与版本登记规格、发布顺序摘要一致；主文800–1200、两副文400–600在规则内。"
+    },
+    {
+      "item": "内容表达与读者呈现",
+      "status": "pass",
+      "evidence": "分享与分析为主；“用户提前点击按钮”为案例动作，“采购方仍需关注”为分析，测试/考察建议只在方法主题需要处出现，未见尾部互动CTA或默认劝告；标题与核心一致，图、封面、尾注无AI参与说明。无来源URL、可点击来源链接或“来源”分节。"
+    },
+    {
+      "item": "来源、原创与许可",
+      "status": "pass",
+      "evidence": "v12 external_materials为空，无jpg/zip/旧照片/许可伴随依赖；新03及方裁由本地Pillow脚本绘制纯抽象门形/文字/光路，无外部图片输入或生图模型。01/02继承的自制SceneKit通用几何场景实际未见真人、真实品牌或第三方照片。本地Noto Sans CJK为OFL1.1，许可文本在包内且不另行分发字体文件；无第三方署名/同许可/独立许可伴随待办。"
+    },
+    {
+      "item": "历史B4/B5与旧问题关闭",
+      "status": "pass",
+      "evidence": "W374的B4（实际公众号渠道履约unknown）与B5（Tesla等第三方商标/产品外观权益unknown）均由本次换材直接移除旧第三方图及读者图注而关闭：新03无第三方摄影、无人物/车辆/品牌标识/产品外观可再许可；不是宣称旧渠道许可已获或旧权利已确认。B1/B2已独立重看仍pass；B3旧实拍对象已被无具象原创图替换，不存在待放行具象结构。"
+    },
+    {
+      "item": "实际公众号客户端压缩与正式发布",
+      "status": "not_checked",
+      "evidence": "未登录、未上传、未调用发布；实际公众号压缩、分享卡显示、原生标识与发布时点由D01/授权责任人另行处理。本轮为本地HTML和360/600静态预览的内部候选检查，不外生外部调用。"
+    }
+  ],
+  "content_fact_matrix": [
+    {
+      "order": 1,
+      "title": "AI越快越强，企业越需要重新设计任务验收标准",
+      "status": "pass",
+      "checked": [
+        "Gemini Helium最低档59%限定为Artificial Analysis该评测经IT之家转述，非全业务错误率",
+        "FLE v1.0 28项中27项设89条硬标准，仅作机制借鉴",
+        "UBC Sauder 111家媒体/107万多篇/7.6%/可见信源-6%限定特定样本，可见信源不等同准确性",
+        "AWS SageMaker AI optimizer与Google Research Model Specializer仅作方法/决策思路，不保证效果",
+        "四层验收框架是作者建议，无数值、权重、比例、模型排名或额外实验结果"
+      ],
+      "limits_preserved": true
+    },
+    {
+      "order": 2,
+      "title": "实时AI的新变化：说话时仍能观察画面",
+      "status": "pass",
+      "checked": [
+        "Google Gemini Live官方功能描述与OpenAI GPT-Live-1.2官方描述分别归因，官方≠实测",
+        "A仅开口前一帧为假设，B为持续观察机制，界面为抽象占位",
+        "未声称及时纠正，不测时延/准确率，图注明确非实测",
+        "三项测试为方法建议，无尾部CTA"
+      ],
+      "limits_preserved": true
+    },
+    {
+      "order": 3,
+      "title": "从机器人演示到自动驾驶路测，真实交付仍有门槛",
+      "status": "pass",
+      "checked": [
+        "Voxel现场演示为远程操作，不证明自主作业",
+        "天轶3.0为产品发布与定位，不等于实际运行表现",
+        "L4公开道路测试不等于商业运营或消费者可用",
+        "GXR左右舵共平台不等于各地已完成环境适配",
+        "新封面03四关为并列核验维度，非成熟度评分/排名/企业已达阶段；图注和版式体现"
+      ],
+      "limits_preserved": true
+    }
+  ],
+  "inheritance_scope": {
+    "v11_actual_files": 97,
+    "v12_actual_files": 56,
+    "common_paths": 48,
+    "common_paths_byte_identical": 25,
+    "common_paths_changed": 23,
+    "only_in_v11": 49,
+    "only_in_v12": 8,
+    "final_images_byte_identical_to_v11": [
+      "封面/01-验收标准-封面-900x383.png",
+      "封面/02-持续观察-封面-900x383.png",
+      "封面/01-验收标准-中央方裁-383x383.png",
+      "封面/02-持续观察-中央方裁-383x383.png",
+      "正文配图/01-四层业务验收框架.png",
+      "正文配图/02-说话时仍观察机制.png",
+      "正文配图/03-物理AI部署四维.png"
+    ],
+    "new_or_replaced_final_images": [
+      "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "封面/03-物理AI交付-原创机制中央方裁-383x383.png"
+    ],
+    "byte_identical_reader_html": [
+      "逐篇发布/01-AI越快越强-任务验收标准.html",
+      "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html"
+    ],
+    "changed_reader_html": [
+      "整期发布.html",
+      "整期预览.html",
+      "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html"
+    ],
+    "reader_text_diff_scope": "相对v11，三份含第三篇封面的HTML仅第三篇封面图注由旧Tesla实拍署名/许可说明改为原创抽象机制示意，图片路径随新03；内部整期预览另将两处v11版号改为v12。01/02逐篇HTML文本与字节均未改，其他正文、标题、摘要、作者不变。",
+    "v11_archive_preserved": true,
+    "old_report_hashes_verified": {
+      "json": "417ac2d4de1007cfc9aa80bf369e31fa19593c36758788063d9d953946736ddc",
+      "md": "2afb58466d9f19fc2e4a0ae103324da933abd87b894af9a504c123a8e9ac9be1"
+    }
+  },
+  "prior_issue_resolution": [
+    {
+      "id": "B1",
+      "prior_status": "v11 W374 pass；仅作历史锚点",
+      "current_status": "pass",
+      "evidence": "本轮独立打开第1/4页，业务核验对照、红拒收带、标题与方裁主体完整；非企业记录或实测。"
+    },
+    {
+      "id": "B2",
+      "prior_status": "v11 W374 pass；仅作历史锚点",
+      "current_status": "pass",
+      "evidence": "本轮独立打开第2/5页，A/B换位、持续观察与语音条关系、前景几何均明确；非真实系统或实测。"
+    },
+    {
+      "id": "B3",
+      "prior_status": "v11 W374 pass（旧实拍04/06结构）",
+      "current_status": "closed_by_replacement_no_concrete_object",
+      "evidence": "v12实际新03及方裁为纯抽象关卡/文字，无旧Optimus/Cybercab/人物/车辆/设备，因此旧结构对象不存在，而非沿用旧pass。"
+    },
+    {
+      "id": "B4",
+      "prior_status": "unknown（实际公众号渠道许可履约）",
+      "current_status": "closed_by_material_replacement",
+      "evidence": "旧CC BY-SA照片及衍生、旧许可伴随ZIP、图内许可说明均不进入v12；新03/方裁无第三方材料，因此不再存在该材料的署名、同许可、原件定位或渠道履行待办。未主张已取得旧渠道许可。"
+    },
+    {
+      "id": "B5",
+      "prior_status": "unknown（Tesla等商标/产品外观第三方权益）",
+      "current_status": "closed_by_material_replacement",
+      "evidence": "新03/方裁无真实产品、品牌标识或旧人物/车辆；旧第三方图仅留v11只读历史，不进入读者可见候选。未主张已取得旧第三方权益确认。"
+    }
+  ],
+  "license_compliance": {
+    "status": "not_applicable_no_third_party_material_in_current_v12_candidate",
+    "third_party_material_count_in_v12": 0,
+    "external_materials_declared": [],
+    "legacy_third_party_media_present_in_final_or_source_assets": false,
+    "legacy_tokens_in_internal_audit_only": "v12的制作脚本/核验与封包v12.py及来源与许可/说明中可能保留旧术语作清理断言或历史说明；最终九图和五份读者HTML不含旧品牌/旧摄影作者/CC BY-SA媒体与图注。仅v11历史目录保留旧实拍、许可伴随ZIP和源文件。",
+    "new_cover03": {
+      "origin": "本地Pillow从零绘制的抽象机制/文字图",
+      "script": "制作脚本/generate_original_cover03.py",
+      "raw_2x": "制作素材/03-原创机制封面-2x原稿.png",
+      "external_images_or_paid_generation": false,
+      "trademarks_persons_product_likeness": false
+    },
+    "inherited_cover01_02_and_body_images": {
+      "origin": "C03本地通用几何SceneKit/Metal绘制或本地Pillow机制图；无真实品牌型号、无外部摄影、无真人。Pillow实际解码为PNG。",
+      "source_assets_in_v12": [
+        "制作素材/01-业务核验-写实场景-r3.png",
+        "制作素材/02-持续观察-写实场景-r3.png"
+      ]
+    },
+    "font": {
+      "name": "Noto Sans CJK",
+      "license": "SIL OFL 1.1",
+      "included_license_file": "证据/Noto-Sans-CJK-SIL-OFL-1.1.txt",
+      "only_rasterized_in_output_no_font_file_redistributed": true
+    },
+    "legal_limit": "本报告核验素材依赖与可见素材来源，不作为原创作品著作权归属的律师意见或平台法律审查。当前无非第三方许可/版权伴随分发待办。"
+  },
+  "coverage": {
+    "visual_scope": "C05 W410亲自使用图像读取工具打开v12实际最终PNG九张（非缩略图、非C03自审、非旧版图），并独立逐页逐物判断；另打开实际手机预览、合览与高分辨率制作素材作为参照。",
+    "final_images_actually_opened": [
+      "封面/01-验收标准-封面-900x383.png",
+      "封面/02-持续观察-封面-900x383.png",
+      "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "封面/01-验收标准-中央方裁-383x383.png",
+      "封面/02-持续观察-中央方裁-383x383.png",
+      "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "正文配图/01-四层业务验收框架.png",
+      "正文配图/02-说话时仍观察机制.png",
+      "正文配图/03-物理AI部署四维.png"
+    ],
+    "preview_images_actually_opened": [
+      "手机预览/单张-360px/01-封面-360px.png",
+      "手机预览/单张-360px/02-封面-360px.png",
+      "手机预览/单张-360px/03-封面-360px.png",
+      "手机预览/单张-600px/03-封面-600px.png",
+      "手机宽度合览.png",
+      "手机预览/01-四层业务验收框架-600px实宽.png",
+      "手机预览/02-说话时仍观察机制-600px实宽.png",
+      "手机预览/03-物理AI部署四维-600px实宽.png",
+      "手机预览/正文图600px实宽合览.png",
+      "手机预览/中央方裁原寸合览.png"
+    ],
+    "working_sources_actually_opened": [
+      "制作素材/01-业务核验-写实场景-r3.png",
+      "制作素材/02-持续观察-写实场景-r3.png",
+      "制作素材/03-原创机制封面-2x原稿.png"
+    ],
+    "html_documents_actually_parsed": [
+      "整期发布.html",
+      "整期预览.html",
+      "逐篇发布/01-AI越快越强-任务验收标准.html",
+      "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+      "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html"
+    ],
+    "structure_review_pages": 9,
+    "structure_review_present_pages": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "structure_review_concrete_objects": 20,
+    "structure_review_none_pages": [
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "hash_binding": {
+      "v12_actual_files": 56,
+      "review_files": 56,
+      "manifest_listed_files": 53,
+      "sha256sums_lines": 55,
+      "manifest_matches": 53,
+      "sha256sums_matches": 55,
+      "report_files_all_actual": true,
+      "self_exclusions_explained": true
+    },
+    "pixel_checks": {
+      "central_crop_exact_equal": [
+        {
+          "cover": "封面/01-验收标准-封面-900x383.png",
+          "crop": "封面/01-验收标准-中央方裁-383x383.png",
+          "exact_rgb_pixel_equal": true
+        },
+        {
+          "cover": "封面/02-持续观察-封面-900x383.png",
+          "crop": "封面/02-持续观察-中央方裁-383x383.png",
+          "exact_rgb_pixel_equal": true
+        },
+        {
+          "cover": "封面/03-物理AI交付-原创机制封面-900x383.png",
+          "crop": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+          "exact_rgb_pixel_equal": true
+        }
+      ],
+      "preview_exact_lanczos_equal": [
+        {
+          "source": "封面/01-验收标准-封面-900x383.png",
+          "preview": "手机预览/单张-360px/01-封面-360px.png",
+          "exact_lanczos_equal": true
+        },
+        {
+          "source": "封面/02-持续观察-封面-900x383.png",
+          "preview": "手机预览/单张-360px/02-封面-360px.png",
+          "exact_lanczos_equal": true
+        },
+        {
+          "source": "封面/03-物理AI交付-原创机制封面-900x383.png",
+          "preview": "手机预览/单张-360px/03-封面-360px.png",
+          "exact_lanczos_equal": true
+        },
+        {
+          "source": "封面/03-物理AI交付-原创机制封面-900x383.png",
+          "preview": "手机预览/单张-600px/03-封面-600px.png",
+          "exact_lanczos_equal": true
+        },
+        {
+          "source": "正文配图/01-四层业务验收框架.png",
+          "preview": "手机预览/01-四层业务验收框架-600px实宽.png",
+          "exact_lanczos_equal": true
+        },
+        {
+          "source": "正文配图/02-说话时仍观察机制.png",
+          "preview": "手机预览/02-说话时仍观察机制-600px实宽.png",
+          "exact_lanczos_equal": true
+        },
+        {
+          "source": "正文配图/03-物理AI部署四维.png",
+          "preview": "手机预览/03-物理AI部署四维-600px实宽.png",
+          "exact_lanczos_equal": true
+        }
+      ]
+    },
+    "structure_review_validator": "opsloop.concrete_structure.validate_structure_review -> passed=true, blocking=[], failed=false, unknown=false",
+    "manual_platform_test": "not_checked (outside this read-only local internal review)"
+  },
+  "registration_readiness": {
+    "candidate_report_verdict": "pass",
+    "candidate_ready_for_controller_to_prepare_version_registration": true,
+    "report_files_cover_all_56_actual_files": true,
+    "report_contains_reviewed_assets_for_nine_final_images": true,
+    "c03_reference_spec_has_reviewed_assets_field": false,
+    "direct_register_with_unmodified_c03_reference_spec_possible": false,
+    "required_next_step": "本轮未调用version register/activate，也未改v12。总控在准备/调用候选登记时须使用自己维护的登记规格或其派生件，补入本报告top-level reviewed_assets（9项 kind/order/source/sha256）；opsloop.wechat_weekly_versions.py当前register逻辑无条件读取spec.reviewed_assets且为空会拒绝。该登记输入接口缺口不是内容、事实、结构或许可阻断，也不代表已登记或已激活。",
+    "actions_executed": [],
+    "status": "not_registered_not_activated_not_published"
+  },
+  "unverified_and_limits": [
+    "本轮保持只读且不联网，未重新打开新闻原始网页；事实核验依据最终HTML、包内正式刊期证据绑定/哈希与已保存的来源记录，不把旧C05结论当作本轮新证据。",
+    "未登录、上传或实测公众号客户端压缩、分享卡/独立封面显示、手机真实客户端排版；只验证了实际360/600静态预览与HTML图片引用。正式发布前由D01按实际渠道另验，本轮不外推为已发布。",
+    "用户最终视觉认可、版本登记、激活和实际发布均未进行；C05 pass仅是本轮内部候选报告结论。",
+    "结构审查针对实际PNG中本页可见的具象主体；纯文字/色带/抽象圆角门/UI占位线框不构造具象主体，亦不把无具象页的四项写成通过。",
+    "报告不构成律师意见或平台规则官方裁定；v12已无第三方照片/品牌产品外观/肖像材料，但真实渠道投放条款、最终发布时间与原平台原生标识仍由授权责任人和D01在后续发布流程确认。"
+  ],
+  "next_actions": [
+    "总控以本W410 pass报告为C05内部审阅依据，准备v12候选版本登记材料；登记规格须包含本报告已给出的九项reviewed_assets绑定，现有C03只读版本登记规格尚未含此字段。",
+    "等待用户对v12最终视觉与候选的明确认可；在获得认可前不把内部pass表述为已发布授权。实际登记/激活/上传/发布由总控、授权责任人、D01按各自权限另行执行。",
+    "如后续文字、图片、裁剪、HTML载荷任一项改变，应形成新候选版本并重新C05独立复核；旧v12通过不能替代新载荷。",
+    "D01在真实发布前再检查该时点的公众号显示/压缩与平台适用标识；本报告无外部调用，不产生发布回执。"
+  ],
+  "report_ref": null,
+  "policy_decision_ref": null,
+  "emitted_events": [],
+  "external_call_count": 0
+}

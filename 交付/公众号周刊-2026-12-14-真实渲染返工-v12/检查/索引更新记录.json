@@ -1,0 +1,150 @@
+{
+  "work": "W400",
+  "version": "v12",
+  "parent": "v11",
+  "checked_at": "2026-12-22T09:49:08.053725+08:00",
+  "reason": "W400用户明确选择改用原创无第三方素材：仅重做第三篇封面03及其派生件，移除旧第三方照片/许可依赖。",
+  "new_original_cover03": [
+    {
+      "file": "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "bytes": 171744,
+      "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "bytes": 112983,
+      "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "制作素材/03-原创机制封面-2x原稿.png",
+      "bytes": 302197,
+      "sha256": "944381c70f9b3bc2ed6852e93703b98ae28c1879d4738fd9c6089d9630db69f0",
+      "width": 1800,
+      "height": 766,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "new_or_updated_previews": [
+    {
+      "file": "手机预览/单张-360px/03-封面-360px.png",
+      "bytes": 48724,
+      "sha256": "ff56afdb366759c1a2f6eadb1867c41bcc419dc72c8892021cbb192a9e1ac7d5",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/单张-600px/03-封面-600px.png",
+      "bytes": 102805,
+      "sha256": "d9b79dc18dcd6b1ae68313c2d28132315be2ad82d4549377d9758ba2e6d74b58",
+      "width": 600,
+      "height": 255,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机宽度合览.png",
+      "bytes": 120801,
+      "sha256": "c8a178b704e802687c1c50513dcb1da63313b071789fd86c7799d5d29bce5b3a",
+      "width": 392,
+      "height": 595,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "手机预览/中央方裁原寸合览.png",
+      "bytes": 295171,
+      "sha256": "113710ab8878a2735cf12372adeffbe6c89db8fb48eed8a23f2a252c9abf8143",
+      "width": 415,
+      "height": 1285,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "updated_html": [
+    {
+      "file": "整期发布.html",
+      "bytes": 16423,
+      "sha256": "d0854c337f0649568c6805b004d71eb9cf242a3487cec74168551acd7589732d",
+      "parent_sha256": "db88726e1bda5fdb89525fb12ba22c30e2816c5e67e65940e7eb45f785cb854f",
+      "changed_from_parent": true,
+      "image_refs": [
+        "封面/01-验收标准-封面-900x383.png",
+        "正文配图/01-四层业务验收框架.png",
+        "封面/02-持续观察-封面-900x383.png",
+        "正文配图/02-说话时仍观察机制.png",
+        "封面/03-物理AI交付-原创机制封面-900x383.png",
+        "正文配图/03-物理AI部署四维.png"
+      ],
+      "validate_reader_html": "pass",
+      "reader_residue_scan": "pass",
+      "body_and_other_html_unchanged": true
+    },
+    {
+      "file": "整期预览.html",
+      "bytes": 16660,
+      "sha256": "429c36a42a612d34f9ff9a33a58517888a0faeafb6a125e3e86ae8dfee500469",
+      "parent_sha256": "1bf555afb0741cdbb964c1c2e4b33fde5b14ca3283ce3e585dcdc32b457b921b",
+      "changed_from_parent": true,
+      "image_refs": [
+        "封面/01-验收标准-封面-900x383.png",
+        "正文配图/01-四层业务验收框架.png",
+        "封面/02-持续观察-封面-900x383.png",
+        "正文配图/02-说话时仍观察机制.png",
+        "封面/03-物理AI交付-原创机制封面-900x383.png",
+        "正文配图/03-物理AI部署四维.png"
+      ],
+      "validate_reader_html": "pass",
+      "reader_residue_scan": "pass",
+      "body_and_other_html_unchanged": true
+    },
+    {
+      "file": "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html",
+      "bytes": 7216,
+      "sha256": "e1b62f5065461deaa3bb99262c86e472895996caebb9812b3841ad21f6810d01",
+      "parent_sha256": "2527b0730723400260e4a6516bf43e8d0d2b349c0bd3944b234474528a47bcef",
+      "changed_from_parent": true,
+      "image_refs": [
+        "../封面/03-物理AI交付-原创机制封面-900x383.png",
+        "../正文配图/03-物理AI部署四维.png"
+      ],
+      "validate_reader_html": "pass",
+      "reader_residue_scan": "pass",
+      "body_and_other_html_unchanged": true
+    }
+  ],
+  "inherited_unchanged_finals": [
+    "封面/01-验收标准-封面-900x383.png",
+    "封面/02-持续观察-封面-900x383.png",
+    "封面/01-验收标准-中央方裁-383x383.png",
+    "封面/02-持续观察-中央方裁-383x383.png",
+    "正文配图/01-四层业务验收框架.png",
+    "正文配图/02-说话时仍观察机制.png",
+    "正文配图/03-物理AI部署四维.png"
+  ],
+  "inherited_identical_files_count_before_new_records": 25,
+  "removed_from_candidate": [
+    "旧第三篇封面/方裁、旧第三方照片衍生及诊断",
+    "旧许可伴随件目录全部文件",
+    "旧v11来源/许可/自审/清单/SHA索引（仅留只读 v11）"
+  ],
+  "new_manifest_policy": "文件清单与SHA256SUMS为v12实际值重算；不继承v11哈希或结论。",
+  "publication_status": "not_registered_not_activated_not_published"
+}

@@ -1,0 +1,311 @@
+{
+  "work": "W400",
+  "mode": "internal",
+  "version": "v12",
+  "parent_version": "v11",
+  "checked_at": "2026-12-22T09:49:08.053725+08:00",
+  "parent_v11_all_97_files_rechecked_unchanged": true,
+  "parent_v11_manifest_sha256": "889c9ca8d7f0795ef03fc93898c7958a056b521ffcba155049d628309e3b865f",
+  "parent_v11_sha256sums_sha256": "234d3a6458077f7418c5c03d1b89177f99bbf0e102f26e50c697b934a0a4d6b6",
+  "prior_c05_report_hashes_verified": [
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-C05独立复核报告-v11-W374/公众号周刊配图v11-C05独立复核报告.json",
+      "sha256": "417ac2d4de1007cfc9aa80bf369e31fa19593c36758788063d9d953946736ddc"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-C05独立复核报告-v11-W374/公众号周刊配图v11-C05独立复核报告.md",
+      "sha256": "2afb58466d9f19fc2e4a0ae103324da933abd87b894af9a504c123a8e9ac9be1"
+    }
+  ],
+  "changes_scope": "仅重做第三篇封面03及其派生件；B1/B2封面/方裁、三张正文图、01/02 HTML及正文事实保持字节不变；三份含第三篇hero的HTML只改第三篇封面图路径/alt/图注（整期预览另改内部v11→v12版号两处）。",
+  "inherited_identical_files_verified": 25,
+  "html": [
+    {
+      "file": "整期发布.html",
+      "bytes": 16423,
+      "sha256": "d0854c337f0649568c6805b004d71eb9cf242a3487cec74168551acd7589732d",
+      "parent_sha256": "db88726e1bda5fdb89525fb12ba22c30e2816c5e67e65940e7eb45f785cb854f",
+      "changed_from_parent": true,
+      "image_refs": [
+        "封面/01-验收标准-封面-900x383.png",
+        "正文配图/01-四层业务验收框架.png",
+        "封面/02-持续观察-封面-900x383.png",
+        "正文配图/02-说话时仍观察机制.png",
+        "封面/03-物理AI交付-原创机制封面-900x383.png",
+        "正文配图/03-物理AI部署四维.png"
+      ],
+      "validate_reader_html": "pass",
+      "reader_residue_scan": "pass",
+      "body_and_other_html_unchanged": true
+    },
+    {
+      "file": "整期预览.html",
+      "bytes": 16660,
+      "sha256": "429c36a42a612d34f9ff9a33a58517888a0faeafb6a125e3e86ae8dfee500469",
+      "parent_sha256": "1bf555afb0741cdbb964c1c2e4b33fde5b14ca3283ce3e585dcdc32b457b921b",
+      "changed_from_parent": true,
+      "image_refs": [
+        "封面/01-验收标准-封面-900x383.png",
+        "正文配图/01-四层业务验收框架.png",
+        "封面/02-持续观察-封面-900x383.png",
+        "正文配图/02-说话时仍观察机制.png",
+        "封面/03-物理AI交付-原创机制封面-900x383.png",
+        "正文配图/03-物理AI部署四维.png"
+      ],
+      "validate_reader_html": "pass",
+      "reader_residue_scan": "pass",
+      "body_and_other_html_unchanged": true
+    },
+    {
+      "file": "逐篇发布/01-AI越快越强-任务验收标准.html",
+      "bytes": 8471,
+      "sha256": "4970eb2ef41f418ddd8f10ec7b9844a444c5444c80a0d9a433623999c55a5564",
+      "parent_sha256": "4970eb2ef41f418ddd8f10ec7b9844a444c5444c80a0d9a433623999c55a5564",
+      "changed_from_parent": false,
+      "image_refs": [
+        "../封面/01-验收标准-封面-900x383.png",
+        "../正文配图/01-四层业务验收框架.png"
+      ],
+      "validate_reader_html": "pass",
+      "reader_residue_scan": "pass",
+      "body_and_other_html_unchanged": true
+    },
+    {
+      "file": "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+      "bytes": 6624,
+      "sha256": "f74042e9baac98dedc9a54133004689b1dae9a87986496aa6856b0f6c1dc1a52",
+      "parent_sha256": "f74042e9baac98dedc9a54133004689b1dae9a87986496aa6856b0f6c1dc1a52",
+      "changed_from_parent": false,
+      "image_refs": [
+        "../封面/02-持续观察-封面-900x383.png",
+        "../正文配图/02-说话时仍观察机制.png"
+      ],
+      "validate_reader_html": "pass",
+      "reader_residue_scan": "pass",
+      "body_and_other_html_unchanged": true
+    },
+    {
+      "file": "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html",
+      "bytes": 7216,
+      "sha256": "e1b62f5065461deaa3bb99262c86e472895996caebb9812b3841ad21f6810d01",
+      "parent_sha256": "2527b0730723400260e4a6516bf43e8d0d2b349c0bd3944b234474528a47bcef",
+      "changed_from_parent": true,
+      "image_refs": [
+        "../封面/03-物理AI交付-原创机制封面-900x383.png",
+        "../正文配图/03-物理AI部署四维.png"
+      ],
+      "validate_reader_html": "pass",
+      "reader_residue_scan": "pass",
+      "body_and_other_html_unchanged": true
+    }
+  ],
+  "images": [
+    {
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "bytes": 97640,
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "bytes": 103561,
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "bytes": 171744,
+      "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "bytes": 81693,
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "bytes": 80133,
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "bytes": 112983,
+      "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "bytes": 268881,
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "bytes": 312193,
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维.png",
+      "bytes": 292296,
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "central_crop_pixel_equal": true,
+  "central_crop_rule": "crop=(258,0,641,383) of actual final 900x383 wide for each of three covers",
+  "inherited_seven_actual_final_images_byte_identical": true,
+  "new_cover03": {
+    "wide": {
+      "file": "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "bytes": 171744,
+      "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "crop": {
+      "file": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "bytes": 112983,
+      "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "raw2x": {
+      "file": "制作素材/03-原创机制封面-2x原稿.png",
+      "bytes": 302197,
+      "sha256": "944381c70f9b3bc2ed6852e93703b98ae28c1879d4738fd9c6089d9630db69f0",
+      "width": 1800,
+      "height": 766,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "original_source_script": {
+      "file": "制作脚本/generate_original_cover03.py",
+      "bytes": 13789,
+      "sha256": "880cdf84aa9710d6b4bdbede06102cdbe6c15ad504fee0fc70b3c52472433a61"
+    },
+    "third_party_photography_present": false,
+    "third_party_brand_or_product_likeness_present": false,
+    "model_generated_image_or_text_present": false,
+    "paid_image_service_called": false
+  },
+  "previews": {
+    "new_360": {
+      "file": "手机预览/单张-360px/03-封面-360px.png",
+      "bytes": 48724,
+      "sha256": "ff56afdb366759c1a2f6eadb1867c41bcc419dc72c8892021cbb192a9e1ac7d5",
+      "width": 360,
+      "height": 153,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "new_600": {
+      "file": "手机预览/单张-600px/03-封面-600px.png",
+      "bytes": 102805,
+      "sha256": "d9b79dc18dcd6b1ae68313c2d28132315be2ad82d4549377d9758ba2e6d74b58",
+      "width": 600,
+      "height": 255,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "phone_width_board": {
+      "file": "手机宽度合览.png",
+      "bytes": 120801,
+      "sha256": "c8a178b704e802687c1c50513dcb1da63313b071789fd86c7799d5d29bce5b3a",
+      "width": 392,
+      "height": 595,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "square_board": {
+      "file": "手机预览/中央方裁原寸合览.png",
+      "bytes": 295171,
+      "sha256": "113710ab8878a2735cf12372adeffbe6c89db8fb48eed8a23f2a252c9abf8143",
+      "width": 415,
+      "height": 1285,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "exact_resize_relations": "pass",
+    "board_rows_1_2_pixel_unchanged_from_v11": true,
+    "inherited_body_and_01_02_previews_byte_identical": true
+  },
+  "concrete_structure_schema_validation": {
+    "passed": true,
+    "blocking": [],
+    "failed": false,
+    "unknown": false
+  },
+  "reader_html_validation": {
+    "validate_reader_html": "pass (all five HTML docs)",
+    "third_hero_updated_in_three_docs": true,
+    "forbidden_tokens_or_urls_in_reader_html": 0,
+    "image_refs_all_resolve_to_final_nine": true,
+    "body_text_other_than_third_hero_and_internal_preview_version_unchanged": true
+  },
+  "asset_cleanliness": {
+    "no_raw_source_folder": true,
+    "no_license_companion_folder": true,
+    "no_jpeg_zip_or_legacy_license_files": true,
+    "no_legacy_named_files": true,
+    "new_cover_metadata_has_no_license_or_third_party_fields": true,
+    "legacy_photo_brand_license_material_in_v12": "none; only in read-only v11"
+  },
+  "not_performed": [
+    "C05独立复核",
+    "用户最终视觉确认",
+    "登记/激活/上传/发布",
+    "本轮重新联网事实核验"
+  ],
+  "publication_status": "internal_only_pending_C05_and_user_not_registered_not_activated_not_published"
+}

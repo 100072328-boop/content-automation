@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261222-0934039891666137",
+      "work_ref": "#W401",
+      "planning_work": "#W395",
+      "angle_ref": "rss-angle-auto-c8ba6841546a6993b3f3efa5@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1650,
+        "sha256": "2c5cdc9c532a4bb90548e8ae56f3e5d1678569ef37662dd99ba84da3117ed29e"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2468,
+        "sha256": "dab009169037dc9846403871450a3fc79777f29628621ca20b91e08d3971b25d"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 726604,
+        "sha256": "4ef6aa147e4cf2152707f5aa553d9e154a9218f6c998cb8bff87da2a9c8640fd",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 660388,
+        "sha256": "ee30d56e268dd6c619e7b7905305d73e919b6e5452b7746d69c8210a78cf4d1b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 687293,
+        "sha256": "738e8818949330efff021f2a1ef84c7293b6dd991809276531b7b7d88ce37c52",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 690302,
+        "sha256": "ba249f1617b63f987d80de811e177cc0f66c6bffc863b76098e3792443ebcff6",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 761584,
+        "sha256": "652ee531177ab35601532f0d87e0e5812ba576ea4b0edf22c30882a97e85f65e",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 44896,
+        "sha256": "f417dbe7e0c8a36f00117d5d8c5b02c7974ecec14fbef28196eff2131ba46a76"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AI批量填表，来源能追到单元格",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/13",
+    "card_titles": [
+      "有出处，不一定对",
+      "先描述任务，再批量生成",
+      "一格的结果，引向网页依据",
+      "能追到来源，就代表正确吗",
+      "最后一步，回到原页"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "13",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-c8ba6841546a6993b3f3efa5:announcement@1",
+        "claim": "据 Google 发布的2026年度 AI 使用指南，其介绍的 Google Sheets 工作流可借助 Fill with Gemini 和 =AI 函数执行表格填充、分类及资料研究，官方称单次请求最多可处理3000个单元格，并提供单元格级网页来源引用，方便使用者核查。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Google",
+        "source_title": "70 of our most helpful tips and prompts of 2026",
+        "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+        "source_locator": "Use Fill with Gemini and the =AI function in Google Sheets to populate, categorize, or research up to 3,000 cells per request, complete with cell-level web source citations so you can double-check facts quickly.",
+        "source_sha256": "e59d1e226a381b0c8feac8ad9edeaf74286f6fd139873eb5b23f1e0ee5936248",
+        "source_published_at": "2026-12-21T16:00:00+00:00",
+        "source_ref": "source-rss-auto-c8ba6841546a6993b3f3efa5:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-c8ba6841546a6993b3f3efa5:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T16:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-c8ba6841546a6993b3f3efa5:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-c8ba6841546a6993b3f3efa5:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-c8ba6841546a6993b3f3efa5:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-c8ba6841546a6993b3f3efa5:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-c8ba6841546a6993b3f3efa5:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

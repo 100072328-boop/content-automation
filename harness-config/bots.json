@@ -104,7 +104,7 @@
     "model": "luoxiaorong/deepseek-v4.1-flash",
     "name": "跨行业内容质检 Bot",
     "packs": [],
-    "permission": "review",
+    "permission": "danger-full-access",
     "role": "C05｜事实品牌媒体与版权",
     "workDir": "."
   },

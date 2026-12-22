@@ -1,0 +1,232 @@
+{
+  "work": "W400",
+  "version": "v12",
+  "parent_version": "v11",
+  "checked_at": "2026-12-22T09:49:08.053725+08:00",
+  "parent_manifest_sha256": "889c9ca8d7f0795ef03fc93898c7958a056b521ffcba155049d628309e3b865f",
+  "parent_sha256sums_sha256": "234d3a6458077f7418c5c03d1b89177f99bbf0e102f26e50c697b934a0a4d6b6",
+  "parent_actual_files": 97,
+  "parent_manifest_rows_verified": 94,
+  "parent_unchanged": true,
+  "inherited_byte_identical_files": [
+    {
+      "file": "制作素材/01-screen.png",
+      "parent_sha256": "a8061e5dc9d3df4782888ca75de65b612f34df4fda763c2b9a37c3cd70fb8c5d",
+      "current_sha256": "a8061e5dc9d3df4782888ca75de65b612f34df4fda763c2b9a37c3cd70fb8c5d",
+      "identical": true
+    },
+    {
+      "file": "制作素材/01-业务核验-写实场景-r3.png",
+      "parent_sha256": "aabe0a1a23c9a1671319efc97e1b6a13c696b06903d43920502936337a96b156",
+      "current_sha256": "aabe0a1a23c9a1671319efc97e1b6a13c696b06903d43920502936337a96b156",
+      "identical": true
+    },
+    {
+      "file": "制作素材/02-screen.png",
+      "parent_sha256": "f55040b8712738110b4a39f9be849db42c9f37cb87e8f0e2ad18228894d5b260",
+      "current_sha256": "f55040b8712738110b4a39f9be849db42c9f37cb87e8f0e2ad18228894d5b260",
+      "identical": true
+    },
+    {
+      "file": "制作素材/02-持续观察-写实场景-r3.png",
+      "parent_sha256": "612351ec98c10159b34b71edf71533dae8240d6a24a18384999ed057badce340",
+      "current_sha256": "612351ec98c10159b34b71edf71533dae8240d6a24a18384999ed057badce340",
+      "identical": true
+    },
+    {
+      "file": "制作素材/帧1.png",
+      "parent_sha256": "263a0bcf0e6f456285baedc301de8989f9ef4261901fbe7377493f70bd8716aa",
+      "current_sha256": "263a0bcf0e6f456285baedc301de8989f9ef4261901fbe7377493f70bd8716aa",
+      "identical": true
+    },
+    {
+      "file": "制作素材/帧2.png",
+      "parent_sha256": "530b2e8e847d520dea8c84aec7ab62b5a41ac40a92248096cf69944d8af58325",
+      "current_sha256": "530b2e8e847d520dea8c84aec7ab62b5a41ac40a92248096cf69944d8af58325",
+      "identical": true
+    },
+    {
+      "file": "制作脚本/paint_screen_textures_v10.py",
+      "parent_sha256": "bc93f4c649a37efd7578b9aa3fd03ca548cdf0a41754e5dad280434a377bcf01",
+      "current_sha256": "bc93f4c649a37efd7578b9aa3fd03ca548cdf0a41754e5dad280434a377bcf01",
+      "identical": true
+    },
+    {
+      "file": "制作脚本/render_scenes_v10-r3.swift",
+      "parent_sha256": "bd8543d5582356728b13310111a8aa803604fe8d7ec4dd444e8be4a2ef94dc22",
+      "current_sha256": "bd8543d5582356728b13310111a8aa803604fe8d7ec4dd444e8be4a2ef94dc22",
+      "identical": true
+    },
+    {
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "parent_sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "current_sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "identical": true
+    },
+    {
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "parent_sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "current_sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "identical": true
+    },
+    {
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "parent_sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "current_sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "identical": true
+    },
+    {
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "parent_sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "current_sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "identical": true
+    },
+    {
+      "file": "手机预览/01-四层业务验收框架-600px实宽.png",
+      "parent_sha256": "fb52c3fb04415be864fd8bf2744756d471f320644a5eb57cba0f9088b8f8e91d",
+      "current_sha256": "fb52c3fb04415be864fd8bf2744756d471f320644a5eb57cba0f9088b8f8e91d",
+      "identical": true
+    },
+    {
+      "file": "手机预览/02-说话时仍观察机制-600px实宽.png",
+      "parent_sha256": "037c7292cc26ed4319062fa665d170b1a235b198db2962dc8fa9f7c2fb9e8712",
+      "current_sha256": "037c7292cc26ed4319062fa665d170b1a235b198db2962dc8fa9f7c2fb9e8712",
+      "identical": true
+    },
+    {
+      "file": "手机预览/03-物理AI部署四维-600px实宽.png",
+      "parent_sha256": "1f4cb0cc083d5fdca14f3683fc83ec8fd9c11f1779a7123e5fa63bf192a50dea",
+      "current_sha256": "1f4cb0cc083d5fdca14f3683fc83ec8fd9c11f1779a7123e5fa63bf192a50dea",
+      "identical": true
+    },
+    {
+      "file": "手机预览/单张-360px/01-封面-360px.png",
+      "parent_sha256": "ef7a09232b3fe1c28d9fea4004bef97ebaf8f45011f41d3e602296a7aba8ef1e",
+      "current_sha256": "ef7a09232b3fe1c28d9fea4004bef97ebaf8f45011f41d3e602296a7aba8ef1e",
+      "identical": true
+    },
+    {
+      "file": "手机预览/单张-360px/02-封面-360px.png",
+      "parent_sha256": "291e1b8f62e614b859459b2335cbe094eee54ba55cc87a694ac42d309b4c7b37",
+      "current_sha256": "291e1b8f62e614b859459b2335cbe094eee54ba55cc87a694ac42d309b4c7b37",
+      "identical": true
+    },
+    {
+      "file": "手机预览/正文图600px实宽合览.png",
+      "parent_sha256": "5e1898298c096a7180ef8f2f6439782fd310f020868bbcd113449baa6f11f164",
+      "current_sha256": "5e1898298c096a7180ef8f2f6439782fd310f020868bbcd113449baa6f11f164",
+      "identical": true
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "parent_sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "current_sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "identical": true
+    },
+    {
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "parent_sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "current_sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "identical": true
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维.png",
+      "parent_sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "current_sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "identical": true
+    },
+    {
+      "file": "证据/Noto-Sans-CJK-SIL-OFL-1.1.txt",
+      "parent_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "current_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "identical": true
+    },
+    {
+      "file": "证据/正式刊期文章与证据绑定.json",
+      "parent_sha256": "346a5c024398a883c8b0bbe9735e26a7fadb4bac75914c90920545ad97f0ae29",
+      "current_sha256": "346a5c024398a883c8b0bbe9735e26a7fadb4bac75914c90920545ad97f0ae29",
+      "identical": true
+    },
+    {
+      "file": "逐篇发布/01-AI越快越强-任务验收标准.html",
+      "parent_sha256": "4970eb2ef41f418ddd8f10ec7b9844a444c5444c80a0d9a433623999c55a5564",
+      "current_sha256": "4970eb2ef41f418ddd8f10ec7b9844a444c5444c80a0d9a433623999c55a5564",
+      "identical": true
+    },
+    {
+      "file": "逐篇发布/02-实时AI的新变化-说话时仍能观察画面.html",
+      "parent_sha256": "f74042e9baac98dedc9a54133004689b1dae9a87986496aa6856b0f6c1dc1a52",
+      "current_sha256": "f74042e9baac98dedc9a54133004689b1dae9a87986496aa6856b0f6c1dc1a52",
+      "identical": true
+    }
+  ],
+  "same_path_changed_files_before_new_records": [
+    {
+      "file": "发布顺序与标题摘要.json",
+      "parent_sha256": "6514f0ea153647692b70da1d9d29896f7d3dcd6e496c74c12c07d480242e92ac",
+      "current_sha256": "f29c450954b8124528300c7c3875934eae08f51ffc3199844959e4bee853e0e1",
+      "identical": false
+    },
+    {
+      "file": "发布顺序与标题摘要.md",
+      "parent_sha256": "53b543fc0504d6b23f565237be6c26a16a4071799a2aff1f23c5c952217c8d73",
+      "current_sha256": "8be2bc41753adc927c2108dceb8679f21d9620ba9df66d176c874cfe9bd84555",
+      "identical": false
+    },
+    {
+      "file": "手机宽度合览.png",
+      "parent_sha256": "272d5ac97404bc47ae918ac233d9f3da58c0037d0e6f3b2ad97275fed3188cb3",
+      "current_sha256": "c8a178b704e802687c1c50513dcb1da63313b071789fd86c7799d5d29bce5b3a",
+      "identical": false
+    },
+    {
+      "file": "手机预览/中央方裁原寸合览.png",
+      "parent_sha256": "4ee2ed9afbc750f31b91b8c1b439ef5376495bbbd49838511300b2d845b9758d",
+      "current_sha256": "113710ab8878a2735cf12372adeffbe6c89db8fb48eed8a23f2a252c9abf8143",
+      "identical": false
+    },
+    {
+      "file": "手机预览/单张-360px/03-封面-360px.png",
+      "parent_sha256": "92f9f32a3544d766cd23b4ab0303ad0ff6d82d3f884cecbb893ea3b6814256c6",
+      "current_sha256": "ff56afdb366759c1a2f6eadb1867c41bcc419dc72c8892021cbb192a9e1ac7d5",
+      "identical": false
+    },
+    {
+      "file": "整期发布.html",
+      "parent_sha256": "db88726e1bda5fdb89525fb12ba22c30e2816c5e67e65940e7eb45f785cb854f",
+      "current_sha256": "d0854c337f0649568c6805b004d71eb9cf242a3487cec74168551acd7589732d",
+      "identical": false
+    },
+    {
+      "file": "整期预览.html",
+      "parent_sha256": "1bf555afb0741cdbb964c1c2e4b33fde5b14ca3283ce3e585dcdc32b457b921b",
+      "current_sha256": "429c36a42a612d34f9ff9a33a58517888a0faeafb6a125e3e86ae8dfee500469",
+      "identical": false
+    },
+    {
+      "file": "正文配图规划与落位.md",
+      "parent_sha256": "365722998d01d07794dd4e9ec348352871624d5a11be887c7bf836042210c345",
+      "current_sha256": "a3bb6259c23212cfcc12393b182054a0c56dfe72a6ce350f8227614fef692aec",
+      "identical": false
+    },
+    {
+      "file": "版本登记规格.json",
+      "parent_sha256": "c864d1e12238a5420900a746716ba9b832a8aada861695d94845245b4e65dd8c",
+      "current_sha256": "f36fd7940cf6c14d96064e67e223857760f0533f824ba780e624b7aa9d3e0df3",
+      "identical": false
+    },
+    {
+      "file": "逐篇发布/03-从机器人演示到自动驾驶路测-真实交付门槛.html",
+      "parent_sha256": "2527b0730723400260e4a6516bf43e8d0d2b349c0bd3944b234474528a47bcef",
+      "current_sha256": "e1b62f5065461deaa3bb99262c86e472895996caebb9812b3841ad21f6810d01",
+      "identical": false
+    }
+  ],
+  "not_copied_from_v11": [
+    "原始素材/ 整目录",
+    "旧第三篇横版/方裁及其衍生、诊断、局部处理脚本",
+    "许可伴随件/ 整目录（旧许可全文/告知/ZIP）",
+    "旧来源许可、素材清单、v11自审/清单/SHA索引、v11工作记录"
+  ],
+  "note": "此清单记录核验开始时由 v11 复制的文件；v12 新写的来源/许可/自审/检查/清单等记录不冒充继承。"
+}

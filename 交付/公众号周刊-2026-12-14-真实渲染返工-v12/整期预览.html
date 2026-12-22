@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内部审阅预览｜公众号周刊 v12</title>
+<style>
+:root{--bg:#eef3f9;--paper:#fbfcfe;--ink:#172940;--sub:#475569;--muted:#64748b;--line:#d7e2ee;--blue:#2563eb;--teal:#268a82}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif;line-height:1.9}
+.page{max-width:820px;margin:0 auto;padding:32px 22px 64px}
+.story,.issue-head{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:42px 52px 44px;box-shadow:0 16px 44px rgba(23,41,64,.055)}
+.issue-head{margin-bottom:22px;padding:36px 52px 32px}
+.story+.story{margin-top:28px}
+.kicker,.issue-kicker{margin:0 0 8px;color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.13em}
+.issue-kicker{font-size:15px}
+.story h1,.issue-head h1{font-size:36px;line-height:1.42;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+.issue-head h1{font-size:40px;letter-spacing:-.025em}
+.summary{font-size:17px;line-height:1.8;color:var(--sub);margin:0 0 14px}
+.byline{font-size:13px;color:var(--muted);margin:0;letter-spacing:.02em}
+.issue-meta{font-size:13px;color:var(--muted);margin:-3px 0 22px}
+.toc{margin:0;padding-left:1.35em;color:var(--sub);font-size:15px;line-height:1.9}
+.toc li{padding-left:3px}
+.hero{margin:27px 0 30px}
+figure{margin:30px 0}
+img{display:block;max-width:100%;height:auto;border-radius:10px}
+img.cover{width:100%;aspect-ratio:900/383;object-fit:cover;background:#172940}
+img.inline-art{width:100%;background:#f5f7fb}
+figcaption{font-size:12.5px;line-height:1.75;color:var(--muted);margin:10px 0 0;padding:0 2px}
+.story-body h2{font-size:24px;line-height:1.5;margin:32px 0 10px;letter-spacing:-.01em}
+.story-body p{font-size:16.5px;line-height:2;margin:0 0 17px;text-align:justify}
+.inline-figure{margin:32px 0 8px;padding-top:2px}
+.article-end{margin-top:32px}
+.article-end hr{border:0;border-top:1px solid var(--line);margin:0 0 14px}
+.attribution{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.issue-rule{border:0;border-top:1px solid var(--line);margin:16px 0 28px}
+.internal-banner{margin:0 0 20px;padding:11px 18px;border-radius:10px;background:#172940;color:#e8f0ff;font-size:13px;line-height:1.7;letter-spacing:.02em}
+.internal-banner strong{color:#fff}
+@media(max-width:700px){
+  .page{padding:14px 10px 34px}
+  .story,.issue-head{padding:27px 20px 30px;border-radius:14px}
+  .story h1{font-size:28px}
+  .issue-head h1{font-size:30px}
+  .summary{font-size:16px}
+  .story-body h2{font-size:21px;margin-top:27px}
+  .story-body p{font-size:16px;line-height:1.95}
+  .kicker{font-size:12px}
+  figcaption{font-size:12px}
+  .attribution{font-size:12px}
+}
+@media print{
+  body{background:#fff}
+  .page{max-width:none;padding:0}
+  .story,.issue-head{box-shadow:none;border:0;border-radius:0;padding:0;margin:0 0 24px}
+  .story{break-inside:auto}
+  .internal-banner{display:none}
+}
+</style>
+</head>
+<body>
+<div class="internal-banner"><strong>C03 v12 内部审阅预览</strong> · 待 C05 独立复核 · 未发布 · 未写入正式刊期；发布时请使用相邻的“整期发布.html”或“逐篇发布”清洁版。</div>
+<div class="page">
+<header class="issue-head">
+<p class="issue-kicker">公众号周刊</p>
+<h1>AI 周度观察：验收、实时交互与物理 AI</h1>
+<p class="issue-meta">2026-12-14 · 本期共三篇 · 按头条、次条、次条-2 编排</p>
+<ol class="toc">
+<li>AI越快越强，企业越需要重新设计任务验收标准</li>
+<li>实时AI的新变化：说话时仍能观察画面</li>
+<li>从机器人演示到自动驾驶路测，真实交付仍有门槛</li>
+</ol>
+</header>
+<article class="story" data-publish-order="1">
+<header class="article-header">
+<h1>AI越快越强，企业越需要重新设计任务验收标准</h1>
+<p class="summary">模型综合评分、生成速度和实际业务质量并非同一指标。从模型可靠性、金融任务评测、新闻写作研究到模型定制流程，企业需要建立一套兼顾关键错误、交付质量、核验成本与资源投入的验收体系。</p>
+<p class="byline">远朔科技</p>
+</header>
+<figure class="hero"><img class="cover" src="封面/01-验收标准-封面-900x383.png" width="900" height="383" alt="封面：AI越快越强，验收越要重做。写实三维核验工作台上，显示器对照自拟AI分流输出和业务验收要求，标记关键错误。"><figcaption>封面｜本地原创的业务任务核验场景。自拟高风险投诉分流案例：AI输出误入普通队列，与必须人工复核的业务要求不符，因此关键错误不予验收。仅为本文机制示意，非真实企业记录、系统截图或模型实测。</figcaption></figure>
+<div class="story-body">
+<section><h2>模型能力不等于业务交付质量</h2><p>企业引入AI，应该从评价模型有多强，转向评价业务任务完成得有多可靠。2026年12月19日，IT之家转述Artificial Analysis的评测结果：Gemini Helium的幻觉率随思考档位降低而上升，最低档位达到59%。这一数字仅代表该项评测结果，不能直接视为模型在所有业务中的出错概率。但它提示企业，模型选型和运行参数设置需要分别验证。即使选用了能力较强的模型，也不能仅凭综合评分判断具体交付结果是否值得信赖。</p></section>
+<section><h2>关键错误应当拥有一票否决权</h2><p>2026年12月18日，量子位报道了MiniMax发布的金融AI评测项目FLE v1.0。该评测在28项任务中的27项设置了共计89条硬性评分标准，触发任意相关标准，整项任务得分直接归零。这种机制值得企业借鉴：不同错误造成的业务后果并不相同。以财务报告整理为例，段落结构不够清晰，可以作为普通扣分项；核心财务数据错误，则应直接判定交付不合格。验收标准需要反映错误的实际代价，而不是让其他维度的高分掩盖关键风险。</p></section>
+<section><h2>效率提升需要与信息覆盖同步验证</h2><p>2026年12月19日，IT之家报道了卑诗大学尚德商学院的一项研究。研究团队分析了韩国111家媒体的107万多篇新闻文章，发现借助AI的文章发布速度快7.6%，但可见信源减少6%。这属于特定新闻样本中的观察结果，不能据此认定AI必然降低内容质量，可见信源数量也不等同于事实准确性。对企业而言，更实际的启示是，在会议纪要、行业情报整理等任务中，既要统计处理时间，也要检查关键信息是否遗漏、结论能否追溯至原始材料，以及人工补充核查需要多少时间。</p></section>
+<section><h2>先验证业务基线，再决定技术投入</h2><p>2026年12月17日，Amazon Web Services在SageMaker AI optimizer的工作流说明中指出，如果现成模型达到预设门槛，可以跳过微调。12月18日，Google Research介绍的Model Specializer实验性研究流程，则可以在监督微调、自动提示词优化和传统机器学习基线方案之间选择，并实施自动化的方法规范检查。这些方法共同提供了一种决策思路：先用代表性业务样本检验现有方案，再根据未达标的具体原因选择优化方式。增加推理资源、调整提示词或开展模型定制，都应服务于明确的质量目标，而非成为项目的默认动作。</p></section>
+<section><h2>建立四层业务验收框架</h2><p>企业可以将AI任务验收划分为四层。第一层是关键错误，明确哪些错误一旦出现，结果就不得进入后续业务流程。第二层是基本质量，分别衡量准确性、信息完整性和交付规范。第三层是核验成本，记录人工复查、纠错和返工所需时间。第四层是资源投入，比较不同模型、思考档位和定制方案的成本与实际质量收益。例如，客服工单分类应优先确保高风险投诉不被错误分流，再优化整体分类准确率和处理效率。最终选择的应是能够稳定通过业务验收、且综合交付成本合理的方案，而不一定是综合评分最高的模型。</p></section>
+<figure class="inline-figure"><img class="inline-art" src="正文配图/01-四层业务验收框架.png" width="1200" height="760" alt="四层业务验收框架示意：关键错误是一票否决的闸门，其后依次说明基本质量、核验成本与资源投入，并强调后三者要一起权衡。"><figcaption>图｜四层业务验收框架（原创示意）。关键错误是前置闸门，基本质量、核验成本与资源投入需要一起权衡；图中没有数值、权重、比例、模型排名或额外实验结果。</figcaption></figure>
+</div>
+<footer class="article-end"><hr><p class="attribution">资料归因：IT之家（2026-12-19）；Amazon Web Services（2026-12-17）；Google Research（2026-12-18）；量子位（2026-12-18）。</p></footer>
+</article>
+<article class="story" data-publish-order="2">
+<header class="article-header">
+<h1>实时AI的新变化：说话时仍能观察画面</h1>
+<p class="summary">能够读取画面，不等于在说话时仍能持续感知画面。从Google和OpenAI的最新模型发布看实时交互的机制变化，以及AI助手需要重新验证的三项体验指标。</p>
+<p class="byline">远朔科技</p>
+</header>
+<figure class="hero"><img class="cover" src="封面/02-持续观察-封面-900x383.png" width="900" height="383" alt="封面：说话时仍在观察。写实三维终端显示两个发生变化的观测画面和同步语音输出提示；前方台面有相同蓝色方块、青绿色圆柱与扬声器。"><figcaption>封面｜原创场景示意：蓝色方块与青绿色圆柱的位置变化进入连续观察画面，同时显示语音输出。不是任何真实产品界面或测试记录，不代表能够及时纠正或测得时延、准确率。</figcaption></figure>
+<div class="story-body">
+<section><h2>看见画面与持续观察的区别</h2><p>实时AI助手的体验，不仅取决于它能接收哪些信息，还取决于它在回答期间能否继续感知变化。2026年12月16日，Google发布说明称，两款Gemini Live模型在获得授权后均可读取摄像头或共享屏幕画面，而Gemini Live Duplex 1在说话期间仍会继续观察画面。</p></section>
+<section><h2>从全双工音频扩展到视频</h2><p>2026年12月18日，OpenAI发布说明称，GPT-Live-1.2将此前的全双工音频架构扩展至实时视频，使模型能够同时听取语音、输出语音和感知画面。这与Google此次发布指向相近的交互设计方向，但并不意味着两款产品的实际表现相同。</p></section>
+<section><h2>用一次屏幕操作理解差别</h2><p>假设用户共享电脑屏幕，请AI指导软件操作。助手开始讲解后，用户提前点击按钮，界面随即发生变化。如果助手只依据回答前的画面，就可能继续给出已经不适用的指令；如果它在说话期间仍能感知画面，就具备了根据变化调整指导内容的感知基础，但未必能够及时调整。</p></section>
+<figure class="inline-figure"><img class="inline-art" src="正文配图/02-说话时仍观察机制.png" width="1200" height="760" alt="两种观察的机制对照示意：上方 A 为只在开口前读取一帧的假设，下方 B 为说话期间持续观察，显示语音与画面输入同时进行，并注明感知不等于必然及时纠正。"><figcaption>图｜说话时仍观察的机制对照（原创示意，非实测）。A 是正文中“只依据开口前一帧”的假设；B 对应官方功能描述指向的说话期间持续观察。界面图形为抽象占位，不代表任何真实产品页面，也不表示实测时延、准确率或必然及时纠正。</figcaption></figure>
+<section><h2>把交互时序纳入产品验收</h2><p>设计或选用实时AI助手时，建议重点测试三项体验：一是说话期间能否准确识别画面变化；二是能否选择合适的响应时机，给用户留出操作和思考时间；三是发现用户误操作后能否及时纠正。官方功能描述可以作为制定测试方案的依据，却不能代替真实场景中的体验验证。</p></section>
+</div>
+<footer class="article-end"><hr><p class="attribution">资料归因：Google（2026-12-16）；OpenAI（2026-12-18）。</p></footer>
+</article>
+<article class="story" data-publish-order="3">
+<header class="article-header">
+<h1>从机器人演示到自动驾驶路测，真实交付仍有门槛</h1>
+<p class="summary">机器人现场演示、工业新品发布与自动驾驶公开道路测试，分别代表不同性质的技术进展。判断物理AI产品的实际价值，需要区分自主程度、环境适配、运行可靠性与交付条件。</p>
+<p class="byline">远朔科技</p>
+</header>
+<figure class="hero"><img class="cover" src="封面/03-物理AI交付-原创机制封面-900x383.png" width="900" height="383" alt="封面：从演示到交付，还有几道门槛。深蓝背景上的原创抽象机制图，一条光路依次穿过四道核验关卡，对应自主程度、环境适配、运行可靠性与交付条件。"><figcaption>封面｜原创抽象机制示意。光路从演示端穿过自主程度、环境适配、运行可靠性、交付条件四道核验关卡，表达“从演示到交付”仍有多道门槛；四道关卡为并列的核验维度，不是成熟度评分、产品排名或实测数据，也不表示任何企业已经达到相应阶段。画面不含真实产品、真实场景或实测结果。</figcaption></figure>
+<div class="story-body">
+<section><h2>完成演示不等于实现自主作业</h2><p>判断物理AI产品是否成熟，关键不是它能否完成一次任务，而是能否在真实环境中持续自主地完成任务。2026年12月15日，TechCrunch发布现场报道，明确指出Tuesday Labs的Voxel机器人互动演示采用远程操作。这意味着，现场呈现的交互效果不能直接作为机器人具备自主作业能力的证据。</p></section>
+<section><h2>工业机器人更需要验证持续作业</h2><p>据IT之家2026年12月19日报道，北京人形当天发布轮式人形机器人天轶3.0，面向工业制造、物流仓储、电力运检及科研实验等场景。明确应用方向有助于企业评估潜在价值，但产品定位不等于实际运行表现。采购方仍需关注连续作业稳定性、人工干预频率及设备维护成本。</p></section>
+<section><h2>公开路测与商业交付存在区别</h2><p>2026年12月15日，IT之家转载吉利汽车集团公告，其中提到搭载L4方案的车辆已在多座城市开展公开道路测试。进入公开道路测试阶段，为观察系统在实际交通环境中的表现提供了条件，但不能据此认定商业运营已经启动，也不能推断普通消费者已可使用相关自动驾驶功能。</p></section>
+<section><h2>建立多维度的部署评价标准</h2><p>2026年12月19日，IT之家援引文远知行相关公告称，GXR自动驾驶出租车的左右舵版本虽然车辆布局不同，但共用硬件、软件及端到端AI自动驾驶模型。平台复用有望减少重复开发工作，但不同区域的交通规则和道路环境仍需适配验证。无论选购智能汽车还是评估机器人项目，都建议分别考察操作方式、环境适配、运行可靠性与实际交付条件，而不是仅凭发布或演示判断成熟度。</p></section>
+<figure class="inline-figure"><img class="inline-art" src="正文配图/03-物理AI部署四维.png" width="1200" height="760" alt="物理AI部署四维评价示意：四张白色卡片分别提出操作方式与自主程度、环境适配、运行可靠性、实际交付条件，各列有先问的问题与需要核验的内容。"><figcaption>图｜物理 AI 部署四维评价（原创示意）。操作方式与自主程度、环境适配、运行可靠性、实际交付条件，分别核对证据；四列是四类问题，不是成熟度评分或产品排名，也不表示任何企业已经达到相应阶段。</figcaption></figure>
+</div>
+<footer class="article-end"><hr><p class="attribution">资料归因：TechCrunch（2026-12-15）；IT之家（2026-12-19）；吉利汽车集团公告，经 IT之家（2026-12-15）转载；文远知行公告，经 IT之家（2026-12-19）援引。</p></footer>
+</article>
+</div>
+</body>
+</html>

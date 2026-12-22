@@ -1,0 +1,43 @@
+{
+  "work": "W400",
+  "version": "v12",
+  "parent_version": "v11",
+  "checked_at": "2026-12-22T09:49:08.053725+08:00",
+  "parent_dir": "交付/公众号周刊-2026-12-14-真实渲染返工-v11",
+  "parent_manifest_sha256": "889c9ca8d7f0795ef03fc93898c7958a056b521ffcba155049d628309e3b865f",
+  "parent_sha256sums_sha256": "234d3a6458077f7418c5c03d1b89177f99bbf0e102f26e50c697b934a0a4d6b6",
+  "parent_actual_files": 97,
+  "parent_manifest_rows": 94,
+  "parent_all_hashes_verified": true,
+  "prior_c05_report_work": "W374",
+  "prior_c05_report_hashes": [
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-C05独立复核报告-v11-W374/公众号周刊配图v11-C05独立复核报告.json",
+      "sha256": "417ac2d4de1007cfc9aa80bf369e31fa19593c36758788063d9d953946736ddc"
+    },
+    {
+      "file": "/Users/luoxiaorong/Desktop/内容自动化/交付/公众号周刊-2026-12-14-C05独立复核报告-v11-W374/公众号周刊配图v11-C05独立复核报告.md",
+      "sha256": "2afb58466d9f19fc2e4a0ae103324da933abd87b894af9a504c123a8e9ac9be1"
+    }
+  ],
+  "prior_c05_verdict": "needs_revision",
+  "prior_c05_blocking_count": 2,
+  "prior_c05_statuses": {
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "unknown",
+    "B5": "unknown"
+  },
+  "historical_replaced_v11_targets": [
+    {
+      "file": "v11/封面/03-物理AI交付-封面-900x383-定稿.png",
+      "sha256": "1a45260eaf285c04b98291be62a49cf1faaa569735731888242ae21e901419cb"
+    },
+    {
+      "file": "v11/封面/03-物理AI交付-中央方裁-383x383-定稿.png",
+      "sha256": "c230ef0d19b98d544f5064020c74613fe458e8a3fb001c892cc21e0217c1396e"
+    }
+  ],
+  "note": "只读锚点与历史对照；不表示 v12 已获 C05 通过。"
+}

@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261221-3117185373439247",
+      "work_ref": "#W397",
+      "planning_work": "#W393",
+      "angle_ref": "rss-angle-auto-b816cdb67fd354b1978e984f@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1760,
+        "sha256": "a62b32108e5e516c51a012321297dd04584f0f59bb716ac4319c6ff15523dda1"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2545,
+        "sha256": "7c86a0693912407b76c576ea874f333e5266bc6500ce009bec9a256a1f59520a"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 694720,
+        "sha256": "af3ed62a35d4b7b0abe365fd88c062bc15fbba9f449ee5d4d488cfe63550588d",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 856029,
+        "sha256": "95fcb016befa3343c85cae97244bbb1bf4b993b1ef2da8b736d546c2af8f0115",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 776344,
+        "sha256": "e25e762a7543d28701070927ae06939cdc9ab97e62e84471f4df30a8c56b1c45",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 655172,
+        "sha256": "1278195bf801fe52c0194b8da02ed4b4d7fe3d70b9b137de03b04282d758f13b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 850872,
+        "sha256": "837360acc2657966a2b5f852fe6e1b08d19a2d6376b175a25e743afc8b477ae2",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 53387,
+        "sha256": "0f1c0c689c4a6aab0524a73b24dcff303a8535ffe27c77369ba35c25458a2cf4"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Instinct导购，Alexa结账",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/09",
+    "card_titles": [
+      "能逛，不能结账",
+      "导购的入口：Shopping MCP",
+      "目录开放，不等于交易放权",
+      "四个环节，一次换手",
+      "一期合作，四条边界"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "09",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-b816cdb67fd354b1978e984f:announcement@1",
+        "claim": "据TechCrunch · AI报道，据 TechCrunch 对亚马逊于2026年12月21日公布的合作消息的报道，亚马逊允许 Instinct 的 AI 助手浏览其在线商品目录，但进入结账环节时，Instinct 会将会话转交给 Alexa。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。原始事件时间 2026-12-21T08:00:00+00:00，定位：The company on Monday said that it has signed a deal with AI agent developer Instinct to allow the company’s AI assistant to browse its online inventory.\nThe deal comes with a caveat, however: When it’s time to check out, Instinct will shift the conversation over to Alexa.",
+        "publisher": "TechCrunch · AI",
+        "source_title": "AI agent Instinct now lets you browse Amazon, but you'll need to use Alexa to check out | TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+        "source_locator": "The company on Monday said that it has signed a deal with AI agent developer Instinct to allow the company’s AI assistant to browse its online inventory.\nThe deal comes with a caveat, however: When it’s time to check out, Instinct will shift the conversation over to Alexa.",
+        "source_sha256": "e4425fbb04091365f14dff5896b6d49faa6d5226a72d29de36679af38ab3da54",
+        "source_published_at": "2026-12-21T14:52:36+00:00",
+        "source_ref": "source-rss-auto-b816cdb67fd354b1978e984f:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-b816cdb67fd354b1978e984f:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T08:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-b816cdb67fd354b1978e984f:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-b816cdb67fd354b1978e984f:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-b816cdb67fd354b1978e984f:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-b816cdb67fd354b1978e984f:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-b816cdb67fd354b1978e984f:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

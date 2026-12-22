@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.1",
+  "work": "W400",
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "version": "v12",
+  "parent_version": "v11",
+  "checked_at": "2026-12-22T09:49:08.053725+08:00",
+  "external_materials": [],
+  "legacy_dependency_removed": {
+    "scope": "v11 第三篇旧实拍合成封面、旧方裁、抠像/蒙版源、旧许可伴随件与旧图注",
+    "in_v12": false,
+    "only_retained_in": "只读 v11 历史目录",
+    "no_external_photography_or_portrait": true,
+    "no_cc_by_sa_or_share_alike_material": true,
+    "no_brand_marks_or_product_likeness": true,
+    "no_legacy_license_text_notice_or_zip": true,
+    "no_legacy_derivative_photo_assets_or_diagnostics": true
+  },
+  "original_cover03": {
+    "name": "从演示到交付：四道门槛（纯原创抽象机制封面）",
+    "kind": "本地原创抽象机制/文字设计，非真实产品实拍、非实测数据图",
+    "tool": "Pillow + Python 标准库，本地从零绘制；2×超采样后LANCZOS缩至900×383；无外部图片输入、无付费生图。",
+    "description": "深蓝冷色渐变底；主标题“从演示到交付／还有几道门槛”；副题“物理AI的四道交付门槛”；一条点线光路从左向右穿过四个等高、等宽的圆角关卡，依次标注01自主程度、02环境适配、03运行可靠性、04交付条件；两侧仅有装饰性DEMO/DELIVERY浅色字样、细线和光点。",
+    "rights": "该项目C03为本次内部制作从零原创的图形与排版；不嵌入、描摹或重组任何第三方摄影、插画、肖像、商标、品牌标识、产品外观或旧许可素材。使用范围为项目内部审阅候选，待C05与用户确认后按项目授权和适用平台规则处理。",
+    "source_script": {
+      "file": "制作脚本/generate_original_cover03.py",
+      "bytes": 13789,
+      "sha256": "880cdf84aa9710d6b4bdbede06102cdbe6c15ad504fee0fc70b3c52472433a61"
+    },
+    "raw_2x": {
+      "file": "制作素材/03-原创机制封面-2x原稿.png",
+      "bytes": 302197,
+      "sha256": "944381c70f9b3bc2ed6852e93703b98ae28c1879d4738fd9c6089d9630db69f0",
+      "width": 1800,
+      "height": 766,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "outputs": [
+      {
+        "file": "封面/03-物理AI交付-原创机制封面-900x383.png",
+        "bytes": 171744,
+        "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+        "width": 900,
+        "height": 383,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      {
+        "file": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+        "bytes": 112983,
+        "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+        "width": 383,
+        "height": 383,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      }
+    ],
+    "previews": [
+      {
+        "file": "手机预览/单张-360px/03-封面-360px.png",
+        "bytes": 48724,
+        "sha256": "ff56afdb366759c1a2f6eadb1867c41bcc419dc72c8892021cbb192a9e1ac7d5",
+        "width": 360,
+        "height": 153,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      {
+        "file": "手机预览/单张-600px/03-封面-600px.png",
+        "bytes": 102805,
+        "sha256": "d9b79dc18dcd6b1ae68313c2d28132315be2ad82d4549377d9758ba2e6d74b58",
+        "width": 600,
+        "height": 255,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      }
+    ],
+    "no_third_party_material": true,
+    "no_model_generated_text_or_image": true,
+    "font_files_redistributed": false
+  },
+  "original_scenes": [
+    {
+      "name": "业务任务核验",
+      "tool": "SceneKit + Metal + Pillow（仅本地，无外部生图）",
+      "assets": "通用显示器、支架、键盘、鼠标，自拟业务界面文字与图层；无外部照片、无真实产品UI或品牌。",
+      "outputs": [
+        {
+          "file": "封面/01-验收标准-封面-900x383.png",
+          "bytes": 97640,
+          "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+          "width": 900,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        },
+        {
+          "file": "封面/01-验收标准-中央方裁-383x383.png",
+          "bytes": 81693,
+          "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+          "width": 383,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        }
+      ],
+      "source_scripts": [
+        "制作脚本/render_scenes_v10-r3.swift",
+        "制作脚本/paint_screen_textures_v10.py"
+      ],
+      "inherited_from": "v11 逐字节一致，v12未重渲染或改图"
+    },
+    {
+      "name": "说话时持续观察",
+      "tool": "SceneKit + Metal + Pillow（仅本地）",
+      "assets": "原创终端、圆柱扬声器、白托板和蓝方块/青圆柱两帧；无真人、品牌或真实产品界面。",
+      "outputs": [
+        {
+          "file": "封面/02-持续观察-封面-900x383.png",
+          "bytes": 103561,
+          "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+          "width": 900,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        },
+        {
+          "file": "封面/02-持续观察-中央方裁-383x383.png",
+          "bytes": 80133,
+          "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+          "width": 383,
+          "height": 383,
+          "mode": "RGB",
+          "format": "PNG",
+          "decode": "pass"
+        }
+      ],
+      "source_scripts": [
+        "制作脚本/render_scenes_v10-r3.swift",
+        "制作脚本/paint_screen_textures_v10.py"
+      ],
+      "inherited_from": "v11 逐字节一致，v12未重渲染或改图"
+    }
+  ],
+  "original_diagrams": [
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "kind": "本地原创机制示意",
+      "external_image": false,
+      "output": {
+        "file": "正文配图/01-四层业务验收框架.png",
+        "bytes": 268881,
+        "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+        "width": 1200,
+        "height": 760,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "inherited_from": "v11 逐字节一致"
+    },
+    {
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "kind": "本地原创机制示意",
+      "external_image": false,
+      "output": {
+        "file": "正文配图/02-说话时仍观察机制.png",
+        "bytes": 312193,
+        "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+        "width": 1200,
+        "height": 760,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "inherited_from": "v11 逐字节一致"
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维.png",
+      "kind": "本地原创机制示意",
+      "external_image": false,
+      "output": {
+        "file": "正文配图/03-物理AI部署四维.png",
+        "bytes": 292296,
+        "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+        "width": 1200,
+        "height": 760,
+        "mode": "RGB",
+        "format": "PNG",
+        "decode": "pass"
+      },
+      "inherited_from": "v11 逐字节一致"
+    }
+  ],
+  "fonts": [
+    {
+      "tool": "Pillow 栅格化文字；字体文件不随候选分发，仅本地读取。",
+      "source_path_relative_to_workspace": "work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Bold.otf",
+      "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a"
+    },
+    {
+      "tool": "Pillow 栅格化文字；字体文件不随候选分发，仅本地读取。",
+      "source_path_relative_to_workspace": "work/W128_MetaMuse质检返工/字体/NotoSansCJKsc-Regular.otf",
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+    }
+  ],
+  "font_license": {
+    "file": "证据/Noto-Sans-CJK-SIL-OFL-1.1.txt",
+    "bytes": 4301,
+    "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+  },
+  "distribution_companions": [],
+  "license_distribution": {
+    "required": false,
+    "status": "not_applicable_original_artwork_no_third_party_material",
+    "reason": "第三篇封面03及方裁为 C03 本地从零绘制的抽象机制图；无第三方摄影、插画、肖像、品牌标识或产品外观，不携带旧许可与非原创素材，不需要第三方许可伴随文本或 ZIP。"
+  },
+  "publication_status": "internal_only_pending_C05_and_user_not_registered_not_activated_not_published"
+}

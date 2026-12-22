@@ -1,0 +1,529 @@
+{
+  "schema_version": "1.1",
+  "work": "W400",
+  "issue_id": "ai-b2b-pilot-wechat-2026-12-14",
+  "version": "v12",
+  "parent_version": "v11",
+  "prior_quality_review": "W374 (v11); historical anchor only, not a v12 verdict",
+  "checked_at": "2026-12-22T09:49:08.053725+08:00",
+  "production_verdict": "internal_candidate_pending_C05_and_user",
+  "structure_gate": "pass",
+  "structure_review": [
+    {
+      "page": 1,
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "presence": "present",
+      "evidence": "900×383实际原图：两行白色主标题“AI 越快越强／验收越要重做”与副题完整；左侧AI输出把高风险投诉误入普通队列，右侧原始要求为人工复核，底部红色“关键错误·不予验收”清楚，文字与图示无重叠。",
+      "objects": [
+        {
+          "name": "显示器与支架",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "窄黑边矩形屏面轻微透视但四边平直；银灰立柱从屏底中部下接扁脚座，脚座在键盘后方的台面，前后层次连续、无穿模。",
+          "reference": "v12继承的原创业务核验场景：制作素材/01-业务核验-写实场景-r3.png、01-screen.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "键盘",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "多排暗色键帽落在银白薄底板上，宽度小于屏，前缘近水平；键盘在屏脚座前下方且共同落于桌面，没有与支座粘连。",
+          "reference": "v12继承的原创业务核验场景：制作素材/01-业务核验-写实场景-r3.png、01-screen.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "鼠标",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "右下深色弧形小壳鼠标与键盘留出间隔，底缘贴桌面，体积明显小于键盘，与屏及脚座分离。",
+          "reference": "v12继承的原创业务核验场景：制作素材/01-业务核验-写实场景-r3.png、01-screen.png；制作脚本/render_scenes_v10-r3.swift。"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "presence": "present",
+      "evidence": "900×383实际原图：浅青短签“实时 AI”、白色主标题“说话时仍在观察”与副题完整；屏内A帧左青柱右蓝块、B帧左蓝块右青柱，下方青绿语音条；屏前左侧为扬声器，台面右前放蓝块与青柱。",
+      "objects": [
+        {
+          "name": "持续观察终端与支架",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "深色屏框四边平直闭合，A/B两窗与青绿语音条都在框内；银灰立柱从屏底接扁脚座并落桌面，左前深青扬声器不是屏支脚。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "圆柱扬声器",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "左前深青圆柱的椭圆顶面、侧壁和底缘连续，顶面青色环清楚，直立落台面，与后方银色屏脚座分离。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "前景蓝块",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "蓝色方块有顶面与两个侧面，棱边方向一致，落在白托板左区，与屏保持前后距离。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "前景青柱",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "青色圆柱有椭圆顶面与竖直侧壁，底接白托板右区，与左侧蓝块留缝，不穿屏或桌面。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "前景白托板",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "白色圆角薄板前缘、右圆角和厚度可见，实际承托蓝块与青柱，位于屏脚座右前方。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "屏内A帧物组",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "A窗浅色托板上左青柱右蓝方块，蓝块棱线与青柱椭圆顶完整，两者底均落在板面内，没有溢出小窗。",
+          "reference": "制作素材/帧1.png；本地原创几何物组。"
+        },
+        {
+          "name": "屏内B帧物组",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "B窗把蓝方块放左、青圆柱放右，两者以相同透视落在同一浅色板上，未超出B窗。",
+          "reference": "制作素材/帧2.png；本地原创几何物组。"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "file": "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+      "presence": "none",
+      "evidence": "900×383实际原图：深蓝渐变底上两行白色主标题“从演示到交付／还有几道门槛”和浅色副题“物理AI的四道交付门槛”完整；冰蓝光路自左向右穿过四个等宽圆角门框、菱形节点与小箭头，门框下四组标签“自主程度、环境适配、运行可靠性、交付条件”均完整对齐；画面无车辆、机器人、人物等具象造型，也无旧照片或品牌痕迹。",
+      "objects": [],
+      "no_object_reason": "纯原创抽象机制图：内容仅为标题、副题、圆角矩形关卡、点线光路、箭头、装饰性字样与抽象光晕；不描摹真实产品、设备、人物或场景，不是具象主体。"
+    },
+    {
+      "page": 4,
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "presence": "present",
+      "evidence": "383×383实际方裁：两行主标题、副题、屏幕、键盘、鼠标均完整；屏右缘和鼠标留边未被切，红色“关键错误·不予验收”整条完整，支架、键盘、鼠标的前后关系可辨。",
+      "objects": [
+        {
+          "name": "显示器与支架",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "裁区中屏框上、左、右三边完整，屏面依然平直；银立柱从屏底连到横脚座，脚座与键盘前后排列、不越底边。",
+          "reference": "v12继承的原创业务核验场景：制作素材/01-业务核验-写实场景-r3.png、01-screen.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "键盘",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "多排暗色按键与银白薄底板完整入画，前缘水平，位于脚座前方，左右没有截掉的键帽结构。",
+          "reference": "v12继承的原创业务核验场景：制作素材/01-业务核验-写实场景-r3.png、01-screen.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "鼠标",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "键盘右后方的深色小弧壳呈完整轮廓，底贴台面，与键盘间隔明确、未粘连。",
+          "reference": "v12继承的原创业务核验场景：制作素材/01-业务核验-写实场景-r3.png、01-screen.png；制作脚本/render_scenes_v10-r3.swift。"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "presence": "present",
+      "evidence": "383×383实际方裁：青色小签、白标题“说话时仍在观察”和副题完整；屏幕、A/B两窗、语音条、左前扬声器、右前蓝块、青柱与白托板都在画内，主体两侧及底边均留有余量。",
+      "objects": [
+        {
+          "name": "终端与支架",
+          "kind": "equipment",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "屏的四边、内部A/B窗口和语音条完整，屏下银灰立柱连到扁脚座，位于前景物之后；左前扬声器与脚座分开。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "圆柱扬声器",
+          "kind": "product",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "左下深青圆柱的椭圆顶和直立侧壁完整，底接台面，未触底边或右边，且不与屏支脚黏连。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "前景蓝块",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "右前方块显示顶面和侧面，落在白板左区，棱角完整，与右侧青柱分开。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "前景青圆柱",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "右前青色圆柱的椭圆顶与侧壁完整，底落白托板右区，右侧轮廓未被裁掉。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "前景白托板",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "圆形圆角薄板的前缘和右圆角完整，实际承托蓝块与青柱，不悬空、不穿入屏。",
+          "reference": "v12继承的原创持续观察场景：制作素材/02-持续观察-写实场景-r3.png、02-screen.png、帧1.png、帧2.png；制作脚本/render_scenes_v10-r3.swift。"
+        },
+        {
+          "name": "屏内A帧物组",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "左屏A小窗内浅色板承托左青柱、右蓝方块，两物完整留在窗内。",
+          "reference": "制作素材/帧1.png；本地原创几何物组。"
+        },
+        {
+          "name": "屏内B帧物组",
+          "kind": "other",
+          "checks": {
+            "structure": "pass",
+            "proportion": "pass",
+            "perspective": "pass",
+            "connections": "pass"
+          },
+          "evidence": "右屏B小窗内蓝方块在左、青圆柱在右，底面与白板接合，三面透视协调。",
+          "reference": "制作素材/帧2.png；本地原创几何物组。"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "file": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+      "presence": "none",
+      "evidence": "383×383实际方裁：与900×383横版(258,0,641,383)逐像素一致；两行标题、副题、四道圆角门框、01–04编号以及四组标签“自主程度、环境适配、运行可靠性、交付条件”全部入画，左右门框与底边留余量，无切字、叠字或错位，光路在左右边界自然延续。",
+      "objects": [],
+      "no_object_reason": "纯原创抽象机制图：圆角关卡、点线光路、箭头、文字和光晕均为几何/排版元素，无任何具象主体或真实场景。"
+    },
+    {
+      "page": 7,
+      "file": "正文配图/01-四层业务验收框架.png",
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "presence": "none",
+      "evidence": "1200×760实际原图：标题“四层验收，不只是一个总分”与副题完整；四条色带自上而下为01关键错误（红标“一票否决”）、02基本质量、03核验成本、04资源投入；04带右侧有“成本↔质量收益”，底部“关系”与“纯示意”说明可读，文字未叠、无越界。",
+      "objects": [],
+      "no_object_reason": "纯文字、色带、编号与关系箭头构成的验收框架图，无人物、车辆、设备、建筑等具象物。"
+    },
+    {
+      "page": 8,
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "presence": "none",
+      "evidence": "1200×760实际原图：标题“两种观察，差别发生在说话时”完整；上方A灰区“假设：只依据开口前的一帧”配灰帧框和箭头，下方B绿区“说话期间持续观察”的三帧与绿色箭头顺序连接，蓝色语音条与“感知基础≠必然及时纠正”齐全，底部非实测说明可读。",
+      "objects": [],
+      "no_object_reason": "纯界面占位、状态色块、文字、时间箭头组成的机制对照图，不描摹真实产品页面或实体设备。"
+    },
+    {
+      "page": 9,
+      "file": "正文配图/03-物理AI部署四维.png",
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "presence": "none",
+      "evidence": "1200×760实际原图：标题“能演示≠能交付”与副题“四个维度，分别核对证据”清楚；四张等宽白卡依次为01操作方式／自主程度、02环境适配、03运行可靠性、04实际交付条件，各列“先问／核验什么”文字完整互不遮挡，底注注明非成熟度评分且不含虚构数据。",
+      "objects": [],
+      "no_object_reason": "四列文字问题框架与不等号，不含车辆、机械、人物、建筑或真实场景。"
+    }
+  ],
+  "files": [
+    {
+      "file": "封面/01-验收标准-封面-900x383.png",
+      "bytes": 97640,
+      "sha256": "e398594d964f493927c9e4cbca606a752c97883ba2f9e39b276169322f670c2b",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-封面-900x383.png",
+      "bytes": 103561,
+      "sha256": "56c131f456da99be56fc0bce6edcd4c7459f7ac8b738f44bdcbdbde04024d884",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "bytes": 171744,
+      "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/01-验收标准-中央方裁-383x383.png",
+      "bytes": 81693,
+      "sha256": "9600287f8275414557e28c6bebb1c7f567098abee7c95a87a886907574226ff5",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/02-持续观察-中央方裁-383x383.png",
+      "bytes": 80133,
+      "sha256": "3d8890f33404869948ecfa98f7aa1f7e779ca60c25a51370d21a738e7152b8c9",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "bytes": 112983,
+      "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/01-四层业务验收框架.png",
+      "bytes": 268881,
+      "sha256": "0428e1eeaa0ae08a711e96fdd43e1ec784829a2c68438bef02f9c36107515329",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/02-说话时仍观察机制.png",
+      "bytes": 312193,
+      "sha256": "9bb2ad57e309ce65afe1dd2fc279a2dc20d9498e55d3a00be20de5e8a9f90c19",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    {
+      "file": "正文配图/03-物理AI部署四维.png",
+      "bytes": 292296,
+      "sha256": "ae982b2786e87657375ce58811abe9358e48d4df5ba5686c7844c4e29a4a6956",
+      "width": 1200,
+      "height": 760,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  ],
+  "cover03_design": {
+    "title_lines": [
+      "从演示到交付",
+      "还有几道门槛"
+    ],
+    "subtitle": "物理AI的四道交付门槛",
+    "dimensions": [
+      "自主程度",
+      "环境适配",
+      "运行可靠性",
+      "交付条件"
+    ],
+    "visual_language": "与01/02同组的深海军蓝渐变底、白色粗体双行主标题、浅蓝副题和青蓝冷色光；主视觉改为纯本地原创的抽象机制图。",
+    "safe_area": "标题左起x=276，副题与两行主标题全部在中央方裁x=258..641内；四道关卡外框位于x=271..629、y=165..278，下方两行标签至y≈341，中央方裁完整保留标题、四关和全部标签。",
+    "non_deceptive_note": "四道关卡等高、等宽、等亮度逻辑，光路宽度不编码数值；不表示成熟度评分、产品排名、实际测试数据或任何企业已达阶段。",
+    "tool": "本地 Pillow 2×超采样（1800×766）→LANCZOS至900×383；方裁直接从最终横版取(258,0,641,383)，保证逐像素一致；未调用付费生图或外部服务。",
+    "source_script": {
+      "file": "制作脚本/generate_original_cover03.py",
+      "bytes": 13789,
+      "sha256": "880cdf84aa9710d6b4bdbede06102cdbe6c15ad504fee0fc70b3c52472433a61"
+    },
+    "raw_2x": {
+      "file": "制作素材/03-原创机制封面-2x原稿.png",
+      "bytes": 302197,
+      "sha256": "944381c70f9b3bc2ed6852e93703b98ae28c1879d4738fd9c6089d9630db69f0",
+      "width": 1800,
+      "height": 766,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "wide": {
+      "file": "封面/03-物理AI交付-原创机制封面-900x383.png",
+      "bytes": 171744,
+      "sha256": "adae1b811501b010cee28f1b1930ac97c0bfbbe7d5b703d2d3b14676e1edb8f2",
+      "width": 900,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    },
+    "crop": {
+      "file": "封面/03-物理AI交付-原创机制中央方裁-383x383.png",
+      "bytes": 112983,
+      "sha256": "9e86a08e96eb8b232e6f41f6188b92fd3eb7468d1fa87ed2ee77fdc4d8093cd8",
+      "width": 383,
+      "height": 383,
+      "mode": "RGB",
+      "format": "PNG",
+      "decode": "pass"
+    }
+  },
+  "prior_issue_resolution": [
+    {
+      "id": "B1",
+      "v11_c05": "pass",
+      "v12_status": "inherited_byte_identical_reopened_by_C03_pending_C05",
+      "evidence": "封面01横版与方裁均与v11逐字节一致（C05 W374已判pass）；本版重新实际打开两图及360px/原寸合览，结构与文案未改。"
+    },
+    {
+      "id": "B2",
+      "v11_c05": "pass",
+      "v12_status": "inherited_byte_identical_reopened_by_C03_pending_C05",
+      "evidence": "封面02横版与方裁均与v11逐字节一致（C05 W374已判pass）；本版重新实际打开两图及360px/原寸合览，持续观察场景未改。"
+    },
+    {
+      "id": "B3",
+      "v11_c05": "pass",
+      "v12_status": "superseded_by_original_third_party_free_artwork_pending_C05",
+      "evidence": "v12第三篇封面03和方裁改为全新原创抽象机制图，旧照片、旧抠像蒙版及旧结构诊断全部不继承；B3原针对旧照片的结构修复问题不再适用于v12新图。新图具象主体=none，九页schema 1.1自审完整。"
+    },
+    {
+      "id": "B4",
+      "v11_c05": "unknown",
+      "v12_status": "not_applicable_removed_pending_C05_confirmation",
+      "evidence": "v12第三篇封面不含第三方摄影或旧共享相同方式许可素材；distribution_companions=[], 未携带旧许可文本、告知MD或许可ZIP，规格中license_distribution.required=false。旧照片的署名/同许可分发依赖已从候选载荷移除；实际渠道呈现仍由人工后续确认。"
+    },
+    {
+      "id": "B5",
+      "v11_c05": "unknown",
+      "v12_status": "not_applicable_removed_pending_C05_confirmation",
+      "evidence": "v12第三篇封面为圆角关卡、光路、箭头、文字与抽象光晕，不含真实车辆、机器人、人物、品牌标识或产品外观；旧照片及其抠像、诊断、许可和旧品牌图注均不在本目录。旧第三方权益依赖已去除，待C05独立确认移除完整性。"
+    }
+  ],
+  "self_review_rounds": [
+    {
+      "round": 1,
+      "scope": "C03 v12全套实际PNG（9张）逐张打开，另实际打开新封面360px、600px预览及两张合览。",
+      "verdict": "C03内部自审通过，待C05独立复核",
+      "blocking": [],
+      "notes": "新封面03经过草稿→最终排版检查：修改了背景实现方式（仍为本地Pillow）并复核最终实际文件；本记录是最终v12的完整C03自审。"
+    }
+  ],
+  "visual_scope": "实际逐张打开 v12 的九张最终 PNG（3横版+3方裁+3正文图）、新封面360px与600px单张预览、手机宽度合览及中央方裁原寸合览；同时核对三份更新 HTML 的图片引用、文字和预览。自审逐页绑定 v12 实际文件 SHA-256，不是沿用 v11 自审或 C05 报告。",
+  "observed_360px": "手机宽度合览第三行新360px封面：双行主标题、副题、01–04编号、四道门形及“自主／程度、环境／适配、运行／可靠性、交付／条件”大字、光路与小箭头可辨；两侧“演示端／交付端”约6px且很小，作为装饰性辅助，不经由它们承载必要信息；核心内容亦由标题、关卡标签和HTML图注表达。600px预览下所有中文标签清楚。",
+  "observed_600px": "600×255实际预览：两行标题、副题、四关编号与四组标签、箭头清楚，装饰英文DEMO/DELIVERY为浅色底字，无拼写或错位。",
+  "not_verified": [
+    "C05 对 v12 全套及九图的独立复核尚未进行；用户对 v12 最终视觉的认可未确认。",
+    "未登记、未激活、未上传、未发布；公众号后台实际压缩、通道显示和平台适配仍需后续人工流程验证。",
+    "B1/B2封面、三张正文图及整期正文事实沿用 v11 已核验内容；本轮未重新联网检索事实或重做 C05 的证据归因判决。",
+    "字体仅本地栅格化、未随包分发；实际发布字体替代/渲染以渠道为准。"
+  ],
+  "publication_status": "not_registered_not_activated_not_published"
+}
