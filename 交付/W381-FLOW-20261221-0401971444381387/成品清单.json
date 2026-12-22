@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261221-0401971444381387",
+      "work_ref": "#W381",
+      "planning_work": "#W380",
+      "angle_ref": "rss-angle-auto-2612bc6d0cfd544954d87b71@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1945,
+        "sha256": "e455326ecd9165cdb0bca1b765b1db41b58b4821d02fe57ad6cce73a8c522ed1"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2738,
+        "sha256": "8737ab9f318be2cbcb61ad89583940eff53e6db6680a6e538fb779a730d9e435"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 114618,
+        "sha256": "0b38ec54f5e312bf5bf7a640bcf66091255f5b297cd7feb95bb2133070fd3ef9",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 136887,
+        "sha256": "11bf974cbdee9c3772a2f4d958c4e75d81013ce28d785b096c93234437f171b5",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 140946,
+        "sha256": "20327077509a23b2d894c63112340659d24a269e3dd571bef0fd9485e10e70b2",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 168267,
+        "sha256": "8d9d160f75ac73d96cd5c638f6a057472ebcb38bccdb872fce2d48b2f85e6b1f",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 150760,
+        "sha256": "2b842583486fb464ae0eacb3507949cd47cc76810572138be385660fb499533f",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 35801,
+        "sha256": "93b8ba871e3a4d206666b3155bd1197e3414797198fc3e90b0f35ba679f73d3d"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Voyager：前沿AI进入联合研发",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/11",
+    "card_titles": [
+      "前沿AI进入联合研发",
+      "合作的两种方式",
+      "从合作回到模型迭代",
+      "GPT-Ada的早期工程测试",
+      "四件事不能混为一谈"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "11",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-2612bc6d0cfd544954d87b71:announcement@1",
+        "claim": "据 OpenAI 官方公告，Voyager 是一项面向企业和科研机构的新合作计划，旨在向合作伙伴提供研发阶段的 AI 能力，并与其共同开发新的专项能力。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "OpenAI",
+        "source_title": "Introducing OpenAI Voyager",
+        "source_url": "https://openai.com/index/voyager/",
+        "source_locator": "We’re introducing OpenAI Voyager, a new program that brings companies and research organizations closer to the AI frontier. To help partners achieve transformative results on their most important projects, we’ll give them access to emerging AI capabilities and work alongside them to develop entirely new ones",
+        "source_sha256": "b7d3072ead20497fa1f23cb5a3d93091e10d7acce9cd23202dc9db8f5d477fb2",
+        "source_published_at": "2026-12-21T14:00:00+00:00",
+        "source_ref": "source-rss-auto-2612bc6d0cfd544954d87b71:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-2612bc6d0cfd544954d87b71:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T14:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-2612bc6d0cfd544954d87b71:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-2612bc6d0cfd544954d87b71:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-2612bc6d0cfd544954d87b71:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-2612bc6d0cfd544954d87b71:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-2612bc6d0cfd544954d87b71:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

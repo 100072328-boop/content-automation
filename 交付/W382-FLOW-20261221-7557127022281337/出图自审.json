@@ -1,0 +1,980 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "两物理研究的稳定性/格点关系",
+      "limit": "不画机械实体",
+      "treatment": "黑底用两种抽象线稿并列及方法旁注。"
+    },
+    "02": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "两项预印本各自问题、方法与边界，可同一口径图鉴对照",
+      "limit": "无论文图授权，不复制科研图，不建假数据",
+      "treatment": "用两种抽象线图和巨大白字错位展示两个研究案例，青蓝项目名，内页改变图文比。"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "空间离散时间连续可借复古抽象图形",
+      "limit": "无真实软件界面，不模拟计算输出",
+      "treatment": "纯像素点阵与连续线对照，避免误读真实模拟。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "稳定检验与格点方法的关系",
+      "limit": "近期W361灰蓝框图较多，图纸可能误读为精确研究推导",
+      "treatment": "用灰纸蓝墨标注稳定性条件，空间格点与连续时间示意。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "案例两线和三层验证边界",
+      "limit": "过于手账可能弱化学术语气",
+      "treatment": "两张不同主题签配限制标签，不复用案例视觉。"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "科学计算和理论构造",
+      "limit": "无可授权粒子设备或实验仪器实物",
+      "treatment": "黑银抽象数学符号，实物图解优势难体现。"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "两篇预印本公开",
+      "limit": "活动舞台宣传感容易夸大",
+      "treatment": "大字研究主题及两短注，避免突破海报。"
+    },
+    "08": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "两种科学研究工具参与方式",
+      "limit": "无真实产品和操作截图",
+      "treatment": "浅底概念图配释义，不画软件教程。"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "宇宙学/粒子物理双案例",
+      "limit": "没有真实研究图授权，浅色大图鉴可用抽象画",
+      "treatment": "米灰上两大概念图贴限制，用非数据标注。"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "理论构造场景",
+      "limit": "户外/作品实拍逻辑不贴合",
+      "treatment": "将大作品窗口改为概念图加研究题。"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "研究理论和验证的文字编辑",
+      "limit": "前一题W381纸墨且相近论述，原图历史依据不可见",
+      "treatment": "米白编辑双案例及手写风短批注。"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "两研究者案例",
+      "limit": "无授权可识别人物或实验实拍",
+      "treatment": "以作者文字和抽象图替代现场拼贴。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "理论构造、证明、模拟三层",
+      "limit": "无量化榜单，近期两题黑黄色块",
+      "treatment": "巨字不同验证层次和明确未证，不造排名。"
+    }
+  },
+  "selected": "02",
+  "selection_scores": {
+    "01": 80.0,
+    "02": 100.0,
+    "03": 70.0,
+    "04": 96.0,
+    "05": 83.0,
+    "06": 63.0,
+    "07": 69.0,
+    "08": 63.0,
+    "09": 84.0,
+    "10": 63.0,
+    "11": 87.0,
+    "12": 60.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "骨白巨字、黑场及青蓝研究主题形成稳定层级",
+      "左右错位的案例主体与短注组织对照而非等大卡墙",
+      "保留黑底呼吸、少量点阵边料和克制的青色焦点"
+    ],
+    "avoid": "实际参考为产品图鉴，本文不复制照片、平台标识、原案例和布局，只迁移黑色编辑、大小标题和交错关系。"
+  },
+  "plans": [
+    {
+      "task": "独立讲清两线研究",
+      "question": "GPT-Ada参与哪两个研究方向？",
+      "must_read": "GPT-Ada、两篇预印本、宇宙学、粒子物理",
+      "relation": "两个方向并列，各有方法与边界",
+      "disclosure": "OpenAI披露，未证完整难题解决",
+      "check_360": "读清两方向和预印本限定",
+      "style_rule": "黑底骨白标题、青蓝研究主题、深灰区分图示和注解；同一图内用可读文字区别含义，不画产品或伪造科研图片。",
+      "composition": "黑底超大标题后，左上抽象稳定性谷形与右下格点图交错，邻近青色主题词和白字解释；底部预印本限定。"
+    },
+    {
+      "task": "理解第一项问题",
+      "question": "引力与量子力学框架中的什么张力需要研究？",
+      "must_read": "M理论、额外维度保持很小、三维空间加速膨胀、理论构造",
+      "relation": "两种不同维度的行为，非比例或物理数据",
+      "disclosure": "概念示意非实际宇宙或真实模型图",
+      "check_360": "读出两条件、理论构造范围",
+      "style_rule": "黑底骨白标题、青蓝研究主题、深灰区分图示和注解；同一图内用可读文字区别含义，不画产品或伪造科研图片。",
+      "composition": "右侧大片青蓝抽象平行扩张线，下方密集抽象等距短线对照额外维度；左半大字标注，底部说明概念示意。"
+    },
+    {
+      "task": "区分稳定检验和验证结果",
+      "question": "AI具体协助做了什么？",
+      "must_read": "稳定性检验、数值计算、额外维度小扰动、理论假设",
+      "relation": "扰动后的回归/持续变化是假设问题，不给结果曲线",
+      "disclosure": "OpenAI披露；不是实测或已解释真实宇宙",
+      "check_360": "读清问题及两项模型参与环节",
+      "style_rule": "黑底骨白标题、青蓝研究主题、深灰区分图示和注解；同一图内用可读文字区别含义，不画产品或伪造科研图片。",
+      "composition": "顶部横题，下方青线围绕无刻度稳定性谷形及文字问句；下部两列稳定性检验和数值计算，注明示意非计算输出。"
+    },
+    {
+      "task": "理解第二项理论方法",
+      "question": "为什么格点与连续时间构造需要证明？",
+      "must_read": "空间离散、时间连续、镜像伙伴、低能、原理性证明",
+      "relation": "空间点阵和连续时间线是概念示意，不是实际求解网格",
+      "disclosure": "保留相互作用规律；尚非完整实时模拟",
+      "check_360": "辨清空间点阵和连续时间的区别，读低能限定",
+      "style_rule": "黑底骨白标题、青蓝研究主题、深灰区分图示和注解；同一图内用可读文字区别含义，不画产品或伪造科研图片。",
+      "composition": "上部一个抽象空间二维点阵和下方无刻度连续时间线，右侧短注；下部大字原理性证明和条件限定，不造真实模拟。"
+    },
+    {
+      "task": "自然收束研究边界",
+      "question": "这两篇研究能说明什么、不能说明什么？",
+      "must_read": "理论构造、原理性证明、实际模拟、独立复现与同行评议",
+      "relation": "三个不同层次非进度计量",
+      "disclosure": "仅官方披露及预印本，不能代独立核验",
+      "check_360": "读到实际模拟仍不能确认及同行评议边界",
+      "style_rule": "黑底骨白标题、青蓝研究主题、深灰区分图示和注解；同一图内用可读文字区别含义，不画产品或伪造科研图片。",
+      "composition": "上部青蓝大字预印本阶段，中部两条叠放宽字和一条空心不等号分隔实际模拟；底部清楚限定。"
+    }
+  ],
+  "review": {
+    "chosen": 3,
+    "rounds": [
+      {
+        "snapshot": "1f570938b8a4bac21971dc44144ae059ba0d2037f8a3c0ec509fea2ba39f7a4d",
+        "image_sha256": [
+          "014b40771a53c2fb3d97816784b7ed791441e340c26c38d000055eca65b2429d",
+          "72f9769fb3ea7fff5ca4e2bce3ff92eb6847db6b3b53add013e8c2762ea6243e",
+          "2e88344f53d8c9b54637fab9dfd1f8b795c5efad6435141be0a43073bed837ca",
+          "48f3a40925f16bcd21d7d9cbf3c2e5ccfb9f2e3c68674d3a543db6b1e948501f",
+          "973fc7f3ab28054277ecabca3fbb4810a84c57ed30c1d81886aafba6cb78c270"
+        ],
+        "reference_path": "小红书五风格-v2/02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "封面青蓝GPT-Ada与骨白走进理论物理，两个原创几何概念图交错，对应两项研究及预印本边界。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "按02真实参考大字图鉴：黑场、骨白粗字、青蓝研究主题与灰蓝次层；不复制参考原图和标识。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1左右交错、P2双行关系、P3大谷形与两任务、P4空间点阵+时间线、P5证据层次，统一边距页码而非套同一内页。"
+          },
+          "details": {
+            "grade": 3,
+            "evidence": "第一轮最低扩张线越过横向分隔，进入额外维度组；亚稳态表述过泛。"
+          },
+          "diagram": {
+            "grade": 3,
+            "evidence": "第一轮三组相同点阵排列在线上，易误读离散时间帧；希格斯双重态边界未写。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实际5张360px，主标题、核心限定均清楚；页脚及示意注约10–11像素较小仍可辨，故扣一档。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图5页核读GPT-Ada、M理论、OpenAI、Craig、亚稳态、希格斯双重态等专名及数字日期，无错字或缺字。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "真实HTTP200官方全文、arXiv宇宙学v1摘要及格点PDF前三页摘要引言；正式claim只直接支持官方两篇预印本阶段性进展，环节来自本轮补核。"
+          },
+          "fidelity": {
+            "result": "fail",
+            "evidence": "第一轮三组相同点阵排列在线上，易误读离散时间帧；希格斯双重态边界未写。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文12月21日OpenAI披露，两案例归因及研究者姓名准确，图P3明确OpenAI披露，全部页脚机构日期。"
+          },
+          "status": {
+            "result": "fail",
+            "evidence": "第一轮预印本释义将未完成同行评议写成确定状态，需改为不代表已正式同行评议，P2亚稳态。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不称数学证明已独立确认，不称结果已复现、审稿完成；无成本、跨模型能力、普适自动化或完整难题解决断言。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "第一轮最低扩张线越过横向分隔，进入额外维度组；亚稳态表述过泛。 第一轮三组相同点阵排列在线上，易误读离散时间帧；希格斯双重态边界未写。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "逐图页脚OpenAI｜2026-12-21及技术解读，正文末机构日期，无来源链接、来源分节或过程声明。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "仅本地Pillow原创几何及已许可Noto Sans CJK SC栅格字形，无原论文图、产品照片、商标、参考素材或外部生图。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "实际01–05页号对应两项概览、宇宙问题、稳定检验、连续时间格点、证据边界。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "第一轮最低扩张线越过横向分隔，进入额外维度组；亚稳态表述过泛。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "GPT-Ada如何参与物理研究？涵盖核心事实，不夸大；实测标题16个UTF16码元。"
+          },
+          "body": {
+            "result": "fail",
+            "evidence": "实际正文含话题782个UTF16；预印本状态表述过绝对。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "标题、正文及全部图卡无AI参与说明或同类创作过程声明，主题本身研究中模型的作用保留；平台原生标识由后续发布处理。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1原图与360px：青蓝GPT-Ada、骨白主题、两篇预印本副题；左上谷形与宇宙学、右下点阵与粒子物理各自对应，阶段性进展边界清楚。"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "第一轮最低扩张线越过横向分隔，进入额外维度组；亚稳态表述过泛。 原图与360px已看。",
+            "position": "右上青蓝扩张线的最下端及横分隔",
+            "expected": "上下关系线组严格留白隔离，亚稳态加假设限定",
+            "edit": "收短扩张线末端高度并留出间距，补亚稳态",
+            "preserve": "M理论、两主题词、概念非实测标注",
+            "recheck": "实图及360px不得与横线触碰或跨组"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3原图与360px：谷形青线和最低点仅示意，明确不是实际势能计算；稳定性检验及数值计算两项、OpenAI归因和真实宇宙边界无遮挡。"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "第一轮三组相同点阵排列在线上，易误读离散时间帧；希格斯双重态边界未写。 原图及360px已看。",
+            "position": "P4概念图及下方方法说明",
+            "expected": "非时间帧、非实际模拟；明确构造和论文未纳入部分",
+            "edit": "单点阵与独立连续线，补希格斯后续工作",
+            "preserve": "低能伙伴、相应条件、原理性证明、非完整模拟",
+            "recheck": "原尺寸及360px逐项读懂时间含义和研究状态"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5原图与360px：理论构造对应宇宙学、原理性证明对应格点理论，不等号分隔实际完整模拟；下深色区明确不能独立确认正确性、复现、评议、成本及跨模型能力。"
+          }
+        ],
+        "blockers": [
+          "第一轮最低扩张线越过横向分隔，进入额外维度组；亚稳态表述过泛。",
+          "第一轮三组相同点阵排列在线上，易误读离散时间帧；希格斯双重态边界未写。"
+        ],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "014b40771a53c2fb3d97816784b7ed791441e340c26c38d000055eca65b2429d",
+            "presence": "none",
+            "evidence": "左侧蓝色谷形线与一点、右侧二维点阵及矩形背景，均为几何图示与字。",
+            "objects": [],
+            "no_object_reason": "谷线及点阵抽象表征两研究主题，不描摹任何现实物品。"
+          },
+          {
+            "page": 2,
+            "sha256": "72f9769fb3ea7fff5ca4e2bce3ff92eb6847db6b3b53add013e8c2762ea6243e",
+            "presence": "none",
+            "evidence": "上半四条青色渐分离线、下半四条等距平行线和水平分隔，无真实宇宙画面。最低扩张线越过分隔，属抽象图关系错误而非具象结构。",
+            "objects": [],
+            "no_object_reason": "线条仅概念关系，不是天体、建筑或设备。"
+          },
+          {
+            "page": 3,
+            "sha256": "2e88344f53d8c9b54637fab9dfd1f8b795c5efad6435141be0a43073bed837ca",
+            "presence": "none",
+            "evidence": "无刻度弧线最低点及两个编号文字段，非实际物体。",
+            "objects": [],
+            "no_object_reason": "曲线为问题示意而非实际地形或实体构造。"
+          },
+          {
+            "page": 4,
+            "sha256": "48f3a40925f16bcd21d7d9cbf3c2e5ccfb9f2e3c68674d3a543db6b1e948501f",
+            "presence": "none",
+            "evidence": "三个抽象点阵与连续时间线及文字，无实物；三个点阵有离散时间步误读风险。",
+            "objects": [],
+            "no_object_reason": "格点与时间线为数学概念，不是机器、网格装置或实际模拟。"
+          },
+          {
+            "page": 5,
+            "sha256": "973fc7f3ab28054277ecabca3fbb4810a84c57ed30c1d81886aafba6cb78c270",
+            "presence": "none",
+            "evidence": "不等号、分隔横线、矩形色块与纯文字。",
+            "objects": [],
+            "no_object_reason": "纯文字分类与数学符号，无具象主体。"
+          }
+        ]
+      },
+      {
+        "snapshot": "4c2ca3474c39bc90fdd1326bcbc72290499c394b858111c57f590efac25ad854",
+        "image_sha256": [
+          "014b40771a53c2fb3d97816784b7ed791441e340c26c38d000055eca65b2429d",
+          "fb9dd0b3441857452e1b4700525579232f9842c086b228ba3959d781747d2c70",
+          "2e88344f53d8c9b54637fab9dfd1f8b795c5efad6435141be0a43073bed837ca",
+          "66fa77aa39707fbfa3aa2d1efccdb409e9505f6c3f15eff66936014311cb2842",
+          "973fc7f3ab28054277ecabca3fbb4810a84c57ed30c1d81886aafba6cb78c270"
+        ],
+        "reference_path": "小红书五风格-v2/02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "封面青蓝GPT-Ada与骨白走进理论物理，两个原创几何概念图交错，对应两项研究及预印本边界。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "按02真实参考大字图鉴：黑场、骨白粗字、青蓝研究主题与灰蓝次层；不复制参考原图和标识。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1左右交错、P2双行关系、P3大谷形与两任务、P4空间点阵+时间线、P5证据层次，统一边距页码而非套同一内页。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "第二轮扩张线末端仍几乎触及分隔线，360px关系边界不够独立；已补亚稳态。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "第二轮改为单点阵和连续线，补希格斯后续工作；“实现方法”仍易误读为模拟完成。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实际5张360px，主标题、核心限定均清楚；页脚及示意注约10–11像素较小仍可辨，故扣一档。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图5页核读GPT-Ada、M理论、OpenAI、Craig、亚稳态、希格斯双重态等专名及数字日期，无错字或缺字。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "真实HTTP200官方全文、arXiv宇宙学v1摘要及格点PDF前三页摘要引言；正式claim只直接支持官方两篇预印本阶段性进展，环节来自本轮补核。"
+          },
+          "fidelity": {
+            "result": "fail",
+            "evidence": "第二轮改为单点阵和连续线，补希格斯后续工作；“实现方法”仍易误读为模拟完成。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文12月21日OpenAI披露，两案例归因及研究者姓名准确，图P3明确OpenAI披露，全部页脚机构日期。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "第二轮纠正预印本含义与理论假设，明确非完整模拟；方法实现用词仍需进一步精准。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不称数学证明已独立确认，不称结果已复现、审稿完成；无成本、跨模型能力、普适自动化或完整难题解决断言。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "单点阵及无刻度连续线已明示非时间步或实际模拟；P2分隔余量待调整。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "逐图页脚OpenAI｜2026-12-21及技术解读，正文末机构日期，无来源链接、来源分节或过程声明。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "仅本地Pillow原创几何及已许可Noto Sans CJK SC栅格字形，无原论文图、产品照片、商标、参考素材或外部生图。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "实际01–05页号对应两项概览、宇宙问题、稳定检验、连续时间格点、证据边界。"
+          },
+          "fit": {
+            "result": "fail",
+            "evidence": "第二轮扩张线末端仍几乎触及分隔线，360px关系边界不够独立；已补亚稳态。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "GPT-Ada如何参与物理研究？涵盖核心事实，不夸大；实测标题16个UTF16码元。"
+          },
+          "body": {
+            "result": "fail",
+            "evidence": "实际正文含话题812个UTF16；亚稳态和希格斯双重态术语需补浅白解释。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "标题、正文及全部图卡无AI参与说明或同类创作过程声明，主题本身研究中模型的作用保留；平台原生标识由后续发布处理。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1原图与360px：青蓝GPT-Ada、骨白主题、两篇预印本副题；左上谷形与宇宙学、右下点阵与粒子物理各自对应，阶段性进展边界清楚。"
+          },
+          {
+            "page": 2,
+            "result": "fail",
+            "observed": "第二轮扩张线末端仍几乎触及分隔线，360px关系边界不够独立；已补亚稳态。 原图与360px已看。",
+            "position": "右上青蓝扩张线的最下端及横分隔",
+            "expected": "上下关系线组严格留白隔离，亚稳态加假设限定",
+            "edit": "收短扩张线末端高度并留出间距",
+            "preserve": "M理论、两主题词、概念非实测标注",
+            "recheck": "实图及360px不得与横线触碰或跨组"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3原图与360px：谷形青线和最低点仅示意，明确不是实际势能计算；稳定性检验及数值计算两项、OpenAI归因和真实宇宙边界无遮挡。"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "第二轮改为单点阵和连续线，补希格斯后续工作；“实现方法”仍易误读为模拟完成。 原图及360px已看。",
+            "position": "P4概念图及下方方法说明",
+            "expected": "非时间帧、非实际模拟；明确构造和论文未纳入部分",
+            "edit": "实现方法改构造方法，正文补术语白话解释",
+            "preserve": "低能伙伴、相应条件、原理性证明、非完整模拟",
+            "recheck": "原尺寸及360px逐项读懂时间含义和研究状态"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5原图与360px：理论构造对应宇宙学、原理性证明对应格点理论，不等号分隔实际完整模拟；下深色区明确不能独立确认正确性、复现、评议、成本及跨模型能力。"
+          }
+        ],
+        "blockers": [
+          "第二轮扩张线末端仍几乎触及分隔线，360px关系边界不够独立；已补亚稳态。",
+          "第二轮改为单点阵和连续线，补希格斯后续工作；“实现方法”仍易误读为模拟完成。"
+        ],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "014b40771a53c2fb3d97816784b7ed791441e340c26c38d000055eca65b2429d",
+            "presence": "none",
+            "evidence": "左侧蓝色谷形线与一点、右侧二维点阵及矩形背景，均为几何图示与字。",
+            "objects": [],
+            "no_object_reason": "谷线及点阵抽象表征两研究主题，不描摹任何现实物品。"
+          },
+          {
+            "page": 2,
+            "sha256": "fb9dd0b3441857452e1b4700525579232f9842c086b228ba3959d781747d2c70",
+            "presence": "none",
+            "evidence": "上半四条青色渐分离线、下半四条等距平行线和水平分隔，无真实宇宙画面。最低扩张线接近分隔，属抽象图关系问题。",
+            "objects": [],
+            "no_object_reason": "线条仅概念关系，不是天体、建筑或设备。"
+          },
+          {
+            "page": 3,
+            "sha256": "2e88344f53d8c9b54637fab9dfd1f8b795c5efad6435141be0a43073bed837ca",
+            "presence": "none",
+            "evidence": "无刻度弧线最低点及两个编号文字段，非实际物体。",
+            "objects": [],
+            "no_object_reason": "曲线为问题示意而非实际地形或实体构造。"
+          },
+          {
+            "page": 4,
+            "sha256": "66fa77aa39707fbfa3aa2d1efccdb409e9505f6c3f15eff66936014311cb2842",
+            "presence": "none",
+            "evidence": "一个二维点阵、无刻度水平箭线及文字标注，无真实仪器。",
+            "objects": [],
+            "no_object_reason": "格点与时间线为数学概念，不是机器、网格装置或实际模拟。"
+          },
+          {
+            "page": 5,
+            "sha256": "973fc7f3ab28054277ecabca3fbb4810a84c57ed30c1d81886aafba6cb78c270",
+            "presence": "none",
+            "evidence": "不等号、分隔横线、矩形色块与纯文字。",
+            "objects": [],
+            "no_object_reason": "纯文字分类与数学符号，无具象主体。"
+          }
+        ]
+      },
+      {
+        "snapshot": "9f8989b979445a4f8a4c425f19403497af7284fb3097779ab18f356ea39e274c",
+        "image_sha256": [
+          "014b40771a53c2fb3d97816784b7ed791441e340c26c38d000055eca65b2429d",
+          "b1345c8232e69ba4ff4dc8c3ad990ac3f51dc4770e881eb98ccdee7d9b508451",
+          "2e88344f53d8c9b54637fab9dfd1f8b795c5efad6435141be0a43073bed837ca",
+          "7ceacacf8c93a04576c29e358c08734ecb3d259ea9d09f04734f9b6152b17736",
+          "973fc7f3ab28054277ecabca3fbb4810a84c57ed30c1d81886aafba6cb78c270"
+        ],
+        "reference_path": "小红书五风格-v2/02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "封面青蓝GPT-Ada与骨白走进理论物理，两个原创几何概念图交错，对应两项研究及预印本边界。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "按02真实参考大字图鉴：黑场、骨白粗字、青蓝研究主题与灰蓝次层；不复制参考原图和标识。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1左右交错、P2双行关系、P3大谷形与两任务、P4空间点阵+时间线、P5证据层次，统一边距页码而非套同一内页。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "逐原图核对文字、间距、页码和关系线，P2两线组相隔，P4不以多个格点暗示时间步，底注无压字。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "两空间尺度线图非实测，谷形仅提问非势能实算，空间点阵与连续时间线明确非实际模拟。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实际5张360px，主标题、核心限定均清楚；页脚及示意注约10–11像素较小仍可辨，故扣一档。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图5页核读GPT-Ada、M理论、OpenAI、Craig、亚稳态、希格斯双重态等专名及数字日期，无错字或缺字。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "真实HTTP200官方全文、arXiv宇宙学v1摘要及格点PDF前三页摘要引言；正式claim只直接支持官方两篇预印本阶段性进展，环节来自本轮补核。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P2额外维度及三维膨胀，假设下亚稳态；P3共同设计检验与计算；P4原理性证明相应条件下低能镜像伙伴退出、保所需规律，希格斯双重态等未纳入；P5区分实际模拟。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文12月21日OpenAI披露，两案例归因及研究者姓名准确，图P3明确OpenAI披露，全部页脚机构日期。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "公开预印本不代表完成正式同行评议；理论构造、原理性证明不等于完整模拟或真实宇宙解释。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不称数学证明已独立确认，不称结果已复现、审稿完成；无成本、跨模型能力、普适自动化或完整难题解决断言。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1概念谷形和格点，P2非物理尺度或实测数据，P3非实际势能计算图，P4单点阵及连续箭线明确非离散时间步或真实模拟。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "逐图页脚OpenAI｜2026-12-21及技术解读，正文末机构日期，无来源链接、来源分节或过程声明。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "仅本地Pillow原创几何及已许可Noto Sans CJK SC栅格字形，无原论文图、产品照片、商标、参考素材或外部生图。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "实际01–05页号对应两项概览、宇宙问题、稳定检验、连续时间格点、证据边界。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "5原图与5张360px逐图看，稳定性曲线不压字，P2线组与分隔有间距，P4箭线不压文字，标题与边界可读。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "GPT-Ada如何参与物理研究？涵盖核心事实，不夸大；实测标题16个UTF16码元。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文含话题844个UTF16码元，短段落、M理论/格点/亚稳态/希格斯双重态均白话解释，分享与分析自然收束，无CTA。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "标题、正文及全部图卡无AI参与说明或同类创作过程声明，主题本身研究中模型的作用保留；平台原生标识由后续发布处理。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1原图与360px：青蓝GPT-Ada、骨白主题、两篇预印本副题；左上谷形与宇宙学、右下点阵与粒子物理各自对应，阶段性进展边界清楚。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2原图与360px：三维空间扩张线与额外维度密集线分层，最低扩张线与横分隔留约30px原尺寸间距；假设下亚稳态和非实测注释清楚。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3原图与360px：谷形青线和最低点仅示意，明确不是实际势能计算；稳定性检验及数值计算两项、OpenAI归因和真实宇宙边界无遮挡。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4原图与360px：单点阵与独立连续无刻度箭线，空间离散/时间连续短语对位；原理性证明相应条件、低能镜像伙伴、相互作用规律及希格斯后续研究、非完整实时模拟均可读，写构造方法。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5原图与360px：理论构造对应宇宙学、原理性证明对应格点理论，不等号分隔实际完整模拟；下深色区明确不能独立确认正确性、复现、评议、成本及跨模型能力。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "014b40771a53c2fb3d97816784b7ed791441e340c26c38d000055eca65b2429d",
+            "presence": "none",
+            "evidence": "左侧蓝色谷形线与一点、右侧二维点阵及矩形背景，均为几何图示与字。",
+            "objects": [],
+            "no_object_reason": "谷线及点阵抽象表征两研究主题，不描摹任何现实物品。"
+          },
+          {
+            "page": 2,
+            "sha256": "b1345c8232e69ba4ff4dc8c3ad990ac3f51dc4770e881eb98ccdee7d9b508451",
+            "presence": "none",
+            "evidence": "上半四条青色渐分离线、下半四条等距平行线和水平分隔，无真实宇宙画面。",
+            "objects": [],
+            "no_object_reason": "线条仅概念关系，不是天体、建筑或设备。"
+          },
+          {
+            "page": 3,
+            "sha256": "2e88344f53d8c9b54637fab9dfd1f8b795c5efad6435141be0a43073bed837ca",
+            "presence": "none",
+            "evidence": "无刻度弧线最低点及两个编号文字段，非实际物体。",
+            "objects": [],
+            "no_object_reason": "曲线为问题示意而非实际地形或实体构造。"
+          },
+          {
+            "page": 4,
+            "sha256": "7ceacacf8c93a04576c29e358c08734ecb3d259ea9d09f04734f9b6152b17736",
+            "presence": "none",
+            "evidence": "一个二维点阵、无刻度水平箭线及文字标注，无真实仪器。",
+            "objects": [],
+            "no_object_reason": "格点与时间线为数学概念，不是机器、网格装置或实际模拟。"
+          },
+          {
+            "page": 5,
+            "sha256": "973fc7f3ab28054277ecabca3fbb4810a84c57ed30c1d81886aafba6cb78c270",
+            "presence": "none",
+            "evidence": "不等号、分隔横线、矩形色块与纯文字。",
+            "objects": [],
+            "no_object_reason": "纯文字分类与数学符号，无具象主体。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 84.8,
+      "copy": 64,
+      "blocking": 4
+    },
+    {
+      "visual": 91.2,
+      "copy": 80,
+      "blocking": 4
+    },
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "9f8989b979445a4f8a4c425f19403497af7284fb3097779ab18f356ea39e274c",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "014b40771a53c2fb3d97816784b7ed791441e340c26c38d000055eca65b2429d"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "b1345c8232e69ba4ff4dc8c3ad990ac3f51dc4770e881eb98ccdee7d9b508451"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "2e88344f53d8c9b54637fab9dfd1f8b795c5efad6435141be0a43073bed837ca"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "7ceacacf8c93a04576c29e358c08734ecb3d259ea9d09f04734f9b6152b17736"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "973fc7f3ab28054277ecabca3fbb4810a84c57ed30c1d81886aafba6cb78c270"
+      }
+    ],
+    "selection_scores": {
+      "01": 80.0,
+      "02": 100.0,
+      "03": 70.0,
+      "04": 96.0,
+      "05": 83.0,
+      "06": 63.0,
+      "07": 69.0,
+      "08": 63.0,
+      "09": 84.0,
+      "10": 63.0,
+      "11": 87.0,
+      "12": 60.0,
+      "13": 83.0
+    },
+    "selected": "02",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W381",
+          "manifest_sha256": "44ccc771b620da995cff335288b42741bb6690dd83cdd03b0047951822c333fe"
+        },
+        {
+          "work": "W369",
+          "manifest_sha256": "d3cec47bd40db93deff5ba61e3ab205fdced8086f17cbb00e2d3101e629dd246"
+        },
+        {
+          "work": "W366",
+          "manifest_sha256": "2af4bb85aaf5a642a674f3eea38849dc3082038280d953359494eef59fbf0c0f"
+        },
+        {
+          "work": "W361",
+          "manifest_sha256": "6c6958d87b5ee543e0a5960edac6a6011667f4402a395f5f206d889f2cd6df66"
+        },
+        {
+          "work": "W344",
+          "manifest_sha256": "961d6c9f193ac7a301941746e55ad151481858d901a9b61bcaddc761d96f9f6a"
+        },
+        {
+          "work": "W305",
+          "manifest_sha256": "3966790d60f5dabd36ab348845ed2287eff0f191e1fc23d67798d53db01ed227"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W381",
+          "by_page": [
+            0.279,
+            0.684,
+            0.377,
+            0.377,
+            0.556
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W369",
+          "by_page": [
+            0.5,
+            0.325,
+            0.374,
+            0.426,
+            0.471
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W366",
+          "by_page": [
+            0.46,
+            0.278,
+            0.109,
+            0.059,
+            0.298
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W361",
+          "by_page": [
+            0.147,
+            0.381,
+            0.492,
+            0.313,
+            0.379
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W344",
+          "by_page": [
+            0.504,
+            0.326,
+            0.135,
+            0.248,
+            0.456
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W305",
+          "by_page": [
+            0.09,
+            0.255,
+            0.352,
+            0.453,
+            0.414
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "读懂两个预印本研究问题和模型参与的具体环节，并把理论构造、证明确认与可运行模拟区分。",
+    "structure": "compare",
+    "anchor": "宇宙加速膨胀建模与基本粒子相互作用的格点理论",
+    "trials": {
+      "02": {
+        "cover": "黑底白巨字，两幅纯抽象概念图沿左上和右下交错，与青色研究标题和白字限定相邻。",
+        "key_card": "稳定性检验：无刻度谷形抽象线和扰动问句大幅并置，下方大字检验与计算。",
+        "reader_check": "实际试排360px，左版首图青标题与两种不同的概念图交错相邻，先读大标题再顺Z形读两个研究方向与方法，底部阶段性限定清楚；P3大图紧邻扰动问句，下部两项参与环节明确。"
+      },
+      "04": {
+        "cover": "灰格蓝字标题，两幅概念图并排工程框内，下面红色短注预印本。",
+        "key_card": "灰格纸上蓝框谷形及小扰动问题，红批注限定，再两条蓝色任务说明。",
+        "reader_check": "实际右版灰格工程草图的封面两横框易读，但阅读更像流程卡而非独立两项研究；P3同样可读，网格与概念谷形相加略像实际科研图，需强调非实算。"
+      }
+    },
+    "decision": "同样的封面和P3，高对比02图鉴将两个概念图以交错Z形关联独立案例，青色主题词和限制清楚；04工程网格易让概念图被误读为实际推导，两方向分区较模板化。02得100、04得96。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W381",
+        "manifest_sha256": "44ccc771b620da995cff335288b42741bb6690dd83cdd03b0047951822c333fe"
+      },
+      {
+        "work": "W369",
+        "manifest_sha256": "d3cec47bd40db93deff5ba61e3ab205fdced8086f17cbb00e2d3101e629dd246"
+      },
+      {
+        "work": "W366",
+        "manifest_sha256": "2af4bb85aaf5a642a674f3eea38849dc3082038280d953359494eef59fbf0c0f"
+      },
+      {
+        "work": "W361",
+        "manifest_sha256": "6c6958d87b5ee543e0a5960edac6a6011667f4402a395f5f206d889f2cd6df66"
+      },
+      {
+        "work": "W344",
+        "manifest_sha256": "961d6c9f193ac7a301941746e55ad151481858d901a9b61bcaddc761d96f9f6a"
+      },
+      {
+        "work": "W305",
+        "manifest_sha256": "3966790d60f5dabd36ab348845ed2287eff0f191e1fc23d67798d53db01ed227"
+      }
+    ],
+    "concept": "用稳定性谷形和空间点阵两枚不同抽象语言为两主题，交错编辑封面；P2维度行为对照、P3大幅扰动问句、P4连续时间和离散空间图、P5三种有效证据层次。非数据、非真实论文图。",
+    "contrasts": {
+      "W381": "奶油纸编辑与双路径V形共研、A/B两列、纵节点；本篇黑底青蓝宇宙与粒子两幅不重叠抽象图错位并读，内页讨论小扰动问题与连续时间格点。",
+      "W369": "奶油蓝签的小/大模型分工、4B数字；本篇曲线与格点概念、科研两个独立方向，不画模型职位或纸签。",
+      "W366": "黑黄大数字产能对照、警示横带；本篇青色几何概念和两幅交错说明，不画实际产能/数据。",
+      "W361": "灰蓝网格权限嵌套与矩阵；本篇黑底抽象宇宙维度线、局部格点阵列，不画管控视图或模式矩阵。",
+      "W344": "黑黄三层归因节点与清单；本篇青蓝概念图交错、理论模型/证明/模拟边界，不画归因步骤或任务清单。",
+      "W305": "米灰电话示例、虚构对话和任务卡；本篇暗底两物理问题概念图，无人物、对话或进度。"
+    }
+  }
+}

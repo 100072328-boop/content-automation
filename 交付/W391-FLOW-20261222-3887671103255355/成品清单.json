@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261222-3887671103255355",
+      "work_ref": "#W391",
+      "planning_work": "#W389",
+      "angle_ref": "rss-angle-auto-32ae22ce06b97d6cda9b8344@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2274,
+        "sha256": "34aaf5c52a19ad4170b5af8946615f87be189293f5f11703d9b475d58b1c2a7e"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3078,
+        "sha256": "3e340d3ffba5597d2a54e9956d8fb4987e96714cd867e4042a8ba62d9f9f24f5"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 180351,
+        "sha256": "be39b09243cc1c73b07709f9a94a443a22be56bd077d0913a741afbffb53d74b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 130807,
+        "sha256": "44d0a6d272f21df288f931562048f8c2a24409f8ffd7e5cd3d48251b8d2bfb6a",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 158140,
+        "sha256": "90379895ce1c4e5e7240026748a2f8ff33b20d19e2ce4b246e92db12caf81515",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 191115,
+        "sha256": "2251d19dec33cc6910a0ca9f288aca0f5e8531acd349bf460e4fd6a8b50a9851",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 223222,
+        "sha256": "01ae38b01835300d9168723cc48ea01acc413b6c409d056658ed5c5576a19f45",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 58693,
+        "sha256": "63dd990b571c24f733568283d1f155b1e25074127899b2ced3870e3ffdd22d17"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Muse Network：先划清共享边界",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/04",
+    "card_titles": [
+      "助手协作，边界先说清",
+      "各自保留，才谈协作",
+      "每条连接，各有边界",
+      "超出范围，先问用户",
+      "过程可查看，不等于已验证"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-32ae22ce06b97d6cda9b8344:announcement@1",
+        "claim": "据 Meta 官方公告，Muse Network 的默认协作机制允许个人 AI 助手协调共享计划，并在需要共享超出当前连接授权范围的信息时向用户确认；用户可以针对不同联系人调整信息共享范围。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Meta",
+        "source_title": "Muse Network: Connect Your Muses and Get More Done Together",
+        "source_url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+        "source_locator": "By default, your Muse coordinates shared plans and checks with you before sharing details beyond what you’ve allowed for that connection. You can tell your Muse to share more or less with each person whenever you want.",
+        "source_sha256": "d5c67078fdcb02260279ac2602291fb660f26aa7e73153187b5dc1148bb414e2",
+        "source_published_at": "2026-12-21T20:20:58+00:00",
+        "source_ref": "source-rss-auto-32ae22ce06b97d6cda9b8344:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-32ae22ce06b97d6cda9b8344:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T20:20:58+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-32ae22ce06b97d6cda9b8344:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-32ae22ce06b97d6cda9b8344:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-32ae22ce06b97d6cda9b8344:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-32ae22ce06b97d6cda9b8344:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-32ae22ce06b97d6cda9b8344:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

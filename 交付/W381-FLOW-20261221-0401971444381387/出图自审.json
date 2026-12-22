@@ -1,0 +1,802 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "研发能力双向交叉路径",
+      "limit": "无可靠机械主体，机械线稿不能暗示设备结构",
+      "treatment": "用黑底线稿双路径交汇表达伙伴和模型，技术词聚焦。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "两种工程案例与首个模型",
+      "limit": "无获准真实产品照片或项目人员",
+      "treatment": "黑底白大字，蓝青案例名与两组文字示例交错。"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "两种模型使用方式",
+      "limit": "仿旧界面易被误读为实际工具",
+      "treatment": "像素文字窗口呈现直接模型/代实验，不拟造UI。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "合作路径、经验反馈与仿真边界",
+      "limit": "工程框线易被视为固定拓扑；近期灰蓝机制图较多",
+      "treatment": "灰网格蓝墨红批注，中央合作关系框，双色标注直接使用与代实验。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "伙伴接触能力的两个方式",
+      "limit": "手账易把机制误读为行动指引，与W369相近",
+      "treatment": "错位两张方式纸签及下方反馈说明。"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "GPT-Ada的两类复杂任务",
+      "limit": "实物芯片不可凭想画；无合法照片",
+      "treatment": "黑银工业文字和简化抽象计算线，不画硬件实物。"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "Voyager公布计划",
+      "limit": "舞台宣传语气可能夸张",
+      "treatment": "暖金大字标题及两类共研文字带，无聚光实景。"
+    },
+    "08": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "GPU优化和芯片方案案例",
+      "limit": "本题非产品教学，不可模拟使用步骤",
+      "treatment": "静物风留白以术语标注替代产品。"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "芯片与GPU案例大图位置",
+      "limit": "不能伪造真实测试样张",
+      "treatment": "暖纸两幅纯文字抽象案例片段与图注，避免假数据。"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "研究到应用路径",
+      "limit": "户外实拍和作品窗口缺可靠内容",
+      "treatment": "作品窗口替换为宽幅研发词和方向线。"
+    },
+    "11": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "正文强调定向合作、双方式和经验推进迭代；从机制而非产品性能切入",
+      "limit": "历史TASTE观察，无本地原图；不声称看过原图，不仿书法历史作品",
+      "treatment": "纸墨编辑，靛蓝抽象双向交汇、开放分栏与墨色大字；朱红仅标公开未明和测试限定。"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "伙伴联合研发与测试场景",
+      "limit": "真实现场拼贴无可靠许可",
+      "treatment": "以编辑文字及两列研发关键词模拟杂志而不合成现场。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "四个事实阶段及早期测试",
+      "limit": "无统一性能排名，近期黑黄多",
+      "treatment": "黑底巨字及边界重点，不列名次、不用承诺数字。"
+    }
+  },
+  "selected": "11",
+  "selection_scores": {
+    "01": 76.0,
+    "02": 77.0,
+    "03": 66.0,
+    "04": 96.0,
+    "05": 83.0,
+    "06": 63.0,
+    "07": 69.0,
+    "08": 63.0,
+    "09": 80.0,
+    "10": 67.0,
+    "11": 100.0,
+    "12": 60.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+    "rules": [
+      "米白纸、靛蓝笔触、墨黑大字与少量朱红",
+      "用留白与节奏区分主次，标题有疏密变化",
+      "图示和限定贴近对应语义，避免无意义纹样"
+    ],
+    "avoid": "历史观察文字无原始缓存图片；不复制历史书法、实物、原句、品牌和构图。"
+  },
+  "plans": [
+    {
+      "task": "认识计划",
+      "question": "计划的独特之处是什么？",
+      "must_read": "Voyager、OpenAI、研发阶段、企业与科研机构",
+      "relation": "两方围绕研发问题合作，非真实系统架构",
+      "disclosure": "计划公布不等于公众开放；合作关系示意",
+      "check_360": "读清计划名称和两方合作及边界",
+      "style_rule": "米白底、墨黑字和靛蓝笔触式几何；朱红只标证据限定；标题大小疏密有变化，给正文留白。",
+      "composition": "上方巨幅Voyager，下方主标题；中段双向交织抽象蓝线汇合至专项研发，不画具象对象；底部以大字说明定向合作。"
+    },
+    {
+      "task": "拆解合作方式",
+      "question": "伙伴如何接触模型能力？",
+      "must_read": "直接使用模型、研究人员代为实验、共同开发",
+      "relation": "两个可能方式并列；不是所有合作都经历同一顺序",
+      "disclosure": "官方说明，关系示意非运行流程",
+      "check_360": "读清两种方式，不把二者当作必经阶段",
+      "style_rule": "米白底、墨黑字和靛蓝笔触式几何；朱红只标证据限定；标题大小疏密有变化，给正文留白。",
+      "composition": "左上提出问题，中央左右错向分栏分别展开两种不同模式；下方独立共研条。"
+    },
+    {
+      "task": "理解迭代反馈",
+      "question": "合作经验如何服务后续研究？",
+      "must_read": "具体用途、表现风险、合作经验、模型迭代",
+      "relation": "合作经验反馈研究与迭代，非必然公开",
+      "disclosure": "官方计划意向；箭线为关系示意",
+      "check_360": "辨清反馈方向及公开边界",
+      "style_rule": "米白底、墨黑字和靛蓝笔触式几何；朱红只标证据限定；标题大小疏密有变化，给正文留白。",
+      "composition": "左侧纵向三个短语沿蓝色笔触线贯通，右侧大字模型迭代；下部墨字限定，非固定运行算法。"
+    },
+    {
+      "task": "理解两种工程任务",
+      "question": "研发能力具体面向什么复杂任务？",
+      "must_read": "首模GPT-Ada、64位RISC-V CPU核心、仿真、GPU算子、保质量",
+      "relation": "两个独立测试方向，不作性能比较",
+      "disclosure": "OpenAI披露，非独立普遍验证或量产",
+      "check_360": "读清两个任务及仿真限定",
+      "style_rule": "米白底、墨黑字和靛蓝笔触式几何；朱红只标证据限定；标题大小疏密有变化，给正文留白。",
+      "composition": "上方GPT-Ada作为大字焦点，两个不同高度的编辑分区分别呈现规格约束与仿真、已有代码与调度优化；不画芯片/设备。"
+    },
+    {
+      "task": "明确证据阶段",
+      "question": "这次公布能说明什么、不能说明什么？",
+      "must_read": "计划公布、伙伴获能、发布方早测、公众普遍开放未明确",
+      "relation": "四层事实范围分别列，非阶段进度图",
+      "disclosure": "未承诺公众普遍可用时间、资格、价格、区域",
+      "check_360": "辨清第四项未明确；不误读四项为完成顺序",
+      "style_rule": "米白底、墨黑字和靛蓝笔触式几何；朱红只标证据限定；标题大小疏密有变化，给正文留白。",
+      "composition": "左侧竖排四个短编号与标题，右侧短释；最后一项朱红划线，底部自然收束。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "f01dcc833f1b540fb4124137a3792e93101f62adc0c1502c189320f9d549c8b9",
+        "image_sha256": [
+          "99aefe423f2b61364a078946b06d05fecb43942905f5abc06267be4f14e14406",
+          "11bf974cbdee9c3772a2f4d958c4e75d81013ce28d785b096c93234437f171b5",
+          "d9db9c2d301799c5c905696f493e6ac26576558882018faffe0b36a4f5ea038c",
+          "ef77e3b57ea0349f10fac124d5750671d688d68a17385b70c91cc735dacdc792",
+          "2b842583486fb464ae0eacb3507949cd47cc76810572138be385660fb499533f"
+        ],
+        "reference_path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 4,
+            "evidence": "P1巨字和汇合关系清楚，但右侧只写合作伙伴，未直接显示面向企业和科研机构。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "锁定11的历史TASTE观察：米白纸、墨黑、靛蓝与少量朱红；以平面线条和标题节奏迁移，不声称曾打开原图；同组清晰且克制。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1汇聚V形，P2两列开放版，P3纵贯节点，P4不等字阶工程任务，P5四级证据编辑；相同边距页脚，非统一卡片模版。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "原图逐页读字，线条止于留白，P2分栏清晰，P4标注与标题留足间距，注明图示、仿真和边界，未见重叠裁切。"
+          },
+          "diagram": {
+            "grade": 4,
+            "evidence": "P1和P3无关系示意标注，P3节点容易读成已实际形成的完整流程。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "五张360px实际图：主标题、合作方式、反馈、早测和未公开边界可读；日期与P4早测旁注约10像素，略小但可辨，正文同时保留机构归因。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图逐页核对Voyager、OpenAI、GPT-Ada、64位 RISC-V CPU 核心、Linux、GPU算子以及日期，字形与标注正常。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "真实HTTP 200获取官方公告全文文本快照，核对Introducing OpenAI Voyager、Chip design、GPU性能段和合作方式段；正式claim只支持合作计划陈述，进一步细节为同一原文已核实转述。"
+          },
+          "fidelity": {
+            "result": "fail",
+            "evidence": "P4保持模型质量句没有目标限定，可能让人误解为已经证实了质量保持；P1合作对象过泛。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文开头OpenAI 12月21日公告，每页底部OpenAI和日期，P3明确官方提出思路，P4两项均标OpenAI早测。"
+          },
+          "status": {
+            "result": "fail",
+            "evidence": "P3未在图内标注OpenAI提出的合作思路，节点可被误读为实测流程；P4给质量与加速补目标。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "未添加投资、省成本、性能提升比例、价格、地区、资格和普遍可用时间；公开情况未知，不引导申请。"
+          },
+          "illustration": {
+            "result": "fail",
+            "evidence": "P1/P3线条和节点为抽象示意但原图少明确图示标记。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "每页实际页脚有OpenAI及2026-12-21；正文末机构日期；无来源URL、可点击来源链接、来源分节或创作过程声明。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创本地Pillow排字、直线及几何；仅已许可Noto Sans CJK SC栅格化，不分发字体、参考原图、官方图片或商标。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "页码01–05与实图SHA依次：合作计划、接触方式、反馈、工程早测、证据边界，读序一致。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "实际逐张原图与360px检查，标签、文本、分隔线与色条无重叠、裁切或遮挡，主体层级清楚。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题Voyager：前沿AI进入联合研发实测18个UTF-16码元，概括官方计划而不宣称公众开放。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "实测正文含话题746个UTF-16码元；短段落用两种技术任务帮助理解机制，首提GPU算子、RISC-V有解释，末尾自然收束无CTA。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "标题、内容和五图均无AI参与说明，有事实限定和示意性质；适用的原生标识后续发布环节处理。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "第一轮实际原图和360px：右端仅合作伙伴，汇合线没有关系示意标注；其余主旨清楚。",
+            "position": "P1中央右端和线条右下",
+            "expected": "首图能直接读懂企业与科研机构且关系线是示意",
+            "edit": "将合作伙伴改为企业与科研机构，增加关系示意",
+            "preserve": "大标题、汇合线、定向边界及机构日期",
+            "recheck": "重新打开原图和360px，词与线均不挤不遮"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2原尺寸及360px：A、B开放两栏，直接使用模型/研究人员代为实验，各自限定完整；细分隔线与文字不叠，底部共同开发伙伴独有能力保留可能性。"
+          },
+          {
+            "page": 3,
+            "result": "fail",
+            "observed": "第一轮原图和360px只有三个节点，未明确为OpenAI提出的关系示意，底部已注明非必然公众开放。",
+            "position": "P3标题下",
+            "expected": "读者区分计划思路和实测流程",
+            "edit": "标题下增加OpenAI提出的合作思路·关系示意",
+            "preserve": "三节点与红色边界",
+            "recheck": "原图及360px新标签可辨不与节点叠"
+          },
+          {
+            "page": 4,
+            "result": "fail",
+            "observed": "第一轮GPU行为段保持模型质量易读成已证实达到，而原文为实验目标；芯片仿真限定清楚。",
+            "position": "P4 GPU算子优化标题及首行",
+            "expected": "明确实验目标与官方早测归因",
+            "edit": "改目标：保质量并加速已有代码；标题旁标OpenAI早测",
+            "preserve": "GPU术语、并行算子与调度、芯片仿真限定",
+            "recheck": "原图360px看清目标及早测且无遮挡"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5原尺寸及360px：四个独立编号为计划公布、伙伴获能、早期测试、公众开放，第四项红字区分尚未明确；底部资格、收费、地区与投入回报边界完整，非进度条。"
+          }
+        ],
+        "blockers": [
+          "P1对象过泛且未标示意；P3缺计划思路图示归因；P4保质量目标与测试结果需显式区分。"
+        ],
+        "similarity_observations": {
+          "W297": "实际查看近期合览：W297 P3是多层灰蓝缓存/递归框矩阵、P4表格，本篇三个墨色关系节点和两个不同大小字阶工程段，不画缓存与矩阵；第一轮有一般相似提示，非阻断。"
+        },
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "99aefe423f2b61364a078946b06d05fecb43942905f5abc06267be4f14e14406",
+            "presence": "none",
+            "evidence": "原图为文字、两组重合汇聚的靛蓝折线及实心点、水平分隔线；无任何产品图或实物。",
+            "objects": [],
+            "no_object_reason": "共研用抽象线而非具体场景，未绘制人、建筑、车辆或机器。"
+          },
+          {
+            "page": 2,
+            "sha256": "11bf974cbdee9c3772a2f4d958c4e75d81013ce28d785b096c93234437f171b5",
+            "presence": "none",
+            "evidence": "原图由A/B文字列、单条竖分隔与水平线组成，没有办公设备、人员、模型实体。",
+            "objects": [],
+            "no_object_reason": "两种模式纯文字分栏，不描摹任何真实界面或物品。"
+          },
+          {
+            "page": 3,
+            "sha256": "d9db9c2d301799c5c905696f493e6ac26576558882018faffe0b36a4f5ea038c",
+            "presence": "none",
+            "evidence": "原图由三个圆点、纵线、序号、分隔线与文字组成，抽象研发关系，不是实际工作站或流程截图。",
+            "objects": [],
+            "no_object_reason": "反馈经验采用节点关系示意，没有具象主体。"
+          },
+          {
+            "page": 4,
+            "sha256": "ef77e3b57ea0349f10fac124d5750671d688d68a17385b70c91cc735dacdc792",
+            "presence": "none",
+            "evidence": "原图由两组工程主题文字、靛蓝栏目条及分隔线、红色限定组成，未绘制实际CPU、GPU、芯片、机器。",
+            "objects": [],
+            "no_object_reason": "工程任务全部以纯文字描述，不冒充芯片样张或真实测试。"
+          },
+          {
+            "page": 5,
+            "sha256": "2b842583486fb464ae0eacb3507949cd47cc76810572138be385660fb499533f",
+            "presence": "none",
+            "evidence": "原图为四条编号标题、文字及细分隔线，非真实仪表、产品或其他具象对象。",
+            "objects": [],
+            "no_object_reason": "证据阶段只用文字分类和分隔线，不展示具象物体。"
+          }
+        ]
+      },
+      {
+        "snapshot": "f01dcc833f1b540fb4124137a3792e93101f62adc0c1502c189320f9d549c8b9",
+        "image_sha256": [
+          "0b38ec54f5e312bf5bf7a640bcf66091255f5b297cd7feb95bb2133070fd3ef9",
+          "11bf974cbdee9c3772a2f4d958c4e75d81013ce28d785b096c93234437f171b5",
+          "20327077509a23b2d894c63112340659d24a269e3dd571bef0fd9485e10e70b2",
+          "8d9d160f75ac73d96cd5c638f6a057472ebcb38bccdb872fce2d48b2f85e6b1f",
+          "2b842583486fb464ae0eacb3507949cd47cc76810572138be385660fb499533f"
+        ],
+        "reference_path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1巨大Voyager字样、双线汇聚与大字主旨连续，明确两方和定向边界，首屏独立理解。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "锁定11的历史TASTE观察：米白纸、墨黑、靛蓝与少量朱红；以平面线条和标题节奏迁移，不声称曾打开原图；同组清晰且克制。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1汇聚V形，P2两列开放版，P3纵贯节点，P4不等字阶工程任务，P5四级证据编辑；相同边距页脚，非统一卡片模版。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "原图逐页读字，线条止于留白，P2分栏清晰，P4标注与标题留足间距，注明图示、仿真和边界，未见重叠裁切。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1与P3明确关系示意非真实线路或固定工作流，P2两种方式不画假UI；P4只文字描述早测条件，P5为独立事实分类。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "五张360px实际图：主标题、合作方式、反馈、早测和未公开边界可读；日期与P4早测旁注约10像素，略小但可辨，正文同时保留机构归因。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图逐页核对Voyager、OpenAI、GPT-Ada、64位 RISC-V CPU 核心、Linux、GPU算子以及日期，字形与标注正常。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "真实HTTP 200获取官方公告全文文本快照，核对Introducing OpenAI Voyager、Chip design、GPU性能段和合作方式段；正式claim只支持合作计划陈述，进一步细节为同一原文已核实转述。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1企业与科研机构和研发能力准确，P2直接使用/研究人员代实验，P3迭代反馈为计划思路；P4芯片仿真和GPU目标按原文，不夸大。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文开头OpenAI 12月21日公告，每页底部OpenAI和日期，P3明确官方提出思路，P4两项均标OpenAI早测。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "区分计划公布、伙伴获能、厂商早期测试及公众开放；芯片仅仿真，GPU加速是目标，非普遍能力验证。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "未添加投资、省成本、性能提升比例、价格、地区、资格和普遍可用时间；公开情况未知，不引导申请。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1、P3实际图注明关系示意，P2/P4/P5纯文字与抽象几何，不冒充原始模型界面或实测现场。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "每页实际页脚有OpenAI及2026-12-21；正文末机构日期；无来源URL、可点击来源链接、来源分节或创作过程声明。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "原创本地Pillow排字、直线及几何；仅已许可Noto Sans CJK SC栅格化，不分发字体、参考原图、官方图片或商标。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "页码01–05与实图SHA依次：合作计划、接触方式、反馈、工程早测、证据边界，读序一致。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "实际逐张原图与360px检查，标签、文本、分隔线与色条无重叠、裁切或遮挡，主体层级清楚。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "标题Voyager：前沿AI进入联合研发实测18个UTF-16码元，概括官方计划而不宣称公众开放。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "实测正文含话题746个UTF-16码元；短段落用两种技术任务帮助理解机制，首提GPU算子、RISC-V有解释，末尾自然收束无CTA。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "标题、内容和五图均无AI参与说明，有事实限定和示意性质；适用的原生标识后续发布环节处理。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1原尺寸及360px：VOYAGER巨字及OpenAI新合作计划，左右研发阶段能力与企业和科研机构沿双线汇合到共同开发，右下关系示意，底部明确前沿AI进入联合研发和定向不等于公众开放，标题与线条无覆盖。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2原尺寸及360px：A、B开放两栏，直接使用模型/研究人员代为实验，各自限定完整；细分隔线与文字不叠，底部共同开发伙伴独有能力保留可能性。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3原尺寸及360px：上方明确OpenAI提出的合作思路及关系示意，三节点分别描述具体问题、应用反馈、研究经验，说明评估表现风险和推进迭代；底部非必然公众开放。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4原尺寸及360px：GPT-Ada标题突出首个提供模型；两项早测各有归因，64位RISC-V CPU核心、Linux仿真通过内存测试；GPU质量与加速明确写目标，非普遍能力验证，未把仿真当量产。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5原尺寸及360px：四个独立编号为计划公布、伙伴获能、早期测试、公众开放，第四项红字区分尚未明确；底部资格、收费、地区与投入回报边界完整，非进度条。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "0b38ec54f5e312bf5bf7a640bcf66091255f5b297cd7feb95bb2133070fd3ef9",
+            "presence": "none",
+            "evidence": "原图为文字、两组重合汇聚的靛蓝折线及实心点、水平分隔线；无任何产品图或实物。",
+            "objects": [],
+            "no_object_reason": "共研用抽象线而非具体场景，未绘制人、建筑、车辆或机器。"
+          },
+          {
+            "page": 2,
+            "sha256": "11bf974cbdee9c3772a2f4d958c4e75d81013ce28d785b096c93234437f171b5",
+            "presence": "none",
+            "evidence": "原图由A/B文字列、单条竖分隔与水平线组成，没有办公设备、人员、模型实体。",
+            "objects": [],
+            "no_object_reason": "两种模式纯文字分栏，不描摹任何真实界面或物品。"
+          },
+          {
+            "page": 3,
+            "sha256": "20327077509a23b2d894c63112340659d24a269e3dd571bef0fd9485e10e70b2",
+            "presence": "none",
+            "evidence": "原图由三个圆点、纵线、序号、分隔线与文字组成，抽象研发关系，不是实际工作站或流程截图。",
+            "objects": [],
+            "no_object_reason": "反馈经验采用节点关系示意，没有具象主体。"
+          },
+          {
+            "page": 4,
+            "sha256": "8d9d160f75ac73d96cd5c638f6a057472ebcb38bccdb872fce2d48b2f85e6b1f",
+            "presence": "none",
+            "evidence": "原图由两组工程主题文字、靛蓝栏目条及分隔线、红色限定组成，未绘制实际CPU、GPU、芯片、机器。",
+            "objects": [],
+            "no_object_reason": "工程任务全部以纯文字描述，不冒充芯片样张或真实测试。"
+          },
+          {
+            "page": 5,
+            "sha256": "2b842583486fb464ae0eacb3507949cd47cc76810572138be385660fb499533f",
+            "presence": "none",
+            "evidence": "原图为四条编号标题、文字及细分隔线，非真实仪表、产品或其他具象对象。",
+            "objects": [],
+            "no_object_reason": "证据阶段只用文字分类和分隔线，不展示具象物体。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 90.8,
+      "copy": 74,
+      "blocking": 4
+    },
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "f01dcc833f1b540fb4124137a3792e93101f62adc0c1502c189320f9d549c8b9",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "0b38ec54f5e312bf5bf7a640bcf66091255f5b297cd7feb95bb2133070fd3ef9"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "11bf974cbdee9c3772a2f4d958c4e75d81013ce28d785b096c93234437f171b5"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "20327077509a23b2d894c63112340659d24a269e3dd571bef0fd9485e10e70b2"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "8d9d160f75ac73d96cd5c638f6a057472ebcb38bccdb872fce2d48b2f85e6b1f"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "2b842583486fb464ae0eacb3507949cd47cc76810572138be385660fb499533f"
+      }
+    ],
+    "selection_scores": {
+      "01": 76.0,
+      "02": 77.0,
+      "03": 66.0,
+      "04": 96.0,
+      "05": 83.0,
+      "06": 63.0,
+      "07": 69.0,
+      "08": 63.0,
+      "09": 80.0,
+      "10": 67.0,
+      "11": 100.0,
+      "12": 60.0,
+      "13": 83.0
+    },
+    "selected": "11",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W369",
+          "manifest_sha256": "d3cec47bd40db93deff5ba61e3ab205fdced8086f17cbb00e2d3101e629dd246"
+        },
+        {
+          "work": "W366",
+          "manifest_sha256": "2af4bb85aaf5a642a674f3eea38849dc3082038280d953359494eef59fbf0c0f"
+        },
+        {
+          "work": "W361",
+          "manifest_sha256": "6c6958d87b5ee543e0a5960edac6a6011667f4402a395f5f206d889f2cd6df66"
+        },
+        {
+          "work": "W344",
+          "manifest_sha256": "961d6c9f193ac7a301941746e55ad151481858d901a9b61bcaddc761d96f9f6a"
+        },
+        {
+          "work": "W305",
+          "manifest_sha256": "3966790d60f5dabd36ab348845ed2287eff0f191e1fc23d67798d53db01ed227"
+        },
+        {
+          "work": "W297",
+          "manifest_sha256": "582327348e8bf94b2cd36bd5f354a8e49aa2b6c50e9ee0798fbc283e77a57e5d"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W369",
+          "by_page": [
+            0.166,
+            0.084,
+            0.544,
+            0.471,
+            0.615
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W366",
+          "by_page": [
+            -0.041,
+            0.216,
+            0.27,
+            0.11,
+            0.124
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W361",
+          "by_page": [
+            0.414,
+            0.281,
+            0.581,
+            0.519,
+            0.394
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W344",
+          "by_page": [
+            0.264,
+            0.148,
+            0.486,
+            0.393,
+            0.404
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W305",
+          "by_page": [
+            0.484,
+            0.207,
+            0.493,
+            0.372,
+            0.726
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W297",
+          "by_page": [
+            0.241,
+            0.51,
+            0.636,
+            0.666,
+            0.46
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "从公告读清定向联合研发的接触方式、反馈与早期测试边界。",
+    "structure": "explain",
+    "anchor": "围绕具体研发问题，让合作伙伴更接近前沿AI能力，并与其共同开发新能力",
+    "trials": {
+      "11": {
+        "cover": "米白编辑纸面，双色交汇线连接研究能力和合作问题，底部墨色主标题，朱红注明非公众开放。",
+        "key_card": "左右疏密分栏分别写直接使用、研究人员代实验，下面大字共同开发。",
+        "reader_check": "实际打开360px试排：左版Voyager巨字、汇合线和底部主标题直接表达共研；P2左右A/B开放列彼此独立，底部共研可能性清晰，不像审批步骤。"
+      },
+      "04": {
+        "cover": "冷灰格纸、蓝色标题；中央工程框线连接伙伴问题至研发能力，红批注非公众开放。",
+        "key_card": "同样的两种方式按两条矩形工程路径排版，标记并非顺序。",
+        "reader_check": "实际打开同样的360px右版：灰格框内两角色与箭头读得清，但封面工程连线易理解为固定流程；关键内页长框层层叠放接近近期灰蓝控制图。"
+      }
+    },
+    "decision": "两套实图手机试排，同一封面和合作方式页；11以开放编辑布局与共同研发交汇读序更清楚，技术语气克制，与近期灰蓝多图分离；04信息同样可读但固定路径误解风险。11得100，04得96。仅原创抽象线与文字。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W369",
+        "manifest_sha256": "d3cec47bd40db93deff5ba61e3ab205fdced8086f17cbb00e2d3101e629dd246"
+      },
+      {
+        "work": "W366",
+        "manifest_sha256": "2af4bb85aaf5a642a674f3eea38849dc3082038280d953359494eef59fbf0c0f"
+      },
+      {
+        "work": "W361",
+        "manifest_sha256": "6c6958d87b5ee543e0a5960edac6a6011667f4402a395f5f206d889f2cd6df66"
+      },
+      {
+        "work": "W344",
+        "manifest_sha256": "961d6c9f193ac7a301941746e55ad151481858d901a9b61bcaddc761d96f9f6a"
+      },
+      {
+        "work": "W305",
+        "manifest_sha256": "3966790d60f5dabd36ab348845ed2287eff0f191e1fc23d67798d53db01ed227"
+      },
+      {
+        "work": "W297",
+        "manifest_sha256": "582327348e8bf94b2cd36bd5f354a8e49aa2b6c50e9ee0798fbc283e77a57e5d"
+      }
+    ],
+    "concept": "从编辑版面与两股汇合的抽象靛蓝线表达联合研发，后续开放双栏、反馈长线、工程案例大小字和四层事实版面。无产品实图和测量值。",
+    "contrasts": {
+      "W369": "近期奶油蓝白手账双模型错位纸签、三节点反馈；本篇以贯穿靛蓝线的双向合作开头，开放分栏与单列编辑版不叠纸签。",
+      "W366": "黑黄大数字月产能、横黄警示；本篇无数值范围对比，双向合作线与墨色文字编辑。",
+      "W361": "浅灰网格嵌套外部权限框、覆盖矩阵；本篇无权限模型嵌套或矩阵，双方式开放分栏。",
+      "W344": "黑黄三分点归因、纵分叉及检查清单；本篇合作两方式、反馈和早期工程任务，不画异常归因树。",
+      "W305": "暖纸电话情境和对话示意、进度条；本篇无电话或情境对话，纯合作图示和早测文字。",
+      "W297": "灰蓝注意力树形分支、循环缓存和对照表；本篇无系统架构树和性能表，开放分栏与证据层次编辑。"
+    }
+  }
+}

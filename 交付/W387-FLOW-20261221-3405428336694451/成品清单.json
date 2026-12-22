@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261221-3405428336694451",
+      "work_ref": "#W387",
+      "planning_work": "#W385",
+      "angle_ref": "rss-angle-auto-c6ef1d6936b679146eb57bd5@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1955,
+        "sha256": "fb048b0f7f79c687bd33ecbe6a0d645e5755588090b43d3b3c53f4387d77a147"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2748,
+        "sha256": "1ff70aa4b95f50bb49372f41cbec1180978c21a406778a3569a87a5554a16868"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 133471,
+        "sha256": "845716c549b3510c8120a35f111218f9b90beb357047f3120f5a60f49b48613b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 158983,
+        "sha256": "7e1d4afd88e0f0b3416d7138899ba11520fc9630174e02f1b3c76d76f2f11f30",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 116260,
+        "sha256": "ca0b82061db57fb0c01f41dc4d5865ae75d6fb919e586e61ccbcb0038e53f761",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 148286,
+        "sha256": "1a0f8bdcdfc7ebd9410bd437dc0ea30ee9511ef67ae0f53f1191384b9bb6e493",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 155990,
+        "sha256": "156432fd66ef19147e09db21858ee1a503a59248e8933a6ec46f861c66feecba",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 25347,
+        "sha256": "fbd13e0d4dac51425d3a588dca12642d43d85497b63249ce636ffdcc053316ba"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "GPT-Ada怎样制作可破碎游戏资产",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/03",
+    "card_titles": [
+      "可破碎资产不止外观",
+      "木纹与碎片一起制作",
+      "碎片如何交给物理引擎",
+      "碰撞边界与动画",
+      "研究预览与工程验证"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "03",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-c6ef1d6936b679146eb57bd5:announcement@1",
+        "claim": "据 OpenAI 官方披露，在 Bite Size Town 游戏原型开发过程中，GPT-Ada 将物体碎片组织为 Unreal Engine 的 Geometry Collection，并参与碰撞形状生成及物体动画制作，以支持 Chaos Physics 物理系统模拟物体破碎。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "OpenAI",
+        "source_title": "The next generation of game development",
+        "source_url": "https://openai.com/index/next-generation-game-development/",
+        "source_locator": "GPT‑Ada assembled the pieces into a Geometry Collection, grouping smaller fragments into larger chunks so Unreal Engine’s Chaos Physics system could simulate how the object breaks apart. It also created efficient collision shapes for the pieces so they could interact realistically with other objects, and animated the duck’s chomping motion.",
+        "source_sha256": "f82e7e8f680ebe8cd56aff5c1669286320df37878b74bbcdca6c2f20806609fe",
+        "source_published_at": "2026-12-21T05:44:00+00:00",
+        "source_ref": "source-rss-auto-c6ef1d6936b679146eb57bd5:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-c6ef1d6936b679146eb57bd5:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T05:44:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-c6ef1d6936b679146eb57bd5:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-c6ef1d6936b679146eb57bd5:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-c6ef1d6936b679146eb57bd5:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-c6ef1d6936b679146eb57bd5:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-c6ef1d6936b679146eb57bd5:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261221-7557127022281337",
+      "work_ref": "#W382",
+      "planning_work": "#W379",
+      "angle_ref": "rss-angle-auto-60cee8ddaee6b199d7b9689c@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2261,
+        "sha256": "b3636a3de9de9c36a46cf037f5bdcf9b48c537c7865c95110e1912bebe405897"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3059,
+        "sha256": "9bb25df765899efdd4be0631408f0cb943797bbb2fa5098fcf5c8b8f63380265"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 131907,
+        "sha256": "014b40771a53c2fb3d97816784b7ed791441e340c26c38d000055eca65b2429d",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 150559,
+        "sha256": "b1345c8232e69ba4ff4dc8c3ad990ac3f51dc4770e881eb98ccdee7d9b508451",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 152198,
+        "sha256": "2e88344f53d8c9b54637fab9dfd1f8b795c5efad6435141be0a43073bed837ca",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 169546,
+        "sha256": "7ceacacf8c93a04576c29e358c08734ecb3d259ea9d09f04734f9b6152b17736",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 132775,
+        "sha256": "973fc7f3ab28054277ecabca3fbb4810a84c57ed30c1d81886aafba6cb78c270",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 44989,
+        "sha256": "5e9a0bc60aaff86ea14c0814dc816bb41345df19ed73a74d6c9b23d2df1e51c2"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "GPT-Ada如何参与物理研究？",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/02",
+    "card_titles": [
+      "GPT-Ada走进理论物理",
+      "宇宙膨胀模型难在哪里",
+      "GPT-Ada参与稳定性检验",
+      "连续时间的格点构造",
+      "理论、证明与模拟有区别"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "02",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-60cee8ddaee6b199d7b9689c:announcement@1",
+        "claim": "据 OpenAI 官方披露，两篇新预印本介绍了物理学研究者如何借助 GPT-Ada，在长期受到物理学界关注的研究问题上取得阶段性进展。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "OpenAI 官方新闻 RSS",
+        "source_title": "GPT-Ada helps physicists make progress on decades-old problems",
+        "source_url": "https://openai.com/index/gpt-ada-physics",
+        "source_locator": "In two new preprints, physicists describe how they used GPT‑Ada, the first model available through the OpenAI Voyager⁠ program, to make progress on problems that physicists have pursued for decades.",
+        "source_sha256": "2553a94545ea8a5b9746364da7f25d44eebbfc1fb44a9e26e3bcf08f65ef5b73",
+        "source_published_at": "2026-12-21T06:00:00+00:00",
+        "source_ref": "source-rss-auto-60cee8ddaee6b199d7b9689c:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-60cee8ddaee6b199d7b9689c:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T06:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-60cee8ddaee6b199d7b9689c:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-60cee8ddaee6b199d7b9689c:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-60cee8ddaee6b199d7b9689c:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-60cee8ddaee6b199d7b9689c:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-60cee8ddaee6b199d7b9689c:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

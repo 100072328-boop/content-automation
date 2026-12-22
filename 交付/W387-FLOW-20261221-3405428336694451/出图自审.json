@@ -1,0 +1,612 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "碎片及碰撞结构解说",
+      "limit": "无真实游戏资产许可",
+      "treatment": "黑底抽象分片轮廓加短批注。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "外观、碎片、物理三环节",
+      "limit": "近期W382已青蓝案例图鉴",
+      "treatment": "不画型号图鉴，以三层文字与关系图表达。"
+    },
+    "03": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "由完整外观到可交互碎片层级",
+      "limit": "无游戏截图许可，不伪造界面与物件",
+      "treatment": "黑色硬边、像素式抽象破碎平面，底部大标题，内页线框与蓝信号说明层级。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "碎片包含与碰撞边界",
+      "limit": "灰网格可能让示意误认为真实工程图",
+      "treatment": "灰纸线框蓝字红批注，封面大几何拆解，关键页标注分组。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "人工参考、碎片组织、调试",
+      "limit": "易读成教程，模型并未普及",
+      "treatment": "纸签逐层标明工程内容与预览边界。"
+    },
+    "06": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "具象游戏资产的结构",
+      "limit": "木鸭模型与原图无授权",
+      "treatment": "仅黑银几何；实物材质优势无法发挥。"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "官方发布游戏原型",
+      "limit": "易误判上线",
+      "treatment": "舞台式大字用抽象几何与研究限定。"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "可交互资产的处理过程",
+      "limit": "无真实UI和可用模型教程",
+      "treatment": "浅底拆解图和术语卡，不画操作按钮。"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "一个木鸭案例",
+      "limit": "无许可原始图",
+      "treatment": "浅纸大几何示意，加外观和碎片关系注释。"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "原型世界及可碎裂资产",
+      "limit": "不适合户外实拍且无原图",
+      "treatment": "作品窗口内画二维抽象分片，标明概念。"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "人工参与与证据范围",
+      "limit": "前期纸墨共研题较多",
+      "treatment": "用墨色图示及边缘批注区分数据结构。"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "研发案例",
+      "limit": "无现场摄影许可",
+      "treatment": "纯文字和小几何图，不冒充现场。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "16和37结构数量",
+      "limit": "不做榜单或效率数字，W366类似巨数",
+      "treatment": "只用两级数字与相应标签，不相加。"
+    }
+  },
+  "selected": "03",
+  "selection_scores": {
+    "01": 80.0,
+    "02": 80.0,
+    "03": 100.0,
+    "04": 96.0,
+    "05": 83.0,
+    "06": 74.0,
+    "07": 69.0,
+    "08": 73.0,
+    "09": 80.0,
+    "10": 63.0,
+    "11": 83.0,
+    "12": 60.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "黑底与天蓝硬边信号、骨白重标题",
+      "中央主景和下方巨字分层，像素点阵细节克制",
+      "内页利用白色硬边线框和蓝底关键词组织关系，正文保持中性黑体"
+    ],
+    "avoid": "不复制原图CRT、手、标签、标识、日期、原句、假二进制数据或界面；仅迁移信号色和标题关系。"
+  },
+  "plans": [
+    {
+      "task": "首图讲清研究案例及外观与物理结构差别",
+      "question": "为什么做出外观不等于可交互资产？",
+      "must_read": "GPT-Ada、可破碎游戏资产、研究预览",
+      "relation": "完整表面与分片关系的抽象对照",
+      "disclosure": "官方研发案例，非真实截图",
+      "check_360": "看清案例名及两种资产信息",
+      "style_rule": "黑底、天蓝硬边信号、骨白重标题及素净细框；像素点只作关系，正文用清晰黑体；不用真实引擎界面或设备。",
+      "composition": "以宽幅抽象碎片关系为主景，底部黑白蓝巨题，蓝条限制，非假软件窗口。"
+    },
+    {
+      "task": "理解外观层也有工程要求",
+      "question": "完整表面分裂时图案能否接续？",
+      "must_read": "16个较大块、37个较小碎片、纹理、内表面",
+      "relation": "抽象纹理接续示意不代表原资产数量",
+      "disclosure": "官方称，非原模型实图",
+      "check_360": "读清块与碎片是各自数量，不相加",
+      "style_rule": "黑底、天蓝硬边信号、骨白重标题及素净细框；像素点只作关系，正文用清晰黑体；不用真实引擎界面或设备。",
+      "composition": "中上两个不等宽几何纹理分片，左下两组数字与底部内表面短注；数字不做性能图。"
+    },
+    {
+      "task": "说明层级组织",
+      "question": "几何集合如何组织碎片？",
+      "must_read": "Geometry Collection、较小碎片、较大块、Chaos Physics",
+      "relation": "示意图只讲包含关系而非真实层级或数量",
+      "disclosure": "OpenAI披露，概念示意",
+      "check_360": "读懂小碎片与大块的包含关系",
+      "style_rule": "黑底、天蓝硬边信号、骨白重标题及素净细框；像素点只作关系，正文用清晰黑体；不用真实引擎界面或设备。",
+      "composition": "一个开放的大轮廓下有两个分组细线框与内部多边形，斜向标签说明；下部独立物理系统。"
+    },
+    {
+      "task": "区分外观和交互辅助信息",
+      "question": "碎片的可见边缘与碰撞边界为何不同？",
+      "must_read": "碰撞形状、物理接触、咬合动画",
+      "relation": "抽象几何边界非真实碰撞网格；动画另列",
+      "disclosure": "不声称实际性能或准确率",
+      "check_360": "可辨实体轮廓与虚线概念边界",
+      "style_rule": "黑底、天蓝硬边信号、骨白重标题及素净细框；像素点只作关系，正文用清晰黑体；不用真实引擎界面或设备。",
+      "composition": "左侧大抽象多边形与外部虚线、右贴近两图例，下部蓝色高亮动画说明。"
+    },
+    {
+      "task": "自然收束证据与开放边界",
+      "question": "案例能说明什么而不能说明什么？",
+      "must_read": "研究预览、访问受限、非独立验证",
+      "relation": "区分案例学习与上线验证，非固定流程",
+      "disclosure": "不推行业效率或普遍开放",
+      "check_360": "读清两条状态限定",
+      "style_rule": "黑底、天蓝硬边信号、骨白重标题及素净细框；像素点只作关系，正文用清晰黑体；不用真实引擎界面或设备。",
+      "composition": "以页中大字区分案例与工程验证，底部两条清晰状态，不做CTA或进度条。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "48427ca694454b17b7c1823755ef309e9aff131a9b8e34b57782b51b8c62c775",
+        "image_sha256": [
+          "845716c549b3510c8120a35f111218f9b90beb357047f3120f5a60f49b48613b",
+          "7e1d4afd88e0f0b3416d7138899ba11520fc9630174e02f1b3c76d76f2f11f30",
+          "ca0b82061db57fb0c01f41dc4d5865ae75d6fb919e586e61ccbcb0038e53f761",
+          "1a0f8bdcdfc7ebd9410bd437dc0ea30ee9511ef67ae0f53f1191384b9bb6e493",
+          "156432fd66ef19147e09db21858ee1a503a59248e8933a6ec46f861c66feecba"
+        ],
+        "reference_path": "小红书五风格-v2/03_暗黑Y2K_复古电脑像素风/独立开发者看过来！Demo 征集中_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "原图中央宽幅连续平面到分片关系，主题置于画面下部的骨白/蓝重字，说明不只生成外观；案例与研究预览可独立读懂。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "实际打开03参考P1/P2及TASTE：黑底、天蓝信号、骨白硬边标题和抽象点阵/线框；不复制CRT、人手、平台标识、原标语或假界面。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1上图下底题，P2分片与两组数字并读，P3单一嵌套包含和引擎，P4单个多边形与图例，P5两状态块；统一边料与页脚，不重复同一主景。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "实际五原图及手机图字形清楚，P1/P3箭头止于空白，P2图注和数字相隔，P4实虚线图例不交叠，P5两文本框不裁切。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1/P2概念分片和纹理清晰，不代表真实木鸭，P3包含逻辑与引擎连接独立，P4轮廓与碰撞边界由实虚线及标签区分，无虚构数据。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "360px五页能逐项读主旨、较大块/碎片数和原型限制；页脚、示意图注约10–11px略小仍可辨，扣一档。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页核读Bite Size Town、GPT-Ada、Geometry Collection、Chaos Physics、16较大块、37较小碎片、日期，无错字错数。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "官方原文实际HTTP200且全文快照已验SHA。Game ideation、Asset creation, scaling, and physics、访问和research preview告知逐项核对。正式claim只支持碎片集合、碰撞、动画，更多细节同原文补核。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "P1原型而非上线；P2准确16较大块及37较小碎片，内表面、纹理及反光；P3小碎片组较大块、物理系统模拟，P4碰撞和咬合动画，P5访问及设备限制均与原文吻合。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文开头OpenAI 12月21日、木鸭段和引擎段官方归因，P1、P4、P5明确OpenAI，各页脚机构日期。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "Bite Size Town研究预览，表现因设备而异；GPT-Ada通过Voyager向部分企业与科研机构提供访问而非普遍开放。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "OpenAI自述、非独立验证，不宣称上线合格；人工参考、破碎模式调整与需工程验证区分。不写个案计时、行业效率/成本、影视IP、下载预约。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1标概念非游戏画面，P2标非实际模型或数量，P3示例非实际层级数量，P4二维概念非真实碰撞网格；P5纯文本。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "全部页脚OpenAI｜2026-12-21，正文同，实际读者可见无网址、可点击链接、来源章节或AI参与说明。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "本地Pillow原创几何与Noto Sans CJK SC许可字形栅格化，不使用原文图片、影视素材、游戏角色、实物照片、参考图或商标。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "页码01至05：外观和结构、纹理、集合、碰撞与动画、预览和访问边界；实际顺序与内容一致。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "实际原图与360px逐张看，标签及箭头与相应图形邻接，无遮挡、越界、裁切、重叠；正文短句、数字单位准确。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "GPT-Ada怎样制作可破碎游戏资产，实测18个UTF16码元，清楚指向原型工作流而非普遍能力。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文含话题758个UTF16码元；首次释义虚幻引擎、网格、几何集合、Chaos Physics、碰撞形状，短段落；自然分析收束不加CTA。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "所有读者可见文字无AI参与说明；GPT-Ada是报道主题内的模型，图示性质明确，适用平台原生标识留发布环节。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1实图及360px：顶部案例名与原型，中央左连贯斜线分区、右四个分离多边形，箭头方向正确；底部骨白/天蓝双行巨字、GPT-Ada参与结构和物理交互、研究预览清晰。明确概念示意非游戏画面。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2实图及360px：左四个平面分片保留平行斜纹，右两组青色16/37及对应较大块/较小碎片字样独立分隔；左下明示非实际模型或碎片数量，下方内表面、网格、纹理及反光说明一目了然。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3实图及360px：大白轮廓集合内有两个独立A/B子组，四枚蓝线多边形在各子组内部，不与边框相交；下方说明小碎片组成较大块，示例非实际层级或数量；箭头在集合与蓝底Chaos Physics之间，没有穿字。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "P4实图及360px：左深色多边形骨白实线，外缘青色分段虚线，右侧各自图例和物理系统判断接触解释无错指；概念示意非真实碰撞网格，下方木鸭咬合动画单独区域，非实际物件或动作截图。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "P5实图及360px：上方研发案例非上线验证，独立两区研究预览和访问受限，实际表现因设备而异、部分企业和科研机构非普遍开放；末尾自述非独立验证及个案非行业结论。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "845716c549b3510c8120a35f111218f9b90beb357047f3120f5a60f49b48613b",
+            "presence": "none",
+            "evidence": "中央两组二维四边形加斜纹、箭头、细矩形外框与文字。没有木鸭、游戏角色、设备或其他物品。",
+            "objects": [],
+            "no_object_reason": "平面分区只是外观与碎片结构关系示意，不描摹真实物体。"
+          },
+          {
+            "page": 2,
+            "sha256": "7e1d4afd88e0f0b3416d7138899ba11520fc9630174e02f1b3c76d76f2f11f30",
+            "presence": "none",
+            "evidence": "左侧四个分开的平面多边形与斜线，右边数字、标题和横线，底部纯文本。",
+            "objects": [],
+            "no_object_reason": "抽象斜纹说明纹理接续，不代表真实木材物体或原模型。"
+          },
+          {
+            "page": 3,
+            "sha256": "ca0b82061db57fb0c01f41dc4d5865ae75d6fb919e586e61ccbcb0038e53f761",
+            "presence": "none",
+            "evidence": "两个矩形包含各四枚平面四边形，外围白框和蓝箭头、标签；无三维游戏物件。",
+            "objects": [],
+            "no_object_reason": "抽象多边形只编码集合包含关系，不是实际物理碎片造型或建筑。"
+          },
+          {
+            "page": 4,
+            "sha256": "1a0f8bdcdfc7ebd9410bd437dc0ea30ee9511ef67ae0f53f1191384b9bb6e493",
+            "presence": "none",
+            "evidence": "一个平面不规则多边形与外侧分段虚线、图例及文本，没有实际动画形象。",
+            "objects": [],
+            "no_object_reason": "几何边界只解释可见轮廓和碰撞形状，不描画鸭子或设备。"
+          },
+          {
+            "page": 5,
+            "sha256": "156432fd66ef19147e09db21858ee1a503a59248e8933a6ec46f861c66feecba",
+            "presence": "none",
+            "evidence": "两块细线框和色带、文字及页脚；没有任何物件图。",
+            "objects": [],
+            "no_object_reason": "研究状态仅纯文字，不展示具象主体。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "48427ca694454b17b7c1823755ef309e9aff131a9b8e34b57782b51b8c62c775",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "845716c549b3510c8120a35f111218f9b90beb357047f3120f5a60f49b48613b"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "7e1d4afd88e0f0b3416d7138899ba11520fc9630174e02f1b3c76d76f2f11f30"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "ca0b82061db57fb0c01f41dc4d5865ae75d6fb919e586e61ccbcb0038e53f761"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "1a0f8bdcdfc7ebd9410bd437dc0ea30ee9511ef67ae0f53f1191384b9bb6e493"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "156432fd66ef19147e09db21858ee1a503a59248e8933a6ec46f861c66feecba"
+      }
+    ],
+    "selection_scores": {
+      "01": 80.0,
+      "02": 80.0,
+      "03": 100.0,
+      "04": 96.0,
+      "05": 83.0,
+      "06": 74.0,
+      "07": 69.0,
+      "08": 73.0,
+      "09": 80.0,
+      "10": 63.0,
+      "11": 83.0,
+      "12": 60.0,
+      "13": 83.0
+    },
+    "selected": "03",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W382",
+          "manifest_sha256": "637eb76745f8a01a7f74735f53f795217fc634565a0ee608eb3b1b88d4ef95ae"
+        },
+        {
+          "work": "W381",
+          "manifest_sha256": "44ccc771b620da995cff335288b42741bb6690dd83cdd03b0047951822c333fe"
+        },
+        {
+          "work": "W369",
+          "manifest_sha256": "d3cec47bd40db93deff5ba61e3ab205fdced8086f17cbb00e2d3101e629dd246"
+        },
+        {
+          "work": "W366",
+          "manifest_sha256": "2af4bb85aaf5a642a674f3eea38849dc3082038280d953359494eef59fbf0c0f"
+        },
+        {
+          "work": "W361",
+          "manifest_sha256": "6c6958d87b5ee543e0a5960edac6a6011667f4402a395f5f206d889f2cd6df66"
+        },
+        {
+          "work": "W344",
+          "manifest_sha256": "961d6c9f193ac7a301941746e55ad151481858d901a9b61bcaddc761d96f9f6a"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W382",
+          "by_page": [
+            -0.029,
+            0.658,
+            0.107,
+            0.648,
+            0.508
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W381",
+          "by_page": [
+            0.229,
+            0.702,
+            0.375,
+            0.36,
+            0.618
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W369",
+          "by_page": [
+            0.246,
+            0.253,
+            0.351,
+            0.445,
+            0.606
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W366",
+          "by_page": [
+            0.026,
+            0.225,
+            0.212,
+            -0.011,
+            0.11
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W361",
+          "by_page": [
+            0.331,
+            0.396,
+            0.279,
+            0.244,
+            0.501
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W344",
+          "by_page": [
+            -0.065,
+            0.171,
+            0.393,
+            0.284,
+            0.446
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "理解可破碎资产为何不只是生成外观，碎片组织、碰撞形状与引擎模拟怎样关联。",
+    "structure": "explain",
+    "anchor": "可破碎资产除了外观，还要有碎片结构、碰撞边界和真正能参与物理模拟的设置",
+    "trials": {
+      "03": {
+        "cover": "上方黑场原创新几何连续表面到分片对照主景，底部两行巨字和预览限定。",
+        "key_card": "P3包含关系大轮廓、两个子组、各自碎片，以及下方物理引擎，蓝信号标签。",
+        "reader_check": "实际试排左版：黑色主景中的纹理分片转换，先读主图再读下方可破碎资产巨题与研究预览；P3蓝色物理系统与白线大集合分组区别清楚，概念标签可读。"
+      },
+      "04": {
+        "cover": "灰纸蓝字在上，灰格中的大分片示意与蓝框红注，底部限制。",
+        "key_card": "P3灰格纸标出整体集合和下方两子组，红色批注、细轮廓。",
+        "reader_check": "实际右版：灰格纸上题目先行，分片图仍可读，内页层级框易读成工程结构数据；灰网格和多边形相互叠加，读者需要额外辨别图示并非原模型。"
+      }
+    },
+    "decision": "03与04皆可表达；03在同一封面任务以几何碎片作主景、底题形成与近期不同的像素编辑节奏；关键页白线边界与蓝色物理系统更易区分，且不伪造实际工具界面。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W382",
+        "manifest_sha256": "637eb76745f8a01a7f74735f53f795217fc634565a0ee608eb3b1b88d4ef95ae"
+      },
+      {
+        "work": "W381",
+        "manifest_sha256": "44ccc771b620da995cff335288b42741bb6690dd83cdd03b0047951822c333fe"
+      },
+      {
+        "work": "W369",
+        "manifest_sha256": "d3cec47bd40db93deff5ba61e3ab205fdced8086f17cbb00e2d3101e629dd246"
+      },
+      {
+        "work": "W366",
+        "manifest_sha256": "2af4bb85aaf5a642a674f3eea38849dc3082038280d953359494eef59fbf0c0f"
+      },
+      {
+        "work": "W361",
+        "manifest_sha256": "6c6958d87b5ee543e0a5960edac6a6011667f4402a395f5f206d889f2cd6df66"
+      },
+      {
+        "work": "W344",
+        "manifest_sha256": "961d6c9f193ac7a301941746e55ad151481858d901a9b61bcaddc761d96f9f6a"
+      }
+    ],
+    "concept": "用抽象二维多边形从连续表面转为分片，封面以形而非文字卡作上方主景；P2纹理接续、P3嵌套包含轮廓、P4轮廓与虚线边界、P5状态对照；不描绘实际游戏对象。",
+    "contrasts": {
+      "W382": "前题上方GPT-Ada巨字、两抽象科研图交错；本题完整纹理到分片横向转换主景在上、主题巨字置下，重点碎片包含而非曲线或格点。",
+      "W381": "纸墨V形共研与A/B双列；此稿硬边平面纹理、包含层级、虚线碰撞边界，不是合作路径。",
+      "W369": "手账纸签与4B数字分工；本稿上下转场、二级碎片编号及独立边界图，不画模型岗位。",
+      "W366": "黑黄产能大数字与多色警示带；本稿蓝白几何碎片与结构线框，两个结构数量不作产能刻度。",
+      "W361": "灰蓝控制机制矩阵与框内权限；本稿碎片几何包含和外观纹理连续，不用权限表格。",
+      "W344": "黑黄异常三点归因和文字清单；本稿图面占主要位置，边界与碎片形状呈空间关系，不做检查清单。"
+    }
+  }
+}
