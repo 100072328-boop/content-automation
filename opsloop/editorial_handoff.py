@@ -320,7 +320,7 @@ def main(argv=None):
                     reset_at = gate.state()["lastResetAt"]
                     cutoff = selection.timestamp(reset_at) if reset_at else None
                     data = load_catalogue(base / "config" / "b03-technical-references.json", now, allow_expired=True)
-                    focus_policy = (candidate_review.protected_json(LIVE_ROOT / "config/ai-editorial-focus.json")
+                    focus_policy = (candidate_review.protected_json(base / "config/ai-editorial-focus.json")
                                     if selection.ROOT in (LIVE_ROOT, TOPIC_RUNTIME) else None)
                     if cutoff:
                         data = dict(data, topics=[

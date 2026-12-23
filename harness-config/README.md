@@ -4,6 +4,8 @@
 
 `runtime-configs/` 保存原位于本机应用支持目录的采集来源、选题来源及规则配置副本。原项目在 `config/` 中使用本机符号链接，迁移时可依据这些副本恢复对应的配置文件。配置中引用的凭据文件需在新机器上分别配置授权。
 
+AI 主线规则的仓库配置为 `config/ai-editorial-focus.json`。发布规则时将它复制到 `ContentTopicReview/config/ai-editorial-focus.json`，供本机后台复核运行器读取，并运行 `python3 -B -m opsloop.editorial_handoff maintain` 复核并更新正式题池。
+
 这些配置副本由本机同步任务定期刷新。运行数据库、账号凭据、临时工作目录以及本机服务状态保留本地。
 
 `runtime-configs/b03-analysis-sources.json` 保存 B03 公开分析来源清单及混合资讯过滤规则，迁移时合并到分析 Bot 的 `config.json` 对应字段。
