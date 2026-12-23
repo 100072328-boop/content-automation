@@ -1,7 +1,7 @@
 """Capacity and ranking for one selected Xiaohongshu post per local day."""
 from datetime import datetime, time, timezone, timedelta
 
-from . import hot_topics, launch_priority
+from . import editorial_focus, hot_topics, launch_priority
 
 ZONE = timezone(timedelta(hours=8))
 MIN_SCORE = 70
@@ -26,12 +26,12 @@ def order(card):
     major = not launch_priority.rank(card)
     details = card.get("score_detail", {})
     if card.get("priority_score") is not None:
-        return (not major, -hot_topics.rank_score(card) if not major else 0,
+        return (editorial_focus.rank(card), not major, -hot_topics.rank_score(card) if not major else 0,
                 launch_priority.news_rank(card) if not major else 0,
                 -details.get("business_value", {}).get("grade", 0) if not major else 0,
                 -details.get("evidence_quality", {}).get("grade", 0) if not major else 0,
                 card["handoff_until"], card["flow"])
-    return (not major, launch_priority.news_rank(card) if not major else 0, -card["score"] if not major else 0,
+    return (editorial_focus.rank(card), not major, launch_priority.news_rank(card) if not major else 0, -card["score"] if not major else 0,
             -details.get("business_value", {}).get("grade", 0) if not major else 0,
             -details.get("evidence_quality", {}).get("grade", 0) if not major else 0,
             card["handoff_until"], card["flow"])

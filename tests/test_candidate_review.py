@@ -339,6 +339,8 @@ class CandidateReviewTest(unittest.TestCase):
         evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "发布方", "标题", date, original)
         payload = {"decision": "approve", "locator_id": 1,
                    "event_context": {"entity": "Dogwood", "entity_locator_id": 1},
+                   "editorial_focus": {"track": "infrastructure", "subject": "Dogwood 审核队列",
+                                       "increment": "新增可配置审核队列", "reader_value": "判断可配置的审核环节"},
                    "news_value": {"tier": "industry", "basis": "引入可配置的技术工作流"}}
         with patch.object(auto_topic_review.subprocess, "run",
                           return_value=Mock(returncode=0, stdout=json.dumps(payload))) as model:
@@ -347,6 +349,18 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(result["locator"], original)
         self.assertEqual(result["event_context"]["entity_locator"], original)
         self.assertIn("正文无需再次写出发布日期", model.call_args.kwargs["input"])
+
+    def test_integration_case_needs_transferable_evidence_before_approval(self):
+        focus = {"track": "application", "subject": "商品搜索", "increment": "集成通用模型",
+                 "reader_value": "了解某企业上线动态"}
+        payload = {"decision": "approve", "editorial_focus": focus,
+                   "news_value": {"tier": "industry", "basis": "企业宣布上线"}}
+        evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "发布方", "发布", self.now, "正文")
+        with patch.object(auto_topic_review.subprocess, "run",
+                          return_value=Mock(returncode=0, stdout=json.dumps(payload))):
+            with self.assertRaisesRegex(auto_topic_review.ModelHold, "可迁移依据"):
+                auto_topic_review.assess({"profile_patch": "{}", "role_file": str(self.root / "role.md")},
+                                         {"title": "标题", "angle": "角度", "findings": []}, evidence, [])
 
     def test_long_hold_reason_does_not_turn_into_retry(self):
         evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "媒体", "报道", self.now, "正文", "media")

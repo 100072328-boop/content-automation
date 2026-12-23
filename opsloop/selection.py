@@ -13,7 +13,7 @@ import sys
 import time
 
 
-from . import hot_topics, launch_priority
+from . import editorial_focus, hot_topics, launch_priority
 from .project_control import LIVE_ROOT, TOPIC_RUNTIME, ProjectGate, managed_work
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -229,6 +229,14 @@ def evaluate_angle(angle, evidence, project, now, attention=None):
                 deadline_basis={key: time.isoformat() for key, time in deadlines.items()})
     if news_value is not None:
         card["news_value"] = news_value
+    focus = angle.get("editorial_focus")
+    if focus is not None:
+        if not isinstance(focus, dict):
+            return None, "AI_FOCUS_NOT_VERIFIED"
+        try:
+            card["editorial_focus"] = editorial_focus.bind(focus, focus.get("claim_ref"), facts)
+        except ValueError:
+            return None, "AI_FOCUS_NOT_VERIFIED"
     for field in ("event_context", "member_angle_refs", "member_titles"):
         if field in angle:
             card[field] = angle[field]
@@ -238,7 +246,7 @@ def evaluate_angle(angle, evidence, project, now, attention=None):
         card["freshness"] = "backup"
         return card, HOT_EVENT_BACKUP
     launch = angle.get("major_launch")
-    if (angle["topic_type"] == "hot_event" and launch_priority.news_rank(card) < 2
+    if (not editorial_focus.rank(card) and angle["topic_type"] == "hot_event" and launch_priority.news_rank(card) < 2
             and now - baseline <= launch_priority.WINDOW
             and isinstance(launch, dict) and launch_priority.release_statement(launch.get("locator"))
             and any(fact["claim_ref"] == launch.get("claim_ref") and fact["status"] == "verified"
@@ -251,15 +259,15 @@ def evaluate_angle(angle, evidence, project, now, attention=None):
 
 def angle_rank(card):
     if "priority_score" in card:
-        return (launch_priority.rank(card), -card["priority_score"], launch_priority.news_rank(card),
+        return (editorial_focus.rank(card), launch_priority.rank(card), -card["priority_score"], launch_priority.news_rank(card),
                 -card["score_detail"]["business_value"]["grade"], card["angle_ref"])
-    return (launch_priority.rank(card), launch_priority.news_rank(card), -card["score"],
+    return (editorial_focus.rank(card), launch_priority.rank(card), launch_priority.news_rank(card), -card["score"],
             -card["score_detail"]["business_value"]["grade"], card["angle_ref"])
 
 
 def topic_rank(item):
     card = item["angles"][0]
-    return (*angle_rank(card)[:4], not bool(item.get("entered_at")),
+    return (*angle_rank(card)[:-1], not bool(item.get("entered_at")),
             -timestamp(card["valid_until"]).timestamp(), item["cluster_id"])
 
 
@@ -339,26 +347,32 @@ def reconcile_state(data, previous, now):
         elif key not in cooldowns:
             replaceable = [old for old in current.values()
                            if launch_priority.rank(old["angles"][0]) >= launch_priority.rank(item["angles"][0])
+                           and editorial_focus.rank(old["angles"][0]) >= editorial_focus.rank(item["angles"][0])
                            and now - timestamp(old["entered_at"]) >= COOLDOWN
                            and (not at_evergreen_cap or is_evergreen(old))]
             if not replaceable:
                 continue
             weakest = max(replaceable, key=topic_rank)
             incoming_card, existing_card = item["angles"][0], weakest["angles"][0]
+            focus_first = editorial_focus.rank(incoming_card) < editorial_focus.rank(existing_card)
             incoming_rank = launch_priority.news_rank(incoming_card)
             existing_rank = launch_priority.news_rank(existing_card)
-            if "priority_score" in incoming_card and "priority_score" in existing_card:
+            if focus_first:
+                reason = "AI_CORE_TOPIC_PRIORITY"
+            elif "priority_score" in incoming_card and "priority_score" in existing_card:
                 if hot_topics.rank_score(incoming_card) - hot_topics.rank_score(existing_card) < 8:
                     continue
+                reason = "NEWS_PRIORITY_REPLACEMENT" if incoming_rank < existing_rank else "SCORE_REPLACEMENT"
             else:
                 if incoming_rank > existing_rank:
                     continue
                 if incoming_rank == existing_rank and incoming_card["score"] - existing_card["score"] < 8:
                     continue
+                reason = "NEWS_PRIORITY_REPLACEMENT" if incoming_rank < existing_rank else "SCORE_REPLACEMENT"
             removed = weakest["cluster_id"]
             evergreen_count -= is_evergreen(weakest)
             del current[removed]
-            removals[removed] = "NEWS_PRIORITY_REPLACEMENT" if incoming_rank < existing_rank else "SCORE_REPLACEMENT"
+            removals[removed] = reason
             cooldowns[removed] = (now + COOLDOWN).isoformat()
             entries[key] = removals[removed]
         else:

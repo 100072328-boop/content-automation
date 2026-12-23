@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from opsloop import selection
-from opsloop import editorial_handoff, publication
+from opsloop import editorial_handoff, planning_handoff, publication
 
 
 NOW = datetime(2026, 12, 10, 1, tzinfo=timezone.utc)
@@ -44,6 +44,25 @@ def snapshot(angles, revision=1, limit=15):
 
 
 class SelectionTest(unittest.TestCase):
+    def test_core_topic_precedes_application_and_brief_must_bind_focus(self):
+        model = example_angle("model")
+        focus = {"track": "model", "subject": "合成模型", "increment": "新增量化配置",
+                 "reader_value": "判断推理配置的兼容性", "claim_ref": "fact-1@1", "plan_required": True}
+        model["editorial_focus"] = focus
+        case = example_angle("case", value=5)
+        case["editorial_focus"] = dict(focus, track="application", transfer_basis="提供可复核的跨场景推理对照")
+        selected = selection.reconcile_state(snapshot([case, model], limit=1), {}, NOW)
+        card = selected["active"][0]["angles"][0]
+        self.assertEqual(card["cluster_ref"], "model@1")
+        self.assertTrue(card["editorial_focus"]["plan_required"])
+        brief = {"decision": "接单", "title": card["title"], "brief": ["主线", "证据", "限制"]}
+        row = {"status": "done", "work_status": "done", "delivery_status": "delivered"}
+        row["result_summary"] = "策划回执 " + json.dumps(brief)
+        self.assertIsNone(planning_handoff.brief_receipt(row, card))
+        brief["focus_claim_ref"] = focus["claim_ref"]
+        row["result_summary"] = "策划回执 " + json.dumps(brief)
+        self.assertEqual(planning_handoff.brief_receipt(row, card), brief["brief"])
+
     def test_verified_fresh_launch_takes_precedence_in_full_pool(self):
         ordinary = example_angle("ordinary", value=5)
         previous = selection.reconcile_state(snapshot([ordinary], limit=1), {}, NOW)

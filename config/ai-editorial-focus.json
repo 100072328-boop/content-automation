@@ -1,0 +1,62 @@
+{
+  "technical_references": {
+    "otel-trace-context": "infrastructure",
+    "otel-tail-sampling": "infrastructure",
+    "otel-latency-histogram": "infrastructure",
+    "otel-log-correlation": "infrastructure",
+    "otel-resource-identity": "infrastructure",
+    "k8s-inference-hpa": "infrastructure",
+    "k8s-offline-job": "infrastructure",
+    "k8s-cron-concurrency": "infrastructure",
+    "k8s-serving-disruption": "infrastructure",
+    "k8s-inference-resource-budget": "compute",
+    "k8s-inference-probes": "infrastructure",
+    "otel-ai-workflow-missing-telemetry": "infrastructure",
+    "k8s-shared-ai-resource-quota": "compute",
+    "k8s-inference-rollout-budget": "infrastructure",
+    "k8s-device-plugin-gpu-request": "compute",
+    "k8s-inference-topology-spread": "infrastructure",
+    "k8s-model-statefulset-network-identity": "infrastructure",
+    "k8s-model-dataset-pv-reclaim": "infrastructure",
+    "k8s-eval-job-cleanup-ttl": "infrastructure",
+    "k8s-urgent-eval-nonpreempting-priority": "infrastructure",
+    "otel-model-metrics-cardinality-overflow": "infrastructure",
+    "otel-inference-queue-updowncounter": "infrastructure",
+    "otel-async-eval-span-links": "infrastructure",
+    "otel-baggage-external-api-boundary": "infrastructure"
+  },
+  "existing_reviews": {
+    "rss-angle-auto-a4aa2141c3d36f8f55f501ee@1": {
+      "track": "model",
+      "subject": "TensorAxiom 通用物理基础模型",
+      "increment": "发布方披露物理仿真基础模型及跨领域预训练方向。",
+      "reader_value": "理解物理仿真预训练的对象和适用范围，区分模型公开信息与工业应用结果。",
+      "claim_ref": "claim-rss-auto-a4aa2141c3d36f8f55f501ee:announcement@1",
+      "source_sha256": "4fe0d19769edb1109cf82fbb1194e02f52b7c4dc2359cd5405cc81c89c72f638"
+    },
+    "rss-angle-auto-c73f613db233fe8e2b285e13@1": {
+      "track": "model",
+      "subject": "Gemini Neon 和 Helium 后训练",
+      "increment": "公开了模型后训练和内部测试范围。",
+      "reader_value": "理解该模型系列如何安排后训练与内部评测，明确外部可核边界。",
+      "claim_ref": "claim-rss-auto-c73f613db233fe8e2b285e13:announcement@1",
+      "source_sha256": "121dc5ccc76924b32174d75a6ee05eca75f8a49ea28c1000b49242b5e8d61ef1"
+    },
+    "rss-angle-auto-394bc406cf7aae277f27f3d8@1": {
+      "track": "model",
+      "subject": "Amazon Nova 2 Lite 后训练",
+      "increment": "AWS 与 SAP 披露在公开语料覆盖有限的两类环境中对模型后训练并评估。",
+      "reader_value": "理解领域代码后训练为何需要按任务类型分别评估。",
+      "claim_ref": "claim-rss-auto-394bc406cf7aae277f27f3d8:announcement@1",
+      "source_sha256": "6511f97edf1ea5338c69efd0a00a11240af58a569679836c78e97da5312ae748"
+    },
+    "rss-angle-auto-3d2f036b2728d49a0918bdad@1": {
+      "track": "infrastructure",
+      "subject": "AgentCore 评估器迁移",
+      "increment": "发布方描述评估器迁移技能和托管评估的衔接。",
+      "reader_value": "理解迁移到模型服务评估基础设施的输入、验证和适用范围。",
+      "claim_ref": "claim-rss-auto-3d2f036b2728d49a0918bdad:announcement@1",
+      "source_sha256": "2c0971950757389db66c283c30badb13ba285aa1934602121d6935d2a64ef951"
+    }
+  }
+}

@@ -85,6 +85,16 @@ def source_evidence(root, work, reset, *, home=None, workspace=None, require_rev
                     break
             if package is None:
                 raise Block("PACKAGE_INVALID")
+            focus = {}
+            if workspace == LIVE_ROOT:
+                _, pool = planning_handoff.live_pool_state(workspace, now())
+                if pool is None:
+                    raise Block("TOPIC_POOL_UNVERIFIED")
+                focus = next((angle["editorial_focus"] for category in ("active", "backups")
+                              for slot in pool.get(category, []) for angle in slot["angles"]
+                              if angle.get("editorial_focus") and planning_handoff.flow_for(angle, reset) == flow), {})
+                if not focus:
+                    raise Block("AI_FOCUS_NOT_CURRENT")
             reviewed = quality.review_source(root, work, package)
             binding = {"source_work": work, "manifest": package["manifest"],
                        "package_sha256": package["sha256"],
@@ -114,6 +124,9 @@ def source_evidence(root, work, reset, *, home=None, workspace=None, require_rev
                     receipt = quality.parse_receipt(line, flow, review["work_ref"], binding, root=workspace)
                 if not receipt:
                     raise Block("QUALITY_RECEIPT_INVALID")
+                if (receipt["code"] == "QUALITY_CLEAR" and focus.get("plan_required")
+                        and not receipt["summary"].startswith("AI 主线通过。")):
+                    raise Block("QUALITY_AI_FOCUS_UNCONFIRMED")
                 if receipt["code"] != "QUALITY_CLEAR":
                     raise Block(receipt["code"])
                 manifest, manifest_digest = read_json(root / package["manifest"])

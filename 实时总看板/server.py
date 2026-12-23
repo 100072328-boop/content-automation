@@ -565,12 +565,15 @@ def read_harness(home, root, now, archived=frozenset()):
             topics = preview_topic_states(root, now) if article or video else {}
             approved = {flow for flow, status in (topics or {}).items() if status == "active"}
         if "article" in matches:
-            # The active topic pool governs new work; completed files remain readable after a topic leaves it.
+            # Current previews are for active and backup topics. Files remain in the work history.
             deliveries = []
+            packaged_flows = set()
             for row in article:
                 if not graphic_available(row, root):
                     continue
                 flow = FLOW_TAG.match(row["title"])[1]
+                if flow in packaged_flows or (root == LIVE_ROOT and topics is not None and flow not in topics):
+                    continue
                 if content_expiry.expired(deadlines.get(flow), now):
                     continue
                 package = package_for(root, row, flow, PROJECT)
@@ -579,6 +582,7 @@ def read_harness(home, root, now, archived=frozenset()):
                 if flow in approved or quality_receipt.delivered(row):
                     stage = graphic_stage(row, root, package)
                     if package:
+                        packaged_flows.add(flow)
                         annotate_preview(stage["graphicReceipt"], {**package, "deliveredAt": row["delivered_at"]},
                                          deadlines, reviewed, topics, quality_by_work, "quality" in matches)
                     deliveries.append(stage)
@@ -834,6 +838,7 @@ def topic_angle_detail(angle):
         "type": angle.get("topic_type"), "score": angle.get("score"), "validUntil": angle.get("valid_until"),
         "editorialPriority": angle.get("editorial_priority"),
         "priorityScore": angle.get("priority_score"), "priorityDetail": angle.get("priority_detail"),
+        "editorialFocus": angle.get("editorial_focus"),
         "memberTitles": angle.get("member_titles", []),
         "evidence": [
             {"id": evidence["claim_ref"], "claim": evidence["claim"], "publisher": evidence.get("publisher"),

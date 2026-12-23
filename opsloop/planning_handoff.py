@@ -114,15 +114,19 @@ def brief_receipt(row, card):
     lines = (row["result_summary"] or "").strip().splitlines()
     if not lines:
         return None
+    focus = card.get("editorial_focus") or {}
+    focus_required = focus.get("plan_required") is True
     if lines[0].startswith("策划回执 "):
         try:
             receipt = json.loads(lines[0].removeprefix("策划回执 "))
             if receipt["decision"] != "接单" or receipt["title"] != card["title"]:
                 return None
+            if focus_required and receipt.get("focus_claim_ref") != focus["claim_ref"]:
+                return None
             brief = receipt["brief"]
         except (KeyError, ValueError, TypeError):
             return None
-    elif (lines[0] == "接单"
+    elif (not focus_required and lines[0] == "接单"
           and any(f'《{card["title"]}》' in line and card["angle_ref"] in line for line in lines)):
         brief = [line.removeprefix("- ") for line in lines
                  if re.match(r"^- (?:内部小简报)?第 [1-5] 行：", line)]
@@ -348,7 +352,7 @@ def ready_payload(card, attempt, revision, prior):
         payload["news_value"] = card["news_value"]
     if "major_launch" in card:
         payload["major_launch"] = card["major_launch"]
-    for field in ("event_context", "member_angle_refs", "member_titles", "priority_score", "priority_detail"):
+    for field in ("event_context", "member_angle_refs", "member_titles", "priority_score", "priority_detail", "editorial_focus"):
         if field in card:
             payload[field] = card[field]
     return {"status": "ready", "project_id": PROJECT, "pool_revision": revision, "attempt": attempt,

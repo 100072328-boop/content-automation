@@ -14,8 +14,8 @@ import sys
 import tempfile
 from urllib.parse import urlparse
 
-from . import analyzer, candidate_review, hot_topics, publication, selection
-from .project_control import ProjectGate, write_json
+from . import analyzer, candidate_review, editorial_focus, hot_topics, publication, selection
+from .project_control import LIVE_ROOT, TOPIC_RUNTIME, ProjectGate, write_json
 
 
 CHANNEL = "b03-reviewed-technical-references"
@@ -78,7 +78,7 @@ def load_catalogue(path, now, *, allow_expired=False):
     return data
 
 
-def snapshot(data, now, revision, reviewed=(), previous_angles=()):
+def snapshot(data, now, revision, reviewed=(), previous_angles=(), *, focus_policy=None):
     project = data["project_id"]
     expires = selection.timestamp(data["expires_at"])
     output = {"schema_version": "1.0", "project_id": project, "mode": "live",
@@ -94,6 +94,9 @@ def snapshot(data, now, revision, reviewed=(), previous_angles=()):
         if selection.scope_rejection(scope):
             continue
         key, version = topic["id"], topic["version"]
+        track = focus_policy["technical_references"].get(key) if focus_policy is not None else None
+        if focus_policy is not None and track is None:
+            continue
         reviewed_at = topic.get("reviewed_at", data["reviewed_at"])
         time_basis = topic.get("source_published_at", reviewed_at)
         theme, angle, claim = [f"{prefix}-{key}@{version}" for prefix in ("theme", "angle", "claim")]
@@ -104,20 +107,33 @@ def snapshot(data, now, revision, reviewed=(), previous_angles=()):
                     "scene_ref": "public-technical-editorial@1", "valid_until": expires.isoformat(),
                     "reviewed_at": reviewed_at, "review_scope": data["review_scope"],
                     "final_release_review_required": True, "checks": REVIEW_CHECKS}
-        output["angles"].append(dict(
+        topic_angle = dict(
             {field: topic[field] for field in ("title", "audience", "business_question", "angle", "judgements")},
             project_id=project, cluster_ref=theme, angle_ref=angle, handoff_status="eligible",
             topic_type="evergreen", time_basis=time_basis, formats=["article"], audience_scope=scope,
             required_claim_refs=[claim], publication_precheck=precheck,
-            domestic_observation={"state": None, "coverage": "missing", "reason": "NOT_MEASURED"}))
-        output["evidence"].append(dict(
+            domestic_observation={"state": None, "coverage": "missing", "reason": "NOT_MEASURED"})
+        fact = dict(
             {field: topic[field] for field in ("claim", "publisher", "source_url", "source_snapshot_url", "source_locator",
                                                "source_sha256", "licence", "rights_url", "source_published_at")
              if field in topic},
             project_id=project, claim_ref=claim, status="verified", use_scope="external_reference_allowed",
-            rights_ref=f"rights-{key}@{version}", source_ref=f"doc-{key}@{version}", valid_until=expires.isoformat()))
+            rights_ref=f"rights-{key}@{version}", source_ref=f"doc-{key}@{version}", valid_until=expires.isoformat())
+        if track is not None:
+            topic_angle["editorial_focus"] = editorial_focus.bind(
+                {"track": track, "subject": topic["title"], "increment": topic["claim"],
+                 "reader_value": topic["business_question"]}, claim, [fact])
+        output["angles"].append(topic_angle)
+        output["evidence"].append(fact)
     qualified, ineligible = [], []
     for record in reviewed:
+        if focus_policy is not None and "editorial_focus" not in record["angle"]:
+            entry = focus_policy["existing_reviews"].get(record["angle"]["angle_ref"])
+            if not entry or not any(item["claim_ref"] == entry["claim_ref"]
+                                    and item["source_sha256"] == entry["source_sha256"] for item in record["evidence"]):
+                continue
+            focus = editorial_focus.bind(entry, entry["claim_ref"], record["evidence"])
+            record = dict(record, angle=dict(record["angle"], editorial_focus=focus))
         card, _ = selection.evaluate_angle(record["angle"], {fact["claim_ref"]: fact for fact in record["evidence"]}, project, now)
         (qualified if card is not None else ineligible).append(record)
     for record in hot_topics.merge_records(qualified, previous_angles) + ineligible:
@@ -142,12 +158,13 @@ def export_lock(path):
         yield
 
 
-def refresh_locked(catalogue, target, now, reviewed=()):
+def refresh_locked(catalogue, target, now, reviewed=(), *, focus_policy=None):
     previous = json.loads(target.read_text(encoding="utf-8")) if target.exists() else None
     if previous and previous.get("source_system") != CHANNEL:
         raise ValueError("现有交接由其他 B03 入口维护，保留原文件")
     revision = previous["revision"] if previous else 0
-    current = snapshot(catalogue, now, revision + 1, reviewed, (previous or {}).get("angles", []))
+    current = snapshot(catalogue, now, revision + 1, reviewed, (previous or {}).get("angles", []),
+                       focus_policy=focus_policy)
     if (previous and previous.get("capacity", 15) == current.get("capacity", 15)
             and previous.get("evergreen_limit") == current.get("evergreen_limit")
             and all(previous.get(field) == current[field] for field in ("angles", "evidence", "recheck_by"))):
@@ -169,8 +186,8 @@ def refresh(catalogue, target, now, reviewed=()):
         return refresh_locked(catalogue, target, now, reviewed)
 
 
-def sync_locked(catalogue, target, database, now, reviewed=()):
-    current, changed = refresh_locked(catalogue, target, now, reviewed)
+def sync_locked(catalogue, target, database, now, reviewed=(), *, focus_policy=None):
+    current, changed = refresh_locked(catalogue, target, now, reviewed, focus_policy=focus_policy)
     with closing(selection.connect(database)) as db:
         result = selection.reconcile(db, target, current["project_id"], "live", now)
     return current, changed, result
@@ -181,14 +198,15 @@ def sync(catalogue, target, database, now, reviewed=()):
         return sync_locked(catalogue, target, database, now, reviewed)
 
 
-def apply_review(args, ledger, config, now, reset):
+def apply_review(args, ledger, config, now, reset, *, require_focus=False):
     captures = {}
     if args.action == "review-submit":
         review = candidate_review.protected_json(args.review_file)
         key = candidate_review.identifier(review["angle_id"])
         versions = ledger.get(key, [])
         submission_digest = candidate_review.digest(review)
-        if versions and versions[-1].get("submission_digest") == submission_digest:
+        if (versions and versions[-1].get("submission_digest") == submission_digest
+                and (not require_focus or "editorial_focus" in versions[-1].get("angle", {}))):
             if reset and selection.timestamp(versions[-1]["reviewed_at"]) <= reset:
                 raise ValueError("复核已被项目重置，请用新的版本及线索")
             return versions[-1], False, captures
@@ -196,7 +214,8 @@ def apply_review(args, ledger, config, now, reset):
             raise ValueError("请提交该角度的下一个版本")
         _, inputs = candidate_review.lookup(args.state_dir, config, review["batch_id"],
                                             review["signal_id"], now, reset)
-        record, captures = candidate_review.compile_record(review, args.review_file.resolve().parent, inputs, now)
+        record, captures = candidate_review.compile_record(
+            review, args.review_file.resolve().parent, inputs, now, require_focus=require_focus)
         if versions and versions[-1]["cluster_id"] != record["cluster_id"]:
             raise ValueError("角度不可迁移到另一主题簇，请撤回后建立新角度")
         events = {signal["event_id"] for signal in inputs}
@@ -301,6 +320,8 @@ def main(argv=None):
                     reset_at = gate.state()["lastResetAt"]
                     cutoff = selection.timestamp(reset_at) if reset_at else None
                     data = load_catalogue(base / "config" / "b03-technical-references.json", now, allow_expired=True)
+                    focus_policy = (candidate_review.protected_json(LIVE_ROOT / "config/ai-editorial-focus.json")
+                                    if selection.ROOT in (LIVE_ROOT, TOPIC_RUNTIME) else None)
                     if cutoff:
                         data = dict(data, topics=[
                             topic for topic in data["topics"]
@@ -311,7 +332,8 @@ def main(argv=None):
                     config = (json.loads((args.state_dir / "config.json").read_text())
                               if ledger or reviewed_action else {})
                     if reviewed_action:
-                        record, changed_record, captures = apply_review(args, ledger, config, now, cutoff)
+                        record, changed_record, captures = apply_review(
+                            args, ledger, config, now, cutoff, require_focus=focus_policy is not None)
                         if changed_record:
                             retain_evidence(ledger_path.parent / "evidence", captures)
                             write_json(ledger_path, ledger)
@@ -325,9 +347,10 @@ def main(argv=None):
                         reviewed, base / "config" / "b04-existing-topic-scopes.json")
                     if args.action != "refresh":
                         database = base / "data" / "selection" / f"{selection.PROJECT}.sqlite"
-                        current, changed, pool = sync_locked(data, target, database, now, reviewed)
+                        current, changed, pool = sync_locked(data, target, database, now, reviewed,
+                                                             focus_policy=focus_policy)
                     else:
-                        current, changed = refresh_locked(data, target, now, reviewed)
+                        current, changed = refresh_locked(data, target, now, reviewed, focus_policy=focus_policy)
         else:
             current, _ = selection.read_snapshot(target, selection.PROJECT, "live", now, omit_stale_approvals=True)
             changed = False

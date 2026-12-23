@@ -87,6 +87,7 @@ def task_payload(card, brief, plan_ref, attempt):
         "priority_score": card.get("priority_score"), "event_context": card.get("event_context"),
         "member_titles": card.get("member_titles", []),
         "news_value": card.get("news_value"),
+        "editorial_focus": card.get("editorial_focus"),
         "handoff_until": card["handoff_until"], "brief": brief, "audience_scope": card["audience_scope"],
         "audience": card["audience"], "angle": card["angle"], "evidence": card["evidence"],
         "editorial_priority": card.get("editorial_priority", selection.launch_priority.STANDARD),

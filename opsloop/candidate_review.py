@@ -140,7 +140,7 @@ def capture(root, relative, locator, captures):
     return key
 
 
-def compile_record(review, root, inputs, now):
+def compile_record(review, root, inputs, now, *, require_focus=False):
     """Convert an explicit review into the existing versioned B04 contract."""
     if (review["project_id"] != selection.PROJECT or review["lead_refs"] != inputs
             or review["policy_version"] != publication.POLICY_VERSION):
@@ -257,6 +257,14 @@ def compile_record(review, root, inputs, now):
         if not selection.launch_priority.valid_news_value(news_value):
             raise ValueError("须填写有效的选题新闻价值等级及依据")
         angle["news_value"] = news_value
+    if require_focus or "editorial_focus" in review:
+        from . import editorial_focus
+        focus = review.get("editorial_focus")
+        fact_id = focus.get("fact_id") if isinstance(focus, dict) else None
+        angle["editorial_focus"] = editorial_focus.bind(
+            focus, claim_refs.get(fact_id) if isinstance(fact_id, str) else None, cards)
+        if require_focus:
+            angle["editorial_focus"]["plan_required"] = True
     launch = review.get("major_launch")
     if launch:
         fact_id = launch["fact_id"]
