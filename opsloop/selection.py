@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import sqlite3
 import sys
+import time
 
 
 from . import hot_topics, launch_priority
@@ -476,6 +477,29 @@ def trusted_view(project, now):
     return trusted_topics.scan(ROOT, project, now, ProjectGate(ROOT).state(), timestamp)
 
 
+def committed_status(db, source, project, now, empty):
+    """Read the matching handoff and commit while a new snapshot is being exported."""
+    for attempt in range(3):
+        revision, source_revision, expected_hash, _, state = latest(db)
+        if revision and not expected_hash:
+            return project_result(state or empty, revision, now, "RESET_EMPTY")
+        try:
+            incoming, actual_hash = read_snapshot(source, project, "live", now, omit_stale_approvals=True)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            break
+        if actual_hash == expected_hash:
+            state = current_slots(state, incoming, now)
+            result = project_result(state or empty, revision, now, "CURRENT")
+            if incoming.get("stale_approval_count"):
+                result["stale_approval_count"] = incoming["stale_approval_count"]
+            return result
+        # The writer replaces the source file just before committing the SQLite row.
+        if incoming["revision"] <= source_revision or attempt == 2:
+            break
+        time.sleep(0.075)
+    return project_result(state or empty, revision, now, "HANDOFF_RECHECK_REQUIRED", unknown=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("status", "preview", "reconcile", "history", "hotspots"))
@@ -539,19 +563,7 @@ def main(argv=None):
                         {"pool_revision": rev, "source_revision": input_rev, "applied_at": applied,
                          "changes": json.loads(state)["changes"]} for rev, input_rev, _, applied, state in rows]}
                 else:
-                    revision, _, expected_hash, _, state = latest(db)
-                    try:
-                        incoming, actual_hash = read_snapshot(source, args.project, "live", now, omit_stale_approvals=True)
-                    except (OSError, ValueError, KeyError, TypeError, AttributeError):
-                        actual_hash = None
-                    reset_empty = bool(revision and not expected_hash)
-                    unknown = not reset_empty and actual_hash != expected_hash
-                    if not unknown and not reset_empty:
-                        state = current_slots(state, incoming, now)
-                    label = "RESET_EMPTY" if reset_empty else "HANDOFF_RECHECK_REQUIRED" if unknown else "CURRENT"
-                    result = project_result(state or empty, revision, now, label, unknown)
-                    if not unknown and not reset_empty and incoming.get("stale_approval_count"):
-                        result["stale_approval_count"] = incoming["stale_approval_count"]
+                    result = committed_status(db, source, args.project, now, empty)
         if args.limit is not None and "active" in result:
             result["active"] = result["active"][:args.limit]
             result["backups"] = result["backups"][:args.limit]

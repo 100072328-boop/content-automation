@@ -130,6 +130,25 @@ class SelectionTest(unittest.TestCase):
             self.assertEqual(invoke("status")["source_status"], "B03_VERSIONED_HANDOFF_INVALID")
             self.assertFalse((Path(directory) / "data" / "selection").exists())
 
+    def test_status_rechecks_a_new_handoff_during_commit(self):
+        incoming = dict(snapshot([example_angle("new")], 2), mode="live")
+        empty = {"project_id": PROJECT, "mode": "live"}
+        fresh_state = dict(selection.reconcile_state(incoming, {}, NOW), **empty)
+        previous = (1, 1, "old", None, empty)
+        current = (2, 2, "new", None, fresh_state)
+        with patch.object(selection, "latest", side_effect=[previous, current]), \
+                patch.object(selection, "read_snapshot", return_value=(incoming, "new")), \
+                patch.object(selection.time, "sleep") as delay:
+            result = selection.committed_status(None, None, PROJECT, NOW, empty)
+        self.assertEqual((result["pool_revision"], result["active_count"], result["result"]), (2, 1, "CURRENT"))
+        delay.assert_called_once()
+        with patch.object(selection, "latest", return_value=previous), \
+                patch.object(selection, "read_snapshot", return_value=(incoming, "new")), \
+                patch.object(selection.time, "sleep") as delay:
+            result = selection.committed_status(None, None, PROJECT, NOW, empty)
+        self.assertEqual((result["active_count"], result["readiness"]), (0, "UNKNOWN"))
+        self.assertEqual(delay.call_count, 2)
+
     def test_capacity_and_source_modes(self):
         for value in [1, 15, 30, 50]:
             self.assertEqual(selection.capacity(value), value)

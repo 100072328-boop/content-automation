@@ -19,7 +19,8 @@ class SchedulerTests(unittest.TestCase):
         self.path = Path(temp.name)
         self.config_path = self.path / "sources.json"
         self.db_path = self.path / "collector.db"
-        self.config = json.loads((Path(__file__).resolve().parents[1] / "config/collector-sources.json").read_text())
+        self.config = json.loads((Path(__file__).resolve().parents[1] /
+                                  "harness-config/runtime-configs/collector-sources.json").read_text())
         self.config.pop("ai_watch", None)
         self.config["scheduler"].pop("coverage_trial", None)
         self.config["sources"] = self.config["sources"][:1]
@@ -274,7 +275,7 @@ class SchedulerTests(unittest.TestCase):
 
     def test_trial_reservations_remain_available_at_routine_limit_and_survive_restart(self):
         self.enable_trial()
-        self.config["scheduler"].update(queue_age_seconds=1)
+        self.config["scheduler"].update(queue_age_seconds=1, project_request_limit=80, global_request_limit=80)
         other = dict(self.source, source_id="target")
         self.config["sources"].append(other)
         scheduler = self.open()
@@ -334,6 +335,7 @@ class SchedulerTests(unittest.TestCase):
 
     def test_trial_review_requires_timeliness_and_coverage_and_persists_decision(self):
         self.enable_trial()
+        self.config["scheduler"].update(project_request_limit=80, global_request_limit=80)
         scheduler = self.open()
         self.clock += timedelta(hours=72)
         with patch("opsloop.scheduler.coverage_snapshot", side_effect=[
@@ -347,6 +349,7 @@ class SchedulerTests(unittest.TestCase):
 
     def test_trial_with_no_coverage_improvement_reverts_to_80(self):
         self.enable_trial()
+        self.config["scheduler"].update(project_request_limit=80, global_request_limit=80)
         scheduler = self.open()
         self.clock += timedelta(hours=72)
         scheduler._review_if_due(stamp(self.clock))

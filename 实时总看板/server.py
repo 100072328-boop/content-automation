@@ -1190,9 +1190,12 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
         if download_name:
             self.send_header("Content-Disposition", "attachment; filename*=UTF-8''" + quote(download_name))
-        self.end_headers()
-        if not head:
-            self.wfile.write(payload)
+        try:
+            self.end_headers()
+            if not head:
+                self.wfile.write(payload)
+        except (BrokenPipeError, ConnectionResetError):
+            self.close_connection = True
 
     def do_GET(self):
         self.serve()
