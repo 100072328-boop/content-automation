@@ -589,6 +589,25 @@ class ResilienceTest(unittest.TestCase):
             self.assertTrue(any(alert["work_ref"] == "W198" for alert in unknown["alerts"]))
             self.assertFalse(any(alert["work_ref"] == "W198" for alert in unknown["recoverable"]))
 
+    def test_named_receipt_after_progress_resolves_same_flow_failure(self):
+        flow = "FLOW-20261216-1234567890123456"
+        self.deadlines[flow] = self.now + 36 * HOUR
+        title = f"[{flow} 自动图文制作] 测试选题"
+        self.add_work("failed-article", "W197", bot_id="article", title=title,
+                      error_json="connection reset")
+        at = self.now + STALE
+        self.prepare(at)
+        manifest, _ = self.make_package("W198", flow=flow)
+        receipt = "图文回执 " + json.dumps({"manifest": manifest.relative_to(self.root).as_posix()})
+        self.add_work("replacement-article", "W198", bot_id="article", title=title,
+                      status="done", created=at + 1000, result_summary=f"制作进度\n{receipt}\n完成")
+        detection = self.engine.detect(at + MINUTE)
+        self.assertFalse(any(alert["work_ref"] in {"W197", "W198"} for alert in detection["alerts"]))
+        self.assertEqual(self.engine.alerts()[0]["resolution"], "verified_replacement:W198")
+        manifest.unlink()
+        detection = self.engine.detect(at + 2 * MINUTE)
+        self.assertTrue(any(alert["work_ref"] == "W197" for alert in detection["recoverable"]))
+
     def test_control_pull_migrates_only_confirmed_legacy_rejection_and_acks(self):
         self.queued_recovery(ref="W190")
         at = self.now + STALE

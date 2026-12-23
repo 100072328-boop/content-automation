@@ -1663,7 +1663,7 @@
       "article_hosts": [
         "www.linkedin.com"
       ],
-      "config_version": "2026-12-15-ai-public-v1",
+      "config_version": "2026-12-23-ai-public-v2",
       "enabled": true,
       "format": "publisher_links",
       "intelligence": {
@@ -5721,7 +5721,7 @@
         "deepmind.google"
       ],
       "capture_body": false,
-      "config_version": "2026-12-19-ai-industry-v2",
+      "config_version": "2026-12-23-ai-industry-v3",
       "enabled": true,
       "field_map": {
         "published_at": [

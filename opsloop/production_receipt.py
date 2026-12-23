@@ -9,6 +9,7 @@ from . import content_expiry, publish_archive
 
 IMAGE_SIGNATURES = {".png": b"\x89PNG\r\n\x1a\n", ".jpg": b"\xff\xd8\xff", ".jpeg": b"\xff\xd8\xff"}
 MANIFEST_LINK = re.compile(r"\]\(<?([^<>\r\n()]+\.json)>?\)")
+STRUCTURED_RECEIPT = re.compile(r"(图文|视频)回执\s+(\{.*\})")
 MAX_MANIFEST_BYTES = 512 * 1024
 MAX_NOTE_BYTES = 128 * 1024
 MAX_CARD_BYTES = 12 * 1024 * 1024
@@ -46,6 +47,8 @@ def local_file(folder, name):
     try:
         resolved = path.resolve(strict=True)
         root = folder.resolve(strict=True)
+    except PermissionError:
+        raise
     except OSError as error:
         raise ValueError("预览文件超出交付范围") from error
     if (resolved != path or not resolved.is_relative_to(root)
@@ -74,10 +77,25 @@ def limited_read(path, limit):
     return data
 
 
-def manifest_links(result):
-    first_line = result.partition("\n")[0].strip()
+def structured_receipt(result):
+    first_line, _, remainder = result.partition("\n")
+    first_line = first_line.strip()
     if first_line.startswith(("图文回执 ", "视频回执 ")):
-        return [json.loads(first_line.split(" ", 1)[1])["manifest"]]
+        return STRUCTURED_RECEIPT.fullmatch(first_line)
+    # The Harness can prepend progress messages to an otherwise intact receipt.
+    matches = {line.strip() for line in remainder.splitlines()
+               if STRUCTURED_RECEIPT.fullmatch(line.strip())}
+    if len(matches) > 1:
+        raise ValueError("同一工单出现多个不同结构化回执")
+    return STRUCTURED_RECEIPT.fullmatch(matches.pop()) if matches else None
+
+
+def manifest_links(result):
+    match = structured_receipt(result)
+    if match:
+        return [json.loads(match[2])["manifest"]]
+    if result.partition("\n")[0].strip().startswith(("图文回执 ", "视频回执 ")):
+        raise ValueError("首行结构化回执无效")
     return dict.fromkeys(MANIFEST_LINK.findall(result))
 
 
@@ -112,7 +130,10 @@ def verify_receipt(root, *, work_ref, flow, project, result_summary, media="arti
     """
     text = str(result_summary or "")
     first_line = text.partition("\n")[0].strip()
-    match = re.fullmatch(r"(图文|视频)回执\s+(\{.*\})", first_line)
+    try:
+        match = structured_receipt(text)
+    except ValueError:
+        return {"verified": False, "reason": "receipt_ambiguous"}
     if not match:
         return {"verified": False, "reason": "receipt_missing" if not first_line else "receipt_legacy"}
     expected = "视频" if media == "video" else "图文"

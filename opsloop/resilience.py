@@ -1205,6 +1205,13 @@ class Resilience:
         current, recoverable = [], []
         with self.connect() as db:
             works = [dict(row) for row in db.execute("SELECT * FROM works ORDER BY created_at")]
+            from .graphic_handoff import GRAPHIC_TAG, retired
+            completed_graphics = {}
+            for candidate in works:
+                tag = GRAPHIC_TAG.match(candidate["title"] or "")
+                if (candidate["role"] == "article" and candidate["status"] == "done"
+                        and tag and tag[1] == candidate["flow"]):
+                    completed_graphics[(candidate["flow"], candidate["bot_id"])] = candidate
             for work in works:
                 old = (work["created_at"] or 0) < int(work["baseline_at"] or baseline)
                 reset_old = bool(reset_at and work["created_at"] and work["created_at"] <= reset_at)
@@ -1256,6 +1263,29 @@ class Resilience:
                 fault = self._fault(work["status"], work["error_json"], work["result_summary"])
                 stale = at - int(work["updated_at"] or work["created_at"] or at) >= stale_seconds * 1000
                 if work["status"] == "failed" and fault in RECOVERABLE_FAULTS:
+                    replacement = completed_graphics.get((work["flow"], work["bot_id"]))
+                    if (work["role"] == "article" and replacement
+                            and GRAPHIC_TAG.match(work["title"] or "")
+                            and replacement["created_at"] > work["updated_at"]
+                            and not retired(self.root, work["flow"], replacement["work_ref"])):
+                        live = self._inspect_live_work(replacement["work_id"], roles, replacement)
+                        if (live and live["status"] == "done"
+                                and self._live_scope_block(live, replacement, project, reset_at, baseline, at) is None):
+                            resolution = "verified_replacement:" + live["work_ref"]
+                            fingerprint = self._disposition_fingerprint(replacement, live)
+                            if live["verification"].get("verified"):
+                                db.execute("""UPDATE alerts SET status='resolved',resolved_at=?,resolution=?,
+                                    detail_json=json_set(detail_json,'$.replacement_fingerprint',?)
+                                    WHERE task_id=? AND kind='transient_failure' AND status='open'""",
+                                           (at, resolution, fingerprint, work["work_id"]))
+                                continue
+                            if live["verification"].get("unknown") and db.execute(
+                                """SELECT 1 FROM alerts WHERE task_id=? AND kind='transient_failure'
+                                   AND status='resolved' AND resolution=?
+                                   AND json_extract(detail_json,'$.replacement_fingerprint')=?""",
+                                (work["work_id"], resolution, fingerprint),
+                            ).fetchone():
+                                continue
                     detail = {"fault": fault, "status": work["status"], "error": work["error_json"],
                               "progress_signature": work["progress_signature"]}
                     alert = self._alert(work["work_id"], work["work_ref"], work["flow"], "transient_failure", at, detail, db=db)

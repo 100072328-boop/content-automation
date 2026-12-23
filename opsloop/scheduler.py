@@ -4,7 +4,9 @@ import fcntl
 import json
 import os
 import random
+import socket
 import sqlite3
+import ssl
 import stat
 import sys
 import time
@@ -92,7 +94,8 @@ def read_snapshot(source, settings, validators, credential_root=None):
         **validators,
     })
     opener = (urllib.request.build_opener(NoRedirect(), urllib.request.ProxyHandler({}))
-              if local_rsshub else urllib.request.build_opener(NoRedirect()))
+              if local_rsshub else urllib.request.build_opener(
+                  NoRedirect(), urllib.request.HTTPSHandler(context=rss.trusted_ssl_context())))
     timeout = max(settings["timeout_seconds"], 60) if local_rsshub else settings["timeout_seconds"]
     try:
         deadline = time.monotonic() + timeout
@@ -685,6 +688,13 @@ class Scheduler:
         detail = ("API 业务限流" if isinstance(exc, rss.ProviderRateLimitError) else
                   "HTTP " + str(code) if isinstance(code, int) else
                   str(exc) if isinstance(exc, rss.CollectionError) else type(exc).__name__)
+        if isinstance(exc, urllib.error.URLError) and not isinstance(code, int):
+            if isinstance(exc.reason, ssl.SSLCertVerificationError):
+                detail = "TLS 证书验证失败"
+            elif isinstance(exc.reason, socket.gaierror):
+                detail = "DNS 解析失败"
+            elif isinstance(exc.reason, TimeoutError):
+                detail = "连接超时"
         if code == 429:
             error = "source_rate_limited"
             headers = getattr(exc, "headers", None)

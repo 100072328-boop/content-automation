@@ -333,6 +333,21 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(evidence.material, body.strip())
         reader.read.assert_not_called()
 
+    def test_review_indexes_resolve_to_exact_source_evidence(self):
+        date = selection.timestamp(self.source_time)
+        original = "The issuer confirms Dogwood supports configurable review queues."
+        evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "发布方", "标题", date, original)
+        payload = {"decision": "approve", "locator_id": 1,
+                   "event_context": {"entity": "Dogwood", "entity_locator_id": 1},
+                   "news_value": {"tier": "industry", "basis": "引入可配置的技术工作流"}}
+        with patch.object(auto_topic_review.subprocess, "run",
+                          return_value=Mock(returncode=0, stdout=json.dumps(payload))) as model:
+            result = auto_topic_review.assess({"profile_patch": "{}", "role_file": str(self.root / "role.md")},
+                                              {"title": "标题", "angle": "角度", "findings": []}, evidence, [])
+        self.assertEqual(result["locator"], original)
+        self.assertEqual(result["event_context"]["entity_locator"], original)
+        self.assertIn("正文无需再次写出发布日期", model.call_args.kwargs["input"])
+
     def test_long_hold_reason_does_not_turn_into_retry(self):
         evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "媒体", "报道", self.now, "正文", "media")
         candidate = {"title": "报道", "angle": "解读", "findings": []}
