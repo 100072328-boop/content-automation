@@ -34,7 +34,7 @@ MODEL_LIMIT = 2
 RETRY = timedelta(minutes=12)
 SOURCE_RETRY = timedelta(hours=2)
 EVIDENCE_VERSION = 3
-REVIEW_POLICY_VERSION = 9
+REVIEW_POLICY_VERSION = 10
 TITLE_WORDS = re.compile(r"[a-z]+[0-9]*|[0-9]+[a-z]*|[\u3400-\u9fff]+")
 COMMON_TITLE_WORDS = set(
     "about across after agent agents announces artificial available based build building chat cloud "
@@ -419,11 +419,16 @@ def assess(config, candidate, evidence, related, previous_hold=None):
 "scope":{"status":"cross_region 或 national","basis":"受众、适用范围及原文支持"},
 "news_value":{"tier":"frontier 或 industry 或 routine","basis":"本次事件可核实的新增 AI 信息、技术或应用价值及分级依据"},
 "claim":"一条直接被原文支持的中文归因陈述","locator_id":1,
-"judgements":{"business_value":{"grade":3,"basis":"理由"},"evidence_quality":{"grade":3,"basis":"理由"},
-"differentiation":{"grade":3,"basis":"理由"},"production_feasibility":{"grade":3,"basis":"理由"}},
+"judgements":{"business_value":{"grade":档位整数,"basis":"理由"},"evidence_quality":{"grade":档位整数,"basis":"理由"},
+"differentiation":{"grade":档位整数,"basis":"理由"},"production_feasibility":{"grade":档位整数,"basis":"理由"}},
 "checks":{"每个规则 ID":{"outcome":"clear 或 not_applicable","basis_ref":"结合本题原文与角度的理由"}}}。
 合格角度另填 major_launch_locator。仅当 source.category 为 official 且发布方原文明确确认新的 AI 产品、模型或显著改变用途的主要版本已经正式发布或开始开放时，填写能直接定位的发布原文片段（20–350 字，选题主事实必须就是这次发布）。媒体、个人转述、常规更新、论文、评测、榜单、传闻、预告、仅邀请或只可登记等候，均填空字符串。同一事件被报道多次仍只当一次发布。
-business_value 衡量具体读者的实际信息价值，包含个人使用、学习、内容创作、研发和行业判断。评分只能填 0、1、3、5，不能为了填满题池提高分数。"""
+按项目现行档位从高到低逐项匹配，每项独立填 0、1、3、5 和具体依据。
+business_value 衡量实际信息价值，角色、业务影响和可执行判断明确为 5；角色和业务影响明确为 3；一般关注为 1，无法对应受众问题为 0。
+evidence_quality 的 5 档要求关键判断的适用范围、方法和限制充分可核，且完成必要交叉验证；适格一手材料能支持限定范围内的关键陈述为 3；支撑不足须留待核验。
+differentiation 有材料支持新增判断和具体行动问题为 5，有可识别且有依据的角度差异为 3，只换措辞或形式为 1，无差异依据为 0。
+production_feasibility 的 5 档要求核心资料和所需素材路径齐备，可以按时、按预算完成本次内容。至少一种完整制作路径明确且剩余工作可控为 3；粗略设想为 1，关键材料不可取得为 0。用文字或原创示意即可完成时，按该内容实际需要的资料判断。
+每项依据须与最终角度一致；不得为了填满题池提高分数。"""
     guide += """\nlocator_id 填 source.passages 中最直接支持 claim 的整数编号。把 claim 限定为该段能直接支持的事实。
 需要 event_context 时，entity 必须使用所选原文段中的实际拼写，不翻译、不添加型号或泛称。用 entity_locator_id 填含该拼写的 source.passages 编号。只有真实同事件才使用已有锚点。独立案例、方法或实测没有可聚合的热点主体时填 null。首发及媒体时间原句仍须逐字引用。"""
     payload = {
