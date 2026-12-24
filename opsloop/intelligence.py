@@ -207,6 +207,8 @@ def reviewed_watches(collector, now):
             or state.get("lastResetAt") and data["issued_at"] <= state["lastResetAt"]):
         return []
     facts = {fact["claim_ref"]: fact for fact in data.get("evidence", [])}
+    observations = hot_topics.attention_data(path.parents[2], project_control.PROJECT,
+                                             data.get("angles", []), list(facts.values()), now)
     source_profiles = profiles(collector)
     watched = {}
     for angle in data.get("angles", []):
@@ -214,7 +216,10 @@ def reviewed_watches(collector, now):
         if precheck.get("status") != "precheck_passed" or datetime.fromisoformat(precheck["valid_until"]) <= now:
             continue
         context = angle.get("event_context")
-        if not hot_topics.valid_context(context) or angle.get("news_value", {}).get("tier") != "frontier":
+        if not hot_topics.valid_context(context) or (
+            not hot_topics.trending(observations.get(angle["angle_ref"], {}))
+            and angle.get("news_value", {}).get("tier") != "frontier"
+        ):
             continue
         if not datetime.fromisoformat(context["anchor_at"]) <= now < datetime.fromisoformat(context["anchor_at"]) + timedelta(hours=24):
             continue

@@ -237,7 +237,7 @@ def evaluate_angle(angle, evidence, project, now, attention=None):
             card["editorial_focus"] = editorial_focus.bind(focus, focus.get("claim_ref"), facts)
         except ValueError:
             return None, "AI_FOCUS_NOT_VERIFIED"
-    for field in ("event_context", "member_angle_refs", "member_titles"):
+    for field in ("event_context", "member_angle_refs", "member_titles", "reporting_publisher"):
         if field in angle:
             card[field] = angle[field]
     if attention is not None:
@@ -259,9 +259,11 @@ def evaluate_angle(angle, evidence, project, now, attention=None):
 
 def angle_rank(card):
     if "priority_score" in card:
-        return (editorial_focus.rank(card), launch_priority.rank(card), -card["priority_score"], launch_priority.news_rank(card),
+        return (hot_topics.attention_order(card.get("priority_detail", {}).get("attention", {})),
+                editorial_focus.rank(card), launch_priority.rank(card), -card["priority_score"], launch_priority.news_rank(card),
                 -card["score_detail"]["business_value"]["grade"], card["angle_ref"])
-    return (editorial_focus.rank(card), launch_priority.rank(card), launch_priority.news_rank(card), -card["score"],
+    return (hot_topics.attention_order({}), editorial_focus.rank(card), launch_priority.rank(card),
+            launch_priority.news_rank(card), -card["score"],
             -card["score_detail"]["business_value"]["grade"], card["angle_ref"])
 
 
@@ -360,7 +362,11 @@ def reconcile_state(data, previous, now):
             if focus_first:
                 reason = "AI_CORE_TOPIC_PRIORITY"
             elif "priority_score" in incoming_card and "priority_score" in existing_card:
-                if hot_topics.rank_score(incoming_card) - hot_topics.rank_score(existing_card) < 8:
+                incoming_hot = hot_topics.trending(incoming_card.get("priority_detail", {}).get("attention", {}))
+                existing_hot = hot_topics.trending(existing_card.get("priority_detail", {}).get("attention", {}))
+                if existing_hot and not incoming_hot:
+                    continue
+                if incoming_hot == existing_hot and hot_topics.rank_score(incoming_card) - hot_topics.rank_score(existing_card) < 8:
                     continue
                 reason = "NEWS_PRIORITY_REPLACEMENT" if incoming_rank < existing_rank else "SCORE_REPLACEMENT"
             else:

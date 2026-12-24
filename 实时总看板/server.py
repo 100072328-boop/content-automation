@@ -22,7 +22,7 @@ APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent))
 from opsloop import content_expiry, graphic_handoff, planning_handoff, publish_archive, quality_receipt, selection, xhs_schedule
 from opsloop.project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
-from opsloop import resilience, wechat_weekly, wechat_weekly_versions
+from opsloop import publication_corrections, resilience, wechat_weekly, wechat_weekly_versions
 from project_actions import ProjectActions
 from opsloop.production_receipt import asset_bytes, graphic_works, package_for
 
@@ -954,8 +954,17 @@ def read_publishing(root):
         stage.update(business=f'#{active["work"]} · {label}',
                      serviceState="ok" if state == "VERIFIED_PUBLIC" else "waiting",
                      businessAt=active["attempted_at"])
-    return {"stage": stage, "source": source("publish", "小红书发布账本",
-                                               hint="每日精选、工单排期和实际发布回执")}
+    corrections = publication_corrections.pending(selection.store_root(root))
+    alerts = [{
+        "id": "publication-correction", "stage": "publish", "title": "已发布内容待核对更正",
+        "severity": "critical", "at": corrections[0]["observed_at"],
+        "items": [{"label": f'{entry["title"]} · {entry["notice"]}', "at": entry["observed_at"]}
+                  for entry in corrections],
+    }] if corrections else []
+    if corrections:
+        stage["notice"] = f"有 {len(corrections)} 条来源更正或撤稿待处置"
+    return {"stage": stage, "alerts": alerts, "source": source("publish", "小红书发布账本",
+                                                              hint="每日精选、工单排期和实际发布回执")}
 
 MONITOR_ALERT_TYPES = {
     "flow_deadline_missing": ("原始线索截止时间缺失", "warning"),

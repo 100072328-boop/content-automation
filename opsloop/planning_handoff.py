@@ -352,7 +352,8 @@ def ready_payload(card, attempt, revision, prior):
         payload["news_value"] = card["news_value"]
     if "major_launch" in card:
         payload["major_launch"] = card["major_launch"]
-    for field in ("event_context", "member_angle_refs", "member_titles", "priority_score", "priority_detail", "editorial_focus"):
+    for field in ("event_context", "member_angle_refs", "member_titles", "priority_score", "priority_detail",
+                  "editorial_focus", "reporting_publisher"):
         if field in card:
             payload[field] = card[field]
     return {"status": "ready", "project_id": PROJECT, "pool_revision": revision, "attempt": attempt,

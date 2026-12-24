@@ -109,6 +109,36 @@ class PublishArchiveTest(unittest.TestCase):
         gate.save("running")
         self.assertEqual("archived", publish_archive.archive_receipt(self.root, receipt)["status"])
 
+    def test_cited_source_correction_creates_one_persistent_task(self):
+        from datetime import datetime
+        import sqlite3
+        from opsloop import publication_corrections
+
+        url = "https://example.test/report"
+        manifest = self.delivery("更正关联样例")
+        data = json.loads(manifest.read_text())
+        data["citation_map"] = {"note": [{"source_url": url}]}
+        manifest.write_text(json.dumps(data))
+        publish_archive.archive_receipt(self.root, self.receipt(
+            manifest, platform="xiaohongshu", public_url="https://example.test/posted"))
+        source_db = self.root / "collection.sqlite"
+        with sqlite3.connect(source_db) as db:
+            db.executescript("""CREATE TABLE raw_signals (id, project_id, canonical_url);
+              CREATE TABLE raw_signal_versions (id, raw_signal_id, content_version, canonical_url,
+                                               title, summary, body, observed_at);""")
+            db.execute("INSERT INTO raw_signals VALUES (1, ?, ?)", (publish_archive.PROJECT, url))
+            db.execute("INSERT INTO raw_signal_versions VALUES (1, 1, 1, ?, '原文', '', '', ?)",
+                       (url, "2026-12-16T02:00:00+00:00"))
+            db.execute("INSERT INTO raw_signal_versions VALUES (2, 1, 2, ?, '原文', '', ?, ?)",
+                       (url, "更正：前一版把测试写成了正式发布。", "2026-12-16T03:15:00+00:00"))
+        now = datetime.fromisoformat("2026-12-16T03:20:00+00:00")
+        [record] = publication_corrections.scan(self.root, source_db, [self.root], now)
+        self.assertEqual(record["job"], "job-test")
+        self.assertEqual(record["source_url"], url)
+        self.assertEqual(publication_corrections.scan(self.root, source_db, [self.root], now), [record])
+        publication_corrections.resolve(self.root, record["id"], "corrected", "https://example.test/correction")
+        self.assertEqual(publication_corrections.scan(self.root, source_db, [self.root], now), [])
+
     def test_dashboard_filters_only_the_archived_graphic_and_video_versions(self):
         import runpy
         dashboard = Path(__file__).resolve().parents[1] / "实时总看板"

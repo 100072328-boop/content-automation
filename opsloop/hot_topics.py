@@ -130,7 +130,12 @@ def aliases_for(angle, evidence):
     # Historical records lacking explicit identity retain precise model names or full headlines.
     facts = [evidence.get(ref, {}) for ref in angle.get('required_claim_refs', [])]
     texts = [angle['title']] + [fact.get('source_title', '') for fact in facts]
-    model = re.compile(r'\b(?:GPT[- ‑–]?(?:[\d.]+(?:\s+Cyber)?|Ada)|Claude\s+(?:Opus\s+|Sonnet\s+)?[\d.]+|Gemini\s+[\d.]+|DeepSeek[- ]?[VR][\d.]+|Qwen[\d.]+)\b', re.I)
+    model = re.compile(
+        r"\b(?:GPT[- ‑–]?(?:[\d.]+(?:\s+Cyber)?|Ada)|Claude\s+(?:Opus\s+|Sonnet\s+)?[\d.]+"
+        r"|Gemini\s+[\d.]+|DeepSeek[- ]?[VR][\d.]+|Qwen[- ]?[\d.]+"
+        r"|(?:GLM|Grok|Hy|DeepSeek|Llama|ERNIE|Mistral)[- ]?\d+(?:\.\d+)*(?:\s+(?:Flash|Max|Pro|Turbo))?)\b",
+        re.I,
+    )
     names = list(dict.fromkeys(match.group() for text in texts for match in model.finditer(text)))
     return names if len(names) == 1 else texts
 
@@ -183,8 +188,9 @@ def attention_data(storage, project, angles, facts, now):
             continue
         patterns = [value for alias in aliases_for(angle, fact_index) if (value := alias_regex(alias))]
         event_at = datetime.fromisoformat(angle.get("event_context", {}).get("anchor_at", angle["time_basis"]))
-        origin_hosts = {urlsplit(fact_index[ref]['source_url']).hostname for ref in angle['required_claim_refs']
-                        if ref in fact_index}
+        origin_urls = {canonical(fact_index[ref]['source_url']) for ref in angle['required_claim_refs']
+                       if ref in fact_index}
+        origin_hosts = {urlsplit(url).hostname for url in origin_urls}
         seen_links, seen_titles, publishers, recent_publishers, previous_publishers = set(), set(), set(), set(), set()
         items, discussion_items = [], []
         for row, normalized_title in rows:
@@ -193,14 +199,14 @@ def attention_data(storage, project, angles, facts, now):
             independent = profile.get('role') in ('media', 'specialist')
             if not social and not independent:
                 continue
-            if urlsplit(row['link']).hostname in origin_hosts:
+            link = canonical(row['link'])
+            if link in origin_urls or (not social and urlsplit(link).hostname in origin_hosts):
                 continue
             title = row['title'] or ''
             if datetime.fromisoformat(row["published_at"]) < event_at:
                 continue
             if not any(pattern.search(normalized_title) for pattern in patterns):
                 continue
-            link = canonical(row['link'])
             headline = re.sub(r'[^\w]+', '', normalized(title))
             if link in seen_links or headline in seen_titles:
                 continue
@@ -242,15 +248,33 @@ def attention_data(storage, project, angles, facts, now):
         if publishers or discussion_items:
             count = len(publishers)
             growth = max(0, len(recent_publishers) - len(previous_publishers))
-            points = min(30, 15 + max(0, count - 1) * 4 + min(3, growth) + min(3, len(discussion_items)))
+            discussion_publishers = {item["publisher"] for item in discussion_items}
+            points = min(30, 15 + max(0, count - 1) * 4 + min(3, growth) + min(3, len(discussion_publishers)))
             results[angle['angle_ref']] = {'state': 'observed', 'points': points, 'publisher_count': count,
                                           'recent_publisher_count': len(recent_publishers),
                                           'previous_publisher_count': len(previous_publishers),
-                                          'discussion_count': len(discussion_items), 'discussion_items': discussion_items[:20],
+                                          'discussion_count': len(discussion_publishers),
+                                          'recent_discussion_count': len({item['publisher'] for item in discussion_items
+                                                                         if datetime.fromisoformat(item['published_at']) >= recent}),
+                                          'discussion_items': discussion_items[:20],
                                           'items': items[:20],
                                           'basis': '24 小时内去重媒体及专业作者观察，近 6 小时增量；同发布方仅计一次，非全网流量或独立事实验证',
                                           **coverage_info}
     return results
+
+
+def trending(attention):
+    recent = attention.get("recent_publisher_count", 0)
+    previous = attention.get("previous_publisher_count", 0)
+    return attention.get("state") == "observed" and (
+        recent >= 2 and recent > previous or attention.get("recent_discussion_count", 0) >= 2
+    )
+
+
+def attention_order(attention):
+    return (not trending(attention), -attention.get("recent_discussion_count", 0),
+            -max(0, attention.get("recent_publisher_count", 0) - attention.get("previous_publisher_count", 0)),
+            -attention.get("recent_publisher_count", 0), -attention.get("publisher_count", 0))
 
 
 def priority(card, attention, now=None):

@@ -247,6 +247,11 @@ def compile_record(review, root, inputs, now, *, require_focus=False):
             "analysis_batch_id": review["batch_id"], "lead_refs": inputs,
             "checks": checks, "final_release_review_required": True,
         })
+    reporting = review.get("reporting_publisher")
+    if reporting is not None:
+        if not any(fact["publisher"] == reporting and fact["status"] == "verified" for fact in cards):
+            raise ValueError("报道型选题须绑定可定位的报道发布方")
+        angle["reporting_publisher"] = reporting
     context = review.get("event_context")
     if context is not None:
         if not hot_topics.valid_context(context) or selection.timestamp(context["anchor_at"]) > event_at:

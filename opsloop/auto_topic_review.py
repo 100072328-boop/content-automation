@@ -19,10 +19,10 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, HTTPSHandler, Request
 from urllib.robotparser import RobotFileParser
 
-from . import analyzer, candidate_review, editorial_focus, editorial_handoff, hot_topics, publication, selection, trusted_topics
+from . import analyzer, candidate_review, editorial_focus, editorial_handoff, hot_topics, publication, publication_corrections, selection, trusted_topics
 from .collector import AllowedHostRedirect, CollectionError, trusted_ssl_context
 from .rsshub_source import is_local_rsshub_x
-from .project_control import ProjectGate, file_lock, read_json, write_json
+from .project_control import APP_SUPPORT, LIVE_ROOT, ProjectGate, file_lock, read_json, write_json
 
 
 REVIEWER = "B04 自动选题复核"
@@ -34,7 +34,7 @@ MODEL_LIMIT = 2
 RETRY = timedelta(minutes=12)
 SOURCE_RETRY = timedelta(hours=2)
 EVIDENCE_VERSION = 3
-REVIEW_POLICY_VERSION = 11
+REVIEW_POLICY_VERSION = 12
 TITLE_WORDS = re.compile(r"[a-z]+[0-9]*|[0-9]+[a-z]*|[\u3400-\u9fff]+")
 COMMON_TITLE_WORDS = set(
     "about across after agent agents announces artificial available based build building chat cloud "
@@ -394,7 +394,7 @@ def trusted_article(reader, signal, source, category, config, now):
     return Evidence(url, source["name"], title, published, material[:10500], category)
 
 
-def assess(config, candidate, evidence, related, previous_hold=None):
+def assess(config, candidate, evidence, related, previous_hold=None, *, trending=False):
     passages = [excerpt for paragraph in evidence.material.splitlines()
                 for excerpt in wrap(plain(paragraph), width=280, break_on_hyphens=False)
                 if len(excerpt) >= 20]
@@ -434,6 +434,9 @@ production_feasibility 的 5 档要求核心资料和所需素材路径齐备，
 每项依据须与最终角度一致；不得为了填满题池提高分数。"""
     guide += """\nlocator_id 填 source.passages 中最直接支持 claim 的整数编号。把 claim 限定为该段能直接支持的事实。
 需要 event_context 时，entity 必须使用所选原文段中的实际拼写，不翻译、不添加型号或泛称。用 entity_locator_id 填含该拼写的 source.passages 编号。只有真实同事件才使用已有锚点。独立案例、方法或实测没有可聚合的热点主体时填 null。首发及媒体时间原句仍须逐字引用。"""
+    if trending and evidence.category == "media":
+        guide += """\n本条已有多方近期独立传播或讨论信号。若原事件时间无法从报道核对，可将本次新增报道或公开说法本身作为选题，返回 report_as_event=true。标题用明确的消息归因，如“某媒体称”“据某媒体报道”，并以“报道称”定义关键证据所支持的内容。不得把传闻写成事实、把转载旧消息当成新披露，也无需加固定的「尚未确认」标签。报告须使用自己的公开刊发时间，event_context 使用本篇报道的地址，保持型号和主题可识别。"""
+        time_rule += "上述热门报道特例如采用 report_as_event=true，以本报道新披露的说法为事件，不必核证所指事件已发生；其余仍按通用时效规则。"
     payload = {
         "lead": {key: candidate[key] for key in ("title", "angle", "findings")},
         "source": {"publisher": evidence.publisher, "category": evidence.category, "title": evidence.title, "url": evidence.url,
@@ -481,14 +484,19 @@ production_feasibility 的 5 档要求核心资料和所需素材路径齐备，
     return response
 
 
-def build_review(draft, response, evidence, rights_text, directory, versions, now, related=()):
+def build_review(draft, response, evidence, rights_text, directory, versions, now, related=(), *, trending=False):
     key = "auto-" + candidate_review.digest(candidate_review.source_identity(evidence.url))[:24]
     history = versions.get(key, [])
     if history and (history[-1]["status"] == "withdrawn"
                     or history[-1]["angle"]["publication_precheck"]["reviewer"] != REVIEWER):
         raise Hold("该角度已由运营处理")
     event_at = min(evidence.published, *(selection.timestamp(item["source_published_at"]) for item in draft["lead_refs"]))
-    if evidence.category == "media":
+    reported = response.get("report_as_event") is True
+    if reported and (not trending or evidence.category != "media" or evidence.publisher not in response["title"]
+                     or not re.search(r"据|称|报道|披露|爆料|消息", response["title"])
+                     or not response.get("event_context")):
+        raise ModelHold("热议报道须有活跃传播证据，并在题名明确归因且绑定报道原文")
+    if evidence.category == "media" and not reported:
         time_locator = response.get("event_time_locator")
         if (not isinstance(time_locator, str) or not 6 <= len(time_locator.strip()) <= 350
                 or plain(time_locator) not in plain(evidence.material)):
@@ -538,6 +546,8 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
             raise ModelHold("聚合主体无法定位至原文")
         requested_anchor = hot_topics.canonical(context["anchor_url"])
         own_url = hot_topics.canonical(evidence.url)
+        if reported and requested_anchor != own_url:
+            raise ModelHold("报道型选题必须绑定本篇报道的公开原文")
         anchor_at = event_at
         if requested_anchor != own_url:
             matching = next((item["event_context"] for item in related
@@ -550,7 +560,8 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
             context = dict(context, entity=matching["entity"], headline=matching["headline"])
         draft["event_context"] = {"entity": context["entity"], "anchor_url": requested_anchor,
                                   "anchor_at": anchor_at.isoformat(),
-                                  "headline": candidate_review.required_text(context["headline"], "综合题名", 180),
+                                  "headline": candidate_review.required_text(
+                                      response["title"] if reported else context["headline"], "综合题名", 180),
                                   "basis": candidate_review.required_text(context["basis"], "事件关联依据")}
         if not hot_topics.contains(draft["event_context"]["headline"], entity):
             raise ModelHold("综合题名缺少热点主体")
@@ -561,7 +572,10 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
             attribution = "报道" if evidence.category == "media" else "公开说明"
             claim = f"据{evidence.publisher}{attribution}，{claim}"
         basis = "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。"
-        if evidence.category == "media":
+        if reported:
+            draft["reporting_publisher"] = evidence.publisher
+            basis += f"本次可核对的是报道发表于 {evidence.published.isoformat()} 及其内容。"
+        elif evidence.category == "media":
             basis += f"原始事件时间 {original_at.isoformat()}，定位：{time_locator.strip()}"
     draft["evidence"] = [{
         "id": "announcement", "claim": claim, "status": "verified",
@@ -626,7 +640,7 @@ def ledger_context(ledger, current, cutoff):
 
 
 def check_candidate(candidate, config, state_dir, cutoff, registry, policy, reader, gate, ledger, related, slots,
-                    matches, trusted, previous_hold=None):
+                    matches, trusted, previous_hold=None, *, trending=False):
     signal = min(candidate["sources"], key=lambda item: source_priority(item, registry, policy, trusted))
     if SENSITIVE.search(candidate["title"]) or any(SENSITIVE.search(item["title"]) for item in candidate["sources"]):
         raise Hold("风险较高，保留人工复核")
@@ -654,14 +668,16 @@ def check_candidate(candidate, config, state_dir, cutoff, registry, policy, read
     if gate.state()["mode"] != "running":
         raise RuntimeError("项目已经暂停")
     slots["remaining"] -= 1
-    response = assess(config, dict(candidate, findings=cluster["screening_findings"]), evidence, related, previous_hold)
+    response = assess(config, dict(candidate, findings=cluster["screening_findings"]), evidence, related,
+                      previous_hold, trending=trending)
     if gate.state()["mode"] != "running":
         raise RuntimeError("项目已经暂停")
     rights_host = page_url(RIGHTS_URL).hostname
     _, rights_text = reader.download(RIGHTS_URL, [rights_host], 512 * 1024)
     with TemporaryDirectory(prefix="b04-review-") as temporary:
         draft = candidate_review.draft(candidate["batch_id"], signal["id"], cluster, inputs)
-        path = build_review(draft, response, evidence, rights_text, Path(temporary).resolve(), ledger, now_utc(), related)
+        path = build_review(draft, response, evidence, rights_text, Path(temporary).resolve(), ledger, now_utc(),
+                            related, trending=trending)
         outcome = editorial_command(state_dir, "review-submit", str(path))
     return outcome
 
@@ -680,7 +696,7 @@ def source_priority(item, registry, policy, trusted=None):
 
 
 def refresh_hotspot(base, now, previous):
-    """Queue one verified frontier event through the existing collector quota and cooldown."""
+    """Queue one trending or frontier event through the existing collector quota and cooldown."""
     from .project_control import APP_SUPPORT
     old = previous.get("hotspot_refresh") or {}
     retry_after = timedelta(minutes=2 if old.get("status") == "collector_unavailable" else 30)
@@ -692,15 +708,18 @@ def refresh_hotspot(base, now, previous):
         snapshot, _ = selection.read_snapshot(path, selection.PROJECT, "live", now, omit_stale_approvals=True)
         observations = snapshot.get("attention", {})
         angles = [angle for angle in snapshot["angles"] if hot_topics.valid_context(angle.get("event_context"))
-                  and angle.get("news_value", {}).get("tier") == "frontier"
+                  and (hot_topics.trending(observations.get(angle["angle_ref"], {}))
+                       or angle.get("news_value", {}).get("tier") == "frontier")
                   and selection.timestamp(angle["event_context"]["anchor_at"]) <= now
                   < selection.timestamp(angle["event_context"]["anchor_at"]) + timedelta(hours=24)]
         if not angles:
-            return {"checked_at": now.isoformat(), "status": "no_verified_frontier_event"}
-        angle = max(angles, key=lambda item: (observations.get(item["angle_ref"], {}).get("points", 15), item["time_basis"]))
-        entity = angle["event_context"]["entity"]
+            return {"checked_at": now.isoformat(), "status": "no_trending_or_frontier_event"}
+        angles.sort(key=lambda item: item["time_basis"], reverse=True)
+        angle = min(angles, key=lambda item: hot_topics.attention_order(observations.get(item["angle_ref"], {})))
+        context = angle["event_context"]
+        entity = context["entity"]
         run = subprocess.run([str(collector / ".venv/bin/python"), "-B", "-m", "opsloop.collector", "hotspots",
-                              "--query", entity, "--hours", "24", "--limit", "1", "--refresh"],
+                              "--query", "reviewed-" + hot_topics.identity(context), "--hours", "24", "--limit", "1", "--refresh"],
                              cwd=collector, text=True, capture_output=True, timeout=20)
         if run.returncode:
             return {"checked_at": now.isoformat(), "entity": entity, "status": "collector_unavailable"}
@@ -708,6 +727,22 @@ def refresh_hotspot(base, now, previous):
                 "tasks": json.loads(run.stdout).get("refresh_tasks", [])}
     except (OSError, KeyError, ValueError, TypeError, subprocess.SubprocessError):
         return {"checked_at": now.isoformat(), "status": "collector_unavailable"}
+
+
+def candidate_observations(base, candidates, now):
+    angles, facts = [], []
+    for index, candidate in enumerate(candidates):
+        refs = []
+        for source in candidate["sources"]:
+            ref = str(source["id"])
+            refs.append(ref)
+            # For unreviewed topics, use the cluster's source titles as search terms.
+            # Each observation still comes from the collector's publisher directory.
+            facts.append({"claim_ref": ref, "source_title": source["title"], "source_url": ""})
+        angles.append({"angle_ref": index, "topic_type": "hot_event", "title": candidate["title"],
+                       "time_basis": min(source["source_published_at"] for source in candidate["sources"]),
+                       "required_claim_refs": refs})
+    return hot_topics.attention_data(base, selection.PROJECT, angles, facts, now)
 
 
 def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
@@ -743,10 +778,12 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
     previous = saved if saved.get("reset_at") == state["lastResetAt"] else {}
     old = previous.get("candidates", {}) if previous.get("policy_hash") == policy_hash else {}
     official = primary_index(config, registry, policy, start, cutoff)
-    prepared = [(candidate, related_sources(candidate, official)) for candidate in candidates]
+    observations = candidate_observations(base, candidates, start)
+    prepared = [(candidate, related_sources(candidate, official), observations[index])
+                for index, candidate in enumerate(candidates)]
 
     def priority(entry):
-        candidate, matches = entry
+        candidate, matches, attention = entry
         sources = candidate["sources"]
         rank = min(source_priority(item, registry, policy, trusted) for item in sources)
         likely_launch = any(selection.launch_priority.lead_hint(item["title"]) for item in sources)
@@ -755,7 +792,8 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
             and registry.get(item["source_id"], {}).get("intelligence", {}).get("region") == "international"
             and registry.get(item["source_id"], {}).get("intelligence", {}).get("dedicated_ai")
             for item in sources)
-        return (not international_primary, not likely_launch, rank != 0 and not matches, rank)
+        return (hot_topics.attention_order(attention), not international_primary, not likely_launch,
+                rank != 0 and not matches, rank)
 
     prepared.sort(key=priority)
     reader = EvidenceReader()
@@ -763,7 +801,7 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
     slots = {"remaining": MODEL_LIMIT}
     attempts = 0
     submitted = 0
-    for candidate, matches in prepared:
+    for candidate, matches, attention in prepared:
         if gate.state()["mode"] != "running":
             break
         sources = candidate["sources"]
@@ -773,13 +811,15 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
         match_hash = candidate_review.digest([(url, date.isoformat(), version) for url, date, version in matches])
         input_hash = candidate_review.digest(sorted((item["id"], item["version"]) for item in sources))
         initial = {"title": candidate["title"], "signal_ids": [item["id"] for item in sources],
-                   "official_matches": match_hash, "input_hash": input_hash}
+                   "official_matches": match_hash, "input_hash": input_hash,
+                   "trending": hot_topics.trending(attention)}
         if any(item["event_id"] in covered or item["id"] in covered for item in sources):
             continue
         if not signal_id and key in statuses:
             continue
         earlier = old.get(key)
-        if earlier and (earlier.get("input_hash") != input_hash or earlier.get("official_matches") != match_hash):
+        if earlier and (earlier.get("input_hash") != input_hash or earlier.get("official_matches") != match_hash
+                        or initial["trending"] and not earlier.get("trending")):
             earlier = None
         previous_hold = earlier.get("first_model_hold") if earlier else None
         if previous_hold:
@@ -797,7 +837,8 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
                 statuses[key] = dict(initial, state="queued", reason="本轮仅预览")
                 continue
             outcome = check_candidate(candidate, config, state_dir, cutoff, registry, policy,
-                                      reader, gate, ledger, related, slots, matches, trusted, previous_hold)
+                                      reader, gate, ledger, related, slots, matches, trusted, previous_hold,
+                                      trending=initial["trending"])
             review = outcome["review"]
             submitted += 1
             statuses[key] = dict(initial, state="admitted" if review["in_pool"] else "standby",
@@ -839,6 +880,13 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
     if not dry_run:
         if gate.state()["mode"] == "running":
             result["hotspot_refresh"] = refresh_hotspot(base, now_utc(), previous)
+            if base == selection.TOPIC_RUNTIME:
+                try:
+                    corrections = publication_corrections.scan(
+                        base, base / "data/collector.db", (APP_SUPPORT / "ContentPublisher", LIVE_ROOT), now_utc())
+                    result["corrections"] = {"state": "checked", "pending": len(corrections)}
+                except (OSError, TypeError, ValueError, KeyError, sqlite3.Error) as error:
+                    result["corrections"] = {"state": "error", "reason": type(error).__name__}
         write_json(status_path, result)
     return result
 

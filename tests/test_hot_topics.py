@@ -107,6 +107,25 @@ class HotTopicTest(unittest.TestCase):
             self.assertEqual(low[other["angle"]["angle_ref"]]["state"], "not_observed")
             self.assertLess(low[other["angle"]["angle_ref"]]["points"], 15)
 
+    def test_trending_topic_precedes_quiet_frontier_and_can_fast_publish(self):
+        hot = member("hot")
+        cool = member("cool")
+        hot["angle"]["news_value"] = {"tier": "routine", "basis": "普通动态"}
+        for dimension in hot["angle"]["judgements"].values():
+            dimension["grade"] = 3
+        surge = {"state": "observed", "points": 18, "recent_discussion_count": 2}
+        quiet = {"state": "not_observed", "points": 8}
+        cards = []
+        for record, attention in ((hot, surge), (cool, quiet)):
+            card, _ = selection.evaluate_angle(record["angle"], {
+                item["claim_ref"]: item for item in record["evidence"]
+            }, PROJECT, NOW, attention)
+            cards.append(dict(card, flow=card["angle_ref"], handoff_until=NOW.isoformat()))
+        self.assertLess(selection.angle_rank(cards[0]), selection.angle_rank(cards[1]))
+        self.assertLess(editorial_cadence.order(cards[0]), editorial_cadence.order(cards[1]))
+        self.assertTrue(editorial_cadence.qualified(cards[0]))
+        self.assertFalse(hot_topics.trending(dict(surge, recent_discussion_count=1)))
+
     def test_submitted_constituent_blocks_new_event_version(self):
         with tempfile.TemporaryDirectory() as directory:
             worker = Path(directory)

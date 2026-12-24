@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sqlite3
 
-from . import content_expiry, graphic_handoff, planning_handoff, quality_receipt as quality, xhs_payload
+from . import content_expiry, graphic_handoff, planning_handoff, publication_corrections, quality_receipt as quality, xhs_payload
 from .production_receipt import asset_bytes, graphic_works, manifest_links, read_package
 from .project_control import LIVE_ROOT, PROJECT, PUBLISH_RUNTIME
 from .publish_archive import DIGEST, aware_time, confined, read_json
@@ -86,13 +86,16 @@ def source_evidence(root, work, reset, *, home=None, workspace=None, require_rev
             if package is None:
                 raise Block("PACKAGE_INVALID")
             focus = {}
+            reporting_publisher = None
             if workspace == LIVE_ROOT:
                 _, pool = planning_handoff.live_pool_state(workspace, now())
                 if pool is None:
                     raise Block("TOPIC_POOL_UNVERIFIED")
-                focus = next((angle["editorial_focus"] for category in ("active", "backups")
+                topic = next((angle for category in ("active", "backups")
                               for slot in pool.get(category, []) for angle in slot["angles"]
                               if angle.get("editorial_focus") and planning_handoff.flow_for(angle, reset) == flow), {})
+                focus = topic.get("editorial_focus", {})
+                reporting_publisher = topic.get("reporting_publisher")
                 if not focus:
                     raise Block("AI_FOCUS_NOT_CURRENT")
             reviewed = quality.review_source(root, work, package)
@@ -132,6 +135,11 @@ def source_evidence(root, work, reset, *, home=None, workspace=None, require_rev
                 manifest, manifest_digest = read_json(root / package["manifest"])
                 if manifest_digest != package["sha256"]:
                     raise Block("PACKAGE_CHANGED")
+                if workspace == LIVE_ROOT:
+                    pending = publication_corrections.pending(planning_handoff.selection.store_root(workspace))
+                    citations = {citation.get("source_url") for citation in manifest.get("citation_map", {}).get("note", [])}
+                    if any(item["source_url"] in citations for item in pending):
+                        raise Block("SOURCE_CORRECTION_PENDING")
                 return {
                     **binding, "flow": flow, "title": package["title"],
                     "source_deadline": source_deadline,
@@ -139,6 +147,7 @@ def source_evidence(root, work, reset, *, home=None, workspace=None, require_rev
                     "editorial_priority": package["editorial_priority"],
                     "quality_ref": review["work_ref"], "quality_sha256": sha256(line.encode()).hexdigest(),
                     "manifest_data": manifest, "note": asset_bytes(package["note"]).decode("utf-8"),
+                    "reporting_publisher": reporting_publisher,
                 }
             raise Block("QUALITY_RECEIPT_MISSING")
     except Block:
@@ -152,6 +161,9 @@ def content(evidence, current):
     if evidence["format"] != FORMAT or variant["title"] != evidence["title"]:
         raise Block("FORMAT_UNSUPPORTED")
     body = xhs_payload.note_body(evidence["title"], evidence["note"])
+    publisher = evidence.get("reporting_publisher")
+    if publisher and (publisher not in body[:250] or not re.search(r"据|称|报道|披露|爆料|消息", evidence["title"])):
+        raise Block("REPORT_ATTRIBUTION_REQUIRED")
     cards = variant["card_order"]
     if problem := xhs_payload.text_problem(evidence["title"], body):
         raise Block(problem)

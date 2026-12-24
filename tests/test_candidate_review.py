@@ -95,6 +95,33 @@ class CandidateReviewTest(unittest.TestCase):
         self.path.write_text(json.dumps(bundle))
         return str(self.path)
 
+    def test_trending_report_can_be_reviewed_as_an_attributed_event(self):
+        draft = self.review_package()
+        publisher = "合成媒体"
+        url = self.signal["canonical_url"]
+        evidence = auto_topic_review.Evidence(url, publisher, self.signal["title"],
+            datetime.fromisoformat(self.source_time),
+            "This article describes the Model-X queue approach and pending implementation.", "media")
+        response = {
+            "title": f"{publisher}称 Model-X 将调整复核队列", "report_as_event": True,
+            "claim": "Model-X 将调整复核队列", "audience": draft["audience"],
+            "business_question": draft["business_question"], "angle": draft["angle"],
+            "judgements": draft["judgements"], "checks": draft["checks"], "scope": draft["audience_scope"],
+            "locator": evidence.material,
+            "event_context": {"entity": "Model-X", "entity_locator": evidence.material,
+                              "anchor_url": url, "basis": "本次公开报道的可定位说法"},
+        }
+        rights = f"测试依据：{auto_topic_review.RIGHTS_LOCATOR}。"
+        with self.assertRaisesRegex(auto_topic_review.ModelHold, "活跃传播"):
+            auto_topic_review.build_review(draft, response, evidence, rights, self.root.resolve(), {}, self.now)
+        file = auto_topic_review.build_review(draft, response, evidence, rights, self.root.resolve(), {}, self.now,
+                                              trending=True)
+        bundle = json.loads(file.read_text())
+        self.assertEqual(bundle["reporting_publisher"], publisher)
+        self.assertEqual(bundle["event_at"], self.source_time)
+        self.assertTrue(bundle["evidence"][0]["claim"].startswith("据合成媒体报道"))
+        self.assertTrue(self.run_command("review-submit", str(file))["review"]["in_pool"])
+
     def test_local_and_unverified_reviews_are_blocked(self):
         bundle = self.review_package()
         bundle["audience_scope"] = {"status": "regional", "basis": "只适用于本市。"}

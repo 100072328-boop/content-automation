@@ -222,6 +222,8 @@ const PUBLICATION_REASONS = {
   QUALITY_REVIEW_PENDING: "等待最新质检回执",
   QUALITY_RECEIPT_MISSING: "缺少正式质检回执",
   QUALITY_RULE_MISMATCH: "质检回执与当前规则版本不匹配",
+  REPORT_ATTRIBUTION_REQUIRED: "报道型稿件需在标题和开头准确归因",
+  SOURCE_CORRECTION_PENDING: "所引来源有待处置的更正",
   QUALITY_REWORK: "质检要求返工",
   QUALITY_BLOCKED: "质检阻断",
   CONTENT_RETIRED: "成品已撤回",
