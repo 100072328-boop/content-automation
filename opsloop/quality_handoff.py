@@ -16,10 +16,10 @@ from .quality_receipt import REVIEW_TITLE, ROLE_NAMES, SOURCE_TITLE, delivered, 
 MAX_IN_FLIGHT = cadence.QUALITY_CONCURRENT
 
 
-def candidates(db, matches, root, active_flows, reset, scores=None, *, now=None):
+def candidates(db, matches, root, active_flows, reset, cards=None, *, now=None):
     now = now or datetime.now(timezone.utc)
     deadlines = content_expiry.flow_deadlines(root, ProjectGate(root).state()["lastResetAt"])
-    scores = scores or {}
+    cards = cards or {}
     reviews = {}
     in_flight = 0
     for row in graphic_works(db, matches, root, role="quality"):
@@ -64,7 +64,8 @@ def candidates(db, matches, root, active_flows, reset, scores=None, *, now=None)
                     "editorial_priority": priority,
                     "request_id": f"{flow}-C05-{work}-{digest}" + (f"-retry-{previous[0]['work_ref']}" if retry else ""),
                     "goal_title": f"[{flow} 内部质检] ReviewContentVariant｜{work}｜{package['title']}"}
-            ready.append((priority != "major_launch", -scores.get(flow, 0), row["delivered_at"], work, item))
+            card = {"score": 0, **cards.get(flow, {}), "editorial_priority": priority}
+            ready.append((cadence.hot_priority(card), -hot_topics.rank_score(card), row["delivered_at"], work, item))
 
     ready.sort(key=lambda entry: entry[:4])
     items = [entry[4] for entry in ready[:max(0, MAX_IN_FLIGHT - in_flight)]]
@@ -82,14 +83,13 @@ def batch(root, home, now):
     if not {"control", "quality"} <= matches.keys() or not {"article", "video"} & matches.keys():
         raise ValueError("所需总控、质检或制作角色未匹配")
     _, pool = planning_handoff.live_pool(root, now)
-    scores = {planning_handoff.flow_for(card, reset_at): hot_topics.rank_score(card)
-              for slot in pool for card in slot["angles"]}
-    active = set(scores)
+    cards = {planning_handoff.flow_for(card, reset_at): card for slot in pool for card in slot["angles"]}
+    active = set(cards)
     uri = (home / "coordination.sqlite").resolve().as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True, timeout=4)) as db:
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")
-        result = candidates(db, matches, root, active, reset, scores, now=now)
+        result = candidates(db, matches, root, active, reset, cards, now=now)
     if ProjectGate(root).state() != state:
         return {"status": "paused", "items": []}
     return result

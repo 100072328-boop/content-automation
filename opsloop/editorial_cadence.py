@@ -1,4 +1,4 @@
-"""Capacity and ranking for one selected Xiaohongshu post per local day."""
+"""Production capacity and editorial ordering for Xiaohongshu."""
 from datetime import datetime, time, timezone, timedelta
 
 from . import editorial_focus, hot_topics, launch_priority
@@ -22,16 +22,32 @@ def qualified(card):
     return not launch_priority.rank(card) or card["score"] >= MIN_SCORE
 
 
+
+def hot_priority(card):
+    """Rank verified launches, other timely hotspots, and regular drafts."""
+    if not launch_priority.rank(card):
+        return 0
+    if card.get("topic_type") == "hot_event":
+        attention = (card.get("priority_detail") or {}).get("attention", {})
+        recent = attention.get("recent_publisher_count", 0)
+        previous = attention.get("previous_publisher_count", 0)
+        if launch_priority.news_rank(card) == 0 or (
+            attention.get("state") == "observed" and recent >= 2 and recent > previous
+        ):
+            return 1
+    return 2
+
+
 def order(card):
     major = not launch_priority.rank(card)
     details = card.get("score_detail", {})
     if card.get("priority_score") is not None:
-        return (editorial_focus.rank(card), not major, -hot_topics.rank_score(card) if not major else 0,
+        return (hot_priority(card), editorial_focus.rank(card), -hot_topics.rank_score(card) if not major else 0,
                 launch_priority.news_rank(card) if not major else 0,
                 -details.get("business_value", {}).get("grade", 0) if not major else 0,
                 -details.get("evidence_quality", {}).get("grade", 0) if not major else 0,
                 card["handoff_until"], card["flow"])
-    return (editorial_focus.rank(card), not major, launch_priority.news_rank(card) if not major else 0, -card["score"] if not major else 0,
+    return (hot_priority(card), editorial_focus.rank(card), launch_priority.news_rank(card) if not major else 0, -card["score"] if not major else 0,
             -details.get("business_value", {}).get("grade", 0) if not major else 0,
             -details.get("evidence_quality", {}).get("grade", 0) if not major else 0,
             card["handoff_until"], card["flow"])

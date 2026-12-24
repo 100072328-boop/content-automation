@@ -1,4 +1,4 @@
-"""Recommend the strongest publication-ready Xiaohongshu draft for today."""
+"""Select a quality-cleared Xiaohongshu hotspot or the daily fallback."""
 from contextlib import closing
 from datetime import datetime, time, timedelta
 import sqlite3
@@ -9,6 +9,8 @@ from .production_receipt import graphic_works
 from .project_control import ProjectGate
 from .publish_archive import aware_time
 
+FALLBACK_TIME = time(11, 30)
+
 
 def shortlist(root, worker, now, home=planning.HARNESS_HOME):
     state = ProjectGate(root).state()
@@ -17,16 +19,22 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
     account, _, zone = schedule.account_for(worker, None)
     date = now.astimezone(zone).date()
     midnight = datetime.combine(date + timedelta(days=1), time.min, zone)
-    decision_time = datetime.combine(date, time(11), zone)
+    decision_time = datetime.combine(date, FALLBACK_TIME, zone)
     reset = state["lastResetAt"]
-    result = {"date": date.isoformat(), "account": account["name"], "daily_limit": account["daily_limit"],
-              "minimum_score": cadence.MIN_SCORE, "candidates": [], "excluded": []}
-    existing = [intent for intent in schedule.intents(worker) if intent["reset"] == reset]
     probe = {"job_id": "daily-preview", "reset": reset, "requested_at": None}
-    occupied = schedule.occupied(worker, probe, account, now, plans=True)
-    # A previously submitted attempt consumes the day's budget even when its public result is unknown.
-    if sum(at.astimezone(zone).date() == date for at in occupied) >= account["daily_limit"]:
+    today = [status for stamp, status in schedule.reservations(worker, probe, account, now, plans=True)
+             if stamp.astimezone(zone).date() == date]
+    verified = today.count("VERIFIED_PUBLIC")
+    result = {"date": date.isoformat(), "account": account["name"], "daily_limit": account["daily_limit"],
+              "fallback_at": decision_time.isoformat(), "verified_public": verified,
+              "reserved": len(today) - verified, "remaining": max(0, account["daily_limit"] - len(today)),
+              "minimum_score": cadence.MIN_SCORE, "candidates": [], "excluded": []}
+    if result["remaining"] == 0:
         return dict(result, status="day_reserved_or_used")
+    existing = [intent for intent in schedule.intents(worker) if intent["reset"] == reset and (
+        not intent.get("editorial_expires_at") or aware_time(intent["editorial_expires_at"]) > now
+        or (worker / schedule.ATTEMPTS / f'{intent["job_id"]}.json').is_file()
+    )]
     revision, slots = planning.live_pool(root, now)
     cards = {card["flow"]: card for card in planning.eligible_cards(slots, now, reset)
              if cadence.qualified(card)}
@@ -63,19 +71,15 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
         if flow in submitted:
             result["excluded"].append({"work": work, "reason": "EVENT_ALREADY_MANAGED"})
             continue
+        hot = cadence.hot_priority(card) < 2
+        if not hot and today:
+            continue
         try:
             evidence = policy.source_evidence(root, work, reset, home=home)
             _, rights_end = policy.content(evidence, now)
             deadline = min(aware_time(card["handoff_until"]), rights_end, midnight)
-            not_before = now
-            if card.get("editorial_priority") != "major_launch" and now < decision_time:
-                try:
-                    start, end = schedule.select_slot(worker, probe, account, zone, decision_time, deadline)
-                    not_before = decision_time
-                except policy.Block:
-                    start, end = schedule.select_slot(worker, probe, account, zone, now, deadline)
-            else:
-                start, end = schedule.select_slot(worker, probe, account, zone, now, deadline)
+            not_before = now if hot else max(now, decision_time)
+            start, end = schedule.select_slot(worker, probe, account, zone, not_before, deadline)
         except policy.Block as error:
             result["excluded"].append({"work": work, "reason": str(error)})
             continue
@@ -85,14 +89,19 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
                                      "priority_score": card.get("priority_score"), "priority_detail": card.get("priority_detail"),
                                      "event_id": event_id, "member_angle_refs": card.get("member_angle_refs", []),
                                      "editorial_priority": evidence["editorial_priority"],
+                                     "selection_reason": "hotspot" if hot else "fallback",
                                      "decision_not_before": not_before.isoformat(),
                                      "starts_at": start.astimezone(zone).isoformat(),
                                      "expires_at": end.astimezone(zone).isoformat(),
                                      "editorial_expires_at": deadline.isoformat(),
                                      "package_sha256": evidence["package_sha256"]})
-    result["candidates"].sort(key=lambda item: cadence.order(cards[item["flow"]]))
+    result["candidates"].sort(key=lambda item: (
+        item["selection_reason"] != "hotspot", cadence.order(cards[item["flow"]])
+    ))
     if ProjectGate(root).state() != state:
         return {"status": "paused", "candidates": []}
     result["candidates"] = result["candidates"][:3]
-    return dict(result, status="ready" if result["candidates"] else "no_qualified_draft",
-                recommended=result["candidates"][0] if result["candidates"] else None)
+    if result["candidates"]:
+        return dict(result, status="ready", recommended=result["candidates"][0])
+    status = "fallback_satisfied" if verified else "fallback_pending" if today else "no_qualified_draft"
+    return dict(result, status=status, recommended=None)

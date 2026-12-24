@@ -164,13 +164,14 @@ class XiaohongshuPublishTest(unittest.TestCase):
         self.assertEqual("SOURCE_OVER_36_HOURS", result["reason"])
         self.assertIsNone(publisher.attempt_for(self.worker, "xhs-W2"))
 
-    def test_daily_selects_winner_and_respects_one_per_day(self):
+    def test_regular_fallback_starts_at_1130_and_registers_only_one(self):
         from opsloop import xhs_daily
 
         first_flow = self.flow
         self.delivery("W2", "W12", "FLOW-20261217-02")
         self.delivery("W3", "W13", "FLOW-20261217-03")
-        self.account["auto_select_daily"] = True
+        self.account.update(auto_select_daily=True, daily_limit=3,
+                            windows={str(day): [["10:00", "16:00"]] for day in range(1, 8)})
         self.configure_account()
         end = "2026-12-17T16:00:00+08:00"
         cards = [{"flow": flow, "score": score, "handoff_until": end,
@@ -180,23 +181,68 @@ class XiaohongshuPublishTest(unittest.TestCase):
         with (patch.object(xhs_daily.planning, "live_pool", return_value=(4, [])),
               patch.object(xhs_daily.planning, "eligible_cards", return_value=cards),
               patch.object(xhs_daily, "shortlist", side_effect=lambda r, w, n: real_shortlist(r, w, n, self.home))):
-            # Before 11, a real candidate is visible but unregistered.
-            self.current = datetime(2026, 12, 17, 2, 30, tzinfo=timezone.utc)
+            self.current = datetime(2026, 12, 17, 3, 29, 59, tzinfo=timezone.utc)
             result = publisher.daily_pick(self.root, self.worker)
-            self.assertEqual("collecting_until_11", result["status"])
+            self.assertEqual("waiting_for_fallback", result["status"])
+            self.assertEqual("2026-12-17T11:30:00+08:00", result["fallback_at"])
             self.assertEqual(["W2", "W1"], [c["work"] for c in result["candidates"]])
-            self.assertIsNone(schedule.get_intent(self.worker, "W2"))
-            self.current = datetime(2026, 12, 17, 5, 55, tzinfo=timezone.utc)
-            pending = publisher.daily_pick(self.root, self.worker, wake_for_registration=True)
-            self.assertEqual("registration_due", pending["status"])
-            self.assertEqual("W2", pending["recommended"]["work"])
             self.assertEqual([], schedule.intents(self.worker))
+            self.current += timedelta(seconds=1)
             result = publisher.daily_pick(self.root, self.worker)
             self.assertEqual("registered", result["status"])
             self.assertEqual("W2", result["registration"]["work"])
-            self.assertIsNone(schedule.get_intent(self.worker, "W1"))
-            self.assertEqual("day_reserved_or_used", publisher.daily_pick(self.root, self.worker)["status"])
+            status = publisher.daily_pick(self.root, self.worker)
+            self.assertEqual(("fallback_pending", 1, 2), (status["status"], status["reserved"], status["remaining"]))
             self.assertEqual(1, len(schedule.intents(self.worker)))
+
+    def test_hotspots_use_remaining_slots_after_a_regular_post_and_then_stop(self):
+        from opsloop import xhs_daily
+
+        self.account.update(auto_select_daily=True, daily_limit=3, weekly_limit=21, min_interval_minutes=1,
+                            windows={str(day): [["00:00", "23:59:59"]] for day in range(1, 8)})
+        self.configure_account()
+        cards = [{"flow": self.flow, "score": 99, "handoff_until": "2026-12-18T00:00:00+08:00"}]
+        self.current = datetime(2026, 12, 17, 3, 30, tzinfo=timezone.utc)
+        real_shortlist = xhs_daily.shortlist
+
+        def submit(work, status="ACCEPTED"):
+            def fake_connector(options):
+                self.consume(options, "media_upload")
+                self.consume(options, "publish_submit")
+                return {"status": status}
+
+            self.current += timedelta(minutes=1)
+            return publisher.submit(self.worker, schedule.job_id(work), fake_connector)
+
+        with (patch.object(xhs_daily.planning, "live_pool", return_value=(1, [])),
+              patch.object(xhs_daily.planning, "eligible_cards", side_effect=lambda *args: cards),
+              patch.object(xhs_daily, "shortlist", side_effect=lambda r, w, n: real_shortlist(r, w, n, self.home))):
+            regular = publisher.daily_pick(self.root, self.worker)
+            self.assertEqual("fallback", regular["recommended"]["selection_reason"])
+            self.assertEqual("ACCEPTED", submit("W1")["status"])
+            for number in range(2, 5):
+                flow = f"FLOW-20261217-0{number}"
+                self.delivery(f"W{number}", f"W1{number}", flow)
+                cards.append({"flow": flow, "score": 80, "topic_type": "hot_event",
+                              "handoff_until": "2026-12-18T00:00:00+08:00",
+                              "priority_detail": {"attention": {"state": "observed",
+                                   "recent_publisher_count": 2, "previous_publisher_count": 1}}})
+            for work in ("W2", "W3"):
+                result = publisher.daily_pick(self.root, self.worker)
+                self.assertEqual((work, "hotspot"),
+                                 (result["registration"]["work"], result["recommended"]["selection_reason"]))
+                self.assertEqual("UNKNOWN", submit(work, "UNKNOWN")["status"])
+            result = publisher.daily_pick(self.root, self.worker)
+            self.assertEqual(("day_reserved_or_used", 3, 0),
+                             (result["status"], result["reserved"], result["remaining"]))
+            self.assertIsNone(schedule.get_intent(self.worker, "W4"))
+            blocked = self.request("W4", immediate=True)
+            self.assertEqual("ACCOUNT_QUOTA_OR_INTERVAL", blocked["reason"])
+            # A confirmed platform failure releases a slot. An unknown one still reserves it.
+            path = publisher.attempt_path(self.worker, "xhs-W2")
+            write_json(path, {**publisher.attempt_for(self.worker, "xhs-W2"), "status": "FAILED"})
+            result = publisher.daily_pick(self.root, self.worker)
+            self.assertEqual((2, 1), (result["reserved"], result["remaining"]))
 
     def test_daily_with_no_qualified_draft_is_empty(self):
         from opsloop import xhs_daily

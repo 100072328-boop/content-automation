@@ -597,7 +597,7 @@ def reconcile(root, job_id, note_id=None, run_browser=browser):
                     "archive": archived, **matched}
 
 
-def daily_pick(root, worker, *, preview=False, wake_for_registration=False):
+def daily_pick(root, worker, *, preview=False, nonblocking=False):
     from .xhs_daily import shortlist
 
     if preview:
@@ -606,7 +606,7 @@ def daily_pick(root, worker, *, preview=False, wake_for_registration=False):
     with gate.work() as running:
         if not running:
             return {"status": "paused", "candidates": []}
-        mode = fcntl.LOCK_EX | fcntl.LOCK_NB if wake_for_registration else fcntl.LOCK_EX
+        mode = fcntl.LOCK_EX | fcntl.LOCK_NB if nonblocking else fcntl.LOCK_EX
         with file_lock(worker / RUNTIME / "browser.lock", mode) as locked:
             if not locked:
                 return {"status": "publication_busy", "candidates": []}
@@ -618,16 +618,18 @@ def daily_pick(root, worker, *, preview=False, wake_for_registration=False):
             if enabled and result["status"] == "ready":
                 selected = result["recommended"]
                 if aware_time(selected["decision_not_before"]) > current:
-                    result["status"] = "collecting_until_11"
+                    result["status"] = "waiting_for_fallback"
                 elif aware_time(selected["starts_at"]) > current + timedelta(minutes=5):
                     result["status"] = "waiting_for_window"
-                elif wake_for_registration:
-                    # The control Bot must execute the existing registration step in its normal round.
-                    return dict(result, status="registration_due")
                 else:
                     result["registration"] = register_intent(root, worker, selected["work"], account["id"],
                         None, False, gate.state()["lastResetAt"], current, auto_selection=selected)
-                    result["status"] = "registered" if result["registration"]["status"] == "SCHEDULED" else "registration_blocked"
+                    if result["registration"]["status"] == "SCHEDULED":
+                        result["status"] = "registered"
+                        result["reserved"] += 1
+                        result["remaining"] -= 1
+                    else:
+                        result["status"] = "registration_blocked"
             result["checked_at"] = current.isoformat()
             result["reset"] = gate.state()["lastResetAt"]
             write_json(worker / RUNTIME / "daily-selection.json", result)
@@ -719,6 +721,7 @@ def dispatch(root):
             current = now()
             managed = sorted(schedule.intents(root), key=lambda intent: (
                 (intent.get("evidence") or {}).get("editorial_priority") != "major_launch",
+                (intent.get("daily_selection") or {}).get("selection_reason") != "hotspot",
                 (intent.get("plan") or {}).get("expires_at") or "9999", intent["requested_at_time"],
             ))
             for intent in managed:

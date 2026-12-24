@@ -248,11 +248,14 @@ const PUBLICATION_REASONS = {
 };
 
 const DAILY_SELECTION_STATES = {
-  collecting_until_11: "正在收集候选 · 11:00 后择优",
+  collecting_until_11: "等待保底时间",
+  waiting_for_fallback: "等待 11:30 保底检查",
+  fallback_pending: "今日已有稿件排期或待核验",
+  fallback_satisfied: "今日保底已完成",
   waiting_for_window: "等待可用发布窗口",
   registered: "已登记今日排期",
   registration_blocked: "排期登记受阻",
-  day_reserved_or_used: "当天发布额度已占用",
+  day_reserved_or_used: "当天发布额度已满",
   no_qualified_draft: "暂无符合要求的成品",
   ready: "已评估候选",
 };
@@ -260,12 +263,13 @@ const DAILY_SELECTION_STATES = {
 function DailySelection({ selection }) {
   return <section className="stage-receipts">
     <h4>今日自动精选</h4>
-    <p>{selection.account} · 每日最多 {selection.daily_limit} 篇 · 普通稿至少 {selection.minimum_score} 分</p>
+    <p>{selection.account} · 每日最多 {selection.daily_limit} 篇{selection.fallback_at && " · 北京时间 11:30 检查保底"}</p>
+    {typeof selection.remaining === "number" && <p>已公开 {selection.verified_public} 篇 · 待核验或已排期 {selection.reserved} 篇 · 剩余 {selection.remaining} 篇</p>}
     <p>{DAILY_SELECTION_STATES[selection.status] || selection.status} · {selection.candidates.length} 篇候选</p>
     {selection.checked_at && <p>最近检查 {stamp(selection.checked_at, day)} 北京时间</p>}
     {selection.candidates.length > 0 && <ol>{selection.candidates.map((item, index) => <li key={item.work}>
       <strong>{index === 0 ? "当前首选" : "备选"} · #{item.work} · {item.title}</strong>
-      <span>{item.priority_score != null ? `发布优先级 ${item.priority_score} 分 · 资格 ${item.score}` : item.score} 分 · 质检 #{item.quality_ref}{item.editorial_priority === "major_launch" && " · 重要新品"}</span>
+      <span>{item.priority_score != null ? `发布优先级 ${item.priority_score} 分 · 资格 ${item.score}` : item.score} 分 · 质检 #{item.quality_ref}{item.editorial_priority === "major_launch" ? " · 重要新品" : item.selection_reason === "hotspot" ? " · 热点" : ""}</span>
       <span>可用窗口 {stamp(item.starts_at, day)} 至 {stamp(item.expires_at, shortTime)} 北京时间</span>
     </li>)}</ol>}
     {selection.registration?.reason && <p>{PUBLICATION_REASONS[selection.registration.reason] || selection.registration.reason}</p>}

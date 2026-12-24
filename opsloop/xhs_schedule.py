@@ -91,25 +91,30 @@ def in_window(account, local):
             and not any(start <= clock < end for start, end in map(interval, blackouts)))
 
 
-def occupied(root, intent, account, current, *, plans):
-    timestamps = []
+def reservations(root, intent, account, current, *, plans):
+    slots = []
     attempted = set()
     for path in (root / ATTEMPTS).glob("*.json"):
         if path.stem == intent["job_id"] or path.name.endswith(".baseline.json"):
             continue
         row, _ = read_json(path)
         work = row.get("work") or path.stem.removeprefix("xhs-")
-        if graphic_handoff.retired(root, None, work):
-            continue
-        if row["status"] == "BLOCKED_BEFORE_SUBMIT" and not row.get("consumed"):
-            continue
         if (row.get("account_id") != account["id"]
                 and (not account["browser_account"] or row.get("browser_account") != account["browser_account"])):
             continue
+        status = row["status"]
+        if status == "BLOCKED_BEFORE_SUBMIT" and not row.get("consumed"):
+            continue
         attempted.add(path.stem)
-        timestamps.append(aware_time(row.get("commit_at") or row["attempted_at"]))
+        if status == "FAILED":
+            continue
+        # Retiring the content cannot refund a submitted or indeterminate platform operation.
+        if (graphic_handoff.retired(root, None, work) and status == "BLOCKED_BEFORE_SUBMIT"
+                and "publish_submit" not in row.get("consumed", [])):
+            continue
+        slots.append((aware_time(row.get("commit_at") or row["attempted_at"]), status))
     if not plans:
-        return timestamps
+        return slots
     for other in intents(root):
         if graphic_handoff.retired(root, None, other["work"]):
             continue
@@ -119,8 +124,12 @@ def occupied(root, intent, account, current, *, plans):
                 or other["status"] in {"PRE_RESET_TASK", "VERIFIED_PUBLIC"}
                 or aware_time(plan["expires_at"]) <= current):
             continue
-        timestamps.append(aware_time(plan["starts_at"]))
-    return timestamps
+        slots.append((aware_time(plan["starts_at"]), "SCHEDULED"))
+    return slots
+
+
+def occupied(root, intent, account, current, *, plans):
+    return [stamp for stamp, _ in reservations(root, intent, account, current, plans=plans)]
 
 
 def has_capacity(account, zone, at, timestamps):

@@ -19,12 +19,12 @@ class ControlPreflightTest(unittest.TestCase):
         self.quality = stack.enter_context(patch.object(preflight.quality_handoff, "batch", return_value={"status": "waiting", "items": []}))
         self.graphic = stack.enter_context(patch.object(preflight.graphic_handoff, "run", return_value={"status": "waiting", "items": []}))
         self.planning = stack.enter_context(patch.object(preflight.planning_handoff, "run", return_value={"status": "no_eligible_topic"}))
-        self.publication = stack.enter_context(patch.object(preflight.xhs_publish, "daily_pick", return_value={"status": "collecting_until_11"}))
+        self.publication = stack.enter_context(patch.object(preflight.xhs_publish, "daily_pick", return_value={"status": "waiting_for_fallback"}))
 
     def test_idle_checks_all_stages(self):
         self.assertFalse(preflight.check_cycle()["wake"])
         self.assertEqual(self.recovery.claim.call_args.kwargs["preview"], True)
-        self.assertEqual(self.publication.call_args.kwargs["wake_for_registration"], True)
+        self.assertEqual(self.publication.call_args.kwargs["nonblocking"], True)
         for stage in (self.quality, self.graphic, self.planning, self.publication):
             stage.assert_called_once()
 
@@ -46,7 +46,7 @@ class ControlPreflightTest(unittest.TestCase):
                             (self.planning, "planning"), (self.publication, "publication")):
             with self.subTest(stage=name):
                 original = stage.return_value
-                stage.return_value = {"status": "registration_due" if name == "publication" else "ready"}
+                stage.return_value = {"status": "registration_blocked" if name == "publication" else "ready"}
                 result = preflight.check_cycle()
                 self.assertTrue(result["wake"])
                 self.assertEqual(result["reason"], name)
@@ -61,7 +61,15 @@ class ControlPreflightTest(unittest.TestCase):
     def test_concurrent_reset_wakes(self):
         self.gate.state.side_effect = [self.state, {"mode": "running", "lastResetAt": "later"}]
         self.assertEqual(preflight.check_cycle()["reason"], "project_changed")
-        self.publication.assert_not_called()
+        self.recovery.claim.assert_not_called()
+
+    def test_due_publication_is_registered_independently_of_other_work(self):
+        self.publication.return_value = {"status": "registered"}
+        self.recovery.claim.return_value = {"status": "ready", "count": 1}
+        result = preflight.check_cycle()
+        self.assertEqual("recovery", result["reason"])
+        self.assertEqual("registered", result["checks"]["publication"])
+        self.publication.assert_called_once()
 
 
 if __name__ == "__main__":

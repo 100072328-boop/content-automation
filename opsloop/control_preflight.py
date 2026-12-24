@@ -1,8 +1,7 @@
 """Narrow, zero-model scheduled check for the existing B01 automatic handoff round.
 
-It can refresh recovery and daily selection ledgers, but never claims recovery,
-creates Bot work, schedules publication, or submits to a platform. Any actionable
-or uncertain result wakes the unchanged control round.
+Run the authorized Xiaohongshu selector independently of Bot work. Recoveries
+and other handoffs still wake the control round; platform submission runs separately.
 """
 import json
 import signal
@@ -18,7 +17,10 @@ def check_cycle(root=LIVE_ROOT, home=planning_handoff.HARNESS_HOME, worker=PUBLI
     state = gate.state()
     if state["mode"] != "running":
         return {"wake": False, "reason": "project_paused", "checks": {"project": state["mode"]}}
-    checks = {}
+    publication = xhs_publish.daily_pick(root, worker, nonblocking=True)
+    checks = {"publication": publication["status"]}
+    if gate.state() != state:
+        return {"wake": True, "reason": "project_changed", "checks": checks}
     now = datetime.now(timezone.utc)
     recovery = resilience.Resilience(root, home)
     result = recovery.claim(at=now, preview=True)
@@ -47,14 +49,7 @@ def check_cycle(root=LIVE_ROOT, home=planning_handoff.HARNESS_HOME, worker=PUBLI
             return {"wake": True, "reason": name, "checks": checks}
     if gate.state() != state:
         return {"wake": True, "reason": "project_changed", "checks": checks}
-    # Match the original daily call's no-action receipts, without registering work.
-    result = xhs_publish.daily_pick(root, worker, wake_for_registration=True)
-    checks["publication"] = result["status"]
-    idle_publication = {"day_reserved_or_used", "no_qualified_draft", "collecting_until_11",
-                        "waiting_for_window"}
-    if result["status"] == "ready" and result.get("automatic_intake") is False:
-        idle_publication.add("ready")
-    if result["status"] not in idle_publication or gate.state() != state:
+    if publication["status"] == "registration_blocked":
         return {"wake": True, "reason": "publication", "checks": checks}
     return {"wake": False, "reason": "no_action", "checks": checks}
 
@@ -79,7 +74,7 @@ def reply(request):
                               "serverInfo": {"name": "content-control-preflight", "version": "1.0.0"}}
     elif method == "tools/list":
         response["result"] = {"tools": [{"name": "check_control_cycle",
-            "description": "Check the project control cycle using current business rules; refresh no-action recovery/publishing ledgers. Never claim, delegate, register or submit. Return wake=true when the existing control round is needed.",
+            "description": "Check the project control cycle and register eligible opted-in Xiaohongshu drafts. Never claim recovery, delegate work, or submit to a platform. Return wake=true when the control Bot is needed.",
             "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
             "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}}]}
     elif method == "tools/call" and request.get("params", {}).get("name") == "check_control_cycle":
