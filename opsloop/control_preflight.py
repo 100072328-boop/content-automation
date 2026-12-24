@@ -12,7 +12,7 @@ from . import graphic_handoff, planning_handoff, quality_handoff, resilience, xh
 from .project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
 
 
-def check_cycle(root=LIVE_ROOT, home=planning_handoff.HARNESS_HOME, worker=PUBLISH_RUNTIME):
+def check_cycle(root=LIVE_ROOT, home=planning_handoff.HARNESS_HOME, worker=PUBLISH_RUNTIME, *, publication_only=False):
     gate = ProjectGate(root)
     state = gate.state()
     if state["mode"] != "running":
@@ -21,6 +21,8 @@ def check_cycle(root=LIVE_ROOT, home=planning_handoff.HARNESS_HOME, worker=PUBLI
     checks = {"publication": publication["status"]}
     if gate.state() != state:
         return {"wake": True, "reason": "project_changed", "checks": checks}
+    if publication_only:
+        return {"wake": publication["status"] == "registration_blocked", "reason": "publication", "checks": checks}
     now = datetime.now(timezone.utc)
     recovery = resilience.Resilience(root, home)
     result = recovery.claim(at=now, preview=True)
@@ -54,9 +56,9 @@ def check_cycle(root=LIVE_ROOT, home=planning_handoff.HARNESS_HOME, worker=PUBLI
     return {"wake": False, "reason": "no_action", "checks": checks}
 
 
-def check_safely():
+def check_safely(*, publication_only=False):
     try:
-        return check_cycle()
+        return check_cycle(publication_only=publication_only)
     except Exception as error:
         # Fail open to the established model round. Avoid leaking paths or credentials.
         return {"wake": True, "reason": "check_failed", "error_type": type(error).__name__}
@@ -71,14 +73,18 @@ def reply(request):
     if method == "initialize":
         version = request.get("params", {}).get("protocolVersion", "2024-11-05")
         response["result"] = {"protocolVersion": version, "capabilities": {"tools": {}},
-                              "serverInfo": {"name": "content-control-preflight", "version": "1.0.0"}}
+                              "serverInfo": {"name": "content-control-preflight", "version": "1.1.0"}}
     elif method == "tools/list":
         response["result"] = {"tools": [{"name": "check_control_cycle",
             "description": "Check the project control cycle and register eligible opted-in Xiaohongshu drafts. Never claim recovery, delegate work, or submit to a platform. Return wake=true when the control Bot is needed.",
-            "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+            "inputSchema": {"type": "object", "properties": {
+                "publication_only": {"type": "boolean", "description": "Run only the authorized Xiaohongshu registration check."}
+            }, "additionalProperties": False},
             "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}}]}
     elif method == "tools/call" and request.get("params", {}).get("name") == "check_control_cycle":
-        response["result"] = {"content": [{"type": "text", "text": json.dumps(check_safely(), ensure_ascii=False)}]}
+        args = request["params"].get("arguments") or {}
+        result = check_safely(publication_only=args.get("publication_only") is True)
+        response["result"] = {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}]}
     elif method == "ping":
         response["result"] = {}
     else:

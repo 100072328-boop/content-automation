@@ -63,6 +63,13 @@ class ControlPreflightTest(unittest.TestCase):
         self.assertEqual(preflight.check_cycle()["reason"], "project_changed")
         self.recovery.claim.assert_not_called()
 
+    def test_daily_timer_can_run_just_the_publication_check(self):
+        self.publication.return_value = {"status": "no_qualified_draft"}
+        result = preflight.check_cycle(publication_only=True)
+        self.assertEqual({"wake": False, "reason": "publication",
+                          "checks": {"publication": "no_qualified_draft"}}, result)
+        self.recovery.claim.assert_not_called()
+
     def test_due_publication_is_registered_independently_of_other_work(self):
         self.publication.return_value = {"status": "registered"}
         self.recovery.claim.return_value = {"status": "ready", "count": 1}
