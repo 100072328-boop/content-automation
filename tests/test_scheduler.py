@@ -1292,6 +1292,39 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual((waiting["status"], waiting["attempts"]), ("waiting", 1))
         self.assertGreater(waiting["deadline"], baseline["deadline"])
 
+    def test_international_primary_then_other_international_then_domestic(self):
+        def source(sid, region, role, priority):
+            host = f"{sid}.example"
+            return dict(self.source, source_id=sid, url=f"https://{host}/rss",
+                        allowed_hosts=[host], poll_enabled=False, poll_priority=priority,
+                        intelligence={"publisher_id": sid, "role": role, "region": region})
+
+        domestic = source("domestic-official", "domestic", "primary", 100)
+        press = source("overseas-media", "international", "media", 50)
+        official = source("overseas-official", "international", "primary", 25)
+        self.config["sources"] = [domestic, press, official]
+        self.config["scheduler"].update(prefer_international_sources=True, project_concurrency=1)
+        scheduler = self.open()
+        for item in self.config["sources"]:
+            scheduler.enqueue(item["source_id"], "manual", item["source_id"])
+        for expected in (official, press, domestic):
+            with patch.object(scheduler, "_worker", return_value={"status": "ok"}) as worker:
+                scheduler.tick()
+            worker.assert_called_once()
+            sid, job = worker.call_args.args
+            self.assertEqual(expected["source_id"], sid)
+            with scheduler.db:
+                scheduler.db.execute("UPDATE dispatch_jobs SET status='done' WHERE id=?", (job,))
+
+    def test_international_official_poll_can_use_priority_allowance(self):
+        self.enable_trial()
+        self.source["intelligence"].update(role="primary", region="international")
+        scheduler = self.open()
+        with patch("opsloop.scheduler.read_snapshot", return_value=self.snapshot()):
+            scheduler.tick()
+        row, = scheduler.db.execute("SELECT budget_lane FROM dispatch_requests").fetchall()
+        self.assertEqual("priority", row["budget_lane"])
+
     def test_backpressure_alternates_overdue_initial_poll_and_live(self):
         live_a = dict(self.source, poll_enabled=False)
         live_b = dict(live_a, source_id="live-b", url="https://live.example/rss",

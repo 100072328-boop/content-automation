@@ -26,6 +26,10 @@ Codex 本机定时任务每小时检查一次项目；主分支有合格的文�
 
 `/health` 只检查本地桥接状态。实际账号读取必须经现有采集调度器，沿 160 次滚动请求上限和 X 共享访问范围额度执行。`opsloop.industry_coverage` 中 `original_account_rss` 逐条记录真实生产验收，原有 `original_account` 路线仍记录官方 API 授权情况。
 
+## 采集优先级
+
+`runtime-configs/collector-sources.json` 的 `scheduler.prefer_international_sources` 启用海外优先。轮询优先取海外一手源、其他海外源，再取国内或地域未标注来源。覆盖试运行保留的 24 次重点额度使用同一配置中的海外白名单。迁移时将配置部署到 `ContentCollector/config/collector-sources.json`，以采集状态的 `scheduler.prefer_international_sources` 和 `coverage_trial.priority_sources` 核对。
+
 ## 总控五分钟程序预检
 
 总控 Bot 使用 `content-control-preflight` 本地 stdio MCP 常驻能力。命令为 `/usr/bin/python3`，每行一个参数：

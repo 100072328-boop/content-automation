@@ -152,6 +152,8 @@ class Scheduler:
                 raise rss.CollectionError("无效调度参数 " + key)
         if not self.policy["reserved_requests"] < self.settings["max_requests_per_day"]:
             raise rss.CollectionError("预留额度须低于来源日限额")
+        if type(self.policy.get("prefer_international_sources", False)) is not bool:
+            raise rss.CollectionError("prefer_international_sources 须为布尔值")
         if not self.policy["queue_low_percent"] < self.policy["queue_high_percent"] < 100:
             raise rss.CollectionError("积压水位配置无效")
         if not self.settings["retry_delays_seconds"] or any(type(value) is not int or value < 1
@@ -171,7 +173,7 @@ class Scheduler:
                         not isinstance(sid, str) or sid not in self.sources for sid in trial[key])
                         for key in ("priority_sources", "deprioritized_sources"))
                     or not trial["priority_sources"]
-                    or any(self.sources[sid].get("intelligence", {}).get("role") not in ("media", "specialist")
+                    or any(self.sources[sid].get("intelligence", {}).get("role") not in ("primary", "media", "specialist")
                            for sid in trial["priority_sources"])
                     or not isinstance(trial.get("first_run_priority_sources", []), list)
                     or any(not isinstance(sid, str) or sid not in self.sources
@@ -243,6 +245,14 @@ class Scheduler:
 
     def identity(self, source):
         return self.project, source["source_id"]
+
+    def _source_region_rank(self, source):
+        if not self.policy.get("prefer_international_sources", False):
+            return 0
+        profile = source.get("intelligence") or {}
+        if profile.get("region") != "international":
+            return 2
+        return int(profile.get("role") != "primary")
 
     def _window(self, source):
         return source.get("refresh_interval_seconds", self.settings["refresh_interval_seconds"])
@@ -540,7 +550,7 @@ class Scheduler:
                       WHERE project=? AND source=? AND status IN ('pending','waiting')""",
                       (now,self.project,row["source"]))
             extra_active = self._extra_active(now)
-            for source in self.sources.values():
+            for source in sorted(self.sources.values(), key=self._source_region_rank):
                 state = self._state(source, now)
                 identity = self.identity(source)
                 self.db.execute("""UPDATE dispatch_jobs SET status='superseded',finished=?,staged=NULL
@@ -1056,21 +1066,23 @@ class Scheduler:
                 source = self.sources.get(job["source"], {})
                 due = job["poll_due"] or job["created"]
                 if job["staged"] is not None:
-                    return (0, "", 0, False)
+                    return (0,)
                 poll_priority = source.get("poll_priority", 0)
                 lane = self._budget_lane(source, job, now) if source and extra_active else "routine"
                 if lane == "hotspot":
-                    return (1, due, 0, False)
+                    return (1, due)
+                region = self._source_region_rank(source)
+                live = job["mode"] == "live"
                 if (poll_priority >= OFFICIAL_LAUNCH_POLL_PRIORITY
                         and source.get("intelligence", {}).get("role") == "primary"
                         and job["mode"] in ("live", "baseline")):
-                    return (2, "", -poll_priority, job["mode"] != "live")
+                    return (2, region, 0, -poll_priority, not live)
                 if lane == "priority":
-                    return (3, source["source_id"] not in self.trial["priority_sources"], due, False)
+                    return (2, region, 1, source["source_id"] not in self.trial["priority_sources"], due)
                 if due <= shift(now, -6 * 3600):
-                    return (4, due, -poll_priority, job["mode"] != "live")
-                return (5, "", 1 if job["source"] in deprioritized else -poll_priority,
-                        job["mode"] != "live")
+                    return (2, region, 2, due, -poll_priority, not live)
+                return (2, region, 3, 1 if job["source"] in deprioritized else -poll_priority, not live)
+
 
             jobs.sort(key=order)
             batch = {}
@@ -1094,6 +1106,11 @@ class Scheduler:
                                     and not (job["window_start"] or job["window_end"] or job["target_url"])
                                     and job["staged"] is None
                                     and self.scope(self.sources[job["source"]]) not in protected_scopes), None)
+                    if initial is not None and any(
+                            self._source_region_rank(self.sources[job["source"]])
+                            < self._source_region_rank(self.sources[initial["source"]])
+                            for job in realtime):
+                        initial = None
                     if initial is not None:
                         # Give an initial check the next routine request after ordinary work.
                         # This prevents a live worker from consuming the only newly freed request.
@@ -1392,6 +1409,7 @@ class Scheduler:
         ]
         result["platform_scope"] = self.platform_status(result["source_catalog"])
         result["scheduler"] = {
+            "prefer_international_sources": self.policy.get("prefer_international_sources", False),
             "request_budgets": self.request_budgets(now),
             "runtime": [dict(row) for row in self.db.execute("SELECT * FROM dispatch_runtime WHERE project=?",(self.project,))],
             "sources": [dict(row) for row in self.db.execute("""SELECT s.source,s.next_due,s.blocked,s.cooldown,
