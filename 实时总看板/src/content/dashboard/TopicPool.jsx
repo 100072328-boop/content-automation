@@ -1,7 +1,6 @@
 import React from "react";
 import { DataComponent } from "../../data-app-public.jsx";
 
-const PRIORITY_LABELS = { importance: "事件重要性", attention: "实时关注", audience: "受众价值", timeliness: "时效", differentiation: "差异化" };
 const TYPE_LABELS = { hot_event: "热点选题", evergreen: "常青选题", fast_news: "时效选题", news: "时效选题" };
 const FORMAT_LABELS = { article: "文章", image_note: "图文笔记", short_video: "短视频" };
 const beijingTime = new Intl.DateTimeFormat("zh-CN", {
@@ -11,9 +10,8 @@ const beijingTime = new Intl.DateTimeFormat("zh-CN", {
 
 function TopicAngle({ angle, alternative }) {
   const fields = [
-    ["资格评分", angle.score == null ? null : String(angle.score) + " 分"],
+    ["选题评分", angle.score == null ? null : String(angle.score) + " 分"],
     ["合并材料", angle.memberTitles?.length > 1 ? angle.memberTitles.join("；") : null],
-    ["发布优先级", angle.priorityDetail ? Object.entries(angle.priorityDetail).map(([key, detail]) => (PRIORITY_LABELS[key] || key) + " " + detail.points).join(" · ") : null],
     ["关注依据", angle.priorityDetail?.attention?.basis],
     ["目标读者", angle.audience],
     ["业务问题", angle.question],
@@ -58,7 +56,6 @@ export function TopicPool({ pool, open, unavailable, onClose, panelRef }) {
     id,
     title: angles[0].title,
     score: angles[0].score,
-    priorityScore: angles[0].priorityScore,
     audience: angles[0].audience,
     question: angles[0].question,
     angle: angles[0].angle,
@@ -86,7 +83,7 @@ export function TopicPool({ pool, open, unavailable, onClose, panelRef }) {
                   <small>{[TYPE_LABELS[primary.type] || primary.type, ...primary.formats.map((format) => FORMAT_LABELS[format] || format)]
                     .filter(Boolean).join(" · ")}</small>
                 </span>
-                {(primary.priorityScore ?? primary.score) != null && <span className="topic-score" title={primary.priorityScore != null ? "发布优先级" : "选题评分"}>{primary.priorityScore ?? primary.score} <small>分</small></span>}
+                {primary.score != null && <span className="topic-score" title="选题评分">{primary.score} <small>分</small></span>}
                 <span className="ops-chevron" aria-hidden="true" />
               </summary>
               <div className="topic-entry-body ops-detail-body">
