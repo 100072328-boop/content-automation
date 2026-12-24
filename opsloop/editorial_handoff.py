@@ -89,7 +89,8 @@ def snapshot(data, now, revision, reviewed=(), previous_angles=(), *, focus_poli
         output["capacity"] = data["capacity"]
     if "evergreen_limit" in data:
         output["evergreen_limit"] = data["evergreen_limit"]
-    for topic in data["topics"] if now < expires else ():
+    reference_topics = data["topics"] if now < expires and selection.evergreen_limit(data) > 0 else ()
+    for topic in reference_topics:
         scope = topic.get("audience_scope")
         if selection.scope_rejection(scope):
             continue

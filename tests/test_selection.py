@@ -319,6 +319,25 @@ class SelectionTest(unittest.TestCase):
             _, changed, unchanged = editorial_handoff.sync(expanded, target, database, NOW + timedelta(minutes=5))
             self.assertFalse(changed)
             self.assertEqual((unchanged["result"], unchanged["pool_revision"]), ("NO_CHANGE", 2))
+            recent = example_angle("recent")
+            recent["project_id"] = selection.PROJECT
+            recent["publication_precheck"]["project_id"] = selection.PROJECT
+            evidence = dict(snapshot([])["evidence"][0], project_id=selection.PROJECT,
+                            source_published_at=NOW.isoformat())
+            recent_record = {"angle": recent, "evidence": [evidence]}
+            disabled = dict(expanded, evergreen_limit=0)
+            current, changed, committed = editorial_handoff.sync(
+                disabled, target, database, NOW + timedelta(minutes=6), [recent_record])
+            self.assertTrue(changed)
+            self.assertEqual([angle["topic_type"] for angle in current["angles"]], ["hot_event"])
+            self.assertEqual([slot["cluster_id"] for slot in committed["active"]], ["recent"])
+            self.assertIn(("theme-reference", "REMOVED"), {
+                (change["cluster_id"], change["action"]) for change in committed["changes"]
+            })
+            _, changed, unchanged = editorial_handoff.sync(
+                disabled, target, database, NOW + timedelta(minutes=7), [recent_record])
+            self.assertFalse(changed)
+            self.assertEqual(unchanged["result"], "NO_CHANGE")
             with self.assertRaises(ValueError):
                 editorial_handoff.load_catalogue(catalogue, NOW + timedelta(days=3))
             topic["source_published_at"] = (NOW - timedelta(hours=25)).isoformat()

@@ -1,7 +1,7 @@
 ---
 title: "DeepSeek Harness｜选题 Bot 使用说明"
 created: 2026-12-10
-updated: 2026-12-20
+updated: 2026-12-24
 tags:
   - "类型/说明"
   - "主题/内容运营"
@@ -40,7 +40,7 @@ tags:
 
 正式交接由受控的 B03 交接流程提供 `data/b03-handoff/<项目ID>.json`。该文件为项目完整资格快照，采用递增修订号及原子文件替换。记录 `schema_version=1.0`、`project_id`、`mode=live`、`policy_version=b04-pilot-v1`、`revision`、`issued_at`、`recheck_by`、可选 `capacity` 和 `evergreen_limit`，以及 `angles` 和 `evidence`。审批、证据、许可和项目属性以 B03 及配置主管提供的权威记录为准。对话内容、模拟数据和 B03 报告里的观察材料不得代写该文件。
 
-试运行项目容量为 30 道，常青题最多 5 道。每日精选普通题进入策划的最低分为 70 分；重要新品按严格核验后的优先级保留一个策划及图文名额。查询时优先展示通过正式复核的时效题。时效题到期后退出有效库存。合格供给不足时，题池按实际缺口显示。
+试运行项目容量为 30 道，常青题席位为 0。每日精选普通题进入策划的最低分为 70 分；重要新品按严格核验后的优先级保留一个策划及图文名额。查询时优先展示通过正式复核的时效题。时效题到期后退出有效库存。合格供给不足时，题池按实际缺口显示。
 
 - `angles` 包含 `project_id`、`cluster_ref`、`angle_ref`、`handoff_status`、`title`、`audience`、`business_question`、`angle`、`topic_type`、`time_basis`、`formats`、`required_claim_refs`、`publication_precheck`、`audience_scope`、`judgements`。可选 `domestic_observation` 和 `business_deadline`。支持 `article`、`image_note`、`short_video`。
 - `publication_precheck` 包含 `status`、`project_id`、`region`、`purpose`、`review_ref`、`policy_ref`、`scene_ref`、`angle_ref`、`claim_refs` 和 `valid_until`。角度须为 `eligible`，预审为 `precheck_passed`，场景为 `CN` / `external_publication`，复核记录须绑定该角度和全部必需陈述版本。
@@ -48,7 +48,7 @@ tags:
 - `judgements` 提供 `business_value`、`evidence_quality`、`differentiation`、`production_feasibility` 四个维度，每项含 `grade` 和可解释 `basis`。题型时效和国内覆盖由程序计分。当前历史项采用冷启动中性档。
 - 题池使用 `data/selection/<项目ID>.sqlite`。读取时校验当前交接快照有效性与指纹，快照过期、改变或消失时暂停返回原有库存，等待新版本重评。
 
-常青题通过受控技术文档目录 `config/b03-technical-references.json` 提供。每条有官方来源、核对位置、内容指纹、许可、证据版本、企业角色及选题阶段复核范围。维护者完成事实和许可复核后，可运行 `python3 -m opsloop.editorial_handoff sync`，生成正式交接并立即更新题池，输出入池、替换和修订结果。也可以先用 `refresh` 生成交接，再分别预览和提交。刷新会保留其他流程维护的交接文件，相同目录内容不重复发行，过期记录须重新复核。带原始发布时间的新线索在发布后 24 小时内走正常入池复核，超过 24 小时的线索只作备选，超过 36 小时舍弃。
+受控技术文档目录 `config/b03-technical-references.json` 保存已核实的出处、证据版本和许可。正式交接停用该目录的常青选题供给。能核实新事件、技术增量及原始发布时间的线索在发布后 24 小时内走正常入池复核，超过 24 小时的线索只作备选，超过 36 小时舍弃。运行 `python3 -m opsloop.editorial_handoff sync` 可按现行规则重评题池并记录出入池结果。
 
 当前版本支持题池查询、评估、更新及历史。成品、账号、平台及标识义务在各自发布环节核验。统一任务中心接入、E01 告警及 C01 排期取题接口待系统联调。
 
@@ -76,7 +76,7 @@ tags:
 4. 运行 `python3 -m opsloop.editorial_handoff review-submit review.json`，保存复核账本和取证，并合并生成新的正式交接。命令会立即调用选题重评，返回正式交接版本、题池版本和 `review.in_pool`。通过复核的题继续参加现有评分、候补和满池替换规则。
 5. 运行 `python3 -m opsloop.editorial_handoff review-status` 查看复核记录。发现证据失效或引用依据撤回时，运行 `python3 -m opsloop.editorial_handoff review-revoke 角度ID --reason '撤回原因' --reviewer '复核人'`。如果已保存复核但未完成同步，可重放原命令，或执行 `python3 -m opsloop.editorial_handoff maintain`。读题时会核对当前采集版本和复核状态，已过期、已撤回或版本变化的证据停止供题，维护后恢复可用库存。
 
-RSS 复核账本及原始取证位于 `data/b03-reviews/`，与技术文档目录共同生成 `data/b03-handoff/ai-b2b-pilot.json`。Harness 的选题 Bot 通过原有「查看题池」指令读取已经纳入的 RSS 题。
+RSS 复核账本及原始取证位于 `data/b03-reviews/`，用于生成正式交接文件 `data/b03-handoff/ai-b2b-pilot.json`。Harness 的选题 Bot 通过原有「查看题池」指令读取已经纳入的 RSS 题。
 
 ## 隔离验收
 
