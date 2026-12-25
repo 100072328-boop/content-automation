@@ -95,7 +95,7 @@ class CandidateReviewTest(unittest.TestCase):
         self.path.write_text(json.dumps(bundle))
         return str(self.path)
 
-    def test_trending_report_can_be_reviewed_as_an_attributed_event(self):
+    def test_single_report_can_be_reviewed_as_an_attributed_event(self):
         draft = self.review_package()
         publisher = "合成媒体"
         url = self.signal["canonical_url"]
@@ -112,10 +112,10 @@ class CandidateReviewTest(unittest.TestCase):
                               "anchor_url": url, "basis": "本次公开报道的可定位说法"},
         }
         rights = f"测试依据：{auto_topic_review.RIGHTS_LOCATOR}。"
-        with self.assertRaisesRegex(auto_topic_review.ModelHold, "活跃传播"):
-            auto_topic_review.build_review(draft, response, evidence, rights, self.root.resolve(), {}, self.now)
-        file = auto_topic_review.build_review(draft, response, evidence, rights, self.root.resolve(), {}, self.now,
-                                              trending=True)
+        with self.assertRaisesRegex(auto_topic_review.ModelHold, "明确归因"):
+            unqualified = dict(response, title="Model-X 将调整复核队列")
+            auto_topic_review.build_review(draft, unqualified, evidence, rights, self.root.resolve(), {}, self.now)
+        file = auto_topic_review.build_review(draft, response, evidence, rights, self.root.resolve(), {}, self.now)
         bundle = json.loads(file.read_text())
         self.assertEqual(bundle["reporting_publisher"], publisher)
         self.assertEqual(bundle["event_at"], self.source_time)
@@ -326,7 +326,7 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertTrue(record["evidence"][0]["claim"].startswith("据合成权威媒体报道"))
         self.assertNotIn("major_launch", record["angle"])
 
-    def test_trusted_media_uses_linked_issuer_for_original_event_evidence(self):
+    def test_trusted_media_uses_its_own_report_when_issuer_link_is_available(self):
         config = self.root / "config"
         (config / "b04-auto-review.json").write_text(json.dumps({
             "project_id": selection.PROJECT, "primary_pages": {"issuer.example.test/posts/": "发布者"},
@@ -342,16 +342,17 @@ class CandidateReviewTest(unittest.TestCase):
         }]}))
         issuer_url = "https://issuer.example.test/posts/release"
         locator = "The project officially released the configurable review queue for all users today."
-        media = auto_topic_review.Page(f'<title>Report</title><a href="{issuer_url}">Original</a>')
-        issuer = auto_topic_review.Page(
-            f'<meta property="article:published_time" content="{self.source_time}"><title>Release</title>'
-            f'<p>{locator} The documentation explains how developers enable it in shared workspaces.</p>'
+        media = auto_topic_review.Page(
+            f'<title>Report</title><a href="{issuer_url}">Original</a>'
+            f'<p>{locator} The reporter interviewed the developer and tested the interface on a personal account.</p>'
         )
         bundle = self.review_package()
         response = {key: bundle[key] for key in ("title", "audience", "business_question", "angle", "judgements", "checks")}
-        response.update(scope=bundle["audience_scope"], claim="项目开放可配置审查队列。", locator=locator)
-        with patch.object(auto_topic_review.EvidenceReader, "read", side_effect=[
-                (self.signal["canonical_url"], media), (issuer_url, issuer)]), \
+        response.update(scope=bundle["audience_scope"], claim="项目开放可配置审查队列。", locator=locator,
+                        event_at=self.source_time, event_time_locator=locator)
+        with patch.object(auto_topic_review.EvidenceReader, "read",
+                          return_value=(self.signal["canonical_url"], media)) as read, \
+                patch.object(auto_topic_review, "first_party") as first_party, \
                 patch.object(auto_topic_review, "assess", return_value=response), \
                 patch.object(auto_topic_review.EvidenceReader, "download", return_value=("", "单纯事实消息")), \
                 patch.object(auto_topic_review, "editorial_command", side_effect=lambda _, *args: self.run_command(*args)):
@@ -359,8 +360,10 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(result["counts"], {"admitted": 1})
         ledger = candidate_review.load_ledger(self.root / "data/b03-reviews/reviews.json")
         evidence = next(iter(ledger.values()))[-1]["evidence"][0]
-        self.assertEqual(evidence["source_url"], issuer_url)
+        self.assertEqual(evidence["source_url"], self.signal["canonical_url"])
         self.assertEqual(evidence["source_published_at"], self.source_time)
+        read.assert_called_once()
+        first_party.assert_not_called()
 
     def test_github_release_commit_binds_published_feed_entry_to_readme_changes(self):
         sha = "a" * 40
