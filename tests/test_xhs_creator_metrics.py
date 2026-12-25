@@ -312,6 +312,30 @@ class XhsCreatorPageObservationTest(unittest.TestCase):
                 stat.S_IMODE(self.db_path.parent.stat().st_mode), 0o700
             )
 
+    def test_note_with_public_receipt_clears_missing_receipt_only(self):
+        receipts = self.root / xcm.RECEIPTS
+        receipts.mkdir(parents=True)
+        receipt = {
+            "schema_version": "1.0", "environment": "production", "project_id": xcm.PROJECT,
+            "publication_status": "VERIFIED_PUBLIC", "platform": xcm.PLATFORM, "account_id": "YoSoAi",
+            "publish_job_id": "job-test", "receipt_ref": "receipt-test@1", "content_ref": "content-test@1",
+            "platform_content_id": "note123", "public_evidence_ref": "evidence-test@1",
+            "verified_at": "2026-12-18T16:00:00+08:00", "published_at": None,
+            "package_manifest": "交付/W1/成品清单.json", "package_sha256": "a" * 64,
+        }
+        (receipts / "note.json").write_text(json.dumps(receipt), encoding="utf-8")
+        observation = {"content_id": "note123", "title": "测试笔记", "published_at": "2026-12-18T15:00:00+08:00",
+                       "captured_at": "2026-12-19T10:00:00+08:00", "target_window": "24h", "metrics": {"曝光": 20}}
+        expected = xcm.status(self.root)["blocking_conditions"]
+        xcm.observe_note(self.root, observation, account_id="YoSoAi", now=NOW)
+        status = xcm.status(self.root)
+        self.assertEqual(status["restricted_note_observations"]["matched_public_receipts"], 1)
+        self.assertEqual(status["blocking_conditions"],
+                         [condition for condition in expected if condition != "VERIFIED_PUBLIC_RECEIPT_MISSING"])
+        self.assertFalse(status["production_ready"])
+        self.assertFalse(self.standard_path.exists())
+
+
     def test_unbound_account_is_recorded_as_unbound(self):
         result = xcm.import_page(
             self.root, page_observation([period_7d()]), now=NOW

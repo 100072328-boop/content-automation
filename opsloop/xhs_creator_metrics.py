@@ -2017,6 +2017,8 @@ def status(root: Any = ROOT, *, db_path: Any = None) -> Dict[str, Any]:
             "FROM observation_evidence WHERE source_type = ?", (SOURCE_NOTE,)
         ).fetchone()
         base["restricted_note_observations"] = {"matched_public_receipts": matched, "not_yet_due": pending}
+        if matched:
+            base["blocking_conditions"].remove("VERIFIED_PUBLIC_RECEIPT_MISSING")
         if evidence_count:
             latest = connection.execute(
                 "SELECT source_type, evidence_id, captured_at, task_status, window_status, comparability "
