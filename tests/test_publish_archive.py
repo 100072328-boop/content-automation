@@ -25,7 +25,7 @@ class PublishArchiveTest(unittest.TestCase):
         self.inbox = self.root / publish_archive.RECEIPTS
         self.inbox.mkdir(parents=True)
 
-    def delivery(self, label, media="image_note"):
+    def delivery(self, label, media="image_note", *, flow="FLOW-20261216-01"):
         folder = self.root / "交付" / label
         folder.mkdir(parents=True)
         variant = {"project_id": publish_archive.PROJECT, "title": "同名作品", "format": media}
@@ -44,7 +44,7 @@ class PublishArchiveTest(unittest.TestCase):
                                  "production_status": "local_files_created", "delivery_status": "not_submitted"},
             "package_manifest": {
                 "internal_only": True,
-                "inputs": {"flow_ref": "FLOW-20261216-01", "work_ref": f"#{label}"},
+                "inputs": {"flow_ref": flow, "work_ref": f"#{label}"},
                 "files": [{"path": name, "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()}
                           for name, content in assets.items()],
             },
@@ -148,13 +148,16 @@ class PublishArchiveTest(unittest.TestCase):
         finally:
             sys.path.remove(str(dashboard))
         bindings = module["read_harness"].__globals__
-        packages = [self.delivery("W1"), self.delivery("W2"), self.delivery("W3", "video")]
+        flow = "FLOW-20261216-01"
+        other_flow = "FLOW-20261216-02"
+        packages = [self.delivery("W1"), self.delivery("W2", flow=other_flow),
+                    self.delivery("W3", "video")]
         rows = [{
-            "title": "[FLOW-20261216-01 图文或视频]", "work_ref": package.parent.name,
+            "title": f"[{package_flow} 图文或视频]", "work_ref": package.parent.name,
             "status": "done", "work_status": "done", "delivery_status": "delivered",
             "delivered_at": 1, "created_at": 1,
             "result_summary": "图文回执 " + json.dumps({"manifest": str(package)}),
-        } for package in packages]
+        } for package, package_flow in zip(packages, (flow, other_flow, flow))]
         matches = {name: (name, name, 0) for name in ("article", "video", "control", "quality", "publish")}
         class EmptyDB:
             def execute(self, *args):
@@ -163,9 +166,7 @@ class PublishArchiveTest(unittest.TestCase):
             def fetchall(self):
                 return []
 
-        flow = "FLOW-20261216-01"
-
-        def read(archived, approved=(flow,), *, topic_states=None, quality=(),
+        def read(archived, approved=(flow, other_flow), *, topic_states=None, quality=(),
                  now=datetime.fromtimestamp(1, timezone.utc)):
             topics = ({key: "active" for key in approved} if topic_states is None else topic_states)
             with patch.dict(bindings, {
@@ -190,7 +191,7 @@ class PublishArchiveTest(unittest.TestCase):
                     "packageIdentity": initial["article"]["graphicPreviews"][0]["identity"]}]
         source_end = datetime.fromtimestamp(1, timezone.utc) + timedelta(hours=20)
         with patch.object(bindings["content_expiry"], "flow_deadlines", return_value={flow: source_end}):
-            backed = read(set(), topic_states={flow: "backup"}, quality=quality)
+            backed = read(set(), topic_states={flow: "backup", other_flow: "backup"}, quality=quality)
         first, second = backed["article"]["graphicPreviews"]
         self.assertEqual("已转备选", first["topicStatus"])
         self.assertEqual("质检通过", first["qualityStatus"])
@@ -206,7 +207,7 @@ class PublishArchiveTest(unittest.TestCase):
         self.assertEqual([], expired["article"]["graphicPreviews"])
         self.assertEqual([], expired["video"]["videoPreviews"])
         with patch.object(bindings["content_expiry"], "flow_deadlines",
-                          return_value={"FLOW-20261216-01": datetime.fromtimestamp(0, timezone.utc)}):
+                          return_value=dict.fromkeys((flow, other_flow), datetime.fromtimestamp(0, timezone.utc))):
             expired_source = read(set())
         self.assertEqual([], expired_source["article"]["graphicPreviews"])
         self.assertEqual([], expired_source["video"]["videoPreviews"])

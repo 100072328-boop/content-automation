@@ -220,6 +220,15 @@ const PUBLICATION_REASONS = {
   REQUESTED_TIME_PASSED: "指定时间已过",
   NO_SLOT_BEFORE_EXPIRY: "证据有效期内无可用时段",
   QUALITY_REVIEW_PENDING: "等待最新质检回执",
+  PACKAGE_INVALID: "成品回执、清单或文件校验未通过",
+  TOPIC_NOT_CURRENT: "题目已退出或版本已变更",
+  BELOW_PRODUCTION_THRESHOLD: "题目未达到生产门槛",
+  DRAFT_ALREADY_MANAGED: "该稿已有发布记录或排期",
+  EVENT_ALREADY_MANAGED: "同一事件已有提交记录",
+  DAILY_FALLBACK_ALREADY_RESERVED_OR_USED: "今日保底已占用",
+  SOURCE_OVER_36_HOURS: "成品已超过原始来源的 36 小时时效",
+  NO_ELIGIBLE_SLOT: "剩余时效内没有符合账号规则的时段",
+  QUALITY_RECEIPT_INVALID: "质检回执缺失关键字段或成品版本不符",
   QUALITY_RECEIPT_MISSING: "缺少正式质检回执",
   QUALITY_RULE_MISMATCH: "质检回执与当前规则版本不匹配",
   REPORT_ATTRIBUTION_REQUIRED: "报道型稿件需在标题和开头准确归因",
@@ -258,6 +267,7 @@ const DAILY_SELECTION_STATES = {
   registered: "已登记今日排期",
   registration_blocked: "排期登记受阻",
   day_reserved_or_used: "当天发布额度已满",
+  topic_pool_unverified: "当前题池版本无法核对",
   no_qualified_draft: "暂无符合要求的成品",
   ready: "已评估候选",
 };
@@ -274,6 +284,13 @@ function DailySelection({ selection }) {
       <span>{item.score != null && `选题评分 ${item.score} 分 · `}质检 #{item.quality_ref}{item.editorial_priority === "major_launch" ? " · 重要新品" : item.selection_reason === "hotspot" ? " · 热点" : ""}</span>
       <span>可用窗口 {stamp(item.starts_at, day)} 至 {stamp(item.expires_at, shortTime)} 北京时间</span>
     </li>)}</ol>}
+    {selection.excluded?.length > 0 && <details>
+      <summary>查看 {selection.excluded.length} 篇未入选原因</summary>
+      <ol>{selection.excluded.map(item => <li key={item.work}>
+        <strong>#{item.work}</strong>
+        <span>{PUBLICATION_REASONS[item.reason] || item.reason}</span>
+      </li>)}</ol>
+    </details>}
     {selection.registration?.reason && <p>{PUBLICATION_REASONS[selection.registration.reason] || selection.registration.reason}</p>}
   </section>;
 }
@@ -640,7 +657,7 @@ export function DashboardContent() {
           {summaries.map(({ panelId, title, value: total, suffix, tone, note }) => <Tile key={panelId}
             title={title} value={total} suffix={suffix} tone={tone} {...tileControls(panelId)}
             signal={openPanel === panelId ? "收起清单" : `查看清单${note || ""}`} />)}
-          <Tile title="有效选题" value={stats.topicCount} suffix={stats.topicCapacity ? ` / ${stats.topicCapacity}` : null}
+          <Tile title="正式题池" value={stats.topicCount} suffix={stats.topicCapacity ? ` / ${stats.topicCapacity}` : null}
             signal={topicsOpen ? "收起选题明细" : stats.topicCount == null ? "查看题池明细" : `查看全部 ${stats.topicCount} 题`}
             tone="violet" {...tileControls(TOPIC_PANEL)} />
         </div>

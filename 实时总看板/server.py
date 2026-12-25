@@ -746,12 +746,15 @@ def read_collector(root, now):
         flow_results = collection_flows(db, names, now)
 
     totals = Counter()
+    inserts = Counter()
     for run in runs:
         at = datetime.fromisoformat(run["finished_at"]).astimezone(timezone.utc)
         step = iso(at.replace(hour=at.hour - at.hour % 2, minute=0, second=0, microsecond=0))
         status = run["status"] if run["status"] in {"success", "failed"} else "other"
         buckets[step][status] += 1
         totals[status] += 1
+        if run["inserted"]:
+            inserts[run["source_id"]] += run["inserted"]
 
     alerts = {}
     for row in alert_rows:
@@ -768,6 +771,12 @@ def read_collector(root, now):
     status = "offline" if not alive else "running" if jobs.get("running") else "waiting" if jobs.get("waiting") else "ok"
     results = [collection_result(row, names, unchanged) for row in recent_rows]
     detail = f'{results[0]["label"]} · {results[0]["summary"]}' if results else "暂无运行记录"
+    coverage = "近 24 小时暂无新增线索"
+    if inserts:
+        top, added = inserts.most_common(1)[0]
+        total = sum(inserts.values())
+        coverage = (f"近 24 小时新增 {total} 条，来自 {len(inserts)} 个来源"
+                    f" · {names.get(top, top)} 占 {added / total:.0%}")
     run_events = [event(
         f'collection-{row["id"]}', "collector", row["label"], row["summary"], row["at"],
         "ok" if row["status"] == "success" else "critical",
@@ -778,7 +787,7 @@ def read_collector(root, now):
         "stage": {"business": detail, "businessAt": last["finished_at"] if last else None,
                   "serviceState": status, "queue": jobs.get("waiting", 0) + jobs.get("pending", 0),
                   "lastRun": last["id"] if last else None,
-                  "collectionRuns": results,
+                  "collectionRuns": results, "notice": coverage,
                   "resultTone": "critical" if last and last["status"] == "failed" else status},
         "trend": list(buckets.values()), "totals": dict(totals), "health": health,
         "alerts": sorted_alerts, "events": run_events, "flows": flow_results,
@@ -899,9 +908,18 @@ def read_topics(root, now, control_mode="running"):
             applied = row["applied_at"] if row else None
     has_gap = valid and status.get("gap", 0) > 0
     notice = "交接版本待复核" if not valid else f'缺少 {status["gap"]} 个合格选题' if has_gap else ""
+    dispatch = None
+    if valid and control_mode == "running":
+        try:
+            batch = planning_handoff.run(root, planning_handoff.HARNESS_HOME, now, batch=True)
+            if batch.get("pool_revision") == status["pool_revision"]:
+                dispatch = len(batch.get("items", []))
+        except (OSError, sqlite3.Error, ValueError, KeyError, TypeError):
+            pass
+    supply = f"可新派策划 {dispatch} 题" if dispatch is not None else None
     review = topic_review_status(root, now, control_mode)
     warning = notice or (review["text"] if review and review["state"] == "attention" else "")
-    detail_notice = " · ".join(part for part in (notice, review["text"] if review else "") if part)
+    detail_notice = " · ".join(part for part in (supply, notice, review["text"] if review else "") if part)
     details = [topic_slot_detail(slot) for slot in status["active"]] if valid else []
     if valid and len(details) != count:
         raise ValueError("topic count does not match active slots")
@@ -909,7 +927,7 @@ def read_topics(root, now, control_mode="running"):
         "count": count, "capacity": capacity,
         "details": {"items": details, "revision": status["pool_revision"], "appliedAt": applied,
                     "notice": detail_notice, "review": review},
-        "stage": {"business": f"有效选题 {count} / {capacity}" if valid else notice,
+        "stage": {"business": " · ".join(filter(None, (f"正式题池 {count} / {capacity}", supply))) if valid else notice,
                   "serviceState": "waiting" if warning else "ok", "businessAt": applied,
                   "notice": detail_notice, "revision": status["pool_revision"]},
         "alerts": [status_alert("topics", warning, "warning", applied, "选题池")] if warning else [],
@@ -1148,6 +1166,12 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
             weekly = wechat_weekly.dashboard(root)
             blocked = next((issue for issue in weekly.get("issues", []) if not issue["preview"]
                             and issue["status"] in ("BLOCKED", "RETURNED_FOR_REVISION", "SKIPPED", "EXPIRED")), None)
+            overdue = next((issue for issue in weekly.get("issues", [])
+                            if not issue["preview"] and issue["status"] == "MANUAL_HANDOFF_READY"
+                            and issue.get("deadline") and publish_archive.aware_time(issue["deadline"]) < now), None)
+            if overdue:
+                alerts.append(status_alert("wechat-weekly", "公众号周刊等待实发反馈", "warning",
+                                           overdue["deadline"], overdue["issue_id"]))
             if blocked:
                 alerts.append(status_alert("wechat-weekly", "公众号周刊待处置", "warning",
                                            blocked.get("handoff_at") or blocked.get("updated_at"),

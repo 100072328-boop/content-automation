@@ -137,6 +137,30 @@ class XiaohongshuPublishTest(unittest.TestCase):
         self.assertIsNone(schedule.get_intent(self.worker, "W2"))
         self.assertIsNone(publisher.attempt_for(self.worker, "xhs-W1"))
 
+    def test_truncated_graphic_receipt_uses_only_bound_harness_result(self):
+        self.db.executescript("""
+            ALTER TABLE works ADD COLUMN result_ref;
+            ALTER TABLE works ADD COLUMN result_summary;
+            ALTER TABLE calls ADD COLUMN result_ref;
+        """)
+        receipt, = self.db.execute("SELECT result_summary FROM calls WHERE call_id='W1'").fetchone()
+        summary = "制作进度" * 500
+        result_ref = "3c88f388-ced3-49fb-953a-e2954e138c06.txt"
+        folder = self.home / "handoff-results"
+        folder.mkdir()
+        (folder / result_ref).write_text(summary + "\n" + receipt, encoding="utf-8")
+        self.db.execute("UPDATE works SET result_summary=?, result_ref=? WHERE work_ref='W1'",
+                        (summary, result_ref))
+        self.db.execute("UPDATE calls SET result_summary=?, result_ref=? WHERE call_id='W1'",
+                        (summary, result_ref))
+        self.db.commit()
+        self.assertEqual("W11", policy.source_evidence(self.root, "W1", None)["quality_ref"])
+
+        self.db.execute("UPDATE works SET result_ref=NULL WHERE work_ref='W1'")
+        self.db.commit()
+        with self.assertRaisesRegex(policy.Block, "PACKAGE_INVALID"):
+            policy.source_evidence(self.root, "W1", None)
+
     def test_background_publication_uses_hash_bound_receipt_mirror(self):
         line, = self.db.execute("SELECT result_summary FROM calls WHERE call_id='W11'").fetchone()
         receipt = json.loads(line[len(policy.quality.PREFIX):])
@@ -178,7 +202,7 @@ class XiaohongshuPublishTest(unittest.TestCase):
                   "editorial_priority": "standard"} for flow, score in
                  [(first_flow, 72), ("FLOW-20261217-02", 84), ("FLOW-20261217-03", 69)]]
         real_shortlist = xhs_daily.shortlist
-        with (patch.object(xhs_daily.planning, "live_pool", return_value=(4, [])),
+        with (patch.object(xhs_daily.planning, "live_pool_state", return_value=(4, {"active": [], "backups": []})),
               patch.object(xhs_daily.planning, "eligible_cards", return_value=cards),
               patch.object(xhs_daily, "shortlist", side_effect=lambda r, w, n: real_shortlist(r, w, n, self.home))):
             self.current = datetime(2026, 12, 17, 3, 29, 59, tzinfo=timezone.utc)
@@ -214,7 +238,7 @@ class XiaohongshuPublishTest(unittest.TestCase):
             self.current += timedelta(minutes=1)
             return publisher.submit(self.worker, schedule.job_id(work), fake_connector)
 
-        with (patch.object(xhs_daily.planning, "live_pool", return_value=(1, [])),
+        with (patch.object(xhs_daily.planning, "live_pool_state", return_value=(1, {"active": [], "backups": []})),
               patch.object(xhs_daily.planning, "eligible_cards", side_effect=lambda *args: cards),
               patch.object(xhs_daily, "shortlist", side_effect=lambda r, w, n: real_shortlist(r, w, n, self.home))):
             regular = publisher.daily_pick(self.root, self.worker)
@@ -250,7 +274,7 @@ class XiaohongshuPublishTest(unittest.TestCase):
         self.account["auto_select_daily"] = True
         self.configure_account()
         real_shortlist = xhs_daily.shortlist
-        with (patch.object(xhs_daily.planning, "live_pool", return_value=(1, [])),
+        with (patch.object(xhs_daily.planning, "live_pool_state", return_value=(1, {"active": [], "backups": []})),
               patch.object(xhs_daily.planning, "eligible_cards", return_value=[]),
               patch.object(xhs_daily, "shortlist", side_effect=lambda r, w, n: real_shortlist(r, w, n, self.home))):
             result = publisher.daily_pick(self.root, self.worker)
@@ -265,7 +289,8 @@ class XiaohongshuPublishTest(unittest.TestCase):
         launch = "FLOW-20261217-02"
         expired = "FLOW-20261217-03"
         self.delivery("W2", "W12", launch, "major_launch")
-        self.delivery("W3", "W13", expired)
+        self.delivery("W3", "W13", expired,
+                      source_published_at="2026-12-15T22:00:00+08:00")
         self.account["auto_select_daily"] = True
         self.account["windows"] = {str(day): [["10:00", "12:00"], ["14:00", "16:00"]]
                                    for day in range(1, 8)}
@@ -277,7 +302,7 @@ class XiaohongshuPublishTest(unittest.TestCase):
                      (expired, 98, "standard", "2026-12-17T10:00:00+08:00")]]
         self.current = datetime(2026, 12, 17, 2, 5, tzinfo=timezone.utc)
         real_shortlist = xhs_daily.shortlist
-        with (patch.object(xhs_daily.planning, "live_pool", return_value=(1, [])),
+        with (patch.object(xhs_daily.planning, "live_pool_state", return_value=(1, {"active": [], "backups": []})),
               patch.object(xhs_daily.planning, "eligible_cards", return_value=cards),
               patch.object(xhs_daily, "shortlist", side_effect=lambda r, w, n: real_shortlist(r, w, n, self.home))):
             result = publisher.daily_pick(self.root, self.worker)
@@ -286,6 +311,30 @@ class XiaohongshuPublishTest(unittest.TestCase):
             self.assertEqual("W3", result["excluded"][0]["work"])
             self.assertEqual("W2", result["registration"]["work"])
             self.assertEqual("day_reserved_or_used", publisher.daily_pick(self.root, self.worker)["status"])
+
+    def test_quality_cleared_backup_is_selectable_until_its_source_deadline(self):
+        from opsloop import xhs_daily
+
+        self.current = datetime(2026, 12, 17, 5, 55, tzinfo=timezone.utc)
+        published = self.current - timedelta(hours=30)
+        self.account.update(daily_limit=3)
+        self.configure_account()
+        backup = {"score": 70, "angle_ref": "backup@1",
+                  "evidence": [{"source_published_at": published.isoformat()}],
+                  "score_detail": {"freshness": {"basis": published.isoformat()}}}
+        self.flow = xhs_daily.planning.flow_for(backup, None)
+        self.delivery("W2", "W12", self.flow, source_published_at=published.isoformat())
+        pool = {"active": [], "backups": [{"angles": [backup]}]}
+        with patch.object(xhs_daily.planning, "live_pool_state", return_value=(1, pool)):
+            result = xhs_daily.shortlist(self.root, self.worker, self.current, self.home)
+            self.assertEqual(["W2"], [item["work"] for item in result["candidates"]])
+            self.assertEqual("fallback", result["recommended"]["selection_reason"])
+            self.assertEqual((published + timedelta(hours=36)).isoformat(),
+                             result["recommended"]["editorial_expires_at"])
+            self.current += timedelta(hours=6, seconds=1)
+            result = xhs_daily.shortlist(self.root, self.worker, self.current, self.home)
+            self.assertEqual([], result["candidates"])
+            self.assertEqual("SOURCE_OVER_36_HOURS", result["excluded"][0]["reason"])
 
     def test_daily_does_not_select_superseded_delivery_under_review(self):
         from opsloop import xhs_daily
@@ -299,7 +348,7 @@ class XiaohongshuPublishTest(unittest.TestCase):
         card = {"flow": self.flow, "score": 80, "handoff_until": "2026-12-17T16:00:00+08:00",
                 "editorial_priority": "standard"}
         real_shortlist = xhs_daily.shortlist
-        with (patch.object(xhs_daily.planning, "live_pool", return_value=(1, [])),
+        with (patch.object(xhs_daily.planning, "live_pool_state", return_value=(1, {"active": [], "backups": []})),
               patch.object(xhs_daily.planning, "eligible_cards", return_value=[card]),
               patch.object(xhs_daily, "shortlist", side_effect=lambda r, w, n: real_shortlist(r, w, n, self.home))):
             result = publisher.daily_pick(self.root, self.worker)

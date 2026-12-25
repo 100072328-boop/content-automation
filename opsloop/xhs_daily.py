@@ -4,7 +4,7 @@ from datetime import datetime, time, timedelta
 import sqlite3
 
 from . import editorial_cadence as cadence, planning_handoff as planning
-from . import hot_topics, quality_receipt as quality, xhs_policy as policy, xhs_schedule as schedule
+from . import content_expiry, hot_topics, quality_receipt as quality, xhs_policy as policy, xhs_schedule as schedule
 from .production_receipt import graphic_works
 from .project_control import ProjectGate
 from .publish_archive import aware_time
@@ -35,55 +35,70 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
         not intent.get("editorial_expires_at") or aware_time(intent["editorial_expires_at"]) > now
         or (worker / schedule.ATTEMPTS / f'{intent["job_id"]}.json').is_file()
     )]
-    revision, slots = planning.live_pool(root, now)
-    cards = {card["flow"]: card for card in planning.eligible_cards(slots, now, reset)
-             if cadence.qualified(card)}
+    revision, pool = planning.live_pool_state(root, now)
     result["pool_revision"] = revision
-    # Confirm the live artifact directory is visible to this process before interpreting an empty shortlist.
+    if pool is None:
+        return dict(result, status="topic_pool_unverified", recommended=None)
+    live = {card["flow"]: card for card in planning.eligible_cards(pool["active"], now, reset)}
+    cards = dict(live)
+    for category in ("active", "backups"):
+        for slot in pool[category]:
+            for angle in slot["angles"]:
+                flow = planning.flow_for(angle, reset)
+                deadline = content_expiry.published_deadline(
+                    angle["evidence"], angle["score_detail"]["freshness"]["basis"])
+                if deadline is not None:
+                    cards.setdefault(flow, {**angle, "flow": flow, "handoff_until": deadline.isoformat()})
+
+    # Confirm the artifact directory is visible before interpreting an empty shortlist.
     list((root / "交付").iterdir())
     roles = planning.harness_roles(home, root, quality.ROLE_NAMES)
     uri = (home / "coordination.sqlite").resolve().as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True, timeout=4)) as db:
         db.row_factory = sqlite3.Row
-        db.execute("BEGIN")
-        prior, latest = {}, {}
+        recent = {}
+        prior = {}
         for row in graphic_works(db, roles, root):
             tag = quality.SOURCE_TITLE.match(row["title"])
             if not tag:
                 continue
-            prior[row["work_ref"]] = tag[1]
-            if quality.delivered(row) and not quality.graphic_handoff.retired(root, tag[1], row["work_ref"]):
-                latest.setdefault(tag[1], row["work_ref"])
-        managed = {prior.get(intent["work"]) for intent in existing}
-        reviews = quality.receipts(db, roles, root, limit=1000)
+            flow, work = tag[1], row["work_ref"]
+            prior[work] = flow
+            if quality.delivered(row) and not quality.graphic_handoff.retired(root, flow, work):
+                if flow in cards or not content_expiry.expired(content_expiry.work_deadline(row["delivered_at"]), now):
+                    recent.setdefault(flow, work)
+    managed = {prior.get(intent["work"]) for intent in existing}
     submitted = planning.event_already_submitted(cards.values(), worker)
-    # A current review and the exact reviewed asset bytes are rechecked independently by the publisher.
-    seen = set()
-    for receipt in reviews:
-        flow, work = receipt["flow"], receipt["sourceWork"]
-        if flow not in cards or flow in managed or flow in seen or latest.get(flow) != work:
-            continue
-        if receipt.get("code") != "QUALITY_CLEAR":
-            continue
-        card = cards[flow]
-        context = card.get("event_context")
-        event_id = hot_topics.identity(context) if hot_topics.valid_context(context) else None
-        if flow in submitted:
-            result["excluded"].append({"work": work, "reason": "EVENT_ALREADY_MANAGED"})
-            continue
-        hot = cadence.hot_priority(card) < 2
-        if not hot and today:
-            continue
+    for flow, work in recent.items():
+        card = cards.get(flow)
+        hot = flow in live and cadence.hot_priority(card) < 2
         try:
+            if flow in managed:
+                raise policy.Block("DRAFT_ALREADY_MANAGED")
+            if flow in submitted:
+                raise policy.Block("EVENT_ALREADY_MANAGED")
+            if card is None:
+                raise policy.Block("TOPIC_NOT_CURRENT")
+            if not cadence.qualified(card):
+                raise policy.Block("BELOW_PRODUCTION_THRESHOLD")
+            if not hot and today:
+                raise policy.Block("DAILY_FALLBACK_ALREADY_RESERVED_OR_USED")
             evidence = policy.source_evidence(root, work, reset, home=home)
             _, rights_end = policy.content(evidence, now)
-            deadline = min(aware_time(card["handoff_until"]), rights_end, midnight)
+            deadline = min(rights_end, midnight)
+            if hot:
+                deadline = min(deadline, aware_time(card["handoff_until"]))
+            elif source_end := content_expiry.published_deadline(
+                    card.get("evidence", []), card.get("score_detail", {}).get("freshness", {}).get("basis")):
+                deadline = min(deadline, source_end)
             not_before = now if hot else max(now, decision_time)
             start, end = schedule.select_slot(worker, probe, account, zone, not_before, deadline)
         except policy.Block as error:
-            result["excluded"].append({"work": work, "reason": str(error)})
+            if len(result["excluded"]) < 15:
+                result["excluded"].append({"work": work, "flow": flow, "reason": str(error)})
             continue
-        seen.add(flow)
+        context = card.get("event_context")
+        event_id = hot_topics.identity(context) if hot_topics.valid_context(context) else None
         result["candidates"].append({"work": work, "flow": flow, "title": evidence["title"],
                                      "quality_ref": evidence["quality_ref"], "score": card["score"],
                                      "priority_score": card.get("priority_score"), "priority_detail": card.get("priority_detail"),

@@ -435,6 +435,25 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(evidence.material, body.strip())
         reader.read.assert_not_called()
 
+    def test_infoq_uses_the_matching_article_epoch_over_rss_time(self):
+        url = "https://www.infoq.cn/article/story123"
+        published = self.now.replace(microsecond=0) - timedelta(hours=20)
+        rss_time = (published + timedelta(hours=8)).isoformat()
+        signal = {**self.signal, "canonical_url": url, "source_published_at": rss_time}
+        source = {"name": "InfoQ 中文站", "allowed_hosts": ["www.infoq.cn"]}
+        payload = [
+            {"uuid": 1, "publish_time": 2}, "unrelated", int((published - timedelta(days=2)).timestamp() * 1000),
+            {"uuid": 4, "publish_time": 5}, "story123", int(published.timestamp() * 1000),
+        ]
+        body = "The reporter tested the configurable review queue. " * 4
+        html = f'<title>Report</title><p>{body}</p><script id="__NUXT_DATA__">{json.dumps(payload)}</script>'
+        reader = Mock()
+        reader.read.return_value = (url, auto_topic_review.Page(html, url=url))
+        evidence = auto_topic_review.trusted_article(reader, signal, source, "media", {}, self.now)
+        self.assertEqual(published, evidence.published)
+        with self.assertRaises(auto_topic_review.WaitingForSource):
+            auto_topic_review.trusted_article(reader, signal, source, "media", {}, self.now + timedelta(hours=5))
+
     def test_review_indexes_resolve_to_exact_source_evidence(self):
         date = selection.timestamp(self.source_time)
         original = "The issuer confirms Dogwood supports configurable review queues."

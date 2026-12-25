@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import stat
-from . import content_expiry, publish_archive
+from . import content_expiry, planning_handoff, publish_archive
 
 IMAGE_SIGNATURES = {".png": b"\x89PNG\r\n\x1a\n", ".jpg": b"\xff\xd8\xff", ".jpeg": b"\xff\xd8\xff"}
 MANIFEST_LINK = re.compile(r"\]\(<?([^<>\r\n()]+\.json)>?\)")
@@ -18,9 +18,17 @@ MAX_CARD_BYTES = 12 * 1024 * 1024
 def graphic_works(db, matches, root, ref=None, *, role="article"):
     if role not in matches or "control" not in matches:
         return []
-    return db.execute("""
+    result_binding = "NULL"
+    if role != "quality":
+        child_columns = {column[1] for column in db.execute("PRAGMA table_info(works)")}
+        call_columns = {column[1] for column in db.execute("PRAGMA table_info(calls)")}
+        if {"result_ref", "result_summary"} <= child_columns and "result_ref" in call_columns:
+            result_binding = ("CASE WHEN c.result_ref=child.result_ref AND c.result_summary=child.result_summary"
+                              " THEN c.result_ref END")
+    rows = db.execute(f"""
         SELECT child.work_ref, child.title, child.status AS work_status,
-               c.status, c.delivery_status, c.created_at, c.delivered_at, c.result_summary
+               c.status, c.delivery_status, c.created_at, c.delivered_at, c.result_summary,
+               {result_binding} AS verified_result_ref
         FROM calls c
         JOIN works parent ON parent.work_id=c.parent_work_id AND parent.bot_id=c.caller_bot_id
         JOIN works child ON child.work_id=c.child_work_id AND child.bot_id=c.callee_bot_id
@@ -33,6 +41,25 @@ def graphic_works(db, matches, root, ref=None, *, role="article"):
           AND child.work_ref IS NOT NULL AND (? IS NULL OR child.work_ref=?)
         ORDER BY c.created_at DESC, c.call_id DESC
     """, (matches["control"][0], matches[role][0], str(root), str(root), ref, ref)).fetchall()
+    address = next(filename for _, name, filename in db.execute("PRAGMA database_list") if name == "main")
+    if not address:
+        return rows
+    home = Path(address).parent
+    return [dict(row, result_summary=delivery_result(home, row["verified_result_ref"], row["result_summary"]))
+            if row["verified_result_ref"] else row for row in rows]
+
+
+def delivery_result(home, result_ref, summary):
+    if not result_ref or len(summary or "") != planning_handoff.RESULT_SUMMARY_LIMIT:
+        return summary
+    full = planning_handoff.full_handoff_result(home, result_ref, summary)
+    if full is None:
+        return summary
+    lines = [line.strip() for line in full.splitlines()
+             if line.strip().startswith(("图文回执 ", "视频回执 "))]
+    if len(lines) == 1 and STRUCTURED_RECEIPT.fullmatch(lines[0]):
+        return lines[0]
+    return summary
 
 
 def local_file(folder, name):

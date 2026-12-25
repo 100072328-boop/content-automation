@@ -84,7 +84,8 @@ class ComponentTests(unittest.TestCase):
             validate_source(dict(self.source, poll_enabled=True), True)
 
     def test_article_manual_job_is_idempotent_after_restart(self):
-        config = json.loads((Path(__file__).resolve().parents[1] / "config/collector-sources.json").read_text())
+        config = json.loads((Path(__file__).resolve().parents[1] /
+                             "harness-config/runtime-configs/collector-sources.json").read_text())
         config.pop("ai_watch", None)
         config = copy.deepcopy(config)
         config["sources"] = [self.source]

@@ -60,7 +60,7 @@ def plain(value):
 
 
 class Page(HTMLParser):
-    def __init__(self, html):
+    def __init__(self, html, *, url=""):
         super().__init__()
         self.title = ""
         self.links = []
@@ -68,6 +68,9 @@ class Page(HTMLParser):
         self.paragraphs = []
         self.tag = None
         self.parts = []
+        parsed = urlsplit(url)
+        match = re.fullmatch(r"/article/([A-Za-z0-9]+)/?", parsed.path)
+        self.infoq_id = match[1] if match and parsed.hostname == "www.infoq.cn" else None
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
@@ -80,6 +83,8 @@ class Page(HTMLParser):
                 self.title = attrs.get("content", "")
         elif tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
+        elif tag == "script" and self.infoq_id and attrs.get("id") == "__NUXT_DATA__":
+            self.tag, self.parts = "infoq-data", []
         elif tag in ("p", "h1", "li", "title") or tag == "script" and attrs.get("type") == "application/ld+json":
             self.tag, self.parts = tag, []
 
@@ -88,10 +93,14 @@ class Page(HTMLParser):
             self.parts.append(data)
 
     def handle_endtag(self, tag):
-        if self.tag != tag:
+        if self.tag != tag and not (tag == "script" and self.tag == "infoq-data"):
             return
+        kind = self.tag
         raw = "".join(self.parts)
         self.tag, self.parts = None, []
+        if kind == "infoq-data":
+            self.infoq_publication(raw)
+            return
         if tag == "script":
             try:
                 obj = json.loads(raw)
@@ -105,6 +114,26 @@ class Page(HTMLParser):
             self.title = self.title or plain(raw)
         elif len(plain(raw)) >= 30:
             self.paragraphs.append(plain(raw))
+
+    def infoq_publication(self, raw):
+        # InfoQ's page stores the article UUID and epoch milliseconds as table references.
+        # RSS entries have been observed with local clock times mislabeled as GMT.
+        try:
+            values = json.loads(raw)
+        except ValueError:
+            return
+        if not isinstance(values, list):
+            return
+
+        def resolve(index):
+            return values[index] if type(index) is int and 0 <= index < len(values) else None
+
+        for entry in values:
+            if not isinstance(entry, dict) or resolve(entry.get("uuid")) != self.infoq_id:
+                continue
+            epoch = resolve(entry.get("publish_time"))
+            if type(epoch) is int and 10**12 <= epoch < 10**13:
+                self.dates.append(datetime.fromtimestamp(epoch / 1000, timezone.utc).isoformat())
 
 
 def page_url(url):
@@ -169,7 +198,7 @@ class EvidenceReader:
         final, html = self.download(url, [host], 3 * 1024 * 1024)
         if not rules.can_fetch(AGENT, final):
             raise ValueError("原文重定向至未开放自动读取的路径")
-        self.pages[key] = (final, Page(html))
+        self.pages[key] = (final, Page(html, url=final))
         return self.pages[key]
 
 
@@ -471,7 +500,7 @@ production_feasibility 的 5 档要求核心资料和所需素材路径齐备，
     guide += """\nlocator_id 填 source.passages 中最直接支持 claim 的整数编号。把 claim 限定为该段能直接支持的事实。
 需要 event_context 时，entity 必须使用所选原文段中的实际拼写，不翻译、不添加型号或泛称。用 entity_locator_id 填含该拼写的 source.passages 编号。只有真实同事件才使用已有锚点。独立案例、方法或实测没有可聚合的热点主体时填 null。首发及媒体时间原句仍须逐字引用。"""
     if evidence.category == "media":
-        guide += """\n将本篇报道披露的新消息本身作为选题时，返回 report_as_event=true。题名用 source.publisher 的原名说明谁报道了什么，事实按报道归因。有原文可定位的事件主体时，event_context 使用本篇报道的地址。注明消息实际阶段，已知旧事件的重述和同一消息的重复转载不能以刊发时间刷新。已有同一事件时沿用其事件锚点。"""
+        guide += """\n将本篇报道披露的新消息本身作为选题时，返回 report_as_event=true。题名用 source.publisher 的原名说明谁报道了什么，事实按报道归因。如果填写 event_context，工作题名 title 须含 entity 的同一原文拼写，并以本篇报道为锚点。没有可聚合的具体主体时，event_context 填 null。注明消息实际阶段，已知旧事件的重述和同一消息的重复转载不能以刊发时间刷新。已有同一事件时沿用其事件锚点。"""
     if trending:
         guide += "\n本条已有可追溯的近期升温信号，优先在眼前可定位的材料内找到可及时交接的角度。"
     payload = {
@@ -795,6 +824,9 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
     policy = candidate_review.protected_json(base / "config" / "b04-auto-review.json")
     if policy["project_id"] != selection.PROJECT:
         raise ValueError("自动复核项目配置不符")
+    model_limit = policy.get("model_calls_per_run", MODEL_LIMIT)
+    if type(model_limit) is not int or not 1 <= model_limit <= RUN_LIMIT:
+        raise ValueError("自动复核模型调用额度无效")
     config = json.loads((state_dir / "config.json").read_text(encoding="utf8"))
     registry = {source["source_id"]: source for source in read_json(base / "config" / "collector-sources.json", {})["sources"]
                 if source.get("enabled") and source.get("license_status") == analyzer.LICENSE}
@@ -839,7 +871,7 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
     prepared.sort(key=priority)
     reader = EvidenceReader()
     statuses = dict(old) if signal_id else {}
-    slots = {"remaining": MODEL_LIMIT}
+    slots = {"remaining": model_limit}
     attempts = 0
     submitted = 0
     for candidate, matches, attention in prepared:
@@ -913,6 +945,7 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
         "state": "checked" if gate.state()["mode"] == "running" else "paused",
         "checked_at": now_utc().isoformat(), "reset_at": state["lastResetAt"], "policy_hash": policy_hash,
         "attempted": attempts, "submitted": submitted,
+        "model_calls": model_limit - slots["remaining"], "model_call_limit": model_limit,
         "last_submission_at": now_utc().isoformat() if submitted else previous.get("last_submission_at"),
         "counts": dict(Counter(value["state"] for value in statuses.values())),
         "pool_revision": maintained.get("pool_revision"), "pool_count": maintained.get("active_count"),

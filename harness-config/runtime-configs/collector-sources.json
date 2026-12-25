@@ -207,7 +207,10 @@
     "recovery_seconds": 86400,
     "reserved_requests": 6,
     "retry_jitter_seconds": 10,
-    "scope_request_limit": 24
+    "scope_request_limit": 24,
+    "scope_request_limits": {
+      "rsshub-x-public": 30
+    }
   },
   "schema_version": "1.1",
   "settings": {

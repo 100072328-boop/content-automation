@@ -13,7 +13,8 @@ from opsloop.scheduler import Scheduler, stamp
 
 class BrowserArticleTests(unittest.TestCase):
     def setUp(self):
-        self.config = json.loads((Path(__file__).resolve().parents[1] / "config/collector-sources.json").read_text())
+        self.config = json.loads((Path(__file__).resolve().parents[1] /
+                                  "harness-config/runtime-configs/collector-sources.json").read_text())
         self.config.pop("ai_watch", None)
         self.source = copy.deepcopy(self.config["sources"][0])
         self.source.update(platform_id="zhihu", format="browser_article", capture_body=True,

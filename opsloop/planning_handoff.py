@@ -112,8 +112,8 @@ def harness_roles(home, root, names):
     return matches
 
 
-def full_brief_line(home, result_ref, summary):
-    """Recover a single final receipt from the full result of a truncated handoff."""
+def full_handoff_result(home, result_ref, summary):
+    """Read a complete Harness result only when it extends the exact stored summary."""
     if not result_ref or not RESULT_FILE.fullmatch(result_ref):
         return None
     path = home / "handoff-results" / result_ref
@@ -125,6 +125,13 @@ def full_brief_line(home, result_ref, summary):
     except (OSError, UnicodeError):
         return None
     if not len(summary) < len(full) <= RESULT_FILE_LIMIT or not full.startswith(summary):
+        return None
+    return full
+
+
+def full_brief_line(home, result_ref, summary):
+    full = full_handoff_result(home, result_ref, summary)
+    if full is None:
         return None
     lines = full.rstrip().splitlines()
     if lines[-1].startswith(BRIEF_PREFIX) and sum(line.startswith(BRIEF_PREFIX) for line in lines) == 1:

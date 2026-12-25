@@ -147,6 +147,10 @@ class Scheduler:
                    "queue_clear_seconds","failure_alert_count","budget_warning_percent","heartbeat_timeout_seconds")
         if any(type(self.policy.get(key)) is not int or self.policy[key] <= 0 for key in numbers):
             raise rss.CollectionError("采集调度配置缺少正整数参数")
+        overrides = self.policy.get("scope_request_limits", {})
+        if (not isinstance(overrides, dict)
+                or any(not scope.strip() or type(cap) is not int or cap <= 0 for scope, cap in overrides.items())):
+            raise rss.CollectionError("采集共享范围额度须为正整数")
         for key in ("reserved_requests", "retry_jitter_seconds"):
             if type(self.policy.get(key)) is not int or self.policy[key] < 0:
                 raise rss.CollectionError("无效调度参数 " + key)
@@ -641,11 +645,12 @@ class Scheduler:
                 and not (job["mode"] in ("live","baseline") and job["attempts"])):
             source_limit -= min(source_limit - 1, self.policy["reserved_requests"])
         project_limit, global_limit = self._total_caps(now)
+        scope_limit = self.policy.get("scope_request_limits", {}).get(scope, self.policy["scope_request_limit"])
         budgets = [
             ("r.project_id=? AND r.source_id=?", identity, source_limit),
             ("r.project_id=?", (self.project,), project_limit),
             ("1=1", (), global_limit),
-            ("r.id IN (SELECT request_id FROM dispatch_requests WHERE scope=?)", (scope,), self.policy["scope_request_limit"]),
+            ("r.id IN (SELECT request_id FROM dispatch_requests WHERE scope=?)", (scope,), scope_limit),
         ]
         if self._extra_active(now):
             lane_condition = self._lane_condition(lane)

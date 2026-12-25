@@ -54,6 +54,29 @@ class SchedulerTests(unittest.TestCase):
         }
         self.config["scheduler"]["coverage_trial"].update(params)
 
+    def test_scope_request_override_does_not_increase_other_shared_quotas(self):
+        self.config["scheduler"].update(scope_request_limit=1, scope_request_limits={"rsshub-x-public": 2})
+        scheduler = self.open()
+        now = stamp(self.clock)
+        hour_ago = stamp(self.clock - timedelta(hours=1))
+        job = {"target_url": None, "reason": "scheduled", "mode": "live", "attempts": 0}
+
+        def record_request(scope):
+            request = scheduler.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                           (scheduler.project, "another-source", hour_ago))
+            scheduler.db.execute("INSERT INTO dispatch_requests(request_id,scope,budget_lane) VALUES(?,?,?)",
+                                 (request.lastrowid, scope, "routine"))
+
+        x_source = dict(self.source, request_scope="rsshub-x-public")
+        other_source = dict(self.source, request_scope="default-public")
+        with scheduler.db:
+            record_request("rsshub-x-public")
+            record_request("default-public")
+            self.assertLessEqual(scheduler._request_ready_at(x_source, job, now)[0], now)
+            self.assertGreater(scheduler._request_ready_at(other_source, job, now)[0], now)
+            record_request("rsshub-x-public")
+            self.assertGreater(scheduler._request_ready_at(x_source, job, now)[0], now)
+
     def test_news_index_detail_uses_separate_quota_and_preserves_signal_identity(self):
         source = {
             "source_id": "thinking-news", "name": "Thinking Machines Lab",

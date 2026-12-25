@@ -661,7 +661,7 @@ class Resilience:
             media = "video" if role == "video" else "article"
             return production_receipt.verify_receipt(
                 self.root, work_ref=work_ref, flow=flow, project=PROJECT,
-                result_summary=result_summary, media=media,
+                result_summary=production_receipt.delivery_result(self.home, result_ref, result_summary), media=media,
             )
         return self._substantive_result(result_summary, result_ref)
 
