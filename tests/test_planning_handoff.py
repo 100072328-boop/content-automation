@@ -32,9 +32,9 @@ class PlanningQuotaTest(unittest.TestCase):
         with closing(sqlite3.connect(self.db)) as db:
             db.executescript('''
                 CREATE TABLE works (work_id,bot_id,parent_work_id,workspace_dir,visibility,privacy_scoped,
-                                    work_ref,status,title,created_at);
+                                    work_ref,status,title,created_at,result_ref,result_summary);
                 CREATE TABLE calls (call_id,parent_work_id,child_work_id,caller_bot_id,callee_bot_id,
-                                    visible_scope,status,delivery_status,delivered_at,result_summary,created_at);
+                                    visible_scope,status,delivery_status,delivered_at,result_summary,created_at,result_ref);
             ''')
         self.pool = self.root / 'data/selection' / f'{planning.PROJECT}.sqlite'
         self.cards = []
@@ -73,11 +73,11 @@ class PlanningQuotaTest(unittest.TestCase):
         call = work if call is None else call
         delivery = 'delivered' if delivered is not None else 'pending'
         with closing(sqlite3.connect(self.db)) as db, db:
-            db.execute('INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?,?)',
+            db.execute('INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?,?,NULL,NULL)',
                        (p, sender, None, str(self.root), 'direct', 0, None, 'done', 'parent', millis(-5)))
-            db.execute('INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?,?)',
+            db.execute('INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?,?,NULL,NULL)',
                        (c, role, p, str(self.root), 'direct', 0, f'W{n}', work, title, millis(-5)))
-            db.execute('INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+            db.execute('INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?,?,?,NULL)',
                        (n, p, c, sender, role, 'direct', call, delivery,
                         millis(delivered) if delivered is not None else None, receipt, millis(-5)))
 

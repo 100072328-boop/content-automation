@@ -36,9 +36,9 @@ class GraphicHandoffTest(unittest.TestCase):
         with closing(sqlite3.connect(self.database)) as db:
             db.executescript("""
                 CREATE TABLE works (work_id,bot_id,parent_work_id,workspace_dir,visibility,privacy_scoped,
-                                    work_ref,status,title);
+                                    work_ref,status,title,result_ref,result_summary);
                 CREATE TABLE calls (call_id,parent_work_id,child_work_id,caller_bot_id,callee_bot_id,
-                                    visible_scope,status,delivery_status,delivered_at,result_summary,created_at);
+                                    visible_scope,status,delivery_status,delivered_at,result_summary,created_at,result_ref);
             """)
         for target, attribute, result in (
             (planning_handoff, "live_pool", (9, [])),
@@ -54,11 +54,11 @@ class GraphicHandoffTest(unittest.TestCase):
         work_state, delivery = (("running", "pending") if status == "open" else (status, "delivered"))
         now = int(NOW.timestamp() * 1000)
         with closing(sqlite3.connect(self.database)) as db, db:
-            db.execute("INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?)",
+            db.execute("INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?,NULL,NULL)",
                        (parent, sender, None, str(self.root), "direct", 0, None, "running", "任务"))
-            db.execute("INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?)",
+            db.execute("INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?,NULL,NULL)",
                        (child, receiver, parent, str(self.root), "direct", 0, f"W{number}", work_state, title))
-            db.execute("INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            db.execute("INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?,?,?,NULL)",
                        (number, parent, child, sender, receiver, "direct", status, delivery,
                         now if delivery == "delivered" else None, result, now + number))
 
@@ -80,6 +80,32 @@ class GraphicHandoffTest(unittest.TestCase):
         self.add_assignment(12, "control", "article", f"[{FLOW} 自动图文制作] 测试", "open")
         self.assertEqual(self.run_bridge()["items"], [])
         self.assertEqual(self.run_bridge("verify", FLOW, "W12")["item"]["brief"], ["受众", "结构", "风险"])
+
+    def test_truncated_brief_requires_a_matching_delivered_result(self):
+        focus = {"plan_required": True, "claim_ref": "fact@1"}
+        self.card["editorial_focus"] = focus
+        receipt = {"decision": "接单", "title": self.card["title"], "focus_claim_ref": "fact@1",
+                   "brief": ["受众", "结构", "风险"]}
+        line = "策划回执 " + json.dumps(receipt, ensure_ascii=False)
+        summary = "校对记录" * 500
+        ref = "01234567-89ab-cdef-0123-456789abcdef.txt"
+        folder = self.home / "handoff-results"
+        folder.mkdir()
+        full_result = folder / ref
+        self.add_assignment(10, "topics", "planning", f"[{FLOW} 策划直交]【真实内部策划】", "done", summary)
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.execute("UPDATE calls SET result_ref=? WHERE call_id=10", (ref,))
+        full_result.write_text(f"{summary}\n{line}", encoding="utf-8")
+        self.assertEqual(self.run_bridge()["items"], [])
+
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.execute("UPDATE works SET result_ref=?, result_summary=? WHERE work_ref='W10'", (ref, summary))
+        full_result.write_text(f"异{summary}\n{line}", encoding="utf-8")
+        self.assertEqual(self.run_bridge()["items"], [])
+        full_result.write_text(f"{summary}\n{line}\n{line}", encoding="utf-8")
+        self.assertEqual(self.run_bridge()["items"], [])
+        full_result.write_text(f"{summary}\n{line}", encoding="utf-8")
+        self.assertEqual([item["planning_work"] for item in self.run_bridge()["items"]], ["W10"])
 
     def test_twenty_daily_places_keep_three_concurrent_and_launch_reservation(self):
         cards = [dict(self.card, flow=f"FLOW-20261216-{i:016d}") for i in range(1, 22)]

@@ -44,6 +44,8 @@ def active_flows(root, now):
 def call_rows(db, root, sender, recipient):
     return db.execute("""
         SELECT c.status, c.delivery_status, c.created_at, c.delivered_at, c.result_summary,
+               CASE WHEN c.result_ref=child.result_ref AND c.result_summary=child.result_summary
+                    THEN c.result_ref END AS result_ref,
                child.work_ref, child.status AS work_status, child.title
         FROM calls c
         JOIN works parent ON parent.work_id=c.parent_work_id AND parent.bot_id=c.caller_bot_id
@@ -137,7 +139,7 @@ def run(root, home, now, action, flow=None, work=None):
             continue
         delivered = plan["delivered_at"]
         valid_plan = delivered and (not reset or delivered / 1000 > selection.timestamp(reset).timestamp())
-        brief = planning.brief_receipt(plan, card) if valid_plan else None
+        brief = planning.brief_receipt(plan, card, home=home) if valid_plan else None
         if not brief:
             excluded.append({"flow": key, "planning_work": plan["work_ref"], "reason": "no_accepted_brief"})
             continue

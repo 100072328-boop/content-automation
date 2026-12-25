@@ -18,6 +18,10 @@ HARNESS_HOME = Path.home() / ".dsh/bot"
 BEIJING = timezone(timedelta(hours=8))
 MAX_ATTEMPTS = 2
 BATCH_SIZE = 5
+RESULT_SUMMARY_LIMIT = 2000
+RESULT_FILE_LIMIT = 128 * 1024
+BRIEF_PREFIX = "策划回执 "
+RESULT_FILE = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.txt")
 FINISHED_STATUSES = {"done", "failed", "stopped"}
 ROLE_NAMES = {
     "跨行业内容总控bot": "control",
@@ -108,17 +112,41 @@ def harness_roles(home, root, names):
     return matches
 
 
-def brief_receipt(row, card):
+def full_brief_line(home, result_ref, summary):
+    """Recover a single final receipt from the full result of a truncated handoff."""
+    if not result_ref or not RESULT_FILE.fullmatch(result_ref):
+        return None
+    path = home / "handoff-results" / result_ref
+    try:
+        if path.is_symlink() or not path.is_file():
+            return None
+        with path.open(encoding="utf-8", newline="") as result:
+            full = result.read(RESULT_FILE_LIMIT + 1)
+    except (OSError, UnicodeError):
+        return None
+    if not len(summary) < len(full) <= RESULT_FILE_LIMIT or not full.startswith(summary):
+        return None
+    lines = full.rstrip().splitlines()
+    if lines[-1].startswith(BRIEF_PREFIX) and sum(line.startswith(BRIEF_PREFIX) for line in lines) == 1:
+        return lines[-1]
+    return None
+
+
+def brief_receipt(row, card, *, home=None):
     if (row["status"], row["work_status"], row["delivery_status"]) != ("done", "done", "delivered"):
         return None
-    lines = (row["result_summary"] or "").strip().splitlines()
+    summary = row["result_summary"] or ""
+    lines = summary.strip().splitlines()
     if not lines:
         return None
+    line = lines[0]
+    if home is not None and len(summary) == RESULT_SUMMARY_LIMIT:
+        line = full_brief_line(home, row["result_ref"], summary) or line
     focus = card.get("editorial_focus") or {}
     focus_required = focus.get("plan_required") is True
-    if lines[0].startswith("策划回执 "):
+    if line.startswith(BRIEF_PREFIX):
         try:
-            receipt = json.loads(lines[0].removeprefix("策划回执 "))
+            receipt = json.loads(line.removeprefix(BRIEF_PREFIX))
             if receipt["decision"] != "接单" or receipt["title"] != card["title"]:
                 return None
             if focus_required and receipt.get("focus_claim_ref") != focus["claim_ref"]:
@@ -147,6 +175,8 @@ def history(home, root, day_start):
         for row in db.execute("""
             SELECT w.title, w.status AS work_status, w.bot_id, w.created_at,
                    c.status, c.delivery_status, c.delivered_at, c.result_summary,
+                   CASE WHEN c.result_ref=w.result_ref AND c.result_summary=w.result_summary
+                        THEN c.result_ref END AS result_ref,
                    (c.visible_scope='direct' AND w.visibility='direct' AND parent.visibility='direct'
                     AND parent.workspace_dir=w.workspace_dir AND parent.privacy_scoped=0
                     AND w.parent_work_id=parent.work_id) AS formal_receipt
@@ -257,7 +287,7 @@ def publication_event_status(root, angle_ref, now, job_id=None):
     return None
 
 
-def daily_allocation(root, cards, prior, now, reset_at):
+def daily_allocation(root, cards, prior, now, reset_at, *, home):
     attempted = {flow for flow, chain in prior.items() if chain["started_today"]}
     known = {card["flow"]: card for card in cards if card["flow"] in attempted}
     known.update(historical_cards(root, attempted - known.keys(), reset_at))
@@ -270,7 +300,7 @@ def daily_allocation(root, cards, prior, now, reset_at):
         if now < deadline:
             continue  # Still eligible for the existing retry path.
         if any(row["delivered_at"] and row["delivered_at"] <= deadline.timestamp() * 1000
-               and brief_receipt(row, card) for row in chain["planning_receipts"]):
+               and brief_receipt(row, card, home=home) for row in chain["planning_receipts"]):
             continue  # A real, timely planning brief consumed today's place.
         released.add(flow)
     occupied = attempted - released
@@ -315,7 +345,7 @@ def run(root, home, now, requested=None, *, batch=False):
                   if any(status not in FINISHED_STATUSES
                          for role in ("topics", "planning")
                          for status in prior.get(card["flow"], {}).get(role, []))]
-        started, major_started, usage = daily_allocation(root, cards, prior, now, project["lastResetAt"])
+        started, major_started, usage = daily_allocation(root, cards, prior, now, project["lastResetAt"], home=home)
         ready = list(ready_cards(cards, prior))
         if active:
             ready = [(card, attempt) for card, attempt in ready if not selection.launch_priority.rank(card)]
