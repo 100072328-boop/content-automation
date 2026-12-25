@@ -38,6 +38,28 @@ class AnalyzePublicMetadataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "不能|未能"):
             analyzer.approve_output(self.reply, self.signals)
 
+    def test_unlocated_quote_stays_pending_without_blocking_valid_input(self):
+        first = dict(self.signals[0], source_id="sspai-consumer-rss", canonical_url="https://example.org/one")
+        second = dict(first, id=2, event_id="two", title="An earlier design was retired", canonical_url="https://example.org/two")
+        signals = [first, second]
+        bad = deepcopy(self.reply["clusters"][0])
+        bad.update(members=[2], origins=[[2]], topic="Unsupported model assertion")
+        bad["facts"][0].update(signal_id=2, claim="Made-up measured result", quote="not in the article")
+        bad["screening_findings"] = []
+        self.reply["clusters"].append(bad)
+        clusters = analyzer.approve_output(self.reply, signals, keep_unlocated_pending=True)
+        self.assertEqual(clusters[0]["facts"][0]["status"], "attributed")
+        self.assertEqual(clusters[1]["facts"][0]["status"], "pending")
+        self.assertEqual(clusters[1]["facts"][0]["quote"], second["title"])
+        self.assertNotIn("Made-up", json.dumps(clusters))
+        report = {"run_id": "batch", "input_refs": signals, "topic_clusters": clusters}
+        db = analyzer.open_results(":memory:")
+        self.addCleanup(db.close)
+        db.execute("INSERT INTO batches VALUES(?,?,?)", ("batch", analyzer.stamp(), json.dumps(report)))
+        with patch.object(analyzer, "load_inputs", return_value=signals):
+            [candidate] = analyzer.internal_candidates(db, {}, datetime.now(timezone.utc))["candidates"]
+        self.assertEqual(candidate["sources"][0]["id"], 1)
+
     def test_missing_fact_or_duplicate_origin_cannot_commit(self):
         with self.subTest(case="重复出处"):
             self.reply["clusters"][0]["origins"].append([1])

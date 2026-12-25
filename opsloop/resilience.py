@@ -1235,6 +1235,7 @@ class Resilience:
                 return None
 
             backup_flows = set()
+            pool_verified = False
             if project.get("mode") == "running" and any(
                 work["role"] == "quality" and work["status"] == "failed" and work["flow"]
                 and (work["expires_at"] is None or at <= work["expires_at"])
@@ -1247,7 +1248,8 @@ class Resilience:
                                         for slot in pool["active"] for card in slot["angles"]}
                         backup_flows = {planning_handoff.flow_for(card, project.get("lastResetAt"))
                                         for slot in pool["backups"] for card in slot["angles"]} - active_flows
-                except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+                        pool_verified = True
+                except (OSError, ValueError, TypeError, AttributeError, KeyError, sqlite3.Error):
                     pass
             replacements = {}
             for candidate in works:
@@ -1326,9 +1328,17 @@ class Resilience:
                                 (work["work_id"], resolution, fingerprint),
                             ).fetchone():
                                 continue
-                    if work["role"] == "quality" and work["flow"] in backup_flows:
-                        self._settle_transient_recovery(db, work, at, "abandoned", "topic_in_backup")
-                        continue
+                    if work["role"] == "quality":
+                        known_backup = work["flow"] in backup_flows
+                        if not pool_verified:
+                            known_backup = db.execute("""SELECT 1 FROM recoveries
+                                WHERE task_id=? AND kind='transient_failure' AND status='abandoned'
+                                AND progress_signature IS ?
+                                AND json_extract(detail_json,'$.resolution')='topic_in_backup'""",
+                                                      (work["work_id"], work["progress_signature"])).fetchone() is not None
+                        if known_backup:
+                            self._settle_transient_recovery(db, work, at, "abandoned", "topic_in_backup")
+                            continue
                     detail = {"fault": fault, "status": work["status"], "error": work["error_json"],
                               "progress_signature": work["progress_signature"]}
                     alert = self._alert(work["work_id"], work["work_ref"], work["flow"], "transient_failure", at, detail, db=db)

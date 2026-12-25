@@ -247,7 +247,7 @@ def open_results(path):
     return conn
 
 
-def approve_output(reply, signals, reviews=None):
+def approve_output(reply, signals, reviews=None, *, keep_unlocated_pending=False):
     inputs = {item["id"]: item for item in signals}
     if not isinstance(reply, dict) or set(reply) != {"clusters"}:
         raise ValueError("输出须含 clusters")
@@ -285,6 +285,7 @@ def approve_output(reply, signals, reviews=None):
         if not isinstance(facts, list) or len(facts) > 3 * len(scoped):
             raise ValueError("事实条数无效")
         covered = set()
+        accepted = []
         for fact in facts:
             if not isinstance(fact, dict) or set(fact) != {"signal_id", "claim", "quote", "status"}:
                 raise ValueError("事实字段无效")
@@ -292,14 +293,29 @@ def approve_output(reply, signals, reviews=None):
             covered.add(source)
             text(fact["claim"], 300)
             quote = text(fact["quote"], 500)
-            if quote not in inputs[source]["title"] and quote not in inputs[source]["summary"]:
-                raise ValueError("引用未能精确定位至原材料")
             if fact["status"] not in ("attributed", "pending"):
                 raise ValueError("当前材料只支持归因或待核实")
-            fact["use_scope"] = "internal_only"
-            fact["raw_signal_version"] = inputs[source]["version"]
+            if quote not in inputs[source]["title"] and quote not in inputs[source]["summary"]:
+                if not keep_unlocated_pending:
+                    raise ValueError("引用未能精确定位至原材料")
+                continue
+            accepted.append(dict(fact, use_scope="internal_only", raw_signal_version=inputs[source]["version"]))
         if covered != set(scoped):
             raise ValueError("存在没有核验记录的线索")
+        located = {fact["signal_id"] for fact in accepted}
+        for source in scoped:
+            if source in located:
+                continue
+            original = inputs[source]
+            quote = (original["title"].strip() or original["summary"].strip())[:250]
+            accepted.append({"signal_id": source, "claim": "原始线索待重新核对：" + quote, "quote": quote,
+                             "status": "pending", "use_scope": "internal_only",
+                             "raw_signal_version": original["version"]})
+        # A bad quotation carries no editorial claim into the next stage.
+        if not located:
+            cluster = dict(cluster, topic=accepted[0]["quote"][:180],
+                           angle="原材料仍可回查，暂留内部核验。")
+        cluster = dict(cluster, facts=accepted)
         findings = cluster["screening_findings"]
         if not isinstance(findings, list) or len(findings) > len(publication.RULES):
             raise ValueError("发布预审线索数量无效")
@@ -343,7 +359,8 @@ def analyze(config, signals):
     if len(reply) > 45000:
         raise ValueError("输出超出运行上限")
     try:
-        return approve_output(json.loads(reply), signals, publication.load_reviews(config.get("publication_reviews")))
+        return approve_output(json.loads(reply), signals, publication.load_reviews(config.get("publication_reviews")),
+                              keep_unlocated_pending=True)
     except ValueError:
         debug = Path(config["role_file"]).with_name("last-model-reply.json")
         try:

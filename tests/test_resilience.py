@@ -631,6 +631,9 @@ class ResilienceTest(unittest.TestCase):
         recovery = next(row for row in self.engine.recoveries() if row["work_ref"] == "W201")
         self.assertEqual(recovery["status"], "abandoned")
         self.assertEqual(json.loads(recovery["detail_json"])["resolution"], "topic_in_backup")
+        with patch.object(planning_handoff, "live_pool_state", return_value=(2, None)):
+            detection = self.engine.detect(at + 2 * MINUTE)
+        self.assertFalse(any(alert["work_ref"] == "W201" for alert in detection["alerts"]))
 
     def test_control_pull_migrates_only_confirmed_legacy_rejection_and_acks(self):
         self.queued_recovery(ref="W190")
