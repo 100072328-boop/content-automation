@@ -4,14 +4,13 @@ import argparse
 from collections import defaultdict
 from contextlib import closing
 from datetime import datetime, timezone
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
 import sqlite3
 import sys
 
-from . import editorial_cadence as cadence, planning_handoff as planning, selection
+from . import editorial_cadence as cadence, planning_handoff as planning, publish_archive, selection
 from .project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate, read_json
 
 PLAN_TAG = re.compile(r"^\[(FLOW-\d{8}-\d+) 策划直交\]【真实内部策划】")
@@ -91,17 +90,25 @@ def approved_rework(root, card, row, records):
         return None
     evidence = record.get("evidence", {})
     relative = Path("交付") / f"{work}-{flow}" / "成品清单.json"
-    manifest = root / relative
-    if evidence.get("manifest") != relative.as_posix() or not manifest.is_file():
+    if evidence.get("manifest") != relative.as_posix():
         return None
-    if sha256(manifest.read_bytes()).hexdigest() != evidence.get("manifest_sha256"):
+    try:
+        project = root.resolve()
+        manifest = publish_archive.confined(project / "交付", project / relative)
+        data, digest = publish_archive.read_json(manifest)
+        if digest != evidence.get("manifest_sha256"):
+            return None
+        variant, files = publish_archive.manifest_files(data)
+        previous_cards = [files[name][1] for name in variant["card_order"]]
+    except (OSError, ValueError, TypeError, KeyError):
         return None
     findings = [item["detail"].strip() for item in record.get("findings", [])
                 if item.get("state") == "fail" and isinstance(item.get("detail"), str)
                 and item["detail"].strip()]
     if findings:
-        return {"source_work": work, "manifest": relative.as_posix(),
-                "manifest_sha256": evidence["manifest_sha256"], "findings": findings}
+        return {"source_work": work, "manifest": relative.as_posix(), "manifest_sha256": digest,
+                "round": 1, "previous_manifest_sha256": digest, "previous_card_sha256": previous_cards,
+                "findings": findings}
     return None
 
 
@@ -180,10 +187,12 @@ def run(root, home, now, action, flow=None, work=None):
             if not issued or issued["status"] != "open" or issued is not previous[-1]:
                 return {"status": "not_assigned", "pool_revision": revision}
             item = task_payload(card, brief, plan["work_ref"], None)
-            if len(previous) == MAX_ATTEMPTS:
+            if (len(previous) == MAX_ATTEMPTS and previous[-2]["status"] == "done"
+                    and retired(root, None, previous[-2]["work_ref"])):
                 rework = approved_rework(root, card, previous[-2], rework_records)
-                if rework:
-                    item["rework"] = rework
+                if not rework:
+                    return {"status": "rework_evidence_invalid", "pool_revision": revision}
+                item["rework"] = rework
             return {"status": "ready", "pool_revision": revision,
                     "item": {**item, "assignment_created_at": issued["created_at"]}}
         attempt = next_attempt(previous, held_works, root, key)

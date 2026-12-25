@@ -214,14 +214,23 @@ class GraphicHandoffTest(unittest.TestCase):
         relative = Path("交付") / f"W12-{FLOW}" / "成品清单.json"
         manifest = self.root / relative
         manifest.parent.mkdir()
-        manifest.write_bytes(b"old version")
+        original_card = sha256(b"old card").hexdigest()
+        manifest.write_text(json.dumps({
+            "content_variant": {"project_id": planning_handoff.PROJECT, "format": "image_note",
+                                "title": "旧成品", "note_file": "正文.md", "card_order": ["card-01.png"]},
+            "package_manifest": {"files": [
+                {"path": "正文.md", "bytes": 8, "sha256": sha256(b"old note").hexdigest()},
+                {"path": "card-01.png", "bytes": 8, "sha256": original_card},
+            ]},
+        }))
+        original_manifest = sha256(manifest.read_bytes()).hexdigest()
         rule = self.root / graphic_handoff.RETIREMENTS
         rule.write_text(json.dumps({"discarded_works": []}))
         register = self.root / graphic_handoff.REWORK_REGISTER
         record = {"flow_ref": FLOW, "work_ref": "W12", "angle_ref": self.card["angle_ref"],
                   "status": "REWORK_REQUIRED", "publish_state": "FROZEN_NOT_SUBMITTED",
                   "order_control": {"new_order_status": "NOT_CREATED"},
-                  "evidence": {"manifest": relative.as_posix(), "manifest_sha256": sha256(b"old version").hexdigest()},
+                  "evidence": {"manifest": relative.as_posix(), "manifest_sha256": original_manifest},
                   "findings": [{"state": "fail", "detail": "首图缺少适用条件"}]}
         register.write_text(json.dumps({"records": [record]}))
         self.assertEqual(self.run_bridge()["items"], [])
@@ -232,15 +241,40 @@ class GraphicHandoffTest(unittest.TestCase):
         record["evidence"]["manifest_sha256"] = sha256(b"other version").hexdigest()
         register.write_text(json.dumps({"records": [record]}))
         self.assertEqual(self.run_bridge()["items"], [])
-        record["evidence"]["manifest_sha256"] = sha256(b"old version").hexdigest()
+        record["evidence"]["manifest_sha256"] = original_manifest
         register.write_text(json.dumps({"records": [record]}))
         [item] = self.run_bridge()["items"]
         self.assertEqual(item["request_id"], FLOW + "-C03-2")
         self.assertEqual(item["rework"]["findings"], ["首图缺少适用条件"])
         self.add_assignment(13, "control", "article", f"[{FLOW} 自动图文制作] 返工", "open")
         self.assertEqual(self.run_bridge()["items"], [])
-        self.assertEqual(self.run_bridge("verify", FLOW, "W13")["item"]["rework"]["source_work"], "W12")
+        verified = self.run_bridge("verify", FLOW, "W13")["item"]
+        rework = verified["rework"]
+        self.assertEqual(rework, item["rework"])
+        self.assertEqual(rework["source_work"], "W12")
+        self.assertEqual(rework["round"], 1)
+        self.assertEqual(rework["previous_manifest_sha256"], original_manifest)
+        self.assertEqual(rework["previous_card_sha256"], [original_card])
         self.assertEqual(self.run_bridge("verify", FLOW, "W12")["status"], "withdrawn")
+        target = self.root / "交付" / f"W13-{FLOW}"
+        target.mkdir()
+        draft = {"title": "各地团队如何查证工作流程", "note": "明确文件的查证步骤和复核人的职责。" * 12,
+                 "cards": [{"title": "先看适用条件", "body": "用相同条件比对流程，明确引用及核实边界。",
+                            "claim_refs": ["fact@1"]}]}
+        with patch.object(graphic_delivery, "write_image",
+                          side_effect=lambda path, *_args: path.write_bytes(b"old card")):
+            with self.assertRaisesRegex(ValueError, "返工图卡不得复用"):
+                graphic_delivery.write_package(target, planning_handoff.PROJECT, FLOW, "W13",
+                                               verified, draft, rework=rework)
+        with patch.object(graphic_delivery, "write_image",
+                          side_effect=lambda path, *_args: path.write_bytes(b"new card")):
+            graphic_delivery.write_package(target, planning_handoff.PROJECT, FLOW, "W13",
+                                           verified, draft, rework=rework)
+        delivered = json.loads((target / "成品清单.json").read_text())
+        self.assertEqual(delivered["production_check"]["formal_rework"],
+                         {"round": 1, "from_manifest_sha256": original_manifest})
+        manifest.write_text("changed")
+        self.assertEqual(self.run_bridge("verify", FLOW, "W13")["status"], "rework_evidence_invalid")
 
     def test_paused_graphic_work_is_requeued_on_resume_only_without_a_delivery(self):
         self.plan(10)
