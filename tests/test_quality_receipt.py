@@ -186,6 +186,31 @@ class QualityReceiptTest(unittest.TestCase):
         self.assertEqual([], quality_handoff.candidates(self.db, self.matches, self.root, {self.flow}, None,
                                                          now=datetime.fromtimestamp(1, timezone.utc))["items"])
 
+    def test_active_transient_quality_failure_retries_once(self):
+        self.db.execute("ALTER TABLE works ADD COLUMN error_json")
+        self.db.execute("""INSERT INTO works VALUES ('W2','quality','root','W2','failed',?, ?,0,'direct',
+                                                   'Malformed server-sent event JSON')""",
+                        (self.quality_title(), str(self.root)))
+        self.db.execute("""INSERT INTO calls VALUES ('W2','root','W2','control','quality','direct',
+                                                  'failed','delivered',2,3,NULL)""")
+        now = datetime.fromtimestamp(1, timezone.utc)
+        def queue(active):
+            return quality_handoff.candidates(self.db, self.matches, self.root, active, None,
+                                              now=now)["items"]
+
+        self.assertEqual(queue(set()), [])
+        [retry] = queue({self.flow})
+        self.assertTrue(retry["request_id"].endswith("-retry-W2"))
+        self.db.execute("UPDATE works SET error_json='user_aborted' WHERE work_id='W2'")
+        self.assertEqual(queue({self.flow}), [])
+        self.db.execute("UPDATE works SET error_json='connection reset' WHERE work_id='W2'")
+        self.db.execute("""INSERT INTO works VALUES ('W3','quality','root','W3','failed',?, ?,0,'direct',
+                                                   'connection reset')""",
+                        (self.quality_title(), str(self.root)))
+        self.db.execute("""INSERT INTO calls VALUES ('W3','root','W3','control','quality','direct',
+                                                  'failed','delivered',4,5,NULL)""")
+        self.assertEqual(queue({self.flow}), [])
+
     def test_unreviewed_delivery_expires_after_36_hours(self):
         deadline = datetime.fromtimestamp(.001, timezone.utc) + timedelta(hours=36)
         self.assertEqual(1, len(quality_handoff.candidates(

@@ -12,6 +12,7 @@ from . import content_expiry, editorial_cadence as cadence, graphic_handoff, hot
 from .production_receipt import graphic_works
 from .project_control import PROJECT, ProjectGate, read_json
 from .quality_receipt import REVIEW_TITLE, ROLE_NAMES, SOURCE_TITLE, delivered, source_for, source_package, truncated_receipt
+from .resilience import RECOVERABLE_FAULTS, Resilience
 
 MAX_IN_FLIGHT = cadence.QUALITY_CONCURRENT
 
@@ -33,6 +34,7 @@ def candidates(db, matches, root, active_flows, reset, cards=None, *, now=None):
                 in_flight += bool(package and not content_expiry.review_expired(flow, deadlines, package, now))
 
     ready = []
+    can_read_error = any(column[1] == "error_json" for column in db.execute("PRAGMA table_info(works)"))
     held = set(read_json(root / graphic_handoff.PAUSE_FILE, {}).get("heldWorks", []))
     for media in ("article", "video"):
         latest = set()
@@ -50,6 +52,12 @@ def candidates(db, matches, root, active_flows, reset, cards=None, *, now=None):
                         if review["created_at"] >= row["delivered_at"]]
             retry = (len(previous) == 1 and delivered(previous[0])
                      and truncated_receipt(previous[0]["result_summary"]))
+            if (len(previous) == 1 and previous[0]["work_status"] == "failed"
+                    and previous[0]["status"] in {"failed", "stopped"} and can_read_error):
+                error = db.execute("SELECT error_json FROM works WHERE work_ref=?",
+                                   (previous[0]["work_ref"],)).fetchone()
+                retry = bool(error and Resilience._fault(
+                    "failed", error[0], previous[0]["result_summary"]) in RECOVERABLE_FAULTS)
             if previous and not retry:
                 continue
             package = source_for(root, row, flow, reset, media)

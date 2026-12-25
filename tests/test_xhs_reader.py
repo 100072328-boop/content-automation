@@ -14,46 +14,39 @@ class XhsReaderTests(unittest.TestCase):
                            allowed_hosts=["www.xiaohongshu.com"], article_hosts=["www.xiaohongshu.com"],
                            search_limit=2, search_sort="最新", request_scope="xhs-bridge-public-collector")
         self.settings = dict(timeout_seconds=30, max_feed_bytes=1500000)
-        self.note = dict(id="0123456789abcdef01234567", displayTitle="公开笔记", modelType="note",
-                         user={"nickname": "公开作者"}, xsecToken="private-access-parameter")
+        self.note = {"id": "0123456789abcdef01234567"}
 
-    def test_cli_result_discards_access_parameters_and_cleans_up(self):
-        calls = []
+    def test_ego_search_reads_bounded_public_metadata(self):
+        payload = {"schema_version": 1, "page_url": self.source["url"],
+                   "items": [{"id": self.note["id"], "title": "公开笔记", "source": "公开作者"}]}
 
         def execute(command, **kwargs):
-            action = command[2]
-            calls.append(action)
-            result = {"logged_in": True} if action == "check-login" else (
-                {"feeds": [self.note, self.note]} if action == "search-feeds" else {"status": "ok"})
-            kwargs["stdout"].write(json.dumps(result).encode())
+            script = kwargs["input"].decode()
+            self.assertEqual(command[1], "nodejs")
+            self.assertIn('"search_limit": 2', script)
+            self.assertIn("task.finish({keep: []})", script)
+            kwargs["stdout"].write(b"CONTENT_COLLECTOR_RESULT=" + json.dumps(payload).encode() + b"\n")
             return SimpleNamespace(returncode=0)
 
         validate_source(self.source, True)
-        with patch("opsloop.xhs_reader.Path.is_file", return_value=True), \
-                patch("opsloop.xhs_reader.subprocess.run", side_effect=execute):
-            payload, _, _ = read_search(self.settings, self.source)
-        self.assertEqual(calls, ["check-login", "search-feeds", "cleanup"])
-        self.assertNotIn(b"private-access-parameter", payload)
-        self.assertNotIn(b"xsecToken", payload)
-        entries = parse_snapshot(payload, self.source)
+        with patch("opsloop.browser_headlines.Path.is_file", return_value=True), \
+                patch("opsloop.browser_headlines.subprocess.run", side_effect=execute):
+            raw, _, _ = read_search(self.settings, self.source)
+        entries = parse_snapshot(raw, self.source)
         self.assertEqual(len(entries), 1)
         self.assertEqual(entries[0]["publisher"], "公开作者")
         self.assertIsNone(entries[0]["body"])
         self.assertIsNone(entries[0]["source_published_at"])
 
-    def test_failed_login_still_cleans_and_never_searches(self):
-        calls = []
-
+    def test_browser_gate_blocks_search(self):
         def execute(command, **kwargs):
-            calls.append(command[2])
-            kwargs["stdout"].write(b'{"logged_in": false}')
+            kwargs["stdout"].write(b'CONTENT_COLLECTOR_RESULT={"error":"browser_control_required"}\n')
             return SimpleNamespace(returncode=0)
 
-        with patch("opsloop.xhs_reader.Path.is_file", return_value=True), \
-                patch("opsloop.xhs_reader.subprocess.run", side_effect=execute), \
+        with patch("opsloop.browser_headlines.Path.is_file", return_value=True), \
+                patch("opsloop.browser_headlines.subprocess.run", side_effect=execute), \
                 self.assertRaises(CredentialError):
             read_search(self.settings, self.source)
-        self.assertEqual(calls, ["check-login", "cleanup"])
 
     def test_search_rejects_invalid_identity_and_config(self):
         for change in ({"id": "invalid"}, {"source": ""}, {"xsecToken": "unexpected"}):

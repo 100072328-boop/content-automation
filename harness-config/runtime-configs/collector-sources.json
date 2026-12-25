@@ -1935,7 +1935,7 @@
       "article_hosts": [
         "www.xiaohongshu.com"
       ],
-      "config_version": "2026-12-10-public-search-v1",
+      "config_version": "2026-12-25-ego-search-v2",
       "enabled": true,
       "format": "xhs_search",
       "intelligence": {

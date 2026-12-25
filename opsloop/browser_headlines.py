@@ -22,8 +22,8 @@ def read_article(settings, source):
     return read_browser(settings, "browser_articles.js", prefix)
 
 
-def read_browser(settings, script_name, prefix=""):
-    from .collector import CollectionError
+def read_browser(settings, script_name, prefix="", *, credential_required=False):
+    from .collector import CollectionError, CredentialError
 
     executable = Path.home() / ".local/bin/ego-browser"
     if not executable.is_file():
@@ -69,6 +69,8 @@ def read_browser(settings, script_name, prefix=""):
         phases = {"navigation": "页面导航", "content_wait": "等待正文", "dismiss": "关闭可选提示", "extract": "读取可见字段"}
         if result.get("error") == "browser_read_failed" and isinstance(result.get("phase"), str):
             detail += "（" + phases.get(result["phase"], "未知阶段") + "）"
+        if credential_required and result.get("error") == "browser_control_required":
+            raise CredentialError(detail)
         if result.get("error") == "browser_read_failed" and result.get("phase") == "navigation":
             from .collector import TemporarySourceError
             raise TemporarySourceError(detail)

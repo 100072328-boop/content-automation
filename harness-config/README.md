@@ -20,7 +20,7 @@ Codex 本机定时任务每小时检查一次项目；主分支有合格的文�
 
 ## RSSHub 本地 X 账号桥接
 
-`rsshub/` 保存依赖包和 pnpm 锁定清单。当前生产版本为 RSSHub `2026.12.20-8898.gc87f8c4`（AGPL-3.0）及官方 Node.js `26.13.0`。桥接服务使用 `opsloop/rsshub_bridge.mjs`，仅提供名单内 57 个 X 公开原帖的本地 RSS 转换。部署目录为 `~/Library/Application Support/ContentCollector/rsshub`，其中 `accounts.json` 为 `config/ai-industry-sources.json` 中 `original_account_rss` 来源对应的账号用户名数组。
+`rsshub/` 保存依赖包和 pnpm 锁定清单。当前生产版本为 RSSHub `2026.12.20-8898.gc87f8c4`（AGPL-3.0）及官方 Node.js `26.13.0`。桥接服务使用 `opsloop/rsshub_bridge.mjs`，仅提供名单内 57 个 X 公开原帖的本地 RSS 转换。 本机代理地址变化时，同步更新 LaunchAgent 的 `PROXY_URI` 并重载，再通过采集调度核对一条官方账号来源。部署目录为 `~/Library/Application Support/ContentCollector/rsshub`，其中 `accounts.json` 为 `config/ai-industry-sources.json` 中 `original_account_rss` 来源对应的账号用户名数组。
 
 迁移时将冻结清单复制到部署目录，使用 `pnpm install --frozen-lockfile --ignore-scripts --config.block-exotic-subdeps=false` 安装固定依赖。上游 `@jocmp/mercury-parser` 的 `difflib` 依赖已锁定到具体 Git 提交。将桥接脚本复制为 `bridge.mjs`，由本地 LaunchAgent `local.contentautomation.rsshub` 调用官方 Node 二进制运行，仅监听 `127.0.0.1:18763`。网络配置沿目标机器现有系统代理，当前不使用登录 Cookie 或 X 官方 API 凭证。
 

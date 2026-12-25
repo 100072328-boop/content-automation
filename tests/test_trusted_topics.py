@@ -116,6 +116,21 @@ class TrustedTopicsTest(unittest.TestCase):
             trusted_article(reader, signal, dict(source, config_version="v2"), "official",
                             {"collector_db": db_path}, NOW)
 
+    def test_truncated_http_response_is_retryable(self):
+        from http.client import IncompleteRead
+        from opsloop import auto_topic_review
+
+        opener = Mock()
+        response = opener.open.return_value
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=False)
+        response.geturl.return_value = "https://example.test/post"
+        response.read.side_effect = IncompleteRead(b"partial response")
+        with patch.object(auto_topic_review, "build_opener", return_value=opener):
+            with self.assertRaisesRegex(OSError, "等待重试"):
+                auto_topic_review.EvidenceReader().download(
+                    "https://example.test/post", ["example.test"], 100)
+
     def test_original_publication_window_and_reset(self):
         self.add("company", "Meet Skydive", age=30)
         self.add("paper", "Hands on with Sky-Dive", age=2)

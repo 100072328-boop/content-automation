@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import fcntl
 from html.parser import HTMLParser
+from http.client import IncompleteRead
 import json
 from pathlib import Path
 import re
@@ -138,7 +139,10 @@ class EvidenceReader:
         with opener.open(request, timeout=7) as response:
             final = response.geturl()
             page_url(final)
-            data = response.read(limit + 1)
+            try:
+                data = response.read(limit + 1)
+            except IncompleteRead as error:
+                raise OSError("来源响应中途断开，等待重试") from error
             if len(data) > limit:
                 raise ValueError("原文超过取证容量")
             return final, data.decode(response.headers.get_content_charset() or "utf-8", errors="replace")

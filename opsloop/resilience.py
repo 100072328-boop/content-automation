@@ -731,7 +731,8 @@ class Resilience:
             if last.get("verified"):
                 break
         return last, {"role": role, "flow": flow, "result_ref": redact_field(result_ref)}
-    def _fault(self, status, error_json, result_summary=None):
+    @staticmethod
+    def _fault(status, error_json, result_summary=None):
         if status == "done":
             return None
         raw = " ".join(str(value or "") for value in (error_json, result_summary))
@@ -1191,6 +1192,16 @@ class Resilience:
                     "verification": live["verification"]}
         return None
 
+    def _settle_transient_recovery(self, db, work, at, status, resolution):
+        db.execute("""UPDATE recoveries SET status=?,completed_at=?,pending_reminder=0,
+            next_attempt_at=NULL,next_reminder_at=NULL,detail_json=json_set(detail_json,'$.resolution',?)
+            WHERE task_id=? AND kind='transient_failure'
+            AND status IN ('queued','sent','send_failed','delivery_unconfirmed')""",
+                   (status, at, resolution, work["work_id"]))
+        db.execute("""UPDATE alerts SET status='resolved',resolved_at=?,resolution=?
+            WHERE task_id=? AND kind='transient_failure' AND status='open'""",
+                   (at, resolution, work["work_id"]))
+
     def detect(self, at=None, stale_seconds=STALE_SECONDS):
         at = now_ms(at)
         observation = self.sync_works(at)
@@ -1205,13 +1216,43 @@ class Resilience:
         current, recoverable = [], []
         with self.connect() as db:
             works = [dict(row) for row in db.execute("SELECT * FROM works ORDER BY created_at")]
+            from . import planning_handoff
             from .graphic_handoff import GRAPHIC_TAG, retired
-            completed_graphics = {}
+            from .quality_receipt import REVIEW_TITLE
+
+            def replacement_key(work):
+                title = work["title"] or ""
+                if work["role"] == "article":
+                    tag = GRAPHIC_TAG.match(title)
+                    source = None
+                elif work["role"] == "quality":
+                    tag = REVIEW_TITLE.match(title)
+                    source = tag[2] if tag else None
+                else:
+                    return None
+                if tag and tag[1] == work["flow"]:
+                    return work["role"], work["bot_id"], work["flow"], source
+                return None
+
+            backup_flows = set()
+            if project.get("mode") == "running" and any(
+                work["role"] == "quality" and work["status"] == "failed" and work["flow"]
+                and (work["expires_at"] is None or at <= work["expires_at"])
+                for work in works
+            ):
+                try:
+                    _, pool = planning_handoff.live_pool_state(self.root, datetime.fromtimestamp(at / 1000, timezone.utc))
+                    if pool is not None:
+                        active_flows = {planning_handoff.flow_for(card, project.get("lastResetAt"))
+                                        for slot in pool["active"] for card in slot["angles"]}
+                        backup_flows = {planning_handoff.flow_for(card, project.get("lastResetAt"))
+                                        for slot in pool["backups"] for card in slot["angles"]} - active_flows
+                except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+                    pass
+            replacements = {}
             for candidate in works:
-                tag = GRAPHIC_TAG.match(candidate["title"] or "")
-                if (candidate["role"] == "article" and candidate["status"] == "done"
-                        and tag and tag[1] == candidate["flow"]):
-                    completed_graphics[(candidate["flow"], candidate["bot_id"])] = candidate
+                if candidate["status"] == "done" and (key := replacement_key(candidate)) is not None:
+                    replacements[key] = candidate
             for work in works:
                 old = (work["created_at"] or 0) < int(work["baseline_at"] or baseline)
                 reset_old = bool(reset_at and work["created_at"] and work["created_at"] <= reset_at)
@@ -1263,10 +1304,8 @@ class Resilience:
                 fault = self._fault(work["status"], work["error_json"], work["result_summary"])
                 stale = at - int(work["updated_at"] or work["created_at"] or at) >= stale_seconds * 1000
                 if work["status"] == "failed" and fault in RECOVERABLE_FAULTS:
-                    replacement = completed_graphics.get((work["flow"], work["bot_id"]))
-                    if (work["role"] == "article" and replacement
-                            and GRAPHIC_TAG.match(work["title"] or "")
-                            and replacement["created_at"] > work["updated_at"]
+                    replacement = replacements.get(replacement_key(work))
+                    if (replacement and replacement["created_at"] > work["updated_at"]
                             and not retired(self.root, work["flow"], replacement["work_ref"])):
                         live = self._inspect_live_work(replacement["work_id"], roles, replacement)
                         if (live and live["status"] == "done"
@@ -1274,10 +1313,11 @@ class Resilience:
                             resolution = "verified_replacement:" + live["work_ref"]
                             fingerprint = self._disposition_fingerprint(replacement, live)
                             if live["verification"].get("verified"):
-                                db.execute("""UPDATE alerts SET status='resolved',resolved_at=?,resolution=?,
+                                self._settle_transient_recovery(db, work, at, "recovered", resolution)
+                                db.execute("""UPDATE alerts SET
                                     detail_json=json_set(detail_json,'$.replacement_fingerprint',?)
-                                    WHERE task_id=? AND kind='transient_failure' AND status='open'""",
-                                           (at, resolution, fingerprint, work["work_id"]))
+                                    WHERE task_id=? AND kind='transient_failure' AND resolution=?""",
+                                           (fingerprint, work["work_id"], resolution))
                                 continue
                             if live["verification"].get("unknown") and db.execute(
                                 """SELECT 1 FROM alerts WHERE task_id=? AND kind='transient_failure'
@@ -1286,6 +1326,9 @@ class Resilience:
                                 (work["work_id"], resolution, fingerprint),
                             ).fetchone():
                                 continue
+                    if work["role"] == "quality" and work["flow"] in backup_flows:
+                        self._settle_transient_recovery(db, work, at, "abandoned", "topic_in_backup")
+                        continue
                     detail = {"fault": fault, "status": work["status"], "error": work["error_json"],
                               "progress_signature": work["progress_signature"]}
                     alert = self._alert(work["work_id"], work["work_ref"], work["flow"], "transient_failure", at, detail, db=db)

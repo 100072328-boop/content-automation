@@ -82,6 +82,7 @@ class ResilienceTest(unittest.TestCase):
             ("control", "总控Bot", "control-session"),
             ("monitor", "监控Bot", "monitor-session"),
             ("article", "图文Bot", "article-session"),
+            ("quality", "质检Bot", "quality-session"),
             ("planning", "策划Bot", "planning-session"),
             ("analyzer", "分析Bot", "analyzer-session"),
         ):
@@ -604,9 +605,32 @@ class ResilienceTest(unittest.TestCase):
         detection = self.engine.detect(at + MINUTE)
         self.assertFalse(any(alert["work_ref"] in {"W197", "W198"} for alert in detection["alerts"]))
         self.assertEqual(self.engine.alerts()[0]["resolution"], "verified_replacement:W198")
+        recovery = next(row for row in self.engine.recoveries() if row["work_ref"] == "W197")
+        self.assertEqual(recovery["status"], "recovered")
+        self.assertEqual(json.loads(recovery["detail_json"])["resolution"], "verified_replacement:W198")
         manifest.unlink()
         detection = self.engine.detect(at + 2 * MINUTE)
         self.assertTrue(any(alert["work_ref"] == "W197" for alert in detection["recoverable"]))
+
+    def test_failed_quality_stops_recovery_when_topic_moves_to_backup(self):
+        from unittest.mock import patch
+        from opsloop import planning_handoff
+
+        flow = "FLOW-20261216-1234567890123456"
+        self.deadlines[flow] = self.now + 36 * HOUR
+        self.add_work("failed-quality", "W201", bot_id="quality",
+                      title=f"[{flow} 内部质检] ReviewContentVariant｜W198｜测试",
+                      error_json="connection reset")
+        at = self.now + STALE
+        self.prepare(at)
+        backup = {"active": [], "backups": [{"angles": [{}]}]}
+        with patch.object(planning_handoff, "live_pool_state", return_value=(2, backup)), \
+                patch.object(planning_handoff, "flow_for", return_value=flow):
+            detection = self.engine.detect(at + MINUTE)
+        self.assertFalse(any(alert["work_ref"] == "W201" for alert in detection["alerts"]))
+        recovery = next(row for row in self.engine.recoveries() if row["work_ref"] == "W201")
+        self.assertEqual(recovery["status"], "abandoned")
+        self.assertEqual(json.loads(recovery["detail_json"])["resolution"], "topic_in_backup")
 
     def test_control_pull_migrates_only_confirmed_legacy_rejection_and_acks(self):
         self.queued_recovery(ref="W190")
