@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T10:47:13+08:00",
+  "updated_at": "2026-12-25T16:50:20+08:00",
   "records": [
     {
       "work_ref": "W221",
@@ -75,6 +75,37 @@
         "返工稿绑定新图卡页序和每张实际 PNG 的 SHA-256，重新送检并使用 schema 1.1 回执。",
         "W221 继续保留退役阻断；仅追加新版本交付，不覆盖原图、旧自审、旧质检回执或平台草稿。"
       ]
+    },
+    {
+      "work_ref": "W530",
+      "flow_ref": "FLOW-20261225-6954363882181904",
+      "angle_ref": "rss-angle-auto-ea5ea261b88f7600ae769e27@2",
+      "delivery_dir": "交付/W530-FLOW-20261225-6954363882181904",
+      "title": "inclusionAI 发布 0.8B 融合模型，报告默认思考协议下的输出终止差",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "evidence": {
+        "manifest": "交付/W530-FLOW-20261225-6954363882181904/成品清单.json",
+        "manifest_sha256": "31f63b56097165b361b1ee51084b16f1206b8f31cc447455b4f5bae4c14a8b9d",
+        "reviewed_at": "2026-12-25T16:50:20+08:00"
+      },
+      "findings": [
+        {
+          "check": "scope",
+          "state": "fail",
+          "detail": "首图正文未明确输出终止差异只适用于来源报告给定的默认思考协议，须把适用条件写入首屏并与正文、内页核对。"
+        },
+        {
+          "check": "visual_review",
+          "state": "fail",
+          "detail": "旧出图自审将首图未实际展示的条件记为已展示。新版逐图打开实际 PNG 核对可见文字和适用范围，重做自审并送 C05 独立质检。"
+        }
+      ],
+      "order_control": {
+        "old_work_ref": "W530",
+        "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
     }
   ]
 }

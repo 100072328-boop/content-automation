@@ -2,6 +2,7 @@
 
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 import sqlite3
@@ -206,6 +207,40 @@ class GraphicHandoffTest(unittest.TestCase):
         self.plan(10)
         self.add_assignment(13, "control", "article", f"[{FLOW} 自动图文制作] 测试", "open")
         self.assertEqual(self.run_bridge("verify", FLOW, "W13")["status"], "ready")
+
+    def test_frozen_completed_delivery_requeues_once_with_approved_matching_rework(self):
+        self.plan(10)
+        self.add_assignment(12, "control", "article", f"[{FLOW} 自动图文制作] 测试", "done")
+        relative = Path("交付") / f"W12-{FLOW}" / "成品清单.json"
+        manifest = self.root / relative
+        manifest.parent.mkdir()
+        manifest.write_bytes(b"old version")
+        rule = self.root / graphic_handoff.RETIREMENTS
+        rule.write_text(json.dumps({"discarded_works": []}))
+        register = self.root / graphic_handoff.REWORK_REGISTER
+        record = {"flow_ref": FLOW, "work_ref": "W12", "angle_ref": self.card["angle_ref"],
+                  "status": "REWORK_REQUIRED", "publish_state": "FROZEN_NOT_SUBMITTED",
+                  "order_control": {"new_order_status": "NOT_CREATED"},
+                  "evidence": {"manifest": relative.as_posix(), "manifest_sha256": sha256(b"old version").hexdigest()},
+                  "findings": [{"state": "fail", "detail": "首图缺少适用条件"}]}
+        register.write_text(json.dumps({"records": [record]}))
+        self.assertEqual(self.run_bridge()["items"], [])
+        rule.write_text(json.dumps({"discarded_works": ["W12"]}))
+        for field, invalid in (("angle_ref", "stale@1"), ("findings", [{"state": "fail", "detail": " "}])):
+            register.write_text(json.dumps({"records": [{**record, field: invalid}]}))
+            self.assertEqual(self.run_bridge()["items"], [])
+        record["evidence"]["manifest_sha256"] = sha256(b"other version").hexdigest()
+        register.write_text(json.dumps({"records": [record]}))
+        self.assertEqual(self.run_bridge()["items"], [])
+        record["evidence"]["manifest_sha256"] = sha256(b"old version").hexdigest()
+        register.write_text(json.dumps({"records": [record]}))
+        [item] = self.run_bridge()["items"]
+        self.assertEqual(item["request_id"], FLOW + "-C03-2")
+        self.assertEqual(item["rework"]["findings"], ["首图缺少适用条件"])
+        self.add_assignment(13, "control", "article", f"[{FLOW} 自动图文制作] 返工", "open")
+        self.assertEqual(self.run_bridge()["items"], [])
+        self.assertEqual(self.run_bridge("verify", FLOW, "W13")["item"]["rework"]["source_work"], "W12")
+        self.assertEqual(self.run_bridge("verify", FLOW, "W12")["status"], "withdrawn")
 
     def test_paused_graphic_work_is_requeued_on_resume_only_without_a_delivery(self):
         self.plan(10)

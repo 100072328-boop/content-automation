@@ -1,5 +1,6 @@
 """Durable dispatch and recovery for the Harness collection bot."""
 import contextlib
+from collections import Counter
 import fcntl
 import json
 import os
@@ -894,18 +895,22 @@ class Scheduler:
         counts = zero_counts()
         totals = payload.get("totals", zero_counts())
         visible = payload.get("visible")
+        snapshot = payload.get("snapshot")
         left = []
         if entries is not None:
             if "visible" not in payload:
                 visible = min((entry["source_published_at"] for entry in entries if entry["source_published_at"]),
                               default=None)
+                newest = max((entry["source_published_at"] for entry in entries if entry["source_published_at"]),
+                             default=None)
+                filtered_by = Counter()
                 selected = {}
                 explicit_window = job["window_start"] is not None
                 direct_work = direct and not explicit_window
                 profile = destination.get("intelligence", {})
                 for entry in entries:
                     if profile.get("ai_only_ingestion") and not is_ai(entry, profile):
-                        counts["filtered"] += 1
+                        filtered_by["outside_ai_scope"] += 1
                         continue
                     published = entry["source_published_at"]
                     if source.get("format") == "official_news_index" and not published:
@@ -913,24 +918,27 @@ class Scheduler:
                         # intersect the project's 36-hour window, without inventing a timestamp.
                         day = entry.get("published_date") or ""
                         if not shift(end, -36 * 3600)[:10] <= day <= end[:10]:
-                            counts["filtered"] += 1
+                            filtered_by["date_only_outside_window"] += 1
                             continue
                     if not direct_work and mode in ("backfill","baseline") and (
                             (published and not start <= published < end)
                             or (not published and (explicit_window or "platform_id" not in source))):
-                        counts["filtered"] += 1
+                        filtered_by["outside_window" if published else "missing_publication_time"] += 1
                         continue
                     if not direct_work and mode == "live" and published and published < start:
-                        counts["filtered"] += 1
+                        filtered_by["outside_window"] += 1
                         continue
                     if (mode == "live" or archive) and published and published > end:
-                        counts["filtered"] += 1
+                        filtered_by["after_snapshot_end"] += 1
                         continue
                     if entry["source_object_id"] in selected:
                         counts["duplicates"] += 1
                         counts["items_read"] += 1
                     else:
                         selected[entry["source_object_id"]] = entry
+                counts["filtered"] = sum(filtered_by.values())
+                snapshot = {"received": len(entries), "newest_published_at": newest,
+                            "filtered_by": dict(filtered_by)}
                 entries = list(selected.values())
             limit = min(source.get("max_items_per_run",self.settings["max_items_per_source"]),
                         self.settings["max_items_per_source"])
@@ -955,7 +963,7 @@ class Scheduler:
             payload["latest"] = max(payload.get("latest",""),latest)
         totals = {key: totals[key] + counts[key] for key in totals}
         if left:
-            payload.update(entries=left,visible=visible,totals=totals)
+            payload.update(entries=left,visible=visible,totals=totals,snapshot=snapshot)
             self.db.execute("""UPDATE dispatch_jobs SET status='pending',staged=?,due=?,window_start=?,window_end=?,
               token=NULL,lease_until=NULL WHERE id=?""",(json.dumps(payload,ensure_ascii=False),now,start,end,job["id"]))
             return {"job_id":job["id"],"status":"batch_saved","remaining":len(left)}
@@ -988,6 +996,8 @@ class Scheduler:
         self.db.execute("UPDATE source_runs SET window_start=?,window_end=? WHERE id=?",(start,end,run_id))
         result = {"job_id":job["id"],"source_id":source["source_id"],"status":"success","run_id":run_id,
                   "not_modified":entries is None,"attempts":job["attempts"],**totals}
+        if snapshot is not None:
+            result["snapshot"] = snapshot
         self._finish(job,source,result,now)
         for kind in ("task_failed","source_rate_limited"):
             if mode == "live":
@@ -1188,7 +1198,7 @@ class Scheduler:
         except rss.components.ComponentError as error:
             components = {"ready": False, "error": str(error)}
         with self.transaction():
-            for budget in self.request_budgets(now):
+            for budget in self.request_budgets(now) + self.source_scope_budgets(now):
                 self._alert("", budget["scope"] + "_request_budget",
                             "滚动 24 小时请求次数 %s/%s，下次可用 %s" %
                             (budget["used"], budget["limit"], budget["next_capacity_at"])
@@ -1330,6 +1340,11 @@ class Scheduler:
         return [self._budget_status("project", "r.project_id=?", (self.project,), project_limit, now),
                 self._budget_status("global", "1=1", (), global_limit, now)]
 
+    def source_scope_budgets(self, now):
+        return [self._budget_status(scope, "r.id IN (SELECT request_id FROM dispatch_requests WHERE scope=?)",
+                                    (scope,), cap, now)
+                for scope, cap in self.policy.get("scope_request_limits", {}).items()]
+
     def lane_budgets(self, now):
         if not self._extra_active(now):
             return []
@@ -1416,6 +1431,7 @@ class Scheduler:
         result["scheduler"] = {
             "prefer_international_sources": self.policy.get("prefer_international_sources", False),
             "request_budgets": self.request_budgets(now),
+            "source_scope_budgets": self.source_scope_budgets(now),
             "runtime": [dict(row) for row in self.db.execute("SELECT * FROM dispatch_runtime WHERE project=?",(self.project,))],
             "sources": [dict(row) for row in self.db.execute("""SELECT s.source,s.next_due,s.blocked,s.cooldown,
                 s.visible_from,s.coverage_end AS last_snapshot_through,

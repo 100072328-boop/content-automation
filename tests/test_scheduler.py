@@ -76,6 +76,37 @@ class SchedulerTests(unittest.TestCase):
             self.assertGreater(scheduler._request_ready_at(other_source, job, now)[0], now)
             record_request("rsshub-x-public")
             self.assertGreater(scheduler._request_ready_at(x_source, job, now)[0], now)
+        [scoped] = scheduler.status()["scheduler"]["source_scope_budgets"]
+        self.assertEqual(scoped["scope"], "rsshub-x-public")
+        self.assertEqual((scoped["used"], scoped["limit"], scoped["exhausted"]), (2, 2, True))
+        self.assertEqual(scoped["next_capacity_at"], stamp(self.clock + timedelta(hours=23)))
+
+    def test_snapshot_explains_ingestion_filters_without_changing_totals(self):
+        self.source["intelligence"] = {"dedicated_ai": False, "ai_only_ingestion": True,
+                                       "publisher_id": "test-media", "role": "media", "region": "domestic"}
+        self.source["max_items_per_run"] = 1
+        recent = self.clock - timedelta(minutes=30)
+        old = self.clock - timedelta(days=self.config["settings"]["lookback_days"] + 1)
+        entries = [
+            ("Gemini model now available", recent),
+            ("Spring recipes", recent),
+            ("Gemini model archive", old),
+            ("Gemini model evaluation", recent),
+        ]
+        body = "".join(f"<item><title>{title}</title><link>https://openai.com/{i}</link>"
+                       f"<pubDate>{published.strftime('%a, %d %b %Y %H:%M:%S GMT')}</pubDate></item>"
+                       for i, (title, published) in enumerate(entries))
+        payload = f"<rss><channel>{body}</channel></rss>".encode()
+        scheduler = self.open()
+        with patch("opsloop.scheduler.read_snapshot", return_value=(payload, None, None)) as reader:
+            [first] = scheduler.tick()["results"]
+            self.assertEqual(first["status"], "batch_saved")
+            self.clock += timedelta(seconds=15)
+            [result] = scheduler.tick()["results"]
+            reader.assert_called_once()
+        self.assertEqual((result["items_read"], result["inserted"], result["filtered"]), (2, 2, 2))
+        self.assertEqual(result["snapshot"], {"received": 4, "newest_published_at": stamp(recent),
+                                             "filtered_by": {"outside_ai_scope": 1, "outside_window": 1}})
 
     def test_news_index_detail_uses_separate_quota_and_preserves_signal_identity(self):
         source = {

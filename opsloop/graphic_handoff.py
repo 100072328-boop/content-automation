@@ -4,7 +4,9 @@ import argparse
 from collections import defaultdict
 from contextlib import closing
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
+from pathlib import Path
 import re
 import sqlite3
 import sys
@@ -17,6 +19,7 @@ GRAPHIC_TAG = re.compile(r"^\[(FLOW-\d{8}-\d+) (?:自动图文制作|首期图�
 RETIREMENTS = "config/graphic-retirements.json"
 SHARED_RETIREMENTS = PUBLISH_RUNTIME / "data/xhs-publish" / RETIREMENTS
 PAUSE_FILE = "config/graphic-production-paused.json"
+REWORK_REGISTER = "config/graphic-rework-register.json"
 DAILY_LIMIT = cadence.GRAPHIC_DAILY
 MAX_QUEUE = cadence.GRAPHIC_CONCURRENT
 MAX_ATTEMPTS = 2
@@ -79,6 +82,29 @@ def next_attempt(rows, held_works, root, flow):
     return None
 
 
+def approved_rework(root, card, row, records):
+    flow, work = card["flow"], row["work_ref"]
+    record = records.get((flow, work))
+    if (not record or row["status"] != "done" or row["work_status"] != "done"
+            or row["delivery_status"] != "delivered" or not retired(root, None, work)
+            or record.get("angle_ref") != card["angle_ref"]):
+        return None
+    evidence = record.get("evidence", {})
+    relative = Path("交付") / f"{work}-{flow}" / "成品清单.json"
+    manifest = root / relative
+    if evidence.get("manifest") != relative.as_posix() or not manifest.is_file():
+        return None
+    if sha256(manifest.read_bytes()).hexdigest() != evidence.get("manifest_sha256"):
+        return None
+    findings = [item["detail"].strip() for item in record.get("findings", [])
+                if item.get("state") == "fail" and isinstance(item.get("detail"), str)
+                and item["detail"].strip()]
+    if findings:
+        return {"source_work": work, "manifest": relative.as_posix(),
+                "manifest_sha256": evidence["manifest_sha256"], "findings": findings}
+    return None
+
+
 def task_payload(card, brief, plan_ref, attempt):
     flow = card["flow"]
     return {
@@ -113,6 +139,11 @@ def run(root, home, now, action, flow=None, work=None):
                  if set(card["formats"]) & {"article", "image_note"}}
     if flow and flow not in qualified:
         return {"status": "not_eligible", "pool_revision": revision}
+    rework_records = {(row["flow_ref"], row["work_ref"]): row
+                      for row in read_json(root / REWORK_REGISTER, {}).get("records", [])
+                      if row.get("status") == "REWORK_REQUIRED"
+                      and row.get("publish_state") == "FROZEN_NOT_SUBMITTED"
+                      and row.get("order_control", {}).get("new_order_status") == "NOT_CREATED"}
     ids = planning.harness_ids(home, root, include_graphic=True)
     plans, graphics = {}, defaultdict(list)
     reset = project["lastResetAt"]
@@ -148,12 +179,20 @@ def run(root, home, now, action, flow=None, work=None):
         if action == "verify":
             if not issued or issued["status"] != "open" or issued is not previous[-1]:
                 return {"status": "not_assigned", "pool_revision": revision}
+            item = task_payload(card, brief, plan["work_ref"], None)
+            if len(previous) == MAX_ATTEMPTS:
+                rework = approved_rework(root, card, previous[-2], rework_records)
+                if rework:
+                    item["rework"] = rework
             return {"status": "ready", "pool_revision": revision,
-                    "item": {**task_payload(card, brief, plan["work_ref"], None),
-                             "assignment_created_at": issued["created_at"]}}
+                    "item": {**item, "assignment_created_at": issued["created_at"]}}
         attempt = next_attempt(previous, held_works, root, key)
         if attempt:
             ready.append(task_payload(card, brief, plan["work_ref"], attempt))
+        elif len(previous) == 1:
+            rework = approved_rework(root, card, previous[0], rework_records)
+            if rework:
+                ready.append({**task_payload(card, brief, plan["work_ref"], MAX_ATTEMPTS), "rework": rework})
     if action == "verify":
         return {"status": "no_accepted_brief", "pool_revision": revision}
     ready.sort(key=cadence.order)
@@ -174,7 +213,7 @@ def run(root, home, now, action, flow=None, work=None):
                            for key, group in graphics.items() for row in group
                            if not retired(root, key, row["work_ref"])])
     fields = ("flow", "title", "planning_work", "angle_ref", "format", "request_id", "handoff_until",
-              "editorial_priority", "major_launch", "score")
+              "editorial_priority", "major_launch", "score", "rework")
     return dict(common, items=[{key: item[key] for key in fields if key in item} for item in selected])
 
 
