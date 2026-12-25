@@ -1,0 +1,1214 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 2,
+        "structure": 4,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "读01 TASTE：纯黑展台、电光青巨字、1/3画面的3D扫描机械手与HUD点阵线框，靠一个硬核主角和可触摸的黑客松/硬件主题成立。本文没有发布物、硬件或活动，只有政策语言和流程边界。",
+      "limit": "需要原创或实拍的机械手/设备作为视觉主角，并配HUD硬切与青色高光；对本文会变成无信息来源的科技装饰，也偏离五规范的禁用装饰与克制度。",
+      "treatment": "若用01，会画一只原创线框手托着巨型‘POLICY’、以青色HUD列规则条目；但手与HUD不解释字段映射或验证边界，且手属具象物体，本稿不需要也不能靠装饰替代事实，故不选。"
+    },
+    "02": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "读02 TASTE：黑底、骨白大字、蓝青渐变项目名，靠2–3个错位的‘人+作品’案例图鉴和点阵幕帘组织内容，适合有真实项目与照片的图鉴。本文无人物/项目实拍、无蓝青品牌色，纯规则拆解缺少可展示案例图。",
+      "limit": "必须有真实或有充分许可的案例照片或原创具象插画；黑底、青蓝渐变、圆角案例图与胶囊作者签均为该风格识别，很多元素与五规范冲突。",
+      "treatment": "若用02，会把三组规则当作三个‘项目案例’交替配插画、用蓝色渐变项目名和灰色金句；但没有合规照片与真实项目，原创插画会喧宾夺主，渐变/胶囊也需删改，故不选。"
+    },
+    "03": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读03 TASTE：纯黑Y2K CRT、点阵手、像素图标与青蓝切角巨字，靠复古设备与互动窗营造游戏化发布。本文为治理/策略工具流程，没有游戏、设备或征集活动，语境不合。",
+      "limit": "CRT、键盘、像素手是具象设备/物体，且需大量像素贴纸、假窗口、彩虹/发光效果；既没有真实素材，也与五规范的无装饰、真实边界冲突。",
+      "treatment": "若用03，会把‘::request’做成Y2K命令窗、用像素箭头模拟流程；但这会暗示真实终端界面且需要具象CRT与像素图标，偏离事实和视觉规范，故不选。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读04 TASTE：冷灰#E4E3E3工程纸+淡方格、蓝墨重黑标题、青荧光高亮、红铅笔批注/红框与拼贴小卡，适合把技术流程变成‘正在批改的工程稿’，与本文策略草稿、字段批注的气质贴近。",
+      "limit": "需要保留方格纸、红蓝双批注、白纸卡、红色标签等多层语汇才像04；近期W463/W449已是冷纸蓝红工程家族，且按五规范去卡片/去装饰后识别会明显削弱。",
+      "treatment": "若用04，P1会在冷灰方格纸上用蓝墨标题压青高亮、红框标‘草稿’，P3用红框标签+红手写箭头批::request/::response，像工程稿；但需同时保留格纸、红蓝批注与拼贴白卡，视觉拥挤且与近期W463/W449过近，故只作对照。"
+    },
+    "05": {
+      "grades": {
+        "task": 2,
+        "structure": 4,
+        "tone": 2,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "读05 TASTE：奶油纸、雾蓝活页夹、拍立得、便签、胶带、回形针、圆胖马克笔标题，是温柔新手账；本文读者是开发与治理人员，内容为策略语言与失败边界，语气/对象不合。",
+      "limit": "需要圆润手写标题、实物感拍立得/文具/贴纸或手绘插画，装饰性剪贴密度高；与五规范的去装饰、单强调色及严肃技术限定相冲突。",
+      "treatment": "若用05，会把三组规则写进便签和白格纸、用蓝色夹板展示‘草稿’，P4用红圈批注搁置；但没有生活照片/文具素材，贴纸与胶带只会装饰信息，故不选。"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "读06 TASTE：黑底银黑实物/设备为封面焦点，暖白纸面可用大案例图、剖面/原理解释，橙注与引线指认部件；W111路线适合硬件和实物。本文核心是抽象规则、schema字段与策略文本，没有机器/产品图可做焦点。",
+      "limit": "必须有一个真实或高度准确的硬件/物件主体；若没有合规素材就要生成具象设备，可能失实并触发结构硬门禁。暖橙+黑银的工业对象感也不适合抽象字段映射。",
+      "treatment": "若用06，会为‘策略引擎’造一个机柜/剖面设备，以橙色引线标::request和::response；但这会把抽象流程伪装成机器结构，且没有真实设备素材，故不选。"
+    },
+    "07": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读07 TASTE：深棕舞台、顶部暖光、立体道具、奶白粗题与独立日期/奖金牌，服务于活动海报与发布结果。本文是技术文章解读，无活动、时间报名、奖励或舞台。",
+      "limit": "需要舞台光效、立体道具和活动铭牌等具象/装饰元素；未经许可的实拍也没有，暖金光效与五规范的去装饰直接冲突。",
+      "treatment": "若用07，会搭一个‘Policy工作坊’舞台、把草稿当道具、用日期牌做页角；但这是虚构活动，且舞台光效与具象道具会偏离真实文章，故不选。"
+    },
+    "08": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "读08 TASTE：琥珀橙/深底厚边开关或主体、白底真实截图、局部放大与步骤标签，适合具体功能设置教程。本文是企业治理/开发技能，无产品UI截图许可，也不能伪造设置界面。",
+      "limit": "必须有真实产品界面或稳定实物图；白底截图卡片+局部放大+橙色指示是该风格的重要识别，但本文没有官方截图，伪造界面会欺骗读者。",
+      "treatment": "若用08，会用白底伪‘策略设置页’截图+橙色放大镜标字段；但原文只有文字与schema说明，没有获准截图，不能造界面，故不选。"
+    },
+    "09": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 5
+      },
+      "evidence": "读09 TASTE：米灰纸底、大案例图/知识画面、橙色小信息区，图比装饰和文字更突出；适合用大幅画面讲案例和知识。本文可用暖石纸做‘草稿工作页’，把翻译箭头、四步流程、三组形态、两案结果带和巨型≠做成五种知识大版，不依赖实拍。",
+      "limit": "09无缓存原图，只能按TASTE历史观察迁移；不照搬案例帧、不编真实客户、银行界面或互动数据。其橙色小信息在五页里需克制，不能变成第二主色或堆装饰。",
+      "treatment": "锁定09：暖石纸#EFECE2全幅、深墨大字为信息承载与唯一橙红校对信号；P1纵向翻译箭头，P2四行开放ledger，P3三行措辞→形态，P4左右两案+深墨non_translatable结果带，P5巨型≠与双栏复核。全部原创文字/细线/色块，无照片与具象物。"
+    },
+    "10": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读10 TASTE：蓝天草地、清爽户外、白色作品窗口、粗斜白标题与奖杯/成绩标签，需要户外场景和作品窗口。本文没有户外、风景、作品获奖或真实案例场景。",
+      "limit": "自然光、不同比例作品窗与具象场景是识别核心；没有可用实拍与许可，模拟生成蓝天草地会造假，且清新户外色调与开发者治理语境不合。",
+      "treatment": "若用10，会把‘schema读取’放进作品窗口、用蓝天草地做底并加奖牌式数字；但这与内容无关且需户外真实素材，故不选。"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读11 TASTE：米白纤维纸、靛蓝笔触、墨黑少量朱红、书法实物与卷轴留白，适合人文、手工与需要温和解释的主题；本文可借暖纸与墨色，但对象是策略字段/时间条件而非书法或手作。",
+      "limit": "该风格的记忆点为纸纤维、靛蓝手写笔触与书法实物/卷轴；本文没有这类素材，若只留暖纸墨色会接近通用编辑排版，且靛蓝+朱红为双强调，与五规范单强调不合。",
+      "treatment": "若用11，会把规则写成手写批注、用纸纹与卷轴式纵向长读讲策略边界；但缺少真实书法/手作实物，且靛蓝大笔触会把技术token盖住，故作为远低于09的备选。"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读12 TASTE：黑底现场光、错位大人物/机器人照片、轻旋边框、紫夹页与回形针，靠具有明确许可的现场/创作者照片叙事；本文没有任何获准的人物、机器人或展会现场素材。",
+      "limit": "必须有真实且许可明确的现场照片或人物；生成假人物/假现场直接违反真实素材与具象规则。轻旋边框、紫夹页与回形针为装饰性拼贴，也与五规范不合。",
+      "treatment": "若用12，会拼贴开发者输入规则的工作现场、机器人批注和紫色夹页；但无素材，造人物/现场既失实又触发结构门禁，故不选。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "读13 TASTE：黑底银白大字、亮黄短签、简洁图标与短标签分区，适合快速看排名/核心判断/列表；本文重点恰是反例与条件映射的解释，需读句间转折，不是可一眼排名的五项榜单。",
+      "limit": "高对比黑银+亮黄与短标签/数字更适合短判断；本文有较长限定、条件与反例，若全塞进大字短签会丢条件；W471近期已用近黑+亮黄大规格稿，视觉上也需避让。",
+      "treatment": "若用13，会把五个要点做成黑底银白/亮黄编号大字列表、每格一句短结论；但会压缩假设、ENFORCE与修复边界等关键限定，且与W471亮黄大字稿相近，故不选。"
+    }
+  },
+  "selected": "09",
+  "selection_scores": {
+    "01": 53.0,
+    "02": 53.0,
+    "03": 35.0,
+    "04": 90.0,
+    "05": 56.0,
+    "06": 68.0,
+    "07": 35.0,
+    "08": 65.0,
+    "09": 93.0,
+    "10": 35.0,
+    "11": 80.0,
+    "12": 45.0,
+    "13": 77.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/09_浅纸大案例图鉴/TASTE.md",
+    "rules": [
+      "暖石纸底与深墨大字承担层级：以#EFECE2暖纸全幅、深墨信息文字和少量橙红校对信号建立纸面编辑感；橙红只标注题目层级、箭头、token与关键差异，不铺无信息色块。",
+      "大幅信息版代替装饰：每页让最大的字、深墨结果带或巨型≠承担要讲的关系——翻译、四步流程、三组措辞、两案搁置、验证边界；不复制历史案例帧，也不生成银行界面、人物或设备实拍。",
+      "逐页按内容换骨架：封面是纵向翻译箭头，P2四行开放ledger，P3三行措辞→形态对照，P4左右两案+深墨结果带，P5巨型≠与双栏复核；五页不是同一个标题+三栏模板。"
+    ],
+    "avoid": "不复制09历史观察里的任何案例帧、作者名、互动数据、原图或标识；该参考只有历史观察文字、无缓存原图，不声称重新打开原图。不编造真实银行界面、客户信息、运行日志或产品截图；不用具象物件插画。遵守五规范：无渐变、发光、圆角、阴影、玻璃拟态、胶囊或装饰几何；暖石纸/深墨/单一橙红、两字族；无来源链接、来源分节、AI参与说明或CTA，不称本稿为独立实测或全面验证。"
+  },
+  "plans": [
+    {
+      "task": "封面立住全文任务：在编码智能体里，把自然语言治理规则变成 Dogwood 策略草稿；同时先告知这只是草稿，后面还有检查与人的判断。",
+      "question": "读者第一眼能否看懂这是“自然语言规则→Dogwood 草稿”的翻译，而不是新模型发布或已验证上线的产品？",
+      "focus": "左上至中部的大字号层级：68px‘在编码智能体里’、136px深墨‘自然语言规则’、橙色下沉箭头与128px‘Dogwood 草稿’；橙红‘草稿’是唯一彩色大字。",
+      "reading_order": "页眉WORKING DRAFT与01/05→橙色题头AWS ／ writing-agentcore-policy→‘在编码智能体里’→‘自然语言规则’→橙色↓→‘Dogwood 草稿’→三行导语→IN/OUT两栏→橙黑结论‘先有草稿，再谈验证。’→页脚。",
+      "must_read": "输入是策略文档或单条规则；输出是 Dogwood策略草稿以及假设、无法转换的规则；技能可在编码智能体会话中运行；草稿不等于验证；数据归因Amazon Web Services 2026-12-22。",
+      "relation": "纵向橙色箭头把‘自然语言规则’连到‘Dogwood 草稿’，表达翻译方向；下方IN/OUT两栏对应输入与输出，不表示自动提交、上线、部署或已通过验证。",
+      "disclosure": "页脚左‘Amazon Web Services｜2026-12-22’、右‘发布方技术解读 · 非独立实测’；不使用原文图、银行截图、客户数据或产品界面；页面示意纯属原创文字排版。",
+      "check_360": "已打开最终r7的1080×1440原图与360×480：标题、↓、Dogwood草稿、三行导语和IN/OUT两栏可辨；IN左栏改为三行后无孤词，正文无压线/裁切。",
+      "style_rule": "09的暖石纸底、大版字级与橙色小信息；把暖纸与巨字作为翻译关系的‘大版’，不复制任何历史案例帧或真实设备图；原创文字与箭头承担全部信息。",
+      "composition": "1080×1440暖石纸全幅；x72左界、x1008右界；上部用四行巨字与向下箭头形成纵向翻译链，下部y1006细线下以IN左/OUT右两栏（x72、x538）展开，右下留白；页脚统一在y1340细线下。橙色只落在题头、箭头、草稿和结论后半。",
+      "palette": "暖石纸#EFECE2为底（RGB239,236,226），深墨#181F1C主文字，唯一强调橙红#D34C2F；软墨#4C5148、线#B1A997、纸白#F7F4EA为中性辅助。",
+      "typefaces": "Noto Sans CJK SC Bold（巨字、标题）、Noto Sans CJK SC Regular（导语、页脚）、Noto Sans Mono CJK SC Regular（题头与IN/OUT标签）；三款OTF均OFL 1.1，仅运行时栅格化。",
+      "five_rules_strategy": "去卡片化：全纸面开放，仅细分割线；无圆角/阴影/侧边卡。去装饰：↓表示翻译方向，橙短线仅引导结论，无渐变几何。编辑式：左对齐纵向巨字与下沉箭头非对称，字号68→136→128→32→21层级明显。克制：暖纸、深墨、单橙红加中性色，两字族。逐页单独：封面是纵向翻译链，后续是流程ledger、对照、案例和巨型公式。"
+    },
+    {
+      "task": "解释技能的输入与四步工作流：读入工具与规则，拆成原子，能映射的写回项目，结果报告成两类；并交代两份输出文件。",
+      "question": "读者能否顺着01–04说清输入为何包括工具schema、为什么先拆规则，以及drafts.json和translation_result.json各是什么？",
+      "focus": "四行开放ledger的编号、标题和说明；底部橙色drafts.json → translation_result.json文件行形成第二视觉焦点。",
+      "reading_order": "页眉02/05→橙色题头01／从文档到草稿→‘先读工具，再把规则拆开。’→一行输入说明→四行01读入、02拆分与路由、03生成并写回项目、04报告两类结果→底部‘写到项目里的，是两份文件’→橙色文件路径→限定注→页脚。",
+      "must_read": "工具schema包括MCP、OpenAPI 3、Smithy JSON AST；复合规则拆成可独立执行的原子规则；能映射的写成策略；结果文件分开可转换与无法转换项；前者是校验前草稿，后者供复核与版本管理；提交前征求同意。",
+      "relation": "01→02→03→04是阅读序号，不是时间承诺或自动执行流水线；底部箭头仅表示从草稿文件到复核/版本结果的产出关系，不是API调用或部署。",
+      "disclosure": "页脚与全篇同；底部明确‘示意图不是产品界面或一次实际运行日志’，文件名与流程据AWS原文；不伪造终端、CLI输出或银行工具界面。",
+      "check_360": "打开r7原尺寸与360：标题、01–04编号/标题清楚；四行说明文字约8.7px，仍可逐行辨读；两份文件名和小注完整，底部说明与页脚分开无叠字/截断。",
+      "style_rule": "09的暖纸大版理念转成四行步骤ledger，不用卡片墙；数字01–04与大标题承担层级，橙红只标编号、题头、文件名与关键结论。",
+      "composition": "1080×1440；顶部两行82px标题，y448细线后四个横向ledger行：x72橙色01–04编号、x142起45px标题与26px说明，行间细线；y1112后底部文件行横跨，所有文字对齐同一x72/x142左基线。",
+      "palette": "与全篇同一暖石纸#EFECE2、深墨#181F1C、橙红#D34C2F、软墨#4C5148与线#B1A997；无其他功能色。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular两字族，仅OFL 1.1运行时栅格化。",
+      "five_rules_strategy": "去卡片化：四个步骤是开放ledger行，不是四个圆角容器；无侧边色卡。去装饰：编号、细线、文件箭头均为读序或产出关系。编辑式：两行巨题+左窄编号/右宽说明的非对称网格，字号82→45→35→26。克制：同一配色与字族。逐页单独：本页按流程顺序纵向推进，与封面翻译链、后页对照结构不同。"
+    },
+    {
+      "task": "用三个具体例子解释规则的动词、时间窗口、阈值决定Dogwood形态，并交代单位换算、严格大于、ENFORCE记录条件和假设边界。",
+      "question": "读者能否区分::request（尝试/请求）与::response（成功/响应），并看懂500美元为何写成50000及哪些选择是假设？",
+      "focus": "三行左侧橙色代码形态::request、::response、amount > 50000，与左侧原句、右侧语义解释形成一一对应。",
+      "reading_order": "页眉03/05→橙色题头02／措辞决定策略形态→两行76px标题→导语→第一行‘最多尝试两次’/ATTEMPT/::request及解释→第二行‘成功提交后’/OUTCOME ／ 24H/::response及ENFORCE注→第三行‘退款超过$500’/THRESHOLD/amount > 50000及单位说明→假设小字→底注→页脚。",
+      "must_read": "尝试计被拒绝/失败/正在判断的本次，同一input.account按当前会话回看1小时；成功只看完成响应，按同一charge_id回看24小时，响应事件仅在gateway的ENFORCE模式记录；500美元按美分单位写50000，严格>，正好$500不拦；默认阈值、单位换算等列为假设。",
+      "relation": "三行是并列的语义→策略形态对照，不是三次执行日志。::request对::response；amount > 50000是阈值表达；ATTEMPT/OUTCOME ／ 24H/THRESHOLD只是阅读索引；并无结果数据或政策效果承诺。",
+      "disclosure": "底注说明例子与语义据AWS原文；字段、金额是解释用缩写，不是运行结果或银行系统截图；无银行原始图或个人信息。",
+      "check_360": "打开r7原尺寸与360：三行大字::request、::response、amount > 50000显著；三组引句与右栏标题无重叠；ENFORCE、input.account、charge_id等关键词可辨；右侧25px正文约8.3px，行距充足无截断。",
+      "style_rule": "09暖纸开放版式下的‘对照样张’：不做三张小卡，不复制金融品牌界面，靠三行引句、橙色token和细线分层，突出措辞差异。",
+      "composition": "1080×1440；顶部两行76px标题，y432细线下等距三组横条（起点y456/730/1004）；每组左x72宽约450放33px引句、20px英文索引与43px橙色mono token，右x430宽576放30px粗体结论与25px解释；行间细线，底部留白与注。",
+      "palette": "暖石纸#EFECE2、深墨#181F1C、软墨#4C5148、线#B1A997；唯一强调橙红#D34C2F，用于题头、英文索引、代码token与阈值假设小字。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular；代码token与英文索引用Mono。",
+      "five_rules_strategy": "去卡片化：三条对照行无边框容器/阴影，仅细线；去装饰：橙红只标语义索引与token，无装饰几何。编辑式：左引句/右解释、窄英文索引与超宽标题形成不对称层级，字号76→43→33→30→25。克制：单橙红与两字族。逐页单独：P3是三组措辞→形态的横向对照，不同于P2纵向固定ledger或P4两案对照。"
+    },
+    {
+      "task": "说明两类无法准确映射的规则——字段名不在schema、循环星期时间表达不支持——为何被放进non_translatable而不是猜字段或造近似策略。",
+      "question": "读者能否理解‘字段只按schema名字、允许大小写/明确缩写但不能换成近义词’以及‘能比较日历日期/时段，不等于能表达循环星期’两道边界？",
+      "focus": "标题后半橙色‘就不写’与横跨底部的大块深墨结果带：白色mono non_translatable、橙色‘保留原文 · 附上原因’。",
+      "reading_order": "页眉04/05→题头03／不能转换的规则→‘对不上，就不写。’→两行导语→左CASE 01 comment/社保号与file_dispute→右CASE 02周末禁止退款→两栏各自橙色结论→深墨结果带non_translatable→后续处理说明→底注→页脚。",
+      "must_read": "file_dispute没有comment字段；只接受schema名、大小写变化或明确缩写，不把comment猜成description；周末规则是循环星期几，现有策略只能比较调用日期和时段，故搁置并给原因；这两类规则留在non_translatable以便改写、换控制或保留人工流程。",
+      "relation": "左右并列两案互不隶属，都由竖细线分隔；下方深墨带是两案共同去向与标签，不表示代码块/终端，也不表示规则已被删除。橙色结论是编辑解释不是原文逐字引语。",
+      "disclosure": "底注说明字段与时间示例据AWS原文，未展示银行示例的原始图像、界面或任何个人信息；P4的深墨带为纯文字结果标识，不伪装软件界面。",
+      "check_360": "打开r7原尺寸与360：标题橙黑对比与‘就不写’清楚；左右两案无重叠，file_dispute/comment行缩为25px仍清楚；底部深墨带mono行完整、白橙字对比足；28px正文约9.3px可读。",
+      "style_rule": "09的暖纸/大版语汇仅保留一块深墨‘结果版’承载non_translatable，不是重复深色卡片；两案用开放栏与竖细线；橙色仅在校对信号与结论。",
+      "composition": "1080×1440；标题y188，导语y320，y424细线后分左右两栏（x72宽414与x560宽416，x522竖细线y454–1012）；每栏CASE小标→33px引句→事实句→说明→橙色结论；下方x72–1008 y1046–1216深墨整带承载66px non_translatable，带后两行说明与20px底注。",
+      "palette": "暖石纸#EFECE2、深墨#181F1C（文字与唯一结果带）、橙红#D34C2F（题头、结论、带内短注）、软墨#4C5148与线#B1A997；深墨带上反白#F7F3E8与浅橙#F4906F。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular；结果带标识用Mono大字。",
+      "five_rules_strategy": "去卡片化：左右两案是开放栏+一条竖线；深墨带是一条共同结果带，不是侧边色卡/圆角容器。去装饰：深墨带、橙红结论均说明不可转换去向，无装饰几何。编辑式：两案非对称宽窄（414/416但边距不等）与整宽深墨带造成页面重量转移，字号96→33→30→28→25。克制：同一纸/墨/橙与两字族；深墨带只出现一次。逐页单独：本页是‘两案+共同结果带’的档案式布局，不是流程行或代码对照。"
+    },
+    {
+      "task": "区分本地可检查项目与仍须人复核的服务侧/语义边界，说明失败草稿修复规则、未检查不能算通过，以及提交前须看报告并同意。",
+      "question": "读者能否说清验证确认了什么、不确认什么，哪些事项必须看报告、哪些依赖服务或人的判断，且不会把本地通过误读为完整验证？",
+      "focus": "顶部横贯整行的‘验证通过 ≠ 本意一致’：两段78px深墨大字夹着132px橙色≠；下方双栏开放清单和底部‘先读报告，再看策略。’。",
+      "reading_order": "页眉05/05→题头04／检查之后，仍有人的判断→‘验证通过’＋橙色≠＋‘本意一致’→两行副导语→y464细线→左栏LOCAL CHECKS四行、右栏READ THE REPORT四行→y1070细线→‘先读报告，再看策略。’→两行收束→底注→页脚。",
+      "must_read": "本地可查语法/schema/字段必填、Dogwood CLI已安装时的时间条件与护栏、服务限制/身份声明/gateway等AgentCore要求；失败草稿整批修复，不能删减弱化条件或扩大范围，默认最多3轮，仍失败要保留并标invalid；没运行的检查记not checked不能算通过。仍要人看：单位换算/默认阈值/按当前会话计数等假设、non_translatable原因、服务侧分析与permit是否存在、skill展示的确切提交请求；验证仅说明格式和schema，不保证本意。",
+      "relation": "橙色≠是逻辑否定关系，连接‘验证通过’与‘本意一致’；左右两栏是对照，不是步骤1→2的流程；右栏列出需人查看的边界而不是另一个自动检查。底部‘先读报告，再看策略’是原文建议的复核顺序，不是CTA。",
+      "disclosure": "底注说明校验步骤与边界据AWS原文；文章介绍发布方自身功能，没有提供独立实测结果；无产品界面、运行日志或虚构结果；页脚‘非独立实测’与底注互相一致。",
+      "check_360": "打开r7原尺寸与360：顶部‘验证通过’、橙色巨≠、‘本意一致’一眼可辨；两栏编号与小标题清楚；左04三行与右03/04小字在360约8.3px，可辨但偏小，故mobile评4；无叠字、越界、断词或截断。",
+      "style_rule": "09暖纸大字的信息‘对照大版’：用巨型≠而不是装饰符号，用橙色把最难察觉的差别提亮；两栏靠留白/编号而非卡片；不做四宫格或胶囊标签。",
+      "composition": "1080×1440；顶部标题横贯x72–1008（验证通过x72、≠x414、本意一致x632），y316两行副导语，y464细线；下部左右开放两栏（左x72宽420、右x560宽442），橙色编号01–04与软墨25px正文递进；y1070细线下43px结语与两行收束，底注在页脚上方。",
+      "palette": "暖石纸#EFECE2、深墨#181F1C、软墨#4C5148、线#B1A997；橙色仅用于巨型≠、题头、四组编号与栏标英文字。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular；巨型≠用Bold，栏标与编号用Mono。",
+      "five_rules_strategy": "去卡片化：两栏为开放清单，编号+留白，无边框/圆角卡；去装饰：≠、编号、细线均表达逻辑或读序，不添加图标。编辑式：横向巨型公式是焦点，下方左右不等宽与底部结论形成次级节奏，字号132→78→43→32→25。克制：同一三色系统与两字族；仅靠字级/位置区分。逐页单独：是唯一以巨型≠和左右对照收束的页面，不是重复P2/P3结构。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "2a9e63899fb15f93d18713a1bc9910cb49686c6d770de0db812bb32a053400b3",
+        "image_sha256": [
+          "c93c3dd375fa2466e0b59216262c3450b294a25f03ba48adf2b860a8efabbed2",
+          "66dd443a198bd2d673f0912b5ff1b888eb53195bab5eb0d391115657dac5b7d2",
+          "ea28b6508013ef34a8aefabbc80ecb77956a5861f6cef71a2228c90791d7dffb",
+          "5082d401efc8709e26746845fef6733039c05ede40ed79809e9feda831b3a00a",
+          "da326783a2d482d60687572ced8f7bbda9c44bb8e2b464186636f0d10e74b67c"
+        ],
+        "reference_path": "小红书开放风格-v3/09_浅纸大案例图鉴/TASTE.md",
+        "work_ref": "#W480",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "打开最终定稿/card-01.png原尺寸与360×480：暖石纸全幅，左上橙色题头后，68px‘在编码智能体里’、136px深墨‘自然语言规则’、橙色↓、128px‘Dogwood’接橙红‘草稿’形成清晰翻译链；三行32px导语、IN/OUT开放两栏及‘先有草稿，再谈验证。’完整。未碰边/裁切，层级、留白与封面任务成立；360下标题、箭头和两栏仍一眼可读。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "逐张实看五张：暖石纸#EFECE2（239,236,226）为底，深墨#181F1C作文字主色和P4唯一深墨结果带，唯一强调橙红#D34C2F；软墨#4C5148、线#B1A997及浅纸#F7F4EA为中性，P4深墨带只以同色阶的浅橙#F4906F承载深色上的短注。没有蓝、黄、绿等第二强调色；标题/代码与栏标只用Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular两字族。橙红只作题头、箭头、token、编号、关键差异与校对结论，不作为装饰底色。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "五张共用x72左界、x1008右界、y92页眉细线、y1340页脚细线与x72/y45、x1008/y45页眉、y1362页脚基线。P1是纵向翻译链接IN/OUT两栏；P2是x72编号列＋x142标题/说明列的4行ledger；P3是x72引句/x430解释的3行对照；P4是x72/x560两案栏＋x522细线＋通宽深墨带；P5是横贯公式接x72/x560双栏和底部通宽收束。每页同一基线但骨架不同，逐页无碰线、压边、错位或裁切。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "逐张放大原图：P1‘Dogwood 草稿’、↓与IN/OUT三行/两行均完整；P2 01读入、02拆分与路由、03生成并写回项目、04报告两类结果各两行说明和底部两个文件名无误；P3 ::request／::response／amount > 50000三组token清楚，‘ENFORCE’、input.account、charge_id、严格>与默认阈值小字完整；P4 comment、file_dispute、description、non_translatable、周循环两案及保留原文/原因完整；P5 132px≠、两栏01–04及not checked、invalid、permit均无错字漏字或压叠。脚注20px虽小，原尺寸清楚；全篇无异常断词与截断。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "实看五图的关系：P1纵向下行箭头表达自然语言规则→Dogwood草稿；P2 01–04序号表达读入→拆分→写回→报告，底部文件箭头表草稿到复核结果；P3的三组横向对应分别是‘尝试→::request’、‘成功→::response’、‘超过$500→amount > 50000’；P4左右两案由细线并列，下方同一条深墨带non_translatable是两案共同去向；P5橙色≠连接‘验证通过’与‘本意一致’，两栏是本地可查/仍需人看的对照。全部为文字、细线、色带、箭头和数学≠，不伪造界面、数据图、曲线、银行客户或执行结果。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实际打开预览-r7五张360×480：P1三行巨字、↓、Dogwood草稿、IN/OUT和想象到360后的页脚仍可辨；P2两行标题、01–04和两个文件名清晰；P3三组橙色token与主结论可读；P4‘就不写’、两案标题及non_translatable结果带醒目；P5‘验证通过 ≠ 本意一致’一眼可认。扣分项仅P4/P5的常规说明25–28px缩到360约8.3–9.3px，可读但偏小；20px底注更小属边缘限定，均无叠字缺字，不构成阻断。故mobile给4，其余五项5。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐张打开最终五张1080×1440：P1‘在编码智能体里／自然语言规则↓Dogwood 草稿’、三行导语、IN ／ 给 skill 什么、OUT ／ 留下什么、‘先有草稿，再谈验证。’；P2‘先读工具，再把规则拆开。’、读入／拆分与路由／生成并写回项目／报告两类结果四行、drafts.json → translation_result.json；P3‘同一句规则，写法会随措辞变。’与三组引句/ATTEMPT、OUTCOME ／ 24H、THRESHOLD、::request／::response／amount > 50000及三条解释；P4‘对不上，就不写。’、CASE 01／02、comment/description/file_dispute/周末禁止退款、non_translatable、保留原文 · 附上原因；P5‘验证通过 ≠ 本意一致’、LOCAL CHECKS／READ THE REPORT两栏各四项、‘先读报告，再看策略。’完整。与卡片title/body和正文对象一致，无错字、漏行或异常断字；页码01/05–05/05连续。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "实看最终五张、正文、卡片title/body与预览：读者可见处无URL、可点击链接或‘## 来源／参考来源／来源’链接分节；仅以‘据AWS原文’作方法注，页脚保留发布机构Amazon Web Services及日期，正文末只有‘资料归因：Amazon Web Services，2026年12月22日。’及话题标签。原文URL、HTML/纯文本快照和行号仅保存在内部证据目录。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "以证据/aws-blog-full-text.txt与已存原文HTML逐条核对。L17–18、25–33、86–89、97–100支持可在编码智能体会话工作、输入策略文档或单条规则、读取工具schema、写在项目内；L100–111、116–159、183–209支持drafts.json/translation_result.json、dogwood_translatable/non_translatable、::request计拒绝/失败/本次并按input.account与当前会话1小时、::response按同一charge_id看24小时、ENFORCE才记录响应事件、500美元按美分写50000且严格>、默认阈值/单位/按会话计数为assumption。L186–204支持comment不在file_dispute schema、只接受大小写变化/明确缩写，不猜description，以及周循环不可按现有日期时段映射而搁置；L202–204保留原文后可改写、换控制或人工流程。L222–224、236–241支持一次校验调用覆盖语法/schema/已安装Dogwood CLI时间与护栏/服务限制/AgentCore要求，整批修复默认三轮、不能删减/弱化/扩大范围，失败保留invalid、不能跑的检查记not checked，验证只证明well-formed/schema而非本意，并须看报告/批准。图像、正文与卡片未新增原文没有的效益、首发或独立性结论。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "五张页脚左均为‘Amazon Web Services｜2026-12-22’，正文首段写‘Amazon Web Services 2026年12月22日的文章介绍了 writing-agentcore-policy skill’，末行‘资料归因：Amazon Web Services，2026年12月22日。’；P2–P5脚注多次限定‘据 AWS 原文’，P3/P4/P5说明为原文示例与边界，未将归因写成C03实测或匿名来源。确认publisher逐字为Amazon Web Services。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "页脚统一‘发布方技术解读 · 非独立实测’；P1‘先有草稿，再谈验证’，P5‘验证只说明策略写得合规、对得上 schema’且底注明说‘文章介绍发布方自身功能，没有提供独立实测结果’。未称全面上线、全面验证、新模型、前沿突破或普遍适用；正文只介绍一个可用的skill与文章给出的例子，保留发布方自述性质。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "关键边界均保留：P1‘草稿之后，还有检查与人的判断’、IN/OUT如实列假设与无法转换；P2原子拆分、无法映射附原因、drafts为校验前草稿、translation_result供复核与版本管理；P3 ::request含被拒绝/失败与本次、按当前会话及input.account看1小时，::response只看成功且拒/失败不算、按charge_id看24小时并需ENFORCE，金额严格>且$500正好不拦，默认阈值列为假设；P4 comment不猜description、循环星期不能按现有方式准确映射，进non_translatable并留原文与原因；P5本地条目与安装CLI/服务限制/AgentCore要求分开，修复不删减/弱化/扩大范围、默认三轮、仍失败invalid、无法运行只记not checked，假设与permit/服务分析仍需人读报告并批准。"
+          },
+          "illustration": {
+            "result": "na",
+            "evidence": "五张均为Pillow原创排版的文字、细线、色带、箭头、代码token和≠，无照片、界面截图、人物/产品插画、地图、图表数据或第三方图片；不存在独立插图真实性或许可对象。箭头/≠等关系图已在diagram核对，页内亦明示非界面或实测。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "逐页实看：五张底部y1340细线以下左为‘Amazon Web Services｜2026-12-22’、右为‘发布方技术解读 · 非独立实测’，左右在画布内、无压线或重叠；360×480下仍可辨归因与限定，反转/字重统一。"
+          },
+          "replacement": {
+            "result": "na",
+            "evidence": "未使用任何外部图片、占位图、AI生成图、模板截图或替换素材；五张由定稿/W480制图.py（Pillow＋三款OFL Noto）实际渲染为1080×1440 RGB单帧PNG，字体和许可已随包留证。本键无替换说明。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "右上01/05→05/05与阅读逻辑一致：P1封面立‘规则→草稿，不是验证’；P2完整流程和两类输出；P3三组措辞决定形态与假设；P4两类不能转换规则及non_translatable；P5本地检查≠本意与实际人的复核。五页各有独立理解任务、无重复凑数，顺序倒换会打断由生成到边界的递进。分镜共5张：1封面+4层重点（流程/措辞/搁置/复核），少于5会挤压字段映射与失败边界，多于5会重复或添无依据细节。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题UTF-16实测20个码元（≤20），正文含话题标签、空格和换行共963个码元（≤1000）；五张均为1080×1440 RGB单帧PNG、1080宽。目标是编码智能体开发及治理读者；卡片与正文对应，风格xhs-open-v3选09，当前实际preview snapshot与哈希匹配；仅交本地内部审阅稿，无额外平台产物。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "定稿标题《在编码智能体里写策略：Dogwood草稿》实测20个UTF-16码元；前段明确编码智能体与写策略，后段给出Dogwood草稿这一核心对象，与正文首段/五页一致；用‘草稿’而非验证通过、生产可用或最佳，无夸大、无首发断言。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文963 UTF-16码元，4段+资料归因和3个标签：先给治理规则落地的动机与skill定位，再讲读schema/拆原子/生成/两类结果；第三段用尝试、成功、金额、字段与星期例说明措辞与边界；第四段区分本地检查、修复限制、not checked与人的责任，末行只归因。按主题自然收束，无CTA或互动引导；标题、正文、五张卡片事实一致。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "通读标题、正文、五张图内文字、页脚/脚注与卡片title/body：没有‘AI生成/本稿由AI/创作过程’等AI参与说明，也没有虚构作者、实测或机构；‘发布方技术解读 · 非独立实测’及‘据AWS原文’是信息性质与来源限定；无CTA、无劝告式结尾。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "定稿/card-01.png（原尺寸+360）：’在编码智能体里／自然语言规则↓Dogwood 草稿‘的巨字翻译链、三行导语及IN/OUT两栏完整，无碰线/裁切；橙色↓方向明确，强调整页是草稿流程而非已通过验证。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "定稿/card-02.png：两行82px标题、四行01–04 ledger、每行说明、y1112细线与橙色两个输出文件名都完整，底部说明与底注相接但不重叠；360下编号、标题及两文件名清晰。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "定稿/card-03.png：三组引句、英文索引、橙红token（::request／::response／amount > 50000）与右栏解释一一对应；‘ENFORCE’、input.account、charge_id及严格>、默认阈值小字无裁切，360下三组token显著。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "定稿/card-04.png：左右两案标题/引句/说明/橙色结论无重叠，竖线明确分隔；下方深墨带non_translatable白字+‘保留原文 · 附上原因’清楚，深墨带后说明与底注完整；无银行截图或具象物。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "定稿/card-05.png：顶部‘验证通过 ≠ 本意一致’与132px橙色≠完整，双栏各四项及底部‘先读报告，再看策略。’、两行收束和底注完整；not checked、invalid、permit无断词异常，原尺寸清楚，360可辨但正文偏小。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "c93c3dd375fa2466e0b59216262c3450b294a25f03ba48adf2b860a8efabbed2",
+            "presence": "none",
+            "objects": [],
+            "evidence": "打开定稿/card-01.png原尺寸：只有纸底、文字、细横线、橙色向下箭头、短橙线、IN/OUT两栏和页脚；箭头/色块是抽象排版符号，无人物、机械、产品、建筑或任何具象物体。",
+            "no_object_reason": "全页为字体排版与抽象信息符号；无具象主体，不适用结构/比例/透视/连接审查。"
+          },
+          {
+            "page": 2,
+            "sha256": "66dd443a198bd2d673f0912b5ff1b888eb53195bab5eb0d391115657dac5b7d2",
+            "presence": "none",
+            "objects": [],
+            "evidence": "打开定稿/card-02.png原尺寸：只有纸底、字体标题、四行文字、横线、橙色编号及底部文件名；无照片、软件截图、人物、设备、建筑、产品或其他具象物体。",
+            "no_object_reason": "全页仅文字、细线和开放排版；无具象主体。文件夹行只是文字与箭头，不是界面图。"
+          },
+          {
+            "page": 3,
+            "sha256": "ea28b6508013ef34a8aefabbc80ecb77956a5861f6cef71a2228c90791d7dffb",
+            "presence": "none",
+            "objects": [],
+            "evidence": "打开定稿/card-03.png原尺寸：只有纸底、引号文字、橙色mono token、细横线、字号/字重及页脚；无图表曲线、人物、设备、产品、银行界面或其他具象物。",
+            "no_object_reason": "全页为文字与token对照排版；箭头/代码如下划线均抽象，无具象主体。"
+          },
+          {
+            "page": 4,
+            "sha256": "5082d401efc8709e26746845fef6733039c05ede40ed79809e9feda831b3a00a",
+            "presence": "none",
+            "objects": [],
+            "evidence": "打开定稿/card-04.png原尺寸：仅纸底、文字、橙色小标题/结论、一条竖细线、一个纯色深墨矩形带和页脚；矩形带只承载non_translatable文字，无界面控件、人物、产品、设备、建筑或其他具象物体。",
+            "no_object_reason": "深墨带为扁平信息色块而不是设备/窗口或乘具；全页无具象主体。"
+          },
+          {
+            "page": 5,
+            "sha256": "da326783a2d482d60687572ced8f7bbda9c44bb8e2b464186636f0d10e74b67c",
+            "presence": "none",
+            "objects": [],
+            "evidence": "打开定稿/card-05.png原尺寸：仅有文字、细横线、橙色数学≠、橙色编号和页脚；无人物、动物、设备、产品、建筑或具象插画，≠为排版关系符号。",
+            "no_object_reason": "全页仅文字与抽象数学符号；无具象主体。"
+          }
+        ],
+        "five_rules_review": [
+          {
+            "page": 1,
+            "de_cardification": "全纸面开放排版，底部IN/OUT仅以一条细横线与留白/左右边界分区，没有侧边强调色卡、圆角容器、重复网格、悬浮阴影；橙短线只标示结论起点。",
+            "no_ai_decoration": "没有渐变、发光、玻璃拟态、装饰几何或胶囊标签；向下箭头唯一功能是指明‘自然语言规则→Dogwood草稿’的翻译方向，橙红短线和粗体草稿承担信息层级。",
+            "editorial_layout": "左对齐纵向排版：页眉细线、68px引句、136px超大规则、↓、128px Dogwood草稿→三行导语→两栏IN/OUT；x72–1008边界与基线统一，字号跨度大，非机械居中或均分。",
+            "visual_restraint": "同一暖石纸#EFECE2、深墨#181F1C、唯一橙红#D34C2F及软墨/线灰中性色；只Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular两字族；不为区分模块增色加字重。",
+            "page_specific": "封面任务是用一条翻译链立题：视觉焦点为‘自然语言规则→Dogwood 草稿’，读序为眉题/题头→巨字与箭头→导语→IN/OUT→底句；本页是纵向大字封面，与内页ledger/对照/结果带/≠不同。"
+          },
+          {
+            "page": 2,
+            "de_cardification": "四个步骤是直接排在纸面上的开放ledger，仅有编号、标题、说明与细横线，无四张卡片/圆角边框/阴影；底部文件名与说明亦开放排版。",
+            "no_ai_decoration": "无渐变/发光/玻璃/装饰几何/胶囊；橙色编号示读序，细横线示步骤分隔，文件名箭头仅指两份文件的产出关系。",
+            "editorial_layout": "两行82px标题与一行导语后，以x72窄编号列＋x142宽说明列形成非对称四行，底部长文件行和两行小注收敛；页边留白大，层级由82→45→26→20的字号差建立，不是均匀分栏。",
+            "visual_restraint": "沿用全篇暖石纸/深墨/单橙红/软墨与线灰；两字族。橙红只给题头、01–04序号、底部文件名，其他信息和层级靠字号/间距/细线。",
+            "page_specific": "本页专讲从文档到草稿的流程与两份输出：焦点是纵向01–04编号流程，读序由标题→读入→拆分→写回→报告→drafts.json → translation_result.json；是时间/步骤型ledger，不是封面式翻译链或对比表。"
+          },
+          {
+            "page": 3,
+            "de_cardification": "三组措辞→形态对照直接排在暖纸上，每组只有引句、橙红英文索引/token、右侧说明与细横线；无圆角卡、网格式卡、侧边强调块或阴影。",
+            "no_ai_decoration": "无渐变、发光、几何装饰或胶囊；橙红mono token是内容本身，英文索引是语义标签，横线用于分隔三组而不是装饰。",
+            "editorial_layout": "两行76px标题＋导语下，以x72引句/x430解释的非对称双列重复三组，字号76→43→33→30→25，橙色token在左列形成强视觉节律；留白在三组上下，读序清楚，不是居中三栏。",
+            "visual_restraint": "同一暖石纸/深墨/橙红/软墨/线色与两字族；三组不靠三色或三套图标，只靠措辞、token长度与细线分隔；没有第二强调色。",
+            "page_specific": "本页任务是让读者看到‘同一句规则，写法随措辞而变’：视觉焦点为三组橙色::request、::response、amount > 50000及对应引句，读序逐行由原句→形态→解释；是横向语义对照页，非P2的纵向顺序流程。"
+          },
+          {
+            "page": 4,
+            "de_cardification": "两案是左右开放文字栏＋一条竖细线，底部只有一整条承载non_translatable的扁平深墨信息带，不是多张小卡、圆角容器、侧边强调卡或悬浮面板；无阴影。",
+            "no_ai_decoration": "无渐变/发光/玻璃/装饰几何/胶囊；深墨带是结果的集合名与原文/原因，橙色结论和下划线服务于重点，题头/索引均为信息。",
+            "editorial_layout": "96px‘对不上，就不写。’用墨黑与橙红分段形成封面级冲击，随后左右两案栏由x522竖细线分案，x72–486与x560–1008的近等宽栏并非机械居中：底部通宽深墨带与开放说明形成第二重量，96px墨黑/橙红标题强对比破局；字级96→33→30→28→25，留白分隔，非均分四格。",
+            "visual_restraint": "沿用同一纸/墨/橙红/软墨/线色；深墨带反白用浅纸色，带上小注用同属橙红的浅阶；两字族，未为每案加颜色、图标或新字重。",
+            "page_specific": "本页专讲无法准确映射时的字段与时间两案：焦点是橙红‘就不写’与底部non_translatable结果带，读序标题→CASE01/02→各自橙色结论→共同带→后处理；结构为左右案例＋一条共同结果带，区别于P3的逐行措辞→token对照。"
+          },
+          {
+            "page": 5,
+            "de_cardification": "两栏是开放清单：只有编号、小标题、正文与留白，没有卡框、圆角容器、重复网格卡或阴影；顶部巨型公式和底部结语直接排纸面。",
+            "no_ai_decoration": "无渐变、发光、玻璃拟态、装饰几何或胶囊；132px橙色≠是逻辑关系符号，编号仅表阅读顺序，细横线用于收束与分组。",
+            "editorial_layout": "‘验证通过≠本意一致’横向撑满上部，132px≠为视觉中心；下方x72宽420与x560宽442两栏开放对照，底部43px结论+27px收束，字号132→78→43→32→25，对称中的有意不等与留白，非机械居中。",
+            "visual_restraint": "仍只暖石纸、深墨、橙红、软墨及线灰；橙红用于≠、题头、栏标与编号；同一两字族；无第三色、图标或胶囊分类。",
+            "page_specific": "本页任务是区分本地检查与仍要人看的本意/服务边界：焦点为巨型‘≠’和信息性两栏，读序标题→橙色≠→LOCAL CHECKS/READ THE REPORT→‘先读报告，再看策略。’→收束；以巨型否定公式收束，与封面箭头、P2 ledger、P3对照、P4结果带均不同。"
+          }
+        ],
+        "fonts": [
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Bold",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Bold.otf",
+            "bytes": 17002248,
+            "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Bold",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T16:22:33+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W480五张卡片中文粗体：P1巨型“自然语言规则／Dogwood”、P2主标题与步骤名、P3规则引句与栏头、P4“对不上，就不写”与两案标题、P5“验证通过／本意一致”及栏头；由W480制图.py font(bold,size)运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Regular.otf",
+            "bytes": 16437364,
+            "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T16:22:33+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W480五张卡片中文常规：导语、流程说明、P3语义解释、P4案例说明、P5复核清单、底线限定与页脚；由W480制图.py font(reg,size)运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans Mono CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+            "bytes": 16393784,
+            "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans Mono CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T16:22:33+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W480五张卡片等宽字：页眉/页码、橙色章节题头、P1文件路径与IN/OUT、P2输出文件名、P3 ::request／::response／amount > 50000、P4 non_translatable结果带及英文标签；由W480制图.py font(mono,size)运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          }
+        ],
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W480",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-23T16:22:33+08:00",
+          "verification_basis": "C03本轮实际核对：三款OTF与OFL 1.1全文自W472已核验交付包逐字节复制到W480定稿/字体原件/，逐一重算SHA-256与W472清单记录一致；由font_license.stage读取三个实际OTF的name表，确认family/style/version=2.004;hotconv 1.0.118;makeotfexe 2.5.65603，name_id_13为SIL Open Font License, Version 1.1；OFL原文含SIL OFL 1.1标题、版权与免责声明。字体未修改，不依赖系统字库。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "与三款字体同批保留的SIL OFL 1.1原文，本轮自W472交付包字体-LICENSE-Noto-OFL-1.1.txt逐字节复制到W480定稿/字体原件/OFL-1.1.txt，SHA-256 6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制为根文件字体-LICENSE-Noto-OFL-1.1.txt。",
+            "available_channels": "本稿在本地内部审阅稿中用于PNG运行时不嵌入字体的栅格化，并按OFL-1.1条款随内部审阅包保留与复制原始字体、OFL许可全文作核验证据；对外的商业使用与再分发仍遵守OFL-1.1，字体不得单独出售，本稿未修改、未改名、未另行转授权。",
+            "conditions": [
+              "保留版权声明与本OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用作者自制文字、图形与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T16:22:33+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W480五张卡片中文粗体：P1巨型“自然语言规则／Dogwood”、P2主标题与步骤名、P3规则引句与栏头、P4“对不上，就不写”与两案标题、P5“验证通过／本意一致”及栏头；由W480制图.py font(bold,size)运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T16:22:33+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W480五张卡片中文常规：导语、流程说明、P3语义解释、P4案例说明、P5复核清单、底线限定与页脚；由W480制图.py font(reg,size)运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T16:22:33+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W480五张卡片等宽字：页眉/页码、橙色章节题头、P1文件路径与IN/OUT、P2输出文件名、P3 ::request／::response／amount > 50000、P4 non_translatable结果带及英文标签；由W480制图.py font(mono,size)运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "仅用于W480本地内部审阅稿五张1080×1440 PNG的运行时栅格化（Python Pillow ImageFont.truetype，实际渲染见预检/出图-r7）；字体及OFL原件随内部审阅包留存作许可证据，不单独向读者分发，不声称可对外转授权。",
+            "rasterization_statement": "Python Pillow把Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形栅格化为PNG像素；字形未以字体文件、subset或嵌入资源写入PNG或HTML，读者端无需安装字体。",
+            "evaluated_not_loaded": [
+              "系统字库、其他Noto字重或第四款字体未用于本稿五张图；实际载入仅上述三款OTF。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "14b64dfb99bd7058fbedab43b36626ab13417a71c3068a9ba55914fc1a3b31f0"
+        },
+        "storyboard": {
+          "total_cards": 5,
+          "reason": "正文共4段（约963 UTF-16码元，含标签）且有明确的事实/边界递进：AWS的skill定位、四步流程与两份文件、三组措辞→形态与假设、两类不可转换规则、校验≠本意。排为1封面+4个独立理解任务，共5张：P1封面兼立翻译方向与‘不=验证已完成’，P2承接流程、P3展开映射细例、P4承接不能映射的失败边界、P5收束本地校验与人的责任。少于5会把流程/字段映射/失败边界挤压，多于5会重复或加入原文没有的案例或数据。",
+          "breakdown": [
+            {
+              "page": 1,
+              "role": "封面：自然语言规则↓Dogwood草稿；IN/OUT和‘先有草稿，再谈验证’。"
+            },
+            {
+              "page": 2,
+              "role": "流程：读入工具schema→拆原子→生成/写回→报告两类；drafts.json与translation_result.json。"
+            },
+            {
+              "page": 3,
+              "role": "措辞→形态：::request、::response、amount > 50000，条件下界与假设。"
+            },
+            {
+              "page": 4,
+              "role": "不能转换：comment字段与周循环两案摆进non_translatable并附原因。"
+            },
+            {
+              "page": 5,
+              "role": "校验边界：本地检查清单 vs 仍需人读报告、服务分析和permit；≠本意一致。"
+            }
+          ]
+        }
+      }
+    ],
+    "storyboard": {
+      "total_cards": 5,
+      "reason": "正文共4段（约963 UTF-16码元，含标签）且有明确的事实/边界递进：AWS的skill定位、四步流程与两份文件、三组措辞→形态与假设、两类不可转换规则、校验≠本意。排为1封面+4个独立理解任务，共5张：P1封面兼立翻译方向与‘不=验证已完成’，P2承接流程、P3展开映射细例、P4承接不能映射的失败边界、P5收束本地校验与人的责任。少于5会把流程/字段映射/失败边界挤压，多于5会重复或加入原文没有的案例或数据。",
+      "breakdown": [
+        {
+          "page": 1,
+          "role": "封面：自然语言规则↓Dogwood草稿；IN/OUT和‘先有草稿，再谈验证’。"
+        },
+        {
+          "page": 2,
+          "role": "流程：读入工具schema→拆原子→生成/写回→报告两类；drafts.json与translation_result.json。"
+        },
+        {
+          "page": 3,
+          "role": "措辞→形态：::request、::response、amount > 50000，条件下界与假设。"
+        },
+        {
+          "page": 4,
+          "role": "不能转换：comment字段与周循环两案摆进non_translatable并附原因。"
+        },
+        {
+          "page": 5,
+          "role": "校验边界：本地检查清单 vs 仍需人读报告、服务分析和permit；≠本意一致。"
+        }
+      ]
+    },
+    "fonts": [
+      {
+        "family": "Noto Sans CJK SC",
+        "style": "Bold",
+        "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+        "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+        "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+        "package_file": "字体-NotoSansCJKsc-Bold.otf",
+        "bytes": 17002248,
+        "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+        "format": "OpenType (CFF) font",
+        "source_file_extension": ".otf",
+        "license": "SIL Open Font License, Version 1.1",
+        "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+        "name_table_verified": {
+          "name_id_1_family": "Noto Sans CJK SC",
+          "name_id_2_style": "Bold",
+          "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+        },
+        "license_verification": {
+          "status": "verified",
+          "verified_at": "2026-12-23T16:22:33+08:00",
+          "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+        },
+        "use_scope": "W480五张卡片中文粗体：P1巨型“自然语言规则／Dogwood”、P2主标题与步骤名、P3规则引句与栏头、P4“对不上，就不写”与两案标题、P5“验证通过／本意一致”及栏头；由W480制图.py font(bold,size)运行时栅格化。",
+        "rasterization_only": true,
+        "embedded_in_png_or_html": false,
+        "included_in_internal_package_as_evidence": true,
+        "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+      },
+      {
+        "family": "Noto Sans CJK SC",
+        "style": "Regular",
+        "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+        "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+        "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+        "package_file": "字体-NotoSansCJKsc-Regular.otf",
+        "bytes": 16437364,
+        "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+        "format": "OpenType (CFF) font",
+        "source_file_extension": ".otf",
+        "license": "SIL Open Font License, Version 1.1",
+        "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+        "name_table_verified": {
+          "name_id_1_family": "Noto Sans CJK SC",
+          "name_id_2_style": "Regular",
+          "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+        },
+        "license_verification": {
+          "status": "verified",
+          "verified_at": "2026-12-23T16:22:33+08:00",
+          "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+        },
+        "use_scope": "W480五张卡片中文常规：导语、流程说明、P3语义解释、P4案例说明、P5复核清单、底线限定与页脚；由W480制图.py font(reg,size)运行时栅格化。",
+        "rasterization_only": true,
+        "embedded_in_png_or_html": false,
+        "included_in_internal_package_as_evidence": true,
+        "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+      },
+      {
+        "family": "Noto Sans Mono CJK SC",
+        "style": "Regular",
+        "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+        "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+        "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+        "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+        "bytes": 16393784,
+        "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+        "format": "OpenType (CFF) font",
+        "source_file_extension": ".otf",
+        "license": "SIL Open Font License, Version 1.1",
+        "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+        "name_table_verified": {
+          "name_id_1_family": "Noto Sans Mono CJK SC",
+          "name_id_2_style": "Regular",
+          "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+        },
+        "license_verification": {
+          "status": "verified",
+          "verified_at": "2026-12-23T16:22:33+08:00",
+          "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+        },
+        "use_scope": "W480五张卡片等宽字：页眉/页码、橙色章节题头、P1文件路径与IN/OUT、P2输出文件名、P3 ::request／::response／amount > 50000、P4 non_translatable结果带及英文标签；由W480制图.py font(mono,size)运行时栅格化。",
+        "rasterization_only": true,
+        "embedded_in_png_or_html": false,
+        "included_in_internal_package_as_evidence": true,
+        "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+      }
+    ],
+    "font_license": {
+      "schema_version": "font-license-record-1.0",
+      "work_ref": "#W480",
+      "status": "verified",
+      "record_file": "字体与许可记录.json",
+      "verified_at": "2026-12-23T16:22:33+08:00",
+      "verification_basis": "C03本轮实际核对：三款OTF与OFL 1.1全文自W472已核验交付包逐字节复制到W480定稿/字体原件/，逐一重算SHA-256与W472清单记录一致；由font_license.stage读取三个实际OTF的name表，确认family/style/version=2.004;hotconv 1.0.118;makeotfexe 2.5.65603，name_id_13为SIL Open Font License, Version 1.1；OFL原文含SIL OFL 1.1标题、版权与免责声明。字体未修改，不依赖系统字库。",
+      "license": {
+        "name": "SIL Open Font License, Version 1.1",
+        "spdx": "OFL-1.1",
+        "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+        "source_description": "与三款字体同批保留的SIL OFL 1.1原文，本轮自W472交付包字体-LICENSE-Noto-OFL-1.1.txt逐字节复制到W480定稿/字体原件/OFL-1.1.txt，SHA-256 6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制为根文件字体-LICENSE-Noto-OFL-1.1.txt。",
+        "available_channels": "本稿在本地内部审阅稿中用于PNG运行时不嵌入字体的栅格化，并按OFL-1.1条款随内部审阅包保留与复制原始字体、OFL许可全文作核验证据；对外的商业使用与再分发仍遵守OFL-1.1，字体不得单独出售，本稿未修改、未改名、未另行转授权。",
+        "conditions": [
+          "保留版权声明与本OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+          "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+          "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+          "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用作者自制文字、图形与三款OFL字体",
+          "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+        ],
+        "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+        "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+        "sublicense_under_other_license": false,
+        "license_header_markers_verified": [
+          "SIL Open Font License",
+          "Version 1.1"
+        ]
+      },
+      "fonts": [
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Bold",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Bold.otf",
+          "bytes": 17002248,
+          "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Bold",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-23T16:22:33+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "W480五张卡片中文粗体：P1巨型“自然语言规则／Dogwood”、P2主标题与步骤名、P3规则引句与栏头、P4“对不上，就不写”与两案标题、P5“验证通过／本意一致”及栏头；由W480制图.py font(bold,size)运行时栅格化。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Regular.otf",
+          "bytes": 16437364,
+          "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-23T16:22:33+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "W480五张卡片中文常规：导语、流程说明、P3语义解释、P4案例说明、P5复核清单、底线限定与页脚；由W480制图.py font(reg,size)运行时栅格化。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans Mono CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+          "bytes": 16393784,
+          "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans Mono CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-23T16:22:33+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "W480五张卡片等宽字：页眉/页码、橙色章节题头、P1文件路径与IN/OUT、P2输出文件名、P3 ::request／::response／amount > 50000、P4 non_translatable结果带及英文标签；由W480制图.py font(mono,size)运行时栅格化。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        }
+      ],
+      "renderer_and_scope": {
+        "rasterization_only": true,
+        "font_files_embedded_in_png_or_html": false,
+        "embedded_font_objects": false,
+        "usage_scope": "仅用于W480本地内部审阅稿五张1080×1440 PNG的运行时栅格化（Python Pillow ImageFont.truetype，实际渲染见预检/出图-r7）；字体及OFL原件随内部审阅包留存作许可证据，不单独向读者分发，不声称可对外转授权。",
+        "rasterization_statement": "Python Pillow把Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形栅格化为PNG像素；字形未以字体文件、subset或嵌入资源写入PNG或HTML，读者端无需安装字体。",
+        "evaluated_not_loaded": [
+          "系统字库、其他Noto字重或第四款字体未用于本稿五张图；实际载入仅上述三款OTF。"
+        ],
+        "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+      },
+      "evidence_location": {
+        "record_file": "字体与许可记录.json",
+        "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+        "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+        "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+        "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+      },
+      "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+      "record_sha256": "14b64dfb99bd7058fbedab43b36626ab13417a71c3068a9ba55914fc1a3b31f0"
+    }
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "2a9e63899fb15f93d18713a1bc9910cb49686c6d770de0db812bb32a053400b3",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "c93c3dd375fa2466e0b59216262c3450b294a25f03ba48adf2b860a8efabbed2"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "66dd443a198bd2d673f0912b5ff1b888eb53195bab5eb0d391115657dac5b7d2"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "ea28b6508013ef34a8aefabbc80ecb77956a5861f6cef71a2228c90791d7dffb"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "5082d401efc8709e26746845fef6733039c05ede40ed79809e9feda831b3a00a"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "da326783a2d482d60687572ced8f7bbda9c44bb8e2b464186636f0d10e74b67c"
+      }
+    ],
+    "selection_scores": {
+      "01": 53.0,
+      "02": 53.0,
+      "03": 35.0,
+      "04": 90.0,
+      "05": 56.0,
+      "06": 68.0,
+      "07": 35.0,
+      "08": 65.0,
+      "09": 93.0,
+      "10": 35.0,
+      "11": 80.0,
+      "12": 45.0,
+      "13": 77.0
+    },
+    "selected": "09",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W472",
+          "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+        },
+        {
+          "work": "W471",
+          "manifest_sha256": "1035998e4870600a69aaf283df16ac0fb3621d44b552281cd69f5a6db331af96"
+        },
+        {
+          "work": "W469",
+          "manifest_sha256": "777b9a689f0aeacb63d3f4ae15f68188e86de6787d479a81d9192eee099a6960"
+        },
+        {
+          "work": "W463",
+          "manifest_sha256": "87ad1e31b5ea1645510c763afc83fdfb9260d9e3181d0fdb4138d3ff1c9d02d5"
+        },
+        {
+          "work": "W450",
+          "manifest_sha256": "982defd4ebabf908881520e49d15a18d5ad94c7fd9cff717d9edfbfce8720ea6"
+        },
+        {
+          "work": "W449",
+          "manifest_sha256": "81f6ddfe1b576b1951960b72d17b458e1f829181474a32ca43c0d2ababfbfe0d"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W472",
+          "by_page": [
+            0.508,
+            0.62,
+            0.583,
+            0.199,
+            0.303
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W471",
+          "by_page": [
+            0.244,
+            0.511,
+            0.688,
+            0.217,
+            0.485
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W469",
+          "by_page": [
+            0.187,
+            0.278,
+            0.265,
+            0.056,
+            0.285
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W463",
+          "by_page": [
+            0.507,
+            0.589,
+            0.765,
+            0.316,
+            0.439
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W450",
+          "by_page": [
+            0.389,
+            0.433,
+            0.382,
+            0.147,
+            0.402
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W449",
+          "by_page": [
+            0.433,
+            0.397,
+            0.267,
+            0.139,
+            0.194
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "让在编码智能体里搭建 AgentCore 工具的开发者与治理人员看懂：writing-agentcore-policy skill 如何读工具schema、把规则拆成原子、按措辞选择Dogwood形态、搁置无法转换的项，以及本地校验与人的责任边界。",
+    "structure": "explain",
+    "anchor": "生成草稿不等于验证完成",
+    "trials": {
+      "09": {
+        "cover": "实际W480封面：暖石纸全幅，左上橙色mono题头‘AWS ／ writing-agentcore-policy’；左中68px‘在编码智能体里’、136px深墨‘自然语言规则’、橙色↓、128px‘Dogwood 草稿’（草稿橙红）；下方三行32px导语与IN/OUT开放两栏，底部‘先有草稿，再谈验证。’。纸面与巨字占绝对面积，橙色仅题头/箭头/草稿/结论后半。",
+        "key_card": "实际W480关键内页P3：暖纸开放三行对照，每行左x72放33px规则引句、橙色英文索引与43px Mono token（::request／::response／amount > 50000），右x430放30px粗体结论与25px解释；只用细线分段，无卡片、无银行截图。",
+        "reader_check": "已打开最终r7五张1080×1440和360×480：P1标题、橙色↓、Dogwood草稿与IN/OUT清楚；P3三组token在360约14px显著；P5巨型≠和‘验证通过/本意一致’一眼可辨；P4深墨non_translatable带清晰。正文小字约7.3–9.3px，可辨但偏小，视觉mobile因此给4；无阻断。"
+      },
+      "04": {
+        "cover": "若把04套到同一封面：冷灰#E4E3E3方格纸铺底，蓝墨重黑两行直接叠在15px工程格线上，红色手写圈/箭头标‘先写草稿’，淡青高亮条压住‘Dogwood’，底部红框白角标签放IN/OUT。识别来自灰格、蓝墨与红笔批注三层，不使用真实案例照片。",
+        "key_card": "同一P3若套04：冷灰格纸上把三组措辞做成红框‘ATTEMPT/OUTCOME/THRESHOLD’标签+青荧光高亮条，右侧蓝墨正文与红手写箭头指向::request、::response、amount > 50000，下方白纸角点注。需同时保留方格、红框、青块与手写批注才能成立。",
+        "reader_check": "按04的TASTE在360px预判：蓝墨大标题与红框有冲击，但灰格、蓝墨、青高亮、红批注、白纸卡多层争夺视线，正文与token易被批注语法抢走；若按五规范删到只剩冷纸蓝字，04识别明显减弱，并与近期W463/W449的冷纸工程家族接近。"
+      }
+    },
+    "decision": "按content-first-v2完整评估13套：09得93（task5/structure5/tone4/assets4/mobile5），04得90（5/5/4/4/4），11得80，13得77，其余低于75；09、04为合格前二且差3分≤5，按同一封面任务与P3关键内页实际试排对照。04的工程纸/红蓝批注适合技术流程，但必须保留格纸、白纸卡、红框、手写批注等多层语汇才像04，与现行五规范去卡片/去装饰及克制度冲突，且W463/W449近期已占相近暖冷工程纸。09的暖石纸与超大字号能把翻译箭头、ledger、token对照、non_translatable结果带与巨型≠做成五个不同知识版，全由信息驱动，无照片/银行素材依赖；与近期04黑纸、13黑黄、11长读和W469同风格但更高密深墨的版本均可区分。故锁09，以原创文字/箭头/细线/色块完成；09仅有历史观察文字、无绑定缓存原图，不声称重新打开原图。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W472",
+        "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+      },
+      {
+        "work": "W471",
+        "manifest_sha256": "1035998e4870600a69aaf283df16ac0fb3621d44b552281cd69f5a6db331af96"
+      },
+      {
+        "work": "W469",
+        "manifest_sha256": "777b9a689f0aeacb63d3f4ae15f68188e86de6787d479a81d9192eee099a6960"
+      },
+      {
+        "work": "W463",
+        "manifest_sha256": "87ad1e31b5ea1645510c763afc83fdfb9260d9e3181d0fdb4138d3ff1c9d02d5"
+      },
+      {
+        "work": "W450",
+        "manifest_sha256": "982defd4ebabf908881520e49d15a18d5ad94c7fd9cff717d9edfbfce8720ea6"
+      },
+      {
+        "work": "W449",
+        "manifest_sha256": "81f6ddfe1b576b1951960b72d17b458e1f829181474a32ca43c0d2ababfbfe0d"
+      }
+    ],
+    "concept": "W480做成一份暖石纸上的‘working draft策略工作页’：巨字纵向翻译箭头开场，四行开放ledger拆流程，三行措辞→形态对照，左右两案+一条深墨non_translatable结果带，最后以巨型≠收束验证边界；纸面为主、深墨为证、橙红只当校对信号。",
+    "contrasts": {
+      "W472": "W472（03）是近黑底、天蓝巨型英文和冷硬ETL移行步骤，靠大色块与深色代码展台；W480全程暖石纸，只有P4一条深墨结果带，无冷蓝/黑场，靠巨字层级、token对照与留白推进。",
+      "W471": "W471（13）是近黑底+银白+亮黄大规格数字与终端硬件稿，争论点在CPU/核心/制程数字；W480没有设备、规格数字或黑黄，改为政策语言、字段与验证边界，色调是暖纸深墨橙红。",
+      "W469": "同样选09，但W469用6页并反复用深墨大版（评分尺、横带、三路选样、Step A+五档、等号版、冻结版），深色负荷高；W480用5页全纸面开放，仅P4一条深墨结果带，骨架是翻译箭头/ledger/token对照/两案/巨型≠，不用评分标尺或专家评审对象。",
+      "W463": "W463（04）是冷浅灰绿工程纸、深青标题与珊瑚橙局部标记，靠长句、横轴/数据栏和批注组织；W480暖石纸无格线、无冷色批注，橙红是唯一强调，信息用大字号与三行对照而不是长文和数据轴。",
+      "W450": "W450（11）近白纸墨人文长读，大片留白配黑橙长句与细小注，节奏像纸本评论；W480是更暖的石纸色，页页含编号/代码token/深墨带/巨型≠等结构，字号跨132→25多个层级，不是长文排版。",
+      "W449": "W449（04）是冷蓝工程图纸、深海军蓝大标题与红蓝批注密布；W480是暖石纸、深墨与单一橙红，没有蓝线/格纸/批注拼贴，P4的深墨带是单次结果标识，整体冷暖与信息骨架不同。"
+    }
+  }
+}

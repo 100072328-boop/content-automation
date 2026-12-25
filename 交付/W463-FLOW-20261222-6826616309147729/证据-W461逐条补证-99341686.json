@@ -1,0 +1,91 @@
+{
+  "schema": "b03-targeted-evidence-supplement/1",
+  "task": "W461",
+  "project_id": "ai-b2b-pilot",
+  "flow": "FLOW-20261222-6826616309147729",
+  "quality_review_work": "W459",
+  "source_work": "W456",
+  "planning_work": "W427",
+  "quality_issue": "W459-issue-1",
+  "review_key": "auto-a70992cd435c93caa7b81ca4",
+  "angle_ref": "rss-angle-auto-a70992cd435c93caa7b81ca4@1",
+  "cluster_ref": "theme-auto-a70992cd435c93caa7b81ca4@1",
+  "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+  "source_ref": "source-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+  "publisher": "Amazon Web Services",
+  "source_title": "Cyber security LLM training and long-context inference at TrendAI | Amazon Web Services",
+  "source_url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
+  "checked_at_utc": "2026-12-22T08:14:00Z",
+  "checked_at_beijing": "2026-12-22 16:14:00 +08:00",
+  "source_time": {
+    "meta_article_published_time_raw": "2026-12-21T10:57:41-08:00",
+    "meta_article_modified_time_raw": "2026-12-21T10:57:41-08:00",
+    "visible_time_element": "<time property=\"datePublished\" datetime=\"2026-12-21T10:57:41-08:00\">21 DEC 2026</time>",
+    "http_last_modified": "Mon, 21 Dec 2026 18:57:44 GMT",
+    "source_published_at_utc": "2026-12-21T18:57:41+00:00",
+    "source_published_at_beijing": "2026-12-22 02:57:41 +08:00",
+    "matches_old_evidence_timestamp": true,
+    "note": "原始发布时间仍按既有登记 2026-12-21T18:57:41+00:00；本补证不重置时效、不改变 time_basis。"
+  },
+  "acquisition": {
+    "method": "curl GET 原发布者 AWS URL，保存完整原始 HTML；随后用 lxml 从 section[@property='articleBody'] 提取可读全文，生成独立纯文本快照。",
+    "http_status": 200,
+    "http_date_utc": "2026-12-22T08:07:47Z",
+    "retrieved_at_utc": "2026-12-22T08:07:47Z",
+    "retrieved_at_beijing": "2026-12-22 16:07:47 +08:00",
+    "raw_html": {"file": "work/W461-TrendAI证据补证/aws-blog-original.html", "bytes": 1611093, "sha256": "cecfc8d9a89f64984a152872ebaedd42ad8edc4fd8f81ab1fda9e644746b7736"},
+    "headers_file": "work/W461-TrendAI证据补证/fetch-headers.txt",
+    "note": "raw HTML 是完整原页；纯文本快照从 articleBody 提取全部正文块（标题、正文、列表、小标题、表格、作者介绍）。不保存为旧证据的覆盖，旧快照保持原字节。"
+  },
+  "old_evidence": {
+    "sha256": "bb3c4c3a9111072134f973be4df4ea013bfc1f312f0ca24af6f6070074f0b884",
+    "bytes": 10755,
+    "lines": 30,
+    "file": "/Users/luoxiaorong/Library/Application Support/ContentTopicReview/data/b03-reviews/evidence/bb3c4c3a9111072134f973be4df4ea013bfc1f312f0ca24af6f6070074f0b884",
+    "preserved_unchanged": true,
+    "truncation_confirmed": true,
+    "tail": "Risk score: Produce a numeric risk score consistent with the predicted classification. Continuous scoring provided incremental feedback a",
+    "evidence": "旧快照末尾停在 Workstream 1 的 Composite reward design 的 Risk score 句中途（…incremental feedback a），没有句末、没有后续 Label/Evidence/Joint term 或 Workstream 2；旧快照不含 'Workstream 2'、'Optimizing long-context inference'、'G7e'、'TP=4'、'NVFP4'、'max_num_batched_tokens'、'shadow pipeline'、'differed by AWS Region' 等词。旧快照中 'vLLM' 仅在 Workstream 1 的训练 rollout 语境出现一次，不是第 50 行的推理部署段。"
+  },
+  "new_snapshot": {
+    "text_file_in_work": "work/W461-TrendAI证据补证/aws-blog-full-text.txt",
+    "b03_evidence_file": "/Users/luoxiaorong/Library/Application Support/ContentTopicReview/data/b03-reviews/evidence/fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+    "bytes": 21165,
+    "lines": 89,
+    "sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+    "format": "B03 text snapshot: URL line, source_published_at line, title line, blank, article title/byline, then one normalized block per line from section[@property='articleBody'] (h2/h3/p/li/tr/figcaption), including full tables and author section.",
+    "complete_sections": ["Why customize, and two challenges in building a practical cyber security LLM", "Solution overview", "Workstream 1: Improving cyber security reasoning", "Composite reward design", "Evaluation framework and results", "Workstream 2: Optimizing long-context inference", "Empirical optimization methodology", "Deployment configuration", "Validation results", "How AWS FDE supported the solution", "Lessons learned", "Conclusion", "Next steps", "About the authors"],
+    "coverage_check": "包含 Workstream 2 的全部段落、Deployment configuration、Validation results、Table 1（运行数/平均/P50/P95/P99 数值）及 Lessons learned/Conclusion/About authors。旧快照在 Workstream 1 的 Risk score 句中途结束，二者不是同一长度。"
+  },
+  "summary": "旧证据快照 bb3c4c3a… 确实是截断的正文提取（10,755 bytes，止于 Workstream 1 的 Risk score 句中途）。重新读取原发布者页面（HTTP 200，获取于 2026-12-22T08:07:47Z）并提取全文，新文本快照 fcfeb030…（21,165 bytes，89 行，sha256 fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240）完整覆盖 Workstream 2: Optimizing long-context inference。W456 正文第 4、5 段和 P4/P5 列出的具体技术/验证断言均可由新快照逐条定位；没有因旧快照截断而必须删除的技术断言。唯一措辞精度：speculative decoding 原文只是 considered（纳入考虑/评估），不是 enabled/deployed；不能写成已启用或已单独验证。",
+  "verdict_counts": {"supported": 13, "supported_with_scope": 1, "not_supported": 0, "must_delete": 0},
+  "assertions": [
+    {"id": "A01", "assertion": "部署使用 Amazon EC2 G7e 实例", "verdict": "supported", "locator": {"section": "Workstream 2 → Deployment configuration", "line": 50}, "source_quote": "TrendAI deployed the customized model on Amazon Elastic Compute Cloud (Amazon EC2) G7e instances (g7e.48xlarge), each with eight 96 GB NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.", "note": "原文还给出实例规格 g7e.48xlarge；这是案例配置，不是通用最优推荐。"},
+    {"id": "A02", "assertion": "推理服务栈运行在 Amazon EKS 上的 vLLM", "verdict": "supported", "locator": {"section": "Workstream 2 → Deployment configuration", "line": 50}, "source_quote": "The serving stack used vLLM on Amazon EKS, with tensor parallelism across four GPUs (TP=4) for contexts of up to 256K tokens.", "note": "旧快照的 vLLM 仅出现在 Workstream 1 的 verl 训练 rollout 段，不能当推理部署证据；新的第 50 行才直接支持推理服务栈表述。"},
+    {"id": "A03", "assertion": "模型使用跨 4 张 GPU 的张量并行（TP=4）", "verdict": "supported", "locator": {"section": "Workstream 2 → Deployment configuration", "line": 50}, "source_quote": "The serving stack used vLLM on Amazon EKS, with tensor parallelism across four GPUs (TP=4) for contexts of up to 256K tokens.", "note": "同一句将 TP=4 与 contexts of up to 256K tokens 放在一起；不能把 TP=4 写成所有配置的固定要求。"},
+    {"id": "A04", "assertion": "每实例 8×96GB GPU", "verdict": "supported", "locator": {"section": "Workstream 2 → Deployment configuration", "line": 50}, "source_quote": "TrendAI deployed the customized model on Amazon Elastic Compute Cloud (Amazon EC2) G7e instances (g7e.48xlarge), each with eight 96 GB NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.", "note": "each 指每个 G7e 实例；单位是 96 GB。原文同时给出 GPU 型号 NVIDIA RTX PRO 6000 Blackwell Server Edition，转述时不应误写为 H100 等。"},
+    {"id": "A05", "assertion": "NVFP4 权重与 FP8 KV 缓存", "verdict": "supported", "locator": {"section": "Workstream 2 → Deployment configuration", "line": 51}, "source_quote": "Following empirical recommendations from AWS FDE, TrendAI applied NVFP4 weight quantization with an FP8 KV cache, reducing the model’s weight footprint from 62 GB to approximately 15–19 GB.", "note": "角色必须一一对应：NVFP4 用于权重（weight quantization），FP8 用于 KV cache。不能互换为 NVFP4 KV cache 或 FP8 权重。精简前缀“权重与 KV 缓存精度”也由第 47 行支持。"},
+    {"id": "A06", "assertion": "prefix caching（前缀缓存）", "verdict": "supported", "locator": {"section": "Workstream 2 → Deployment configuration", "line": 51, "also": "Empirical optimization methodology, line 47"}, "source_quote": "The team also enabled prefix caching and chunked prefill and set max_num_batched_tokens to 8,192.", "note": "第 51 行明确为 deployed/enabled；第 47 行也将其列为 considered 的选项。"},
+    {"id": "A07", "assertion": "chunked prefill（分块预填充）", "verdict": "supported", "locator": {"section": "Workstream 2 → Deployment configuration", "line": 51, "also": "Empirical optimization methodology, line 47"}, "source_quote": "The team also enabled prefix caching and chunked prefill and set max_num_batched_tokens to 8,192.", "note": "第 51 行明确为 deployed/enabled；不是仅作为泛泛选项。"},
+    {"id": "A08", "assertion": "推测解码（speculative decoding）被纳入评估", "verdict": "supported_with_scope", "locator": {"section": "Workstream 2 → Empirical optimization methodology", "line": 47}, "source_quote": "The teams considered weight and KV-cache precision, GPU topology, batching, prefix caching, chunked prefill, and speculative decoding.", "note": "原文只用 considered；Deployment configuration（第50–51行）列出的实际部署工具/设置没有说 speculative decoding 已启用。正文“放在一起评估”可保留；若任何图卡/正文写成“启用了推测解码”“使用了推测解码”，需删改，不能把 considered 写成 deployed。P4 所列实际启用项未包含 speculative decoding，无需将其加入启用清单。"},
+    {"id": "A09", "assertion": "max_num_batched_tokens 设为 8,192", "verdict": "supported", "locator": {"section": "Workstream 2 → Deployment configuration", "line": 51}, "source_quote": "The team also enabled prefix caching and chunked prefill and set max_num_batched_tokens to 8,192.", "note": "数值为 8,192（逗号分隔），不是 8192 之外的估计值；是案例设置，不是通用参数配方。"},
+    {"id": "A10", "assertion": "并发（concurrency）是会影响哪种服务配置表现更好的因素", "verdict": "supported", "locator": {"section": "Workstream 2 → Empirical optimization methodology", "line": 48, "also": "Lessons learned, line 70"}, "source_quote": "This workload-aware methodology was important because prompt length and semantics, output length, and concurrency can change which serving configuration performs best.", "note": "原文将并发与提示词长度/语义、输出长度并列；第70行再次写到 Semantic structure, output style, concurrency, and the long-context tail can change the winning configuration。它不是某个具体并发数值或普遍吞吐提升的证明。"},
+    {"id": "A11", "assertion": "AWS FDE 建议用代表性流量评估，而不是只依赖短或合成基准", "verdict": "supported", "locator": {"section": "Workstream 2 → Empirical optimization methodology", "line": 47}, "source_quote": "AWS FDE recommended evaluating serving configurations against representative traffic rather than relying only on short or synthetic benchmarks.", "note": "同一段还说 They evaluated inference performance together with domain-specific output quality so that a faster configuration would not be adopted solely because it reduced latency or memory use。可用于正文第5段“性能之外还要看领域输出质量”的表述。"},
+    {"id": "A12", "assertion": "用生产流量运行影子流程（shadow pipeline）验证", "verdict": "supported", "locator": {"section": "Workstream 2 → Validation results", "line": 53, "table_lines": "55–61"}, "source_quote": "TrendAI validated the selected configuration through a shadow pipeline using production traffic.", "note": "原文标题为 Validation results；Table 1 比较 Production (original) 与 Shadow (optimized) 的 Region、Pipeline、Runs、Avg/P50/P95/P99。可证实影子验证的存在；不要写成独立评测或所有生产场景已验证。"},
+    {"id": "A13", "assertion": "验证结果随 AWS 区域不同", "verdict": "supported", "locator": {"section": "Workstream 2 → Validation results", "line": 53, "table_lines": "55–61"}, "source_quote": "As shown in Table 1, the results differed by AWS Region, with the most substantial improvement appearing in the long-tail latency measured in the US East (N. Virginia) Region (us-east-1).", "note": "Table 1 展示 eu-central-1 与 us-east-1 两组结果；正文没有把某个区域的数值当作所有区域通用收益。若引具体数值，须按 Table 1 原值并说明区域/生产 vs 影子，不应跨区域外推。"},
+    {"id": "A14", "assertion": "推理性能要与领域输出质量一起看，不能仅为降延迟或省内存而选型", "verdict": "supported", "locator": {"section": "Workstream 2 → Empirical optimization methodology", "line": 47}, "source_quote": "They evaluated inference performance together with domain-specific output quality so that a faster configuration would not be adopted solely because it reduced latency or memory use.", "note": "这是 AWS/TrendAI 文章的工程建议与案例做法，不是独立第三方评测结论。"}
+  ],
+  "what_to_delete_or_correct": {
+    "must_delete": [],
+    "must_add_citations": ["W456 正文第4、5段，P4/P5，以及 citation_map 原仅覆盖‘真实提示词分布’的记录，应补充到新全文快照 fcfeb030… 的逐条定位（见 assertions）", "C03/C02 返工时把使用新全文快照的 citation_map.source_sha256 更新为 fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240，并保留旧快照与旧记录的审计痕迹；如继续引用旧快照 bb3c4c3a… 作为唯一证据，仍会被判为未覆盖 optimization 章节。"],
+    "wording_precision": ["speculative decoding 只能写 considered/纳入评估；不得写 enabled/deployed，除非有新的原文依据", "NVFP4 对应权重、FP8 对应 KV cache，不能混写", "G7e/8×96GB/TP=4 是案例在目标负载下的具体配置，不是通用最优；原文没有说所有配置都应使用 TP=4", "区域差异和影子验证是发布方案例结果；不要外推为跨业务普遍收益或安全承诺"],
+    "not_supported_claims": []
+  },
+  "recommended_next_steps": {
+    "C02": "C02/策划可按新全文快照确认第4、5段和 P4/P5 的事实在原始来源中均有依据；保留‘案例配置不是通用最优、发布方联合文章不是独立评测’等边界。",
+    "C03": "返工时仅更新证据引用/证据条与必要的措辞精度（speculative decoding 不要写成 enabled），不要新增未核数字或跨区域外推；成品原 W456 保持只读直到正式返工流程，B03 不直接修改成品。",
+    "C05": "复检时可核对新快照 fcfeb030… 的 sha256/行号及本清单；B03 未改变题池/排期/发布或 opsloop 规则。"
+  },
+  "unchanged_objects": ["旧证据快照 bb3c4c3a… 保留", "B03 reviews.json 与 editorial_handoff 未修改", "W456 成品清单、正文、图卡、出图自审均未修改", "未改排期/发布/任何 opsloop 规则"],
+  "not_performed": ["未重新采集全量线索", "未重做选题或重新入池", "未改动时效、时间基准或交接版本", "未修改 C03 成品或 C05 回执"]
+}

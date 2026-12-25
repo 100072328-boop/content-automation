@@ -1,0 +1,993 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "机械线稿可替换成任务轴，但物件不必要",
+      "limit": "机械线稿可替换成任务轴，但物件不必要",
+      "treatment": "起点与中断符号突出单一继续点"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "深底案例对读做得出，但此处非案例合集",
+      "limit": "深底案例对读做得出，但此处非案例合集",
+      "treatment": "对读时长和连续性，细节嵌中段"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 2
+      },
+      "evidence": "像素试验语气易把概念图误作真实运行",
+      "limit": "像素试验语气易把概念图误作真实运行",
+      "treatment": "空白时间轴替代界面像素幕"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "蓝图适配过程，细工程批注易压到手机边缘",
+      "limit": "蓝图适配过程，细工程批注易压到手机边缘",
+      "treatment": "封面双轴并列，P2以中央纵轴标状态与外存"
+    },
+    "05": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "把手账的记录与留白转成检查点注记；弃掉拼贴和实物",
+      "limit": "把手账的记录与留白转成检查点注记；弃掉拼贴和实物",
+      "treatment": "封面用时长短线和下方巨词错位，P2将任务流与外部注记分置"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "工业对象无真实可绘主体",
+      "limit": "工业对象无真实可绘主体",
+      "treatment": "借剖面逻辑分层而不画外壳"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "海报焦点无法承载两种状态记录",
+      "limit": "海报焦点无法承载两种状态记录",
+      "treatment": "大字突出继续做，其他用细字"
+    },
+    "08": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "教程便于看流程，但展望不能写成操作说明",
+      "limit": "教程便于看流程，但展望不能写成操作说明",
+      "treatment": "步骤标题改为问句，无产品示意"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "大案例能解释概念但这里无实测案例",
+      "limit": "大案例能解释概念但这里无实测案例",
+      "treatment": "画一条状态带展开切点，跟近期W530区分"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "户外情境会增加没有据实呈现的场景",
+      "limit": "户外情境会增加没有据实呈现的场景",
+      "treatment": "把户外窗改为任务读数区"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "纸墨编辑可做长任务观察，但引语过多会挤流程",
+      "limit": "纸墨编辑可做长任务观察，但引语过多会挤流程",
+      "treatment": "用大词配单条纵向缩进解释"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 2
+      },
+      "evidence": "无授权现场图，拼贴不能承载恢复路径",
+      "limit": "无授权现场图，拼贴不能承载恢复路径",
+      "treatment": "由细线路径替代实拍"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "大字适合核心反差，榜单容易把机制误看成排序",
+      "limit": "大字适合核心反差，榜单容易把机制误看成排序",
+      "treatment": "不编号排名，改三段角色分配"
+    }
+  },
+  "selected": "05",
+  "selection_scores": {
+    "01": 57.0,
+    "02": 68.0,
+    "03": 57.0,
+    "04": 93.0,
+    "05": 97.0,
+    "06": 57.0,
+    "07": 54.0,
+    "08": 72.0,
+    "09": 80.0,
+    "10": 43.0,
+    "11": 83.0,
+    "12": 37.0,
+    "13": 75.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_2_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "开放纸底，主题和记录提示分不同字号。",
+      "蓝色只承担记录状态和引线。",
+      "用不同权重的纵向阅读段，中间让文字自然留白。"
+    ],
+    "avoid": "只看手账内页的阅读层次，封面自创；不照搬文本、夹板、格纹、贴纸、实物、阴影与标识。"
+  },
+  "plans": [
+    {
+      "task": "智能体能跑很久，任务就能接上？",
+      "question": "智能体能跑很久，任务就能接上？",
+      "focus": "先读上缘时长线",
+      "reading_order": "先读上缘时长线，再读中段两行问题和更大的“接着做”，末读右下三项条件。",
+      "must_read": "据InfoQ 中文站趋势文章，运行时长不等于任务连续性，关键在于保留上下文、不偏离目标和出错后能恢复。",
+      "relation": "时长线无刻度，没有暗示运行时长测量。",
+      "disclosure": "各页页眉标InfoQ 中文站趋势文章，页脚写原创概念示意、非实测。",
+      "check_360": "实际核对题句、机制名、路径和上下端与归因。",
+      "style_rule": "取纸面阅读和记录感；删剪贴及卡形。",
+      "composition": "先读上缘时长线，再读中段两行问题和更大的“接着做”，末读右下三项条件。",
+      "palette": "浅纸#F4F6EE，深灰蓝#202B38，唯一靛蓝#3D52A0，辅助中性灰。",
+      "fonts": "Noto Sans CJK SC常规/粗体；Noto Sans Mono CJK SC页码。"
+    },
+    {
+      "task": "进度和决策，分开留",
+      "question": "进度和决策，分开留",
+      "focus": "左侧纵向任务线",
+      "reading_order": "左侧纵向任务线，右侧上半存检查点、下半用横向引线标外部记忆，错层说明。",
+      "must_read": "文章设想用任务检查点保存进度，用外部记忆留存关键决策，分别回答做到哪一步、为什么这么做。",
+      "relation": "节点仅为概念位；不表示固定保存顺序或频率。",
+      "disclosure": "各页页眉标InfoQ 中文站趋势文章，页脚写原创概念示意、非实测。",
+      "check_360": "实际核对题句、机制名、路径和上下端与归因。",
+      "style_rule": "取纸面阅读和记录感；删剪贴及卡形。",
+      "composition": "左侧纵向任务线，右侧上半存检查点、下半用横向引线标外部记忆，错层说明。",
+      "palette": "浅纸#F4F6EE，深灰蓝#202B38，唯一靛蓝#3D52A0，辅助中性灰。",
+      "fonts": "Noto Sans CJK SC常规/粗体；Noto Sans Mono CJK SC页码。"
+    },
+    {
+      "task": "结果先校验，再继续",
+      "question": "结果先校验，再继续",
+      "focus": "阶段结果先进入自动校验；左侧纵轨分出未通过、通过且不需审批、通过且需审批三路",
+      "reading_order": "阶段结果先进入自动校验；左侧纵轨分出未通过、通过且不需审批、通过且需审批三路，右侧分别写出结果。",
+      "must_read": "文章展望用自动化校验和人工审批抑制错误扩散。示意：校验通过且不需审批，可直接继续；需要审批则先过人工审批。",
+      "relation": "分流为编辑示意；不是确定执行流程或已上线机制。",
+      "disclosure": "各页页眉标InfoQ 中文站趋势文章，页脚写原创概念示意、非实测。",
+      "check_360": "实际核对题句、机制名、路径和上下端与归因。",
+      "style_rule": "取纸面阅读和记录感；删剪贴及卡形。",
+      "composition": "阶段结果先进入自动校验；左侧纵轨分出未通过、通过且不需审批、通过且需审批三路，右侧分别写出结果。",
+      "palette": "浅纸#F4F6EE，深灰蓝#202B38，唯一靛蓝#3D52A0，辅助中性灰。",
+      "fonts": "Noto Sans CJK SC常规/粗体；Noto Sans Mono CJK SC页码。"
+    },
+    {
+      "task": "出错后回到哪一步？",
+      "question": "出错后回到哪一步？",
+      "focus": "左侧折返路径展示状态回滚与重规划",
+      "reading_order": "左侧折返路径展示状态回滚与重规划，右下窄列写四项短板，不把边界放进流程。",
+      "must_read": "任务失败或外部条件变化时，文章设想回滚保留状态并重新规划，同时提醒目标一致性、记忆可靠性、错误累积与环境适配仍有短板。",
+      "relation": "回流到保留状态不是安全性证明，不保证每次可恢复。",
+      "disclosure": "各页页眉标InfoQ 中文站趋势文章，页脚写原创概念示意、非实测。",
+      "check_360": "实际核对题句、机制名、路径和上下端与归因。",
+      "style_rule": "取纸面阅读和记录感；删剪贴及卡形。",
+      "composition": "左侧折返路径展示状态回滚与重规划，右下窄列写四项短板，不把边界放进流程。",
+      "palette": "浅纸#F4F6EE，深灰蓝#202B38，唯一靛蓝#3D52A0，辅助中性灰。",
+      "fonts": "Noto Sans CJK SC常规/粗体；Noto Sans Mono CJK SC页码。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "round": 1,
+        "chosen": 1,
+        "snapshot": "9eb2b598eebcc3d255efcfa4b7fe3bcc3089758c683726705a0466874b60f1b4",
+        "image_sha256": [
+          "ba77036f6dd216991064b2f4de3366e55ecae7e87546b2e398f5279580ac7d6f",
+          "a45fb636732a41e172f93c528d0d5da9aa11620469b341ebc83af0956dc05877",
+          "0a55fe8432b8e732599a73e9c8542bd5c93c7f8dddfec47b900f07d944eaa8a4",
+          "9c57b69dfd2c5327f463cd91c10c10fca1fa37a79f334ed12ee7e1e261001528"
+        ],
+        "reference_path": "小红书五风格-v2/05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_2_科技薯_来自小红书网页版.jpg",
+        "work_ref": "#W549",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "先见无刻度运行时长提示，再见左侧三行提问和一行短副题，右下回答上下文、目标和恢复，360问号和副题未被切断。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "纸面#F4F6EE、字主色#202B38；#3D52A0只强调连续性、状态和路径，其他辅助灰。Noto Sans CJK SC及Noto Sans Mono CJK SC两家族。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "各页仍共用边界和上下区；P1阶梯条件，P2左轴，P3左条件轨接右结果，P4折返与侧栏。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "P3三个箭头终点与结果标签分开，最宽直通一行未到页边，右下审批注释不碰线；四页归因在原安全区。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1无时长量尺，P2不规定节点顺序，P3清楚分失败、直通、按需审批，P4回到保留的状态，不保证能完全自主。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实际四张360均打开；P3中间直通路径与下行审批清楚分开，标签无截尾，9px左右的页脚仍需稍停读。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "四张实图核对，P3三条路径及审批两结果无缺字，P1/2/4只改日期归因。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "四张图和发布正文只有机构及文章日期归因，没有来源URL、可点击来源或来源分节。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "保持原文三项挑战与探索方向；新增条件分流只讲示意，不称已部署。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文写InfoQ 中文站在一篇趋势文章里的观点；图片页脚统一InfoQ 中文站·趋势文章观点，不写日期。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文结尾明确不是新框架发布或实测结果，不宣称自主交付；P3未验证具体实现。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "无性能数字或自主交付承诺；校验过且不需审批才直通，仅需审批的结果送人工。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "全篇抽象原创图，P3仍标分流示意且未验证具体实现，保留概念示意·非实测。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "四张真实图的页脚左放机构和文体归因，右放概念示意·非实测，不含具体日期。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "不使用参考图或原文图，四张Pillow原创排字与线图实际解码，字体许可单列。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "实际页序01/04至04/04依次区分时长、保存、校验、恢复。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题20、实发正文含话题399个UTF-16码元，四张1080×1440单帧PNG。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "内部比较“InfoQ：智能体跑得久，任务就接得上？”、“智能体断了，任务从哪接？”和“长任务做完，结果就能用吗？”；选覆盖三种机制且明确InfoQ语境的第一条。新版首图主副题约30字，副题与正文首段说明中断后接续才是核心。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文只去掉具体日期，不改长任务连续性主线、按需审批或边界；无默认CTA。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "没有读者可见创作过程说明；概念示意和非实测是内容性质的合法限定。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "实际原图与360：无刻度灰箭头在上，主题问句和三项阶梯式条件不裁尾；左下为InfoQ 中文站·趋势文章观点，不含日期，右下保留非实测。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "实际原图与360：两条引线分别止于任务检查点和外部记忆左侧，线不穿字，底注明确不表示保存顺序或频率；新归因不含日期。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "实际原图与360：阶段结果先入自动化校验，左轨分三路：未过则暂停；通过且不需审批则直达下一阶段；只有通过且需审批才转人工审批，人工审批的两种结果单列在它下方。箭头与字分离；保留示意和非实测，新归因不含日期。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "实际原图与360：左边回滚折线指回保留状态，下箭头才去重新规划；右侧四项短板与不等于自主交付不与回滚相接，页脚归因不含日期。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {
+          "W515": "实开W515 P1，其EIM-1巨字在上，句子和释义靠左，下部同一横排三查证点以两箭头相串；本稿上部是无量尺时长线，中部反问，右下三条条件逐行向右缩进，不构成先后流程。并非换色。"
+        },
+        "fonts": [
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Bold",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Bold.otf",
+            "bytes": 17002248,
+            "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Bold",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-25T16:21:03+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "四页主标题、副标题中的粗体、机制名称、结果分流标签与恢复短板。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Regular.otf",
+            "bytes": 16437364,
+            "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-25T16:21:03+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "四页页眉归因、说明、限制条件及页脚。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans Mono CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+            "bytes": 16393784,
+            "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans Mono CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-25T16:21:03+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "四页右上角01/04至04/04等宽页码。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          }
+        ],
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W549",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-25T16:21:03+08:00",
+          "verification_basis": "当前三款Noto OTF与OFL全文逐件复算，与W539交付原件一致；核对实际字体家族、版本和许可。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "未修改的OFL 1.1全文，与W539交付原件相同。",
+            "available_channels": "用于本地PNG栅格化与内部许可留存；保留版权和许可，不单独销售字体，不声称再授权。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-25T16:21:03+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "四页主标题、副标题中的粗体、机制名称、结果分流标签与恢复短板。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-25T16:21:03+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "四页页眉归因、说明、限制条件及页脚。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-25T16:21:03+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "四页右上角01/04至04/04等宽页码。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W549返工的四页1080×1440内部审阅PNG，仅本地栅格化，原件留证。",
+            "rasterization_statement": "本地Pillow 11.3.0的ImageFont对三款未修改OTF运行时栅格化。PNG及离线HTML预览不嵌入字体。",
+            "evaluated_not_loaded": [
+              "本轮实际只载入登记的三款OTF，无系统字体替代。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "e6df1d286b446b14bdd05b60b9e587235d5ca805160fa8743cb6fa8bf1856f12"
+        },
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "ba77036f6dd216991064b2f4de3366e55ecae7e87546b2e398f5279580ac7d6f",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实开本轮原图：时长箭线和文字，无物体、截图或真实场景。",
+            "no_object_reason": "时长箭线和文字，无物体、截图或真实场景。"
+          },
+          {
+            "page": 2,
+            "sha256": "a45fb636732a41e172f93c528d0d5da9aa11620469b341ebc83af0956dc05877",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实开本轮原图：两枚状态节点、引线和文字，不画存储设备或产品。",
+            "no_object_reason": "两枚状态节点、引线和文字，不画存储设备或产品。"
+          },
+          {
+            "page": 3,
+            "sha256": "0a55fe8432b8e732599a73e9c8542bd5c93c7f8dddfec47b900f07d944eaa8a4",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实开本轮原图：分流线与条件标签都是抽象关系，未出现实体闸门或软件界面。",
+            "no_object_reason": "分流线与条件标签都是抽象关系，未出现实体闸门或软件界面。"
+          },
+          {
+            "page": 4,
+            "sha256": "9c57b69dfd2c5327f463cd91c10c10fca1fa37a79f334ed12ee7e1e261001528",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实开本轮原图：折返线和短板文字，无设备、人物或其他具象物体。",
+            "no_object_reason": "折返线和短板文字，无设备、人物或其他具象物体。"
+          }
+        ],
+        "five_rules_review": [
+          {
+            "page": 1,
+            "de_cardification": "右下条件开放排，无色卡框",
+            "no_ai_decoration": "无刻度线仅表示时长，细横线分层，无特效",
+            "editorial_layout": "80px题区和递进缩进条件错位，保留从时长线到主标题的空档",
+            "visual_restraint": "深灰蓝题字、靛蓝连续性焦点，中性背景；Noto Sans正文和Mono页码",
+            "page_specific": "上方单线与中部大问句对照，右下错位读三项条件"
+          },
+          {
+            "page": 2,
+            "de_cardification": "两个标注不设容器，以左轴相连",
+            "no_ai_decoration": "节点和引线各标一项状态材料，无装饰图标",
+            "editorial_layout": "左轴窄、右侧为大片说明区，两个标注不同缩进，上下彼此分离",
+            "visual_restraint": "深灰蓝检查点与靛蓝外部记忆都有清晰文字，字体不变",
+            "page_specific": "这页按任务推进方向与同侧注记解释保存什么"
+          },
+          {
+            "page": 3,
+            "de_cardification": "三个条件直接排在纸底，未画色卡或边框。",
+            "no_ai_decoration": "左线实际分流，横箭头连接条件和对应结果，未加装饰。",
+            "editorial_layout": "左齐标题下横向入校验，左侧窄分流轨，右侧宽标签区，箭头与文字间距清楚。",
+            "visual_restraint": "原深灰蓝字和唯一靛蓝主路线，灰色失败路径亦有文字；字体不变。",
+            "page_specific": "三条条件路径替代中轴审批，居中的一行直通，末行才要求审批。"
+          },
+          {
+            "page": 4,
+            "de_cardification": "右栏只有文字与一根上沿分隔线，不形成色卡",
+            "no_ai_decoration": "折返线与下箭头说明状态和下一步，无装饰",
+            "editorial_layout": "左侧路径较宽，右侧限制缩窄，回滚字在两区之间未重叠",
+            "visual_restraint": "靛蓝用于回滚路径和提示，其余深灰蓝及中性灰",
+            "page_specific": "折返路径加独立限制栏，说明恢复不是自主交付"
+          }
+        ],
+        "storyboard": {
+          "total_cards": 4,
+          "reason": "一页先区分时长和连续性，随后独立用任务线解释状态保存、用检查闸门解释结果校验、用折返箭头解释恢复；三种关系不宜在手机上一图混读。",
+          "breakdown": [
+            {
+              "page": 1,
+              "role": "智能体能跑很久，任务就能接上？",
+              "task": "智能体能跑很久，任务就能接上？",
+              "question": "智能体能跑很久，任务就能接上？",
+              "focus": "先读上缘时长线",
+              "reading_order": "先读上缘时长线，再读中段两行问题和更大的“接着做”，末读右下三项条件。",
+              "must_read": "据InfoQ 中文站趋势文章，运行时长不等于任务连续性，关键在于保留上下文、不偏离目标和出错后能恢复。",
+              "relation": "时长线无刻度，没有暗示运行时长测量。",
+              "disclosure": "各页页眉标InfoQ 中文站趋势文章，页脚写原创概念示意、非实测。",
+              "check_360": "实际核对题句、机制名、路径和上下端与归因。",
+              "style_rule": "取纸面阅读和记录感；删剪贴及卡形。",
+              "composition": "先读上缘时长线，再读中段两行问题和更大的“接着做”，末读右下三项条件。",
+              "palette": "浅纸#F4F6EE，深灰蓝#202B38，唯一靛蓝#3D52A0，辅助中性灰。",
+              "fonts": "Noto Sans CJK SC常规/粗体；Noto Sans Mono CJK SC页码。"
+            },
+            {
+              "page": 2,
+              "role": "进度和决策，分开留",
+              "task": "进度和决策，分开留",
+              "question": "进度和决策，分开留",
+              "focus": "左侧纵向任务线",
+              "reading_order": "左侧纵向任务线，右侧上半存检查点、下半用横向引线标外部记忆，错层说明。",
+              "must_read": "文章设想用任务检查点保存进度，用外部记忆留存关键决策，分别回答做到哪一步、为什么这么做。",
+              "relation": "节点仅为概念位；不表示固定保存顺序或频率。",
+              "disclosure": "各页页眉标InfoQ 中文站趋势文章，页脚写原创概念示意、非实测。",
+              "check_360": "实际核对题句、机制名、路径和上下端与归因。",
+              "style_rule": "取纸面阅读和记录感；删剪贴及卡形。",
+              "composition": "左侧纵向任务线，右侧上半存检查点、下半用横向引线标外部记忆，错层说明。",
+              "palette": "浅纸#F4F6EE，深灰蓝#202B38，唯一靛蓝#3D52A0，辅助中性灰。",
+              "fonts": "Noto Sans CJK SC常规/粗体；Noto Sans Mono CJK SC页码。"
+            },
+            {
+              "page": 3,
+              "role": "结果先校验，再继续",
+              "task": "结果先校验，再继续",
+              "question": "结果先校验，再继续",
+              "focus": "阶段结果先进入自动校验；左侧纵轨分出未通过、通过且不需审批、通过且需审批三路",
+              "reading_order": "阶段结果先进入自动校验；左侧纵轨分出未通过、通过且不需审批、通过且需审批三路，右侧分别写出结果。",
+              "must_read": "文章展望用自动化校验和人工审批抑制错误扩散。示意：校验通过且不需审批，可直接继续；需要审批则先过人工审批。",
+              "relation": "分流为编辑示意；不是确定执行流程或已上线机制。",
+              "disclosure": "各页页眉标InfoQ 中文站趋势文章，页脚写原创概念示意、非实测。",
+              "check_360": "实际核对题句、机制名、路径和上下端与归因。",
+              "style_rule": "取纸面阅读和记录感；删剪贴及卡形。",
+              "composition": "阶段结果先进入自动校验；左侧纵轨分出未通过、通过且不需审批、通过且需审批三路，右侧分别写出结果。",
+              "palette": "浅纸#F4F6EE，深灰蓝#202B38，唯一靛蓝#3D52A0，辅助中性灰。",
+              "fonts": "Noto Sans CJK SC常规/粗体；Noto Sans Mono CJK SC页码。"
+            },
+            {
+              "page": 4,
+              "role": "出错后回到哪一步？",
+              "task": "出错后回到哪一步？",
+              "question": "出错后回到哪一步？",
+              "focus": "左侧折返路径展示状态回滚与重规划",
+              "reading_order": "左侧折返路径展示状态回滚与重规划，右下窄列写四项短板，不把边界放进流程。",
+              "must_read": "任务失败或外部条件变化时，文章设想回滚保留状态并重新规划，同时提醒目标一致性、记忆可靠性、错误累积与环境适配仍有短板。",
+              "relation": "回流到保留状态不是安全性证明，不保证每次可恢复。",
+              "disclosure": "各页页眉标InfoQ 中文站趋势文章，页脚写原创概念示意、非实测。",
+              "check_360": "实际核对题句、机制名、路径和上下端与归因。",
+              "style_rule": "取纸面阅读和记录感；删剪贴及卡形。",
+              "composition": "左侧折返路径展示状态回滚与重规划，右下窄列写四项短板，不把边界放进流程。",
+              "palette": "浅纸#F4F6EE，深灰蓝#202B38，唯一靛蓝#3D52A0，辅助中性灰。",
+              "fonts": "Noto Sans CJK SC常规/粗体；Noto Sans Mono CJK SC页码。"
+            }
+          ]
+        },
+        "mainline_review": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "实际原图与360：无刻度灰箭头在上，主题问句和三项阶梯式条件不裁尾；左下为InfoQ 中文站·趋势文章观点，不含日期，右下保留非实测。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "实际原图与360：两条引线分别止于任务检查点和外部记忆左侧，线不穿字，底注明确不表示保存顺序或频率；新归因不含日期。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "实际原图与360：阶段结果先入自动化校验，左轨分三路：未过则暂停；通过且不需审批则直达下一阶段；只有通过且需审批才转人工审批，人工审批的两种结果单列在它下方。箭头与字分离；保留示意和非实测，新归因不含日期。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "实际原图与360：左边回滚折线指回保留状态，下箭头才去重新规划；右侧四项短板与不等于自主交付不与回滚相接，页脚归因不含日期。"
+          }
+        ],
+        "render_source": {
+          "path": "/Users/luoxiaorong/Desktop/内容自动化/work/W549-长周期智能体任务连续性-R1/W549审批条件分支制图.py",
+          "sha256": "1bba72a452add0cc81a290950478e992a8bca5ec3c85f3de8532d5a9e11a6ba8",
+          "engine": "Pillow 11.3.0",
+          "preview_360_sha256": [
+            "e9acb29314c9b1d4c918a79b8566581ec9f2380dbdeebd2d6487d4d9472b8740",
+            "ebff1e2113f296f2e4cc31e3631e43002444be35a543a40c0232c8c51585aab5",
+            "49eb57776ff13a599e9ab72f949cd680d71da617c4b3bfed7b22a19d9f6d6c96",
+            "0f7062374f259ecabd9e287724c4feba87666db6358409f7d026526be1155f1f"
+          ]
+        },
+        "revision_record": {
+          "revision": "R1",
+          "source_work": "W539",
+          "source_manifest_sha256": "2f75c358cd62531cfc6b6bdecc6db943b2f3ad6dd4e687c40a83c3cc3ead865e",
+          "review_work": "W545",
+          "issues": [
+            "W545-P3-01",
+            "W545-DATE-01"
+          ],
+          "source_time_verified_by": "B03 W548",
+          "source_published_at": "2026-12-24T11:00:00.773Z",
+          "effective_handoff_until": "2026-12-25T11:00:00Z",
+          "hard_expiry": "2026-12-25T23:00:00Z",
+          "ledger_changed": false
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "9eb2b598eebcc3d255efcfa4b7fe3bcc3089758c683726705a0466874b60f1b4",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "ba77036f6dd216991064b2f4de3366e55ecae7e87546b2e398f5279580ac7d6f"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "a45fb636732a41e172f93c528d0d5da9aa11620469b341ebc83af0956dc05877"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "0a55fe8432b8e732599a73e9c8542bd5c93c7f8dddfec47b900f07d944eaa8a4"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "9c57b69dfd2c5327f463cd91c10c10fca1fa37a79f334ed12ee7e1e261001528"
+      }
+    ],
+    "selection_scores": {
+      "01": 57.0,
+      "02": 68.0,
+      "03": 57.0,
+      "04": 93.0,
+      "05": 97.0,
+      "06": 57.0,
+      "07": 54.0,
+      "08": 72.0,
+      "09": 80.0,
+      "10": 43.0,
+      "11": 83.0,
+      "12": 37.0,
+      "13": 75.0
+    },
+    "selected": "05",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W542",
+          "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+        },
+        {
+          "work": "W530",
+          "manifest_sha256": "31f63b56097165b361b1ee51084b16f1206b8f31cc447455b4f5bae4c14a8b9d"
+        },
+        {
+          "work": "W524",
+          "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+        },
+        {
+          "work": "W518",
+          "manifest_sha256": "9c91598a7c889a13ba23a6149382fb97655492009da2a666bd07657a05c4a956"
+        },
+        {
+          "work": "W515",
+          "manifest_sha256": "e4e208cf87ba118c0520c31bf36ac1e8e70b79c0d0ad43089467f7337553ce18"
+        },
+        {
+          "work": "W507",
+          "manifest_sha256": "3934f9a91e2ad76090fe1d9c545d0cadaf3d9d99bcfdbfbdebbdab756f5cbfab"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W542",
+          "by_page": [
+            0.348,
+            0.458,
+            0.517,
+            0.417
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W530",
+          "by_page": [
+            0.439,
+            0.131,
+            0.43
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W524",
+          "by_page": [
+            0.448,
+            0.313,
+            0.44,
+            0.461
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W518",
+          "by_page": [
+            0.474,
+            0.534,
+            0.531,
+            0.54
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W515",
+          "by_page": [
+            0.679,
+            0.372,
+            0.568,
+            0.174
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W507",
+          "by_page": [
+            0.572,
+            0.463,
+            0.637,
+            0.603
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [
+        "W515"
+      ],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "区分时长和任务连续性，读懂状态保存、结果校验和错误恢复各自解决什么。",
+    "structure": "explain",
+    "anchor": "运行时长说的是跑了多久，任务连续性说的是中断或变更后还能不能接着做",
+    "trials": {
+      "05": {
+        "cover": "顶部时长细线横过左半幅，中段白位大字进入下一行，右下三条词说明连续性。",
+        "key_card": "左1/4纵线、右3/4两条异位注记；检查点放上，外部记忆放下，两者直接读出。",
+        "reader_check": "手机上不会把时间长线当成连续性统计，可先读更大的接着做，再扫机制。"
+      },
+      "04": {
+        "cover": "用并列双轴，左时长右连续性，三条工程批注接在右轴下。",
+        "key_card": "中央纵向状态线及两侧注记分别解释保存对象。",
+        "reader_check": "两侧注记均需缩成侧栏，手机上关键状态解释容易变小；且接近既有长任务蓝图。"
+      }
+    },
+    "decision": "05将要点宽留在同一侧，保留记录眼感但去除所有拼贴；封面错位与关键内页纵轴和近期图不同。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W542",
+        "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+      },
+      {
+        "work": "W530",
+        "manifest_sha256": "31f63b56097165b361b1ee51084b16f1206b8f31cc447455b4f5bae4c14a8b9d"
+      },
+      {
+        "work": "W524",
+        "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+      },
+      {
+        "work": "W518",
+        "manifest_sha256": "9c91598a7c889a13ba23a6149382fb97655492009da2a666bd07657a05c4a956"
+      },
+      {
+        "work": "W515",
+        "manifest_sha256": "e4e208cf87ba118c0520c31bf36ac1e8e70b79c0d0ad43089467f7337553ce18"
+      },
+      {
+        "work": "W507",
+        "manifest_sha256": "3934f9a91e2ad76090fe1d9c545d0cadaf3d9d99bcfdbfbdebbdab756f5cbfab"
+      }
+    ],
+    "concept": "单时长线与错位连续性命题→左任务线/右资料注记→阶段校验与条件分流→折返重规划和短板侧栏。",
+    "contrasts": {
+      "W542": "48卡返工稿以对角吞吐大数、双柱和仿真点位为骨架；本稿以无量尺时长线、状态节点、带条件的校验路线和恢复折返为骨架。",
+      "W530": "暖纸有双输出带、左右分叉和记录表；本篇状态页是纵向节点外接记忆，末页左侧回流而非账本。",
+      "W524": "浅蓝方位以双横轨、验收标准与文件清单说明具体产品；本篇封面用上方单时长线与低位大词，内页以纵轴与折返线表达中断。",
+      "W518": "浅米纸四动作横链、英文字段行和红色回线；本篇不是字段表，恢复页回流自错误节点折向保留状态，并把四项跨流程限制放右侧。",
+      "W515": "像素深底的大日期和事件串联构图；本篇无日期节点，轴表示可保存状态、并宽留外存注记。",
+      "W507": "深底黄字、五项先验清单和决策对照；本篇P3以校验结果为分流条件，再单独画按需审批，不用清单编号或策略排名。"
+    }
+  }
+}

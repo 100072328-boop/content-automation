@@ -1,0 +1,766 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读01 TASTE：纯黑舞台、电光青、冷白巨字、机械手线稿与HUD，适合硬件/Maker发布。本题是抽象输出终止与评测设计，没有可展示的机械主体；硬套机械手会变成无信息装饰并引入具象结构审查。",
+      "limit": "需机械手/设备主物，素材与结构风险高；黑底电光青与近期W515/W507暗底同温，五条规范禁发光与装饰HUD。",
+      "treatment": "不选。只借黑底大字与等宽标签会失去该风格主物，本题更适合浅纸大图。"
+    },
+    "02": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "读02 TASTE：黑底、骨白巨字、蓝青项目名、实拍感项目图与作者胶囊，适合开发者图鉴。本题可用黑底大字与蓝青强调表现输出轨迹，但没有人物/项目照片，蓝青渐变与胶囊也违反五条规范。",
+      "limit": "依赖项目实拍与人物/作品，抽象理论适配弱；渐变、胶囊、点阵幕帘需删改，近期暗底稿多。",
+      "treatment": "不选。可保留黑底巨字与等宽标签，但无实拍资产，不能为凑风格造设备或人物。"
+    },
+    "03": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读03 TASTE：黑屏、天蓝像素、CRT/键盘/点阵手，适合复古Demo/游戏。本题可借终端/标记语汇，但CRT、像素手等具象物无授权且非必要，像素风会削弱评测严谨性。",
+      "limit": "需复古设备主物与像素图标，素材和结构风险高；黑底天蓝与近期W515暗底像素同族。",
+      "treatment": "不选。仅可借等宽字，不足以构成该风格，且会引入无信息装饰。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "读04 TASTE并重新实际打开登记原图P1（900×1200）：冷灰方格纸、蓝重黑巨字、青荧光高亮、红圈批注与半调拼贴，是工程评审工作稿。本题的输出轨迹、分叉与评测账本适合工程批注；但原图网格、半调、白卡、红框需大量删改，且刚交付W524已用冷纸蓝墨橙红同族。",
+      "limit": "原样照搬会触犯去卡片化、去装饰和只用一主一强调；冷纸+蓝墨+红批注与W524连续，360下易过密。",
+      "treatment": "次席。若用04，取冷纸、蓝墨、红笔批注，去掉网格/半调/白卡/红框，用输出带、分叉和账本重排；但近期重复风险高于09。"
+    },
+    "05": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "读05 TASTE：奶油纸、雾蓝、咖啡棕、圆胖标题、拍立得/便签/胶带/回形针，适合手账与生活记录。本题可借“评测记录”纸感，但圆胖手写、胶带、贴纸与硬核开发者评测语气不合，且近期W497已用蓝白手账。",
+      "limit": "需要手账拼贴物、圆体/手写字体与多色，五条规范禁装饰和第三色；素材与字体许可也需另核。",
+      "treatment": "不选。只借“记录”概念，不借奶油纸、胶带、拍立得或圆体。"
+    },
+    "06": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读06 TASTE：黑底、银黑设备主物、暖橙短注、可转暖白纸面，适合硬件/产品实物。本题无设备/产品可展示，若画芯片或服务器会引入具象结构风险且非必要。",
+      "limit": "依赖具象实物或精细示意，素材与结构门槛高；黑底橙与近期W501同族。",
+      "treatment": "不选。改用不含具象物的抽象输出带与账本。"
+    },
+    "07": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读07 TASTE：深棕舞台、暖光、立体道具、奶白粗标题与日期/奖金铭牌，适合活动/发布结果。本题是技术评测解释，无舞台/奖品/活动事实，暖光与立体道具会变成无信息装饰。",
+      "limit": "需活动/物件与光效，五条规范禁无意义光效；无相应事实素材。",
+      "treatment": "不选。舞台暖光、立体道具与奖金铭牌都无事实依据，不能为风格造活动；本题只用纸面文字与抽象图。"
+    },
+    "08": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "读08 TASTE：琥珀橙、深底厚边开关、白底真实截图与步骤标签，适合功能教程。本题可借“开关/状态”隐喻，但没有产品界面或真实截图，不能伪造演示；开关实物也不必要。",
+      "limit": "依赖真实界面/产品截图，本题无授权截图；具象开关与步骤卡会引入装饰/卡片。",
+      "treatment": "不选。用抽象 `</think>` 标记与输出带替代开关。"
+    },
+    "09": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读09 TASTE：米灰纸底、暖色大幅案例帧、橙色小信息区，以大幅画面和局部批注组织知识示意；该条只有历史视觉观察文字，无本地缓存原图，不声称重开原图。本题的两种输出终止、`</think>` 分叉和评测账本正适合大幅原创知识示意；暖纸、墨黑、烧橙可做成克制的评测图鉴。",
+      "limit": "无本地原图，只能按记录原创，不能复制案例帧或虚构真实案例/互动数据；暖纸+墨黑+橙与近期W518同温，需用输出带/分叉/账本和烧橙而非朱砂区分。",
+      "treatment": "首选。暖米灰纸 #F2EDE1、墨黑 #1D1C19、唯一烧橙 #D45A2A、中性灰 #6E685D、细线 #B8AE9B；Noto Sans CJK SC Bold/Regular + Noto Sans Mono CJK SC Regular。P1两条输出带、P2 `</think>` 分叉、P3开放评测账本；无照片、无截图、无卡片、无渐变。"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读10 TASTE：蓝天草地、白色作品窗口、粗斜白标题、奖杯/成绩标签，适合户外/作品/获奖公布。本题无户外场景、作品或奖项事实，不能造场景。",
+      "limit": "依赖户外实拍与作品窗口，素材不可得；与评测主题语气不合。",
+      "treatment": "不选。无户外实拍、作品窗口或获奖事实，蓝天草地与奖杯会变成虚构场景；改用纸面评测图鉴。"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读11 TASTE：米白纤维纸、靛蓝笔触、墨黑、少量朱红，书法实物为中心，适合人文/手工/温和解释。本题可借纸墨编辑与大字节奏，但无书法实物，且暖纸墨黑朱红与刚交W518同族；技术评测的工程关系弱于09的大幅知识示意。",
+      "limit": "需纸墨/书法实物或人文语气；与W518连续，且靛蓝/朱红/墨黑多色需收束。",
+      "treatment": "不选。无书法实物与人文叙事对象，暖纸墨黑朱砂又与W518连续；只保留纸感，不借书法/笔触。"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读12 TASTE：黑底现场光、错位人物/机器人照片、轻旋边框、紫色夹页与回形针，适合有许可实拍的创作者/展会/案例。本题无人物/现场/实物照片，不能生成假人物或假现场。",
+      "limit": "依赖真实现场照片与许可，素材不可得；拼贴/回形针/紫色夹页违反五条规范。",
+      "treatment": "不选。无许可现场照片，不能生成假人物或假现场；回形针、紫色夹页与拼贴也不符合五条规范。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读13 TASTE：黑底银白大字、亮黄短签、简洁图标与短标签，适合快速看排名/选项/判断。本题可借“两栏指标/判断”的大字对照，但无排名事实，黑底黄签与刚交W507同族，且榜单口吻易把评测设计说成结果。",
+      "limit": "黑底黄签与W507连续；榜单/名次易误导，需避免。",
+      "treatment": "不选。无排名或名次事实，黑底黄签与W507连续；榜单口吻会把评测设计误读为实测结果。"
+    }
+  },
+  "selected": "09",
+  "selection_scores": {
+    "01": 40.0,
+    "02": 60.0,
+    "03": 40.0,
+    "04": 88.0,
+    "05": 63.0,
+    "06": 40.0,
+    "07": 40.0,
+    "08": 48.0,
+    "09": 90.0,
+    "10": 40.0,
+    "11": 80.0,
+    "12": 40.0,
+    "13": 76.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/09_浅纸大案例图鉴/TASTE.md",
+    "rules": [
+      "暖米灰纸与墨黑统一全组；关键标记和文字仅用烧橙。",
+      "由内容决定版式：首屏限条件后的输出对照，内页为单脊分叉，末页为无框记录表。",
+      "示意与事实分层标明，拒绝参考案例帧与虚构实测。"
+    ],
+    "avoid": "09只有历史视觉观察文字，无本地缓存原图；不声称重新打开原图。不可照搬其知识动画案例帧、暖色大图、橙色信息区样式或任何原图文案；不虚构真实案例、互动数据或实测分数。本稿只用自制文字、细线、箭头、输出带和账本，无外部图片。"
+  },
+  "plans": [
+    {
+      "task": "现象页：先交代测试条件和发布方，再比较两种模型的输出终止。",
+      "question": "两条输出状态有何不同，在哪个协议和评测范围观察到？",
+      "must_read": "inclusionAI 报告：统一默认思考协议下，基础模型在思考类评测中循环且未闭合 `</think>`，合并模型恢复正常终止。",
+      "relation": "基础模型循环未闭合，合并模型出现闭合标记后正常终止。",
+      "disclosure": "上部页眉归因，主问下紧设明确协议副题；两条状态前再读思考类评测限定与示意标签。非独立实测放页脚。",
+      "composition": "左基线 x72 的大字提问，协议副题留在首屏正文；下半左为两模型名、右为未闭合延续与正常终止轨迹，扫读顺序先标题、协议、评测范围再看两条结论。",
+      "focus": "0.8B模型思考 / 合并前后怎么收尾？",
+      "reading_order": "左基线 x72 的大字提问，协议副题留在首屏正文；下半左为两模型名、右为未闭合延续与正常终止轨迹，扫读顺序先标题、协议、评测范围再看两条结论。",
+      "check_360": "按实际阅读顺序辨文字、标记、限定与线条关系，检查360预览与原图无裁切和相贴。",
+      "style_rule": "去卡片化，无玻璃、装饰、阴影或渐变；依本页任务编排。",
+      "palette": "暖纸 #F2EDE1、墨黑 #1D1C19、唯一强调烧橙 #B74821，灰色仅为说明和细分隔线。",
+      "fonts": "两家族：Noto Sans CJK SC Bold/Regular，Noto Sans Mono CJK SC Regular。"
+    },
+    {
+      "task": "关系页：解释为什么总分不能区分未完成和已答但答错。",
+      "question": "在该协议示意中，出现闭合标记是否等于答案正确？",
+      "must_read": "在报告的统一默认思考协议语境下：闭合 `</think>` 后若提交答案才可评判；未闭合且持续生成、未提交答案，单列未完成。",
+      "relation": "同源起点的上下两个输出分支，标记与答案状态一一对应；已提交≠答对。",
+      "disclosure": "题前写统一默认思考协议与输出示意；底部写非原始日志，非模型内部机制。",
+      "composition": "左侧大题在上；中央 x288 为分叉脊，右侧上支闭合标记、下支未闭合标记，下方以一行结论收束。",
+      "focus": "没答完，不等于答错。",
+      "reading_order": "左侧大题在上；中央 x288 为分叉脊，右侧上支闭合标记、下支未闭合标记，下方以一行结论收束。",
+      "check_360": "按实际阅读顺序辨文字、标记、限定与线条关系，检查360预览与原图无裁切和相贴。",
+      "style_rule": "去卡片化，无玻璃、装饰、阴影或渐变；依本页任务编排。",
+      "palette": "暖纸 #F2EDE1、墨黑 #1D1C19、唯一强调烧橙 #B74821，灰色仅为说明和细分隔线。",
+      "fonts": "两家族：Noto Sans CJK SC Bold/Regular，Noto Sans Mono CJK SC Regular。"
+    },
+    {
+      "task": "记录页：固定比较条件并把输出终止与答案判定分开记录。",
+      "question": "比较时固定什么？无答案写在哪里，两种指标各用什么分母？",
+      "must_read": "固定思考协议、提示模板、输出预算。正常结束率按全部样本汇总；答案正确率以已提交且可评分答案为分母。未提交单列；图中无实测数据。",
+      "relation": "两列记录独立，示例行仅给字段的可选值，不代表任何样本的实测结果。",
+      "disclosure": "页眉评测设计；条件、列名、取值和分母顺序清楚，下方明确非发布方实测。",
+      "composition": "上缘留给标题；中部为开放无框账本，列起点 x72 / x475；下缘用两列短指标配分母说明，不与封面的两轨或内页分叉混同。",
+      "focus": "先记是否结束，再记答案对错。",
+      "reading_order": "上缘留给标题；中部为开放无框账本，列起点 x72 / x475；下缘用两列短指标配分母说明，不与封面的两轨或内页分叉混同。",
+      "check_360": "按实际阅读顺序辨文字、标记、限定与线条关系，检查360预览与原图无裁切和相贴。",
+      "style_rule": "去卡片化，无玻璃、装饰、阴影或渐变；依本页任务编排。",
+      "palette": "暖纸 #F2EDE1、墨黑 #1D1C19、唯一强调烧橙 #B74821，灰色仅为说明和细分隔线。",
+      "fonts": "两家族：Noto Sans CJK SC Bold/Regular，Noto Sans Mono CJK SC Regular。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "round": 1,
+        "work_ref": "#W560",
+        "reference_path": "小红书开放风格-v3/09_浅纸大案例图鉴/TASTE.md",
+        "snapshot": "06a71692c1ab492080c68cc9d4e83292ed844d36158e190af64f9a4c7f6ef933",
+        "image_sha256": [
+          "c13cdc5e6a375bd25729657d5f514e630c98d3d853163b4a22c36656c17abd86",
+          "31192bb8daa7ac29d3c181664c340abd835a11e91a82effb7b1fa09ee693f095",
+          "622f21c35d4127aec7d0c1828380165d8e98c13cc9cddcc5ef42136feecfd38d"
+        ],
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "封面上部两行问句与独立橙色协议副题，手机上首先能读出适用条件；右侧两组输出状态兑现提问。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "三页 Noto 正文与等宽标记的区分稳定；纯暖纸墨字，烧橙只给条件、状态、指标；无色背景渐变。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "三页共同左基线，但P1两轨、P2左起点右分叉、P3取值与数据口径双列不互套；水平线不穿字。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "原图和360均可分辨 P1 首条 </think>，但同一行中文与标记视觉间隔偏紧，完整模型名在360也要略停；各页主要结论与限定无裁切。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1延续和正常结束分别用省略号、箭头及文字，P2上下分支各有明确结果，P3双口径列出的不是测量值。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实际打开三张360，首屏条件、两个分支的 </think>、P3两个分母及页脚均可读，不仅是电脑端可见。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐张复核原图和手机图；P1和P2可见的终止标记均是 </think>，P3读到「未提交单列，不直接计为答错。」；每页转录的可见证据见逐图观察。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "读者可见发布标题、正文、预览文案元素和图卡没有来源链接、二维码或来源章节；固定提交及核实事实仅在内部证据中。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "以发布方固定提交 English/中文 README 的新增观察句为证据。P1的思考类评测、基础循环未闭合/合并正常终止同原文；没有引用被移除的旧数值。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文开头与 P1/P2 页眉明确 inclusionAI 发布说明；P3页脚说由该观察引出，不归为 inclusionAI 已做的设计或实验。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1页脚「发布方观察 · 非独立实测 · 示意非原始日志」，P2「输出关系示意」，P3在页眉标「评测记录设计 · 非实测」。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "实际首图橙字「统一默认思考协议下」、次行「发布说明中的思考类评测」和页底「这一差异不外推到其他思考协议。」正文/P2同限定；未扩成全部模型或部署表现。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1两种输出线、P2分叉、P3无数值表均由本地字形和矢量线段绘制；不含原始日志、截图、引用图片或真实产品。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "三原图和手机缩略图均查页码及分隔线下单行说明；未添加未注明时区的日期、外链、行动提示或创作过程说明。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "三张均独立重渲不是旧图改编码：首屏限协议，关系页重写未完成与正确性，评测页新列两指标分母；不使用占位或外部素材。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "01/03 发布方观察，02/03 未完成与答错分流，03/03 记录设计。三页各有独立理解任务，合并会挤掉评测范围或分母，故保留3张不另加总结页。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题 17、正文含标签 406 UTF-16码元；三张单帧1080×1440 PNG，实际打开360×480预览，图数符合规范。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "发布标题问合并后能否收尾；首图两行问句和协议副题约25字，通过图中两种输出状态及正文首段作答，不暗示普遍提升。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "首段交代具体模型、报告口径及不能外推；第二段区分未完与犯错；末段说明两个汇总口径是设计，正文与图卡不互相更改适用范围。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "三个图卡和正文没有默认CTA、采购建议或创作过程说明；「非实测」「非原始日志」是证据性质限定。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "实际打开原图和360×480：01/03顶线下是两行完整提问，橙色独立大字为「统一默认思考协议下」，紧接黑字「发布说明中的思考类评测 · 两种输出示意」。基础模型 Qwen3.5-0.8B 右侧可见「循环，未闭合」及完整 </think>，配延续线与省略号；合并模型的全称可见，右侧「正常终止」及完整 </think> 带终点箭头。底部明写「这一差异不外推到其他思考协议。」页脚「发布方观察 · 非独立实测 · 示意非原始日志」。手机上首屏条件独立可读，基础行标记与中文较紧但不重叠。",
+            "visual_five_checks": [
+              "开放双行对照只用横线分隔，无容器或投影。",
+              "延续线、省略号和终点箭头分别表示持续与停止，没有发光或额外几何。",
+              "模型名左对齐状态在右，标题大、协议次大、术语与说明较小，先读条件再扫对照。",
+              "暖纸、墨黑、烧橙和灰，橙色只指向适用条件和标记；两家族。",
+              "封面是两条模型状态的开放对照，不复用内页分叉或账本。"
+            ],
+            "sha256": "c13cdc5e6a375bd25729657d5f514e630c98d3d853163b4a22c36656c17abd86",
+            "mobile_sha256": "3db9a401345108f3b2566461c4851be8dd8933c7e8e5873435831e974cf52c16"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "实际打开原图和360×480：02/03页眉把 inclusionAI 发布说明与统一默认思考协议并列；「没答完，不等于答错。」两行无截断。模型生成起点只接一条竖脊，上箭头配「闭合 </think>」与「结束思考 → 提交答案 → 可评对错」；下箭头配「未闭合 </think>」与「持续生成 → 未提交答案 → 记未完成」。两处都是 </think>，斜杠及尖括号清楚。末句闭合不代表正确，页脚说明输出关系示意，非原始日志或模型内部机制。",
+            "visual_five_checks": [
+              "分叉没有封框或侧色卡，标题、图解与结语留白分段。",
+              "中央线和两箭头只表达同源分流，未出现背景装饰。",
+              "左侧起点连到右侧两支，闭合标签在箭头上，结果在箭头下，线不穿文字。",
+              "暖纸墨黑，仅用烧橙标两种标记状态，灰色退到页脚，沿用两家族。",
+              "以分叉回答未完成和答错的区别，而不是重做封面两模型名单。"
+            ],
+            "sha256": "31192bb8daa7ac29d3c181664c340abd835a11e91a82effb7b1fa09ee693f095",
+            "mobile_sha256": "f958caf4f4b78f9fd85628a9e8f36d06351f343856fd5a30f286ed63db449368"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "实际打开原图和360×480：03/03页眉明确「评测记录设计 · 非实测」。读序为两行标题→固定思考协议、提示模板和输出预算→输出状态／答案状态及示意取值→正常结束率和答案正确率各自分母。未提交单列，不直接计为答错；底注没有发布方评测数据。手机宽度下两分母文字各留在本列，水平线与文字不相贴。",
+            "visual_five_checks": [
+              "表格只有水平细线，不画竖格和容器，读序开放。",
+              "没有图标和渐变，细线仅分隔条件、取值和指标。",
+              "表头、状态取值和分母起点逐列对齐；两行标题与取值用不同字号，下方留空分隔。",
+              "墨黑文字和唯一烧橙指标，暖纸、灰线为中性；无第三家族。",
+              "表格按记录字段与分母组织，只有取值示例，无虚构评测数。"
+            ],
+            "sha256": "622f21c35d4127aec7d0c1828380165d8e98c13cc9cddcc5ef42136feecfd38d",
+            "mobile_sha256": "9dd9632cfce0329e223effb5ce25ddc93c0956931ad0b26d1954c259f2a28043"
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "c13cdc5e6a375bd25729657d5f514e630c98d3d853163b4a22c36656c17abd86",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图自顶到底仅有标题及术语、两组横线、延续省略号和结束箭头；没有设备或模型外观。",
+            "no_object_reason": "比较抽象输出状态，轨迹线没有坐标刻度、设备形状或物理连接。"
+          },
+          {
+            "page": 2,
+            "sha256": "31192bb8daa7ac29d3c181664c340abd835a11e91a82effb7b1fa09ee693f095",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图中央是文字标签和单竖脊相连的两根方向箭头，左右及脚注无其他物件。",
+            "no_object_reason": "表达文本生成与判分关系，不模拟任何屏幕界面、真实设备或人物。"
+          },
+          {
+            "page": 3,
+            "sha256": "622f21c35d4127aec7d0c1828380165d8e98c13cc9cddcc5ef42136feecfd38d",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图为文字、页码、细分隔线和开放双列取值及指标；没有照片、物件或实物轮廓。",
+            "no_object_reason": "二维文字记录表只示评测字段，不代表界面截图或具象主体。"
+          }
+        ],
+        "ai_mainline_review": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "实际打开原图和360×480：01/03顶线下是两行完整提问，橙色独立大字为「统一默认思考协议下」，紧接黑字「发布说明中的思考类评测 · 两种输出示意」。基础模型 Qwen3.5-0.8B 右侧可见「循环，未闭合」及完整 </think>，配延续线与省略号；合并模型的全称可见，右侧「正常终止」及完整 </think> 带终点箭头。底部明写「这一差异不外推到其他思考协议。」页脚「发布方观察 · 非独立实测 · 示意非原始日志」。手机上首屏条件独立可读，基础行标记与中文较紧但不重叠。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "实际打开原图和360×480：02/03页眉把 inclusionAI 发布说明与统一默认思考协议并列；「没答完，不等于答错。」两行无截断。模型生成起点只接一条竖脊，上箭头配「闭合 </think>」与「结束思考 → 提交答案 → 可评对错」；下箭头配「未闭合 </think>」与「持续生成 → 未提交答案 → 记未完成」。两处都是 </think>，斜杠及尖括号清楚。末句闭合不代表正确，页脚说明输出关系示意，非原始日志或模型内部机制。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "实际打开原图和360×480：03/03页眉明确「评测记录设计 · 非实测」。读序为两行标题→固定思考协议、提示模板和输出预算→输出状态／答案状态及示意取值→正常结束率和答案正确率各自分母。未提交单列，不直接计为答错；底注没有发布方评测数据。手机宽度下两分母文字各留在本列，水平线与文字不相贴。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {
+          "W518": "对照近期拼图及W518第三张原图：其对象是 Topic 术语，从内部列名单向映射到成对的大号英文同义词，纵向一条词条接一条；W560 P3虽共享纸面、线和大题，但中区是输出/答案两列不同取值，下方并放两指标分母，P1另有两模型输出轨、P2有一进两出分叉。没有复用词条构图。"
+        },
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W560",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-25T09:10:47+00:00",
+          "verification_basis": "从W530已登记交付包原样复制实际三款OTF和OFL原文，与W530清单逐项SHA-256复算；交付时以opsloop.font_license读取OTF name table（family、style、version及OFL许可通知）并核验许可原文。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "从W530已登记原包原样复制OFL 1.1完整许可和三个原字体文件；以原清单逐项核对SHA-256。",
+            "available_channels": "W560本地内部审阅稿的PNG栅格化及原字体/OFL全文许可证据；对外再分发仍需遵守OFL，不单独出售字体。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-25T09:10:47+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W560本地Pillow渲染：主标题、条件、分支标签和两个汇总指标",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-25T09:10:47+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W560本地Pillow渲染：说明、各页页脚与记录表取值",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-25T09:10:47+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W560本地Pillow渲染：模型名称、页码和 </think> 标记",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "仅用于W560三张PNG字形栅格化，字体原样随本地内部稿作许可证据，不嵌入预览。",
+            "rasterization_statement": "本地Python 3 + Pillow ImageFont.truetype仅将Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形在运行时栅格化为1080×1440 RGB PNG像素；字形未以字体文件、subset或嵌入资源写入PNG/HTML，读者无需安装字体。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "c632353b3cd0e9585b1dc8b43128966b742e5108d678b98077d00b793f048e69"
+        },
+        "render_source": {
+          "path": "work/W560-0.8B融合模型输出终止-R1/W560返工制图.py",
+          "sha256": "ed8c9e3e7795a92252676082fa278af3549ddbffa2509776660b17a68eb89b07",
+          "engine": "Pillow 11.3.0，本地字形与线图，无外部生成"
+        },
+        "rework_feedback": {
+          "source_work": "W530",
+          "reviewer_findings": [
+            "首图正文未明确输出终止差异只适用于来源报告给定的默认思考协议，须把适用条件写入首屏并与正文、内页核对。",
+            "旧出图自审将首图未实际展示的条件记为已展示。新版逐图打开实际 PNG 核对可见文字和适用范围，重做自审并送 C05 独立质检。"
+          ],
+          "resolution": "旧版只读确认P1无协议副题；本版逐张实开，覆盖 P1 橙字、P2 双分支闭合标记及 P3 数据属性；各页绑定独立新哈希。",
+          "review_state": "待C05独立复核，不标为可复用经验。"
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "06a71692c1ab492080c68cc9d4e83292ed844d36158e190af64f9a4c7f6ef933",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "c13cdc5e6a375bd25729657d5f514e630c98d3d853163b4a22c36656c17abd86"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "31192bb8daa7ac29d3c181664c340abd835a11e91a82effb7b1fa09ee693f095"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "622f21c35d4127aec7d0c1828380165d8e98c13cc9cddcc5ef42136feecfd38d"
+      }
+    ],
+    "selection_scores": {
+      "01": 40.0,
+      "02": 60.0,
+      "03": 40.0,
+      "04": 88.0,
+      "05": 63.0,
+      "06": 40.0,
+      "07": 40.0,
+      "08": 48.0,
+      "09": 90.0,
+      "10": 40.0,
+      "11": 80.0,
+      "12": 40.0,
+      "13": 76.0
+    },
+    "selected": "09",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W554",
+          "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+        },
+        {
+          "work": "W549",
+          "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+        },
+        {
+          "work": "W542",
+          "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+        },
+        {
+          "work": "W524",
+          "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+        },
+        {
+          "work": "W518",
+          "manifest_sha256": "9c91598a7c889a13ba23a6149382fb97655492009da2a666bd07657a05c4a956"
+        },
+        {
+          "work": "W515",
+          "manifest_sha256": "e4e208cf87ba118c0520c31bf36ac1e8e70b79c0d0ad43089467f7337553ce18"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W554",
+          "by_page": [
+            0.339,
+            0.797,
+            0.547
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W549",
+          "by_page": [
+            0.155,
+            0.529,
+            0.501
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W542",
+          "by_page": [
+            0.466,
+            0.347,
+            0.371
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W524",
+          "by_page": [
+            0.239,
+            0.603,
+            0.681
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W518",
+          "by_page": [
+            0.413,
+            0.684,
+            0.748
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W515",
+          "by_page": [
+            0.209,
+            0.228,
+            0.513
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [
+        "W518"
+      ],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "让做端侧小模型选型和基准对比的开发者看懂：同一默认思考协议下，基础模型循环且未闭合 `</think>`，合并后恢复正常终止；为什么只看总分分不清答错与没答完；如何固定提示模板和输出预算，分别记录正常结束率与答案正确率。",
+    "structure": "explain",
+    "anchor": "逐题记录是否正常结束，再对已提交且可评分的答案判对错",
+    "trials": {
+      "09": {
+        "cover": "暖纸开放左轴；先归因，再读两行问句及紧接的统一默认思考协议下，最后看思考类评测的两条输出轨。",
+        "key_card": "P2 单脊上下分叉，两个分支标签各写 </think>，下接是否提交状态；两条支线贯穿，不作包围框。",
+        "reader_check": "手机先读问题与协议，再扫两个状态；大字和色阶不会让归因变成唯一证据，协议独立大行显示。"
+      },
+      "04": {
+        "cover": "工程蓝图线框：把协议设置排成左注，两个输出轨集中在右侧对照，标记放各自轨迹结尾。",
+        "key_card": "并排双轴各标闭合条件和答案有无，最后汇到一个总分局限注释。",
+        "reader_check": "侧注挤压360宽度下的协议字号，左右两轴也割断从同一起点到两种结尾的关系；留09主轴。"
+      }
+    },
+    "decision": "同题局部返修沿原评分与09参考，重新试排首图的协议位置和内页分叉。09把协议放在独立大字轴，比04侧注易读；P2仍是同一起点而非两列各起一步。09只有历史观察文字，本轮未获得原参考图。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W554",
+        "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+      },
+      {
+        "work": "W549",
+        "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+      },
+      {
+        "work": "W542",
+        "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+      },
+      {
+        "work": "W524",
+        "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+      },
+      {
+        "work": "W518",
+        "manifest_sha256": "9c91598a7c889a13ba23a6149382fb97655492009da2a666bd07657a05c4a956"
+      },
+      {
+        "work": "W515",
+        "manifest_sha256": "e4e208cf87ba118c0520c31bf36ac1e8e70b79c0d0ad43089467f7337553ce18"
+      }
+    ],
+    "concept": "协议先行的模型输出对照、同源分叉、独立分母开放账本三种构图；暖纸墨黑，烧橙只标条件和关键状态。",
+    "contrasts": {
+      "W554": "近期实图以≥3门槛、8张只算1款及三方结果表排列；本题用协议限定下的两个输出状态和判断分母，不用门槛大数字、显卡刻度或成绩表。",
+      "W549": "近期实图先讲连续性，随后用保存节点、审批多分支与回退图；本题封面先给条件，P2仅对照闭合与未闭合两类输出，P3列汇总分母，无审批和回退。",
+      "W542": "近期实图是深底巨量吞吐、柱和折线；本题为暖纸两状态与无值账本，不画测量轴或规模数字。",
+      "W524": "近期实图有冷纸工程任务时长带、验收约束和大型≠号；本题用标记结尾的短轨迹及未交答案/已交答案分支，不将两条轨迹编码为时长。",
+      "W518": "近期实图为暖纸三行主标题，下接四步词条处理和密集术语表；本题用两行提问加独立协议副题，主体是未闭合/已闭合两种状态与无观测值账本，没有词条映射或四步链。",
+      "W515": "近期实图用深底青色像素和事件时间线、证据双列；本题为暖纸的协议范围、输出终止分叉与两指标分母，无时间线。"
+    }
+  }
+}

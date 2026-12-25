@@ -1,0 +1,965 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "据库内TASTE与登记样本，01以纯黑场、电光青、机械手/机械线稿、切角大字为识别，面向硬件发布、Maker招募等有具象造物主体的内容。本文是云模型配置、调用入口与留存条款的解读，没有可用硬件实拍，也不应凭想象画设备。",
+      "limit": "无对应的授权实物或线稿；机械拟物会抢走分区与留存的信息焦点，黑底HUD、发光与机械线条不符合五规范的无装饰克制，具象机械结构也无法由公告核对。",
+      "treatment": "若采用只能虚构一台装置或机械手托字，无法对应公告事实，且会带入具象结构风险；不进入前二，不采用。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "已实际打开02库内原图并读TASTE：纯黑、骨白巨字、单一蓝青强调与等宽微标构成强识别，样本以人物/项目实拍为图鉴主体，但其框架可转译为“两个模型同口径对照”的深色技术笔记；纯排版即可组织模型行、矩阵句与条件提示，对开发者有吸引力。",
+      "limit": "原稿的实拍/圆角卡、蓝青渐变项目名、点阵幕帘、胶囊与平台logo不可复制；纯文字转译后少了图鉴的产品照片，且深色巨字信号笔记的语汇与W422（深墨底、骨白巨字、信号青）接近；长条件在深底上逐行核对也略吃力。",
+      "treatment": "若采用：深墨蓝底、骨白巨字与信号青，封面用大字对照两模型，P2用两条模型行、P4用深底巨字突出30天；360px下标题抓眼，但可用profile矩阵的逐行核对和正式工程说明的语气不及04，保留作第二名对照。"
+    },
+    "03": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 2,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "据TASTE与样本，03以纯黑、天蓝像素、CRT窗口和Y2K游戏感组织Demo/试验叙事；纯像素排版可自制，但公告的适用profile、留存条件与人工审查需严肃可核对的阅读感，像素装饰会分散注意。",
+      "limit": "复古窗口、像素描边、扫描线和Y2K符号对本文无信息贡献；近期W387已用暗黑像素/游戏感，连续使用辨识度低，小像素字在360px下还会牺牲条件说明。",
+      "treatment": "若采用会把留存与准入条款压成游戏面板，读者难以把它当作可信的官方公告解读；不进入前二，不采用。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "已实际打开04库内原图并读TASTE：冷灰方格纸、蓝色重墨标题、朱红批注与工程图式分区，本就适合解释机制、切点与条件。本文的CRIS profile矩阵、两条API入口、最长30天+人工审查、EFS准入与双模型分工，都能转为开放规格表、编号条款与批注关系，无需真实硬件/照片，结构与素材可行性均高。",
+      "limit": "须去掉原稿方格底纹、多色荧光笔、白卡阴影、半调照片拼贴与手绘装饰，只留冷灰纸、深蓝主墨与单一朱红批注。近期W391已用04做共享边界工程页，若沿用同款格纸/亮青高亮/圆圈/条带图会与近期成品相近，必须另起无格纸、无高亮块、无卡片的版面组织。",
+      "treatment": "采用（首选）：以“Claude 5.6 部署核对单”为视觉概念。冷灰纸+深蓝墨+朱红条件批注；P1双模型巨字对照，P2四行CRIS开放矩阵，P3入口清单+巨型服务名，P4整页深蓝底巨型30天与人工审查，P5巨型EFS+朱红准入条件，P6LEAD→小任务→返回简报的分工；六页均原创排版，不复制参考格纸与拼贴。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 2,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "据TASTE与已读参考，05的蓝白/奶油纸、夹板、便签与校对红框适合做成“跟着做”的清单，纯本地排版即可、素材可行；但其原初语境是生活手账与UGC，与云上企业治理的公告语气有距离。",
+      "limit": "手账贴纸/胶带/拍立得/回形针不承载本文信息且冲突五规范；近期W425与W412已连续使用05的纸感编辑版，其中的奶油/蓝白纸、巨字+分栏和校对批注与本文若再用会很接近；原参考偏生活方式，企业技术受众说服力弱于04。",
+      "treatment": "若采用可做“部署前核对清单”，用纸面清单+行排CRIS矩阵与留存条件；但会强化近期已密的纸感蓝白版式，且语调偏软，不进入前二。"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "据06的TASTE与库内说明，该方向以黑银实物/原创精细设备为封面主体，再用橙色短注指局部。若把企业AI部署物化为服务器或模型装置，会制造公告中并不存在的硬件形象；纯排版也不符合其“实物为主体”的识别。",
+      "limit": "无授权实物或可核实设备外观；原创设备无法由公告验证，且具象物体受结构/比例/透视/连接硬门禁；黑底橙注对留存与配置条件也不是最直接的结构。",
+      "treatment": "若采用只能把抽象条款画成设备图解，信息关联弱且有误导为真实设备的风险；不采用。"
+    },
+    "07": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "据TASTE历史观察（无本地原图，未重看原图），07是暖金舞台、聚光、立体道具和奶白大标题的事件海报；本文既无线下活动也无舞台主物，只有公告条款与配置对照，把它套成发布舞台会偏离内容。",
+      "limit": "历史观察无缓存原图，无法核对新稿与实图细节；暖金舞台光、道具和奖项/日期铭牌若不承载事实就是无意义装饰，暖光氛围与工程治理语气不符。",
+      "treatment": "若采用只能用光晕/道具装饰抽象条件，违反无AI味装饰且稀释条款；不进入前二，不采用。"
+    },
+    "08": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 3,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "据TASTE历史观察（无本地原图），08以琥珀橙产品静物、真实截图/局部放大和步骤教程为识别；本文的API调用与留存条件可作教程，但没有授权或真实的控制台截图、产品静物，只有官方文字。",
+      "limit": "不能伪造Amazon Bedrock界面、AWS控制台或模型画面；无真实截图时只具备浅色说明排版，缺少08的产品主物与截图证据；教程语气还会弱化“公告事实/非独立实测”的边界。",
+      "treatment": "若采用需构造假界面或假产品图，触碰素材与事实底线；纯文字步骤又不能体现08主结构，不进入前二。"
+    },
+    "09": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "据TASTE历史观察（无本地原图），09用米灰纸、大幅暖色案例帧、橙信息区和作者/标题组织图鉴；本文只有一份公告与两个模型的配置，没有多案例、大画面或人物故事；浅纸文字可做，但会失去“大案例图”的结构核心。",
+      "limit": "缺少多案例/案例图；无授权原图，历史观察不能当作真实案例；大幅空图或无信息画面会成为装饰，且近期W397已用浅纸暖色图鉴式布局，纸色与语气相近。",
+      "treatment": "若采用只能把模型配置当成“大案例帧”却无图可放，易变成无信息装饰；不进入前二，不采用。"
+    },
+    "10": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "据TASTE历史观察（无本地原图），10是户外蓝天草地、作品窗口、奖杯与边角标签，用于比赛/作品/社区话题；与云模型配置、数据留存与合规审查无语义对应。",
+      "limit": "没有户外、作品或活动素材；造户外场景或奖杯会虚构事件；历史观察无本地图可核。",
+      "treatment": "若采用只能生造无关户外场景，不采用。"
+    },
+    "11": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "据TASTE历史观察（无本地原图），11以米白纤维纸、靛蓝笔触、墨黑与少量朱红、卷轴/书法实物组织人文手工内容；纯文字排成“纸面政策备忘”可行且气质克制，但本文的模型矩阵、服务名与条件需要高对比规格表，宣纸/笔触气质更像散文而非工程核对单。",
+      "limit": "历史观察无本地原图，无法核对再现相似度；若不用书法/卷轴/手工纸，只余暖纸散文感，与近期W425暖纸编排有色调接近风险；密集英文术语与代码式字段用等宽表达不如04直接。",
+      "treatment": "若采用可做“云端合规札记”的纸面长文，但360px下矩阵核对弱、背景偏人文；不进入前二，不采用。"
+    },
+    "12": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 3,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "据TASTE历史观察（无本地原图），12靠现场实拍、错位人物/机器人、旋转边框和夹页制造杂志拼贴；本文无现场、人物或可用照片，且与云模型配置、留存条件没有直接关系。",
+      "limit": "没有授权现场素材；合成或生成人物/现场会造假并触发具象结构与肖像风险；边框/回形针/紫页是纯装饰。",
+      "treatment": "若采用只能伪造现场或堆叠无关纸片，不采用。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 5
+      },
+      "evidence": "据TASTE历史观察（无本地原图），13以黑底银白大号字、亮黄短签、同口径分区组织“快速看选项/判断”；大字在360px下最醒目，也适合把两个模型与条件做同口径清单，纯排版即可。",
+      "limit": "参考的极黑+亮黄+银白是榜单/海报语气，更接近消费者清单；企业治理中的“默认/符合条件/未在公告列出”等细分容易在巨大字和短签中丢失；近期W401刚用13做黄色高对比大字+表格，连续使用辨识度低。",
+      "treatment": "若采用可做“5.6上线前大字核对表”，用银白大字与亮黄短签列两模型及条件；但强冲击的短签会压缩限定语，且与W401相近；保留为评分对照，不进前二（任务4/结构4/调性3/素材4/手机5，79分）。"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 40.0,
+    "02": 80.0,
+    "03": 51.0,
+    "04": 93.0,
+    "05": 75.0,
+    "06": 57.0,
+    "07": 50.0,
+    "08": 52.0,
+    "09": 61.0,
+    "10": 35.0,
+    "11": 70.0,
+    "12": 39.0,
+    "13": 79.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "工程纸的克制层级：迁移04的冷纸、深蓝重墨标题、朱红批注与功能性细线；去掉格纸底纹、多色荧光笔、白卡阴影和拼贴，只保留“冷灰纸#EBEEE8+深海军蓝#15324B+单一朱红#C9462D+中性灰蓝”的编辑规格页。",
+      "把“批注工程图”改成“部署核对单”：每页按任务选不同信息结构——P1巨字双模型对照、P2四行开放矩阵、P3A/B入口清单+巨型bedrock-runtime、P4深蓝底30天条款、P5巨型EFS+朱红准入、P6LEAD/小任务分工；不沿用参考的方格纸拼贴、卡片照片、荧光标记或旧图位置。",
+      "字体与文案可控：全篇只用Noto Sans CJK SC（Bold/Regular）与Noto Sans Mono CJK SC（Regular）两字族，关键术语/数字/页脚由本地字库排版；图形只承担信息（矩阵线、编号、条件短线、连接线），页脚固定机构全称与日期、公告解读/非独立实测限定，不放URL、官方logo或AI参与说明。"
+    ],
+    "avoid": "不复制04样本的灰方格背景、亮青色/多色荧光高亮、白色圆角卡片与投影、半调人像/手部拼贴、手绘箭头与圈注、任何第三方照片或品牌logo；不照搬其900×1200画幅/标题居中结构；全部图卡为本机Pillow原创排版与抽象信息示意，不伪造AWS界面、官方图表、模型或设备；不出现来源URL、链接分节或AI参与说明。"
+  },
+  "plans": [
+    {
+      "task": "封面独立交代发布方、日期、两个具体模型及本篇解读角度“先分清分区与留存”；不把文章缩成标题加装饰。",
+      "question": "读者第一眼应知道谁在何时发布了哪两个模型，以及这篇要拆的是哪些部署条件。",
+      "focus": "左上两行巨型‘Claude 5.6／上AWS’，其中‘5.6’用朱红；下方双模型名Opus 5.6与Sonnet 5.6及其各一条关键差异，构成第二视觉焦点。",
+      "reading_order": "页眉微标与日期→两行巨型标题→细线→左/右双模型名与差异句→底部四段索引（01分区/02调用/03留存/04分工）→页脚。",
+      "must_read": "Amazon Web Services；2026.12.21；Claude 5.6；Opus 5.6与Sonnet 5.6；默认留存最长30天＋人工安全审查；可用profile多出India；分区与留存。",
+      "relation": "巨字给出同一代模型上AWS的事件，双模型对照句点出差异，底部四段索引说明下文按分区、调用、留存、分工四件事展开；每一条都是信息而非装饰。",
+      "disclosure": "页脚统一标‘官方公告解读 · 非独立实测’；封面无照片、无产品图、无控制台或官方界面仿制，所有图形仅为文字与功能细线。",
+      "check_360": "验收动作：缩至360px宽实看，确认‘Claude 5.6’与‘上AWS’是页面上最大文字；读清Opus/Sonnet模型名及各自差异句；确认底部索引和页脚最小字可辨、无裁切与重叠。",
+      "style_rule": "取04的工程蓝图编辑语法：冷纸、深蓝主墨、朱红批注与测量般的细线；去掉其方格底、亮青高亮、白卡阴影、半调照片拼贴、手绘圈，转译为无卡片的开放型‘部署核对单’。",
+      "composition": "1080×1440冷灰纸#EBEEE8；页眉y56–80与y104细线；y150左深蓝30px‘Amazon Web Services 官方公告’、右朱红28px等宽‘2026.12.21’；x84/y214与y358两行152px深蓝巨型标题‘Claude 5.6／上 AWS’，数字5.6为朱红；y538一条3px深蓝横线；其下x84–540与x620–996两栏以x572细竖线分开（y574–884）：各放等宽MODEL编号、62px深蓝模型名Opus 5.6／Sonnet 5.6，y708细线，左栏朱红30px‘30 天’与深蓝36px‘默认留存最长’、板岩灰30px‘并接受人工安全审查’，右栏深蓝34px‘可用 profile 多出’与朱红58px‘India（印度）’；y928板岩灰28px注；y1006/y1104两行82px深蓝收束‘同一代模型，／条件并不相同。’，其中‘并不相同。’朱红；y1210细线后y1224起四段索引（01分区／02调用／03留存／04分工，朱红等宽编号＋深蓝32px）；页脚三栏。",
+      "palette": "主色：深海军蓝#15324B；唯一强调：朱红#C9462D（深底页用同色系提亮#F06A4A保证可读）；中性：冷灰纸#EBEEE8、浅纸白#F6F7F1、板岩灰#60717B、细线#B7C2C1。",
+      "typefaces": "Noto Sans CJK SC（Bold用于标题/强调，Regular用于正文/注释）与Noto Sans Mono CJK SC（Regular，用于英文微标、服务名、数字/代码式字段、页码）；共两字族，均为项目内已附OFL许可的本地字体文件。",
+      "five_rules_strategy": "去卡片化：双模型与索引靠留白、字号与细线分层，无容器/圆角/阴影；无AI味装饰：无渐变、发光、几何填充、胶囊，朱红只标数字与关键差异；编辑式：左对齐巨字压顶，右上留白的日期微标与下方双栏形成非对称，152px到24px字阶明显；克制：深蓝+朱红+冷灰中性，两字族；逐页设计：封面只做事件宣告与双模型差异，不套内页表格。"
+    },
+    {
+      "task": "把公告列出的可用CRIS profiles做成一眼能对照的表，并明确差异只在India行；同时把未列出写成‘未列出’，避免推断其他区域不可用。",
+      "question": "两款模型各支持哪些公告列出的profile？差异落在哪一行？",
+      "focus": "四行开放矩阵中，朱红的‘India’行标签与Sonnet 5.6列的朱红‘可用’共同突出唯一差异；左上是两行大标题。",
+      "reading_order": "页眉微标→两行大标题→说明句（CRIS全称+bedrock-runtime）→列头（PROFILE / Opus 5.6 / Sonnet 5.6）→四行逐行读，视线被朱红引导到India→底部表注→页脚。",
+      "must_read": "Claude Opus 5.6与Claude Sonnet 5.6；CRIS＝cross-Region inference profiles；Global、US、India、AWS GovCloud (US)；Opus的India行标为未列出；Sonnet在India为可用；仅代表公告列出的profile。",
+      "relation": "同一张表、同一列口径对比两款模型；勾选词仅表示公告列出的配置，India是唯一差异，‘未列出’不是‘不可用’，底部表注限定不外推。",
+      "disclosure": "页脚标‘官方公告解读 · 非独立实测’；矩阵是公告列示信息的编辑式重排，不是AWS官方界面或官方图表，不使用官方标识素材。",
+      "check_360": "验收动作：360px宽实看两列列头都能对应到四个行名；India行朱红标记不遮挡‘未列出/可用’，四行均能读清；页脚和表注不压线。",
+      "style_rule": "04的蓝图规格表语言：只保留功能性横线/竖线、等宽行标与朱红手批；不使用格纸底纹、高亮块、圆角单元格或勾选图标，标签用文字‘可用/未列出’而非仅颜色。",
+      "composition": "1080×1440冷灰纸；页眉y56；x84/y156两行88px深蓝标题‘同样叫5.6，／可用 profile 不同。’（‘不同。’朱红），右上y166朱红小批‘仅差 India 一行’；y370起三行说明（31/28/28px）；y524起开放矩阵：左列行名x84，Opus列x520、Sonnet列x760，表头44px，表头下3px深蓝横线；四行行高136（Global y640／US y776／India y912／AWS GovCloud (US) y1048），以细横线分隔，仅在两模型之间保留x746细竖线；India行标签与Sonnet‘可用’用朱红，行左缘x72加5px朱红竖线；y1132下粗线；y1166起三行表注；下部留白至页脚。",
+      "palette": "主色：深海军蓝#15324B；唯一强调：朱红#C9462D（深底页用同色系提亮#F06A4A保证可读）；中性：冷灰纸#EBEEE8、浅纸白#F6F7F1、板岩灰#60717B、细线#B7C2C1。",
+      "typefaces": "Noto Sans CJK SC（Bold用于标题/强调，Regular用于正文/注释）与Noto Sans Mono CJK SC（Regular，用于英文微标、服务名、数字/代码式字段、页码）；共两字族，均为项目内已附OFL许可的本地字体文件。",
+      "five_rules_strategy": "去卡片化：矩阵无外框、无底色卡、无圆角与阴影，靠对齐与细线建立行列；无AI味装饰：没有图标、高亮块、格纸底或箭头，朱红竖线仅标出差异行；编辑式：上方大标题+下沉式表格，表内文字左对齐不居中，表注与表格同左缘；克制：仅朱红标差异，其余为深蓝/板岩灰/冷纸；逐页设计：这一页是四行开放矩阵，与封面及后页完全不同。"
+    },
+    {
+      "task": "用两条程序化路径讲清如何调用，再把注意力落到共同服务名bedrock-runtime；只写公告列出的API名称与入口，不补造端点、地址或界面。",
+      "question": "开发者可以通过哪些SDK/CLI/API入口调用？它们落在哪个服务名上？",
+      "focus": "页面下半部超大字号的等宽服务名‘bedrock-runtime’，上方两条入口A/B以同一左缘排成清单；右侧留白。",
+      "reading_order": "页眉→两行大标题→说明句→入口A（Anthropic SDK / Anthropic Messages API）→细线→入口B（AWS CLI / AWS SDK / Invoke与Converse API）→汇合小注→巨型bedrock-runtime→脚注限定→页脚。",
+      "must_read": "两条程序化路径；Anthropic SDK；Anthropic Messages API；AWS CLI / AWS SDK；Invoke、Converse API；bedrock-runtime；均为服务名/API名，不写网址。",
+      "relation": "A、B两个入口并列，随后以‘两条路径都在 → ’的说明把它们共同指向下方的服务名；连接是文字与细线，不使用箭头穿字或虚构拓扑。",
+      "disclosure": "页脚标‘官方公告解读 · 非独立实测’；不是控制台截图或示意界面，不生成官方logo、端点URL或代码。",
+      "check_360": "验收动作：360px宽实看两条入口的标题与对应API名不串行；巨型服务名能完整显示在一行内；入口小标与脚注可辨；无重叠、无溢出。",
+      "style_rule": "04的工程清单语法：编号A/B用朱红等宽微标，入口名用大号深蓝字，术语用等宽字体；大号服务名像图纸上的主标注；去掉任何高亮底色、框线容器和装饰箭头。",
+      "composition": "1080×1440冷灰纸；页眉y56；x84/y156两行92px标题‘调用从哪进？／一个服务名。’（‘服务名。’朱红）；y386一行32px说明；y452起入口A：x84朱红‘A’、x142的52px‘用 Anthropic SDK’与其下y520的38px‘调用 Anthropic Messages API’，右侧y470等宽小标PATH A；y586细线；y624入口B：‘用 AWS CLI / AWS SDK’+y692‘调用 Invoke API、Converse API’，右侧y642小标PATH B；y760细线；y798‘两条路径都在：’；y856起单行106px深蓝bedrock-runtime（x84–约975），y980下压260px长5px朱红短线，y1004左‘服务名 / SERVICE NAME’与右‘不是网址，也不指代某个具体区域’；y1084与y1132两行30px入口复述，y1202朱红30px收束；页脚。",
+      "palette": "主色：深海军蓝#15324B；唯一强调：朱红#C9462D（深底页用同色系提亮#F06A4A保证可读）；中性：冷灰纸#EBEEE8、浅纸白#F6F7F1、板岩灰#60717B、细线#B7C2C1。",
+      "typefaces": "Noto Sans CJK SC（Bold用于标题/强调，Regular用于正文/注释）与Noto Sans Mono CJK SC（Regular，用于英文微标、服务名、数字/代码式字段、页码）；共两字族，均为项目内已附OFL许可的本地字体文件。",
+      "five_rules_strategy": "去卡片化：入口以行与细线分隔，无底色框/卡片/阴影；无AI味装饰：没有网络拓扑、云朵图标、箭头装饰，朱红编号与短线只标入口与服务名；编辑式：巨型等宽服务名与小块入口字形成强字号对比，右侧留白；克制：仅深蓝、朱红与灰中性；逐页设计：这一页是纵向入口清单+单行巨型技术名，区别于矩阵页与深底大数字页。"
+    },
+    {
+      "task": "单独用深色页讲清Opus 5.6的默认数据留存与人工审查，包括最长30天、审查主体与边界、以及调用前列出的aws_review留存模式；把它与Sonnet或其他模型默认混同的风险降到最低。",
+      "question": "Opus 5.6默认要不要留存？留存什么、多久？谁来审查？能在哪里改什么设置？",
+      "focus": "左侧巨型朱红‘30’与紧邻的‘天’构成第一视觉焦点；其上小字说明这是最长留存期，其下三条深底条款给出对象、审查和设置。",
+      "reading_order": "页眉→小标题与‘先留存，再审查。’→说明句（Covered Model归属）→巨型30天→下方三条细线分隔的条款01留存对象、02人工安全审查（主体与边界）、03 aws_review设置→页脚。",
+      "must_read": "Opus 5.6；Anthropic指定为Covered Model；默认使用需留存提示词与生成内容最长30天；人工安全审查；Amazon Bedrock上由AWS人员在AWS边界内完成；调用前在账户或项目设置aws_review数据留存模式。",
+      "relation": "把‘默认’的留存期、审查主体与可设模式放在同一页；数字说明时长，三条条款按对象→审查→设置顺序回答‘留什么、谁看、哪里设’。不把Opus的默认条件写成两模型通则。",
+      "disclosure": "页脚标‘官方公告解读 · 非独立实测’；Covered Model、aws_review均为公告中的原文术语，未翻译成自创制度；图中无官方界面或截图。",
+      "check_360": "验收动作：360px宽实看巨型‘30天’是否最先被看到且不被截断；三条条款序号/标签/正文均能分辨；深底上朱红与浅纸白对比足够，脚注不压线。",
+      "style_rule": "04的朱红批注被放大为整页的巨型数字；其余是深底反白的工程规格表，保留细线、等宽微标与条款编号。不用渐变、发光、半透明玻璃或卡片；整页只由深蓝底、纸白字、朱红强调与细线构成。",
+      "composition": "1080×1440整页深海军蓝#11283B；页眉反白/板岩灰；x84/y164与y276两行92px浅纸白标题‘先留存，／再审查。’，右上y180朱红‘COVERED MODEL’与y222‘Opus 5.6 · Anthropic 指定’；y394/436两行30px说明；y514起左侧朱红330px‘30’、x498/y680浅纸白96px‘天’，x626/y558板岩灰30px‘默认使用·最长留存’、y622浅纸白42px‘提示词与生成内容’、y686等宽26px英文；y856起三条开放条款，左列x84朱红等宽编号01/02/03、x164浅纸白32px标签、x400浅纸白30px说明，01两行（提示词与生成内容）、02两行（Amazon Bedrock上由AWS人员在AWS边界内）、03两行（调用前在账户或项目设置aws_review数据留存模式），横线y856/960/1082/1214；y1240板岩灰28px限定；反白页脚。",
+      "palette": "主色：深海军蓝#15324B；唯一强调：朱红#C9462D（深底页用同色系提亮#F06A4A保证可读）；中性：冷灰纸#EBEEE8、浅纸白#F6F7F1、板岩灰#60717B、细线#B7C2C1。",
+      "typefaces": "Noto Sans CJK SC（Bold用于标题/强调，Regular用于正文/注释）与Noto Sans Mono CJK SC（Regular，用于英文微标、服务名、数字/代码式字段、页码）；共两字族，均为项目内已附OFL许可的本地字体文件。",
+      "five_rules_strategy": "去卡片化：三条条款无任何容器、圆角盒或底色条，仅细线分隔；无AI味装饰：巨型30是核心事实信息，不是装饰数字；无渐变、光晕、玻璃或几何块；编辑式：非对称左巨型数字+右侧小注释，深底页形成全篇明暗节奏；克制：深蓝、朱红、浅纸白与少量灰蓝，无第三强调色；逐页设计：全篇唯一深底页，为留存主题单独设计。"
+    },
+    {
+      "task": "讲清零数据留存是面向符合条件客户的另一条路径，不是所有客户的默认；说明EFS的名称与来源、ZDR与滥用检测的结合、数据位于客户控制的云基础设施，以及适用的模型与客户条件。",
+      "question": "零数据留存由什么机制提供？对谁、对哪个模型可用？它是默认吗？",
+      "focus": "左上巨型深蓝等宽‘EFS’三字；其下朱红准入句‘符合EFS条件的客户’与巨型模型名Opus 5.6形成第二行焦点；右侧纵向说明EFS是什么与数据在哪。",
+      "reading_order": "页眉→标题‘零留存，是另一条路径。’→巨型EFS与全名→朱红准入条件与Opus 5.6→右侧EFS说明与数据位置→底部‘公告未写明为默认’的限定→页脚。",
+      "must_read": "EFS＝Enterprise Frontier Safeguards；与AWS合作构建；零数据留存（ZDR）＋滥用检测保障；数据存于客户控制的云基础设施；仅符合EFS条件的客户可为Opus 5.6使用零数据留存；公告未称其为默认模式。",
+      "relation": "左侧用大字把‘谁可以、哪个模型’绑定在一起，右侧解释机制与数据位置；底部小字限定与P4的默认路径形成有条件的对照，避免把ZDR读成普遍默认。",
+      "disclosure": "页脚标‘官方公告解读 · 非独立实测’；无第三方logo、无认证徽章或安全盾牌图标，EFS全文与条件均来自公告转述。",
+      "check_360": "验收动作：360px宽实看EFS三字、朱红准入句和Opus 5.6是否清楚；右侧定义与数据位置换行不压字；底部‘并非默认’的限定可读。",
+      "style_rule": "04编辑工程稿的‘标题字+批注句’：EFS像巨幅图纸标题，朱红只批注条件与适用对象；不画盾牌、锁、云等图标，不做高亮框或卡片，靠字号、留白与一条细竖线区分左右。",
+      "composition": "1080×1440冷灰纸；页眉y56；x84/y156与y264两行94px标题‘零留存，／是另一条路径。’（‘另一条’朱红）；x84/y446起巨型240px深蓝EFS（不是等宽），x560/y462与y518两行42px深蓝全名Enterprise Frontier／Safeguards、y584板岩灰32px‘与 AWS 合作构建’；y744贯通细线；x584竖线自y786至y1224分左右两栏；左栏y786朱红等宽‘准入条件 / ELIGIBILITY’、y834深蓝46px‘符合 EFS 条件的客户’、y920深蓝40px‘可为 Opus 5.6 使用’、y978起52px‘零数据留存（ZDR）’（ZDR朱红）、y1080朱红40px‘不是默认模式。’、y1140板岩灰28px‘公告未将 EFS 写成默认模式。’；右栏x620起y786机制微标、y834/878深蓝32px机制说明、y952数据位置微标、y1000/1044深蓝32px数据位置；y1248/1288两行板岩灰28px范围限定；页脚。",
+      "palette": "主色：深海军蓝#15324B；唯一强调：朱红#C9462D（深底页用同色系提亮#F06A4A保证可读）；中性：冷灰纸#EBEEE8、浅纸白#F6F7F1、板岩灰#60717B、细线#B7C2C1。",
+      "typefaces": "Noto Sans CJK SC（Bold用于标题/强调，Regular用于正文/注释）与Noto Sans Mono CJK SC（Regular，用于英文微标、服务名、数字/代码式字段、页码）；共两字族，均为项目内已附OFL许可的本地字体文件。",
+      "five_rules_strategy": "去卡片化：左右信息区只用留白与一条细线分开，无卡片或背景块；无AI味装饰：无盾牌/锁/云图标、无渐变发光、无胶囊；编辑式：240px EFS与36px说明、74px Opus 5.6形成夸张但可读的层级，朱红仅作条件批注；克制：沿用冷纸/深蓝/朱红；逐页设计：这一页是‘巨型缩写+准入条件’的非对称双栏，不重复矩阵或时间轴。"
+    },
+    {
+      "task": "准确转述AWS公告提出的双模型任务分工，明确它是官方应用建议而非独立实测，并给出主模型、交给Sonnet的小任务类型、返回简报与多实例并行。",
+      "question": "Opus 5.6与Sonnet 5.6在官方举例里如何分工？哪些内容属于官方建议而非实测结论？",
+      "focus": "上半部两大行主从角色：‘LEAD／Opus 5.6’在左，‘小任务／Sonnet 5.6’在右，两侧以一条朱红短连接线相连；下方三行编号列出小任务类型，再收束到返回简报与并行说明。",
+      "reading_order": "页眉→两行大标题→‘官方应用建议’说明→左侧LEAD Opus 5.6→右侧小任务·Sonnet 5.6及三行小任务→下方返回简报句→底部限定与页脚。",
+      "must_read": "AWS公告举例；由Opus 5.6担任主模型；把探索代码库、收集数据、运行测试等边界清晰的小任务交给Sonnet 5.6；Sonnet返回简报供主模型继续处理；多个实例可并行；官方应用建议、非独立实测。",
+      "relation": "用粗细/大小不同的两组角色和一条连接线表示‘交给’，三行小任务列在Sonnet一侧说明交什么；下方一句说明返回路径，使分工构成完整回路。",
+      "disclosure": "页脚标‘官方公告解读 · 非独立实测’；角色框、连线只是文字关系示意，不是AWS官方架构图，不暗示真实性能、成本或采购结论。",
+      "check_360": "验收动作：360px宽实看左右两个模型名及LEAD/小任务标签能分辨；三行任务条目清晰；连接线不压文字；底部限定可读。",
+      "style_rule": "04工程批注的终页变体：用角色标注（LEAD/DELEGATE）和朱红连接线代替卡片；标题、小任务与返回说明以字号和留白分层；不画机器人、人不画人或产品图标。",
+      "composition": "1080×1440冷灰纸；页眉y56；x84/y156与y266两行92px标题‘一个交任务，／一个跑小任务。’（‘小任务’朱红）；y388一行30px限定；y466细线；双角色区：左x84/y506等宽‘LEAD / 主模型’、y562起84px深蓝Opus 5.6、y680/722两行30px说明；中间x486–590/y596一条3px朱红水平连接线（两端短竖线），线上x538/y550朱红26px‘交给’；右x620/y506等宽‘TASKS / 小任务’、y562起68px深蓝Sonnet 5.6、y658板岩灰26px‘交给 Sonnet 5.6 的小任务’与y706/760/814三行编号任务（探索代码库/收集数据/运行测试，36px）；y878细线；y906朱红等宽‘RETURN / 返回’、y948/1000两行38px返回简报、y1060板岩灰32px并行说明、y1140朱红‘官方应用建议’+深蓝‘，不是独立实测。’38px、y1214板岩灰26px Fable 5.2脚注；页脚。",
+      "palette": "主色：深海军蓝#15324B；唯一强调：朱红#C9462D（深底页用同色系提亮#F06A4A保证可读）；中性：冷灰纸#EBEEE8、浅纸白#F6F7F1、板岩灰#60717B、细线#B7C2C1。",
+      "typefaces": "Noto Sans CJK SC（Bold用于标题/强调，Regular用于正文/注释）与Noto Sans Mono CJK SC（Regular，用于英文微标、服务名、数字/代码式字段、页码）；共两字族，均为项目内已附OFL许可的本地字体文件。",
+      "five_rules_strategy": "去卡片化：角色没有容器/色块，仅靠位置、字号、细线与留白；无AI味装饰：连接线是表达任务交付关系的唯一图形，无箭头装饰、图标或渐变；编辑式：左右不对称（左窄右宽）与上下字号节奏，标题92px、模型88/76px、正文32px；克制：深蓝墨字、朱红只标‘小任务’与连接线；逐页设计：终页用左右角色与三行清单，不同于前五页。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "9a151d0bf038d1070aa22fec4137c1e7b316317b3a4d92a70dcb2a2071a73149",
+        "image_sha256": [
+          "f48477185e424fb91a1e9070003874cb1b5487c9a4c79088738cf4d1f68642e5",
+          "fc5af7640d022e9fb87fcbb39154382095c7bb341945c68809b3065eacb23464",
+          "525cfec82c545438d42028ea6b8bfe7dde388e700674cc37348a3a0c9ed19007",
+          "96edc33439fd28d089075325e1ce1dec42cbd061cfa3ce4ef898f38ad7c858cc",
+          "a98086a73aea1448f24919bf3afcdd42a46e1b31a0e3fe59dc5112ff67f22806",
+          "60ed4183d3c52231c215e9eb791313c2f784372ae0540e934c12943e02fac680"
+        ],
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1实看：页眉下由‘Amazon Web Services 官方公告’与朱红日期起读，两行152px巨字‘Claude 5.6／上 AWS’立即建立事件与对象，朱红只点‘5.6’；其下3px横线、双模型名Opus 5.6／Sonnet 5.6及各自关键差异（30天+人工审查／多出India）一眼可对照；底部82px‘同一代模型，条件并不相同。’与四段索引收束，360下仍第一眼即知主题，无裁切、无遮挡。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "全六页字体只用Noto Sans CJK SC（Bold/Regular）与Noto Sans Mono CJK SC Regular两家族，已实际打开OFL字体文件并由本地Pillow栅格化；主色深海军蓝#15324B用于标题/主文字（P4整页深底为#11283B），唯一强调朱红#C9462D（P4深底提亮#F06A4A）只点差异、条件与结论；中性冷灰纸#EBEEE8、浅纸白#F6F7F1、板岩灰#60717B、细线#B7C2C1贯穿六页，未引入第三强调色。 重交补录：实际使用3个Noto OTF（Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular，版本均为2.004；hotconv 1.0.118；makeotfexe 2.5.65603）。字体原件、OFL 1.1许可原文与SHA-256见交付目录根 字体-*、字体与许可记录.json、清单 license_manifest.fonts 及自审 review.rounds[0].font_license/fonts；仅由Pillow运行时栅格化为六张PNG，未嵌入PNG/HTML，未使用系统字库。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "六页实图统一左界x84、右界x996、页眉线y104、页脚线y1348；P1双栏模型名与说明共用y574/608/708/730基线；P2表头、四条横线y726/862/998/1134与值列x520/760对齐；P3入口A/B编号与标题同左缘x84/142；P4三条款编号x84、标签x164、说明x400及线y856/960/1082/1214一致；P5双栏在x584竖线分开；P6左右角色与三行小任务按同顶线排，未见错位、漂移或挤压。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "逐张原图与360px实看：P2右上‘仅差 India 一行’、四行英文与‘未列出’完整，三行表注均在边界内；P3‘Anthropic Messages API’‘Converse API’与单行106px bedrock-runtime不被截断，红色下划线仅在其下；P4‘aws_review’红色等宽可辨、二三条说明换行完整、巨型30与右侧说明不碰；P5‘零数据留存（ZDR）’在x584竖线左侧留出间隙，EFS全名两行无切字；P6‘交给’连线与端点不穿任何字；六页页脚机构全称、日期、限定与页码均完整。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "六页信息图均为功能性且纯文字/线条：P2开放矩阵用两模型列与‘可用／未列出’文字（非仅靠颜色）；P3 A/B两条入口清单在巨型bedrock-runtime上方；P4用30天巨型数字+三条条款表达留存对象、审查主体、设置入口；P6唯一朱红连接线有‘交给’文字与两端短竖线，指向Sonnet 5.6三项小任务；P5以x584细线分区而非色块卡片；没有装饰性几何、图标或箭头穿字。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "逐张打开六张360×480缩略图：P1巨字、两模型差异句与底部结论可读；P2两模型列头、四行配置及‘未列出/可用’对应清楚，表注约7–9px稍小但可辨；P3 A/B入口与bedrock-runtime清晰；P4‘30天’与三条款可读；P5 EFS、准入句、ZDR与‘不是默认模式’清楚；P6左右模型与三项任务可读。页脚与少量英文微标在360下约7–8px，属次级信息，故给4分而非5分；无关键句丢字或行间粘连。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐页对照最终1080实图、360缩略图与定稿文案：P1‘Claude 5.6／上 AWS’‘Opus 5.6／Sonnet 5.6’‘默认留存最长30天’‘可用 profile 多出 India’；P2‘可用 profile 不同。’及四行Global、US、India、AWS GovCloud (US)，Opus列India‘未列出’、Sonnet列‘可用’；P3‘Anthropic SDK’‘Anthropic Messages API’‘AWS CLI / AWS SDK’‘Invoke API、Converse API’‘bedrock-runtime’；P4‘Covered Model’‘30天’‘人工安全审查’‘AWS边界内’‘aws_review’；P5‘EFS’‘Enterprise Frontier Safeguards’‘零数据留存（ZDR）’‘符合 EFS 条件的客户’‘Opus 5.6’；P6‘Opus 5.6’‘Sonnet 5.6’‘探索代码库／收集数据／运行测试’‘返回一份简报’与Fable 5.2脚注。实图文字与定稿一致，无错字、漏字、乱码或方框。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "六张最终图与笔记正文、卡片文案均无URL、http(s)、域名、可点击链接、二维码、『## 来源』或『参考来源』出处链接分节；P3的bedrock-runtime是服务名，图上已写‘不是网址，也不指代某个具体区域’；没有第三方图片、截图、官方logo或外部素材。内部verify与AWS官方公告地址仅在证据记录中，不在读者可见内容。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "逐项核对verify简报与已回查的AWS官方公告：①两款于2026-12-21经Amazon Bedrock CRIS profiles在bedrock-runtime提供，Opus=Global/US/AWS GovCloud (US)，Sonnet另含India（P1/P2/note）；②Messages API经Anthropic SDK，Invoke/Converse经AWS CLI或AWS SDK（P3/note）；③Anthropic将Opus 5.6指定为Covered Model，默认需留存提示词与生成内容最长30天并人工安全审查，Amazon Bedrock上由AWS人员在AWS边界内审查，调用前可设aws_review留存模式（P4/note）；④EFS与AWS合作构建，结合ZDR与滥用检测保障，数据在客户控制云基础设施，符合EFS条件客户可为Opus 5.6使用（P5/note）；⑤Opus 5.6任主模型、交探索代码库/收集数据/运行测试等边界清晰小任务给Sonnet 5.6、返回简报与多实例并行，明确是官方应用建议而非独立实测；脚注Fable 5.2与公告同句。未写性能结论、成本优势、市场份额、采购建议或中国区开放。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "六页页脚逐字显示‘Amazon Web Services｜2026.12.21’，P1顶部另有‘Amazon Web Services 官方公告’及朱红日期；note开头为‘Amazon Web Services（AWS）在2026年12月21日的公告中宣布’，完整publisher全称与正文逐字匹配。Anthropic作为Covered Model指定主体在P4出现；P5写‘与 AWS 合作构建’；P6与页脚标为官方建议/非独立实测。日期与source_published_at的UTC日期2026-12-21及原文页面日期一致。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "六页页脚统一‘官方公告解读 · 非独立实测’；P6正文再标‘官方应用建议，不是独立实测。’；P2/P4/P5以‘公告’‘按 AWS 公告’标明信息来自公告转述，note同口径。未把公告主张写成独立实测、性能验证或已亲自操作的结果。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "限定逐页落实：P2‘仅表示公告列出的 CRIS profile；“未列出”不等于该地区不可用’及‘不推断其他区域或服务范围’；P4‘以上为 Opus 5.6 的默认使用条件，不是两款模型的统一默认’；P5‘仅面向符合 EFS 条件的客户与 Opus 5.6，不将此条件外推到其他模型’及‘公告未将 EFS 写成默认模式’；P6脚注说明原文也将Claude Fable 5.2列为主模型选项、本页以Opus 5.6为例；note完整保留同边界。"
+          },
+          "illustration": {
+            "result": "na",
+            "evidence": "不适用：全六页未使用插画、照片、截图或具象示意图；P2矩阵、P3入口清单、P4巨型30条款、P5 EFS准入双栏、P6连接线均是文字与线条的信息组织，没有把示意当实拍/真实界面或产品图的情况。 字体使用与许可单列于本轮 fonts/font_license、清单 license_manifest.fonts 与交付目录 字体与许可记录.json及 字体-*（3个OTF与OFL 1.1原文），不属外部图像素材。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "实际打开最终图与360缩略图：每页页脚三栏均完整——左‘Amazon Web Services｜2026.12.21’、中‘官方公告解读 · 非独立实测’、右‘01 / 06’至‘06 / 06’；无压线、裁切或相互覆盖；页脚不含URL、来源链接或AI参与说明。"
+          },
+          "replacement": {
+            "result": "na",
+            "evidence": "不适用：本篇为公告事实与条件解读，没有替换人名、样本、对象、第三方案例或将旧素材改成新事实的情况；未使用任何外部图像素材。 字体为具备实际OFL 1.1文件的Noto字体，仅作文字运行时栅格化且不嵌入PNG/HTML；字体原件与许可证据随内部审阅包保存，不属外部图像素材替换。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "实看页序：01封面（事件与双模型差异）→02可用profile矩阵（India差异）→03程序化调用入口（bedrock-runtime）→04 Opus默认留存与人工审查→05 EFS零留存条件→06双模型分工建议与边界。页脚01/06至06/06连续，note按相同顺序展开；读序从‘是什么/哪不同’到‘怎么调/留多久/如何零留存/谁做什么’递进，无跳页或遗漏。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "六张图与note、卡片标题/正文一致：P2矩阵对应note的profile清单与‘India行是差异’；P3两条入口对应note的Anthropic SDK/CLI/SDK说明；P4 30天、人工审查、aws_review对应note第三段；P5 EFS、ZDR、符合条件客户对应第四段；P6主模型/小任务/简报并行对应第五段；P1封面概括‘分区、调用、留存、分工’。标题与图卡互不矛盾。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "最终标题‘Claude 5.6上AWS：分区与留存’经UTF-16实测为20码元（上限20），明确点出Claude 5.6、AWS、分区与留存，具体、可检索且忠于正文事实；没有夸大性能、成本或市场结论，也没有用未经证实的‘首发’等词。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文（含话题#AWS #AmazonBedrock #Claude #AI）经UTF-16实测为883码元，低于1000上限。开头先给发布方全称、日期与公告核心，再按分区→调用→默认留存→EFS→分工展开，每段围绕一个事实层面，保留Opus限定、EFS条件与‘非独立实测’；结尾停在边界说明，无劝告、无CTA、无互动引导、无AI参与说明。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "逐项检查标题、note、六张图、页脚与预览文字，均无‘AI生成/辅助制作/本文由AI参与’等创作过程说明；页脚的‘官方公告解读 · 非独立实测’是事实状态限定而非AI参与说明；平台原生AI内容类型标识留待发布环节处理，未写入读者可见成品。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "最终card-01 1080×1440及360×480实看：页眉左‘AWS / CLAUDE 5.6’、右‘DEPLOYMENT CHECK · 2026.12.21’与整宽细线完整；其下左‘Amazon Web Services 官方公告’、右朱红‘2026.12.21’；两行152px巨字‘Claude 5.6／上 AWS’中5.6朱红，字面无裁切；3px横线下为双模型双栏——左‘MODEL / 01 Opus 5.6’‘默认留存最长 30 天’‘并接受人工安全审查’，右‘MODEL / 02 Sonnet 5.6’‘可用 profile 多出’及朱红‘India（印度）’；竖线与两栏不碰字。下方板岩灰注‘“可用”指 AWS 公告列出的 CRIS profile；不外推其他区域。’、两行82px‘同一代模型，／条件并不相同。’、四段索引01分区/02调用/03留存/04分工和页脚均完整；360下巨字、India、30天与收束句仍清楚，最小字为次级页脚/注脚。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "最终card-02 1080×1440及360×480实看：页眉、两行88px标题‘同样叫 5.6，／可用 profile 不同。’（不同。朱红）与右上朱红‘仅差 India 一行’完整；三行说明中‘cross-Region inference（CRIS）profiles 在 bedrock-runtime 提供。’在边界内；表头‘PROFILE / 配置’与‘Opus 5.6’‘Sonnet 5.6’位于列顶，3px横线以下四行：Global（可用/可用）、US（可用/可用）、India（朱红行名，Opus列板岩灰‘未列出’，Sonnet列朱红‘可用’，左缘有朱红5px竖条）与AWS GovCloud (US)（可用/可用）；x746细竖线在模型列之间，不切字。三行表注完整，360下四行归属与‘未列出不等于不可用’可读，未见行名与值粘连或溢出。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "最终card-03 1080×1440及360×480实看：页眉、两行92px标题‘调用从哪进？／一个服务名。’（服务名。朱红）与副题完整；入口A在x84朱红‘A’后为52px‘用 Anthropic SDK’、38px‘调用 Anthropic Messages API’，右侧小标PATH A / SDK；细线下入口B为朱红‘B’、‘用 AWS CLI / AWS SDK’、‘调用 Invoke API、Converse API’与PATH B / CLI · SDK；‘两条路径都在：’下106px单行bedrock-runtime完整落在左右边界内，朱红短线、左‘服务名 / SERVICE NAME’与右‘不是网址，也不指代某个具体区域’不碰字；两行入口复述与朱红收束句完整，360下服务名一行可读、A/B层级清楚；页脚无压线。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "最终card-04 1080×1440及360×480实看：整页深海军蓝底反白；页眉‘03 / RETENTION DEFAULT’与‘OPUS 5.6 · COVERED MODEL’；两行92px‘先留存，／再审查。’、右上朱红COVERED MODEL与‘Opus 5.6 · Anthropic 指定’；两行30px说明；左侧巨型朱红330px‘30’与右侧96px‘天’、板岩灰‘默认使用 · 最长留存’、‘提示词与生成内容’和等宽英文均完整无碰撞；三条开放条款：01留存对象（提示词（prompts）／与生成内容（completions）两行）、02人工安全审查（在Amazon Bedrock上由AWS人员在AWS边界内完成）、03留存设置（调用前可在账户或项目设置／aws_review数据留存模式，aws_review朱红），由细线分隔；底部‘以上为 Opus 5.6 的默认使用条件，不是两款模型的统一默认。’与反白页脚完整；360下30天、三条款与底部限定清晰，无重叠或截断。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "最终card-05 1080×1440及360×480实看：页眉、两行94px标题‘零留存，／是另一条路径。’（另一条朱红）；巨型240px深蓝EFS与右侧两行42px‘Enterprise Frontier／Safeguards’、板岩灰‘与 AWS 合作构建’完整，无叠压；y744细线下x584竖线分左右栏：左‘准入条件 / ELIGIBILITY’、46px‘符合 EFS 条件的客户’、40px‘可为 Opus 5.6 使用’、52px‘零数据留存（ZDR）’（ZDR朱红）结束于竖线左侧、朱红40px‘不是默认模式。’与板岩灰28px注；右栏‘机制 / WHAT IT IS’、两行32px说明、‘数据位置 / WHERE’与两行32px说明均清楚；底部两行板岩灰范围限定与页脚完整。360下EFS、准入条件、ZDR与‘不是默认模式’可读，竖线未切任何字，无溢出。"
+          },
+          {
+            "page": 6,
+            "result": "pass",
+            "observed": "最终card-06 1080×1440及360×480实看：页眉、两行92px标题‘一个交任务，／一个跑小任务。’（小任务朱红）与30px副题；细线下左侧‘LEAD / 主模型’、84px Opus 5.6与两行说明；中间朱红短连接线（两端短竖线，线上朱红‘交给’）位于x486–590、y596，不碰左右模型名或下方文字；右侧‘TASKS / 小任务’、68px Sonnet 5.6、板岩灰‘交给 Sonnet 5.6 的小任务’与三行编号01探索代码库/02收集数据/03运行测试；下半‘RETURN / 返回’、两行38px返回简报、32px多实例并行说明、朱红‘官方应用建议’+深蓝‘，不是独立实测。’与Fable 5.2脚注均完整；360下左右角色、三项任务与返回句清晰，页脚无压线。"
+          }
+        ],
+        "five_rules_review": [
+          {
+            "page": 1,
+            "de_cardification": "实看全页无卡片、圆角容器、侧边强调卡、网格卡片或阴影；双模型对照只靠x572一条2px细竖线与左对齐文字，3px横线、页码与留白建立层级。",
+            "no_ai_decoration": "无渐变、发光、玻璃拟态、胶囊标签、图标或装饰几何；所有元素均承担信息：细线分隔发布信息、双模型与索引，朱红只点5.6、30天、India、结论关键词及索引编号。",
+            "editorial_layout": "巨型左对齐152px标题占上三分之一，顶栏出版方与日期分置左右；62px双模型名、36/30px差异句与82px底部判断形成明显字阶，索引沿基线排；非对称、非机械居中。",
+            "visual_restraint": "只用深海军蓝#15324B主墨、单一朱红#C9462D强调、冷灰纸#EBEEE8与板岩灰#60717B中性；字体仅Noto Sans CJK SC与Noto Sans Mono CJK SC两家族，无第三强调色。",
+            "page_specific": "封面专属的巨字事件宣告、双模型关键差异双栏与四段索引，负责提出问题；不沿用内页矩阵、条款或角色结构。"
+          },
+          {
+            "page": 2,
+            "de_cardification": "实看四行矩阵无外框、无单元格底色、圆角或阴影，也不复制‘重复网格卡片’；仅有表头下3px线、三条行间细线、两模型间的细竖线与一个差异行页边竖线。",
+            "no_ai_decoration": "无勾选图标、无插画、无渐变发光或胶囊；朱红差异竖线、India行名与Sonnet列‘可用’同指唯一差异，颜色不是唯一编码（同时有文字‘未列出／可用’与‘India’行名）。",
+            "editorial_layout": "左上两行88px标题与右上朱红微批形成非对称；开放矩阵效仿工程规格表，行名x84、Opus列x520、Sonnet列x760，44px列头与36px值分层；表注左对齐同边距，留白充足。",
+            "visual_restraint": "沿用深蓝/朱红/冷纸/板岩灰；参考04的方格纸、亮青高亮、白卡与多色荧光笔全部未迁移；字体两族，朱红仅用于差异。",
+            "page_specific": "全篇唯一的四行可用profile矩阵，专为‘Global、US、India、AWS GovCloud (US)’与两模型对照设计，其他页无重复表格。"
+          },
+          {
+            "page": 3,
+            "de_cardification": "入口A/B是开放行文本，仅以y586/y760细线分隔；巨型bedrock-runtime直接落在纸面并用一条朱红短线标注，无卡片、色块、圆角或阴影。",
+            "no_ai_decoration": "无云朵、终端、锁或网络拓扑图标，无箭头、渐变发光；朱红A/B编号、服务名下短线与收束句承担识别与阅读引导，未出现装饰几何。",
+            "editorial_layout": "92px标题左对齐，A/B编号x84与标题x142形成缩进；下半106px单行服务名建立最强焦点，与上部入口形成尺度对比；右侧PATH小标与大片留白构成非对称，非居中堆叠。",
+            "visual_restraint": "全页沿用深蓝主墨、朱红少量强调、冷纸与板岩灰；无新色/新字族，仅Noto Sans CJK SC与Noto Sans Mono CJK SC；106→52→38→30px字阶清晰。",
+            "page_specific": "全篇唯一的A/B程序化入口清单和巨型bedrock-runtime服务名，和封面、矩阵、条款、EFS与角色页构图均不同。"
+          },
+          {
+            "page": 4,
+            "de_cardification": "深海军蓝整页上三条条款无任何卡片、圆角盒、侧边强调条、底色条或阴影；仅以x84编号、x164标签、x400说明与细线分隔，靠空白与对齐成组。",
+            "no_ai_decoration": "无暗底发光、渐变、玻璃拟态、网格或几何装饰；巨型330px‘30’是核心事实数字，朱红用于数字/条款编号/aws_review，所有线条与色块均服务于留存条款的阅读。",
+            "editorial_layout": "全篇唯一深底页；两行92px反白标题居左，巨大朱红30居左下沉、右侧落到较小说明；三条款采用不对称三列x84/x164/x400，字号330→92→42→32px对比强烈，绝非等宽卡片。",
+            "visual_restraint": "深海军蓝主色（#11283B底）、朱红同一强调的深底提亮#F06A4A、浅纸白与板岩灰中性；未加绿/青/黄；字体仍为两家族。",
+            "page_specific": "仅此页用深底、330px数字与‘30天→人工审查→aws_review’条款组讲Opus 5.6默认留存；其他页无大字条款式重复。"
+          },
+          {
+            "page": 5,
+            "de_cardification": "EFS说明区只用x584一条细竖线分左右栏；无卡片、边框、圆角、侧条、底色或阴影，全部文字直接排在冷灰纸上。",
+            "no_ai_decoration": "无盾牌、锁、云、指纹或认证徽章等装饰图标，无渐变发光；240px EFS是术语本体，朱红只点标题‘另一条’、ZDR与‘不是默认模式’，细竖线承担分栏功能。",
+            "editorial_layout": "上半240px巨字EFS与右侧42px两行全名形成夸张对比；下半左栏为46px条件与40/52px动作，右栏为32px机制与数据位置，上重下分、左重右轻；非对称、非均分模板。",
+            "visual_restraint": "保持深蓝、朱红、冷纸、板岩灰四层；红色只留给‘另一条／ZDR／不是默认模式’，未加新色；字体两家族，巨大EFS为粗黑体而非额外字体。",
+            "page_specific": "全篇唯一的巨型缩写EFS页与‘准入条件／机制／数据位置’双栏，和P2矩阵、P4深底条款显著不同。"
+          },
+          {
+            "page": 6,
+            "de_cardification": "双角色区无面板、无边框、无底色卡、无圆角或阴影；左右仅由位置、字号差（84px Opus对68px Sonnet）与中间一条短朱红线建立关系。",
+            "no_ai_decoration": "无机器人、人物、头像、屏幕或齿轮图标，无渐变发光；唯一图形为带‘交给’二字与两端竖线的短连接线，表达主模型交任务给Sonnet 5.6，另有细分隔线，均为信息。",
+            "editorial_layout": "92px两行标题起势；左侧LEAD角色大、右侧TASKS角色小而带三行任务清单，形成有意不对称；底线后‘RETURN／返回’回到左缘；字号92→84→68→38→30→26分层，两栏不机械均分。",
+            "visual_restraint": "用深蓝主墨、朱红强调（只标小任务、交给、返回微标与结论前半）、冷纸与板岩灰；两家族字体；未加额外色彩或装饰。",
+            "page_specific": "全篇唯一的LEAD／小任务角色对照、三项任务清单与返回简报收束页，不复用封面巨字或任何内页表格。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "f48477185e424fb91a1e9070003874cb1b5487c9a4c79088738cf4d1f68642e5",
+            "presence": "none",
+            "objects": [],
+            "evidence": "最终card-01原图实看：画面由冷灰底、细横/竖线、纯文字与数字构成——页眉、Amazon Web Services 官方公告、日期、Claude 5.6、上 AWS、Opus 5.6、Sonnet 5.6、30 天、India（印度）、同一代模型／条件并不相同、01–04索引与页脚；无照片、插画、图标、机器、设备、产品、人体、建筑、动物、植物或任何拟物轮廓。",
+            "no_object_reason": "整页仅文字、数字与分隔线；双模型只以名称排版出现，没有模型外观、硬件或产品造型，故无具象主体，不适用结构、比例、透视、连接四项。"
+          },
+          {
+            "page": 2,
+            "sha256": "fc5af7640d022e9fb87fcbb39154382095c7bb341945c68809b3065eacb23464",
+            "presence": "none",
+            "objects": [],
+            "evidence": "最终card-02原图实看：两行标题、说明、开放矩阵（PROFILE / 配置、Opus 5.6、Sonnet 5.6；Global、US、India、AWS GovCloud (US)；可用／未列出）、细横线、细竖线、朱红差异条与三行表注；无地图、云朵、服务器、机柜、设备、产品、人物或现实场景绘图。",
+            "no_object_reason": "矩阵只是在纸上排文字与细线，‘可用／未列出’为文本标记，朱红竖条是强调线，不是产品、地理轮廓或机械部件；无具象物体可检。"
+          },
+          {
+            "page": 3,
+            "sha256": "525cfec82c545438d42028ea6b8bfe7dde388e700674cc37348a3a0c9ed19007",
+            "presence": "none",
+            "objects": [],
+            "evidence": "最终card-03原图实看：两行标题、A/B两行调用入口文字（Anthropic SDK、Anthropic Messages API、AWS CLI / AWS SDK、Invoke API、Converse API）、巨型bedrock-runtime字样、朱红短线、说明与页脚；无设备、电脑、手机、控制台、网络拓扑、云朵或人物图标。",
+            "no_object_reason": "全页是文字、字母与两三条功能线；bedrock-runtime是服务名字串而非设备/界面，未绘制任何网络或硬件形态，故无具象主体。"
+          },
+          {
+            "page": 4,
+            "sha256": "96edc33439fd28d089075325e1ce1dec42cbd061cfa3ce4ef898f38ad7c858cc",
+            "presence": "none",
+            "objects": [],
+            "evidence": "最终card-04原图实看：深海军蓝底、反白标题、Anthropic解释、巨型朱红数字30与‘天’、英文prompts + completions、三条编号条款（留存对象、人工安全审查、留存设置）与页脚；无人物、锤子天平、锁、服务器、数据中心、模型或产品图。",
+            "no_object_reason": "‘30’为留存天数的排版数字，‘人工安全审查’只以文字叙述；画面没有审查者、实体文件、设备或产品外观，因此不涉及具象结构四检。"
+          },
+          {
+            "page": 5,
+            "sha256": "a98086a73aea1448f24919bf3afcdd42a46e1b31a0e3fe59dc5112ff67f22806",
+            "presence": "none",
+            "objects": [],
+            "evidence": "最终card-05原图实看：两行标题、巨型EFS字母、Enterprise Frontier Safeguards全名、与AWS合作构建、准入条件、Opus 5.6、零数据留存（ZDR）、不是默认模式、机制/数据位置文字与细竖线、页脚；无盾牌、锁、云、商店、服务器、建筑或人物。",
+            "no_object_reason": "EFS三字是纯排版缩写而非实物造型；双栏由细竖线与留白分隔，没有画云基础设施或安全设备，故无具象物体需审核比例与连接。"
+          },
+          {
+            "page": 6,
+            "sha256": "60ed4183d3c52231c215e9eb791313c2f784372ae0540e934c12943e02fac680",
+            "presence": "none",
+            "objects": [],
+            "evidence": "最终card-06原图实看：两行标题、LEAD／主模型与TASKS／小任务标签、Opus 5.6与Sonnet 5.6大字、三行编号任务（探索代码库、收集数据、运行测试）、‘交给’文字与短朱红连接线（带竖端pins）、返回简报说明、边界句、Fable 5.2脚注与页脚；无机器人、人像、头像、电脑、屏幕或AI拟人形象。",
+            "no_object_reason": "两模型没有实体外观；‘交给’短线只是抽象任务流向标注，不是真实接口/线缆/设备连接；全页无具象主体，不适用四检。"
+          }
+        ],
+        "work_ref": "W444",
+        "reused_from": "W432",
+        "reuse_note": "同一成品合规重交并补齐字体许可链：承接 W432 已核验的同一成品，标题、正文、六张PNG、版式、事实边界、评分及逐页实看数据原样复用；未重新策划、未重写文案、未改事实、未重画或重新生成图片。仅更新新工单交付元数据、当前近期对照与快照，并将实际Noto字体/OFL证据写入清单与自审。",
+        "reference_update_note": "当前近期对照为 W443、W436、W401、W397、W391、W387；较 W432 交付时（W425、W412、W401、W397、W391、W387），以 W443、W436 替换 W425、W412，保留后四条原对照。已实看 W432 card-01/card-04 与 W443/W436 相关实图后写明可观察差异；W432 原六张实图与逐页自审结论保持不变。",
+        "font_evidence_update_note": "回应 W444 第3项：在重交版本将实际3个Noto OTF文件（Noto Sans CJK SC Bold/Regular、Noto Sans Mono CJK SC Regular）、实际OFL 1.1许可原文、版本、可用渠道、核验状态、仅运行时栅格化不嵌入PNG/HTML及用途范围写入清单 license_manifest.fonts 与本轮 fonts/font_license；原件与许可原文以 字体-* 文件名置于交付目录根，并写入 字体与许可记录.json；三文件、许可、记录均列入 package_manifest.files，可在交付目录逐字节核验。",
+        "fonts": [
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Bold",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Bold.otf",
+            "bytes": 17002248,
+            "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Bold",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-22T14:25:23+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "P1–P6的粗体主标题、巨型模型名/数字、关键词与结论强调、栏头、页脚左栏及P4“30天”等粗体；实际由W432定稿渲染脚本的FB()调用。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Regular.otf",
+            "bytes": 16437364,
+            "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-22T14:25:23+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "P1–P6的正文、条件条款、说明、限定语、注记及页脚中栏的常规字重；实际由W432定稿渲染脚本的FR()调用。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans Mono CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+            "bytes": 16393784,
+            "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans Mono CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-22T14:25:23+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "P1–P6的页眉/页脚、日期、页码、编号、英文技术小标与部分英文术语（如MODEL/01、PATH A/B、prompts + completions、COVERED MODEL）；实际由W432定稿渲染脚本的FM()调用。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          }
+        ],
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W444",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-22T14:25:23+08:00",
+          "verification_basis": "C03直接读取实际3个OTF的OpenType name表，核对family/style/version及name_id_13的SIL OFL 1.1声明；逐字节复核3个OTF与OFL 1.1原文的实际大小和SHA-256，并将原件原样复制入新交付目录；未修改字体，未使用系统字库。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "与字体原件同批保留的SIL OFL 1.1原文（工作区 work/W128_MetaMuse质检返工/字体/LICENSE），原样复制入新交付目录根文件 字体-LICENSE-Noto-OFL-1.1.txt。",
+            "available_channels": "SIL OFL 1.1：可免费使用、研究、复制、修改，并可随软件捆绑、嵌入或再分发（含商业软件）；字体本身不得单独出售；再分发须附版权声明与OFL原文，修改版须继续适用OFL 1.1，不得用保留字体名或作者名背书。本包为内部审阅证据，不用于公开分发字体。",
+            "conditions": [
+              "字体本身不得单独出售；可随软件捆绑、嵌入或再分发经修改或未修改的副本。",
+              "再分发须附版权声明与SIL OFL 1.1原文，不得改用其他许可。",
+              "修改版须继续适用SIL OFL 1.1，并遵守保留字体名与不得背书条款。",
+              "用字体生成的文档/图像不因OFL要求改为OFL；本稿仅输出栅格PNG，字体未嵌入图卡或HTML。"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-22T14:25:23+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "P1–P6的粗体主标题、巨型模型名/数字、关键词与结论强调、栏头、页脚左栏及P4“30天”等粗体；实际由W432定稿渲染脚本的FB()调用。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-22T14:25:23+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "P1–P6的正文、条件条款、说明、限定语、注记及页脚中栏的常规字重；实际由W432定稿渲染脚本的FR()调用。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-22T14:25:23+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "P1–P6的页眉/页脚、日期、页码、编号、英文技术小标与部分英文术语（如MODEL/01、PATH A/B、prompts + completions、COVERED MODEL）；实际由W432定稿渲染脚本的FM()调用。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "仅用于W444重交的六张PNG（P1–P6）文字运行时栅格化；未修改字体文件，未嵌入PNG、HTML或正文。字体原件与OFL 1.1原文仅作为内部审阅包的许可核验附件原样保存，不用于公开发布或单独字体分发。",
+            "rasterization_statement": "由本地Python 3 + Pillow ImageFont.truetype载入下列3个实际OTF，在运行时栅格化为六张1080×1440 RGB单帧PNG；只复用W432定稿版式与图像字节，未重绘、未改版；未载入任何系统字库或第4个字体。",
+            "evaluated_not_loaded": [
+              "系统字库、其他Noto字重或其他字体未用于本稿六张图；实际载入仅上述3个OTF文件。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "2a8d90b154b5f1f2a01fa3ca53e1d459e9b204bfb50c742ac03317bd40f6f60d"
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "9a151d0bf038d1070aa22fec4137c1e7b316317b3a4d92a70dcb2a2071a73149",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "f48477185e424fb91a1e9070003874cb1b5487c9a4c79088738cf4d1f68642e5"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "fc5af7640d022e9fb87fcbb39154382095c7bb341945c68809b3065eacb23464"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "525cfec82c545438d42028ea6b8bfe7dde388e700674cc37348a3a0c9ed19007"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "96edc33439fd28d089075325e1ce1dec42cbd061cfa3ce4ef898f38ad7c858cc"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "a98086a73aea1448f24919bf3afcdd42a46e1b31a0e3fe59dc5112ff67f22806"
+      },
+      {
+        "image": "card-06.png",
+        "sha256": "60ed4183d3c52231c215e9eb791313c2f784372ae0540e934c12943e02fac680"
+      }
+    ],
+    "selection_scores": {
+      "01": 40.0,
+      "02": 80.0,
+      "03": 51.0,
+      "04": 93.0,
+      "05": 75.0,
+      "06": 57.0,
+      "07": 50.0,
+      "08": 52.0,
+      "09": 61.0,
+      "10": 35.0,
+      "11": 70.0,
+      "12": 39.0,
+      "13": 79.0
+    },
+    "selected": "04",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W443",
+          "manifest_sha256": "e63f326fd96f64095f75a681ffeb6bb6ebcaa246f4af2fd09875436a77fff6bc"
+        },
+        {
+          "work": "W436",
+          "manifest_sha256": "2161a5ba47db02032522120aa6afbb33350f3a2ea925e7b8defeff4407286723"
+        },
+        {
+          "work": "W401",
+          "manifest_sha256": "c38296ef9076b989ca4ba0952cad48798fb41ffc28f85d51271b2f8d388be1f9"
+        },
+        {
+          "work": "W397",
+          "manifest_sha256": "2de8b730c06e72181865d01c7eec100864e5fe9000bce8aa3aa36764961aac99"
+        },
+        {
+          "work": "W391",
+          "manifest_sha256": "7ffeeee9d7f2e369360ac3fa3bd8677909aa669a7685b8523333f4a857958720"
+        },
+        {
+          "work": "W387",
+          "manifest_sha256": "0e852b3dce8337cec496b581c04ad438665f635297c6a602a0e372204fcb8ddc"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W443",
+          "by_page": [
+            0.458,
+            0.549,
+            0.568,
+            0.208,
+            0.375
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W436",
+          "by_page": [
+            0.199,
+            0.181,
+            0.399,
+            0.364,
+            0.212
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W401",
+          "by_page": [
+            0.473,
+            0.577,
+            0.45,
+            0.266,
+            0.178
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W397",
+          "by_page": [
+            0.005,
+            0.301,
+            0.264,
+            0.165,
+            0.308
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W391",
+          "by_page": [
+            0.457,
+            0.643,
+            0.445,
+            0.462,
+            0.265
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W387",
+          "by_page": [
+            -0.047,
+            0.523,
+            0.12,
+            0.462,
+            0.309
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "让AI应用开发者、云架构师、企业技术负责人与模型选型人员能分清：Opus 5.6与Sonnet 5.6公告列出的CRIS profiles不同（Sonnet多India）；两条程序化入口都落在bedrock-runtime；Opus 5.6作为Covered Model默认需留存提示词与生成内容最长30天并接受人工安全审查、由AWS人员在AWS边界内审查、调用前可设aws_review留存模式；EFS零数据留存是面向符合条件客户的另一条路径而非默认；双模型分工是AWS提出的应用建议、不是独立实测。",
+    "structure": "compare",
+    "anchor": "两款模型的可用 profile 并不相同",
+    "trials": {
+      "04": {
+        "cover": "低成本文字线框：冷灰纸无格底，顶栏左“CLAUDE 5.6 / DEPLOYMENT CHECK”、右“2026.12.21”；x84/y168起两行152px深蓝巨字“Claude 5.6／上AWS”（5.6朱红）；y520细线下以左宽右窄双栏列“Opus 5.6｜默认留存最长30天＋人工安全审查”与“Sonnet 5.6｜可用profile多出India”；底部四段索引01分区/02调用/03留存/04分工；无照片、无卡片、无高亮块。",
+        "key_card": "低成本文字线框（P4关键内页）：整页深海军蓝底；页眉“03 / RETENTION DEFAULT·OPUS 5.6 / COVERED MODEL”；x84/y500起巨型朱红330px“30”配奶白96px“天”，右侧注“最长留存·提示词与生成内容”；下方三条细线条款：01留存对象、02人工安全审查（Amazon Bedrock上由AWS人员在AWS边界内）、03调用前可设aws_review留存模式；反白页脚。",
+        "reader_check": "线框走查以360px等效宽度进行：04封面第一眼落入“Claude 5.6”，第二行“上AWS”，再沿左缘读到两模型差异句；字号152→58→32的落差大，但双模型差异属第二层，需要读一小行。P4巨型30天在手机端最先被看到，三条深底条款字重足够但要逐行读；深浅页的反差给整套图一个清晰停顿。"
+      },
+      "02": {
+        "cover": "低成本文字线框：深墨蓝底无照片；顶栏“CLAUDE 5.6 / SIGNAL NOTES”；上半骨白巨字“同一代模型，／条件不同。”，其中“条件不同。”为信号青；其下两条开放式模型行（Opus 5.6 / Sonnet 5.6）以细线分隔，右边留白；底部副题与机构日期小标；无卡片、无渐变、无点阵。",
+        "key_card": "低成本文字线框（P4关键内页）：深墨蓝底；上半两行巨字“默认留存，／先看天数。”；中部左侧信号青超大“30天”，右侧小字“Opus 5.6默认使用·提示词与生成内容”；下方三条细线条款（最长留存、人工安全审查、aws_review设置）按骨白/灰蓝字阶排列；整体维持深色信号笔记。",
+        "reader_check": "360px线框看：02封面深底+骨白巨字+信号青的冲击更强，读者会先读到大字判断；但进入P4后，仍是深底巨型数字+条款的骨架，与04试排的留存页接近；P2若照02的连续图鉴条目排，四个profile的逐行对照不如04的矩阵直观，且深底长条件更费力；整套也与W422的深墨底信号笔记视觉语法相近。"
+      }
+    },
+    "decision": "按content-first-v2，以同一封面问题与同一关键内页P4对04与02做低成本线框试排，并实际打开两套库内原图与近期实图核对：04得93（任务5/结构5/调性4/素材5/手机4），02得80（4/4/4/4/4），两者均过75且任务、结构、素材≥3；04领先13分，超过5分，因此选第一名04。04的工程核对单语法能让矩阵、入口清单、深底条款与角色对照各有不同版式，冷纸也比深色长读更适条件说明。已记录的主要风险是近期W391同为04；正式稿据此避开其方格纸、亮青高亮、白卡阴影、圆形节点与条带图，改用无格纸开放式矩阵、整页深蓝巨型30天与EFS准入双栏，并在预检后实看相似度提示。02保留为第二名对照，不采用其深色信号笔记以保持近期辨识度。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W443",
+        "manifest_sha256": "e63f326fd96f64095f75a681ffeb6bb6ebcaa246f4af2fd09875436a77fff6bc"
+      },
+      {
+        "work": "W436",
+        "manifest_sha256": "2161a5ba47db02032522120aa6afbb33350f3a2ea925e7b8defeff4407286723"
+      },
+      {
+        "work": "W401",
+        "manifest_sha256": "c38296ef9076b989ca4ba0952cad48798fb41ffc28f85d51271b2f8d388be1f9"
+      },
+      {
+        "work": "W397",
+        "manifest_sha256": "2de8b730c06e72181865d01c7eec100864e5fe9000bce8aa3aa36764961aac99"
+      },
+      {
+        "work": "W391",
+        "manifest_sha256": "7ffeeee9d7f2e369360ac3fa3bd8677909aa669a7685b8523333f4a857958720"
+      },
+      {
+        "work": "W387",
+        "manifest_sha256": "0e852b3dce8337cec496b581c04ad438665f635297c6a602a0e372204fcb8ddc"
+      }
+    ],
+    "concept": "把AWS Claude 5.6公告排成一份冷静的“Claude 5.6 部署核对单”：冷灰工程纸、深海军蓝主墨、单一朱红只提示差异与准入条件。封面用两行巨型模型名+双模型差异句；P2四行开放CRIS矩阵；P3A/B入口清单+巨型等宽bedrock-runtime；P4唯一深海军蓝底页，以330px朱红30天和三条细线条款讲默认留存与人工审查；P5巨型EFS+朱红准入与Opus 5.6；P6LEAD与Sonnet 5.6小任务的角色对照。六页六种构图，无照片、无卡片阴影、无渐变发光、无装饰几何。",
+    "contrasts": {
+      "W443": "W443用暖奶油纸、深墨蓝与陶土色，三行巨字提问配无框参数曲面数学线稿、开放对开与五问号清单；本稿是冷灰工程纸#EBEEE8、深蓝黑体与单一朱红，不含任何曲面、网格模型或3D构件图，以开放CRIS矩阵、整页深底巨型30天和EFS准入对照组织，色温更冷、信息对象是云模型条款而非建模步骤。",
+      "W436": "W436是冷调浅蓝白平纸、深墨蓝与朱红的高对比无衬线字形工单，封面以朱红英文Pi Roam和深蓝巨字压阵，右下是带控制框的“字”字形示意，内页有巨幅宣言和红框待核清单；本稿是冷灰工程核对单，无字形对象或控制框，封面为两行无衬线巨字与双模型差异句，内页是开放CRIS矩阵、入口清单、整页深海军蓝底巨型30天与EFS准入对照，色温更接近灰冷工程纸而非浅蓝白“字形工单”，没有红框清单或红色拉丁主标题。",
+      "W401": "W401是明黄+黑的高对比表格大字风，黄色大色块、电子表格网格和“3000”黑黄数字形成警示海报感；本稿只用冷灰纸、深海军蓝与少量朱红，无黄色大块、无电子表格格子、无高亮贴纸；同为“核查”题，实际画面是工程规格表、API入口清单和深底巨型30，节奏更冷静、留白更大。",
+      "W397": "W397是橙/米白消费图鉴，用大号“逛”字、圆形徽章、盾牌/方章与双栏结账对照承接导购场景；本稿是冷调B2B公告解读，无徽章、盾牌、圆标、手绘图标或人物/商品图，主视觉由Claude 5.6、bedrock-runtime、30天、EFS等文字与数据构成，不使用暖橙大面积色块。",
+      "W391": "同为开放库04，但W391实际画面是浅灰方格底、亮青色高亮块、白底圆角卡与投影、圆形联系人节点和横向授权条带；本稿彻底去掉方格底、亮青高亮、白卡阴影、圆形节点与条带图，改用无格冷灰纸、开放细线矩阵、A/B文字入口清单、整页深海军蓝底巨型30天、巨型EFS与朱红条件批注；只共享冷纸工程墨/朱红的语汇，版面骨架与读序均不同。",
+      "W387": "W387是暗黑Y2K像素风，纯黑底、天蓝像素描边、窗口、噪点/木纹/碎片图像与大字居中；本稿整体为浅冷灰纸编辑页，仅P4用整页深海军蓝衬巨型数字和条款，无像素、无描边字、无窗口、无游戏/木纹/噪点元素，图形仅剩功能性矩阵线、编号与条件短线。"
+    }
+  }
+}

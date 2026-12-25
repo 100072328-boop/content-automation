@@ -1,0 +1,1042 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读 01 TASTE：纯黑展台上的 3D 扫描机械手与青色线框，靠真实可核验的机械结构支撑科技解释；本篇是跨云账单的字段词典、语义映射与校验循环，没有任何授权机械实物或可描摹设备。",
+      "limit": "其成立依赖结构准确的机械主体且须通过具象结构门禁；本题没有获授权、可参照的机械产品或零件，不能凭空造机器。",
+      "treatment": "若用 01，会把 Topic／校验循环画成带青线框的机械手、齿轮或机件；凭空造机器没有授权，也会把抽象方法伪装成真实设备，故不选。"
+    },
+    "02": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读 02 TASTE：黑底骨白大字配蓝青渐层、并以有温度的人物或项目实拍作留存对象；这篇有系统的方法讲解，但无获授权人物、项目照片或截图可用。",
+      "limit": "需用真人/作品图把读者留住，蓝青渐层作强调也容易变成纯装饰；没有授权实拍，黑底骨白只剩空壳，且渐层不合本轮五条规范。",
+      "treatment": "若用 02，会以黑底蓝青渐层的大字并列 HPE、Quick、Redshift，再加人物或项目照；无获授权照片，不能凭空造图，故不选。"
+    },
+    "03": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "读 03 TASTE：黑屏、亮天蓝、像素块、CRT 与终端式 <HELLO, WORLD?>，适合独立游戏/黑客松的征集；与要准确复述 AWS 原文限定的企业方法说明不匹配。",
+      "limit": "像素字、终端界面容易让读者误认成产品截图或真实系统，且中文长术语在像素风里可读性下降；表达字段映射没有必要用 Y2K 界面。",
+      "treatment": "若用 03，会做成终端窗口式的 SELECT 语句教学页，加天蓝像素块与运行读数；没有真实界面截图，也会把语义层误演成软件，故不选。"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "读 04 TASTE 并看绑定原图：冷灰方格纸、蓝墨水、红铅圈注、白纸拼贴与工程批注；与“字段对照＋已知答案校验＋边界”的工程手稿气质相合，是可落地的强备选。",
+      "limit": "刚在 W496 交付同族冷灰蓝图红蓝批注；近期相似风险高。格纸、红圈、蓝线与白纸框会把简洁的校验循环变成审阅样张，360px 下信息更密。",
+      "treatment": "若用 04，会把整页铺成冷灰蓝图格，用蓝墨画四步校验回路，红笔圈出“未披露”，以白纸小卡做四行字段对照；更工程，但与刚交 W496 撞族，手机更密。"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读 05 TASTE：奶油笔记本、蓝夹板、白格纸，拍立得/便签/胶带/回形针层叠，深咖啡圆胖标题，温柔低门槛；这篇要精确展示字段名、术语与校验循环，不能让拼贴抢精度。",
+      "limit": "成立要生活化照片与多层纸品装饰，便签、胶带、圆角纸片也违背本轮去卡片化与去装饰规范；对长术语和 50 字段的准确排布不友好。",
+      "treatment": "若用 05，会把四个字段映射做成四张便签、校验循环做成拍立得串，再贴胶带与回形针；没有生活素材，还增加容器与装饰，故不选。"
+    },
+    "06": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读 06 TASTE：黑底银黑设备实物与暖橙细线标注，内页可切暖白纸与剖面细节；适合能展示的硬件或物件。本篇核心是列名、术语映射与校验循环，没有可拍的设备或获授权部件。",
+      "limit": "必须有可核验且获授权的设备或物件作主体，橙线也只指真实部位；本题没有该对象，自造设备会触碰具象结构门禁。",
+      "treatment": "若用 06，会把 Redshift 或语义层画成银黑机柜/芯片的剖面并引线标注字段；无实物依据，既有结构风险，又会用示意冒充真实设备，故不选。"
+    },
+    "07": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 1,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读 07 TASTE：深棕舞台、暖光、立体奖牌道具、奶白粗标题与独立日期/奖金铭牌，是年终活动海报的花法；本篇没有活动、奖励或可展示结果。",
+      "limit": "舞台、暖光、奖品以真实活动与奖励事实为前提；不能编造日期或奖金，且舞台光效与本轮“无意义光效禁用”的规范冲突。",
+      "treatment": "若用 07，会做暖金舞台、立体奖牌、日期铭牌来“发布”语义层；原文没有活动、奖牌或日期依据，属于无据编造，故不选。"
+    },
+    "08": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "读 08 TASTE：琥珀橙深底的厚边开关静物，配白底真实截图与局部放大的清晰教程；适合单一产品的操作说明，本篇缺授权截图或产品静物，讲的不是点击步骤。",
+      "limit": "主物与真实截图是成立骨架；没有获授权的 Quick 界面和产品静物，强做会变空教程，或把自制界面误认为产品实际界面。",
+      "treatment": "若用 08，会用琥珀橙开关做封面主角，内页排 Quick 设置截图的三步教程；没有授权截图，也不能伪造产品界面，故不选。"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读 09 TASTE：米灰纸底、暖色大幅案例帧、作者/标题靠下、橙色小信息区的知识图鉴；它要以真实案例画面做版心，本篇只有文字、列名与流程，没有授权案例大图。",
+      "limit": "版面依赖大幅案例帧；缺图时只剩浅纸与文字，会退化为和 11 相近的纸感版式，橙色也连续接近刚交的 W480（暖米纸+橙棕）。",
+      "treatment": "若用 09，会让大幅案例帧占每页约六成，再用橙色小信息区写字段名；无授权大图，改成文字就失去图鉴成立条件，且与 W480 嫩橙纸感相邻，故不选。"
+    },
+    "10": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 2
+      },
+      "evidence": "读 10 TASTE：蓝天草地、白色作品窗口、粗斜白标题、奖杯与成绩标签的户外获奖公布；本篇没有户外场景、获奖结果或作品展示，与主题无关。",
+      "limit": "依赖自然光户外大图和真实作品/成绩；本题没有场景素材，也没有获奖或上线成绩可报，强做只能编造结果。",
+      "treatment": "若用 10，会做蓝天草地的白色作品窗口展示“字段术语”，角落放“成果”奖杯标签；场景和奖项均无来源，也与严谨方法说明不搭，故不选。"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "读 11 TASTE：米白纸、墨黑主字、少量朱红、少纹样、标题有节奏，并写明适合需要温和解释的内容和抽象判断。本篇的“数据词典／账簿”正是字段与业务词的对应和校验循环，可用纸墨编辑与朱红标注，无需书法或实物。",
+      "limit": "参考是历史视觉观察文字、未绑定可重开原图；本题也没有书法实物。因此只借纸色、墨黑、朱红、字级节奏与细线，不复刻卷轴、书法、印章或纤维纹理；长术语字号仍需逐页控制。",
+      "treatment": "拟用 11：米白纸 #F5F1E6、墨黑 #1B1D18、唯一朱砂红 #B23626，以 104–152px 标题节奏、细线与留白做“纸墨账簿”六页；封面巨题先对字段再验答案，内页分别是四行字段表、两组词条、带红回线的校验环、三道边界清单和 196px“未披露”，全部开放排版，无实物无图标。"
+    },
+    "12": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 2
+      },
+      "evidence": "读 12 TASTE：黑底现场光、错位人物/机器人照片、轻旋边框、紫色夹页与回形针的实拍拼贴；要有许可的创作者或产品现场，本篇没有可引用照片，也不应生成假人物。",
+      "limit": "没有合规实拍就不成立；旋转边框、紫夹页、回形针是额外装饰与容器，与五条视觉规范冲突，且会把注意力从字段和循环移走。",
+      "treatment": "若用 12，会叠两张“HPE 团队”人物照与一张机器人照片，加旋框与回形针；无真实照片授权，也不能合成假人物或现场，故不选。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "读 13 TASTE：黑底银白大号字、亮黄短签、等宽编号与榜单式分区，适合快速扫核心判断；但 W507 刚于 12:47 用同一深墨/银白/信号黄骨架交付六页，近期最新且最撞色。",
+      "limit": "近期 W507 已占同套深墨底、银白巨字、信号黄短签与编号；再用会让本篇看起来像上一篇的续集，削弱视觉去重，也把纸墨题的温和解释变成榜单口吻。",
+      "treatment": "若用 13，会沿用 W507 的深墨、银白巨字、黄短签和 01–06 编号，把字段、词条、循环、边界排成榜单页；高对比有效，但直接重复刚交的骨架，故不选。"
+    }
+  },
+  "selected": "11",
+  "selection_scores": {
+    "01": 40.0,
+    "02": 71.0,
+    "03": 43.0,
+    "04": 83.0,
+    "05": 76.0,
+    "06": 75.0,
+    "07": 31.0,
+    "08": 60.0,
+    "09": 75.0,
+    "10": 32.0,
+    "11": 87.0,
+    "12": 32.0,
+    "13": 82.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+    "rules": [
+      "以米白纸底、墨黑主字与唯一朱红强调建立纸墨编辑系统；朱红只给题眼、序号或风险词，不增加第二种彩色。",
+      "靠 100–152px 标题节奏、明显字号级差、统一左界与有意留白分工；细线只作条目与页脚分隔，不套容器或装饰几何。",
+      "用开放的文字图表、等宽字段名与左序号列组织“字段→术语→校验”的对应关系，可借手稿/账簿的阅读节奏，但不复刻书法、卷轴、印章或纸张纹理。"
+    ],
+    "avoid": "11 的参考是历史视觉观察文字，未绑定可重开原图，不声称重新打开或验证原图；不复刻原案例的书法实物、卷轴、靛蓝笔触、印章、花字或纤维纹理，也不把任何历史作品或照片当素材。本稿只借纸色、墨黑、少量朱红、标题节奏与少纹样的编辑方法；无照片、无品牌标识、无拟真界面。"
+  },
+  "plans": [
+    {
+      "task": "封面任务：一屏交代谁披露、题目是什么、方法分哪四步，并标明证据性质。用“先对字段，再验答案”做主命题，预告字段归一、语义映射、已知答案校验、隔离上线。",
+      "question": "读者只扫一屏，能否说出对象是 HPE 的多云成本问答、关键是先归一字段再用已验证答案校验，并读出这是 AWS 技术文章中 HPE 团队披露、不是独立验证？",
+      "focus": "两行 152px“先对字段，／再验答案。”是第一焦点；上方 100px“HPE 的多云成本问答”，HPE 与“验”用唯一朱砂红。下方 38px 四动作横链是第二焦点。",
+      "reading_order": "页眉和 01/06 → 30px 红 kicker → 100px HPE 的多云成本问答 → 152px 先对字段，再验答案。→ 细线 → 35px 两行导语 → THE CHAIN 小标 → 38px 四动作横链 → 细线 → 30px 底句与右红“非独立验证” → 页脚。",
+      "must_read": "HPE 团队在 AWS 技术文章中披露多云成本问答：约 50 个字段先归一，业务术语和同义词接进 Topic，上线前用仪表板里已验证的答案校验 Quick 的回答；这是企业实践，不是独立验证。",
+      "relation": "从“谁披露”到主命题，再到两行导语与四动作链；横链上的三个细红箭头只表示方法先后，不是因果证明。全页一条竖直读序，无分叉。",
+      "disclosure": "页眉 22px 等宽 HPE × AWS QUICK ／ COST SEMANTICS 与 01/06；kicker 为“AWS 技术文章 ／ HPE 团队披露 ／ 2026-12-24”；底句右写红字“非独立验证”；页脚左“Amazon Web Services｜2026-12-24”，右“HPE 团队披露 · 非独立验证”。",
+      "check_360": "已实际打开预览-r1/card-01-360.png（360×480）：浅米纸底上 100px“HPE 的多云成本问答”与 152px 两行巨题为首眼，红“HPE”“验”清楚；35px 两行导语缩后约 12px 可读；38px 四动作横链与三个细红箭头可扫，底句“非独立验证”和页脚“Amazon Web Services｜2026-12-24”“HPE 团队披露 · 非独立验证”可辨，无压字、裁切或出框。",
+      "style_rule": "借 11 的米白纸、墨黑主字、少量朱红、标题节奏与少纹样，做“数据词典手账”的当代编辑版；不复刻书法、卷轴、印章、纸张纤维或原图，无照片、无图标。11 未在近期六篇出现，浅纸墨黑与近期深底、蓝白、暖纸橙棕都不同。",
+      "composition": "1080×1440 单列纸墨封面：左右界 x72–1008，页眉线 y86、页脚线 y1332。y138 红 kicker；y196 100px 首行；y315 与 y488 两行 152px 巨题；y716 细线；y754 两行 35px 导语；y972 细线与 THE CHAIN 小标；y1038 四动作 38px 横链、y1104 21px 注；y1204 细线；y1224 底句与右红字。重心偏左下的巨题，右上留白，非对称。",
+      "palette": "米白纸 #F5F1E6 作底；墨黑 #1B1D18 主字；唯一朱砂红 #B23626 用于 kicker、HPE、验、箭头与“非独立验证”；中性灰 #70695A 与细线 #CAC0AC 只作次级和分隔，无第五色。",
+      "typefaces": "Noto Sans CJK SC Bold（巨题）＋Noto Sans CJK SC Regular（导语与底句）＋Noto Sans Mono CJK SC Regular（页眉、页码、小标）；两家族三款 OFL OTF。",
+      "five_rules_strategy": "①无卡片、圆角、阴影，只用开放文字、细线和功能箭头；②无渐变、发光、装饰几何、胶囊标签；③非对称巨题、字级级差和有意留白；④纸/墨/朱红加中性灰，两字族；⑤封面只做命题与四动作预告，与后五页不同。"
+    },
+    {
+      "task": "本页任务：回答“各云字段名不同，怎么共用一个口径”。展示 AWS 四个字段到归一业务词的原文示例，并说明约 50 个字段含中国区变体、部分字段要由两列以上拼出。",
+      "question": "读者能否看懂 line_item_unblended_cost 等四个字段如何对应业务词，并说出约 50、中国区变体、部分字段拼两列这三个限定？",
+      "focus": "y632 起四行大字：48px 中文概念 + 28px 等宽字段名 + 红色箭头 + 30px 业务词；细线分隔。首屏 104px 两行题与“50”量级是入口，四行对照是视觉主体。",
+      "reading_order": "页眉 02/06 → 01／字段归一 → 两行 104px 题 → 32px 导语 → y566 细线 → 22px 红色表头 → 四行自上而下各读“中文概念→AWS 字段→红箭头→业务词” → 30px 两条注释 → 38px 红结句 → 页脚。",
+      "must_read": "HPE 用 Amazon Redshift 物化视图把跨云账单成本归到约 50 个共同字段（含中国区变体）；原文四组例子：Service cost→line_item_unblended_cost→cost、billing cost、usage cost；Region→product_region→region、location；Service→product_product_name→service、service name；Data transfer→line_item_usage_type→networking、data transfer；其他云字段名随提供方而异，有的字段需由两列以上拼出。",
+      "relation": "四行并列的字段对照账本：每行左端中文概念、右侧等宽真实字段名，红箭头指向归一后的业务词；行线建立一一对应，不用连线或数据库图标。",
+      "disclosure": "页眉 02/06；红 kicker“01 ／ 字段归一”；表头右注“其他云：字段名随提供方而异”；底部 30px 注“中国区变体使用单独的 schema”；页脚同全篇：Amazon Web Services｜2026-12-24 / HPE 团队披露 · 非独立验证。",
+      "check_360": "已实际打开预览-r1/card-02-360.png（360×480）：104px 两行题、四行 48px 概念、28px 等宽字段名、红箭头与 30px 业务词的对照均可读；约 50 个字段、中国区变体、data transfer 等关键词清楚。20–22px 英文小标/表头与右注缩后约 7px，仍可辨但为最小字；无错行、裁切或出框，页脚完整。",
+      "style_rule": "沿用 11 的纸墨账簿语法：大号中文概念与等宽字段名并置，红箭头和细线只承担语义与分隔；不画书法、手绘、数据库/云图标或界面截图。以“数据词典”一页的表格化编辑承接封面，但无卡片容器。",
+      "composition": "y126 红 kicker；y178 与 y292 两行 104px 题；y432 两行 32px 导语；y566 细线；y582 表头（左红、右灰注）；y632/750/868/986 四个 118px 行块，每行 x72 中文概念 48px、x72 y+62 英文小标 20px、x330 字段 28px 等宽、x330 y+54 红箭头→30px 业务词；行间细线；y1108 注 30px；y1234 红结句 38px。",
+      "palette": "纸 #F5F1E6、墨 #1B1D18、唯一朱砂红 #B23626、灰 #70695A、线 #CAC0AC；红只用于 kicker、箭头和结句，不使用代码高亮式多色。",
+      "typefaces": "Noto Sans CJK SC Bold（中文概念与题）；Noto Sans CJK SC Regular（导语、业务词、注）；Noto Sans Mono CJK SC Regular（AWS 字段名、英文小标、页码）；两家族三款 OFL OTF。",
+      "five_rules_strategy": "①去卡片：四行是开放字段对照表，只有行线和留白；②无装饰：无渐变、无图标、无胶囊，箭头仅表示字段到术语的对应；③编辑式：104px 题对 48px 概念、28px 字段、20px 小标，明显级差；④纸墨三色加中性灰、两字族；⑤本页专做字段对照，四行账本与封面/词条/循环/边界页均不同。"
+    },
+    {
+      "task": "本页任务：从字段归一走到语义映射。用 norm_svc_name 与 norm_ntwk_cost 两个原文字段例子，说明 Topic 把技术字段映射成业务术语与同义词，并交代同义词加在数据集层、每个业务单元一个 Topic。",
+      "question": "读者是否能理解同一字段如何对应多个业务说法、同义词写在 dataset 层而非临时改口，并知道每个业务单元有独立 Topic 且包含该单元所有云数据集？",
+      "focus": "两行 102px 大标题；其下两组“等宽字段名 34px→68/48px 业务术语”，是页面最强对比；底部“同义词加在数据集层”红小标与作用范围段。",
+      "reading_order": "页眉 03/06 → 02／语义映射 → 两行 102px 题 → 32px 导语 → y542 细线 → “词条举例”小标 → norm_svc_name→service／service type（68px） → 行线 → norm_ntwk_cost→networking cost／data transfer cost（48px） → red“同义词加在数据集层” → 两行作用范围 → 原文问法 → 34px 结句 → 页脚。",
+      "must_read": "每个物化视图数据集有 Quick Topic，把技术字段名映射成业务术语与同义词。原文示例：norm_svc_name→service、service type；norm_ntwk_cost→networking cost、data transfer cost。同义词加在数据集层。每个业务单元有自己的 Topic，包含该单元所有云的成本数据集；同一单元内每家云各有独立数据集与自己的语义层。",
+      "relation": "两级字号构成“字段→业务术语”的单向词条：灰色小等宽字段名在上，墨黑大号业务词在下；两组词条由细线分隔。底部范围是文字说明，不是架构图，不画节点或连线。",
+      "disclosure": "页眉 03/06；kicker“02 ／ 语义映射”；词条头“原文举例”；最下方引用原文英文问法并标“原文问法”；页脚同全篇。",
+      "check_360": "已实际打开预览-r1/card-03-360.png（360×480）：102px 两行题、68/48px 业务词与 34px 等宽字段名的层级分明，两组词条和“同义词加在数据集层”红标清楚；底部 24px 原文英文问法约 8px 可辨，34px 结句可读；无叠字、裁切或越界。",
+      "style_rule": "11 的纸墨少纹样与标题节奏转成“词典词条”排版：用大号术语与等宽内部列名的对照，朱红只标小标与重点；不复制书法、卷轴或任何品牌字标，不增加图标。",
+      "composition": "y126 kicker；y178/y294 两行 102px 题；y432 两行 32px 导语；y542 细线、y558 红词条小标；y602 norm_svc_name（34px 等宽灰）→y648 68px service ／ service type；y760 细线；y782 norm_ntwk_cost → y828 48px 两组术语；y922 细线；y940 红“同义词加在数据集层”；y982 两行 31px 作用范围；y1202 24px 原文问法；y1250 34px 结句。重心由两个放大的业务词承担。",
+      "palette": "纸 #F5F1E6、墨 #1B1D18、朱砂红 #B23626、灰 #70695A、线 #CAC0AC；字段名用中性灰使业务词更突出，未增第四色。",
+      "typefaces": "Noto Sans CJK SC Bold（业务词与标题）；Noto Sans CJK SC Regular（导语、范围、结句）；Noto Sans Mono CJK SC Regular（norm 字段名、原文英文问法、小标页码）；三款 OFL OTF 同一两家族。",
+      "five_rules_strategy": "①去卡片：词条没有框、底色块、圆角或阴影，只以字级与细线分隔；②无装饰：无图标、渐变、几何点缀，红只标小标/重点；③编辑式：102px题、68/48px术语、34px字段名、31px说明形成级差，左界齐、节奏由术语长度决定；④纸墨三色克制；⑤本页是词条对照页，与字段表、循环、边界页不同。"
+    },
+    {
+      "task": "本页任务：把“已知答案校验”讲成可复述的闭环：从仪表板取已验证答案的题→通过 Topic 问 Quick→把回答和已知值比对→有差异就改字段映射或同义词再问。并明确循环次数标准（直到超过目标阈值）与原文未披露的数字。",
+      "question": "读者能否按 01→04 说出校验环、看懂右侧红色回线表示“再问一遍”，并记住原文未披露阈值数值、测试集规模或结果？",
+      "focus": "y592 起四个红色序号与 42px 步骤标题，右侧从 04 绕回 02 的红色回线与竖排“再问一遍”；底部“原文未披露”与阈值说明是第二焦点。",
+      "reading_order": "页眉 04/06 → 03／已知答案校验 → 两行 104px 题 → 32px 导语 → y540 细线 → THE LOOP 小标 → 01 备题／02 提问／03 比对／04 回改 四步（每步序号、42px 标题、29px 说明）→ 右侧红回线指向 02 → y1068 细线 → 两行 33px 说明 → 32px 红结句 → 页脚。",
+      "must_read": "HPE 发布前从仪表板挑出带已验证答案的问题，逐题问 Quick，对比回答；有差异就调整字段映射或同义词，再问一遍。重复循环，直到准确率稳定超过 HPE 设定的目标阈值。原文未披露阈值的数值、测试集规模或结果。",
+      "relation": "竖向 01→04 是主读序，红线从 04 底部向右再上折回到 02 的高度，箭头指回 02，和竖排“再问一遍”一起表示反复循环；回线在文字列右侧留出 x830–966 空白，不压正文，不是装饰曲线。",
+      "disclosure": "页眉 04/06；kicker“03 ／ 已知答案校验”；“THE LOOP ／ 原文的校验循环”；底部“原文未披露该阈值的数值、测试集规模或结果。”；页脚同全篇。",
+      "check_360": "W518 R1 实际打开预览-r1/card-04-360.png（360×480）：01–04 红序号、42px 步骤标题与 29px 说明清楚；灰色竖线不断行，右侧红色回线自 04 绕回 02，箭头指向 02，竖排“再问一遍”可辨；04“有差异，就调整字段映射或同义词，再问一遍。”末行下缘与细横线已分开，360预览不再像下划线；底部33px阈值/未披露两行与32px红结句层级清楚，底部仍有留白，无压字、裁切或出框。",
+      "style_rule": "11 的纸墨注记转成“校对手记”：序号列用红像批校本，线用细灰线如账簿，回线用红笔只标循环；不做手写体、印章、印章圈、卷轴或照片。以编辑式步骤清单承载闭环。",
+      "composition": "y126 kicker；y178/y292 两行 104px 题；y432 两行 32px 导语；y540 细线、y556 THE LOOP；时间线 x108 从 y612 到 y988；四步在 y592/712/832/952，x72 红序号 38px，x146 42px 标题与 29px 说明，步骤间细线至 x790。红回线从 (830,986) 右至 946、上至 754、左折箭头指回 840；x954 竖排“再问一遍”。R1返工：04说明末行墨迹底 y1044，下方细线由 y1048 下移至 y1068（墨迹间隔23px），下方两行33px说明自 y1088 起、32px红结句自 y1230 起，同组下移20px，保持段内节奏与墨迹底部 y1271，距页脚线 y1332 为60px。",
+      "palette": "纸 #F5F1E6、墨 #1B1D18、朱砂红 #B23626（序号、回线、再问一遍、结句）、灰 #70695A（时间线）、线 #CAC0AC；红仅用于“校验回路与未披露”的语义提示，无其他彩色。",
+      "typefaces": "Noto Sans CJK SC Bold（步骤标题与题）；Noto Sans CJK SC Regular（说明、阈值句、结句）；Noto Sans Mono CJK SC Regular（01–04 序号、THE LOOP、页码）；两家族三款 OFL OTF。",
+      "five_rules_strategy": "①去卡片：四步不用独立卡片，只有序号、细线和文字，回线画在留白中；②无装饰：无图标、无渐变，红线只表达循环；③编辑式：104px 题、42px 步骤标题、29px 说明，左对齐时间线，视觉重心偏中下；R1把04说明与下方分隔线的间距从3px打开到23px，段落下留白清晰；④纸墨三色＋中性灰；⑤本页独有竖时间线+回路线，不同于前后页。"
+    },
+    {
+      "task": "本页任务：说明业务单元级的隔离与上线顺序：数据集、Topic、Quick Space 三道边界；只把 Topic 当知识源（连同仪表板或分析可能降低准确度）；跨云标签先统一，从最稳定完整的数据集开始再扩展。",
+      "question": "读者能否说出业务单元、Topic、Quick Space 与物化视图数据集之间的一一归属，指出查询不会跨业务单元，并记得只设 Topic 为知识源和先统一标签？",
+      "focus": "104px 两行题之后，三段 01–03 的边界清单（40px 名称+28px 说明）占主区；R1后每组名称降部与说明首行之间都有18px全幅墨迹留白，标题与解释分层清楚；下方“只把 Topic 当知识源”和“上线顺序”是两道次级横带；无巨型图，整体是呼吸清楚的编辑页。",
+      "reading_order": "页眉 05/06 → 04／隔离与上线顺序 → 两行 104px 题 → 32px 导语 → y552 细线 → “隔离的三道边界／原文做法” → 01 数据集、02 Topic、03 Quick Space 三段自上而下 → 细线 → “只把 Topic 当知识源”+句 → 细线 → “上线顺序”小标 + 两句 28px → 页脚。",
+      "must_read": "每个业务单元有自己的 Topic，部署在该单元专属 Quick Space；背后是该单元的物化视图数据集。数据集同时提供性能隔离与访问控制；一个业务单元一个 Topic，包含该单元所有云的成本数据集，各家云各有数据集与语义层；Space 只放该单元 Topic、只指向该单元数据集，查询不跨业务单元。只把 Topic 当知识源；把仪表板或分析一起放可能降低准确度。先把跨云标签统一，HPE 从最稳定、最完整的数据集开始，验证后再扩展。",
+      "relation": "三段 01–03 是从底层数据到空间的三道边界，而非流程；同一左界、序号在 x72、文字在 x156，说明文字折行后同轴。两条下方横带用发丝线分区，表示配置提醒与上线顺序。",
+      "disclosure": "页眉 05/06；kicker“04 ／ 隔离与上线顺序”；段题“隔离的三道边界 ／ 原文做法”；下方“只把 Topic 当知识源”“上线顺序”；页脚同全篇。",
+      "check_360": "W518 R1 实际打开预览-r1/card-05-360.png（360×480）：104px 两行题；三段 01 数据集／02 Topic／03 Quick Space 的40px名称与28px说明在360下已明显分开：01“数据集”下留白清楚，02“Topic”的 p 降部、03“Quick Space”的 Q/p 降部均不再与说明首行粘连，三段各成清晰的小层级；下方“只把 Topic 当知识源”与“上线顺序”两条横带层级可辨，28px句缩后约9px可读，末行至页脚线留白充分；无压字、裁切、重叠，页脚完整在界内。",
+      "style_rule": "11 的纸墨编辑式结构转成本篇“政策边界清单”：大号题 + 三段序号条目 + 两条横带，线条只做分区；不使用任何卡片、盾牌、锁、警示图标或截图，延续纸墨克制。",
+      "composition": "y126 kicker；y178/y292 两行 104px 题；y432 两行 32px 导语；y552 细线；y568小标；三段悬挂编号自 y604/748/897 起：x72红序号34px，x156的40px名称在 y602/746/895，28px说明分别在 y662/811/960 起两行（行距39px）。x146右侧主文字列保留原字号与全部断行，R1把三段名称下缘至说明首行上缘的全幅墨迹间隔一律打开到18px（W510为6/1/1px）。三段之间墨迹留白25px；末行墨迹底y1033，细线y1054（间隔20px）。下方标签自y1066、y1167起，末段28px两行墨迹底y1280，距页脚线y1332留51px。",
+      "palette": "纸 #F5F1E6、墨 #1B1D18、朱砂红 #B23626、灰 #70695A、线 #CAC0AC；三色与中性灰继续，无新增色。",
+      "typefaces": "Noto Sans CJK SC Bold（题与40px边界名称）；Noto Sans CJK SC Regular（28–32px 说明）；Noto Sans Mono CJK SC Regular（01–03 序号、小标、页码）；两家族三款 OFL OTF。",
+      "five_rules_strategy": "①去卡片：三段是悬挂编号清单，不是卡片，无框/底色/圆角/阴影；②无装饰：没有锁/盾/图标，只有功能线；③编辑式：104px题、40px名称、28px说明级差，序号栏与文字栏同轴对齐；R1专门打开三段名称降部与说明首行之间的留白（全幅墨迹间距均18px），避免标题与正文连成墨带；④纸墨三色克制；⑤本页做隔离与上线顺序的三段边界，与 P4 的循环图和 P6 的边界账本不同。"
+    },
+    {
+      "task": "本页任务：明说证据边界。把原文未披露的三项（测试集规模、准确率阈值、准确率结果）放大为“未披露”196px 红色巨字，再列出可借鉴的方法与前提、不能据此断定的事项。",
+      "question": "读者能否一眼看见“未披露”，并分清哪些可借鉴、哪些不能外推，知道这是企业实践而非独立验证？",
+      "focus": "196px 朱砂红“未披露”是全篇最大字，旁边 36px 三行未披露项；其余“可以借鉴／不能据此断定”是二层级说明。",
+      "reading_order": "页眉 06/06 → 05／证据边界 → 两行 110px 题 → 31px 说明 → y530 细线 → “原文没有给出/ NOT DISCLOSED” → 196px 未披露 + 右侧测试集规模、准确率阈值、准确率结果 → y850 细线 → “可以借鉴”：三步方法 42px + 前提 → y1028 细线 → “不能据此断定”+两行 32px → y1220 细线 → 40px 红结句 → 页脚。",
+      "must_read": "这是 AWS 技术文章中 HPE 团队披露的企业实践，不是独立验证。原文没有给出测试集规模、准确率阈值或准确率结果。可借鉴：字段归一、同义词语义层、已知答案校验；前提：源数据可对齐、参考答案可信、有相应权限控制。不能据此断定其他数据集的准确率、普遍有效的结论或模型能力升级。",
+      "relation": "“未披露”巨字与其右侧三项清单是横向并置的缺失项；下面两个由发丝线分开的段落是“可借鉴/不能据此断定”的并读对照，开头“这是…不是独立验证”给出总限定；没有图表、图标或具象物。",
+      "disclosure": "页眉 06/06；kicker“05 ／ 证据边界”；首句“这是 AWS 技术文章中 HPE 团队披露的企业实践，不是独立验证。”；“原文没有给出 ／ NOT DISCLOSED”“NOT PROVEN”标签；页脚同全篇。无 URL、无“来源”分节。",
+      "check_360": "已实际打开预览-r1/card-06-360.png（360×480）：110px 两行题与 196px 朱红“未披露”是最强眼点，右侧三行 36px 未披露项清楚；下方 42px 方法线、32px 限制段与 40px 红结句层级分明，无压字、裁切或出框；最小 30–32px 缩后约 10–11px 可辨。",
+      "style_rule": "11 的纸墨少纹样在此转为“证据账簿的未披露页”：用最大的朱红三字作为视觉重音，用细线和两段说明分级；不借书法、印章、卷轴、照片，不把“未披露”做成装饰图形。",
+      "composition": "y126 kicker；y178/y296 两行 110px 题；y442 31px 说明；y530 细线；y548 “原文没有给出”小标；y592 196px 未披露（x70–658）；x690 右侧三行 36px 604/660/716 与 28px 注 y778；y850 细线；y868 METHOD 小标；y912 42px 三方法；y974 32px 前提；y1028 细线；y1046 NOT PROVEN 小标；y1090 两行 32px；y1220 细线；y1240 40px 红结句；页脚。",
+      "palette": "纸 #F5F1E6、墨 #1B1D18、朱砂红 #B23626（未披露巨字、两个小标、结句）、灰 #70695A、线 #CAC0AC；红色只指向“未披露/不能断定”的边界，无其他色。",
+      "typefaces": "Noto Sans CJK SC Bold（110px题、196px未披露、42px方法）；Noto Sans CJK SC Regular（31–32px说明）；Noto Sans Mono CJK SC Regular（英文 small caps 标签与页码）；两家族三款 OFL OTF。",
+      "five_rules_strategy": "①去卡片：无任何容器，两段仅以细线分隔；②无装饰：无图标、无渐变、无几何；③编辑式：196px 未披露 vs 36px 清单、110px题 vs 32px说明形成强对比，右上/左下非对称；④纸墨三色克制；⑤本页是“未披露/证据边界”页面，与其他页不同。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "round": 1,
+        "chosen": 1,
+        "snapshot": "e0ced422d734d24b30e9f462d245394391d7a33158076002be6452cbc8e625ef",
+        "image_sha256": [
+          "a7ffb953c1d15baf7a302957d016188588db2ab8f247bda4dc2218e4d5932a88",
+          "efe4d5b78ca56974bcefb25e608d3f98fdb284287c60ed2fade72d420a93216f",
+          "9e89caed87fd34b2ba9ef7b8e4a5d888d515c378addbfbfb4e3f6f34e46a38e9",
+          "d94718bac4b7491f9e2eb6b75455c78c46fffa19c6390df07eae45daaa4c4ea2",
+          "b063aa6202ac0bbafdb3e3f57a0ebfcf12e0f2cdc19e0df0298637699ec4896d",
+          "ff0842e4f956c04514449c1bacf577a221d4e8d04fbd4e1406768473df56cfe0"
+        ],
+        "reference_path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+        "work_ref": "#W518",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "实际打开本轮定稿 card-01 原图 1080×1440 与 预览-r1/card-01-360.png：米白 #F5F1E6 纸底上 100px“HPE 的多云成本问答”与 152px 两行“先对字段，／再验答案。”为第一眼，HPE 与“验”用朱砂红，35px 导语两行完整；y972 细线下“THE CHAIN”与 38px 四动作横链“字段归一 → 语义映射 → 已知答案校验 → 隔离上线”可扫；底句与红“非独立验证”、页脚发布方/日期/非独立验证清楚。360 下无压字、裁切、出框。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "本轮W518六张新原图逐张实看并抽查360：米白 #F5F1E6 纸底、墨黑 #1B1D18 主字、唯一朱砂红 #B23626、暖灰 #70695A 与细线 #CAC0AC 全篇一致；无第二彩色、无渐变、发光或玻璃拟态。红只承担语义：P1 kicker/HPE/验/三箭头/非独立验证；P2 kicker、表头、字段→业务词箭头与红结句；P3 kicker、词条标签、“同义词加在数据集层”小标；P4 kicker、01–04、回线与竖排“再问一遍”、结句；P5 kicker、01–03、两处小标；P6 kicker、“未披露”巨字、两个小标与红结句。字体只两家族三款 OFL OTF：Noto Sans CJK SC Bold/Regular 与 Noto Sans Mono CJK SC Regular，无其他字重或字族。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "六张统一 1080×1440、左界 x72/右界 x1008、页眉线 y86、页脚线 y1332，但每页网格按任务重排：P1 单列巨题 + 四动作横链；P2 四行 118px 字段对照账（x72 概念、x330 字段与业务词）；P3 两组“小等宽字段→大号业务词”的词条，行线相隔；P4 竖时间线（x108）+ 右侧回线（x830–966）的 01–04 步骤；P5 三段悬挂编号（x72 序号 / x156 文字）+ 两条横带；P6 196px“未披露”巨字与右侧三项、两段细线边界。全篇无同宽重复卡片和机械居中，只有统一左界、字号阶梯与对齐基线。 R1返工只在P4把04说明以后的下部分隔组整体下移20px，并在P5重排三段标题—说明节奏与下方小标间距；P1/P2/P3/P6与W510逐字节相同，全篇左界、双轴、字级与色字体系统未改。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "本轮W518 R1逐张打开定稿六张原图与 预检/预览-r1 的360×480：六页标题、正文、英文、字段名、编号、标点、页脚都在画布内，无缺字、裁切、错行。P1两行导语、四动作链与21px注不撞线；P2四组字段与中英文注完整，行线不穿字（含line_item_unblended_cost、product_product_name等最长项）；P3两组词条、作用范围与原文英文问法在界内；P4 R1实测04“回改”说明墨迹末行底y1044，细横线已下移至y1068–1069，中间23px干净纸面；01–03说明各距其细线17／13／15px，未出现同类贴线；下方33px两行墨迹至y1180、32px红结句至y1271，距页脚线y1332留60px，无叠压。P5 R1实测三段40px名称墨迹底652／801／950，28px说明首行墨迹顶671／820／969，标题降部下方均留18px整行纸色；两行说明行间8px、段间25px，末行墨迹底1033至分隔线1054留20px；下方小标/句/上线顺序各段清晰，末行底1280距页脚线1332留51px，不撞页脚。P6 196px“未披露”与右栏三项不重叠，底部红结句与页脚留60px。20–24px小注缩后约7–8px可辨，是最小字，其余无压字或出框。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "本轮W518 R1六页只有开放的文字关系图：P1 四动作横链用三个细红箭头连接“字段归一→语义映射→已知答案校验→隔离上线”；P2 每行用红箭头把字段名指向归一业务词，是原文四组字段例子；P3 用“字段名→业务词”的级差字号和两组词条表达 Topic 与同义词；P4 用竖时间线 01→04 与一条从 04 绕回 02 的红色回线及“再问一遍”表达反复校验，回线位于文字列外；P5 用 01–03 三道边界和横带表达隔离、知识源与上线顺序；P6 是“未披露”巨字与“可借鉴/不能据此断定”的文字对照。全篇无数据库/云/盾牌/锁/人物/机器人/建筑，无界面截图，没有冒充真实系统或实测效果；具象结构四项不适用（每页 structure_review 均 none）。 R1重排不改变P4回线位置及P5三道边界的编号—文字归属，没有新增图形、图标或连接关系。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "本轮W518 R1实际打开 预检/预览-r1 的六张360×480预览并逐张读：P1巨题、导语、四动作链与页脚清楚；P2四行概念/字段/业务词可读，但20–22px小标约7px、28px字段约9px是最小字；P3两组词条与24px原文问法可辨；P4 R1的04说明与下方细线在360中约有8px手机像素的干净间隔，线独立在文字下方，不再呈下划线；01–03步骤及未披露句可读；P5 R1三段40px标题与28px说明首行间有约6px手机像素留白：01“数据集”下清楚分开，02“Topic”的p降部、03“Quick Space”的Q/p降部均不再与说明粘连，三段层级更清楚；下方两条横带与末行在页脚线上方仍留约17px；P6未披露与三段说明清楚。360下无文字消失、叠压、截断或错序；P2/P3/P5最小字仍需稍停，mobile记4分，不夸大为满分。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "本轮W518 R1最终稿核对：逐张打开本轮最终card-01..06原图与360预览，逐条核对渲染文字与定稿：P1“AWS 技术文章 ／ HPE 团队披露 ／ 2026-12-24”“HPE 的多云成本问答”“先对字段，／再验答案。”“约 50 个字段先归一，业务术语和同义词接进 Topic；上线前，用仪表板里已验证的答案，校验 Quick 的回答。”“字段归一／语义映射／已知答案校验／隔离上线”、底部“一条成本问题，先经过语义层，再交给 Quick。”“非独立验证”完整；P2 标题、四行字段与业务词（line_item_unblended_cost→cost、billing cost、usage cost；product_region→region、location；product_product_name→service、service name；line_item_usage_type→networking、data transfer）和两条注释完整；P3 norm_svc_name→service／service type、norm_ntwk_cost→networking cost／data transfer cost、作用范围、原文英文问法与结句完整；P4 01 备题／02 提问／03 比对／04 回改四步、回线及“再问一遍”、阈值/未披露说明、红结句完整；P5 01 数据集／02 Topic／03 Quick Space 三边界、“只把 Topic 当知识源”、配置提醒与“上线顺序”两句完整；P6 巨题、“未披露”、右侧三项、METHOD 与 NOT PROVEN 两段、结句完整。无漏字、错序、重复，图中文字与定稿一致。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "检查W518 R1最终标题、909 UTF-16 正文、六张新图卡及360预览的读者可见全部文字：只有“Amazon Web Services”“AWS 技术文章”“2026-12-24”等发布机构与日期归因，以及“原文举例／原文问法／原文未披露”等来源说明性句子；没有 http(s)、域名、URL、可点击链接、二维码、来源列表或“## 来源／参考来源”分节。原文 HTML、可读文本、URL 与 SHA-256 只在工作区证据/工作记录内，没有进入卡片或正文。文末“资料归因：Amazon Web Services，2026年12月24日。”与四个话题标签是允许的归因，无链接。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "逐项对照本轮 verify 绑定的 claim-rss-auto-64ce122b198d3ba6ffc1817a:announcement@1（verified、external_reference_allowed；publisher=Amazon Web Services）与本地证据/aws-blog-readable.txt：P2 的“各云 ETL→Amazon Redshift→物化视图→约50个共同字段”对应原文；四组字段与归一业务词（Service cost、Region、Service、Data transfer；line_item_unblended_cost、product_region、product_product_name、line_item_usage_type；cost/billing cost/usage cost、region/location、service/service name、networking/data transfer）逐项来自原文表格，含中国区变体用单独的 schema、字段名随提供方而异、部分字段由两列以上拼出；P3 的 Quick Topic、两组 norm 字段示例和“同义词加在数据集层”来自原文；P4 的从仪表板挑已验证答案、逐题问 Quick、比对、差异改 field mappings 或 synonyms、重复到超过目标阈值，以及未披露阈值/测试集/结果，对应原文；P5 的业务单元独立 Topic、专属 Quick Space、共享物化视图的性能隔离与访问控制、只把 Topic 作 knowledge source、把 dashboards/analyses 一起放可能降准确度、先统一跨云标签、从最稳定完整数据集开始扩展，均来自原文；P6 的“非独立验证、不是模型能力升级、不能外推”与原文免责声明一致，并保留可迁移前提。未写原文未给出的具体字段中文名或效果数字，没有改主线、结论、核验结果或范围。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "W518 R1重开核对：六张最终实图逐页页脚左为“Amazon Web Services｜2026-12-24”、右为“HPE 团队披露 · 非独立验证”；P1 kicker 为“AWS 技术文章 ／ HPE 团队披露 ／ 2026-12-24”；P6 首句为“这是 AWS 技术文章中 HPE 团队披露的企业实践，不是独立验证。”定稿正文首句“Amazon Web Services 在 12 月 24 日刊出的技术文章中，HPE 团队介绍了…”及文末“资料归因：Amazon Web Services，2026年12月24日。”一致；发布方、原发日期、HPE 团队披露的性质在正文与每页页脚均保留，未改写成独立报道或其他机构。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "W518 R1：全稿准确描述“AWS 技术文章中 HPE 团队披露的企业实践”：P1 kicker 与页脚标“HPE 团队披露 · 非独立验证”；P4 写“发布前”的校验过程而非已公布结果；P6 两行题“方法可借鉴，效果未验证。”、首句“不是独立验证”、右侧“未披露”三项、NOT PROVEN 段；没有把企业实践写成产品正式发布、独立实测、第三方认证、效果已验证、行业首发或真实采用率。未出现“全面上线”“行业领先”“已证明提升”等无据表述。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "W518 R1全篇限定与事实逐项核对未变：关键限定逐项保留：P2 写明约 50 个字段、中国区变体使用单独 schema、其他云字段名随提供方而异、有的字段需两列以上拼出；P3 写“同义词加在数据集层”，业务单元独立 Topic、单元内各家云各有独立数据集与语义层，未跨大权限；P4 写循环“直到准确率稳定超过 HPE 设定的目标阈值”，并紧跟“原文未披露该阈值的数值、测试集规模或结果”；P5 写“只把 Topic 当知识源”、把仪表板或分析一起放可能降低准确度、先统一跨云标签、从最稳定最完整的数据集开始；P6 写明可迁移前提（源数据可对齐、参考答案可信、有相应权限控制）和不能据此断定其他数据集准确率、普遍有效结论或模型能力升级。没有把“准确率超过目标阈值”写成具体数值或独立实测，没有外推其他场景准确率，没有采购建议。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "W518 R1：本稿没有照片、截图、图标、产品图或具象插画，仅用文字、等宽字段名、细线、箭头与回线：P1 四动作横链的三个细红箭头只连接方法先后；P2 的红箭头只表示 AWS 字段→归一业务词的原文对应；P3 以字号和词条排法展示字段名→业务术语及同义词；P4 以竖时间线 01→04 与右侧红色回线表示校验循环，并用竖排“再问一遍”点明回改；P5 的三道边界是悬挂编号文字而非流程；P6 的“未披露”巨字是信息本身。无任何云朵、数据库、服务器、盾牌、锁、机器人、人物或场景图标；没有把抽象流程图伪装成专业检测效果示意；四项具象结构不适用。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "本轮W518 R1逐张打开六张最终原图与预览-r1的360：每页 y1332 有 2px 细线，线下左 x72 为 22px“Amazon Web Services｜2026-12-24”，右至 x1008 为 22px“HPE 团队披露 · 非独立验证”；顶部左为 22px 等宽“HPE × AWS QUICK ／ COST SEMANTICS”，右为 24px 朱砂红“01 / 06”至“06 / 06”。六页位置、字号、文案一致，360 下可辨；无 URL、无 AI 参与说明、无 CTA 或互动引导。P4红色回线、P5最末句和P6红结句都在页脚线之上；R1实测P4结句墨迹底y1271距页脚线y1332为60px，P5末行墨迹底y1280距页脚线51px，均留出清晰空隙。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无占位图、模板图、网络外链素材、AI生成图片、图库照片、原文图片、未授权产品截图或商标界面入稿。W518 R1六张最终图均由本轮 定稿/W518制图.py（从W510原脚本只读复制后仅改P4/P5间距的版本化副本）以本地Python/Pillow和随包三款OFL OTF原创排版栅格化文字、细线、箭头与回线得到；无外部图像读取或嵌入。最终图从 预检/出图-r1 原样复制为 定稿/card-01.png至card-06.png，预览-r1的image sha与定稿一致。P1/P2/P3/P6与W510原图逐字节相同；P4/P5为本轮重新渲染的新图，全部六张W510旧文件、旧自审、旧清单与旧回执均原样保留，未复用旧图充当新版。参考11的TASTE为历史视觉观察文字，未绑定可重开原图，只借纸色、墨黑、朱红、标题节奏与少纹样的编辑方法；近期六篇与原文字源只供内部对照，没有进入成品。无具象物体替换，也无用生成图冒充实拍或产品。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "W518 R1页序 01 / 06 → 06 / 06、定稿 card-01.png 至 card-06.png、预览-r1 快照 images 与自审 image_sha256 逐张一致。阅读递进：P1 总命题“先对字段，再验答案”→ P2 字段归一（原文4组、约50、変体、拼列）→ P3 Topic 语义映射与同义词、作用范围 → P4 用已验证答案校错并回改循环 → P5 三道隔离边界与上线顺序 → P6 原文没有给出什么与可迁移前提，收束“可迁移的是方法，不是一份准确率承诺。”六页各承担一个独立问题，未重复同一组事实，无凑数页。 R1只改P4下部间距与P5页内节奏，页序、事实与阅读递进不变。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "W518返工R1定稿标题“HPE 多云成本问答：先对字段，再验答案”实测UTF-16码元20≤20；定稿note含标点、换行、空格、资料归因与4个话题标签共909 UTF-16≤1000，xhs_payload.text_problem返回None。六张均真实可解码单帧1080×1440 RGB PNG，逐张字节179,870／196,684／182,266／201,708／247,072／211,275，均≤12 MiB且六个SHA-256互异；每卡title/body/claim_refs/visual_plan齐备，六张在1–6上限内。W518重跑xhs_visual select输出11=87.0、04=83.0、selected=11；预览-r1 similarity alerts为W507、W501、W497、W496，blockers为空；W515未被提示。仅小红书image_note本地内部审阅稿，无第二平台版、无外链、无二维码。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "W518 R1最终标题“HPE 多云成本问答：先对字段，再验答案”具体点名 HPE 与多云成本问答，并用“先对字段，再验答案”准确概括字段归一+已知答案校验的方法，和正文主线、封面巨题、P2/P4 的展开一致；“先…再…”表明做法先后，既清楚可读又不夸大为效果承诺。20个UTF-16码元正好≤20；无错字，没有“颠覆／领先／已证实／来了”等夸大或悬念词，也不含“返工／改写”等生产词；读者可在 20 字内知道主题与兴趣点。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "W518 R1定稿正文沿用W510原文，实测909 UTF-16码元≤1000，共 5 个叙述段 + 资料归因与 #HPE #AWSQuick #语义层 #FinOps：① AWS 12 月 24 日技术文章中 HPE 团队介绍用 AWS Quick 搭多云成本问答语义层；② 各云 ETL 至 Amazon Redshift、按业务单元划范围物化视图、约 50 个共同字段与中国区变体，举 line_item_unblended_cost 例；③ Quick Topic 把 norm_svc_name 等映射为业务术语与同义词，同义词写在数据集层、业务单元各有 Topic；④ 上线前用仪表板已验证答案逐题校验、有差异就改映射再问、未披露阈值等；⑤ 业务单元 Quick Space 隔离、只设 Topic 为知识源、标签统一与从最稳定数据集开始；⑥ 非独立验证、非模型能力升级及可迁移前提。无来源 URL、无 AI 参与说明、无结尾建议、无 CTA、无第二平台内容；正文与图卡及 360 预览文字一致。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "W518 R1：检查最终标题、909 码元正文、六张图卡、页脚与尾注：没有“AI参与写作/AI生成/本稿由AI制作/自动化创作”等创作过程说明，无虚构作者，无读者可见的 AI 标识声明（平台原生标识由发布环节处理）。P1 kicker“HPE 团队披露”、页脚“非独立验证”和 P6“证据边界”是来源与证据性质说明，不是 AI 参与说明；正文止于资料归因和四个话题标签。全文没有采购建议、行动号召、互动引导或结尾劝告。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "实际打开定稿 card-01 原图 1080×1440 与 预览-r1/card-01-360.png：浅米纸面上 100px“HPE 的多云成本问答”与两行 152px“先对字段，／再验答案。”完整；HPE 与“验”朱红、35px 两行导语、38px 四动作横链与细红箭头可读；底句、红“非独立验证”、页脚清楚。无叠字、裁切、错位。主线：封面以 HPE 的多云成本问答+先对字段再验答案点题。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "实际打开定稿 card-02 原图与 360：两行 104px 题下四行字段对照完整（服务成本/line_item_unblended_cost→cost·billing cost·usage cost；区域/product_region→region·location；服务/product_product_name→service·service name；数据传输/line_item_usage_type→networking·data transfer）；约 50 个字段、中国区变体、拼两列注完整；行线不穿字。无内容缺失。主线：只讲跨云费用字段归一，不偏成泛 FinOps 产品介绍。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "实际打开定稿 card-03 原图与 360：两行 102px 题、norm_svc_name→68px service／service type、norm_ntwk_cost→48px networking cost／data transfer cost 两个词条完整；红“同义词加在数据集层”与作用范围两行完整；底部原文英文问法与 34px 结句在界内。无叠字、裁切。主线：Topic 将技术字段翻成业务术语与同义词。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "本轮W518 R1实际打开新原图 card-04.png（1080×1440，201,708 B）与 预检/预览-r1/card-04-360.png：104px两行题“用已知答案，／反复校对。”、01备题／02提问／03比对／04回改四步、42px标题与29px说明清楚；竖灰时间线、右侧红色回线、箭头指向02与竖排“再问一遍”可辨。重点复核R1-P4-02：04“回改”的说明行墨迹位于y1017–1044，下移后的细线实测在y1068–1069，中间23px干净留白；360×480预览里该细线独立在说明下方，间距约8px手机像素，不再贴成下划线，01–03说明各自下方的细线也仍有13–17px清晰间隔。线下的33px两行阈值/未披露说明自y1088起、32px红结句自y1230起，墨迹底y1271至页脚线y1332留60px；完整不叠压，无压字、裁切、出框或新拥挤。主线：以仪表板已验证答案作对照的循环校错，仍是HPE团队披露、非独立验证。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "本轮W518 R1实际打开新原图 card-05.png（1080×1440，247,072 B）与 预检/预览-r1/card-05-360.png：104px两行题“先划边界，／再谈开放。”、01数据集／02 Topic／03 Quick Space三段悬挂序号、40px名称与28px说明措辞、全部数字/限定完整；“只把 Topic 当知识源”及29px配置提醒、“上线顺序”小标与两句28px说明完整。重点复核R1-P5-01：三段标题墨迹底分别在y652／801／950，说明首行墨迹顶在y671／820／969，全幅墨迹行间各18px干净留白（W510原为6／1／1px）；01“数据集”与说明不再紧贴，02“Topic”的p降部、03“Quick Space”的Q/p降部下方均见完整纸色带，360预览中约6px手机像素留白，不再连成墨带。说明两行间8px、段间25px，末段说明墨迹底y1033至细分隔线y1054留20px；下方小标自y1066、y1167起，末行墨迹底y1280距页脚线y1332仍留51px。无新重叠、裁切、越界或拥挤，页脚完整。主线：业务单元隔离、只设Topic与跨云标签统一后的扩展顺序，未改事实与范围。"
+          },
+          {
+            "page": 6,
+            "result": "pass",
+            "observed": "实际打开定稿 card-06 原图与 360：110px 两行题、196px 朱红“未披露”与右侧测试集规模/准确率阈值/准确率结果三项同读；下方 42px 字段归一→同义词语义层→已知答案校验、32px 前提、NOT PROVEN 段与 40px 红结句完整；页脚不叠。无裁切、溢字。主线：明示非独立验证与未披露边界。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {
+          "W507": "并排看实际近期拼图与本轮：W507（xhs-open-v3/13）六页全为深墨 #0C100F 底、银白字与信号黄，P1 是 160px AgentCore＋两行150px；本稿六页全为暖米白 #F5F1E6 纸底、墨黑与朱砂红，P1 是 100/152px 中文巨题＋四动作横链。W507 P2 是五家公司名单、P3 是 01–04 步骤＋86px 允许/拒绝、P5 是 150px 黄“拒绝请求”；本稿 P2 是四行字段表、P3 是两组词条、P4 是带红回线的 01–04 循环、P6 是 196px 红“未披露”。颜色、底/纸、版式母题与大字内容均不同，只在左对齐大字+顶部小页眉有共性。",
+          "W501": "并排看实际近期拼图与本轮：W501（06）是深石墨与暖银纸交替的六页工业编辑，P1 有铜橙等值线，P2 铜橙巨号 8，内页有巨号数字与读数带；本稿六页同用浅米纸、不换深底，无等值线、无曲线、无巨号数据读数、无三列数据带；版心由四行字段表、放大词条、红色循环回线、196px 朱红“未披露”构成。W501 深页近黑、本稿通篇暖米白，图形母题和字体尺度也不同。",
+          "W497": "并排看实际近期拼图与本轮：W497（05）是冰蓝纸白手册，主墨深海军蓝、强调柿橙，有勾选框、引用四列表、页签/折页与深青反色 Skill 页；本稿是暖米白纸＋墨黑＋朱砂红，无蓝色、无勾选框、无引用表、无页签、无反色页、无圆角提示框。W497 的步骤是有框的动手清单，本稿 P4 是灰竖时间线＋右侧红回线，P5 是开放编号的边界清单。暖纸与深蓝白纸、朱红与柿橙、无框与多容器都不同。",
+          "W496": "并排看实际近期拼图与本轮：W496（04）是冷灰蓝图格纸＋深靛大字＋红蓝水笔批注与白纸块的医研审阅稿；本稿无冷灰网格、无靛蓝、无红蓝双色批注、无白纸小卡或贴纸，纸底是暖米白、只以墨黑与朱砂红两色形成层级。W496 用网格与多层白纸块分区，本稿以字号阶梯、等宽字段行、细线与红色回线组织，没有圈注/划线批改。浅底、大字与红笔色感是相似提示，但版式、色相分区与图示语言不同。"
+        },
+        "fonts": [
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Bold",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Bold.otf",
+            "bytes": 17002248,
+            "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Bold",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-24T14:56:35+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W518返工R1六张卡片的大号粗体：P1主标题与“HPE/验”红字；P2–P5题眼与关键名、业务术语、校验步骤标题、三道边界名称；P6“未披露”与“可借鉴/不能据此断定”题眼；以及各页红色kicker。由定稿/W518制图.py的bold字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Regular.otf",
+            "bytes": 16437364,
+            "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-24T14:56:35+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W518返工R1六张卡片的中文常规正文、说明与页脚：P1导语；P2字段说明；P3范围说明；P4校验步骤说明与证据边界；P5隔离、配置与上线顺序说明；P6证据边界正文；以及各页“Amazon Web Services｜2026-12-24”“HPE 团队披露 · 非独立验证”；由定稿/W518制图.py的reg字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans Mono CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+            "bytes": 16393784,
+            "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans Mono CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-24T14:56:35+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W518返工R1六张卡片的等宽字：页眉“HPE × AWS QUICK ／ COST SEMANTICS”与01/06至06/06页码；英文小标、字段名line_item_unblended_cost等、norm_svc_name、norm_ntwk_cost、原文英文问法、步骤编号01–04；由定稿/W518制图.py的mono字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          }
+        ],
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W518",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-24T14:56:35+08:00",
+          "verification_basis": "C03本轮将三款OTF与OFL 1.1原文放于W518定稿/字体原件并逐一重算SHA-256：NotoSansCJKsc-Bold b5f0d1a190a7f9b4…、NotoSansCJKsc-Regular 2c76254f6fc379fd…、NotoSansMonoCJKsc-Regular ec04cc376b34887c…、OFL-1.1.txt 6a73f9541c2de741…。由opsloop.font_license.prepare直接读取实际三款OTF的name表，确认family/style/version为2.004;hotconv 1.0.118;makeotfexe 2.5.65603，license notice载明SIL Open Font License, Version 1.1；实际OFL原文含SIL Open Font License、Version 1.1标题与完整条款。字体未修改，未依赖系统字库。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "与三款字体同批保留的SIL OFL 1.1原文，自W510内部审阅稿定稿/字体原件/OFL-1.1.txt只读复制到W518定稿/字体原件/OFL-1.1.txt，两处哈希同为6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制为根文件字体-LICENSE-Noto-OFL-1.1.txt。三款OTF由W510定稿/字体原件只读复制，哈希与原始来源一致。",
+            "available_channels": "W518返工R1本地内部审阅稿中用于PNG运行时不嵌入字体的栅格化，并按OFL-1.1条款随内部审阅包保留与复制原始字体、OFL许可全文作核验证据；对外的商业使用与再分发仍遵守OFL-1.1，字体不得单独出售，本稿未修改、未改名、未另行转授权。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-24T14:56:35+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W518返工R1六张卡片的大号粗体：P1主标题与“HPE/验”红字；P2–P5题眼与关键名、业务术语、校验步骤标题、三道边界名称；P6“未披露”与“可借鉴/不能据此断定”题眼；以及各页红色kicker。由定稿/W518制图.py的bold字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-24T14:56:35+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W518返工R1六张卡片的中文常规正文、说明与页脚：P1导语；P2字段说明；P3范围说明；P4校验步骤说明与证据边界；P5隔离、配置与上线顺序说明；P6证据边界正文；以及各页“Amazon Web Services｜2026-12-24”“HPE 团队披露 · 非独立验证”；由定稿/W518制图.py的reg字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-24T14:56:35+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W518返工R1六张卡片的等宽字：页眉“HPE × AWS QUICK ／ COST SEMANTICS”与01/06至06/06页码；英文小标、字段名line_item_unblended_cost等、norm_svc_name、norm_ntwk_cost、原文英文问法、步骤编号01–04；由定稿/W518制图.py的mono字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "仅用于W518返工R1本地内部审阅稿六张1080×1440 PNG的运行时字形栅格化：定稿/W518制图.py调用本地Pillow渲染到预检/出图-r1；P1/P2/P3/P6与W510逐字节一致，P4/P5按质检W512两问题重排，定稿六图自预检/出图-r1原样复制。字体原件与OFL全文随内部审阅包留存作核验证据，不向读者单独分发，不声称可对外转授权。",
+            "rasterization_statement": "本地Python 3 + Pillow ImageFont.truetype仅把Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形在运行时栅格化为1080×1440 RGB PNG像素。字形未以字体文件、subset或嵌入资源写入PNG或HTML，读者不需安装字体；文字已是PNG像素。",
+            "evaluated_not_loaded": [
+              "系统字库、衬线字族、其他Noto字重、其他未授权字库或第三方品牌字体均未用于W518返工R1六张图；实际载入仅下列三款OFL字体。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "cfc3de3e97d72b08026544597f0595f776f0147fe1d83abc39206f2f155d0638"
+        },
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "a7ffb953c1d15baf7a302957d016188588db2ab8f247bda4dc2218e4d5932a88",
+            "presence": "none",
+            "objects": [],
+            "evidence": "W518 R1实际打开本轮定稿 card-01 原图与 360：整页只有米白纸底、墨黑/朱红文字和标点、水平细线、三个细红箭头与“字段归一→语义映射→已知答案校验→隔离上线”四个词；无图标、人物、动物、建筑、车辆、机械、设备、产品、界面或场景。",
+            "no_object_reason": "全页是纯文字封面，三个箭头只连抽象方法步骤，不描摹实体、设备或产品界面；没有具象主体，structure/proportion/perspective/connections 四项不适用。"
+          },
+          {
+            "page": 2,
+            "sha256": "efe4d5b78ca56974bcefb25e608d3f98fdb284287c60ed2fade72d420a93216f",
+            "presence": "none",
+            "objects": [],
+            "evidence": "W518 R1实际打开定稿 card-02 原图与 360：页面只有文字、等宽字段名、数字、红箭头、水平细线与小标；没有云朵、数据库、服务器、图标、截图、人物或场景。",
+            "no_object_reason": "四行是“概念—字段名—业务词”的文字映射表，箭头只是句内对应关系；没有任何具象实体或界面，四项结构检查不适用。"
+          },
+          {
+            "page": 3,
+            "sha256": "9e89caed87fd34b2ba9ef7b8e4a5d888d515c378addbfbfb4e3f6f34e46a38e9",
+            "presence": "none",
+            "objects": [],
+            "evidence": "W518 R1实际打开定稿 card-03 原图与 360：页面为文字、等宽 norm 字段名、大号业务词、斜杠、细线、一个小“→”与红色小标；没有产品、机器人、锁、盾牌、图标或截图。",
+            "no_object_reason": "两组“字段名→业务术语”是抽象词条，不是实体或真实系统界面；无具象主体，四项结构检查不适用。"
+          },
+          {
+            "page": 4,
+            "sha256": "d94718bac4b7491f9e2eb6b75455c78c46fffa19c6390df07eae45daaa4c4ea2",
+            "presence": "none",
+            "objects": [],
+            "evidence": "W518 R1实际打开定稿 card-04 原图与 360：页面只有标题、说明、01–04 编号、竖直与水平细线、一条红色回线及箭头、竖排“再问一遍”；没有仪表板截图、按钮、机器人、人物或设备图标。",
+            "no_object_reason": "时间线与回线是文字步骤的抽象关系，不画任何实体或产品界面；无具象主体，四项结构检查不适用。"
+          },
+          {
+            "page": 5,
+            "sha256": "b063aa6202ac0bbafdb3e3f57a0ebfcf12e0f2cdc19e0df0298637699ec4896d",
+            "presence": "none",
+            "objects": [],
+            "evidence": "W518 R1实际打开定稿 card-05 原图与 360：页面只有两行标题、三段编号文字、水平细线、小标与 28–32px 说明；没有锁、盾牌、数据库、服务器、云朵图标、人物或场景。",
+            "no_object_reason": "三道边界是开放文字清单，横线只分隔信息；没有任何具象实体或图形界面，四项结构检查不适用。"
+          },
+          {
+            "page": 6,
+            "sha256": "ff0842e4f956c04514449c1bacf577a221d4e8d04fbd4e1406768473df56cfe0",
+            "presence": "none",
+            "objects": [],
+            "evidence": "W518 R1实际打开定稿 card-06 原图与 360：整页只有文字、数字、标点、水平细线与 196px 朱红“未披露”三字；没有印章、奖章、人物、建筑、设备、图标、截图或场景。",
+            "no_object_reason": "本页是“未披露”巨字与两段证据边界文字账本，无任何具象主体；四项结构检查不适用。"
+          }
+        ],
+        "five_rules_review": [
+          {
+            "page": 1,
+            "de_cardification": "浅米纸满版开放平面：文字、细线和三个功能箭头直接排布；无圆角容器、底色卡片、侧边强调色条、边框、重复网格或阴影。四动作横链不在框里，底部底句与“非独立验证”也不套框。",
+            "no_ai_decoration": "无渐变、发光、玻璃拟态、胶囊标签、图标或纯装饰几何；所有红只标读义（kicker、HPE、验、细箭头、非独立验证），三个箭头只连接四动作，细线只分隔层次与页脚。",
+            "editorial_layout": "100px 首行／152px 两行巨题／35px 两行导语／38px 四动作链／21px 注释／22px 页脚六级字号；左界 x72 一致，重心偏左下的巨题，右上与底句前后有大留白，非机械居中。",
+            "visual_restraint": "米白纸 #F5F1E6、墨黑 #1B1D18、唯一朱砂红 #B23626；中性灰 #70695A 与细线 #CAC0AC 只作次级。两家族三款 OFL OTF：Noto Sans CJK SC Bold/Regular、Noto Sans Mono CJK SC Regular；无第二彩色或第三字族。",
+            "page_specific": "封面只做总命题：放大“HPE 的多云成本问答”和“先对字段，再验答案。”，再用四动作横链预告全篇；不列四组字段、不列词条、不画校验环或边界，构图与其余五页不同。"
+          },
+          {
+            "page": 2,
+            "de_cardification": "四行字段对照靠行线、列对齐与留白组成开放账本，不是四张卡片或网格块；无圆角、无底色块、无边框、无阴影，长字段与中文概念直接排在纸面。",
+            "no_ai_decoration": "无云朵/数据库图标、无渐变、无胶囊或装饰几何；红箭头只表示“字段名→归一业务词”的对应，细线只分行，表头与结句的红只承担语义提示。",
+            "editorial_layout": "104px 两行题、32px 两行导语、48px 中文概念、28px 等宽字段、30px 业务词、20px 英文小标、22px 表头；x72 概念列与 x330 字段列双轴对齐，118px 行距，长短术语形成错落；既非均分三栏，也不机械居中。",
+            "visual_restraint": "沿用纸 #F5F1E6、墨 #1B1D18、唯一朱砂红 #B23626、灰 #70695A、线 #CAC0AC；字段名用中性墨色，红色只 NA 箭头与结句；两家族三款 OTF，与全篇一致。",
+            "page_specific": "本页只做“字段归一”的原文四组词典：四行概念、AWS 字段、业务词与两条限定；构图是横向对照账本，与 P3 的两组放大词条和 P4 的纵向步骤不同。"
+          },
+          {
+            "page": 3,
+            "de_cardification": "两组词条直接排在纸面，没有卡片、圆角、底色块、边框或阴影；同义词加在数据集层只以红字小标出现，作用范围段与原文问法是无框文字。",
+            "no_ai_decoration": "无渐变、发光、胶囊、图标或装饰几何；红色只标 kicker、词条小标与“同义词加在数据集层”，“→”与分隔细线承担说明与分行，不放装饰图标。",
+            "editorial_layout": "102px 两行题；34px 灰等宽字段名在上，68px/48px 墨黑粗体业务词在下；x72 统一左界的词条对照，行线 y760/y922 分开两组，底部 31px 范围、24px 原文问法与 34px 结句由字级落差建立层级。",
+            "visual_restraint": "仍为纸 #F5F1E6、墨 #1B1D18、唯一朱砂红 #B23626、灰 #70695A、线 #CAC0AC；字段名用灰、业务词用墨，红色只作提示；两家族三款 OTF，未引入代码高亮式其他色。",
+            "page_specific": "本页专讲 Topic 语义映射：两组“norm 字段→业务术语”的放大词条、同义词层、业务单元作用范围；无字段表行线，也无循环回线或边界清单。"
+          },
+          {
+            "page": 4,
+            "de_cardification": "R1实看新card-04：四步由序号、细线、红色回线与文字直接构成，不用独立卡片、圆角框、底色块或阴影；下移的分隔线只是开放纸面上的功能细线，不含容器，回线画在文字右侧留白，没有压在正文上。",
+            "no_ai_decoration": "无图标、无警示三角、无渐变或胶囊标签；唯一的回环红线和箭头只表达“有差异就回改再问”的循环，灰竖线只串联步骤，红色序号与结句承担读序。",
+            "editorial_layout": "104px两行题；01–04红色38px序号、42px步骤标题、29px说明在x72/x146两列沿y592/712/832/952按120px节律排下，标题与各自说明的墨迹间隔10px、01–03说明至本步细线13–17px；右侧x946红回线折回02，x954竖排“再问一遍”。R1把04说明末行墨迹底y1044与下方分隔线y1068–1069打开为23px干净留白，下方33px两行说明与32px红结句整组随后迁至y1088／y1230，末行墨迹底y1271，距页脚线y1332留60px。字级104/42/38/33/32/29，左重右轻，留白专门让给回线与下部分隔组，非机械居中。",
+            "visual_restraint": "纸 #F5F1E6、墨 #1B1D18、唯一朱砂红 #B23626；灰 #70695A 只作竖时间线，线 #CAC0AC 分隔步骤；红色集中表达“序号、回环、再问一遍、结句”。两家族三款 OTF，无新增字重或颜色。",
+            "page_specific": "本页只做“已知答案校验”的时间线加回环：01–04方法、右侧红回线、下方阈值/未披露说明与红结句；R1只修复04说明与下方分隔线间距并同步下移其下整组，未把本页改成字段表、词条放大、边界清单或卡片。"
+          },
+          {
+            "page": 5,
+            "de_cardification": "R1实看新card-05：三段边界仍是悬挂编号的开放清单，x72序号、x156名称与说明靠留白和发丝线分层，下方“只把Topic当知识源”“上线顺序”是两条无框横带；无卡片、圆角、底色块、边框或阴影，新增留白不以容器实现。",
+            "no_ai_decoration": "无锁、盾牌、数据库、云朵图标，无渐变、发光与装饰几何；红只标 kicker、01–03 序号、两条小标，细线只分行，没有玩弄图形意义。",
+            "editorial_layout": "104px两行题；三段按01数据集、02 Topic、03 Quick Space从上至下，40px名称与28px说明形成一级/二级，说明折行仍同轴。R1实测名称墨迹底y652／801／950，说明首行墨迹顶y671／820／969，三处全幅墨迹间距均18px；两行说明间8px、段间净空25px，末段说明底y1033至细线y1054留20px，下方两个小标自y1066／y1167起，末行墨迹底y1280至页脚线y1332留51px。字级104/40/28/24逐级下降，三段节奏因降部留白而清楚，非均分卡片或机械居中。",
+            "visual_restraint": "沿用纸 #F5F1E6、墨 #1B1D18、朱砂红 #B23626、灰 #70695A、线 #CAC0AC；不用绿色或锁图标另造“安全”色，三条边界只用编号与红序号；两家族三款 OTF。",
+            "page_specific": "本页专讲“隔离与上线顺序”：三道边界、只把Topic当知识源、先统一跨云标签并从最稳定完整数据集开始；R1专修三段标题与说明间的留白节奏，保留悬挂编号结构，没有回线、字段表或196px“未披露”，与其余五页独立。"
+          },
+          {
+            "page": 6,
+            "de_cardification": "无任何容器或卡片：196px“未披露”与右侧三项直接印在纸面；下方由两条细线分段，没有圆角、底色块、边框或阴影；右侧三行未披露项也不是列表卡片。",
+            "no_ai_decoration": "无印章、奖章、叉号、对钩、警告三角、图标、渐变或装饰几何；红线、细线与朱红巨字只承担“未披露/不能断定”的语义重点；NOT DISCLOSED、NOT PROVEN 是语义小标。",
+            "editorial_layout": "110px 两行题、31px 首句、196px“未披露”对 36px 三项、42px 方法线、32px 限制段、40px 红结句；左大右小的非对称巨字构图，x690 右侧清单与 x70 巨字并列，细线 y850/y1028/y1220 分区；强字级落差，非机械居中。",
+            "visual_restraint": "继续纸 #F5F1E6、墨 #1B1D18、唯一朱砂红 #B23626、灰 #70695A、线 #CAC0AC；巨字朱红是全页唯一大面积色，红色不扩撒到其他装饰；两家族三款 OTF。",
+            "page_specific": "本页专讲证据边界：196px“未披露”+三项缺失数字、可借鉴三步、可迁移前提、不能据此断定；与 P5 的边界清单、P4 的循环、P3 的词条和 P2 的字段表都不同。"
+          }
+        ],
+        "storyboard": {
+          "total_cards": 6,
+          "reason": "定稿正文 909 UTF-16 码元，内容跨五个理解动作：①谁披露、总命题与四步链（封面）；②跨云账单字段如何归一（约 50、4 组原文例子、变体和拼列）；③Topic 如何把技术字段翻成业务术语与同义词（2 组词条、数据集层、业务单元范围）；④已知答案如何校错成环（01–04、回改、阈值与未披露）；⑤业务单元隔离与上线顺序（三道边界、只设 Topic、标签统一与扩展）；最后是证据边界。若压成 3–4 张，必须删条件或把文字压到手机不可读；若再拆会对同一组事实重复。按 1–6 张上限设 6 张，每张只承担一个独立问题：P1 封面总命题、P2 字段归一、P3 语义映射、P4 已知答案校验、P5 隔离与上线顺序、P6 未披露与可迁移前提；不为凑数添加重复信息。",
+          "breakdown": [
+            {
+              "page": 1,
+              "role": "封面/总命题：HPE 团队在 AWS 技术文章中披露多云成本问答；约 50 个字段先归一、术语和同义词接进 Topic、用已验证答案校验 Quick；四动作链，标“非独立验证”。"
+            },
+            {
+              "page": 2,
+              "role": "字段归一：各云 ETL→Amazon Redshift→物化视图→约 50 个共同字段（含中国区变体）；四组 AWS 字段原文例子、业务词、两列拼接与 provider 差异。"
+            },
+            {
+              "page": 3,
+              "role": "语义映射：Quick Topic 把技术字段映射为业务术语与同义词；norm_svc_name 与 norm_ntwk_cost 两组例；同义词加在数据集层；每业务单元有 Topic 并含该单元所有云数据集。"
+            },
+            {
+              "page": 4,
+              "role": "已知答案校验：从仪表板挑带已验证答案的问题→逐题问 Quick→比对→有差异改字段映射或同义词再问；重复到准确率稳定超过设定阈值，原文未披露阈值数值、测试集规模或结果。"
+            },
+            {
+              "page": 5,
+              "role": "隔离与上线顺序：数据集 / Topic / Quick Space 三道边界；只把 Topic 当知识源（一起放仪表板或分析可能降准确度）；跨云标签先统一，从最稳定完整数据集开始再扩展。"
+            },
+            {
+              "page": 6,
+              "role": "证据边界：196px“未披露”（测试集规模、准确率阈值、准确率结果）；非独立验证；可借鉴三步与前提；不能外推其他数据集准确率、普遍结论或模型能力升级。"
+            }
+          ]
+        },
+        "mainline_review": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "W518 R1重新打开新版实图核对：主线对象出现：HPE 团队在 AWS 技术文章中披露多云成本问答；主张是约 50 个字段先归一、同义词接进 Topic、再用已验证答案校验 Quick；“非独立验证”标明边界，未偏成泛 FinOps。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "W518 R1重新打开新版实图核对：具体增量“镜像到字段”出现：用 Amazon Redshift 物化视图归一约 50 个共同字段，含中国区变体；四组 AWS 字段→业务词例；没有讲云成本节省或采购，主线为语义层做法。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "W518 R1重新打开新版实图核对：语义映射主线核心：Quick Topic 把技术字段映射成业务术语和同义词，norm_svc_name/norm_ntwk_cost 两例；同义词加在数据集层，业务单元独立 Topic 并含其所有云数据集。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "W518 R1重新打开新版实图核对：已知答案校验主线核心：从仪表板带已验证答案的问题出发，逐题问 Quick、比对、差异回改映射或同义词再问；循环到超过目标阈值，原文未披露阈值数值/测试集规模/结果。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "W518 R1重新打开新版实图核对：数据隔离与上线条件：每业务单元空间/数据集/Topic 三道边界，只把 Topic 当知识源，跨云标签统一后从最稳定完整数据集开始扩展；没有用隔离替代语义映射说明。"
+          },
+          {
+            "page": 6,
+            "result": "pass",
+            "observed": "W518 R1重新打开新版实图核对：证据边界封口：两组巨题“方法可借鉴，效果未验证。”，196px“未披露”三项，非独立验证，可迁移前提与不能外推；未提供采购建议或夸大结论。"
+          }
+        ]
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "e0ced422d734d24b30e9f462d245394391d7a33158076002be6452cbc8e625ef",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "a7ffb953c1d15baf7a302957d016188588db2ab8f247bda4dc2218e4d5932a88"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "efe4d5b78ca56974bcefb25e608d3f98fdb284287c60ed2fade72d420a93216f"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "9e89caed87fd34b2ba9ef7b8e4a5d888d515c378addbfbfb4e3f6f34e46a38e9"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "d94718bac4b7491f9e2eb6b75455c78c46fffa19c6390df07eae45daaa4c4ea2"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "b063aa6202ac0bbafdb3e3f57a0ebfcf12e0f2cdc19e0df0298637699ec4896d"
+      },
+      {
+        "image": "card-06.png",
+        "sha256": "ff0842e4f956c04514449c1bacf577a221d4e8d04fbd4e1406768473df56cfe0"
+      }
+    ],
+    "selection_scores": {
+      "01": 40.0,
+      "02": 71.0,
+      "03": 43.0,
+      "04": 83.0,
+      "05": 76.0,
+      "06": 75.0,
+      "07": 31.0,
+      "08": 60.0,
+      "09": 75.0,
+      "10": 32.0,
+      "11": 87.0,
+      "12": 32.0,
+      "13": 82.0
+    },
+    "selected": "11",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W515",
+          "manifest_sha256": "e4e208cf87ba118c0520c31bf36ac1e8e70b79c0d0ad43089467f7337553ce18"
+        },
+        {
+          "work": "W507",
+          "manifest_sha256": "3934f9a91e2ad76090fe1d9c545d0cadaf3d9d99bcfdbfbdebbdab756f5cbfab"
+        },
+        {
+          "work": "W501",
+          "manifest_sha256": "1baf9c3fe3001c80ea922e454236399ad226273d8411e8453cdc60e4e00da512"
+        },
+        {
+          "work": "W497",
+          "manifest_sha256": "257d327181f7d0f1328620c6850ac0be26c3767d69471b714861b8c9c37a13f7"
+        },
+        {
+          "work": "W496",
+          "manifest_sha256": "e92fda2ecc2e4f01448d3971685c186904f04f32dad32faef67d0a19a976c817"
+        },
+        {
+          "work": "W495",
+          "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W515",
+          "by_page": [
+            0.445,
+            0.311,
+            0.533,
+            0.222,
+            0.649,
+            0.632
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W507",
+          "by_page": [
+            0.525,
+            0.645,
+            0.655,
+            0.774,
+            0.561,
+            0.626
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W501",
+          "by_page": [
+            0.744,
+            0.218,
+            0.548,
+            0.644,
+            0.469,
+            0.721
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W497",
+          "by_page": [
+            0.549,
+            0.641,
+            0.572,
+            0.753,
+            0.749,
+            0.722
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W496",
+          "by_page": [
+            0.582,
+            0.47,
+            0.664,
+            0.619,
+            0.698,
+            0.514
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W495",
+          "by_page": [
+            0.38,
+            0.522,
+            0.572,
+            0.548,
+            0.742,
+            0.339
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [
+        "W507",
+        "W501",
+        "W497",
+        "W496"
+      ],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "让读者一屏内说清：HPE 为何要用字段归一和同义词语义层做多云成本问答，如何用仪表板已验证答案循环校错，业务单元如何隔离，以及原文没有给出什么。",
+    "structure": "explain",
+    "anchor": "跨云账单先归一为共同字段",
+    "trials": {
+      "11": {
+        "cover": "实际 P1：米白 #F5F1E6 纸底、墨黑 #1B1D18、唯一朱砂红 #B23626。页眉右 01/06；100px“HPE 的多云成本问答”与两行 152px“先对字段，／再验答案。”；HPE 和“验”为红。35px 两行导语，细线后 38px 四动作链“字段归一→语义映射→已知答案校验→隔离上线”，底句右侧红“非独立验证”。无照片、无图标、无卡片。",
+        "key_card": "实际 P4：104px 两行题后，灰色竖时间线串起 01 备题 / 02 提问 / 03 比对 / 04 回改；右侧红色回线从 04 绕回 02，旁竖排“再问一遍”；底部 33px 两行“直到准确率稳定超过 HPE 设定的目标阈值／原文未披露该阈值的数值、测试集规模或结果。”与红色结句。无框、无卡片。",
+        "reader_check": "360×480 实看：浅米纸上的 100px HPE 与 152px 两行巨题、35px 导语、38px 四动作横链层次清楚；P4 的 01–04 序号、横向细线步骤、红色回线与“再问一遍”可辨，29–33px 说明缩后约 10–11px，可读但需稍停；W518 R1 中04说明与下方细线在360预览已分开，不再呈下划线，无压字或裁切。"
+      },
+      "04": {
+        "cover": "若用 04：冷灰方格纸为底，深靛大字“先对字段，再验答案。”，蓝墨水线在字间画四步字段映射，红铅笔圈出“非独立验证”，右下贴白纸小卡写“约 50 个字段”与“四组实例”。工程批注感强，但与刚交 W496 的冷灰蓝图同族。",
+        "key_card": "若用 04：P4 铺冷灰网格，蓝线画四箭头形成校验环，红色圈注“差异→改映射或同义词”，白纸框里列 01 备题—02 提问—03 比对—04 回改；更密，像评审图，但和 W496 骨架相近。",
+        "reader_check": "若用 04（未实渲，仅版式试排推演）：冷灰网格、蓝红批注与白纸框在 360×480 下会比本稿密，29–32px 说明更接近临界；标题与红圈仍可辨，但需减少格线/纸框层数才能读顺，且与 W496 的批注观感接近。"
+      }
+    },
+    "decision": "按 content-first-v2 完整实评 13 套开放方向：11『纸墨人文与手工编辑』87 分居首，04『浅灰蓝图红蓝批注』83 分次席；二者为仅有的合格候选（≥75 且 task、structure、assets 均≥3），分差 4≤5，进入同题试排。04 的冷灰网格与蓝红批注很贴字段校对的工程感，但刚在 W496 交付同族，白纸框与圈注在 360px 下更密；11 只用纸底、墨黑、少量朱红与标题节奏，更能把“先对字段，再验答案”和四动作链推到第一眼，且未在近期六篇出现。回看近期六篇：W507 深墨黄大字、W501 石墨暖银铜橙工业编辑、W497 冰蓝手册、W496 灰蓝图红蓝批注、W495 暗底青蓝、W480 暖米纸橙棕，无“浅纸墨黑朱红＋等宽字段名”的纸墨账簿组合。锁定 11，04 留作对照。xhs_visual select 实测输出：11=87.0、04=83.0，selected=11。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W515",
+        "manifest_sha256": "e4e208cf87ba118c0520c31bf36ac1e8e70b79c0d0ad43089467f7337553ce18"
+      },
+      {
+        "work": "W507",
+        "manifest_sha256": "3934f9a91e2ad76090fe1d9c545d0cadaf3d9d99bcfdbfbdebbdab756f5cbfab"
+      },
+      {
+        "work": "W501",
+        "manifest_sha256": "1baf9c3fe3001c80ea922e454236399ad226273d8411e8453cdc60e4e00da512"
+      },
+      {
+        "work": "W497",
+        "manifest_sha256": "257d327181f7d0f1328620c6850ac0be26c3767d69471b714861b8c9c37a13f7"
+      },
+      {
+        "work": "W496",
+        "manifest_sha256": "e92fda2ecc2e4f01448d3971685c186904f04f32dad32faef67d0a19a976c817"
+      },
+      {
+        "work": "W495",
+        "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+      }
+    ],
+    "concept": "纸墨账簿：米白账簿纸上的字段词典与校对手记。用墨黑大字、唯一朱砂红与等宽字段名，把“约 50 个字段归一→Topic 把字段翻成业务词→已知答案反复校验→业务单元隔离”排成六页编辑式注记；以字段表行线、词条放大缩排、校验环的红色回线、边界页的 196px“未披露”分别构图，无照片、无图标、无卡片容器。 本W518 R1新版只局部调整P4底部分隔组与P5标题—说明的留白节奏，整体纸墨账簿构想、色彩、字体与其余构图不变。",
+    "contrasts": {
+      "W507": "W507（13）是深墨 #0C100F 底、银白巨字、信号黄短签的六页深底大字榜，封面 AgentCore 用 160px 拉丁巨字与两黄箭头；本稿则是浅米白 #F5F1E6 纸底、墨黑字、唯一朱砂红，封面 152px 中文巨题下接细线与四动作横链，没有深底、没有银白、没有信号黄、没有编号榜单。W507 六页全部深底，本稿全六页浅纸；它的‘拒绝请求’黄巨词与本稿 196px 朱红‘未披露’、字段表行线不同。",
+      "W501": "W501（06）是石墨深页与暖银纸交替的工业编辑，封面有铜橙等值线、内页有铜橙巨号 8、巨号百分比与三列读数带；本稿六页统一浅米纸，无深页切换、无等值线、无巨号数字读数、无三列数据带。W501 的铜橙线与温度感工业图版，与本稿的朱红校对手记、四行动作横链和红色回线并无相同母题。",
+      "W497": "W497（05）是冰蓝纸白手册风，深海军蓝字、柿橙重点，版面有编号步骤、引用四列、勾选框、页签和深青反色 Skill 页；本稿是暖米白纸＋墨黑＋朱砂红，无蓝色、无勾选框、无四列表、无页签、无反色页、无框线容器。两者的“步骤”也不同：W497 有框的动手清单，本稿是开放文字时间线加绕回红线。",
+      "W496": "W496（04）是冷灰蓝图格纸＋深靛大字＋红蓝水笔批注与白纸框的医研审阅稿；本稿无冷灰格纸、无靛蓝、无白纸小卡、无圈注批改，纸色更暖、主线只有墨黑与朱红，版式由纸白留空和等宽字段表构成。W496 用网格和多重白纸块分区，本稿用细线、字号与序号分区，两者观感不同。",
+      "W495": "W495（02）是近黑底＋荧光青节点/关键词/向量图鉴，带青色节点线、巨型加号与百分比读图；本稿浅米白纸底、无深色背景、无青色、无节点线、无图标、无加号、无百分比或向量装饰。W495 是暗底数据图鉴，本稿是浅纸字段词典与文字闭环。",
+      "W515": "W515（03）是午夜深海军蓝 #081421 底、冷骨白与亮天蓝 #4CC6F9、168px 拉丁巨字与自绘 5×7 像素页码/巨型像素 12/19 的冷屏调查记录，靠粗黑大字、发光感低但高对比的天蓝信号与像素数字建层级；本稿是暖米白纸 #F5F1E6、墨黑、唯一朱砂红 #B23626 的纸墨校对手记，用 104–152px 中文标题、等宽字段名、四行动作横链、红色回线与 196px“未披露”构成，六页全为纸墨且无 pixel 数字、无深底、无天蓝、无机器人/芯片等图形母题。两者同用大字与强调色，但纸/屏、黑朱/蓝白、文字账本/像素日志的色温、字体尺度与每页版式均不同。"
+    }
+  }
+}

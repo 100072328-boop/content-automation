@@ -1,0 +1,159 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261222-1958848016773224",
+      "work_ref": "#W436",
+      "planning_work": "#W386",
+      "angle_ref": "rss-angle-auto-730988d349b0b50a0dce4766@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2387,
+        "sha256": "bcca61fcc91c8019a5d149fd5efa34f4bcb991c1ed9ca494b793dc4e86b04e29"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3195,
+        "sha256": "78c6c0ff7e199ed1e3e5083fc4a11aa537ba09ca0a910df19fd7311cb5ac9f64"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 155932,
+        "sha256": "0f9fed0c20abb4fcee8e554049b62bf8ae51a30f8731ba647c3eec3348e44b36",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 163029,
+        "sha256": "5158f2344f6c58e462353f745a6dd3ec336c6b570b02437a747292de28259bbb",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 184835,
+        "sha256": "ee012ab647aecf9af30984d5c20c0d20f6ed92091685a8bf96bae61f0b199ce6",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 184876,
+        "sha256": "2f5fd678ebac3205dd31f0f11ed1214fcdca68bdf008d05064f9e6460c33195d",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 234084,
+        "sha256": "3fb87cbe2a9c8d15732f918f13e13d7b4d4d6036b9a3b65a7c009591a9904e3e",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 119574,
+        "sha256": "133ddc37daf1611e841fd0049ed510dc5b3f7bf1c44904f89bd084566ac7cbd7"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Pi Roam：按需造编辑器，同事实时改",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/05",
+    "card_titles": [
+      "Pi Roam：按需造编辑器，同事实时改",
+      "两种起点",
+      "四步，跟着任务走",
+      "临时用，还是长期建？",
+      "先别把个案当答案"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "05",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-730988d349b0b50a0dce4766:announcement@1",
+        "claim": "据TechCrunch · AI报道，据 TechCrunch 对 Earendil 联合创始人 Armin Ronacher 的采访，Earendil 团队曾在字体修改项目中使用 Pi Roam 按需生成字形编辑器，并邀请团队成员实时共同编辑。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。原始事件时间 2026-12-21T17:00:00+00:00，定位：“You can kind of create spin-up software and then wind it down,” he said.\nRonacher also told TechCrunch how an Earendil engineer built a simple first-person shooter game the team was playing together in the office when someone came up with a new boost for the players.",
+        "publisher": "TechCrunch · AI",
+        "source_title": "Earendil releases Pi Roam, an open source agentic operating system | TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+        "source_locator": "For another project, team members were modifying a font, so Pi Roam spun up a glyph editor and colleagues were invited to edit it together live — “rather than me saying, I need a permanent glyph editor that I’m going to create and deploy internally, it would be like, right now we need a glyph editor,” Ronacher explains.",
+        "source_sha256": "a7f817e262bfb14049a28d1ebc263cc9a0acd5d201311bc729af0e018ab6fedf",
+        "source_published_at": "2026-12-21T17:00:00+00:00",
+        "source_ref": "source-rss-auto-730988d349b0b50a0dce4766:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-730988d349b0b50a0dce4766:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T17:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-730988d349b0b50a0dce4766:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-730988d349b0b50a0dce4766:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-730988d349b0b50a0dce4766:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-730988d349b0b50a0dce4766:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-730988d349b0b50a0dce4766:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

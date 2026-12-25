@@ -214,6 +214,34 @@ def parse_receipt(line, flow, work, source, *, root=None):
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
         return None
 
+def broken_receipt(root, flow, work, source):
+    """Recover a bound receipt file saved before an interrupted quality work.
+
+    Harness can stop a work after the quality bot has already saved its
+    structured receipt but before the short link was delivered into the
+    work summary.  Only files bound to this exact work and source package
+    pass parse_receipt(), so an unrelated or stale file cannot be used.
+    """
+    folder = root / RECEIPT_DIRECTORY
+    try:
+        paths = list(folder.glob(f"{work}-*.json"))
+    except OSError:
+        return None
+    valid = []
+    for path in paths:
+        digest = path.name[len(work) + 1:-5]
+        if not re.fullmatch(r"[a-f0-9]{64}", digest):
+            continue
+        link = FILE_PREFIX + json.dumps({"sha256": digest}, separators=(",", ":"))
+        receipt = parse_receipt(link, flow, work, source, root=root)
+        if receipt:
+            try:
+                valid.append((path.stat().st_mtime_ns, path.name, receipt))
+            except OSError:
+                continue
+    return max(valid)[2] if valid else None
+
+
 def receipts(db, matches, root, *, limit=10, now=None, deadlines=None):
     rows = graphic_works(db, matches, root, role="quality")
     if not rows:
@@ -242,9 +270,10 @@ def receipts(db, matches, root, *, limit=10, now=None, deadlines=None):
             continue
         item = {"flow": flow, "work": work, "sourceWork": source_work, "title": package["title"],
                 "at": row["delivered_at"] or row["created_at"], "mode": "内部审阅"}
+        source = review_source(root, source_work, package)
+        interrupted = row["status"] in {"stopped", "failed"} or row["delivery_status"] == "undeliverable"
         if delivered(row):
             line = (row["result_summary"] or "").strip().partition("\n")[0].strip()
-            source = review_source(root, source_work, package)
             receipt = parse_receipt(line, flow, work, source, root=root)
             if now is not None and content_expiry.review_expired(
                     flow, deadlines, package, datetime.fromtimestamp(row["delivered_at"] / 1000, timezone.utc)):
@@ -258,7 +287,13 @@ def receipts(db, matches, root, *, limit=10, now=None, deadlines=None):
             else:
                 item.update(label="质检已回复 · 回执待核对", structured=False)
         else:
-            if row["status"] in {"stopped", "failed"} or row["delivery_status"] == "undeliverable":
+            receipt = broken_receipt(root, flow, work, source) if interrupted else None
+            if receipt and now is not None and row["delivered_at"] and content_expiry.review_expired(
+                    flow, deadlines, package, datetime.fromtimestamp(row["delivered_at"] / 1000, timezone.utc)):
+                receipt = None
+            if receipt:
+                item.update(receipt, structured=True, packageIdentity=package["identity"])
+            elif interrupted:
                 item.update(label="质检工单中断或回复未送达", structured=False)
             else:
                 item.update(label="已送检 · 等待回执", structured=False)

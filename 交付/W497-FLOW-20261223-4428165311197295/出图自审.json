@@ -1,0 +1,1003 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "读01 TASTE：暗黑底、机械线稿和局部橙色标注靠一个拆解对象吸引注意。本文主线是工作流、引用与权限，唯一可画的合规物件并不存在，机械手或装甲反而抢走文本论证。",
+      "limit": "需要清晰机械结构或真实设备作主体；凭空绘制法律机器人会把抽象流程拟物化，并带来具象结构风险。",
+      "treatment": "若用01，会把Quick画成操纵法槌的机械手，Harvey做发光法典，橙色引线指四层；但文章没有机器人或器物，拟物会误导读者把AI当自主法律主体，且不符合简洁证据。"
+    },
+    "02": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读02 TASTE并看W495近期实图：近黑底、骨白巨字、唯一荧光青可清楚排“四层分工”和“引用四步”等剖析信息，任务和结构并非不匹配。",
+      "limit": "02的识别离不开黑场、冷光青和大字信号感，近期W495刚以同一套做六页全暗图卡；连续复用会像同一栏目模板换文案，且暗场警报语气偏事故而非法律复核手册。",
+      "treatment": "若用02，会做黑场“不是AI／是四层分工”，青色编号和引用折返线，P4用青色5→3→1；可读但会与W495的暗场巨字太近，也缺少白纸手册给合规读者的可检查感。"
+    },
+    "03": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "读03 TASTE：Y2K像素界面、命令窗、像素手和复杂游戏化图形；本文是正式企业法务流程，不是复古电脑实验。",
+      "limit": "没有获授权的真实工具界面；伪造Quick/Harvey像素窗口会冒充截图，像素装饰也削弱证据与权限的严肃性。",
+      "treatment": "若用03，会把Quick和Harvey画成两个像素聊天窗，拖放引用卡并游戏化勾选；界面不存在、文字密集且易误读，故不适用。"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "读04 TASTE和真实首图，也实看刚交W496：冷灰纸、深蓝墨、红笔批注很贴合“证据要看引用、律师要核对”，可直接在引用处画红线和复核笔记，是强候选。",
+      "limit": "参考的淡蓝网格、拼贴照片、荧光青和手绘涂鸦不能照搬；更关键是近期W496刚以冷灰底、靛蓝和暗红完成六页医证审阅，若再用同一支红笔，虽然内容不同也会被读成上一期的续页。",
+      "treatment": "若用04，会做冷灰工作纸、极大“先有引用再有判断”，红笔圈出引用四件与“律师复核”并给数据加边注；专业但与我们刚交的W496同属纸面大字+批注，近期辨识挤在一起。"
+    },
+    "05": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "读05 TASTE并实际打开两张参考内页：米白封头、蓝白格纹工作纸、清楚的小标题/编号/方格清单，本来就是让人按步骤看的操作手册。本文是四层职责、两条流程、一组复核点和可用边界，天然是可逐页翻阅的法务运营手册。",
+      "limit": "原手账的格纹、胶带、贴纸、宝丽来照片、圆体和可爱涂鸦不适合企业法务，也没有该等照片授权。必须只迁移蓝白工作纸的手册秩序，不用贴纸和假截图，改为冰蓝底、深海军蓝与唯一柿橙的严肃编辑版。",
+      "treatment": "锁05后做“冰蓝工作纸上的法律运营手册”：P1先把主张压成两行巨字；P2用四行悬挂编号职责表；P3把引用拆四个开放栏目；P4用5→3→1数字序列读合成示例；P5整页反色深海军蓝突出Skill与“判断不由它替代”；P6双栏权限与两段边界。用勾选框、等宽工具标签和细规则线替代手账贴纸，全部是信息。"
+    },
+    "06": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "读06 W111 TASTE并看近期样本：黑银实物、暖橙引线，强在给真实设备做知识图鉴；本文没有可在本地精确复刻的产品或器物。",
+      "limit": "需要经授权真实设备照或可靠结构的原创示意；没有Harvey/Quick界面物件授权，不能把法务软件画成银黑机器。",
+      "treatment": "若用06，会画一台黑银“法律审阅机”，橙线标出Vault、MCP与律师复审点；机器不存在，属于把软件拟造为具象设备，故不选。"
+    },
+    "07": {
+      "grades": {
+        "task": 1,
+        "structure": 1,
+        "tone": 1,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读07 TASTE：暖金舞台、灯光、奖牌/日期铭牌，是活动发布；本文没有活动、奖项、舞台或演出信息。",
+      "limit": "识别依赖灯光、舞台和虚构现场；暖金光效是装饰，且会暗示产品已正式上线而非预览/早期访问。",
+      "treatment": "若用07，会把早期访问做成暖金发布盛典，颁发“3倍效率奖”；报道没有这些事实，也违反不称效果已证实，故不选。"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "读08 TASTE：真实产品静物、亮色开关、真实界面截图与放大标注，适合教已上线产品操作；本文对象是预览中的连接器与两套企业流程。",
+      "limit": "需真实产品界面或获授权截图。简报明确不使用未授权截图，原创界面又不是真实产品；没有产品实物可用，素材可行性不足。",
+      "treatment": "若用08，会做深底琥珀橙大开关封面+白底Quick假截图教程，标五个按钮；必须伪造产品界面才能成立，且文章只是发布方预览说明，不是操作上线，故不选。"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读09 TASTE并看W480、W469近期：暖米纸+大案例很适合知识拆解，两条合成流程和5/3/1数字也能用大案例画面讲。",
+      "limit": "09近期六篇里已占W480与W469两篇，均暖纸大栏目；若再暖米纸，整周会连续三篇同族。案例图鉴偏回顾成功案例，也可能把合成演示读成成绩单。",
+      "treatment": "若用09，会做暖米色“法务案例档案”，贴合成数字框，逐条拆研究/审查流程；它可行且达线，但近期重复高，且没有05蓝白工作纸那么直接对准清单与复核点。"
+    },
+    "10": {
+      "grades": {
+        "task": 1,
+        "structure": 1,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "读10 TASTE：晴朗户外、自然光、人物/作品窗口与获奖展示；本文是室内企业法务、权限与监管边界，没有户外场景。",
+      "limit": "需要授权实拍人物、环境或作品；生成律师/办公室假照片既无授权也无必要。",
+      "treatment": "若用10，会让法律团队站在蓝天下看平板展示Quick，借自然光做明信片；本文没有现场人物或户外事实，假场景会冒充实拍且弱化非法律意见，故不选。"
+    },
+    "11": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "读11 TASTE（历史观察，无本地原图）：米白纤维纸、靛蓝笔触、墨黑朱红，适合温和的人文手工解释；本文偏企业IT治理、权限与流程，需要清晰对照。",
+      "limit": "其标记是书法实物、宣纸纹理与手工笔意；本次无书法或真实纸品授权，强仿古风会显得文艺而非可操作法务手册。",
+      "treatment": "若用11，会以宣纸长卷写“先有引用再有判断”，朱砂批“律师复核”，用毛笔圈四层；字意能讲但难承载五组流程与安全限定，且与平台合规的清晰语气不符，故不选。"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "读12 TASTE：现场实拍、错位人物/团队照片、回形针和便签拼贴，靠真实现场营造故事；本文只有发布方声明，没有可商用现场或团队照片。",
+      "limit": "必须有获授权实拍人物、办公室、会议或实验现场；不得生成假人物与真实案卷，也不能用未授权Quick截图冒充现场。",
+      "treatment": "若用12，会把律师、电脑、保密文件做成现场拼贴加彩色便签讲流程；素材授权为零，容易暴露真实案卷和隐私，且不可生成假现场，故不选。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 5
+      },
+      "evidence": "读13 TASTE并看W471近期：黑底银白大字、亮黄强调、清晰图标与层级，确实适合快速看步骤/对照；本文四层与四引用件可以大编号呈现。",
+      "limit": "高对比榜味容易把内容排成排名或成绩单；本文数字5/3/1只是合成示例，不应做胜负榜。近期W471也刚用过黑银亮黄的大字规格风。",
+      "treatment": "若用13，会把四层做四段大编号银白榜，把5/3/1放大为战绩，亮黄点亮标记；但会把示例输出英雄化，有暗示效率排名风险，且近期同风格密集，故不选。"
+    }
+  },
+  "selected": "05",
+  "selection_scores": {
+    "01": 48.0,
+    "02": 71.0,
+    "03": 46.0,
+    "04": 83.0,
+    "05": 89.0,
+    "06": 55.0,
+    "07": 26.0,
+    "08": 70.0,
+    "09": 80.0,
+    "10": 33.0,
+    "11": 63.0,
+    "12": 47.0,
+    "13": 79.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_2_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "借05的蓝白工作纸与手册索引感：整组以冰蓝#EAF2F5为纸、深海军蓝#0E3B4C为制度墨、唯一柿橙#D45E2B为审阅笔；用页码、悬挂编号、勾选框与细规则线，把四层职责、引用落点、合成示例、Skill和权限做成可逐页翻的操作手册。",
+      "把原手账的格纹、胶带、贴纸、宝丽来拼贴、圆角花字与可爱语气全部去掉：没有照片授权，也不需要用装饰制造亲和力；改用大号无衬线、等宽工具标签、非对称留白和一条深墨反色页建立严肃但亲切的手册节奏。",
+      "逐页按信息任务重新构图：封面用两行口号与关键词索引；职责页用开放四行悬挂表；引用页用四开放列与一条短流程；合成示例用5→3→1数字序列与双栏来源；Skill用整页反色；最后双栏权限和两段运行边界。橙色只标人的判断、复核、注意事项和示例焦点。"
+    ],
+    "avoid": "不复制参考图的蓝白格纹背景、米白波点纸边、手绘箭头、卡通胶带、宝丽来相框、圆角便签、手写花字、人物照片、贴纸或任何品牌标识；不冒用小红书/科技薯样本字样。所有页面为本次自制文字、数字、细线、勾选框与箭头，不用截图、案卷、人物或具象插图。"
+  },
+  "plans": [
+    {
+      "task": "读者能否一眼知道本期讲AWS Quick内置Harvey连接器预览，以及贯穿全文的态度是先有可回查引用、人的判断不被替代？",
+      "focus": "两行166px巨字中的“判断”用唯一柿橙；上左冰蓝纸、下接“发生了什么”和关键词索引。",
+      "question": "读者能否一眼知道本期讲AWS Quick内置Harvey连接器预览，以及贯穿全文的态度是先有可回查引用、人的判断不被替代？",
+      "reading_order": "页眉AWS QUICK×HARVEY与01/06→LEGAL OPERATIONS小标→两行巨字→橙短线+WHAT CHANGED→“Harvey的法律分析，进入AWS Quick工作区。”→三行事实导语→关键词“编排／分析／连接／复用”→页脚。",
+      "must_read": "AWS 2026-12-22发文；Harvey Legal AI connector内置进入AWS Quick行业目录预览；Quick编排、Harvey法律分析与业务数据可结合，MCP连接；这是发布方介绍，非独立验证，不是法律意见。",
+      "relation": "两行166px巨字中的“判断”用唯一柿橙；上左冰蓝纸、下接“发生了什么”和关键词索引。",
+      "disclosure": "页脚全篇：Amazon Web Services｜2026-12-22；发布方文章解读·非独立验证／非法律意见。四层职责来自AWS原文；核心事实为发布方介绍，未经独立验证。",
+      "check_360": "已实际打开最终r6 card-01原图1080×1440与预览-r1的360×480：冰蓝#EAF2F5满底，上方深海军蓝等宽页眉和右上01/06清楚；两行166px“先有引用，／再有判断。”中只有“判断”为柿橙，第二行与橙短线下有呼吸空间；三行“发生了什么”事实导语无裁切；分隔线下四个53px关键词“编排／分析／连接／复用”及橙色斜线完整，页脚左右归因与日期可辨。未见叠字、出框或裁切，360首屏第一眼落在“先有引用，再有判断”。",
+      "style_rule": "选05但不做可爱手账：冰蓝工作纸+深海军蓝大字+唯一柿橙作“判断”审阅笔；以编辑封面而非贴纸拼贴开题，保留手册索引感。",
+      "composition": "1080×1440冰蓝#EAF2F5满幅；页眉深海军蓝mono22与页脚线y84/1336；y126小标；y212、422两行166px深海军蓝巨字，“判断”柿橙；y646短橙线；y682小标、y730/808两行55px事实标题、y900–1025三行31px导语；y1062细线；y1090索引句、y1152四个53px关键词以橙色斜线分隔。",
+      "palette": "冰蓝纸#EAF2F5；深海军蓝主墨#0E3B4C；唯一柿橙#D45E2B只给“判断”、短橙线和关键词间斜线；正文蓝灰#31505C、注记#55717E、线#8FAEBB为中性。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular；两字族，三款OFL1.1 OTF仅运行时栅格化不嵌入。",
+      "five_rules_strategy": "去卡片：全页字/细线/留白，无框无底色容器；去装饰：橙线只引出事实块、橙只标判断与分隔关键词，无渐变/图标/几何纹样；编辑式：166px口号→55px事实→31px导语→25px标签，非居中大留白；克制：一冷纸+一深墨+一橙+中性灰，两字族；逐页单独：本页是命题封面和四关键词目录，不是内部职责表。"
+    },
+    {
+      "task": "读者能否准确将Quick、Harvey、MCP、Skill分别对应编排、法律分析、连接、复用，并不再把整套流程误解成单一模型？",
+      "focus": "104px标题中的柿橙“四层分工”与下方四个大号编号姓名；橙色勾选框点出人的审阅。",
+      "question": "读者能否准确将Quick、Harvey、MCP、Skill分别对应编排、法律分析、连接、复用，并不再把整套流程误解成单一模型？",
+      "reading_order": "02/06→分工小标→两行104px标题→两行导语→四行职责（01 AWS Quick编排／02 Harvey法律分析／03 MCP连接／04 Skill复用）→底部橙勾“下一步仍是人的审阅”→页脚。",
+      "must_read": "Quick是智能体工作区，拆请求、调用Harvey工具、呈递每步供审阅；Harvey法律知识/文档分析/研究源，工具以外仍在Harvey网页app；MCP统一接口，Harvey托管服务器；Skill存步骤、复核点、输出格式；四层皆可跨事项复用，不归并为一个模型。",
+      "relation": "104px标题中的柿橙“四层分工”与下方四个大号编号姓名；橙色勾选框点出人的审阅。",
+      "disclosure": "页脚全篇：Amazon Web Services｜2026-12-22；发布方文章解读·非独立验证／非法律意见。四层职责来自AWS原文；核心事实为发布方介绍，未经独立验证。",
+      "check_360": "已实际打开最终r6 card-02原图与360预览：104px两行标题的橙色“四层分工”够醒目，导语两行完整；四个职责行依次为01 AWS Quick／编排、02 Harvey／法律分析、03 MCP／连接、04 Skill／复用，橙色角色列与深海军蓝姓名错位对齐。r6的细分隔线已落在各行说明下方，不再穿过正文第二行；原图可清楚逐行读完职责和勾选结语“Quick把结果呈上来，下一步仍是人的审阅。”360下四行仍能逐项对应，唯27px说明缩后约9px偏小，属次级小字，主姓名/角色/勾选仍清楚，无叠压裁切。",
+      "style_rule": "用05的蓝白手册纸转为严肃“职责索引页”：四行悬挂编号、粗姓名+橙色角色、细线，不用四张卡片，不用图标。",
+      "composition": "页眉；y126分工小标；y180/308两行104px标题，第二行“四层分工”柿橙；y456两行30px导语；y554墨线；四行y574/734/894/1054，每行x72橙色mono编号、x150 49px姓名、x500 39px橙色角色、x150 y+68起27px正文两行；行间细线y+153；y1226橙勾+“下一步仍是人的审阅”。",
+      "palette": "同一冰蓝/深海军蓝/柿橙系统；正文蓝灰#31505C、细线#8FAEBB；橙只给角色、编号、勾选和结语，不新增颜色。",
+      "typefaces": "同两字族；姓名CJK Bold49、角色Bold39、说明Regular27、编号Mono28。",
+      "five_rules_strategy": "去卡片：四行像开放手册目录，仅横线，无彩色侧卡/圆角/网格；去装饰：编号、勾选框和线都说明层次/复核，无图标；编辑式：第一行x150姓名、x500角色错位，字号104→49/39→27；克制：同三色，角色同色不按模块多色；逐页单独：以职责层级组织而非引用4列/数字5→3→1/反色Skill。"
+    },
+    {
+      "task": "读者能否说出Harvey每条引用具体带回哪四类线索，并理解引用是为了律师在分享前能回到原文，而不是装饰性脚注？",
+      "focus": "106px标题中的柿橙“四样东西”；下方四列悬挂编号与中文术语“文档名／页码／短摘录／原文回链”。",
+      "question": "读者能否说出Harvey每条引用具体带回哪四类线索，并理解引用是为了律师在分享前能回到原文，而不是装饰性脚注？",
+      "reading_order": "03/06→研究工作流假设示例小标→两行标题→两行导语→四列引用落点→横向流程“选对知识源→带引用回答→起草条款→汇成备忘录”→示例说明→橙线下方备忘录声明→页脚。",
+      "must_read": "AWS用假设的跨境税务问题展示：先选英国税法知识源，再带引用回答，由Harvey起草条款、Quick汇成CFO备忘录；每条引用含文档名、页码、短摘录、Harvey原文回链；备忘录标明AI辅助研究不是法律建议，并由英国税务律师确认后再用于招聘决定。",
+      "relation": "106px标题中的柿橙“四样东西”；下方四列悬挂编号与中文术语“文档名／页码／短摘录／原文回链”。",
+      "disclosure": "页脚全篇：Amazon Web Services｜2026-12-22；发布方文章解读·非独立验证／非法律意见。本页特别注明：四项引用内容来自Harvey交给Quick的响应格式；税务案为AWS文中假设示例，由英国税务律师确认。",
+      "check_360": "已实际打开最终r6 card-03原图与360预览：两行106px标题的橙“四样东西”完整；四开放列依次“文档名／页码／短摘录／原文回链”，橙01–04与说明“来自哪一份文件／定位到哪一页／原文的关键句／回Harvey原文”均可读，列间只留短竖线，没有卡片边框。下方39px四步“选对知识源→带引用回答→起草条款→汇成备忘录”在360下仍能顺读、不折行不出框，橙色小箭头位于词间空白；尾部加引43px“AI辅助研究，不是法律建议。”与下一行英国税务律师确认注清楚分开，无压线或遮挡。",
+      "style_rule": "借05手册的分栏方法做“引用解剖页”：四开放列以短竖线分栏而非四张卡，橙色编号与箭头串联步骤，纸张留白理性。",
+      "composition": "页眉；y126研究工作流小标；y188/312两行106px标题；y452两行30px导语；y592墨线→y614小标→四列x72/306/540/774，y674橙mono号→y716 44px术语→y783 25px解释，竖线x-24 y672–806；y840细线→y874说明→y927 39px流程词+橙箭头；y1000两行29px说明；y1120细线→y1152“备忘录写明：”29→y1198 43px加引声明→y1264 27px确认提示。",
+      "palette": "冰蓝纸、深海军蓝字、柿橙仅“四样东西”、四列编号、箭头；正文蓝灰/注记灰蓝/细线浅蓝。",
+      "typefaces": "同两字族；术语CJK Bold44、流程Bold39、声明Bold43、解释Regular与Mono编号。",
+      "five_rules_strategy": "去卡片：四个条目用列对齐和短竖线，不是方框或胶囊；去装饰：竖线/箭头只标列与流程方向，无图标插图；编辑式：106px大标题、四细列、横向流程与底部引语形成不同重量；克制：同一组色，橙只提醒阅读路线；逐页单独：本页是引用的四个落点+流程，非四层职责或示例数轴。"
+    },
+    {
+      "task": "读者能否理解五份协议在Harvey Vault、业务支出表在Quick中匹配的流程，并说出5/3/1仅是合成示例输出、不是命中率或效率承诺？",
+      "focus": "176px“5 → 3 → 1”三个大数字及两个橙色小箭头；其中1为柿橙，下接三列说明，底部橙色勾选框限定合成示例与门槛。",
+      "question": "读者能否理解五份协议在Harvey Vault、业务支出表在Quick中匹配的流程，并说出5/3/1仅是合成示例输出、不是命中率或效率承诺？",
+      "reading_order": "04/06→合同审查合成示例小标→两行标题→导语“数字来自合成示例不是效果统计”→5→3→1及三列单位说明→双栏Harvey Vault与AWS Quick→橙勾底部说明：宽泛赔偿+非纽约/特拉华法；未给门槛时年支出90万美元以上算高；可在提示词自设门槛→页脚。",
+      "must_read": "Vault五份合成vendor协议，附件合成年度支出CSV；Quick先确认Vault与范围；Harvey逐份归纳赔偿条款、管辖法给文档/章节引用并指出缺失；Quick匹配支出数据并标出高支出且宽泛赔偿或非纽约/特拉华法者；这一轮标记3家，其中1家宽泛赔偿且Texas law；未设门槛时Quick视年支出$900k+为高支出；均可自设并是合成示例非效果保证。",
+      "relation": "176px“5 → 3 → 1”三个大数字及两个橙色小箭头；其中1为柿橙，下接三列说明，底部橙色勾选框限定合成示例与门槛。",
+      "disclosure": "页脚全篇：Amazon Web Services｜2026-12-22；发布方文章解读·非独立验证／非法律意见。本页特别注明：5/3/1与90万美元门槛均来自AWS一轮合成示例，不是效果统计或效果保证。",
+      "check_360": "已实际打开最终r6 card-04原图与360预览：上方两行104px标题“把条款结果，／接上业务数据。”与导语“数字来自文中一轮合成示例，不是效果统计。”清楚；176px巨数5、3、1沿同一基线，两个橙箭头只指向右邻数字，三列说明“份合成供应商协议／家被标记／家同时命中两项”与微标未相撞。横线下“在HARVEY VAULT”与“在AWS QUICK”双栏正文和短竖线保持间距。360下5→3→1是第一焦点，底部橙勾和三行限定小注完整可辨，虽有26px小字约8.7px需慢读，但无重叠、溢出或把合成示例读成效果统计的歧义。",
+      "style_rule": "将05手册做成“合成示例的记账页”：用开放数字序列和双栏来源代替战绩榜，勾选框专门标注合成性质、自设门槛与人工复核。",
+      "composition": "页眉；y126合同审查合成示例小标；y188/310两行104px标题；y450两行30px导语；y584墨线；y610三个176px大数5/3/1在x72/390/720，5与3为深海军蓝、1为柿橙，x232–334及x552–652两个橙色细箭头y713；y838三列标签34/40/36px、y890三组mono微标；y934线；y970两栏标题x72/x560，正文y1008起29px；x520 y972–1120短竖线；y1150线→y1170橙勾+26px三行限定。",
+      "palette": "冰蓝纸、深海军蓝5/3、柿橙1与两个箭头/勾选框；正文蓝灰、微标muted、线浅蓝；无绿色绩效/警告黄。",
+      "typefaces": "同两字族；数字Sans Bold176、标题Bold104/34/40/36、正文Regular29/26、微标Mono21/19。",
+      "five_rules_strategy": "去卡片：5→3→1、三列标签和双栏直接排版，无数字卡/边框；去装饰：箭头只表一串示例的漏斗关系，勾选框提示注释，橙只强调1与底部注意事项；编辑式：巨数对微标/正文，左重到右轻，留白充分；克制：同三色；逐页单独：这是全篇唯一数字序列+两来源合成示例页，与P2列表/P3列结构不同。"
+    },
+    {
+      "task": "读者能否明白Skill保存可复用流程与复核点，却不能保证每次输出一致、也不能替代律师复核或成为保密材料存放处？",
+      "focus": "整页深海军蓝反色，154px柿橙Skill与112px浅纸色标题中的柿橙“判断”；右下白字提醒输出可能不同。",
+      "question": "读者能否明白Skill保存可复用流程与复核点，却不能保证每次输出一致、也不能替代律师复核或成为保密材料存放处？",
+      "reading_order": "05/06反色页眉→可复用技能小标→“存下流程，／不存下判断。”→两行导语→细线→左154px Skill与说明、右“同一套指令／输出仍可能不同。”及复核段落→橙线下方“保密材料不放进共享Skill或提示词。”→测试中加载Skill的说明→页脚。",
+      "must_read": "Skill saves repeatable steps/review points/format，同事可复用；AWS测试中Quick调用Harvey工具前加载Skill；同一指令每次输出仍可能变；每份memo及citations须律师复核；保密材料不放共享Skills/prompts。",
+      "relation": "整页深海军蓝反色，154px柿橙Skill与112px浅纸色标题中的柿橙“判断”；右下白字提醒输出可能不同。",
+      "disclosure": "页脚全篇：Amazon Web Services｜2026-12-22；发布方文章解读·非独立验证／非法律意见。本页特别注明：同指令仍可能输出不同及律师逐份复核为AWS原文提醒。",
+      "check_360": "已实际打开最终r6 card-05原图与360预览：全篇唯一深海军蓝#0E3B4C整页反色，浅纸色两行112px“存下流程，／不存下判断。”中的橙“判断”与左下154px橙Skill对比强；两行导语与细线完整。左Skill及说明、右“同一套指令／输出仍可能不同。”及四行复核段分栏清楚，分栏细竖线不压字；橙线下方“保密材料，不放进共享Skill或提示词。”没有遮住上下文，测试注、页脚在360仍可辨。无渐变发光、叠字、裁切或小字不可读。",
+      "style_rule": "用05的工作手册概念做“内封反色页”：深海军蓝当整页底、冰蓝纸色作字，把Skill与判断权衡转为强烈编辑对撞，不复制手账可爱。",
+      "composition": "1080×1440深海军蓝#0E3B4C满底；页眉/页脚浅纸色，橙页码；y126可复用技能小标；y196/326两行112px“存下流程，／不存下判断。”中判断为柿橙；y488–596两行31px导语；y640细线；左x72 y688 154px橙Skill+ y888说明；x560 y700–1100竖线；右x610 y688/752两行46px“同一套指令／输出仍可能不同。”+y838四行29px；y1122线→y1158 38px橙“保密材料…”→y1226 28px测试说明。",
+      "palette": "深海军蓝#0E3B4C整页反色底；字为冰蓝纸色#EAF2F5；唯一强调仍是柿橙#D45E2B（Skill/判断/可能不同/保密提示）；辅助中性浅蓝#C7DCE5及同色细线。",
+      "typefaces": "同两字族；巨型Skill和标题CJK Bold154/112/46/38，说明Regular31/29/28及Mono页眉。",
+      "five_rules_strategy": "去卡片：无框、底色块或分栏卡片，左右靠留白与一条细竖线；去装饰：唯一底色整页反色承担阶段转场与强调“人仍判断”，无渐变/光晕/图标；编辑式：154px Skill对46px警句对29px正文，左大右窄非对称；克制：同一冰蓝/深蓝/橙三色关系反转，仍两字族；逐页单独：全篇唯一反色Skill页，与浅色职责、数字页显著不同。"
+    },
+    {
+      "task": "读者能否分清Vault文档、Harvey History、Quick文档三处落点及各自权限/保留规则，并记住MCP早期访问、美国托管、12区域但仅测试美东、欧盟/澳洲需确认、超时不自动重试？",
+      "focus": "102px“并不是同一条线”中的柿橙“同一条线”；双栏的“文档留在Harvey”与“文档分享跟着Quick”，以及下半早期访问、区域和时间限制。",
+      "question": "读者能否分清Vault文档、Harvey History、Quick文档三处落点及各自权限/保留规则，并记住MCP早期访问、美国托管、12区域但仅测试美东、欧盟/澳洲需确认、超时不自动重试？",
+      "reading_order": "06/06→上线边界小标→两行标题→导语→左栏Harvey Vault/文档落点→右栏AWS Quick/文档分享→细线→接入与运行小标→早期访问/美国托管/12区域/测试美东/欧盟澳洲确认→运行限制/超时/知识源较少/分批→页脚。",
+      "must_read": "Connector acts as signed-in user sees only accessible Vaults/knowledge sources；Vault docs stay Harvey；questions saved Harvey History under retention；Harvey responses in Quick docs follow Quick sharing not Harvey perms；citations include doc/page/excerpt/backlink；MCP early access requires Harvey enable；launch only US-hosted Harvey workspaces；Quick lists12 Regions, tested US East N Virginia；EU/Australia ask AWS；request few minutes, no auto retry；limited sources vs webapp；batch large reviews。",
+      "relation": "102px“并不是同一条线”中的柿橙“同一条线”；双栏的“文档留在Harvey”与“文档分享跟着Quick”，以及下半早期访问、区域和时间限制。",
+      "disclosure": "页脚全篇：Amazon Web Services｜2026-12-22；发布方文章解读·非独立验证／非法律意见。本页特别注明：权限、MCP早期访问、区域与托管、超时说明均为发布时口径。",
+      "check_360": "已实际打开最终r6 card-06原图与360预览：两行102px标题“文档与权限，／并不是同一条线。”的橙“同一条线”完整；导语一行。上段左“文档留在Harvey”52px、右“文档分享跟着Quick”46px，r6已收窄右侧并在Quick后留出右边距，两个主题与双栏短竖线分离，底部正文行末无压线。r6去除了误读为下划线的橙色短线；下段“接入与运行／发布时的边界”两段共六行28px完整，不含URL或CTA。360下主标题、双栏标题、12区域/美东/超时不自动重试等关键词可辨；最低28px底部说明缩后约9.3px、密度最高，需慢读或放大，但未发现叠字、裁切、出框或不可读，属于本轮手机端相对弱项。",
+      "style_rule": "用05蓝白手册末页收束为“审阅边界速查”：双栏对照两个文档世界，下方两段接入与运行限制，靠线、字号与留白而非卡片。",
+      "composition": "页眉；y126上线边界小标；y186/306两行102px标题（“同一条线”柿橙）；y444一行30px导语；y540两栏来源标签，左x72 y582 52px“文档留在Harvey”+y674五行29px正文；右x558 y582 46px“文档分享跟着Quick”（Quick橙）+y658六行29px；竖线x516 y546–934；y954线；y982小标；y1034四行28px接入区域段、y1198两行28px运行限制段；页脚。",
+      "palette": "冰蓝纸、深海军蓝文本；柿橙仅标题“同一条线”和右栏Quick；正文蓝灰、标签灰蓝、细线浅蓝与深墨分隔。",
+      "typefaces": "同两字族；标题Bold102/52/46，正文Regular29/30/28，标签Mono24/25。",
+      "five_rules_strategy": "去卡片：左右权限对照仅一条短竖线，正文下两段只有字号/线，无提示框或圆角胶囊；去装饰：没有锁/云/警告图标或地图，所有文字与线承担事实/层级；编辑式：102px问句、两栏不等字级52/46、底部28px密集限定，留白在上部；克制：同三色同字体；逐页单独：唯一双栏权限+可用性页，不是数字示例/职责表/反色。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "dca1f2193dbf8d926b85c20322272e87bd3f08b813ae2f2e397907d34e327e73",
+        "image_sha256": [
+          "440d323899164c5fb45d68d411844c562614b01e8f051b0262d3a058a40b4351",
+          "9193fc4e0b941c84a2114c2c6a3eb6f1803b3667c39d13fe83ed2fc524337f86",
+          "f79cb974aa2387fdc748b2068725c3dbf19be132ccb94446818dc8e17cc5f06d",
+          "e60567bb3cef8d46040f2975361eec68097459b97ae9c343df3eda5946869321",
+          "a5a96ff271f4fd4ed68682560af52137289b8700376e9cc871e72c8e365efe5c",
+          "241a8a5bc708b7036a62e04bb439f5c585dc83183b74958318a3405a1c113718"
+        ],
+        "reference_path": "小红书五风格-v2/05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_2_科技薯_来自小红书网页版.jpg",
+        "work_ref": "#W497",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "实际打开r6最终card-01原图1080×1440及预览-final的360×480：冰蓝#EAF2F5满幅，上方深海军蓝等宽页眉与01/06页码；两行166px“先有引用，／再有判断。”占据上半幅，只有“判断”是柿橙，与下一行深墨形成强对比。y646细橙线后接小标与55px两行事实标题“Harvey的法律分析，／进入AWS Quick工作区。”，再三行31px事实、四关键词索引和完整页脚。第一焦点是人的判断而非软件炫技；原图和手机宽度下均无叠字、裁切、出框。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "逐张核对最终六张：统一冰蓝纸#EAF2F5、深海军蓝主墨#0E3B4C、唯一强调柿橙#D45E2B，正文蓝灰#31505C、注记#55717E、细线#8FAEBB、深底辅助浅蓝#C7DCE5均属中性阶。橙只承担阅读意义：P1“判断”/短线/关键词斜线；P2四编号、角色词、勾选框与结语；P3“四样东西”、01–04与流程箭头；P4数字1/两箭头/勾选框；P5反色上的判断/Skill/可能不同/保密提醒与页码；P6“同一条线”与Quick。无渐变、发光、玻璃、第二强调色。字体只有Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF，归属CJK Sans与CJK Mono两字族，无额外字体或字重。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "六张统一1080×1440、左右x72–1008、页眉线y84与页脚线y1336，页眉与页脚同基线；内页却各自设计网格：P1 y212/422两行166px巨字、y646短线、y730/808事实、y1062线后四词横排；P2 y180/308两行104px题，四行y574/734/894/1054悬挂编号表；P3 y188/312两行106px题，x72/306/540/774四列、y927四步横排、y1198声明；P4 y188/310题，x72/390/720巨数、y713两箭头、y970/1008双栏；P5深蓝反色，y196/326两行112px题，x72橙154px Skill与x610窄右栏；P6 y186/306两行102px题，x72/558两文档栏与y1034/1198两段边界。基线清楚、留白有意，不是机械居中或全篇同一模板。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "逐张打开最终r6原图并对照预览-final 360核对：P1两行巨字与橙短线、事实标题、三行导语、四关键词均在画布内；P2 r6分隔线在各行说明下方留清，第一行“阅。”及后续各行未触线，底部橙勾与结语完整；P3四列术语/小释与短竖线不相撞，四步箭头只在词间空白，底部43px声明与下一行确认提示分离；P4数字5/3/1与两箭头不穿字，三列标签、微标、双栏和橙勾三行小注均在y1310以上，无叠压；P5反色页橙色Skill、右栏“可能不同”与四行正文、下方橙提醒均未与线或页脚相撞；P6 r6已收窄右题使Quick后留右边距、并去掉会像下划线的标记，双栏正文不压竖线，两段长说明逐行完整无越界。未见缺字、乱码、裁切、非预期覆盖或错位。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "六张主图形语言是文字、编号、细线、勾选框、少量箭头：P1无图表，只有四关键词索引；P2为四层职责开放列表，不画自主机器人或四块互连芯片；P3把每条引用拆成四个文字落点，底部“选对知识源→带引用回答→起草条款→汇成备忘录”是单向阅读流程，仅复述AWS假设例；P4 5→3→1为同一次合成示例的协议数、标记数、同时命中两项数，两个橙箭头表达计数收敛，下方明确非效果统计/保证，无坐标、曲线或伪真实数据图；P5以左右留白/竖线对照Skill与人的判断，不是流程依赖图；P6为两栏文档权限及下方文字限制。全部为抽象信息关系，无具象物体、伪界面、地图、印章或第三方图标。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实际打开预览-final六张360×480并与原图对照：P1口号与关键词、P2四层姓名/橙角色、P3引用四件和四步流程、P4 5→3→1及“不是效果统计”、P5反色Skill与橙提醒、P6标题双栏与“早期访问/美东/超时不会自动重试”等关键词均可辨，主信息无重叠/裁切/出框，手机宽度可独立理解每页任务。扣1档而非满分：27–30px的说明小字在360约9–10px，P4三行限定注和P6下半28px约9.3px的六行运行说明明显最密，需慢读或放大；P1/P5主信息最轻松。小字属需改善的手机阅读负担而非阻断，故mobile=4。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐张打开最终r6六张原图与预览-final360核对关键转录：P1“先有引用，再有判断。”、“Harvey的法律分析，进入AWS Quick工作区。”、编排/分析/连接/复用；P2不是“一个AI”而是四层分工，01 AWS Quick编排、02 Harvey法律分析、03 MCP连接、04 Skill复用，底部橙勾结语；P3一条引用带回文档名/页码/短摘录/原文回链，税务四步和“AI辅助研究，不是法律建议。”；P4“把条款结果，接上业务数据。”、5→3→1、HARVEY VAULT与AWS QUICK双栏及年支出90万美元门槛说明；P5“存下流程，不存下判断。”、Skill、输出仍可能不同、律师复核、保密提醒；P6“文档与权限，并不是同一条线。”、两栏文档落点与早期访问/12区域/测试美东/超时/分批。与定稿正文事实一致，无漏字、错序或异常断词。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "检查定稿正文、六张图卡所有可见文字及360预览：读者可见的标题、摘要/正文、图卡、页脚、尾注只保留发布机构Amazon Web Services、日期2026-12-22与资料归因；不含http(s)、www、来源URL、可点击外链、二维码、来源标题清单或“## 来源/参考来源”分节。十二位数字仅为“12个区域”，90万是金额门槛，均非链接。官方原文HTML、抽取块、URL及哈希仅存工作区证据/自审，不进入交付读者可见正文、PNG、HTML链接或预览正文。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "对照W485/实际抓取AWS官方原文快照（内部aws-harvey-original.html SHA-256 55801cd3…；blocks.txt SHA-256 b6f05964…）核对claim引用的发布方信息：005/007支持Quick×Harvey连接器进入Quick行业目录预览、Quick拆步骤调用Harvey工具并呈递、Harvey知识源及Quick chat/automation结合；009/011支持Harvey网页app仍负责工具外工作、Skill保存团队步骤/复核点/格式并在测试中调用工具前加载；013支持Vault/研究及引用返回Harvey；015–021、031–034支持MCP连接、以登录用户行动、Harvey托管、Quick文档共用设置、引用四件；036–039/046支持早期访问、美国托管、12区域与测试美东；069–075支持假设税务例与律师确认；079–088/091–098支持5份合成Vendor协议+合成支出CSV、3家标记其中1家同时宽泛赔偿/非纽约特拉华法、默认90万美元高支出且可自设、同指令仍可能不同与逐份律师复核；101–108支持限时数分钟/不自动重试/知识源较少/大审查分批。全文保留“发布方介绍、假设/合成示例、不是独立验证/法律意见”的性质，未增确定性收益或效率百分比。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "最终六张实图页脚逐页左侧均为“Amazon Web Services｜2026-12-22”，右侧均为“发布方文章解读 · 非独立验证／非法律意见”；深底P5以浅蓝同文呈现。定稿正文首段明确“Amazon Web Services（AWS）2026年12月22日发文介绍”，图卡P1/P2/P3/P4/P5/P6的发布方来源以页脚与正文“资料归因：Amazon Web Services，2026年12月22日。”保持一致；P3的“AI辅助研究，不是法律建议”明确是AWS示例备忘录的写法，不冒充本稿法律意见。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "全稿定位为发布方文章解读，不是独立测试/验证或法律意见：P1底标发布方解读及非独立验证/非法律意见；P2四层分工明确“AWS文章”归纳；P3、P4分别标“AWS文中的假设示例”“合成示例”并多次说明不是效果统计/保证；P5明确同指令输出仍可能不同、每份memo及引用须律师复核；P6标注“发布时说明与运行条件”。正文第一段说“进入预览”“该MCP服务器仍早期访问”，没有称全面上线、效果已证实、效率提升或正式临床/法律结论；无证据强度夸大。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "关键限定逐项在图文中保留：连接器进行业目录预览而非全面可用；MCP早期访问且Harvey需为工作区开启；连接器只能访问登录用户本就可打开的Vault/知识源；Quick由Harvey响应生成的文档遵循Quick分享设置、不沿用Harvey权限；Vault文档留Harvey、History受保留设置；引用含文档名/页码/短摘录/回原文链接；Skills存流程但输出可能不同且律师逐份复核，保密材料不放共享Skill/提示词；5/3/1只是一轮合成协议+合成支出数据，非保证；未设支出门槛时默认年支出90万美元以上为高支出、阈值可自设；只美国托管工作区、列12区域但文中测试美东弗吉尼亚北部、欧盟/澳大利亚需向AWS确认；单请求限时数分钟且超时不自动重试、知识源可能较少、大范围审查宜分批。无越界承诺。"
+          },
+          "illustration": {
+            "result": "na",
+            "evidence": "六张均为自制纯文字与抽象排版，不含人物、办公室、律师、法槌、天平、机器人、文件照片、真实案卷、软件截图、UI样机、地图、设备、建筑或第三方插画/图库/标志。Skill/Quick/Harvey只以文字出现，橙勾/箭头仅信息符号；没有独立叙事插图，故illustration不适用。图内关系已在diagram与structure_review核查。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "逐张打开最终r6原图与360：每张底部y1336有2px细线，线下左x72为22px“Amazon Web Services｜2026-12-22”、右至x1008为22px“发布方文章解读 · 非独立验证／非法律意见”；P1–P4/P6用深海军蓝线/字或蓝灰字，P5反色用浅蓝线/浅纸或浅蓝字保持可读。六张文案、边距、位置一致，无来源URL、AI参与说明或CTA，360下可辨发布方/日期与性质。"
+          },
+          "replacement": {
+            "result": "na",
+            "evidence": "无占位图、模板图、外链素材、AI生成照片/插图、图库或授权不明材料入稿。六张最终图均由定稿/W497制图.py用Pillow与三款OFL Noto OTF在1080×1440画布原创绘制文字、细线、编号、箭头和勾选框，最终成图为预检/出图-r6并原样复制到定稿；参考05原图、近期对照图与其他成品只用于内部学习/避让，不进入成品，不存在替换真实新闻图或素材的情形。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "页序01/06→06/06、定稿card-01..06、快照images[0..5]与自审image_sha256数组逐张一致。阅读递进：P1先给核心变化和“先引用/再复核”总纲→P2拆Quick/Harvey/MCP/Skill四层职责→P3用假设税务研究说明一条引用的四个落点与四步→P4用合成供应商条款示例说明条款分析与业务支出匹配及数字限度→P5转入反色页讲Skill复用边界与人的判断→P6双栏权限及部署/运行限制收尾。每页承担独立任务，前页提供必要概念、后页不重复数字或职责；未为凑数加封面摘要页。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "按UTF-16实测标题20码元≤20；定稿正文（含空格、换行、标点、资料归因与4个话题标签）998码元≤1000，见W497标题与字数核对r3.json。六张均1080×1440 RGB单帧真实PNG，逐张文件156,997/196,755/201,750/209,999/174,632/284,088字节，均≤12MiB且六SHA-256互异；每张正文条数、视觉计划、claim_refs与页面一致。六张为内容所需且在1–6张内，适配image_note本地内部审阅；没有公众号第二平台版、外链或CTA。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "最终定稿标题“Quick×Harvey：先引用，再复核”，Python实测UTF-16码元20≤20。具体点出核心双方Quick与Harvey及文章主线——先看可回溯引用、再由律师复核；与正文事实和视觉口号一致。未写“上线/已获批/提效X%”等无证据或误导词，未保留内部W编号。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "定稿正文实测998 UTF-16码元≤1000，七段结构：1发布方、日期、连接器进Quick行业目录预览和MCP早期/非法律意见；2四层职责与Skill加载；3假设税务及引用四件；4合成供应商示例与匹配；5Skill复用边界与逐份律师复核；6权限/地域/时间/知识源边界；7资料归因与#企业法务 #法律科技 #AWSQuick #Harvey。与六张图卡主张一致但非逐字堆叠；依据发布方事实并保留限定，无来源URL/链接、无AI参与说明、无建议或CTA。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "检查最终标题、note正文、六图页眉页脚、底注与360预览，没有“AI参与写作/AI生成/本稿由AI制作/自动化创作”等创作过程声明或虚构作者。P3示例中“AI辅助研究，不是法律建议。”是AWS文章对示例税务备忘录内容与用途的说明，属被报道事实及专业限定，不是本稿制作披露；页脚“发布方文章解读·非独立验证／非法律意见”是来源与责任边界。全文结尾停在资料归因与话题标签，无行动召唤、互动诱导或建议段。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "实际打开r6 card-01原图1080×1440与预览-final 360×480：两行166px“先有引用，／再有判断。”中只有“判断”柿橙；细橙线、WHAT CHANGED小标、两行55px事实标题、三行导语、四关键词索引及页脚全部完整，留白充足，无叠字/裁切/出框，首屏立场清楚。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "实际打开r6 card-02原图与360：104px标题、两行30px导语完整；四个悬挂编号行依次为AWS Quick/编排、Harvey/法律分析、MCP/连接、Skill/复用，r6分隔线均在说明末行以下，不再压字；橙勾结语、页脚完整。360下职责行仍能逐项辨认，27px说明约9px偏小属次级字，mobile已扣分，无阻断。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "实际打开r6 card-03原图与360：两行106px标题、两行导语、四个开放列“文档名/页码/短摘录/原文回链”及浅蓝短竖线完整；四步橙箭头流程在360下可顺读不折行；尾部橙线/标签/加引声明/英国税务律师确认提示与页脚间距清楚，无压线、裁切或溢出。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "实际打开r6 card-04原图与360：两行104px标题与合成示例导语清楚；176px 5/3/1中5、3为深海军蓝、1为柿橙，两支橙箭头分处数字空隙，三列标签和微标未撞；Vault/Quick双栏和短竖线清楚；底部橙勾三行小注含“不是效果统计”导语、默认90万美元门槛和可自设限定，原图完整无越界，360小字较密但可辨，不误读为效果数据。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "实际打开r6 card-05原图与360：整页深海军蓝反色，两行112px浅纸/橙字“存下流程，／不存下判断。”、两行31px导语、154px橙Skill、右侧46px警句及四行复核说明、橙线及38px橙提醒、底部测试说明、页脚全部完整；左右以留白/细线区隔不相压，颜色对比强，360无叠字、裁切或出框。"
+          },
+          {
+            "page": 6,
+            "result": "pass",
+            "observed": "实际打开r6 card-06原图与360：两行102px标题、导语、左右来源标签与“文档留在Harvey”52px/“文档分享跟着Quick”46px双标题清楚，r6 Quick后有右边距，双栏正文不触竖线、无下划线式压字；下段接入/运行两段六行28px完整，含早期访问、美国托管、12区域、测试美东、欧盟/澳洲确认、限时/不自动重试、知识源较少/分批。360下小字约9.3px最密，需慢读但可辨，无阻断。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {
+          "W480": "实看W480与本轮最终六张：W480是暖米褐/奶油纸底配橙红与棕黑重笔，以粗手绘括号把自然语言规则横向接到策略，通篇暖旧纸感和横向链状布局。W497是偏冷冰蓝#EAF2F5纸+深海军蓝#0E3B4C+柿橙#D45E2B，P2是竖向悬挂四行职责、P3是开放四列引用+短流程、P5整页深海军蓝反色，图形中没有手绘括号、暖米褐底或自然语言到代码策略的映射链。提示的两个较高网格位在P2/P3，只说明大标题/分栏的粗粒度占位接近，实际主题对象、配色与阅读结构不同，并无照搬。",
+          "W472": "实看W472与本轮最终六张：W472为暗黑底、蓝白代码/终端式版面，含等宽Python命令条目、青蓝箭头和流程报告，主要在暗场讲编写与验证代码。W497除P5一张反色页外均为亮冰蓝纸，P3/P4是法务引用四件与5→3→1合成示例，橙色是唯一暖强调；没有终端窗、代码块、编程命令、青蓝信号色或暗黑技术画风。提示落在P4/其他栏块粗布局，本稿以巨大数字+勾选限定+双栏来源重新构图，实际可见内容/颜色/焦点皆不同。"
+        },
+        "fonts": [
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Bold",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Bold.otf",
+            "bytes": 17002248,
+            "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Bold",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T22:50:56+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W497六张卡片的大号中文与数字粗体：P1“先有引用，再有判断。”和事实标题/关键词，P2“不是‘一个AI’，是四层分工。”与四个角色，P3大标题/引用术语/流程/声明，P4标题与176px“5/3/1”和标签，P5“存下流程，不存下判断。”、154px Skill与提醒，P6标题/双栏题；由定稿/W497制图.py的bold字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Regular.otf",
+            "bytes": 16437364,
+            "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T22:50:56+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W497六张卡片的中文常规与页脚：各页导语、职责说明、四列引用解释、税务示例、合成示例双栏与限定小注、复核段、权限/运行边界段落，以及“Amazon Web Services｜2026-12-22”“发布方文章解读·非独立验证／非法律意见”；由定稿/W497制图.py的reg字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans Mono CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+            "bytes": 16393784,
+            "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans Mono CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T22:50:56+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W497六张卡片的等宽字：页眉AWS QUICK × HARVEY与01/06至06/06页码、各页章节小标、P2橙色01–04编号、P3四列编号与“AI辅助研究”上方的备忘录标签、P4 HARVEY VAULT/HIGH SPEND等微标、P5反色页眉、P6两栏来源标签；由定稿/W497制图.py的mono字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          }
+        ],
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W497",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-23T22:50:56+08:00",
+          "verification_basis": "C03本轮将三款OTF与OFL 1.1原文放于W497定稿/字体原件并逐一重算SHA-256：NotoSansCJKsc-Bold b5f0d1a1…、NotoSansCJKsc-Regular 2c76254f…、NotoSansMonoCJKsc-Regular ec04cc37…、OFL-1.1.txt 6a73f954…。由opsloop.font_license.prepare直接读取实际三款OTF的name表，确认family/style/version为2.004;hotconv 1.0.118;makeotfexe 2.5.65603，license notice载明SIL Open Font License, Version 1.1；实际OFL原文含SIL Open Font License、Version 1.1标题与完整条款。字体未修改，未依赖系统字库。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "与三款字体同批保留的SIL OFL 1.1原文，自只读W493工作草稿定稿/字体原件/OFL-1.1.txt复制到W497定稿/字体原件/OFL-1.1.txt，SHA-256 6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制为根文件字体-LICENSE-Noto-OFL-1.1.txt。",
+            "available_channels": "W497本地内部审阅稿中用于PNG运行时不嵌入字体的栅格化，并按OFL-1.1条款随内部审阅包保留与复制原始字体、OFL许可全文作核验证据；对外的商业使用与再分发仍遵守OFL-1.1，字体不得单独出售，本稿未修改、未改名、未另行转授权。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、图形与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T22:50:56+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W497六张卡片的大号中文与数字粗体：P1“先有引用，再有判断。”和事实标题/关键词，P2“不是‘一个AI’，是四层分工。”与四个角色，P3大标题/引用术语/流程/声明，P4标题与176px“5/3/1”和标签，P5“存下流程，不存下判断。”、154px Skill与提醒，P6标题/双栏题；由定稿/W497制图.py的bold字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T22:50:56+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W497六张卡片的中文常规与页脚：各页导语、职责说明、四列引用解释、税务示例、合成示例双栏与限定小注、复核段、权限/运行边界段落，以及“Amazon Web Services｜2026-12-22”“发布方文章解读·非独立验证／非法律意见”；由定稿/W497制图.py的reg字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T22:50:56+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W497六张卡片的等宽字：页眉AWS QUICK × HARVEY与01/06至06/06页码、各页章节小标、P2橙色01–04编号、P3四列编号与“AI辅助研究”上方的备忘录标签、P4 HARVEY VAULT/HIGH SPEND等微标、P5反色页眉、P6两栏来源标签；由定稿/W497制图.py的mono字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "仅用于W497本地内部审阅稿六张1080×1440 PNG的运行时字形栅格化：定稿/W497制图.py调用本地Pillow，最终成图由预检/出图-r6复制为定稿/card-01.png至card-06.png。字体原件与OFL全文随内部审阅包留存作核验证据，不向读者单独分发，不声称可对外转授权。",
+            "rasterization_statement": "本地Python 3 + Pillow ImageFont.truetype仅把Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形在运行时栅格化为1080×1440 RGB PNG像素。字形未以字体文件、subset或嵌入资源写入PNG或HTML，读者不需安装字体；文字已是PNG像素。",
+            "evaluated_not_loaded": [
+              "系统字库、其他Noto字重、其他未授权字库或第三方品牌字体均未用于W497六张图；实际载入仅下列三款OFL字体。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "b6e48bbdab4dcd04a8e01ae7a2bee9b7ed6ae76f31c1e75ff906b6e2e270c9a7"
+        },
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "440d323899164c5fb45d68d411844c562614b01e8f051b0262d3a058a40b4351",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r6 card-01原图及360：画面仅冰蓝#EAF2F5底、深海军蓝/柿橙/蓝灰文字、标点、x72–1008细横线与页眉/页脚；无人物、软件窗口、机器人、法槌、天平、文件照片、印章、建筑或任何具象轮廓。",
+            "no_object_reason": "本页是纯文字封面与关键词索引，橙短线/字色只作层级；没有描绘物体、角色、器物或算法结构图，故无具象主体，不适用结构、比例、透视、连接四项检查。"
+          },
+          {
+            "page": 2,
+            "sha256": "9193fc4e0b941c84a2114c2c6a3eb6f1803b3667c39d13fe83ed2fc524337f86",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r6 card-02原图及360：仅排文字与数字编号01–04、细横线、页眉页脚以及底部一个橙色勾选框；没有人物头像、机器人、服务器机柜、电脑、连接线或图标。",
+            "no_object_reason": "四层职责以开放文字行表达，勾选框是功能性复核记号，不带实体外形；未画Harvey/MCP/Skill拟物，无具象对象，四项具象检查不适用。"
+          },
+          {
+            "page": 3,
+            "sha256": "f79cb974aa2387fdc748b2068725c3dbf19be132ccb94446818dc8e17cc5f06d",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r6 card-03原图及360：只有文字术语、橙01–04、三条浅蓝短竖线、两条细横线、四个橙色小箭头/三角箭尖与页脚；小箭头是字体箭头符号，不是实物或连接件。",
+            "no_object_reason": "引用四件与税务流程全部用文字、编号、短竖线和排版箭头表示；无PDF纸张、文档图标、锁链、人物或税务/法律器具图像，没有具象主体，四项不适用。"
+          },
+          {
+            "page": 4,
+            "sha256": "e60567bb3cef8d46040f2975361eec68097459b97ae9c343df3eda5946869321",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r6 card-04原图及360：只有冰蓝底文字、巨大数字5/3/1、两支橙色排版箭头、细横线、竖线及底部橙勾；无合同纸张、印章、钱币、计算器、柱状图、人物或真实公司标识。",
+            "no_object_reason": "5份→3家→1家是同轮合成示例的文字数字关系，Vault/Quick是两栏来源标签；箭头与勾选框为抽象信息符号，不描摹任何具象物体，四项检查不适用。"
+          },
+          {
+            "page": 5,
+            "sha256": "a5a96ff271f4fd4ed68682560af52137289b8700376e9cc871e72c8e365efe5c",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r6 card-05原图及360：整页只有深海军蓝底、浅纸/橙/浅蓝文字（含大字Skill）、细横线和一条细竖线；无机器人、芯片、u盘、文件夹、锁、用户头像、灯泡或其他图标。",
+            "no_object_reason": "反色Skill页全由字形与线构成，Skill是拉丁字母术语；左右并置为阅读对照非实体部件连接，无具象主体，不适用四项结构检查。"
+          },
+          {
+            "page": 6,
+            "sha256": "241a8a5bc708b7036a62e04bb439f5c585dc83183b74958318a3405a1c113718",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r6 card-06原图及360：画面仅冰蓝纸底文字、深海军蓝/橙/蓝灰字、细横线、一条浅蓝短竖线及页脚；无锁头、钥匙、服务器、云朵、世界地图、国旗、法院/律所或人物图像。",
+            "no_object_reason": "权限、数据落点及地域/时限全部以文字和双栏表达；竖线只是分栏而不代表管道或连接件，无实体或具象结构可检，四项不适用。"
+          }
+        ],
+        "five_rules_review": [
+          {
+            "page": 1,
+            "de_cardification": "全页开放平面，两行巨字、橙短线、事实段与关键词索引直接排在冰蓝纸上；没有卡片底、边框、圆角、侧边色条、阴影、叠层或重复网格。",
+            "no_ai_decoration": "无渐变、发光、玻璃、装饰几何、胶囊标签或图标；短橙线只承接总纲到事实标题，橙色分隔斜线只分四个关键词，“判断”着色只指向人的审阅，所有线色均有阅读功能。",
+            "editorial_layout": "166px两行巨字占上半、x72左界并保留右侧大幅空场；随后55px事实题、31px三行导语、26px索引句、53px关键词形成强字号级差，重左不居中，非对称留白让口号先被读到。",
+            "visual_restraint": "冰蓝纸#EAF2F5、深海军蓝主墨#0E3B4C、唯一柿橙#D45E2B；正文#31505C、注记#55717E、线#8FAEBB为中性。橙只给判断/短线/斜线；CJK Sans Bold/Regular+一份Mono共两字族，没有为了分区加色。",
+            "page_specific": "本页是命题封面兼四关键词目录：只给“先有引用，再有判断”总纲和事实标题/四词预告，不列职责、引用四件、数字或权限；与大标题的事实内页、反色页迥然不同。"
+          },
+          {
+            "page": 2,
+            "de_cardification": "四层职责是同一纸面的开放悬挂编号行，仅以细横线分隔；没有彩侧卡、圆角框、底面块、悬浮阴影或2×2网格。",
+            "no_ai_decoration": "无图标、机器人线稿、渐变、光斑、胶囊、装饰几何；橙01–04只表顺序、角色词对应职责、底部方形勾选是“人仍审阅”的功能记号，文字与线均传递信息。",
+            "editorial_layout": "104px双行标题后两行30px导语；四行以27px左悬挂橙号起，姓名x150用49px、角色x500用39px形成错位双列，说明x150用27px两行；字号104→49/39→30→27，行间留白与细线形成编辑目录节奏而非均分卡。",
+            "visual_restraint": "沿用冰蓝/深海军蓝/柿橙与蓝灰/细线，角色都用同一柿橙，不为Quick/Harvey/MCP/Skill各配颜色或图标；粗体与常规、CJK Sans/Mono仍两字族，无额外装饰字重。",
+            "page_specific": "本页是四层分工索引，用竖向编号职责表回答谁做什么；既不同P3的四开放列引用+流程，也不同P4的巨数示例、P5的反色Skill和P6的权限双栏。"
+          },
+          {
+            "page": 3,
+            "de_cardification": "四个引用落点是开放四列，以等距列位、共同基线和短竖线区分，不加独立矩形底或圆角卡；下方流程与声明也直接落在同一纸面，仅用横线分段。",
+            "no_ai_decoration": "无文档图标、锁链、纸张插画、发光线或装饰几何；短竖线只分列，橙01–04只表四件顺序，橙箭头只示阅读方向，橙线下的标签、加引声明与律师确认均为信息层级。",
+            "editorial_layout": "106px两行标题后30px两行导语；四列以橙mono小号→44px粗术语→25px常规解释构成三级，短竖线不占卡宽；下半39px四步横排与下方29px解释、底部29→43→27px的声明段落变奏，保持x72主左界而字重变化，非等宽机械分卡。",
+            "visual_restraint": "同冰蓝纸与深海军蓝字，橙仅“四样东西”、01–04、箭头；正文蓝灰、注记/线浅蓝灰。术语/流程/声明共用CJK Sans Bold，解释用Regular，编号与备忘录小标用Mono，不新增色或字体。",
+            "page_specific": "本页专讲“一条引用带回哪四样”并接假设税务研究四步与律师确认；是唯一四列术语解剖+水平流程+加引声明组合，不重复P2职责行或P4数字序列。"
+          },
+          {
+            "page": 4,
+            "de_cardification": "5→3→1、三列标签、双栏来源与底部三行小注均直接开放排版，没有数字卡、底色面板、边框、圆角贴纸或阴影；分隔靠两条浅横线与一条短竖线及留白。",
+            "no_ai_decoration": "无图表外框、进度条、奖牌、警告图标、渐变、光效或胶囊；两橙箭头只表达同一轮示例的数量收敛，橙数字1只强调同时命中两项的焦点，橙勾只引出合成性质与门槛限定，全部承载信息。",
+            "editorial_layout": "104px双行标题后30px导语；176px巨数5/3/1形成全篇最大数字音阶，与34/40/36px三列标签、21/19px等宽微标形成强反差；下方x72左栏较宽/较重、x560右栏轻，底部勾选框后26px小注以高信息密度收束，重心上重下细非机械均分。",
+            "visual_restraint": "冰蓝纸、深海军蓝5/3与标题、唯一柿橙只给数字1、两箭头与勾选框；正文蓝灰、微标muted灰蓝、细线浅蓝，没有用绿/红/黄区分业绩或风险；字体仍两字族，数字与标签同CJK Sans粗体。",
+            "page_specific": "本页是全组唯一用大数字序列讲一轮合成合同审查的工作示例，负责说明5协议→3标记→1同时命中、两个数据来源及非效果统计；不是P2职责表也不是P3引用四件。"
+          },
+          {
+            "page": 5,
+            "de_cardification": "整页以深海军蓝底和文字直接建立左右对照，仅在中央用一条细竖线分栏；没有深色卡片、侧条、圆角框、浮层、阴影或玻璃面板，反色来自整页编辑转场。",
+            "no_ai_decoration": "无渐变、光晕、粒子、霓虹、图标、装饰粗线或假界面；大字橙Skill是主题名词，橙“判断/可能不同/保密提示”是风险与人的判断落点，横竖细线只分区，SKY浅蓝仅作深底上的次级中性字。",
+            "editorial_layout": "112px双行标题占上部，154px橙Skill与x610窄右栏的46px双行警句形成大幅非对称对撞；左文仅两行短注，右文四行复核，再以通栏橙提醒和底部小字收束，字号154→112→46/38→31/29/28→25/24→22形成清晰节奏。",
+            "visual_restraint": "沿用全组同一冰蓝#EAF2F5、深海军蓝#0E3B4C、柿橙#D45E2B与浅蓝中性的关系，仅把底/字明暗反转；无新彩色或字体，粗体Sans与Regular/Mono角色不变。",
+            "page_specific": "全组唯一整页深色反色页，位置在两张示例之后，用强对比让读者停顿于Skill存流程、输出仍可能不同、律师逐份复核与保密边界；与其余五张浅色说明页功能不同，不是每页重复的装饰底色。"
+          },
+          {
+            "page": 6,
+            "de_cardification": "上方两文档世界只用文字、留白和一条浅蓝短竖线对照，下方两段边界直接排在同一纸面；无提醒卡、警告框、胶囊、圆角面板、阴影或色块。",
+            "no_ai_decoration": "无锁、钥匙、盾牌、服务器、世界地图、国旗、警告三角、渐变或装饰线；橙色只点题眼“同一条线”和右栏对象Quick，短竖线是分栏不是锁链/管道，深墨线只分上下段。",
+            "editorial_layout": "102px双行大标题、30px单行导语后进入x72/558双栏；左题52px大于右题46px形成有意不等，左正文29px五行、右29px六行，下方深墨线后25px小标与两段28px密排限定构成“上疏下密”的编辑节奏，重要边界虽小仍完整留在页脚线上。",
+            "visual_restraint": "同冰蓝纸、深海军蓝墨、唯一柿橙；橙只标题“同一条线”与Quick，不为Harvey/Quick分绿蓝、不为警告加黄红；字族仍两套，底部小字使用同一蓝灰而没靠加粗加色堆叠。",
+            "page_specific": "本页是唯一权限/地域/运行边界速查页，用双栏对照Vault文档与Quick分享的不同权限，再以两段接入/运行条件收束；不同于P2职责或P3流程，也非P4示例计数。"
+          }
+        ],
+        "storyboard": {
+          "total_cards": 6,
+          "reason": "定稿正文998 UTF-16码元，信息不是单一事实可一两张讲清，而是六个必须分开的理解任务：①核心变化与“先引用再复核”的总纲；②Quick/Harvey/MCP/Skill四层各自职责；③一条引用的四个具体落点及假设税务研究四步；④合成供应商条款审查中Harvey Vault与Quick支出数据的不同角色、5/3/1和门槛/非效果保证；⑤Skill复用边界、同指令仍可能不同、律师逐份复核与保密材料；⑥Vault文档/Harvey History/Quick文档的不同权限及MCP早期访问、地域/托管、时间与知识源限制。按内容需要六张在1–6上限内：合并①与②会削弱“不是单一模型”的认知，合并③与④会把两类工作流和引用/数字的限定压成一页难读长表，删⑤或⑥会丢失人类复核或权限运行的关键边界；每页一个独立任务，未为凑数重复信息。",
+          "breakdown": [
+            {
+              "page": 1,
+              "role": "封面与总纲：连接器进入Quick行业目录预览，Harvey分析进入Quick工作区；口号“先有引用，再有判断。”和编排/分析/连接/复用四词预告阅读路线；页脚先标发布方/日期/非独立验证/非法律意见。"
+            },
+            {
+              "page": 2,
+              "role": "职责分工：用四行索引说明Quick编排并呈递、Harvey法律分析、MCP统一连接、Skill复用；勾选句指出Quick呈结果后仍由人审阅，避免把四层归成一个模型。"
+            },
+            {
+              "page": 3,
+              "role": "引用与研究工作流：用文档名/页码/短摘录/原文回链四列拆开引用；以假设跨境税务为例串起选知识源→带引用回答→起草→汇成CFO备忘录，保留“AI辅助研究，不是法律建议”与英国税务律师确认。"
+            },
+            {
+              "page": 4,
+              "role": "合同审查合成示例：5份合成供应商协议在Vault分析→3家被标记→1家同时命中宽泛赔偿和非纽约/特拉华法；Quick把发现与合成年度支出表匹配，明确5/3/1为一轮合成示例非效果保证，以及默认90万美元门槛、可自设。"
+            },
+            {
+              "page": 5,
+              "role": "反色Skill边界页：存流程/复核点/输出格式供同事复用，但同一套指令输出仍可能不同；每份备忘录及引用都由律师复核，保密材料不放共享Skill或提示词；以深蓝反色形成阶段停顿。"
+            },
+            {
+              "page": 6,
+              "role": "权限与上线条件：Vault文档留在Harvey并受签署用户可访问范围与保留设置约束；Quick生成的文档遵循Quick分享设置不沿用Harvey权限；MCP早期访问、发布时仅美国托管、Quick列12区域/测试美东/欧盟澳洲需向AWS确认、请求超时不自动重试、知识源可能较少与大审查分批。"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "dca1f2193dbf8d926b85c20322272e87bd3f08b813ae2f2e397907d34e327e73",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "440d323899164c5fb45d68d411844c562614b01e8f051b0262d3a058a40b4351"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "9193fc4e0b941c84a2114c2c6a3eb6f1803b3667c39d13fe83ed2fc524337f86"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "f79cb974aa2387fdc748b2068725c3dbf19be132ccb94446818dc8e17cc5f06d"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "e60567bb3cef8d46040f2975361eec68097459b97ae9c343df3eda5946869321"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "a5a96ff271f4fd4ed68682560af52137289b8700376e9cc871e72c8e365efe5c"
+      },
+      {
+        "image": "card-06.png",
+        "sha256": "241a8a5bc708b7036a62e04bb439f5c585dc83183b74958318a3405a1c113718"
+      }
+    ],
+    "selection_scores": {
+      "01": 48.0,
+      "02": 71.0,
+      "03": 46.0,
+      "04": 83.0,
+      "05": 89.0,
+      "06": 55.0,
+      "07": 26.0,
+      "08": 70.0,
+      "09": 80.0,
+      "10": 33.0,
+      "11": 63.0,
+      "12": 47.0,
+      "13": 79.0
+    },
+    "selected": "05",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W496",
+          "manifest_sha256": "e92fda2ecc2e4f01448d3971685c186904f04f32dad32faef67d0a19a976c817"
+        },
+        {
+          "work": "W495",
+          "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+        },
+        {
+          "work": "W480",
+          "manifest_sha256": "3b9ad610ccf66d296407dd43d161961d17a3ea9a8aeb2ace98afa91af159f6a2"
+        },
+        {
+          "work": "W472",
+          "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+        },
+        {
+          "work": "W471",
+          "manifest_sha256": "1035998e4870600a69aaf283df16ac0fb3621d44b552281cd69f5a6db331af96"
+        },
+        {
+          "work": "W469",
+          "manifest_sha256": "777b9a689f0aeacb63d3f4ae15f68188e86de6787d479a81d9192eee099a6960"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W496",
+          "by_page": [
+            0.603,
+            0.497,
+            0.449,
+            0.58,
+            0.66,
+            0.531
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W495",
+          "by_page": [
+            0.524,
+            0.595,
+            0.479,
+            0.502,
+            0.626,
+            0.36
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W480",
+          "by_page": [
+            0.343,
+            0.656,
+            0.698,
+            0.192,
+            0.461
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W472",
+          "by_page": [
+            0.457,
+            0.656,
+            0.613,
+            0.677,
+            0.537,
+            0.574
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W471",
+          "by_page": [
+            0.429,
+            0.518,
+            0.577,
+            0.575,
+            0.656,
+            0.647
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W469",
+          "by_page": [
+            0.04,
+            0.294,
+            0.254,
+            0.272,
+            0.335,
+            0.388
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [
+        "W480",
+        "W472"
+      ],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "让企业法务、法律科技负责人和信息安全读者清楚说出：Quick、Harvey、MCP、Skill各自做什么；Harvey的引用为何能回到原文；两条AWS示例怎样运转；以及哪些仍要律师判断、哪些受权限/地域/早期访问限制。",
+    "structure": "explain",
+    "anchor": "每份备忘录及引用都要律师复核",
+    "trials": {
+      "05": {
+        "cover": "本次冰蓝工作纸手册封面：实际稿用冰蓝#EAF2F5底，上方深海军蓝等宽页眉与页码；166px两行“先有引用，／再有判断。”，橙色只落“判断”；细橙线后解释Harvey法律分析进入AWS Quick工作区，底下四个关键词索引。",
+        "key_card": "本次P4合成示例：顶部冰蓝底两行104px标题“把条款结果，／接上业务数据。”；下方两个橙色小箭头把176px“5 → 3 → 1”串起，三个数分别标合成供应商协议/被标记/同时命中两项；再以双栏细线分Harvey Vault与AWS Quick，底部橙色勾选框列明合成示例与90万美元门槛的限定。",
+        "reader_check": "已实际打开本轮05最终360×480六张并与原图逐页对照：P1两行巨字与四个关键词一眼可认；P2四行职责能按橙角色/深蓝姓名逐项扫读，27px说明略小；P3四件引用与下方税务流程、加引声明分明；P4的5→3→1和底部橙勾在手机宽度下最有记忆点，小注偏小但可读；P5深蓝反色使Skill和“可能不同”成为强烈停顿，底部橙提醒清楚；P6双栏权限清晰，下半段28px长说明最密，需慢读/放大。整体没有重叠、裁切、出框，主命题、结构、关键限定均可读，故mobile给4（非5）；若只需快速抓住主线，这组手册页的层级与橙色提示比04的连续红笔批注更易区分“工具做什么”与“人复核什么”，且避免与刚交W496的冷灰红批视觉重复。"
+      },
+      "04": {
+        "cover": "若04做同题：冷灰纸底、深靛两行大字“先有引用，／再有判断。”，红笔斜线或圆圈圈住“引用”，页眉为法律工作稿编号，右侧留白像批注栏；与刚交W496同为冷灰纸+靛蓝+红笔大字。",
+        "key_card": "若04做同题：P4合成示例在冷灰底上写大号“5→3→1”，卡红批注圈住1并旁写“示例·非效果”，深靛细线把两处工作流分开；会像医疗审阅稿的红色校对笔，强调质疑而非手册步骤。",
+        "reader_check": "按同一360阅读任务，04的灰纸、靛蓝与红笔能突出复核和边界；但近期W496刚用同一冷灰+红批注体系，连“先引用/再判断”的两行大字节奏都相近，换题后仍易被认成同一期。05的冰蓝工作纸、橙色勾选与反色Skill页更像新手册，且流程/清单在05中更自然。"
+      }
+    },
+    "decision": "按content-first-v2完整评估13套：05得89（5/5/3/5/4）、04得83（4/4/4/5/4）、09得80、13得79、02得71、08得70、11得63，其余低于63。05和04为前二；两者都能讲清流程，04在法务批注的语体上也强，但近期W496刚以04冷灰+红笔交付，连续使用会拥挤。05的蓝白手册/勾选与步骤结构更贴合两条workflow和一条复核链路，经去掉手账的可爱与拼贴、改为严肃冰蓝运营手册后，读者在360下能按标题→编号表→复核勾选顺序快速读懂，故锁05。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W496",
+        "manifest_sha256": "e92fda2ecc2e4f01448d3971685c186904f04f32dad32faef67d0a19a976c817"
+      },
+      {
+        "work": "W495",
+        "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+      },
+      {
+        "work": "W480",
+        "manifest_sha256": "3b9ad610ccf66d296407dd43d161961d17a3ea9a8aeb2ace98afa91af159f6a2"
+      },
+      {
+        "work": "W472",
+        "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+      },
+      {
+        "work": "W471",
+        "manifest_sha256": "1035998e4870600a69aaf283df16ac0fb3621d44b552281cd69f5a6db331af96"
+      },
+      {
+        "work": "W469",
+        "manifest_sha256": "777b9a689f0aeacb63d3f4ae15f68188e86de6787d479a81d9192eee099a6960"
+      }
+    ],
+    "concept": "W497原创视觉是“冰蓝工作纸上的企业法务运营手册”：不用手账贴纸和图片，用冰蓝#EAF2F5纸、深海军蓝#0E3B4C制度墨与唯一柿橙#D45E2B审阅笔，把内容做成一部可逐页翻阅的合规操作手册。橙色只在人的判断、复核勾选和需注意的示例数字上出现；五张浅色页负责拆解，唯一一张整版深海军蓝P5像手册内封，专讲Skill保存流程却不由它替代判断。字形只用Noto Sans CJK Bold/Regular与Noto Mono，图形只用编号、细线、勾选框、箭头和纯文字排版。",
+    "contrasts": {
+      "W496": "W496是04冷灰纸#ECEDE8+深靛#1A2A4E+深卡红#B03641，全六张浅色医学证据审阅，以标题下的细线、悬挂编号和巨型结论逐页批阅。W497改用冰蓝#EAF2F5工作纸+深海军蓝#0E3B4C+柿橙#D45E2B，引入勾选框与等宽手册标签、四层职责行、四列引用解剖、5→3→1数字序列，并有唯一整页深色反色P5；没有红色批改笔，也没有六张全浅的医学批阅结构。",
+      "W495": "W495是02近黑场+骨白巨字+荧光青信号，六页全暗、用口语引语/四站圆节点/大加号/+10%推进。W497仅P5一页反色深海军蓝，其余五页冰蓝纸亮底；强调色是柿橙不是荧光青，没有圆节点轨道、巨型加号或绩效数字英雄页，结构为手册职责表、引用四件、合成数轴和权限双栏。",
+      "W480": "W480是09暖米褐纸+橙红与棕黑，标题/长手绘括号横向展开编码规则翻译链，通篇暖旧纸感。W497是偏冷的冰蓝纸+深海军蓝、全新柿橙，结构是竖排编号手册/四开放列/反色Skill页，没有暖褐底、手绘括号或自然语言到策略的横向映射长链。",
+      "W472": "W472是03暗黑底+蓝白代码/终端/箭头报告，含深底代码块和Python条目。W497不使用暗底技术终端、蓝色代码块、命令或程序输出；主底是浅冰蓝，图形无代码，核心是人工审阅勾选与法务步骤，唯一反色是P5的纯文字Skill说明。",
+      "W471": "W471是13黑银硬件大字榜，黑底白字与亮黄短签强调Exynos规格、CPU/GPU/NPU巨大数字。W497虽用5→3→1数字，但数字为深海军蓝/柿橙标出合成示例的漏斗，并立刻用“不是效果统计”设限；没有黑银机械质感、亮黄、芯片或硬件规格表。",
+      "W469": "W469是09暖米色+深绿/黑重块，使用评分卡、专家档位条与多栏数据表校准评估器。W497为冰蓝工作纸、深海军蓝与柿橙，不用深色块压阵、量表、刻度或专家表格；P2是四行悬挂职责，P3是四件引用成分，P5为深蓝底Skill页，节奏和配色均不同。"
+    }
+  }
+}

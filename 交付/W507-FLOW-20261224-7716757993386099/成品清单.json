@@ -1,0 +1,342 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261224-7716757993386099",
+      "work_ref": "#W507",
+      "planning_work": "#W506",
+      "angle_ref": "rss-angle-auto-a092e0bcda3a71b29cf17305@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2153,
+        "sha256": "04726ff814e3e26a2fd6f803c671b85c03765d1af544ae677f93880f5c8944e5"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3065,
+        "sha256": "7d0c5ac03c0a4c3d27adbfbfaf606b36865745dc563fbf668e6d68b33e152bd4"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 180312,
+        "sha256": "85fafbf8aeb82b9f0239a59ccb106dad0252109905e725723e62100d6e99b447",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 185581,
+        "sha256": "420535428ec25e701b6bbfb5529fdc1da40b2f858e19a20732d3aa4796be4fdb",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 196762,
+        "sha256": "f07439df723202328aae2c717b1363830a5d09c8807c633b3e96eaf70e8b3f65",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 229198,
+        "sha256": "a16be229a018bcd67f1b700d0fcbdbb0e69f384f75869dd235f80e22ba4c3374",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 213773,
+        "sha256": "18467f5ad238f6bd0b8dac9019e8213bd16d185d67e22f72ccc9f8f5cb8eed65",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-06.png",
+        "bytes": 251199,
+        "sha256": "b1f52100ce1cd8ddfd1ecb56d2affcd1a2138bab974c8b4e2b1689b3a387bdf7",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 98376,
+        "sha256": "47dc2f066389c1f5f57dfaee961015e30bd079a6a2e651c7e3800adbf12afe4f"
+      },
+      {
+        "path": "字体-NotoSansCJKsc-Bold.otf",
+        "bytes": 17002248,
+        "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a"
+      },
+      {
+        "path": "字体-NotoSansCJKsc-Regular.otf",
+        "bytes": 16437364,
+        "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+      },
+      {
+        "path": "字体-NotoSansMonoCJKsc-Regular.otf",
+        "bytes": 16393784,
+        "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7"
+      },
+      {
+        "path": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+      },
+      {
+        "path": "字体与许可记录.json",
+        "bytes": 11275,
+        "sha256": "b77b0048760982bd64d9c6616a21760867aaa7a4f885ed2f41ad28dd71ae026e"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AgentCore：护栏检测，网关决策",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png",
+      "card-06.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/13",
+    "card_titles": [
+      "护栏检测，网关决策",
+      "五家护栏，进入同一套策略",
+      "检测在护栏，决定在网关",
+      "先备齐五件事，再谈强制执行",
+      "检测是概率的，执行是确定的",
+      "正式可用，不等于效果已证"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "13",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-a092e0bcda3a71b29cf17305:announcement@1",
+        "claim": "AWS 表示，Amazon Bedrock AgentCore policy 已正式支持第三方护栏，并可在选定的代理动作执行前对提示词、模型响应和工具交互作出一致的允许或拒绝决策。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+        "source_locator": "In June 2026, we announced support for Amazon Bedrock Guardrails in AgentCore policy, a capability of Amazon Bedrock AgentCore and pre-announced support for third-party guardrail providers. At AWS re:Invent 2026, we announced the general availability of third-party guardrails in",
+        "source_sha256": "98088b65728471bf405d87171d08ee1663574eeab64cfd56347f3d80c7d1cc0f",
+        "source_published_at": "2026-12-24T01:38:04+00:00",
+        "source_ref": "source-rss-auto-a092e0bcda3a71b29cf17305:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-a092e0bcda3a71b29cf17305:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-27T01:38:04+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-a092e0bcda3a71b29cf17305:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-a092e0bcda3a71b29cf17305:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-a092e0bcda3a71b29cf17305:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-a092e0bcda3a71b29cf17305:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-a092e0bcda3a71b29cf17305:announcement@1"
+      ],
+      "card-06.png": [
+        "claim-rss-auto-a092e0bcda3a71b29cf17305:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成",
+    "fonts": {
+      "schema_version": "font-license-record-1.0",
+      "work_ref": "#W507",
+      "status": "verified",
+      "record_file": "字体与许可记录.json",
+      "verified_at": "2026-12-24T12:11:58+08:00",
+      "verification_basis": "C03本轮将三款OTF与OFL 1.1原文放于W507定稿/字体原件并逐一重算SHA-256：NotoSansCJKsc-Bold b5f0d1a190a7f9b4…、NotoSansCJKsc-Regular 2c76254f6fc379fd…、NotoSansMonoCJKsc-Regular ec04cc376b34887c…、OFL-1.1.txt 6a73f9541c2de741…。由opsloop.font_license.prepare直接读取实际三款OTF的name表，确认family/style/version为2.004;hotconv 1.0.118;makeotfexe 2.5.65603，license notice载明SIL Open Font License, Version 1.1；实际OFL原文含SIL Open Font License、Version 1.1标题与完整条款。字体未修改，未依赖系统字库。",
+      "license": {
+        "name": "SIL Open Font License, Version 1.1",
+        "spdx": "OFL-1.1",
+        "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+        "source_description": "与三款字体同批保留的SIL OFL 1.1原文，自W501内部审阅稿定稿/字体原件/OFL-1.1.txt只读复制到W507定稿/字体原件/OFL-1.1.txt，两处哈希同为6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制为根文件字体-LICENSE-Noto-OFL-1.1.txt。",
+        "available_channels": "W507本地内部审阅稿中用于PNG运行时不嵌入字体的栅格化，并按OFL-1.1条款随内部审阅包保留与复制原始字体、OFL许可全文作核验证据；对外的商业使用与再分发仍遵守OFL-1.1，字体不得单独出售，本稿未修改、未改名、未另行转授权。",
+        "conditions": [
+          "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+          "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+          "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+          "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、线条箭头与三款OFL字体",
+          "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+        ],
+        "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+        "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+        "sublicense_under_other_license": false,
+        "license_header_markers_verified": [
+          "SIL Open Font License",
+          "Version 1.1"
+        ]
+      },
+      "fonts": [
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Bold",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Bold.otf",
+          "bytes": 17002248,
+          "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Bold",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-24T12:11:58+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "W507六张卡片的大号中文与数字粗体：P1 AgentCore与两行主命题；P2–P6各页主标题、关键判断词、巨大数字、流程动词、结果词与题眼；由定稿/W507制图.py的bold字号运行时栅格化。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Regular.otf",
+          "bytes": 16437364,
+          "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-24T12:11:58+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "W507六张卡片的中文常规正文、说明与页脚：P1导语；P2五家名单与检测对象说明；P3请求链路说明；P4前置条件与部署说明；P5边界说明；P6证据边界正文，以及各页“Amazon Web Services｜2026-12-24”“官方公告解读 · 非独立实测”；由定稿/W507制图.py的reg字号运行时栅格化。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans Mono CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+          "bytes": 16393784,
+          "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans Mono CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-24T12:11:58+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "W507六张卡片的等宽字：页眉AGENTCORE／POLICY NOTES与01/06至06/06页码；英文小标、流程步骤编号01–05、状态词ALLOW／DENY／LOG_ONLY等；由定稿/W507制图.py的mono字号运行时栅格化。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        }
+      ],
+      "renderer_and_scope": {
+        "rasterization_only": true,
+        "font_files_embedded_in_png_or_html": false,
+        "embedded_font_objects": false,
+        "usage_scope": "仅用于W507本地内部审阅稿六张1080×1440 PNG的运行时字形栅格化：定稿/W507制图.py调用本地Pillow，将各轮渲染输出到预检/出图-rN，定稿采用轮次原样复制为定稿/card-01.png至card-06.png。字体原件与OFL全文随内部审阅包留存作核验证据，不向读者单独分发，不声称可对外转授权。",
+        "rasterization_statement": "本地Python 3 + Pillow ImageFont.truetype仅把Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形在运行时栅格化为1080×1440 RGB PNG像素。字形未以字体文件、subset或嵌入资源写入PNG或HTML，读者不需安装字体；文字已是PNG像素。",
+        "evaluated_not_loaded": [
+          "系统字库、其他Noto字重、其他未授权字库或第三方品牌字体均未用于W507六张图；实际载入仅下列三款OFL字体。"
+        ],
+        "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+      },
+      "evidence_location": {
+        "record_file": "字体与许可记录.json",
+        "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+        "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+        "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+        "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+      },
+      "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+      "record_sha256": "b77b0048760982bd64d9c6616a21760867aaa7a4f885ed2f41ad28dd71ae026e"
+    }
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

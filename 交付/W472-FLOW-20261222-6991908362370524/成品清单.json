@@ -1,0 +1,341 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261222-6991908362370524",
+      "work_ref": "#W472",
+      "planning_work": "#W424",
+      "angle_ref": "rss-angle-auto-0f012c7b261fb0008d229db5@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2329,
+        "sha256": "01928733c90eb5839254c763b4d546472be101860e0fb78e347e9a5cdbe6e2ae"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3315,
+        "sha256": "f22a8e2d4e53919259ef0be5032458e72ab6c8329f56b0238492b33e447cd689"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 153228,
+        "sha256": "922b4991079b0b283acec82daf3e45a004ddbe63ba00d5fd111d16c2d591991e",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 231882,
+        "sha256": "977f1184c2f724b0b955092f4d177f7d318df69f51c3ef2b2fa1b10d12f1b324",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 243126,
+        "sha256": "35efd7e0acfc1013468ddc18e58e5182e4ee79b36fcd68dc3277d908583c1caa",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 219434,
+        "sha256": "66eacfbe59b323b0302b2437eb4924acae8f1d63da909e70faca2b39deb2cde1",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 249075,
+        "sha256": "ceb7ac98094fa9ba150a57a31c5a0c4aaecc5116e6755252fbd5020b22fc5acb",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-06.png",
+        "bytes": 207462,
+        "sha256": "b6fb2ed02b08d34e2b6c0744fcc49ba4ab2350d2a8a5a0d8f129b7ec85fc830c",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 99091,
+        "sha256": "c9de965258fd473e312c2c184fb0453dc4188c6a88682ed46754430a8cf0822e"
+      },
+      {
+        "path": "字体-NotoSansCJKsc-Bold.otf",
+        "bytes": 17002248,
+        "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a"
+      },
+      {
+        "path": "字体-NotoSansCJKsc-Regular.otf",
+        "bytes": 16437364,
+        "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+      },
+      {
+        "path": "字体-NotoSansMonoCJKsc-Regular.otf",
+        "bytes": 16393784,
+        "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7"
+      },
+      {
+        "path": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+      },
+      {
+        "path": "字体与许可记录.json",
+        "bytes": 10704,
+        "sha256": "2722ff884702f00e59ca7973b0f1a9ae9569b3528092acc65d49bba94c30afa8"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "SLIM：先跑通Python再迁ETL",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png",
+      "card-06.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/03",
+    "card_titles": [
+      "先跑通 Python，再迁 ETL",
+      "难点不在改写语法，而在行为有没有被跑过",
+      "三个智能体阶段：先写 Python，再生成管道",
+      "模型在会话里推理，流程在代码里把关",
+      "每一步都能回到原逻辑，且只从元数据出发",
+      "先看验证边界，再谈迁移方法"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "03",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-0f012c7b261fb0008d229db5:announcement@1",
+        "claim": "据 AWS 官方技术文章介绍，SnapLogic Intelligent Modernizer 在 ETL 迁移过程中，先由 AI 智能体为各项集成工作流生成可运行、可测试的 Python 参考实现，再由后续智能体生成目标平台的数据管道，并记录其与原始工作流在行为上的一致之处和差异。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/",
+        "source_locator": "It captures the integration’s behavior in a form that can be run and tested, before any SnapLogic pipeline exists.\nProduce the SnapLogic pipelines – A further agent turns the reference implementation into SnapLogic validated assets, and compares them with the original, documenting alignment and divergence from the original behavior.",
+        "source_sha256": "601207b74e55f1bd814384da39f62d66a9bde5e7ecb432df58fa8b6259dfc3e9",
+        "source_published_at": "2026-12-21T19:48:44+00:00",
+        "source_ref": "source-rss-auto-0f012c7b261fb0008d229db5:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-0f012c7b261fb0008d229db5:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T19:48:44+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-0f012c7b261fb0008d229db5:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-0f012c7b261fb0008d229db5:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-0f012c7b261fb0008d229db5:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-0f012c7b261fb0008d229db5:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-0f012c7b261fb0008d229db5:announcement@1"
+      ],
+      "card-06.png": [
+        "claim-rss-auto-0f012c7b261fb0008d229db5:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成",
+    "fonts": {
+      "schema_version": "font-license-record-1.0",
+      "work_ref": "#W472",
+      "status": "verified",
+      "record_file": "字体与许可记录.json",
+      "verified_at": "2026-12-22T22:43:22+08:00",
+      "verification_basis": "W472回执纠正：把W470已交付原样的3个OTF及OFL-1.1.txt逐字节复制到W472定稿/字体原件/，核对文件名、大小与SHA-256均与W470交付一致。W472交付程序直接读取三个实际OTF的OpenType name表，验证family/style/version、name_id_13的SIL OFL 1.1声明及OFL原文标记。未修改字体，未使用系统字库；W472未重绘六图。",
+      "license": {
+        "name": "SIL Open Font License, Version 1.1",
+        "spdx": "OFL-1.1",
+        "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+        "source_description": "与字体原件同批保留的SIL OFL 1.1原文；W472回执纠正自W470已交付包字体-LICENSE-Noto-OFL-1.1.txt及W470定稿-r1/字体原件/OFL-1.1.txt逐字节复制到W472定稿/字体原件/OFL-1.1.txt，SHA-256均为6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制入根目录。",
+        "available_channels": "SIL OFL 1.1：可免费使用、研究、复制、修改，并可随软件捆绑、嵌入或再分发（含商业软件）；字体本身不得单独出售；再分发须附版权声明与OFL原文，修改版须继续适用OFL 1.1，不得用保留字体名或作者名背书。本包为内部审阅证据，不用于公开分发字体。",
+        "conditions": [
+          "字体本身不得单独出售；可随软件捆绑、嵌入或再分发经修改或未修改的副本。",
+          "再分发须附版权声明与SIL OFL 1.1原文，不得改用其他许可。",
+          "修改版须继续适用SIL OFL 1.1，并遵守保留字体名与不得背书条款。",
+          "用字体生成的文档/图像不因OFL要求改为OFL；本稿仅内部留存经W470字体栅格化的PNG，字体未嵌入图卡或HTML。"
+        ],
+        "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+        "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+        "sublicense_under_other_license": false,
+        "license_header_markers_verified": [
+          "SIL Open Font License",
+          "Version 1.1"
+        ]
+      },
+      "fonts": [
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Bold",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Bold.otf",
+          "bytes": 17002248,
+          "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Bold",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-22T22:43:22+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "P1–P6的中文粗体主标题、关键词、栏头、阶段/约束标题与重点结论；字形来自W470制图-r1.py的font(bold,size)运行时栅格化，W472复核并原样复用成图。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Regular.otf",
+          "bytes": 16437364,
+          "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-22T22:43:22+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "P1–P6的中文正文、导语、图卡说明、边界注、图注与页脚机构/日期；字形来自W470制图-r1.py的font(reg,size)运行时栅格化，W472复核并原样复用成图。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans Mono CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+          "bytes": 16393784,
+          "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans Mono CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-22T22:43:22+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "P1–P6的页眉页码、题头编号、英文标签、大号01/02/03阶段编号、状态微标与工程符号；字形来自W470制图-r1.py的font(mono,size)运行时栅格化，W472复核并原样复用成图。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        }
+      ],
+      "renderer_and_scope": {
+        "rasterization_only": true,
+        "font_files_embedded_in_png_or_html": false,
+        "embedded_font_objects": false,
+        "usage_scope": "W470已交付并在W472原样复用的六张PNG（P1–P6）文字运行时栅格化来源；W472仅逐字节复制成图，未重绘。字体文件未修改、未嵌入PNG/HTML/正文；字体原件与OFL 1.1原文仅作内部审阅包许可核验附件原样保存，不用于公开发布或单独字体分发。",
+        "rasterization_statement": "W472复用的六张1080×1440 RGB单帧PNG由本地Python 3 + Pillow ImageFont.truetype载入下列3个实际OTF字形运行时栅格化而成；W472未重新渲染。未载入系统字库或第4个字体，未嵌入字体到PNG/HTML。",
+        "evaluated_not_loaded": [
+          "系统字库、其他Noto字重或其他字体未用于本稿六张图；实际原图字形来源仅上述3个OTF文件（两字族）。"
+        ],
+        "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+      },
+      "evidence_location": {
+        "record_file": "字体与许可记录.json",
+        "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+        "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+        "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+        "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+      },
+      "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+      "record_sha256": "2722ff884702f00e59ca7973b0f1a9ae9569b3528092acc65d49bba94c30afa8"
+    }
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

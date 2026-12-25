@@ -1,0 +1,997 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读01 TASTE与近期实图：暗黑底、电光青机械线稿、HUD和机械手是主角，适合硬件/黑客松叙事。本文主要是监管阶段、研发辅助与企业口径，没有可作视觉主角的设备或实体。",
+      "limit": "识别依赖机械手、设备或线框硬件，需具象结构依据与授权；本稿不能为赛博感捏造实验机器人、细胞机械或FDA设备。",
+      "treatment": "若用01，会把启元画成操纵培养舱的线框机械手，以HUD标出1444与400亿；但报道没有该设备或界面，机械手既不解释IND边界又引入具象结构负担，故不选。"
+    },
+    "02": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读02 TASTE并看W495近期实图：近黑、骨白巨字、唯一蓝青高光很能把警示句喊出来。本文的“不等于”与“先拆口径”也能用对撞大字组织。",
+      "limit": "02的上一成品W495刚以黑场青字处理六页信息；若再用，近黑+荧光青会与近期形成明显同族。此外暗场不适合承载多层企业口径细字。",
+      "treatment": "若用02，会做黑场“IND不是疗效”的骨白巨字与青色“不等于”，P5用青色3至5倍对撞红缺口；信息可读但会复刻W495的暗黑信号台气质，故作为第二对照而非锁定。"
+    },
+    "03": {
+      "grades": {
+        "task": 1,
+        "structure": 1,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读03 TASTE：黑底Y2K CRT、像素手、假命令窗与像素图标，面向独立Demo征集或游戏实验。本稿是临床阶段与企业声明核读，气质不合。",
+      "limit": "没有真实终端、代码输出或像素资产；伪造CRT窗口会误导为真实研发界面，像素风也会轻佻化IND与动物证据层级。",
+      "treatment": "若用03，会把“1444套流程/400亿预测”做成复古终端命令，甚至用像素药丸当图标；这些界面与符号原报道没有，等于造假并增加装饰，故不选。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读04 TASTE并实际打开首张参考：冷灰工作纸、深蓝重墨、红色铅笔批注，天然适合“审阅证据、拆企业口径”。本文的IND/动物/人体三层、3至5倍限定、双模型分工，都可用深靛主断言+卡红边界的编辑批注语法。",
+      "limit": "原稿的淡蓝方格、荧光青块、白纸拼贴和手写红框若全搬会变成装饰纸片，与去卡片、去装饰冲突；W463近期也用了04的浅色工作稿，所以必须舍弃拼贴和网格，重新设计冷灰大留白+靛蓝/深卡红的临床批阅版式。",
+      "treatment": "锁04但不复刻拼贴：以冷灰纸#ECEDE8、深靛#1A2A4E、唯一卡红#B03641和等宽编号做“临床证据审阅稿”。P1巨字“拿到IND，不等于疗效”；P2双栏规模；P3红箭头仅表示启元辅助方向；P4三层证据；P5拆3至5倍口径；P6归元/启元对照。全用字、细线、编号、单个功能箭头与不等号，不加半调图、纸片或装饰。"
+    },
+    "05": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "读05 TASTE：奶油纸、蓝白活页夹、格纹、便签、胶带和圆体，是亲切手账教程。本文读者是生物医药与产业从业者，重点是证据等级，不是生活记录。",
+      "limit": "识别依赖手写圆体、便签/胶带/活页等手账容器和素材；本稿现只有三款Noto字体且不用未经许可见解贴纸，圆润语体会弱化IND风险边界。",
+      "treatment": "若用05，会把“三件辅助事”做三张蓝白便签、把“3至5倍”写成可撕优惠券；这会把企业未验证口径娱乐化，且便签是纯容器，违反去卡片去装饰，故不选。"
+    },
+    "06": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "读06 TASTE并看近期样本：黑银真实硬件、暖橙引线指认部件，需要一件可拍摄或结构可靠的设备作封面焦点。本文没有硬件、产品或现场照片。",
+      "limit": "06的识别依赖具体器物和黑银材质；虚构培养设备或药物包装会冒充真实产品，且本稿无相应结构参考与授权。",
+      "treatment": "若用06，会画一台黑银自动细胞培养仪，用橙线标出分子组合、剂量、节点；但启元是软件模型而非具名仪器，这会把软件贡献误画成硬件且捏造结构，故不选。"
+    },
+    "07": {
+      "grades": {
+        "task": 1,
+        "structure": 1,
+        "tone": 1,
+        "assets": 1,
+        "mobile": 2
+      },
+      "evidence": "读07 TASTE：深棕舞台、暖金灯光、立体道具与活动铭牌，是发布会/活动海报语体。本文没有活动、舞台、奖项或报名信息。",
+      "limit": "识别需要舞台光、立体道具和活动字段，本稿既无事件也无授权照片；暖金灯光是纯装饰，与五规范冲突。",
+      "treatment": "若用07，会把FDA IND做成暖金揭幕舞台与“获批”横幅，把3至5倍做奖牌；但报道是企业宣布获得试验许可而非上市庆功，这会夸大阶段并制造虚假现场，故不选。"
+    },
+    "08": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 1,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读08 TASTE：产品或软件操作教程，以真实界面、静物与放大标注教用户完成设置。本文没有产品界面、操作入口或经授权截图。",
+      "limit": "需真实产品或界面作为读图对象；本稿没有App/官网截图授权，也不能伪造IND批件、实验记录或药盒，步骤教程语气不适合证据解读。",
+      "treatment": "若用08，会做“三步看懂FDA IND”白底教程，放仿官网许可截图与三张检查卡；但原报道没有可截图界面，仿界面会误导真实状态且卡片化，故不选。"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "读09 TASTE并看W469/W480近期实图：暖纸、大字、大案例的编辑版面适合知识解读，可承载“IND不等于疗效”的总题与多项口径，移动端大字也稳。",
+      "limit": "09在近期已有W480与W469同族暖米纸大案例，辨识上连续；若再用暖纸大栏目，容易与本稿04的临床批注近邻。其稳重大案例语体也可能让“批注/纠偏”的锐度不足。",
+      "treatment": "若用09，会做暖米色“新药临床档案”：封面上方粗体启示句，中段以暖纸大栏列1444/400亿，P4用三份档案样章分层，P5用口径对照票据。可读但更像回顾案例集，红色警示不突出，且近期同风格密集。"
+    },
+    "10": {
+      "grades": {
+        "task": 1,
+        "structure": 1,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "读10 TASTE：清爽户外、自然光、人物/作品窗口，以真实现场摄影和轻松生活感取胜。本文是实验室研发与监管证据，没有户外或人物照片。",
+      "limit": "需要授权实拍人物/场景；凭空生成患者、研究员或实验室会触碰真实人物/场景与具象结构，轻松语体也不适合不造成医疗希望的要求。",
+      "treatment": "若用10，会拍式呈现“阳光实验室里的研究员与培养皿”；但原文没有人物授权照、团队也没有可核实实验室画面，生成会冒充实拍且暗示具体场景，故不选。"
+    },
+    "11": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "读11 TASTE：纸墨人文与手工编辑，黑白或深墨大字、温暖纸感、长读与留白，适合有文化反思的长文；本文偏临床证据清单，需冷峻、精确的层级。",
+      "limit": "识别靠纸墨手作质地与较慢的文学节奏，缺少编号核验和审稿标记；如加手写圈改又会与04相似且未必要。",
+      "treatment": "若用11，会写“一个‘不等于’的背后”式长篇手记，把IND、动物、人体排成三段人文随笔，配留白与拉页；对短图卡来说信息密度偏低，难把3至5倍生产口径快速钉清，故不选。"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "读12 TASTE：现场杂志实拍拼贴，以真实人物、论文/设备照片叠贴与手写便签营造现场。本文只有文字报道与企业口径，没有可商用现场素材。",
+      "limit": "证据层级依赖科研团队/动物/实验室等具象照片；本稿无这些实拍或生成授权，虚构人物或动物实验照不能充当报道图。",
+      "treatment": "若用12，会把“企业口径/动物结果/未证实人体”做红黄绿三张现场便签拼贴，背后贴论文与小鼠照片；这些材料既未获授权也无原始图像依据，故不选。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "读13 TASTE并看W471近期：高反差榜单、超大数字与黑银亮黄，具有强排行/规格表语法。本文确有3至5倍、1444、400亿等数字可做成对撞。",
+      "limit": "榜单语法容易把尚未验证的生产/预测数字排成“冠军成绩”或把证据层级误读成优劣排名；黑银亮黄也在W471近期用满，且其硬朗规格感偏离生命科学证据审阅。",
+      "treatment": "若用13，会把四层证据做从高到低的榜单，给III期/上市留空位并以亮黄突出3至5倍；但报道只有IND、动物与人体未知，排成排行榜可能暗示临床等级或疗效已得分，故不选。"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 40.0,
+    "02": 66.0,
+    "03": 30.0,
+    "04": 90.0,
+    "05": 46.0,
+    "06": 38.0,
+    "07": 23.0,
+    "08": 31.0,
+    "09": 86.0,
+    "10": 33.0,
+    "11": 74.0,
+    "12": 52.0,
+    "13": 82.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "借冷灰工作纸作安静底、深靛墨写主叙事、卡红只标风险边界与企业口径：红是批注笔不是第二主色，不复制原稿的淡蓝方格、荧光青块、白纸拼贴或手写涂鸦。",
+      "把小型证据批注转为大字号临床审阅稿：每页仅一块主关系（结论对撞、训练/预测双栏、单箭头辅助链、三层证据、倍数拆解、双模型对照），靠字号、留白、细线与悬挂编号分层，不造卡片容器。",
+      "保留印刷批注的理性节奏但去除具象素材：不画人、器官、细胞、动物、药物、FDA徽标、实验或假界面；只用文字、细线、编号、一个功能性箭头及不等号，每条待核口径标明IT之家/企业口径/未独立验证。"
+    ],
+    "avoid": "不复制参考图的文字、标识、人物、半调照、拼贴纸片、淡蓝方格墙纸、荧光青高亮、红框白角点和手写批注；不造患者、科研人员、动物、细胞显微图、药盒、批件或临床界面。冷灰纸、靛蓝字、卡红批注与等宽编号为本次原创转译；遵守五规范：无渐变/发光/圆角胶囊/装饰几何，全篇一主色一强调色加中性色、两字族，逐页单独设计。"
+  },
+  "plans": [
+    {
+      "task": "封面先立住主事实与第一认知边界：启元辅助研发的帕金森干细胞候选药获FDA IND，但IND不是疗效证明。",
+      "question": "读者能否一眼分清“获得临床试验许可”与“已经证明疗效”，并知道这是IT之家转述阿里达摩院与西湖大学团队的企业披露？",
+      "focus": "两行154/150px巨字“拿到 IND，／不等于疗效。”，红色只落在“不等于”。",
+      "reading_order": "页眉启元/ALC01/FDA IND与01/06→红字眉题“AI干细胞制药／拿到临床许可之后”→两行结论巨字→细线→三行报道事实→细线→“读这条新闻，先分清三件事”与01–03三条→IND底注→页脚。",
+      "must_read": "IT之家12月23日报道，阿里达摩院宣布，西湖大学刘晓东团队基于共同开发的“启元”模型研制的帕金森干细胞候选药ALC01获FDA新药临床试验许可（IND）；IND可开展临床试验但不是上市批准，不等于人体疗效；报道未给出人体临床结果；企业披露与科研团队介绍未经独立验证。",
+      "relation": "第一行“拿到IND，”是新闻主事实；“不等于疗效。”是全文阅读前提，红色否定词把监管阶段与疗效结论隔开。下方三条是这三层信息的预告，后五页逐一展开，不是三个并列结论。",
+      "disclosure": "页眉页脚保留IT之家与2026-12-23及“报道解读·企业口径，未独立验证”；P1底注解释IND性质；无来源URL、无AI参与说明、无CTA。",
+      "check_360": "已实际打开预览-r1的360×480与同版r7原图1080×1440：360下两行巨字“拿到IND，不等于疗效”仍第一眼先读，深靛与卡红的“不等于”对比强；三行导语可读，三条红编号提醒逐行清楚，页底IND限定可辨。无叠字、缺字、压线或出框。",
+      "style_rule": "锁04的冷灰纸/深靛墨/卡红批注，但去原稿方格、荧光青、白纸拼贴和手写装饰；把参考的审稿纸气质改为纯文字巨字与编号的临床证据首屏。",
+      "composition": "1080×1440冷灰#ECEDE8满幅开放纸面，x72左界/x1008右界细线。y132红字眉题；y198起两行154/150px巨字占上半左，右留空；y614细线；y664三行33px报道事实；y868细线；y902红色“读这条新闻…”与y960/y1028/y1096三条悬挂编号结论；y1258底注；页脚。",
+      "palette": "冷灰纸#ECEDE8；主色深靛蓝#1A2A4E；唯一强调卡红#B03641只给“不等于”、眉题/提示/编号与第三层提醒；正文slate#3F4A5A，注记muted#5F6B7A，线#96A0AA。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular；两字族，OFL 1.1，仅运行时栅格化。",
+      "five_rules_strategy": "去卡片：全页开放文字、细线和留白，没有框或底色块。去装饰：红只承担否定与风险，无图标、无装饰图形。编辑式：154px vs33px vs22px层级，非对称右留空。克制：单一靛蓝主色+卡红强调+中性灰。逐页单独：本页是靠两行结论大字与三条预告的封面，不套内页模板。"
+    },
+    {
+      "task": "解释启元在建模什么：从单次操作反应到整套干细胞制备流程，并用训练端与预测端的两个规模数支撑“为什么需要它”，同时明确规模不是疗效。",
+      "question": "读者能否说出启元纳入的五类变量，并把1444套/超1900万个细胞数据理解成训练规模、20天/超400亿理解成企业介绍的预测规模，而不是治疗人数或疗效？",
+      "focus": "巨大“1444”和“超400亿”，以及被红色强调的“整套”；上方五变量横列把训练输入→预测规模串起来。",
+      "reading_order": "02/06页眉→“启元在建模什么”→两行标题“不只是猜一次反应，／是整套制备流程。”→两行导语→“纳入建模的变量”与01–05五个词→左栏训练规模DATA（1444、套完整实验流程、超1900万、个细胞数据）→右栏模型预测OUTPUT（20天内、超400亿、种可能的变化过程、企业称筛选最佳制备方案）→底注。",
+      "must_read": "报道称常见虚拟细胞模型多关注单次操作反应；干细胞分化是一整套制备流程，同一组分子操作时间不同结果也不同；“启元”纳入分子组合、剂量、操作节点、操作顺序、培养基条件；基于1444套完整实验流程、超过1900万个细胞数据训练；可预测20天内超400亿种可能变化过程，用于筛选方案——以上均据IT之家转述企业介绍，是训练与预测规模，不是临床疗效。",
+      "relation": "上部五变量是模型输入的解释；左下1444/1900万是训练规模，右下20天/400亿是预测空间，两边通过同一底色与两栏并置构成“从数据到筛选方案”的规模说明；图卡不画真实模型界面或研发结果曲线。",
+      "disclosure": "红“企业称展现…”与底注“数据与能力据IT之家转述的企业介绍；这里是模型训练与预测规模，不是临床疗效”；页脚保留发布方/日期/企业口径未独立验证。",
+      "check_360": "已实际打开预览-r1的360×480与同版r7原图：360下两行标题、“整套”红字及左右“1444／超400亿”主数一眼分层，训练与预测两列不混；五个变量词可辨、标签较小；18–20px左右细注约6–6.7px偏小但可辨且都在栏内，无数字相碰、截断或出框。",
+      "style_rule": "仍用靛蓝/卡红，但把04的批注纸改成一张“输入—输出”规模检验单：数字不装卡片，左列深靛累积两层、右列卡红单一预测空间；五变量用等宽编号横排，不用拼贴物。",
+      "composition": "1080×1440；y186/302两行98/114px标题占上半；y470两行30px导语；y594标签、y640细线，y660–737五等宽词目横排；y798以下无框约左宽450/右宽448双栏：左DATA 160px“1444”+40px说明+64px“超1900万”+32px说明；右OUTPUT红“20天内”+118px红“超400亿”+38px说明+两行30px企业口径；y1258跨栏底注。",
+      "palette": "纸#ECEDE8，深靛主字与DATA左栏，卡红只标“整套”、OUTPUT、20天/400亿和数据/能力注记提示，slate正文、muted注记与线。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular；两字族。",
+      "five_rules_strategy": "去卡片：规模数与说明直接落在同一开放纸上，无框或色块。去装饰：颜色和等宽标签只标输入/输出与风险；无图标。编辑式：98/114标题、160/118/64巨数与29–33正文强烈层级，左右非对称。克制：两色一纸加中性灰。逐页单独：本页是双栏规模检验，不重复封面巨字或后面三层纵栈。"
+    },
+    {
+      "task": "把“启元辅助研发”具体化为三段研发流程：从低免疫原性基因编辑iPSC出发，辅助细胞命运调控、定向分化路径设计、工艺优化，目标得到多巴胺能神经前体细胞。",
+      "question": "读者能否准确说出启元辅助的是研发的哪三件事，不把箭头误解为临床疗效、细胞已能在人体工作或AI独立完成药物；能否分清起点、辅助环节和目标细胞？",
+      "focus": "左侧大号“iPSC”经一根红色“辅助”箭头指向右侧三项编号任务；终点“多巴胺能神经前体细胞”独立成组。",
+      "reading_order": "03/06页眉→“ALC01：AI被用在哪三段”→两行标题“启元进入的，／是细胞怎么分化。”→两行iPSC背景导语→细线→左“起始细胞”iPSC及低免疫原性/基因编辑诱导/多能干细胞说明→红色辅助箭头→右“启元辅助三件事”01细胞命运调控、02定向分化路径设计、03工艺优化→细线→“目标细胞／多巴胺能神经前体细胞”→底注。",
+      "must_read": "帕金森病涉及脑内多巴胺能神经元退化和死亡；团队采用iPSC技术把干细胞定向培养为多巴胺能神经前体细胞作为药物移植；此次ALC01基于低免疫原性基因编辑iPSC，报道称启元辅助细胞命运调控、定向分化路径设计和工艺优化；据报道药物由AI全流程模拟并筛选方案得到，目标提高纯度与批次稳定性；这些是研发介绍，不证明人体疗效。",
+      "relation": "iPSC是起始细胞，右侧三项是报道所称启元辅助的研发工作，箭头只表示辅助关系方向；下方“目标细胞”是培养目标而非已证实的临床结果。红箭头不是因果疗效箭头，图上“辅助”二字限定其意义，底注说明全用文字示意。",
+      "disclosure": "页眉与页脚IT之家/2026-12-23/报道解读·企业口径，未独立验证；底注“据IT之家…AI全流程模拟…目标是…”明确报道/企业介绍口径。",
+      "check_360": "已实际打开预览-r1的360×480与同版r7原图：360下两行标题、128px iPSC、红色“辅助”箭头和右侧三项50px任务清楚；下方“目标细胞／多巴胺能神经前体细胞”与起始分组可分；两行19px底注约6.3px偏小仍可辨，无重叠、裁切或出框。",
+      "style_rule": "把04的批注箭头限制为一根红色功能性辅助箭头，取代参考图的拼贴关系墙；保持冷灰/靛蓝/卡红的精炼三色，右侧三任务大号靛字、目标细胞独立成组，无细胞或器官插图。",
+      "composition": "1080×1440；y178/302两行106px标题；y452两行27px导语；y578细线。下部非对称横向流程：左列x72–360“起始细胞”及128px iPSC，y840以下三行低免疫原性说明；x372–478 y750一根红色辅助箭头与上方“辅助”小标；右侧x512起“启元辅助三件事”及三项50px任务（序列号x512，任务名x576），y934细线；x512目标细胞组“多巴胺能／神经前体细胞”58px两行；底部左侧至y1310两行19px注。",
+      "palette": "纸#ECEDE8；深靛#1A2A4E主标题/iPSC/任务/目标；卡红#B03641只给“怎么分化”、起始/目标标签、序号与辅助箭头；正文slate与muted注。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular；两字族。",
+      "five_rules_strategy": "去卡片：流程不用方框、节点卡片或连线网，只用开放双列与一根箭头。去装饰：箭头功能明确只表辅助关系，无细胞插图或装饰线。编辑式：106px标题、128px iPSC、50px任务、27px导语，左窄右宽，强对比与留白。克制：三色系统、两字族、红只一小段。逐页单独：本页是全篇唯一横向辅助工作流，和P6双模型对照、P2双栏规模不同。"
+    },
+    {
+      "task": "把监管许可、动物模型结果和人体证据三个层级分开，说明FDA IND与动物积极结果都不等于已证明人体疗效，报道没有人体临床结果。",
+      "question": "读者能否复述三个证据层级，并辨别“动物模型有积极结果”不是“对人有效”，IND不是上市批准；“报道未给出人体结果”不是断言药物无效？",
+      "focus": "标题第二行的红色“不等于”与01/02/03悬挂编号；人体段的红色“报道未给出临床结果”。",
+      "reading_order": "04/06页眉→“三种证据，不要跨级读”→两行104px“许可与动物结果，／都不等于人体疗效。”→单行导语→01监管/FDA IND与三行解释→细线→02动物/小动物与大动物模型与三行解释→细线→03人体/报道未给出临床结果与两行解释→页底口径注→页脚。",
+      "must_read": "FDA IND允许开展临床试验，不是上市批准也不是疗效证明；ALC01的IND由阿里达摩院宣布、IT之家转述；报道称小动物和大动物模型研究均取得积极结果，观察到运动功能与行为学表现明显改善、移植细胞在脑内长期存活并发生功能性分化——这是企业口径；IND只表示可进入临床，人体安全性与有效性需由临床试验数据回答，该报道没有提供人体临床结果。",
+      "relation": "三个编号是证据层级的顺序，不是疗效高低排名：先说明许可的含义，再说明动物结果是什么，最后指出人体数据的空白。红色“不等于”连接标题中的许可/动物与人体；没有箭头从动物指向人体，因为不能作此推断。",
+      "disclosure": "页脚发布方/日期/企业口径未独立验证；P4底注“动物结果积极/明显改善为企业口径；报道未附论文、临床注册数据或独立评审。不能据此推断人体疗效。”；正文首段亦标报道。",
+      "check_360": "已实际打开预览-r1的360×480与同版r7原图：360下两行标题的红色“不等于”先读，01监管、02动物、03人体三段编号与两条细线清楚；30px正文约10px可辨，18px底注约6px属弱读小字但仍可辨。人体段“报道未给出临床结果”完整，无叠字或出框。",
+      "style_rule": "把04的批注稿变成一页临床证据审阅单：不用拼贴和红框；三段共享悬挂编号和细灰分隔，靛蓝标题与正文保持冷静，卡红只强调“不等于”与人体证据缺口的“未给出”。",
+      "composition": "1080×1440；y180/306两行104px标题（第二行“不等于”卡红）；y460一行30px导语；y530以下三个纵栈，编号x72、标题x144、正文x144–1008宽864：01监管52px与三行30px，y760细线；02动物48px与三行30px，y1006细线；03人体50px含红字“报道未给出临床结果”与两行30px；y1254单行18px底注，页脚。",
+      "palette": "纸#ECEDE8；深靛#1A2A4E主标题/段题；卡红#B03641只给“不等于”、01–03序号、人体未给出；正文slate#3F4A5A/muted注/灰线。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular；两字族。",
+      "five_rules_strategy": "去卡片：三段没有容器、底色或阴影，仅编号悬挂+两细线。去装饰：红色只承担风险/未知语义；所有线和编号帮助读序。编辑式：104px总题、48–52px段题、30px正文、18px注四级，左编号窄悬，非均分卡片。克制：三色系统与两字族。逐页单独：本页是唯一三层证据纵栈；封面预告三条、此页逐一说明，不与P5四指标口径表混同。"
+    },
+    {
+      "task": "拆解“部分核心生产指标达到同类产品3至5倍”的企业口径：它说的是与业内公开数据相比的四项生产指标，不是人体疗效倍数。",
+      "question": "读者能否准确说出四方面指标、比较基准、指标范围与披露主体，并理解这些数字未经独立验证，不能当作临床疗效或行业通用承诺？",
+      "focus": "两行120px标题“3至5倍”卡红与“先拆口径。”深靛，以及下方四项生产指标与三层限定。",
+      "reading_order": "05/06页眉→“拆开一个数字看范围”→红色“3至5倍”与靛蓝“先拆口径。”两行→导语“它说的是生产指标，不是临床疗效的倍数。”→细线→企业称展现优势的四方面四项→细线→拆开三个限定：比较基准/与业内公开数据相比、指标范围/部分核心生产指标、披露主体/企业披露未独立验证→注意三层同时成立→细线→红字不等式“3至5倍≠临床疗效倍数”→企业来源注→页脚。",
+      "must_read": "报道转述企业口径：ALC01在符合GMP的规模化生产上取得突破，在细胞分化效率、产品纯度、批次稳定性、规模化生产产量四方面展现优势；与业内公开数据相比，部分核心生产指标达到同类产品的3至5倍。以上是生产指标、部分而非全部、企业自述未独立验证，不是临床疗效倍数。",
+      "relation": "上方红字“3至5倍”是被审阅的原话，下方三行限定是读懂它的三个必要条件；末尾“3至5倍≠临床疗效倍数”把数字从可能的疗效想象中拆回生产场景。四项指标用细线平列，不是排名或疗效。",
+      "disclosure": "红字标签“企业称展现优势的四方面”“企业披露，未独立验证”；底注“报道称…上述优势与数字均据企业介绍”；页脚日期、发布方、企业口径未独立验证；无治疗建议或投资建议。",
+      "check_360": "已实际打开预览-r1的360×480与同版r7原图：360下“3至5倍”红色巨词与“先拆口径。”对齐分明，四项生产指标、三行红标签/靛蓝限定值及底部“3至5倍≠临床疗效倍数”均可读；不再有孤立逗号。18px来源细注约6px偏小仍可辨，全部在画布内，无叠压截断。",
+      "style_rule": "保留04红笔批注意识，但升级为“口径拆解单”：只把被审的原话、限定标签和不等式染卡红，深靛用于解释与指标名；不去画生产设备或药物曲线，靠印刷编号、细线和三行限定表建立可信度。",
+      "composition": "1080×1440；y180/326两行120px标题，红“3至5倍”从x0出锋使墨迹与x72视觉对齐，靛蓝“先拆口径。”；y500单行30px导语至y539；y564细线；y600红标签与x72/560两列四项54px指标、每项下细线；y862靛线；y890红标签、y944起三行“限定标签（红等宽30px）/限定值（靛蓝粗体34px）”；y1118提醒；y1180细线；y1200红44px不等式；y1280单行18px来源注；页脚。",
+      "palette": "纸#ECEDE8；深靛#1A2A4E主标题/指标/限定值；卡红#B03641仅强调“3至5倍”、限定标签、最后不等式；正文slate#3F4A5A/muted注/灰线。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular；两字族。",
+      "five_rules_strategy": "去卡片：四指标无框、无限底色，以两个简单细线行组排列；三限定是左标签右值文字表，无圆角容器。去装饰：红色只承担口径警示；不等号有明确信息功能。编辑式：120px巨题与54/34/30/18四级，左宽右空、错位标题。克制：同三色系统与两字族。逐页单独：全篇唯一“数字—限定—不等式”口径拆解页，与P2的规模双栏、P6双模型不同。"
+    },
+    {
+      "task": "区分归元/启元的研发环节分工，交代报道提到的其他研发方向和这篇报道的边界，不外推平台疗效。",
+      "question": "读者能否准确说出归元主要针对重编程、启元主要针对干细胞分化，并知道其他研发方向只是报道提到的在研范围，不能证明平台对任何疾病已有人体疗效？",
+      "focus": "并置却不相等的双档案“归元／启元”：深靛归元、卡红启元；下方三疾病名“癫痫／渐冻症／脑卒中”与界限句。",
+      "reading_order": "06/06页眉→“平台范围与这篇报道的边界”→两行94px“‘归元’管重编程，／‘启元’管分化。”→两行导语说明今年7月推出及各自环节→细线→左重编程/归元，右分化/启元，各有普通细胞→干细胞与干细胞→定向分化的文字关系→细线→“报道提到的其他研发方向”癫痫/渐冻症/脑卒中→据IT之家平台已开展这些新药研发、无人体疗效数据→“平台范围可更广…”→底注→页脚。",
+      "must_read": "报道介绍，今年7月推出“归元”主要针对细胞重编程，把普通细胞定向培育为干细胞；“启元”主要针对干细胞分化。报道称两模型构成AI干细胞制药通用平台，还已开展癫痫、渐冻症、脑卒中等新药研发；但报道没有给出这些方向或本稿的人体疗效数据，平台范围更广不等于每项有效，也不等于AI独立完成全流程至上市。",
+      "relation": "左右两栏分别讲重编程与分化两个环节；箭头只表示报道里各模型所针对的细胞状态变化方向：普通细胞→干细胞、干细胞→定向分化，不是临床疗效或企业收益箭头。下方疾病目录从两模型延伸到平台研发范围，同时用“报道没有给出人体疗效数据”截断疗效外推。",
+      "disclosure": "页眉页脚IT之家/2026-12-23/非独立验证；上方“报道介绍”“报道提到的其他研发方向”；正文“据IT之家…报道没有给出人体疗效数据”；底注界定AI全流程模拟是研发介绍，不证明其他疾病有效。无来源链接、无AI参与说明、无CTA。",
+      "check_360": "已实际打开预览-r1的360×480与同版r7原图：360下两行标题、“归元／启元”双名、左右文字关系、三疾病名与粗体界限句依次清楚；两行30px报道限定可读，18px底注约6px偏小但完整留在画布内；末尾三行密集文字各有间隔，无碰字、裁切或出框。",
+      "style_rule": "把04的批注稿收束为双概念校对页：一深靛一卡红只给两个模型名，文字箭头只表细胞环节方向；不照搬参考图的照片拼贴、网格或荧光笔，以两列留白、三方向大字和一道粗靛线结尾。",
+      "composition": "1080×1440；y176/292两行94px总题；y442两行30px导语至y526；y562细线；y596两列标签，左x72/64深靛132px“归元”与“普通细胞→干细胞”，右x554/560卡红132px“启元”与“干细胞→定向分化”，各配34px粗描述与30px常规补充；y940粗靛线；y976红标签“报道提到的其他研发方向”，y1018三病名68px x72/324/576；y1118/1162两行30px报道限定；y1218一行32px深靛粗体界限句；y1282一行18px底注；页脚。",
+      "palette": "纸#ECEDE8；深靛#1A2A4E主标题与归元/病名/界限句；卡红#B03641只给“分化”、启元、末段标签与强调；正文slate/muted注/灰线。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular＋Noto Sans Mono CJK SC Regular；两字族。",
+      "five_rules_strategy": "去卡片：左右没有框、底色或独立卡，两张“档案”仅以双栏字级和留白并置；下方直接用粗线和目录。去装饰：两种文字箭头均表文中细胞环节，唯一卡红用于专名区分，无图标。编辑式：94px标题、132px专名、68px病名、34/30/18正文四级，非对称留白。克制：一主一强调+中性灰，两字族。逐页单独：全篇唯一双模型/疾病范围目录页，不是P3单箭头流程或P4三层审阅。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "d84f9945febd8825a275ad76648ed7476b10f8f1002f22e255d02de360e6a0fd",
+        "image_sha256": [
+          "f8403668f58a456d9606335c38aae541118f8efac9d76fcb22c64bfbe16fe07e",
+          "e32064872b47b4b976af2ccfa7895f8f86fef6bdb87809893a51445b9535e557",
+          "82050f825624011532b4361d40973f76e02e00b3b555fbfac4635009de061f52",
+          "170207b3155ffaad0ef76c1a528919200aea1fa52c91b9c043f291c81d7a4931",
+          "449aa17cafa3f96f729d1af05c7078980c89ce2e1ac7cb85be71ba493be8b8c5",
+          "66c0b756400d2aa01c0014d5e8c6715590e2f4ed20c5eb360b96b064a67b4f77"
+        ],
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "work_ref": "#W496",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "实际打开r7 card-01原图1080×1440与预览-r1/final的360×480：冷灰#ECEDE8全幅，上左红眉题后，两行154/150px“拿到IND，／不等于疗效。”占上半，深靛主事实与卡红“不等于”对比强烈；y614细线下三行33px报道事实完整，y868线后三条红编号提醒齐左，底注与页脚完整。封面的第一焦点是风险边界，不是企业宣传或药物疗效。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "逐看最终六张：纸#ECEDE8、深靛主字#1A2A4E、唯一强调卡红#B03641、正文slate#3F4A5A、muted#5F6B7A和细线#96A0AA。卡红只给风险/限定/批注笔：P1“不等于”与提醒、P2“整套/OUTPUT/400亿”及企业注强调、P3“怎么分化”与辅助箭头/编号、P4“不等于”和“未给出临床结果”、P5“3至5倍”与三层限定和不等式、P6“分化/启元”及报道范围标签。无渐变、发光、第三彩色或色块背景；三套OTF属CJK Sans与Mono两字族。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "六张均x72左界、x1008右界、页眉线y84与页脚线y1336；各页基线不同而非套模板：P1 y242/442两行巨字与y972/1040/1108三提醒；P2 y216/337双行题与x72/560双栏规模；P3 x72起始、x372–478辅助箭头、x512右任务列；P4 x72悬挂编号/x144标题与正文三纵段；P5 x0光学出锋红题、x72/560四指标、x72/260标签值表；P6 x72/554双模型列与x72/324/576三病名。全按同一左右界与顶部眉脚，无卡片网格。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "逐张打开原图核对：P1两行巨字、三行导语、三提醒、底注、页脚和页码完整；P2“1444／超1900万／超400亿”与各自说明、五变量和注记不碰；P3“iPSC”未被箭头穿过、辅助箭头从x372起与字留空、三项任务及目标细胞无叠压；P4三段标题/正文/细线分离，长药名ALC01与FDA IND无裁切；P5四项指标的细线只作下划线，限定表、提醒、红不等式、来源注与页脚间距清楚；P6双模型/文字关系/三病名/限制句/底注无相撞。未见缺字、乱码、越界或非预期覆盖。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "全部关系为原创文字图形，无数据图或真实设备图：P1无图，只用“不等于”和三条提醒建立边界；P2左右双栏把训练数据与预测空间分开展示，不画伪曲线；P3唯一一根卡红箭头从左iPSC指向右三项辅助研发任务，旁标“辅助”，底注明示仅研发示意且不表人体疗效；P4三层为编号纵栈，不是高低排行且没有动物到人体的推断箭头；P5用三项限定与数学“≠”拆企业口径；P6左右各一条文字方向“普通细胞→干细胞”“干细胞→定向分化”仅复述报道的分化环节，无调控网络或治疗机制暗示。所有抽象符号不描摹具象物。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实际打开预览-r1的360×480六张：P1“拿到IND，不等于疗效”、P2“1444／超400亿”与“整套”、P3“iPSC→三件事”及目标细胞、P4“不等于”和三段编号、P5“3至5倍／≠临床疗效倍数”、P6“归元／启元”与三病名都可一眼辨认，主文无重叠/裁切/出框。扣1档仅因常规底注18–20px在360约6–6.7px偏小、属弱读小字，P4–P6细注需近看；主信息和限定主句仍可读，故mobile给4。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐张打开r7六张原图与360预览核对转录：P1“拿到IND，／不等于疗效。”与三行报道事实；P2“不只是猜一次反应，／是整套制备流程。”、五变量、1444/超1900万/20天内超400亿；P3“启元进入的，／是细胞怎么分化。”、iPSC、三辅助任务、多巴胺能神经前体细胞；P4“许可与动物结果，／都不等于人体疗效。”及监管/动物/人体三段；P5“3至5倍”与“先拆口径。”、四指标、三层限定、≠结论；P6“归元管重编程，启元管分化。”及两模型/其他方向。均与定稿正文和设计一致，转换下未见漏字、错序或异常断词。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "检查最终正文、六张图内文字、页脚、底注与预览：读者可见处无http(s)链接、URL、可点击来源、二维码，无“## 来源”或“参考来源”列表/分节。只在页脚和正文末保留发布机构IT之家与日期2026-12-23/资料归因；源链接、HTML快照、行块与哈希只留在内部证据目录和自审。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "对照W490实时证据claim…announcement@1的verified source_locator与W493已留原文块：001支持IT之家12月23日转述阿里达摩院宣布西湖大学刘晓东团队基于共同开发的启元研制帕金森干细胞新药并获FDA IND；003/007/008/009支持公司对AI全流程模拟、模型变量、1444套/超1900万/20天400亿、GMP与3至5倍的口径；004支持归元/启元分工及三个其他方向；005/006支持iPSC与多巴胺能神经前体细胞；011支持小/大动物结果。图卡和正文始终用“报道称/企业口径/介绍称/未独立验证”，没有把企业自测转为独立结论。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "六张页脚左侧逐张为“IT之家｜2026-12-23”，右侧“报道解读·企业口径，未独立验证”；P1首段显式“IT之家12月23日报道”，P2/P3/P4/P6底注重复“据IT之家/企业介绍/报道称”，P5底注明示“均据企业介绍”。正文首句逐字含“IT之家”，全文和末尾“资料归因：IT之家，2026年12月23日。”保留发布方；同时对报道内部区分阿里达摩院宣布、西湖大学团队、企业介绍与IT之家转述，不混为独立研究。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "全文/图卡定位为报道解读与企业口径，不是独立验证、临床证据评价或医疗建议。P1红字“企业披露与科研团队介绍，未经独立验证”和底注“IND……不等于人体疗效已获证明”；P2注“训练与预测规模，不是临床疗效”；P3底注“据IT之家…目标是…”；P4底注“动物积极/明显改善为企业口径；未附论文、临床注册数据或独立评审”；P5“企业披露，未独立验证”“企业介绍”；P6“报道没有给出人体疗效数据”“也不证明平台在其他疾病有效”。没有称已上市、已证明有效、可治愈或企业性能独立核实。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "关键限定逐项保留：IND是许可可开展临床试验而非上市批准/疗效；报道无人体临床结果而非药物无效；动物积极仅为报道口径且不可直推人体；1444/1900万/20天/400亿是训练与预测规模；3至5倍限与业内公开数据比较、部分核心生产指标、GMP规模化生产、企业披露；平台涉及三病在研不等于证明其他疾病有效；AI全流程模拟不等于独立走完研发至上市；未提供医疗或投资建议，也未将IND或动物结果写成人体结论。"
+          },
+          "illustration": {
+            "result": "na",
+            "evidence": "六张均无人物、动物、细胞、器官、药物、针剂、实验器材、芯片、建筑、图表或第三方插画/照片/标识；仅字形、标点、细线、编号、数学符号和一个抽象辅助箭头。P3的iPSC是大号英文缩写文字而非细胞插图，P6“→”是文字内的状态转换符号。因无独立叙述性插图，illustration不适用；抽象符号关系在diagram与structure_review已检查。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "六张实图底部y1336有2px深靛#1A2A4E细线；其下左x72为22px slate#3F4A5A“IT之家｜2026-12-23”，右x1008为22px同色“报道解读 · 企业口径，未独立验证”；逐页完整，边距一致，在360可辨发布方、日期、未独立验证性质。无来源链接、AI参与声明或CTA。"
+          },
+          "replacement": {
+            "result": "na",
+            "evidence": "未用占位图、模板图、外链素材、AI生成图、图库或授权不明素材。六张由W496制图.py在W493草稿基础上修订，仅用Pillow与三款OFL Noto字体原创矢量字形栅格化；参考04原图仅内部学习，不进入成品，不替换任何事实图。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "页序01/06→06/06与清单/哈希数组一致，按“总事实边界→模型与规模→启元辅助工作流→三层证据→生产口径拆解→平台与模型范围”递进；P1先打IND≠疗效；P2解释启元建模什么；P3说明辅助哪三件；P4严格区分人体/动物；P5拆3至5倍；P6区分归元/启元并截断外推。六任务独立，换序会让边界先于解释或让企业数字未先限定；共6张不超过1–6上限，无重复凑数。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "实测标题18个UTF-16码元≤20，正文843个UTF-16码元≤1000（含空格/换行/4标签，见W496标题与字数核对）；六张均1080×1440 RGB单帧非空PNG，逐图哈希互异；six cards每页一个独立任务且覆盖全文六段重点；无外链、无CTA、无跨平台生产、仅本地内部审阅稿。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "最终标题《帕金森干细胞药获IND：启元辅助研发》18个UTF-16码元。点出受众关心的疾病、干细胞药、监管阶段IND与启元辅助研发，清晰具体；没有把IND写成上市/疗效，没有AI替代临床或保证，和正文核心及证据承接。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文实测843 UTF-16码元、五段叙述加资料归因与4标签。段1给主事实及IND边界；段2解释整套分化流程与训练/预测规模；段3落到iPSC、三辅助任务及临床仍须试验；段4拆3至5倍生产口径与企业未验证；段5述动物积极及平台研发范围并拒绝外推；末行资料归因与#AI制药#干细胞#帕金森#临床试验。无来源链接、无AI参与说明、无CTA，不提供医疗建议。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "检查读者可见标题、正文、图卡、底注/页脚与预览，没有“AI创作/AI生成/本稿由AI参与/AI辅助写作”等创作过程声明，也无虚构作者或独立评测机构；“企业口径，未独立验证”“据IT之家”“未见人体临床结果”“AI全流程模拟并筛选方案”等均为事实来源、阶段与能力限定，不是AI参与说明。无CTA或互动引导。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "打开r7定稿原图1080×1440与预览-r1的360×480：两行154/150px标题“拿到IND，不等于疗效”中只有“不等于”红色，巨字下缘与y614线之间留白清楚；三行报道事实、红色小标题、01–03三提醒、IND底注及页脚全部完整，红字第三提醒未越右界。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "打开r7定稿原图与360：98/114px两行标题的“整套”红、导语两行、五变量五等宽词目及左右细线；左侧“1444”→说明“套完整实验流程”→“超1900万”→“个细胞数据”各不重叠，右侧“20天内”“超400亿”“种可能的变化过程”、两行企业介绍与底注均完整。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "打开r7定稿原图与360：第一行106px标题上移后与第二行间隔清楚；128px深靛iPSC未被红箭头穿过，箭头只从右侧空场指向三项任务，辅助小标在上；01细胞命运调控、02定向分化路径设计、03工艺优化与下方目标细胞完整，两行注和页脚无叠压。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "打开r7定稿原图与360：两行104px标题、单行导语、01监管／FDA IND、02动物／小动物与大动物模型、03人体／报道未给出临床结果三组依次留有清楚段距；红字“不等于”“未给出临床结果”可辨，两细线未切到正文，底注与页脚完整。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "打开r7定稿原图与360：两行120px红“3至5倍”/靛蓝“先拆口径。”均从视觉x72起，不再有孤立逗号；四项生产指标2×2目录与下划细线清楚，三条红标签/靛蓝限定值、提醒、卡红不等式“3至5倍≠临床疗效倍数”及来源注、页脚完整且间距分明。"
+          },
+          {
+            "page": 6,
+            "result": "pass",
+            "observed": "打开r7定稿原图与360：两行94px标题间隔、132px归元/启元双名、描述、细线、疾病三词与底部限定句均完整；右列未越x1008，底注一行18px全宽收在画布内，粗界限句、注和页脚线之间无重叠或裁切。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "fonts": [
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Bold",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Bold.otf",
+            "bytes": 17002248,
+            "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Bold",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T22:02:59+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W496六张卡片的中文粗体：P1两行154/150px结论巨字与三条提醒，P2“整套/400亿”等核心词，P3两行标题与三项辅助任务，P4“不等于”与三段标题，P5“3至5倍”巨字及生产指标，P6“归元/启元”双题和疾病目录；由定稿/W496制图.py font(bold,size)运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Regular.otf",
+            "bytes": 16437364,
+            "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T22:02:59+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W496六张卡片的中文常规：各页导语、说明段、限定注及页脚“报道解读·企业口径，未独立验证”；由定稿/W496制图.py font(reg,size)运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans Mono CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+            "bytes": 16393784,
+            "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans Mono CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T22:02:59+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W496六张卡片的等宽字：页眉页码、章节小标、01–05序号、训练/预测标签、三限定标签及P5的“3至5倍”强调数字；由定稿/W496制图.py font(mono,size)运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          }
+        ],
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W496",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-23T22:02:59+08:00",
+          "verification_basis": "C03本轮从W493中断草稿的定稿/字体原件只读复制三款OTF与OFL原文到W496工作区定稿/字体原件后，逐一重算SHA-256：Bold b5f0d1a1…、Regular 2c76254f…、Mono ec04cc37…、OFL 6a73f954…；由font_license.prepare读取实际三款OTF的name表，确认family/style/version为2.004;hotconv 1.0.118;makeotfexe 2.5.65603及许可证字段SIL Open Font License, Version 1.1；OFL原文含SIL OFL 1.1完整标题、版权与免责声明。字体未修改，不依赖系统字库。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "与三款字体同批保留的SIL OFL 1.1原文；自W493工作草稿定稿/字体原件/OFL-1.1.txt只读复制到W496定稿/字体原件/OFL-1.1.txt，SHA-256 6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制为根文件字体-LICENSE-Noto-OFL-1.1.txt。",
+            "available_channels": "本稿在本地内部审阅稿中用于PNG运行时不嵌入字体的栅格化，并按OFL-1.1条款随内部审阅包保留与复制原始字体、OFL许可全文作核验证据；对外的商业使用与再分发仍遵守OFL-1.1，字体不得单独出售，本稿未修改、未改名、未另行转授权。",
+            "conditions": [
+              "保留版权声明与本OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用作者自制文字、图形与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T22:02:59+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W496六张卡片的中文粗体：P1两行154/150px结论巨字与三条提醒，P2“整套/400亿”等核心词，P3两行标题与三项辅助任务，P4“不等于”与三段标题，P5“3至5倍”巨字及生产指标，P6“归元/启元”双题和疾病目录；由定稿/W496制图.py font(bold,size)运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T22:02:59+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W496六张卡片的中文常规：各页导语、说明段、限定注及页脚“报道解读·企业口径，未独立验证”；由定稿/W496制图.py font(reg,size)运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T22:02:59+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W496六张卡片的等宽字：页眉页码、章节小标、01–05序号、训练/预测标签、三限定标签及P5的“3至5倍”强调数字；由定稿/W496制图.py font(mono,size)运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "仅用于W496本地内部审阅稿六张1080×1440 PNG的运行时栅格化（Python Pillow ImageFont.truetype，实际渲染见预检/出图-r7与定稿PNG）；字体及OFL原件随内部审阅包留存作许可证据，不单独向读者分发，不声称可对外转授权。",
+            "rasterization_statement": "Python Pillow把Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形栅格化为PNG像素；字形未以字体文件、subset或嵌入资源写入PNG或HTML，读者端无需安装字体。",
+            "evaluated_not_loaded": [
+              "系统字库、其他Noto字重或其他未授权字库均未用于W496六张图；实际载入仅下列三款OFL字体。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "5eaceda7c1a07324f068718165a45b13ec60d03971909de6e011b772bef94e93"
+        },
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "f8403668f58a456d9606335c38aae541118f8efac9d76fcb22c64bfbe16fe07e",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r7定稿原图及360：冷灰底上只有深靛/卡红/灰文字、标点、两条细横线（y84/y868/y1336等排版线）与页眉页脚，没有人物、细胞、器官、动物、药物、徽标、设备或第三方图。",
+            "no_object_reason": "全页是字形、标点、细线和纯色背景的开放排版，抽象技术/医学关系未描摹任何具体实物；无具象主体，不适用结构/比例/透视/连接检查。"
+          },
+          {
+            "page": 2,
+            "sha256": "e32064872b47b4b976af2ccfa7895f8f86fef6bdb87809893a51445b9535e557",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r7原图及360：只有文字与数字“1444/超1900万/超400亿/20天内”、细线、空格分隔；没有细胞显微图、培养皿、仪器、曲线图、图标或人物。",
+            "no_object_reason": "训练与预测规模用纯文字数字排版表达，无具象对象可检查；不是图表描摹真实结构，故presence=none。"
+          },
+          {
+            "page": 3,
+            "sha256": "82050f825624011532b4361d40973f76e02e00b3b555fbfac4635009de061f52",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r7原图及360：只有文字“iPSC/启元/三任务/多巴胺能神经前体细胞”、编号、细线和一根红色水平箭头；没有细胞、神经元、器官、药瓶、注射器、拟人机器人或实验室设备轮廓。",
+            "no_object_reason": "iPSC是文字标签，红箭头是抽象的研发辅助方向符号，没有物体体积、外形或连接件；全页无具象主体，不适用物体四项检查。"
+          },
+          {
+            "page": 4,
+            "sha256": "170207b3155ffaad0ef76c1a528919200aea1fa52c91b9c043f291c81d7a4931",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r7原图及360：只有深靛/红/灰文字、01–03编号、三条灰/靛分隔细线与页脚，没有人体、动物、脑组织、药片、胶囊、医院或FDA印章图像。",
+            "no_object_reason": "三层证据用文字段落和排版线表达，动物/人体仅作为文字层级，没有绘制任何生物或产品；无具象主体，不适用四项检查。"
+          },
+          {
+            "page": 5,
+            "sha256": "449aa17cafa3f96f729d1af05c7078980c89ce2e1ac7cb85be71ba493be8b8c5",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r7原图及360：只有标题、四项生产指标词、三条标签值限定、数学“≠”符号、细线与页脚；没有培养设备、工厂产线、药品包装、柱状图、刻度尺或人物。",
+            "no_object_reason": "全页为口径拆解的纯文字表格化排版与数学符号，没有描绘真实器物的外形或结构；无具象主体，不适用四项检查。"
+          },
+          {
+            "page": 6,
+            "sha256": "66c0b756400d2aa01c0014d5e8c6715590e2f4ed20c5eb360b96b064a67b4f77",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开r7原图及360：只有“归元/启元”大字、文字内两处水平“→”、三疾病名、细线和页脚，无人体、脑、神经元、DNA、基因编辑剪刀、培养皿、药品或病名插图。",
+            "no_object_reason": "模型与疾病均以文字呈现，“→”仅为文字内的细胞环节转换符号；无具象主体，不适用结构/比例/透视/连接检查。"
+          }
+        ],
+        "five_rules_review": [
+          {
+            "page": 1,
+            "de_cardification": "冷灰纸全幅开放排版，标题、细线、导语和三条编号提醒直接置底；没有卡片、框、圆角、侧边色条、悬浮阴影或重复网格。",
+            "no_ai_decoration": "无渐变、光晕、玻璃、装饰几何、胶囊标签、图标或拼贴；唯一红色用于“不等于”、眉题、提示与序号，全部承担风险/阅读信息。",
+            "editorial_layout": "154/150px两行巨字占上半左，右留空；33px三行报道事实与38px三条提醒、22px底注形成明显字号级差；x72左界和不同长度的非居中行制造编辑式重心。",
+            "visual_restraint": "纸#ECEDE8、深靛#1A2A4E主叙事、唯一卡红#B03641强调，正文slate/注记muted/线灰为中性；只有CJK Sans与Mono两字族，无第二强调色。",
+            "page_specific": "本页为封面，用“拿到IND／不等于疗效”两行结论和三条前瞻提醒开题；不同于P2双栏规模、P3流程、P4纵栈、P5口径表、P6双模型。"
+          },
+          {
+            "page": 2,
+            "de_cardification": "训练与预测两区直接落在同一冷灰纸上，不用卡片、边框、底色、胶囊或阴影；五变量也只是编号文字加两条细横线，空间靠留白分隔。",
+            "no_ai_decoration": "无渐变、发光、插图、图标、装饰圆点或柱状图；卡红用于“整套”、OUTPUT与重要数字，等宽DATA/OUTPUT标签说明信息类别，所有线色均有阅读功能。",
+            "editorial_layout": "98/114px两行题后，五变量横排；下部左x72深靛累积“1444→超1900万”、右x560卡红“20天内／超400亿”，左右不等宽且纵向节奏不同；160px巨数对33/30/20px说明形成强对比。",
+            "visual_restraint": "同一纸/深靛/卡红系统，slate正文、muted注、细灰线；仍两字族，不因双栏或五变量新增颜色字重与装饰。",
+            "page_specific": "本页是以输入变量和训练/预测两端规模为核心的检验单，区别于P5的限定表；不着重故事或流程箭头，纯字与数字并置。"
+          },
+          {
+            "page": 3,
+            "de_cardification": "起始、辅助任务、目标细胞均在统一纸面上；没有两栏卡片、框线、圆角、阴影或底色块，右任务只是编号+文字，底部目标靠留白成组。",
+            "no_ai_decoration": "无细胞/器官插图、无装饰线网、无渐变发光胶囊；唯一水平红箭头在“辅助”标签下只表示启元辅助方向，编号与线均承担结构/阅读。",
+            "editorial_layout": "106px两行标题高居左上，下接27px两行导语；流程区左窄x72放128px iPSC、中央仅一小段红箭头、右宽x512放三行50px任务，目标细胞另成58px双行；非等宽错位与字号阶梯清晰。",
+            "visual_restraint": "纸灰、靛蓝与低饱和卡红，卡红只给“怎么分化”、辅助箭头/标签/序号与目标题；正文slate、注记muted、线灰。两款Noto字族，128px英文与中文共用CJK Sans Bold，无额外字体。",
+            "page_specific": "全篇唯一左右工作流＋功能箭头页：iPSC起点→三辅助任务→目标细胞，重点在研发位置，不等同P6双模型并列或P4三层证据。"
+          },
+          {
+            "page": 4,
+            "de_cardification": "三段证据是同一冷灰场上的悬挂编号纵栈，无卡片框、底纹、阴影或圆角；用两条细线和上下留白分段，仅此而已。",
+            "no_ai_decoration": "没有器官/动物/人体图、临床图标、警告三角形、渐变或胶囊；卡红只落在“不等于”、三位序号与“未给出临床结果”，传递风险与数据空白。",
+            "editorial_layout": "104px两行标题后一行30px导语；三段以x72小红号悬在x144标题/正文左侧，52/48/50px段题→30px正文→18px底注形成清晰四级，段间空场与灰线让阅读自上而下，权重由语义决定非等分卡片。",
+            "visual_restraint": "仍只灰纸、深靛、卡红与中性灰；深靛承担官方/事实/动物标题，卡红只批注边界与未知；两字族及同一字体权限，未为风险/动物/人体另配绿黄等色。",
+            "page_specific": "本页为监管/动物/人三层的证据审阅单，是全篇唯一逐层陈列“已知/未知”的纵栈；非P3研发流程，也非P5商业/生产口径的拆解。"
+          },
+          {
+            "page": 5,
+            "de_cardification": "四项生产指标不装卡片，是开放的两列文字目录，每项仅下方一条浅灰细线；三层限定是左标签右值文字表而非圆角表格；没有阴影、底色块或侧边强调条。",
+            "no_ai_decoration": "无工厂、发酵罐、产品图、进度条、奖牌或渐变；红色是口径警示笔，三条红标签提醒限定而非装饰色；数学不等号Functional；细线仅区组。",
+            "editorial_layout": "120px红“3至5倍”与深靛“先拆口径。”从同一视觉左边起，形成巨字对撞→30px导语→54px四指标目录→30/34px限定表→44px红不等式→18px注的递减节奏；固定左对齐与x72/260、x72/560错位，非机械居中。",
+            "visual_restraint": "同一灰纸/深靛/卡红＋中性slate/muted/线；红色只表达被审查数字、限定与不等式；CJK Sans和Mono两字族，无新色新图标。",
+            "page_specific": "本页全篇唯一的数字口径拆解：大字倍数被三行限定和“≠临床疗效倍数”收回生产语境；与P2规模数字、P4证据清单职责不同。"
+          },
+          {
+            "page": 6,
+            "de_cardification": "归元与启元是同一纸面的两列文字对照，没有单独白底卡、边框、圆角或阴影；下部疾病目录和界限句直接排在开放纸面，用一根粗靛线切段。",
+            "no_ai_decoration": "无器官/实验室图形、图标、渐变、胶囊或装饰几何；两条文字内“→”仅表文中细胞状态转换，红只用于“分化/启元”及报道范围标签等焦点，承担信息。",
+            "editorial_layout": "94px两行标题压幅但左右不等宽，y442两行导语；左深靛“归元”与右卡红“启元”132px并列，描述34/30px分组；粗线后疾病名68px横排、30/32px限定句和18px注形成多级反差与下方重心。",
+            "visual_restraint": "冷灰纸＋深靛主墨，卡红只强调分化/启元与范围小标；其余均中性灰，沿用CJK Sans与Mono两字族，没有为两模型另造图标或第三色。",
+            "page_specific": "本页以“归元管重编程／启元管分化”的双概念和疾病目录收束平台范围；它不是P3单箭头辅助流程，也不是P1封面；两模型不同任务通过左右并置而非表格/卡片。"
+          }
+        ],
+        "storyboard": {
+          "total_cards": 6,
+          "reason": "正文843 UTF-16码元，含主事实与IND边界、整套分化流程/训练与预测规模、iPSC与三项辅助、监管/动物/人体三层证据、3至5倍生产口径、平台范围与外推限制六组独立信息。按内容需要设计六张：少一张会把模型辅助、动物与人体证据或企业口径任一压并，读者更易把许可或生产数字误读为疗效；六张逐页各承担一个理解任务，无重复凑数，符合1–6上限。",
+          "breakdown": [
+            {
+              "page": 1,
+              "role": "封面与第一边界：主事实ALC01获IND，核心句“拿到IND，不等于疗效”，预告三条."
+            },
+            {
+              "page": 2,
+              "role": "模型在建模什么：从单次反应到整套流程，五变量输入＋训练端1444/超1900万，对比预测端20天/超400亿；边界为规模非疗效。"
+            },
+            {
+              "page": 3,
+              "role": "启元被用在哪：iPSC起始、一根辅助箭头、三件研发工作、目标多巴胺能神经前体细胞；箭头非临床疗效。"
+            },
+            {
+              "page": 4,
+              "role": "证据层级：FDA IND≠上市/疗效，动物积极结果仅企业口径，人体结果报道未给出；禁止跨级。"
+            },
+            {
+              "page": 5,
+              "role": "拆3至5倍：四生产指标，与业内公开数据比较、部分指标、企业未独立披露三限定；“≠临床疗效倍数”。"
+            },
+            {
+              "page": 6,
+              "role": "平台范围：归元重编程/启元分化，三病在研方向，无相关人体疗效数据；范围更广仍需临床证据。"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "d84f9945febd8825a275ad76648ed7476b10f8f1002f22e255d02de360e6a0fd",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "f8403668f58a456d9606335c38aae541118f8efac9d76fcb22c64bfbe16fe07e"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "e32064872b47b4b976af2ccfa7895f8f86fef6bdb87809893a51445b9535e557"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "82050f825624011532b4361d40973f76e02e00b3b555fbfac4635009de061f52"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "170207b3155ffaad0ef76c1a528919200aea1fa52c91b9c043f291c81d7a4931"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "449aa17cafa3f96f729d1af05c7078980c89ce2e1ac7cb85be71ba493be8b8c5"
+      },
+      {
+        "image": "card-06.png",
+        "sha256": "66c0b756400d2aa01c0014d5e8c6715590e2f4ed20c5eb360b96b064a67b4f77"
+      }
+    ],
+    "selection_scores": {
+      "01": 40.0,
+      "02": 66.0,
+      "03": 30.0,
+      "04": 90.0,
+      "05": 46.0,
+      "06": 38.0,
+      "07": 23.0,
+      "08": 31.0,
+      "09": 86.0,
+      "10": 33.0,
+      "11": 74.0,
+      "12": 52.0,
+      "13": 82.0
+    },
+    "selected": "04",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W495",
+          "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+        },
+        {
+          "work": "W480",
+          "manifest_sha256": "3b9ad610ccf66d296407dd43d161961d17a3ea9a8aeb2ace98afa91af159f6a2"
+        },
+        {
+          "work": "W472",
+          "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+        },
+        {
+          "work": "W471",
+          "manifest_sha256": "1035998e4870600a69aaf283df16ac0fb3621d44b552281cd69f5a6db331af96"
+        },
+        {
+          "work": "W469",
+          "manifest_sha256": "777b9a689f0aeacb63d3f4ae15f68188e86de6787d479a81d9192eee099a6960"
+        },
+        {
+          "work": "W463",
+          "manifest_sha256": "87ad1e31b5ea1645510c763afc83fdfb9260d9e3181d0fdb4138d3ff1c9d02d5"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W495",
+          "by_page": [
+            0.446,
+            0.37,
+            0.504,
+            0.31,
+            0.683,
+            0.232
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W480",
+          "by_page": [
+            0.516,
+            0.466,
+            0.585,
+            0.215,
+            0.367
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W472",
+          "by_page": [
+            0.351,
+            0.597,
+            0.362,
+            0.696,
+            0.347,
+            0.28
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W471",
+          "by_page": [
+            0.354,
+            0.511,
+            0.507,
+            0.448,
+            0.598,
+            0.455
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W469",
+          "by_page": [
+            0.2,
+            -0.005,
+            0.133,
+            0.28,
+            0.519,
+            0.196
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W463",
+          "by_page": [
+            0.386,
+            0.366,
+            0.526,
+            0.376,
+            0.687,
+            0.571
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "让生物医药研究、临床研究及细胞治疗产业读者，在手机图卡中看清：ALC01获FDA IND的主事实、启元辅助的三个研发环节、训练/预测数字与3至5倍生产指标都只是企业口径或规模，不能推导成人体疗效或上市。",
+    "structure": "explain",
+    "anchor": "拿到 IND，不等于疗效",
+    "trials": {
+      "04": {
+        "cover": "实际r7封面：冷灰纸#ECEDE8满底，页眉深靛等宽；眉题后是154px“拿到IND，”与150px“不等于疗效。”，仅“不等于”用卡红；细线下一段三行报道事实，再用红字“读这条新闻，先分清三件事”引三条悬挂编号。全页只有字、细线、编号，无图片。",
+        "key_card": "实际r7 P4：两行104px“许可与动物结果，／都不等于人体疗效。”红色只落“不等于”；下方01监管／FDA IND、02动物、03人体三个悬挂编号纵栈，深靛标题、slate正文，以两条细灰线隔开；“人体／报道未给出临床结果”用红，底注以muted限定企业口径。",
+        "reader_check": "已打开同版r7六张1080×1440与360×480：冷灰底上深靛字对比清楚，P4三段编号和红色“不等于”在360先读，正文三行可辨；细注18–19px在360约6–6.3px，属辅助限定但未误成主文。整体无叠字、遮挡、出框。"
+      },
+      "09": {
+        "cover": "若用09做同一封面：暖米纸、粗黑/墨绿刊头，大标题排成三行“IND／只是起点／不等于疗效”，中部加一枚临床档案日期章，下半改为一条深色大注释带与编号；暖纸书册感更强，但红色警示较弱。",
+        "key_card": "若用09做同一P4：暖纸上三张大字栏“监管—动物—人体”，以粗体小标题和深色底横条分段，每段下加一处口径注释；像病例回顾图鉴，模块感更强，红色不宜做大面积警示。",
+        "reader_check": "按360粗读，09的墨色大字与暖纸对比同样强，但近期W480与W469已连续使用09，且大案例书册语体把“未证实/不等于”处理成知识栏目，警示力度弱于04的审阅批注。故两套都达主题门槛，优先04。"
+      }
+    },
+    "decision": "按content-first-v2完整评估13套：04得90（5/5/4/4/4）、09得86（4/4/4/5/5）、13得82、11得74、02得66，其余低于66。04与09为合格前二；同看封面与P4版式后锁04。它能把“批准的是临床试验、不是疗效”当成需要批阅的证据边界，深靛主叙事与唯一卡红审稿标记比其他暖纸/暗场/榜单更贴合医疗证据的克制与精确。虽W463近期也属04，但W463是浅青灰+深青+橙红大字报告；本稿用冷灰#ECEDE8+深靛#1A2A4E+深卡红#B03641，舍弃其多段长短行、栏线与蓝橙并列，改成六种不同的临床证据构件，只有文字、线、编号、一次功能箭头和不等号，无照片拼贴。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W495",
+        "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+      },
+      {
+        "work": "W480",
+        "manifest_sha256": "3b9ad610ccf66d296407dd43d161961d17a3ea9a8aeb2ace98afa91af159f6a2"
+      },
+      {
+        "work": "W472",
+        "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+      },
+      {
+        "work": "W471",
+        "manifest_sha256": "1035998e4870600a69aaf283df16ac0fb3621d44b552281cd69f5a6db331af96"
+      },
+      {
+        "work": "W469",
+        "manifest_sha256": "777b9a689f0aeacb63d3f4ae15f68188e86de6787d479a81d9192eee099a6960"
+      },
+      {
+        "work": "W463",
+        "manifest_sha256": "87ad1e31b5ea1645510c763afc83fdfb9260d9e3181d0fdb4138d3ff1c9d02d5"
+      }
+    ],
+    "concept": "W496原创构想是“冷灰纸上的临床证据审阅稿（靛墨与卡红批注）”：把IND报道转化为六页可逐层核读的医学会议海报。深靛承担事实与解释，卡红只划出未被证明的边界、企业口径与人体证据缺口；通过1,444与400亿的规模双栏、iPSC定向分化工作流、三层证据纵栈、3至5倍限定拆解、归元/启元双模型对照，用巨型字、留白、细线与编号组织，不借用任何患者、细胞、动物或药剂图像。",
+    "contrasts": {
+      "W495": "W495是02近黑场+骨白巨字+荧光青信号，六页以引语、口语对照、四站轨道、巨型加号、词阵与+10%推进；W496改用冷灰亮底、深靛巨字与暗卡红批注，没有暗场霓虹，六页骨架是证据清单/规模双栏/分化工作流/三层审阅/口径拆解/双模型，不用节点轨道、加号公式或大数字英雄页。",
+      "W480": "W480是09暖石纸+橙红的翻译链工作稿，常见深墨重版、横向长色带与流程行；W496是冷灰偏中性纸，深靛主字与更克制的卡红边注，没有深色大横带、温度计或词表栏，改用医学证据批阅中的编号悬挂和三重分区。",
+      "W472": "W472是03黑底蓝白的代码/迁移报告，有醒目的Python代码块、命令与过程条目；W496从不使用黑底、代码、终端或蓝色技术线，全部是冷灰纸、靛蓝粗黑、卡红批注及单一功能箭头，六页为临床证据结构而非程序迁移步骤。",
+      "W471": "W471是13黑银硬件大字榜，以Exynos型号、1→2、4×、40K、3.0等规格数字与黄色强调建立硬件锋芒；W496虽也有3至5倍，但把它专门拆成无效的疗效倍数，使用卡红警示而非亮黄，且无芯片、设备、规格矩阵或排行结构。",
+      "W469": "W469同为09米色纸，但用多块深墨重版、评分尺、专家档位条和Step A校准实验；W496没有刻度、评分条、专家票数或对照实验表格，改用连续的大标题→证据编号纵栈，靛蓝/卡红体系更冷、更临床审阅。",
+      "W463": "W463同为04系浅色工作稿，实际为浅青灰底、深青主字、橙红大标题的混合长短行报告，页内常有细线分栏与双方并列；W496改用更中性的冷灰#ECEDE8、偏蓝深靛#1A2A4E与更沉的卡红#B03641，红只给边界与企业口径，不做橙红与深青平级对撞，且六页各用不同构件：结论上下对撞、双栏规模、左右辅助链、三层悬挂审阅、口径限定、双模型对照。"
+    }
+  }
+}

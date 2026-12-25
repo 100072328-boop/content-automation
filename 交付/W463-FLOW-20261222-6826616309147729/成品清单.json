@@ -1,0 +1,2382 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261222-6826616309147729",
+      "work_ref": "#W463",
+      "planning_work": "#W427",
+      "angle_ref": "rss-angle-auto-a70992cd435c93caa7b81ca4@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2531,
+        "sha256": "df1969040e09038c842c8214f0b42485391eb730f5930f0ad4b2c63a5c63d69b"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3476,
+        "sha256": "7fc53e86da926b1c6d7aaf6373fa58494d026e685028cc76cf5336ed05213087"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 219571,
+        "sha256": "ba9fb022e6e177e601e5d1181d081c366bf94a3f692ed040387fe51d30ca70a4",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 219734,
+        "sha256": "eb8feb13513899276bc2870f1791f53e78ba521851bf3ac89e68dcd9ab673101",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 225582,
+        "sha256": "d8cc417942312c5c986ca7402ef231889188c7b5788279007298392ad6dac34c",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 237794,
+        "sha256": "fa3a73f6f8f2123e64fee1ddf0ad11a4846441875787607c4c71c477bdfa619e",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 213857,
+        "sha256": "da76f522b6ec64b14e6e7fedf2bdecd8d6304b8d5fd784b760e50fb8e21754a4",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-06.png",
+        "bytes": 232153,
+        "sha256": "f00654efd05936474d83bdc016f07fc83c3d1703e0661cea9546fdf412a19d7b",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 107432,
+        "sha256": "6c6e48c44632bc53d4600d4e2b10be0c8e6aac95de1dba09bfc80dea544040b6"
+      },
+      {
+        "path": "字体-NotoSansCJKsc-Bold.otf",
+        "bytes": 17002248,
+        "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a"
+      },
+      {
+        "path": "字体-NotoSansCJKsc-Regular.otf",
+        "bytes": 16437364,
+        "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+      },
+      {
+        "path": "字体-NotoSansMonoCJKsc-Regular.otf",
+        "bytes": 16393784,
+        "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7"
+      },
+      {
+        "path": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+      },
+      {
+        "path": "字体与许可记录.json",
+        "bytes": 10310,
+        "sha256": "61face4368bfe8e3e4e7b91556c4b75b809423e918cda40a3b204f673a62f84b"
+      },
+      {
+        "path": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "bytes": 21165,
+        "sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240"
+      },
+      {
+        "path": "证据-W461逐条补证-99341686.json",
+        "bytes": 15770,
+        "sha256": "99341686b62a0e3becffa96b5bc7b6c4cc9ba83da98001b299095fbed516cefe"
+      },
+      {
+        "path": "证据-W461核验说明-16071a5b.md",
+        "bytes": 10206,
+        "sha256": "16071a5be08eeca75517c376c68108b472458f8e84884337bd839a9e563377ac"
+      },
+      {
+        "path": "证据-原始HTML-aws-blog-cecfc8d9.html",
+        "bytes": 1611093,
+        "sha256": "cecfc8d9a89f64984a152872ebaedd42ad8edc4fd8f81ab1fda9e644746b7736"
+      },
+      {
+        "path": "证据-fetch-headers-fdefccb3.txt",
+        "bytes": 855,
+        "sha256": "fdefccb3b0752d10b277c69c8de3d10a4124afedd956cd7b5fdf145ac00d371c"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AWS与TrendAI：长文本推理看分布",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png",
+      "card-06.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/04",
+    "card_titles": [
+      "短文本有效的优化，未必适合长文",
+      "目标负载：短请求到最高256K",
+      "长输入先重预填充与KV缓存",
+      "批处理与并行，是另一组取舍",
+      "用代表性流量，别只测短或合成",
+      "单一厂商案例，不是独立评测"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "04",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "schema": "graphic-citation-map-supplement/1.0",
+    "work_ref": "#W463",
+    "revision_note": "补证定向新版本：reader-visible text and image bytes unchanged from W456; citation_map now maps each specific assertion to B03 W461 complete snapshot lines/quotes.",
+    "note": [
+      {
+        "claim": "据 AWS 与 TrendAI 联合发布的技术文章介绍，在该案例涉及的长上下文推理负载中，优化配置的选择取决于真实提示词分布；对短文本或合成提示词有效的优化方案，在具有语义连贯性的长文本安全分析输入中可能不再产生收益，甚至产生负面影响。",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "project_id": "ai-b2b-pilot",
+        "publisher": "Amazon Web Services",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_kind": "documented_editorial_basis",
+        "rights_locator": "单纯事实消息",
+        "rights_ref": "rights-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "rights_scope": "fact_paraphrase",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "source_locator": "The winning configuration also depends on the real prompt distribution: an optimization that helps short or synthetic prompts can become neutral or harmful for long, semantically coherent security inputs.",
+        "source_published_at": "2026-12-21T18:57:41+00:00",
+        "source_ref": "source-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "source_title": "Cyber security LLM training and long-context inference at TrendAI | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
+        "status": "verified",
+        "use_scope": "external_reference_allowed",
+        "valid_until": "2026-12-24T18:57:41+00:00",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "source_snapshot_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_snapshot_lines": [
+          17
+        ],
+        "evidence_revision_note": "实时verify返回的claim_ref、claim、publisher、source_ref、rights_*与valid_until保持原值；来源定位与source_sha256按B03 #W461定向补证更新为2026-12-22取得的完整89行快照fcfeb…，其第17行逐字包含该source_locator，覆盖短文本/合成与长文分布的原始陈述；旧截断快照仅留在W456及审计历史，不作本轮优化章节依据。"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1"
+      ],
+      "card-06.png": [
+        "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1"
+      ]
+    },
+    "source_snapshot": {
+      "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+      "source_ref": "source-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+      "publisher": "Amazon Web Services",
+      "source_title": "Cyber security LLM training and long-context inference at TrendAI | Amazon Web Services",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
+      "source_published_at": "2026-12-21T18:57:41+00:00",
+      "retrieved_at_utc": "2026-12-22T08:07:47Z",
+      "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+      "bytes": 21165,
+      "lines": 89,
+      "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+      "supplement_files": {
+        "证据-原文全文快照-TrendAI-fcfeb030.txt": {
+          "bytes": 21165,
+          "sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+          "role": "B03补证后的完整89行纯文本快照；覆盖Workstream 2、Deployment configuration、Validation results"
+        },
+        "证据-W461逐条补证-99341686.json": {
+          "bytes": 15770,
+          "sha256": "99341686b62a0e3becffa96b5bc7b6c4cc9ba83da98001b299095fbed516cefe",
+          "role": "B03 W461逐条断言核验与引句（A01–A14等）"
+        },
+        "证据-W461核验说明-16071a5b.md": {
+          "bytes": 10206,
+          "sha256": "16071a5be08eeca75517c376c68108b472458f8e84884337bd839a9e563377ac",
+          "role": "B03 W461原文补证与断言核验说明"
+        },
+        "证据-原始HTML-aws-blog-cecfc8d9.html": {
+          "bytes": 1611093,
+          "sha256": "cecfc8d9a89f64984a152872ebaedd42ad8edc4fd8f81ab1fda9e644746b7736",
+          "role": "2026-12-22T08:07:47Z GET回的原始AWS页面，供核对全文快照"
+        },
+        "证据-fetch-headers-fdefccb3.txt": {
+          "bytes": 855,
+          "sha256": "fdefccb3b0752d10b277c69c8de3d10a4124afedd956cd7b5fdf145ac00d371c",
+          "role": "原始获取响应头与GET时间记录"
+        }
+      },
+      "coverage": "完整89行文本快照覆盖Workstream 2: Optimizing long-context inference（L44起）、Empirical optimization methodology（L46–48）、Deployment configuration（L49–51）、Validation results（L52–61）及Lessons learned/Conclusion。",
+      "old_snapshot_policy": "旧10,755字节截断快照仅在W456原包与工作区审计记录中保留，不作为本轮任何优化/部署/验证断言的证据。",
+      "audit_history": {
+        "previous_work": "#W456",
+        "previous_manifest_sha256": "ed8dfa977e857a17bdeb119bfdbf82408b98259529f2899447ec65d7073de6fb",
+        "quality_receipt_work": "W459",
+        "quality_receipt_sha256": "1e0c844781109cd94dde28fe3d3d5b035ee9fb767324017dc1ffe342721be507",
+        "supplemented_by_work": "W461",
+        "old_snapshot_audit_note": "旧截断快照为10,755 bytes / 30 lines、在Workstream 1 Risk score中段截断；只在W456原包与工作区审计记录中保留，不用于本轮优化章节。具体旧哈希登记于清单顶层evidence_revision，不在本citation_map内作为任何证据字段。"
+      }
+    },
+    "claims": [
+      {
+        "id": "W463-E00",
+        "assertion": "优化配置取决于真实提示词分布：在短文本或合成提示词上有效的优化，换到语义连贯的长文安全分析输入，可能变为中性或有害。",
+        "nature": "核心事实转述（发布方技术文章）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（目标负载与真实分布）",
+            "line": 17,
+            "quote": "The winning configuration also depends on the real prompt distribution: an optimization that helps short or synthetic prompts can become neutral or harmful for long, semantically coherent security inputs."
+          }
+        ],
+        "boundary": "保留‘可能’与‘短/合成 vs 长文语义连贯输入’的条件；不写成所有优化在所有长文上都有害，也不写成普遍收益。",
+        "used_in": [
+          "正文.md 第1段（文件第3行）",
+          "正文.md 第6段（文件第13行）",
+          "card-01.png 第1页：巨字主标题‘短文本上有效的优化／换到长文未必成立’；导语与朱砂强调句‘优化配置取决于真实提示词分布’；两行说明‘小文本或合成输入上有效的方案…可能转为中性，甚至有害。’；底部结论‘先看输入分布，再谈优化是否成立’",
+          "card-02.png 第2页：底部结论‘短文本或合成提示词上的有效，换到长文负载未必成立。’",
+          "card-01.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W461-A01",
+        "assertion": "案例部署在 Amazon EC2 G7e 实例（g7e.48xlarge）上。",
+        "nature": "案例部署事实（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 50,
+            "quote": "TrendAI deployed the customized model on Amazon Elastic Compute Cloud (Amazon EC2) G7e instances (g7e.48xlarge), each with eight 96 GB NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs."
+          }
+        ],
+        "boundary": "只作为案例部署披露；原文同句还给出每实例8×96GB GPU，但本稿未将其写成通用实例规格或采购推荐。",
+        "used_in": [
+          "正文.md 第4段（文件第9行）"
+        ]
+      },
+      {
+        "id": "W461-A02",
+        "assertion": "推理服务栈采用运行在 Amazon EKS 上的 vLLM。",
+        "nature": "案例部署事实（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 50,
+            "quote": "The serving stack used vLLM on Amazon EKS, with tensor parallelism across four GPUs (TP=4) for contexts of up to 256K tokens."
+          }
+        ],
+        "boundary": "旧快照里的 vLLM 出现在 Workstream 1 训练 rollout，不能作为推理部署依据；本轮以新快照L50的部署句为准。",
+        "used_in": [
+          "正文.md 第4段（文件第9行）"
+        ]
+      },
+      {
+        "id": "W461-A03",
+        "assertion": "TP=4：跨4张GPU做张量并行，面向最高256K tokens的上下文。",
+        "nature": "案例部署事实（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 50,
+            "quote": "The serving stack used vLLM on Amazon EKS, with tensor parallelism across four GPUs (TP=4) for contexts of up to 256K tokens."
+          }
+        ],
+        "boundary": "TP=4与最高256K上下文同句出现，是案例自身配置；不写成所有场景的固定并行度或通用最优。",
+        "used_in": [
+          "正文.md 第4段（文件第9行）",
+          "card-04.png 第4页：右栏‘TP = 4’及‘跨 4 张 GPU 作张量并行’",
+          "card-04.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W461-A04",
+        "assertion": "每个 G7e 实例配8张96 GB NVIDIA RTX PRO 6000 Blackwell Server Edition GPU。",
+        "nature": "案例部署事实（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 50,
+            "quote": "TrendAI deployed the customized model on Amazon Elastic Compute Cloud (Amazon EC2) G7e instances (g7e.48xlarge), each with eight 96 GB NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs."
+          }
+        ],
+        "boundary": "‘每实例 8 × 96 GB GPU’只概括GPU数量与单卡显存，不扩展为其他实例或通用硬件建议。",
+        "used_in": [
+          "card-04.png 第4页：右栏‘案例设置 / CASE CONFIG’：每实例 8 × 96 GB GPU"
+        ]
+      },
+      {
+        "id": "W461-A05",
+        "assertion": "权重用 NVFP4 量化，KV缓存用 FP8；权重占用从62 GB降至约15–19 GB。",
+        "nature": "案例部署事实（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 51,
+            "quote": "Following empirical recommendations from AWS FDE, TrendAI applied NVFP4 weight quantization with an FP8 KV cache, reducing the model’s weight footprint from 62 GB to approximately 15–19 GB."
+          }
+        ],
+        "boundary": "角色不得互换：NVFP4是权重、FP8是KV缓存；正文只写‘权重与KV缓存精度’，卡片明确写‘NVFP4 权重 · FP8 KV 缓存’。62 GB→约15–19 GB的具体权重占用数字本稿未引用，避免新增无必要的收益量化。",
+        "used_in": [
+          "正文.md 第4段（文件第9行）",
+          "card-04.png 第4页：右栏‘NVFP4 权重 · FP8 KV 缓存’"
+        ]
+      },
+      {
+        "id": "W461-A06",
+        "assertion": "案例启用了 prefix caching（前缀缓存）。",
+        "nature": "案例部署事实（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 51,
+            "quote": "The team also enabled prefix caching and chunked prefill and set max_num_batched_tokens to 8,192."
+          },
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 47,
+            "quote": "The teams considered weight and KV-cache precision, GPU topology, batching, prefix caching, chunked prefill, and speculative decoding."
+          }
+        ],
+        "boundary": "L51明确enabled；L47只是considered的宽口径选项；卡片P4‘启用’以L51为直接依据，不写成所有场景通用开启。",
+        "used_in": [
+          "正文.md 第4段（文件第9行）",
+          "card-04.png 第4页：左栏‘案例设置 / CASE CONFIG’：prefix caching — 启用",
+          "card-04.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W461-A07",
+        "assertion": "案例启用了 chunked prefill（分块预填充）。",
+        "nature": "案例部署事实（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 51,
+            "quote": "The team also enabled prefix caching and chunked prefill and set max_num_batched_tokens to 8,192."
+          },
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 47,
+            "quote": "The teams considered weight and KV-cache precision, GPU topology, batching, prefix caching, chunked prefill, and speculative decoding."
+          }
+        ],
+        "boundary": "L51明确enabled；卡片P4‘启用’以L51为直接依据，不写成通用参数配方。",
+        "used_in": [
+          "正文.md 第4段（文件第9行）",
+          "card-04.png 第4页：左栏‘案例设置 / CASE CONFIG’：chunked prefill — 启用",
+          "card-04.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W461-A08",
+        "assertion": "推测解码（speculative decoding）被纳入一起评估。",
+        "nature": "案例评估范围（发布方披露）",
+        "status": "supported_with_scope",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 47,
+            "quote": "The teams considered weight and KV-cache precision, GPU topology, batching, prefix caching, chunked prefill, and speculative decoding."
+          }
+        ],
+        "boundary": "原文只说considered；绝不可写成enabled/deployed/已单独验证。正文P4‘放在一起评估’保留；卡片P4的启用清单只列prefix caching与chunked prefill，未列speculative decoding。",
+        "used_in": [
+          "正文.md 第4段（文件第9行）"
+        ]
+      },
+      {
+        "id": "W461-A09",
+        "assertion": "max_num_batched_tokens 设为8,192。",
+        "nature": "案例部署事实（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 51,
+            "quote": "The team also enabled prefix caching and chunked prefill and set max_num_batched_tokens to 8,192."
+          }
+        ],
+        "boundary": "8,192为案例设置，不是通用调参配方或性能提升倍数的证明。",
+        "used_in": [
+          "card-04.png 第4页：左栏‘案例设置 / CASE CONFIG’：max_num_batched_tokens — 8,192"
+        ]
+      },
+      {
+        "id": "W461-A10",
+        "assertion": "提示词长度与语义结构、输出长度、并发会改变哪种服务配置表现最好。",
+        "nature": "案例方法论依据（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 48,
+            "quote": "This workload-aware methodology was important because prompt length and semantics, output length, and concurrency can change which serving configuration performs best."
+          },
+          {
+            "section": "Lessons learned → Treat prompts and traffic as part of the serving configuration",
+            "line": 70,
+            "quote": "The performance of inference acceleration methods is closely related to the prompt distribution. Semantic structure, output style, concurrency, and the long-context tail can change the winning configuration."
+          }
+        ],
+        "boundary": "只说明这些因素会改变最优配置，不给出普适并发数值或确定性吞吐提升。",
+        "used_in": [
+          "正文.md 第2段（文件第5行）",
+          "card-02.png 第2页：右栏‘不止是长度。’三组因素：语义结构／输出长度／并发；并发项明写‘并发情况也会改变最优配置。’",
+          "card-05.png 第5页：01 看负载说明‘把提示词长度与语义结构、输出长度、并发一起纳入。’",
+          "card-02.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W461-A11",
+        "assertion": "AWS FDE建议对照代表性流量评估服务配置，而不是只依赖短或合成基准。",
+        "nature": "发布方案例建议与做法",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 47,
+            "quote": "AWS FDE recommended evaluating serving configurations against representative traffic rather than relying only on short or synthetic benchmarks."
+          }
+        ],
+        "boundary": "属AWS FDE/TrendAI案例的方法建议，不写成第三方标准或监管要求；正文与图卡以‘建议’表述。",
+        "used_in": [
+          "正文.md 第2段（文件第5行）",
+          "正文.md 第5段（文件第11行）",
+          "card-02.png 第2页：底部方法句‘文章因此建议：用代表性流量评估，而非只依赖短或合成基准。’",
+          "card-05.png 第5页：顶部建议句‘AWS FDE 的建议不是只跑短或合成基准，而是对照代表性流量评估服务配置。’；01 看负载‘代表性流量’",
+          "card-06.png 第6页：左栏03‘代表性流量与影子验证。结果来自该案例的生产流量。’",
+          "card-02.png 的 card.body 摘要",
+          "card-05.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W461-A12",
+        "assertion": "案例用生产流量运行影子流程验证所选配置（Table 1）。",
+        "nature": "发布方验证做法",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Validation results",
+            "line": 53,
+            "quote": "TrendAI validated the selected configuration through a shadow pipeline using production traffic. As shown in Table 1, the results differed by AWS Region, with the most substantial improvement appearing in the long-tail latency measured in the US East (N. Virginia) Region (us-east-1)."
+          },
+          {
+            "section": "Table 1 caption",
+            "line": 61,
+            "quote": "Table 1: End-to-end latency comparison between the production (original) and shadow (optimized) configurations"
+          }
+        ],
+        "boundary": "证实影子验证存在；不是独立评测，也不代表所有生产场景或所有配置都已被验证。",
+        "used_in": [
+          "正文.md 第5段（文件第11行）",
+          "card-05.png 第5页：03 看验证‘在生产流量的影子流程上验证’；页底注‘文章基于生产流量的影子验证报告结果’",
+          "card-06.png 第6页：左栏03‘代表性流量与影子验证。结果来自该案例的生产流量。’",
+          "card-05.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W461-A13",
+        "assertion": "验证结果随 AWS 区域不同；原文称长尾延迟改善最明显在 us-east-1（本稿不展开具体数值）。",
+        "nature": "发布方验证结果",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Validation results",
+            "line": 53,
+            "quote": "TrendAI validated the selected configuration through a shadow pipeline using production traffic. As shown in Table 1, the results differed by AWS Region, with the most substantial improvement appearing in the long-tail latency measured in the US East (N. Virginia) Region (us-east-1)."
+          },
+          {
+            "section": "Table 1 caption",
+            "line": 61,
+            "quote": "Table 1: End-to-end latency comparison between the production (original) and shadow (optimized) configurations"
+          }
+        ],
+        "boundary": "只写区域差异；不将某一区域结果外推到其他区域或业务，不引用L54/L57–L60的具体百分比与延迟数字。",
+        "used_in": [
+          "正文.md 第5段（文件第11行）",
+          "card-05.png 第5页：03 看验证‘文章指出结果会随区域而不同。’",
+          "card-06.png 第6页：右栏‘不能推出’01说明‘结果来自特定负载、配置与区域。’"
+        ]
+      },
+      {
+        "id": "W461-A14",
+        "assertion": "推理性能要与领域输出质量一起评估，不能仅因延迟或内存占用下降就采用某配置。",
+        "nature": "发布方案例建议与做法",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 47,
+            "quote": "They evaluated inference performance together with domain-specific output quality so that a faster configuration would not be adopted solely because it reduced latency or memory use."
+          }
+        ],
+        "boundary": "是联合文章的工程建议与案例做法，不是独立第三方评测；本稿不声称具体配置已普遍改善质量。",
+        "used_in": [
+          "正文.md 第5段（文件第11行）",
+          "card-04.png 第4页：底部‘速度与质量，要一起测。’及质量提醒",
+          "card-05.png 第5页：02 看指标‘看推理性能，也看领域输出质量；不能只追低延迟或省显存。’",
+          "card-06.png 第6页：左栏02‘优化与质量一起看。性能之外，还测领域输出质量。’",
+          "card-05.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W463-E01",
+        "assertion": "文章由 TrendAI 与 Amazon Web Services 联合撰写，AWS FDE 提供技术建议。",
+        "nature": "署名与来源事实（发布方文章）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Byline / opening attribution",
+            "line": 8,
+            "quote": "This post was co-written by TrendAI and Amazon Web Services (AWS) with technical advisory from the AWS Forward Deployed Engineering (FDE)."
+          }
+        ],
+        "boundary": "读者可见内容保留两家全称与‘联合撰写/技术建议’归因；不使用官方logo或把文章写成独立评测。",
+        "used_in": [
+          "正文.md 第1段（文件第3行）",
+          "正文.md 第6段（文件第13行）",
+          "正文.md 资料归因（文件第15行）",
+          "card-01.png 第1页：页眉题头‘Amazon Web Services × TrendAI｜长上下文推理案例’；导语‘TrendAI 与 Amazon Web Services 联合发布的案例指出’",
+          "card-06.png 第6页：底部‘文章由 TrendAI 与 Amazon Web Services 联合撰写’",
+          "card-01.png 的 card.body 摘要",
+          "card-06.png 的 card.body 摘要",
+          "P1–P6 各页页脚‘Amazon Web Services × TrendAI｜2026-12-21’及‘发布方案例解读 · 非独立评测’"
+        ]
+      },
+      {
+        "id": "W463-E02",
+        "assertion": "资料归因日期为2026年12月21日。",
+        "nature": "来源时间事实（页面与证据元数据）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "快照首部 source_published_at 元数据",
+            "line": 2,
+            "quote": "2026-12-21T18:57:41+00:00"
+          },
+          {
+            "section": "Byline（页面可见日期）",
+            "line": 6,
+            "quote": "21 DEC 2026"
+          }
+        ],
+        "boundary": "与UTC source_published_at 2026-12-21T18:57:41+00:00的日期一致；不改写为采集或交付时间。",
+        "used_in": [
+          "正文.md 资料归因（文件第15行）",
+          "card-01.png 的 card.body 摘要",
+          "P1–P6 各页页脚‘Amazon Web Services × TrendAI｜2026-12-21’及‘发布方案例解读 · 非独立评测’"
+        ]
+      },
+      {
+        "id": "W463-E03",
+        "assertion": "目标负载从短请求到最高256K tokens的上下文，输出从简短结构化响应到较长推理路径。",
+        "nature": "案例目标负载事实（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（目标负载）",
+            "line": 17,
+            "quote": "The target workload ranged from short requests to contexts of up to 256K tokens, with outputs spanning concise structured responses and longer reasoning paths."
+          }
+        ],
+        "boundary": "256K是文章所述目标负载上界，不代表每条请求长度；原文未给完整输入长度分布。",
+        "used_in": [
+          "正文.md 第2段（文件第5行）",
+          "card-01.png 第1页：长度轴右端标签及线下‘目标上下文最高 256K tokens’",
+          "card-02.png 第2页：左栏‘256K tokens’及说明‘从短请求到最长256K tokens的上下文’；右栏‘输出长度’说明‘从简短结构化响应，到较长推理路径。’",
+          "card-06.png 第6页：左栏‘文章说的’01‘该案例的负载与配置。目标从短请求到最高256K tokens。’",
+          "card-02.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W463-E04",
+        "assertion": "文章把预填充计算、KV缓存容量、GPU显存带宽、批处理行为、并行拓扑列为可能和模型大小一样重要的因素。",
+        "nature": "案例方法论因素清单（发布方披露）",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（资源因素）",
+            "line": 17,
+            "quote": "For this type of workload, prefill computation, key-value (KV) cache capacity, GPU memory bandwidth, batching behavior, and parallel topology can matter as much as model size."
+          }
+        ],
+        "boundary": "注意原文用词‘can matter as much as’，本稿写‘可能和模型大小一样重要’，保留‘可能’。",
+        "used_in": [
+          "正文.md 第3段（文件第7行）",
+          "card-03.png 第3页：标题下引导句‘文章把预填充计算、KV 缓存容量和 GPU 显存带宽，列为长上下文推理里可能和模型大小一样重要的因素。’",
+          "card-04.png 第4页：标题下导语‘批处理与并行拓扑，决定资源怎样被同时利用，也改变代价落在哪里。’",
+          "card-03.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W463-E05",
+        "assertion": "改变权重或KV缓存精度可能影响领域输出质量，即使性能或内存效率改善，也要同时测量性能与领域质量后再采用配置。",
+        "nature": "发布方经验/提醒",
+        "status": "supported",
+        "evidence_type": "source_fact",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Lessons learned → Measure quality alongside speed when changing precision",
+            "line": 71,
+            "quote": "Measure quality alongside speed when changing precision –"
+          },
+          {
+            "section": "Lessons learned → Measure quality alongside speed when changing precision",
+            "line": 71,
+            "quote": "Weight and KV-cache precision are powerful inference acceleration levers, but precision changes can degrade model quality even when they improve serving performance or memory efficiency. Teams should measure both inference performance and domain-specific quality before adopting a configuration."
+          }
+        ],
+        "boundary": "原文明确‘can degrade model quality’；本稿用‘可能影响领域输出质量’，不声明具体配置在本案例中已经导致质量下降。",
+        "used_in": [
+          "正文.md 第5段（文件第11行）",
+          "card-04.png 第4页：底部‘文章提醒：改变权重或 KV 缓存精度，可能影响领域输出质量；不能只因延迟或内存占用下降就采用。’",
+          "card-05.png 第5页：02 看指标的质量提醒；底部条件句‘如果领域输出质量下降，延迟或显存上的改善并不能单独构成采用理由。’"
+        ]
+      },
+      {
+        "id": "W463-E06",
+        "assertion": "这是由发布方联合撰写的单一案例，属于公开发布的工程实践，不是独立评测。",
+        "nature": "编辑定性/范围限定（基于文章署名和项目披露）",
+        "status": "editorial_limitation",
+        "evidence_type": "editorial_limitation",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Byline / opening attribution",
+            "line": 8,
+            "quote": "This post was co-written by TrendAI and Amazon Web Services (AWS) with technical advisory from the AWS Forward Deployed Engineering (FDE)."
+          },
+          {
+            "section": "Solution overview / engagement scope",
+            "line": 12,
+            "quote": "From May–August 2026, TrendAI worked with the AWS FDE on a technical advisory engagement with two connected objectives"
+          }
+        ],
+        "boundary": "不把联合文章、供应商披露或案例影子验证写成独立实测或第三方结论；不声称已获C05质检通过。",
+        "used_in": [
+          "正文.md 第6段（文件第13行）",
+          "card-06.png 第6页：底部‘属于发布方公开的工程实践，不是独立评测。’",
+          "card-06.png 的 card.body 摘要",
+          "P1–P6 各页页脚‘Amazon Web Services × TrendAI｜2026-12-21’及‘发布方案例解读 · 非独立评测’"
+        ]
+      },
+      {
+        "id": "W463-E07",
+        "assertion": "G7e、vLLM/EKS、TP=4、NVFP4/FP8、prefix caching、chunked prefill、8,192等是案例在自身目标负载下的配置，不是通用最优解；不能推断跨业务/跨模型普遍增益或照搬参数。",
+        "nature": "编辑边界（基于单一案例与条件性结论）",
+        "status": "editorial_limitation",
+        "evidence_type": "editorial_limitation",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 50,
+            "quote": "TrendAI deployed the customized model on Amazon Elastic Compute Cloud (Amazon EC2) G7e instances (g7e.48xlarge), each with eight 96 GB NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs."
+          },
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 51,
+            "quote": "Following empirical recommendations from AWS FDE, TrendAI applied NVFP4 weight quantization with an FP8 KV cache, reducing the model’s weight footprint from 62 GB to approximately 15–19 GB."
+          },
+          {
+            "section": "Lessons learned → Treat prompts and traffic as part of the serving configuration",
+            "line": 70,
+            "quote": "The performance of inference acceleration methods is closely related to the prompt distribution. Semantic structure, output style, concurrency, and the long-context tail can change the winning configuration."
+          }
+        ],
+        "boundary": "案例配置不被写成参数配方、采购推荐或跨业务普遍增益；所有技术限定与条件保留。",
+        "used_in": [
+          "正文.md 第4段（文件第9行）",
+          "正文.md 第6段（文件第13行）",
+          "card-04.png 第4页：左栏底部‘以上为案例在目标负载下的选择，不是通用参数配方。’",
+          "card-05.png 第5页：页底注‘也不把案例结果外推为通用收益。’",
+          "card-06.png 第6页：右栏01‘跨业务、跨模型的普遍增益’；底部‘价值在评估方法，不在照搬参数。’及‘不外推性能’",
+          "card-04.png 的 card.body 摘要",
+          "card-06.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W463-E08",
+        "assertion": "本稿不引用具体性能改善百分比、延迟数值或确定性的提速/降本结论。",
+        "nature": "编辑取舍（原文虽有结果数字，本稿按范围不引用）",
+        "status": "editorial_choice",
+        "evidence_type": "editorial_choice",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Validation results",
+            "line": 53,
+            "quote": "TrendAI validated the selected configuration through a shadow pipeline using production traffic."
+          },
+          {
+            "section": "Table 1 caption",
+            "line": 61,
+            "quote": "Table 1: End-to-end latency comparison between the production (original) and shadow (optimized) configurations"
+          }
+        ],
+        "boundary": "完整快照L54、L57–L60确有具体延迟/百分比数字；本稿刻意不引用，不新增确定性收益结论，也不否认原文存在这些数字。",
+        "used_in": [
+          "正文.md 第5段（文件第11行）",
+          "card-03.png 第3页：页底注‘以上为一般机制说明，不是案例实测曲线；本页不引用性能数字。’",
+          "card-05.png 第5页：页底注‘本稿不引用具体性能百分比，也不把案例结果外推为通用收益。’"
+        ]
+      },
+      {
+        "id": "W463-E09",
+        "assertion": "原文未给出完整输入长度分布；256K是目标负载上界，不宜当作每条请求的占比或实际分布。",
+        "nature": "编辑限定（对完整快照的缺失数据核对）",
+        "status": "editorial_caveat",
+        "evidence_type": "full_snapshot_absence_check",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（目标负载范围）",
+            "line": 17,
+            "quote": "The target workload ranged from short requests to contexts of up to 256K tokens, with outputs spanning concise structured responses and longer reasoning paths."
+          },
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 48,
+            "quote": "This workload-aware methodology was important because prompt length and semantics, output length, and concurrency can change which serving configuration performs best."
+          },
+          {
+            "section": "Lessons learned → Treat prompts and traffic as part of the serving configuration",
+            "line": 70,
+            "quote": "The performance of inference acceleration methods is closely related to the prompt distribution. Semantic structure, output style, concurrency, and the long-context tail can change the winning configuration."
+          }
+        ],
+        "boundary": "对完整89行快照逐行核对：L15/L17仅述输入可到256K或目标范围，L47/L48/L50/L51/L53/L70未给请求长度占比、分位数或直方图；因此仅写‘原文未给出完整分布’，不把‘未给出’写成‘不存在’。",
+        "used_in": [
+          "card-01.png 第1页：轴下说明‘长度跨度示意，不代表实际请求占比；原文未给完整分布。’",
+          "card-02.png 第2页：底部注‘256K 为文章所述目标负载上界；原文未给出完整输入长度分布。’"
+        ]
+      },
+      {
+        "id": "W463-E10",
+        "assertion": "本稿不推断安全检测效果或作安全承诺、不作采购推荐、不构成合规结论；文章谈的是长上下文推理评估，不是安全效果测试。",
+        "nature": "编辑边界/范围声明",
+        "status": "editorial_limitation",
+        "evidence_type": "editorial_limitation",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Workstream 2: Optimizing long-context inference",
+            "line": 44,
+            "quote": "Workstream 2: Optimizing long-context inference"
+          },
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 47,
+            "quote": "AWS FDE recommended evaluating serving configurations against representative traffic rather than relying only on short or synthetic benchmarks."
+          },
+          {
+            "section": "Lessons learned → Measure quality alongside speed when changing precision",
+            "line": 71,
+            "quote": "Weight and KV-cache precision are powerful inference acceleration levers, but precision changes can degrade model quality even when they improve serving performance or memory efficiency. Teams should measure both inference performance and domain-specific quality before adopting a configuration."
+          }
+        ],
+        "boundary": "为基于文章主题的编辑范围声明，不声称对TrendAI产品安全性作结论；不发行采购或合规建议。",
+        "used_in": [
+          "正文.md 第6段（文件第13行）",
+          "card-06.png 第6页：右栏02‘安全检测效果或安全承诺’及‘文章谈推理评估，不是安全效果测试。’；右栏03‘采购或合规结论’及‘不是采购推荐，也不构成合规结论。’；底部‘不承诺安全效果、不作采购或合规结论’",
+          "card-06.png 的 card.body 摘要"
+        ]
+      },
+      {
+        "id": "W463-M01",
+        "assertion": "一般而言，预填充读入提示词、建立上下文状态；输入越长，这一步要处理的内容越多。",
+        "nature": "一般机制解释（本篇说明，非原文逐句陈述，非案例实测）",
+        "status": "general_mechanism_explanation",
+        "evidence_type": "general_mechanism_explanation",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（资源因素锚点）",
+            "line": 17,
+            "quote": "For this type of workload, prefill computation, key-value (KV) cache capacity, GPU memory bandwidth, batching behavior, and parallel topology can matter as much as model size."
+          }
+        ],
+        "boundary": "锚定L17将prefill computation列为重要资源；机制句是一般性解释，卡片P3底部注明‘以上为一般机制说明，不是案例实测曲线’。",
+        "used_in": [
+          "正文.md 第3段（文件第7行）",
+          "card-03.png 第3页：01 预填充及说明‘读入提示词、建立上下文状态；输入越长，这一步要处理的内容越多。’"
+        ]
+      },
+      {
+        "id": "W463-M02",
+        "assertion": "一般而言，KV缓存为后续生成保存注意力的键值状态；上下文拉长，缓存容量需求随之变大。",
+        "nature": "一般机制解释（本篇说明，非原文逐句陈述，非案例实测）",
+        "status": "general_mechanism_explanation",
+        "evidence_type": "general_mechanism_explanation",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（资源因素锚点）",
+            "line": 17,
+            "quote": "For this type of workload, prefill computation, key-value (KV) cache capacity, GPU memory bandwidth, batching behavior, and parallel topology can matter as much as model size."
+          }
+        ],
+        "boundary": "锚定L17将key-value (KV) cache capacity列为重要资源；未声称具体缓存字节数或测得曲线。",
+        "used_in": [
+          "正文.md 第3段（文件第7行）",
+          "card-03.png 第3页：02 KV缓存及说明‘为后续生成保存注意力的键值状态；上下文拉长，缓存容量需求随之变大。’"
+        ]
+      },
+      {
+        "id": "W463-M03",
+        "assertion": "一般而言，权重与缓存在显存与计算单元之间搬运；‘放得下’不等于数据搬运不成为限制。",
+        "nature": "一般机制解释（本篇说明，非原文逐句陈述，非案例实测）",
+        "status": "general_mechanism_explanation",
+        "evidence_type": "general_mechanism_explanation",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（资源因素锚点）",
+            "line": 17,
+            "quote": "For this type of workload, prefill computation, key-value (KV) cache capacity, GPU memory bandwidth, batching behavior, and parallel topology can matter as much as model size."
+          }
+        ],
+        "boundary": "锚定L17将GPU memory bandwidth列为重要资源；未引用具体带宽数值或实测曲线。",
+        "used_in": [
+          "正文.md 第3段（文件第7行）",
+          "card-03.png 第3页：03 显存带宽及说明‘权重与缓存要在显存和计算单元之间搬运；“放得下”不等于数据搬运不成为限制。’"
+        ]
+      },
+      {
+        "id": "W463-M04",
+        "assertion": "一般而言，请求怎样组成批次、每批允许多少token、并发开到多大，会影响吞吐、排队与长请求的尾部等待。",
+        "nature": "一般机制解释（本篇说明，非原文逐句陈述，非案例实测）",
+        "status": "general_mechanism_explanation",
+        "evidence_type": "general_mechanism_explanation",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（资源因素锚点）",
+            "line": 17,
+            "quote": "For this type of workload, prefill computation, key-value (KV) cache capacity, GPU memory bandwidth, batching behavior, and parallel topology can matter as much as model size."
+          },
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 48,
+            "quote": "This workload-aware methodology was important because prompt length and semantics, output length, and concurrency can change which serving configuration performs best."
+          },
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 51,
+            "quote": "The team also enabled prefix caching and chunked prefill and set max_num_batched_tokens to 8,192."
+          }
+        ],
+        "boundary": "以L17的batching behavior、L48的concurrency影响和L51的批处理设置作锚点；属于一般机制说明，不新增并发数值或性能曲线。",
+        "used_in": [
+          "正文.md 第3段（文件第7行）",
+          "card-04.png 第4页：左栏 BATCHING 说明‘请求怎样组成批次、每批允许多少 token、并发开到多大，会影响吞吐、排队与长请求的尾部等待。’"
+        ]
+      },
+      {
+        "id": "W463-M05",
+        "assertion": "一般而言，张量并行把模型切到多张GPU；并行度、卡间通信与每卡显存，会影响能承载的上下文和运行表现。",
+        "nature": "一般机制解释（本篇说明，非原文逐句陈述，非案例实测）",
+        "status": "general_mechanism_explanation",
+        "evidence_type": "general_mechanism_explanation",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（资源因素锚点）",
+            "line": 17,
+            "quote": "For this type of workload, prefill computation, key-value (KV) cache capacity, GPU memory bandwidth, batching behavior, and parallel topology can matter as much as model size."
+          },
+          {
+            "section": "Workstream 2 → Deployment configuration",
+            "line": 50,
+            "quote": "The serving stack used vLLM on Amazon EKS, with tensor parallelism across four GPUs (TP=4) for contexts of up to 256K tokens."
+          }
+        ],
+        "boundary": "以L17的parallel topology与L50的TP=4案例为锚点；不将这些机制写成案例实测结果或通用配置建议。",
+        "used_in": [
+          "正文.md 第3段（文件第7行）",
+          "card-04.png 第4页：右栏 TOPOLOGY 说明‘张量并行把模型切到多张GPU；并行度、卡间通信与每卡显存，会影响能承载的上下文和运行表现。’"
+        ]
+      },
+      {
+        "id": "W463-M06",
+        "assertion": "‘快，不等于更适合’：如果领域输出质量下降，延迟或显存上的改善不能单独构成采用理由。",
+        "nature": "基于原文的编辑判断/分析（非独立实测）",
+        "status": "editorial_analysis",
+        "evidence_type": "editorial_analysis",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 47,
+            "quote": "They evaluated inference performance together with domain-specific output quality so that a faster configuration would not be adopted solely because it reduced latency or memory use."
+          },
+          {
+            "section": "Lessons learned → Measure quality alongside speed when changing precision",
+            "line": 71,
+            "quote": "Weight and KV-cache precision are powerful inference acceleration levers, but precision changes can degrade model quality even when they improve serving performance or memory efficiency. Teams should measure both inference performance and domain-specific quality before adopting a configuration."
+          }
+        ],
+        "boundary": "直接依据L47‘质量与性能一起评估、不能只因降延迟或省内存而采用’与L71质量风险提醒的编辑收束；不声称本案例质量已下降，也不提供独立实测。",
+        "used_in": [
+          "正文.md 第5段（文件第11行）",
+          "card-04.png 第4页：底部‘速度与质量，要一起测。’的编辑收束",
+          "card-05.png 第5页：‘快，不等于更适合。’及底部条件句"
+        ]
+      },
+      {
+        "id": "W463-M07",
+        "assertion": "同一份显存里，预填充、KV缓存、显存带宽三本资源账互相牵动；只看模型大小或只测一种输入长度，不足以判断服务配置。",
+        "nature": "本篇综合分析（非原文直接引句、非案例实测）",
+        "status": "editorial_analysis",
+        "evidence_type": "editorial_analysis",
+        "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+        "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "locators": [
+          {
+            "section": "Workstream 1: The second challenge was inference efficiency（资源因素锚点）",
+            "line": 17,
+            "quote": "For this type of workload, prefill computation, key-value (KV) cache capacity, GPU memory bandwidth, batching behavior, and parallel topology can matter as much as model size."
+          },
+          {
+            "section": "Workstream 2 → Empirical optimization methodology",
+            "line": 48,
+            "quote": "This workload-aware methodology was important because prompt length and semantics, output length, and concurrency can change which serving configuration performs best."
+          }
+        ],
+        "boundary": "是对L17因素清单与L48输入/负载变化影响最优配置的编辑综合；卡片P3明示一般机制说明，不把分析冒充原文结论。",
+        "used_in": [
+          "正文.md 第3段（文件第7行）",
+          "card-03.png 第3页：底部‘同一份显存，三种账互相牵动。’及结论‘只看模型大小，或只测一种输入长度，都不足以判断服务配置。’"
+        ]
+      }
+    ],
+    "note_paragraphs": [
+      {
+        "paragraph": 1,
+        "file": "正文.md",
+        "md_line": 3,
+        "claims": [
+          {
+            "id": "W463-E00",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-E01",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "paragraph": 2,
+        "file": "正文.md",
+        "md_line": 5,
+        "claims": [
+          {
+            "id": "W463-E03",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W461-A10",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              48,
+              70
+            ]
+          },
+          {
+            "id": "W461-A11",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          }
+        ]
+      },
+      {
+        "paragraph": 3,
+        "file": "正文.md",
+        "md_line": 7,
+        "claims": [
+          {
+            "id": "W463-E04",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-M01",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-M02",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-M03",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-M04",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17,
+              48,
+              51
+            ]
+          },
+          {
+            "id": "W463-M05",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17,
+              50
+            ]
+          },
+          {
+            "id": "W463-M07",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17,
+              48
+            ]
+          }
+        ]
+      },
+      {
+        "paragraph": 4,
+        "file": "正文.md",
+        "md_line": 9,
+        "claims": [
+          {
+            "id": "W461-A01",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50
+            ]
+          },
+          {
+            "id": "W461-A02",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50
+            ]
+          },
+          {
+            "id": "W461-A03",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50
+            ]
+          },
+          {
+            "id": "W461-A05",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              51
+            ]
+          },
+          {
+            "id": "W461-A06",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47,
+              51
+            ]
+          },
+          {
+            "id": "W461-A07",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47,
+              51
+            ]
+          },
+          {
+            "id": "W461-A08",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          },
+          {
+            "id": "W463-E07",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50,
+              51,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "paragraph": 5,
+        "file": "正文.md",
+        "md_line": 11,
+        "claims": [
+          {
+            "id": "W461-A11",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          },
+          {
+            "id": "W461-A14",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          },
+          {
+            "id": "W461-A12",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              53,
+              61
+            ]
+          },
+          {
+            "id": "W461-A13",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              53,
+              61
+            ]
+          },
+          {
+            "id": "W463-E05",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              71
+            ]
+          },
+          {
+            "id": "W463-E08",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              53,
+              61
+            ]
+          },
+          {
+            "id": "W463-M06",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47,
+              71
+            ]
+          }
+        ]
+      },
+      {
+        "paragraph": 6,
+        "file": "正文.md",
+        "md_line": 13,
+        "claims": [
+          {
+            "id": "W463-E00",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-E01",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              8
+            ]
+          },
+          {
+            "id": "W463-E06",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              8,
+              12
+            ]
+          },
+          {
+            "id": "W463-E07",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50,
+              51,
+              70
+            ]
+          },
+          {
+            "id": "W463-E10",
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              44,
+              47,
+              71
+            ]
+          }
+        ]
+      }
+    ],
+    "attribution": {
+      "md_line": 15,
+      "claims": [
+        {
+          "id": "W463-E01",
+          "source_lines": [
+            8
+          ],
+          "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+          "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt"
+        },
+        {
+          "id": "W463-E02",
+          "source_lines": [
+            2,
+            6
+          ],
+          "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+          "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt"
+        }
+      ]
+    },
+    "card_claims": [
+      {
+        "page": 1,
+        "file": "card-01.png",
+        "claims": [
+          {
+            "id": "W463-E00",
+            "regions": [
+              "巨字主标题‘短文本上有效的优化／换到长文未必成立’",
+              "导语与朱砂强调句‘优化配置取决于真实提示词分布’",
+              "两行说明‘小文本或合成输入上有效的方案…可能转为中性，甚至有害。’",
+              "底部结论‘先看输入分布，再谈优化是否成立’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-E01",
+            "regions": [
+              "页眉题头‘Amazon Web Services × TrendAI｜长上下文推理案例’",
+              "导语‘TrendAI 与 Amazon Web Services 联合发布的案例指出’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              8
+            ]
+          },
+          {
+            "id": "W463-E03",
+            "regions": [
+              "长度轴右端标签及线下‘目标上下文最高 256K tokens’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-E09",
+            "regions": [
+              "轴下说明‘长度跨度示意，不代表实际请求占比；原文未给完整分布。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17,
+              48,
+              70
+            ]
+          }
+        ],
+        "body_claim_ids": [
+          "W463-E01",
+          "W463-E02",
+          "W463-E00"
+        ],
+        "footer_claim_ids": [
+          "W463-E01",
+          "W463-E02",
+          "W463-E06"
+        ]
+      },
+      {
+        "page": 2,
+        "file": "card-02.png",
+        "claims": [
+          {
+            "id": "W463-E03",
+            "regions": [
+              "左栏‘256K tokens’及说明‘从短请求到最长256K tokens的上下文’",
+              "右栏‘输出长度’说明‘从简短结构化响应，到较长推理路径。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W461-A10",
+            "regions": [
+              "右栏‘不止是长度。’三组因素：语义结构／输出长度／并发；并发项明写‘并发情况也会改变最优配置。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              48,
+              70
+            ]
+          },
+          {
+            "id": "W463-E00",
+            "regions": [
+              "底部结论‘短文本或合成提示词上的有效，换到长文负载未必成立。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W461-A11",
+            "regions": [
+              "底部方法句‘文章因此建议：用代表性流量评估，而非只依赖短或合成基准。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          },
+          {
+            "id": "W463-E09",
+            "regions": [
+              "底部注‘256K 为文章所述目标负载上界；原文未给出完整输入长度分布。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17,
+              48,
+              70
+            ]
+          }
+        ],
+        "body_claim_ids": [
+          "W463-E03",
+          "W461-A10",
+          "W461-A11"
+        ],
+        "footer_claim_ids": [
+          "W463-E01",
+          "W463-E02",
+          "W463-E06"
+        ]
+      },
+      {
+        "page": 3,
+        "file": "card-03.png",
+        "claims": [
+          {
+            "id": "W463-E04",
+            "regions": [
+              "标题下引导句‘文章把预填充计算、KV 缓存容量和 GPU 显存带宽，列为长上下文推理里可能和模型大小一样重要的因素。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-M01",
+            "regions": [
+              "01 预填充及说明‘读入提示词、建立上下文状态；输入越长，这一步要处理的内容越多。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-M02",
+            "regions": [
+              "02 KV缓存及说明‘为后续生成保存注意力的键值状态；上下文拉长，缓存容量需求随之变大。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-M03",
+            "regions": [
+              "03 显存带宽及说明‘权重与缓存要在显存和计算单元之间搬运；“放得下”不等于数据搬运不成为限制。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-M07",
+            "regions": [
+              "底部‘同一份显存，三种账互相牵动。’及结论‘只看模型大小，或只测一种输入长度，都不足以判断服务配置。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17,
+              48
+            ]
+          },
+          {
+            "id": "W463-E08",
+            "regions": [
+              "页底注‘以上为一般机制说明，不是案例实测曲线；本页不引用性能数字。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              53,
+              61
+            ]
+          }
+        ],
+        "body_claim_ids": [
+          "W463-E04"
+        ],
+        "footer_claim_ids": [
+          "W463-E01",
+          "W463-E02",
+          "W463-E06"
+        ]
+      },
+      {
+        "page": 4,
+        "file": "card-04.png",
+        "claims": [
+          {
+            "id": "W463-E04",
+            "regions": [
+              "标题下导语‘批处理与并行拓扑，决定资源怎样被同时利用，也改变代价落在哪里。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W463-M04",
+            "regions": [
+              "左栏 BATCHING 说明‘请求怎样组成批次、每批允许多少 token、并发开到多大，会影响吞吐、排队与长请求的尾部等待。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17,
+              48,
+              51
+            ]
+          },
+          {
+            "id": "W463-M05",
+            "regions": [
+              "右栏 TOPOLOGY 说明‘张量并行把模型切到多张GPU；并行度、卡间通信与每卡显存，会影响能承载的上下文和运行表现。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17,
+              50
+            ]
+          },
+          {
+            "id": "W461-A06",
+            "regions": [
+              "左栏‘案例设置 / CASE CONFIG’：prefix caching — 启用"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47,
+              51
+            ]
+          },
+          {
+            "id": "W461-A07",
+            "regions": [
+              "左栏‘案例设置 / CASE CONFIG’：chunked prefill — 启用"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47,
+              51
+            ]
+          },
+          {
+            "id": "W461-A09",
+            "regions": [
+              "左栏‘案例设置 / CASE CONFIG’：max_num_batched_tokens — 8,192"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              51
+            ]
+          },
+          {
+            "id": "W461-A04",
+            "regions": [
+              "右栏‘案例设置 / CASE CONFIG’：每实例 8 × 96 GB GPU"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50
+            ]
+          },
+          {
+            "id": "W461-A03",
+            "regions": [
+              "右栏‘TP = 4’及‘跨 4 张 GPU 作张量并行’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50
+            ]
+          },
+          {
+            "id": "W461-A05",
+            "regions": [
+              "右栏‘NVFP4 权重 · FP8 KV 缓存’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              51
+            ]
+          },
+          {
+            "id": "W463-E07",
+            "regions": [
+              "左栏底部‘以上为案例在目标负载下的选择，不是通用参数配方。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50,
+              51,
+              70
+            ]
+          },
+          {
+            "id": "W461-A14",
+            "regions": [
+              "底部‘速度与质量，要一起测。’及质量提醒"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          },
+          {
+            "id": "W463-E05",
+            "regions": [
+              "底部‘文章提醒：改变权重或 KV 缓存精度，可能影响领域输出质量；不能只因延迟或内存占用下降就采用。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              71
+            ]
+          },
+          {
+            "id": "W463-M06",
+            "regions": [
+              "底部‘速度与质量，要一起测。’的编辑收束"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47,
+              71
+            ]
+          }
+        ],
+        "body_claim_ids": [
+          "W461-A06",
+          "W461-A07",
+          "W461-A03",
+          "W463-E07"
+        ],
+        "footer_claim_ids": [
+          "W463-E01",
+          "W463-E02",
+          "W463-E06"
+        ]
+      },
+      {
+        "page": 5,
+        "file": "card-05.png",
+        "claims": [
+          {
+            "id": "W461-A11",
+            "regions": [
+              "顶部建议句‘AWS FDE 的建议不是只跑短或合成基准，而是对照代表性流量评估服务配置。’",
+              "01 看负载‘代表性流量’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          },
+          {
+            "id": "W461-A10",
+            "regions": [
+              "01 看负载说明‘把提示词长度与语义结构、输出长度、并发一起纳入。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              48,
+              70
+            ]
+          },
+          {
+            "id": "W461-A14",
+            "regions": [
+              "02 看指标‘看推理性能，也看领域输出质量；不能只追低延迟或省显存。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          },
+          {
+            "id": "W463-E05",
+            "regions": [
+              "02 看指标的质量提醒",
+              "底部条件句‘如果领域输出质量下降，延迟或显存上的改善并不能单独构成采用理由。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              71
+            ]
+          },
+          {
+            "id": "W461-A12",
+            "regions": [
+              "03 看验证‘在生产流量的影子流程上验证’",
+              "页底注‘文章基于生产流量的影子验证报告结果’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              53,
+              61
+            ]
+          },
+          {
+            "id": "W461-A13",
+            "regions": [
+              "03 看验证‘文章指出结果会随区域而不同。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              53,
+              61
+            ]
+          },
+          {
+            "id": "W463-M06",
+            "regions": [
+              "‘快，不等于更适合。’及底部条件句"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47,
+              71
+            ]
+          },
+          {
+            "id": "W463-E08",
+            "regions": [
+              "页底注‘本稿不引用具体性能百分比，也不把案例结果外推为通用收益。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              53,
+              61
+            ]
+          },
+          {
+            "id": "W463-E07",
+            "regions": [
+              "页底注‘也不把案例结果外推为通用收益。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50,
+              51,
+              70
+            ]
+          }
+        ],
+        "body_claim_ids": [
+          "W461-A11",
+          "W461-A14",
+          "W461-A12"
+        ],
+        "footer_claim_ids": [
+          "W463-E01",
+          "W463-E02",
+          "W463-E06"
+        ]
+      },
+      {
+        "page": 6,
+        "file": "card-06.png",
+        "claims": [
+          {
+            "id": "W463-E03",
+            "regions": [
+              "左栏‘文章说的’01‘该案例的负载与配置。目标从短请求到最高256K tokens。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "id": "W461-A14",
+            "regions": [
+              "左栏02‘优化与质量一起看。性能之外，还测领域输出质量。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          },
+          {
+            "id": "W461-A11",
+            "regions": [
+              "左栏03‘代表性流量与影子验证。结果来自该案例的生产流量。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              47
+            ]
+          },
+          {
+            "id": "W461-A12",
+            "regions": [
+              "左栏03‘代表性流量与影子验证。结果来自该案例的生产流量。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              53,
+              61
+            ]
+          },
+          {
+            "id": "W461-A13",
+            "regions": [
+              "右栏‘不能推出’01说明‘结果来自特定负载、配置与区域。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              53,
+              61
+            ]
+          },
+          {
+            "id": "W463-E07",
+            "regions": [
+              "右栏01‘跨业务、跨模型的普遍增益’",
+              "底部‘价值在评估方法，不在照搬参数。’及‘不外推性能’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              50,
+              51,
+              70
+            ]
+          },
+          {
+            "id": "W463-E10",
+            "regions": [
+              "右栏02‘安全检测效果或安全承诺’及‘文章谈推理评估，不是安全效果测试。’",
+              "右栏03‘采购或合规结论’及‘不是采购推荐，也不构成合规结论。’",
+              "底部‘不承诺安全效果、不作采购或合规结论’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              44,
+              47,
+              71
+            ]
+          },
+          {
+            "id": "W463-E01",
+            "regions": [
+              "底部‘文章由 TrendAI 与 Amazon Web Services 联合撰写’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              8
+            ]
+          },
+          {
+            "id": "W463-E06",
+            "regions": [
+              "底部‘属于发布方公开的工程实践，不是独立评测。’"
+            ],
+            "source_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+            "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+            "source_lines": [
+              8,
+              12
+            ]
+          }
+        ],
+        "body_claim_ids": [
+          "W463-E01",
+          "W463-E06",
+          "W463-E07",
+          "W463-E10"
+        ],
+        "footer_claim_ids": [
+          "W463-E01",
+          "W463-E02",
+          "W463-E06"
+        ]
+      }
+    ]
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成",
+    "fonts": {
+      "schema_version": "font-license-record-1.0",
+      "work_ref": "#W463",
+      "status": "verified",
+      "record_file": "字体与许可记录.json",
+      "verified_at": "2026-12-22T16:32:33+08:00",
+      "verification_basis": "C03直接读取实际3个OTF的OpenType name表，核对family/style/version及name_id_13的SIL OFL 1.1声明；逐字节复核3个OTF与OFL 1.1原文的实际大小和SHA-256，并将原件原样复制入本工单工作目录后再由交付程序暂存到交付目录；未修改字体，未使用系统字库。",
+      "license": {
+        "name": "SIL Open Font License, Version 1.1",
+        "spdx": "OFL-1.1",
+        "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+        "source_description": "与字体原件同批保留的SIL OFL 1.1原文（自工作区 work/W444-AWS-Claude5.6-回执补交与字库补证/定稿/字体原件/OFL-1.1.txt 逐字节复制到本工单 定稿/字体原件/OFL-1.1.txt，SHA-256与W444登记一致）；原样复制入交付目录根文件 字体-LICENSE-Noto-OFL-1.1.txt。",
+        "available_channels": "SIL OFL 1.1：可免费使用、研究、复制、修改，并可随软件捆绑、嵌入或再分发（含商业软件）；字体本身不得单独出售；再分发须附版权声明与OFL原文，修改版须继续适用OFL 1.1，不得用保留字体名或作者名背书。本包为内部审阅证据，不用于公开分发字体。",
+        "conditions": [
+          "字体本身不得单独出售；可随软件捆绑、嵌入或再分发经修改或未修改的副本。",
+          "再分发须附版权声明与SIL OFL 1.1原文，不得改用其他许可。",
+          "修改版须继续适用SIL OFL 1.1，并遵守保留字体名与不得背书条款。",
+          "用字体生成的文档/图像不因OFL要求改为OFL；本稿仅输出栅格PNG，字体未嵌入图卡或HTML。"
+        ],
+        "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+        "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+        "sublicense_under_other_license": false,
+        "license_header_markers_verified": [
+          "SIL Open Font License",
+          "Version 1.1"
+        ]
+      },
+      "fonts": [
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Bold",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Bold.otf",
+          "bytes": 17002248,
+          "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Bold",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-22T16:32:33+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "P1–P6的中文粗体主标题、关键词、栏头、配置值与重点句；实际由本工单 W463制图.py 的 font('bold', size) 调用。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Regular.otf",
+          "bytes": 16437364,
+          "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-22T16:32:33+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "P1–P6的中文正文、图卡说明、图注、限定语与页脚机构/日期；实际由 W463制图.py 的 font('reg', size) 调用。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans Mono CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+          "bytes": 16393784,
+          "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans Mono CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-22T16:32:33+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "P1–P6的页眉、页码、英文标签、编号、tokens/数字单位、日期与配置键；实际由 W463制图.py 的 font('mono', size) 调用。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        }
+      ],
+      "renderer_and_scope": {
+        "rasterization_only": true,
+        "font_files_embedded_in_png_or_html": false,
+        "embedded_font_objects": false,
+        "usage_scope": "仅用于W463的六张PNG（P1–P6）文字运行时栅格化；未修改字体文件，未嵌入PNG、HTML或正文。字体原件与OFL 1.1原文仅作为内部审阅包的许可核验附件原样保存，不用于公开发布或单独字体分发。",
+        "rasterization_statement": "由本地Python 3 + Pillow ImageFont.truetype载入下列3个实际OTF，在运行时栅格化为六张1080×1440 RGB单帧PNG；未载入任何系统字库或第4个字体，未嵌入字体到PNG/HTML。",
+        "evaluated_not_loaded": [
+          "系统字库、其他Noto字重或其他字体未用于本稿六张图；实际载入仅上述3个OTF文件。"
+        ],
+        "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+      },
+      "evidence_location": {
+        "record_file": "字体与许可记录.json",
+        "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+        "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+        "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+        "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+      },
+      "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+      "record_sha256": "61face4368bfe8e3e4e7b91556c4b75b809423e918cda40a3b204f673a62f84b"
+    },
+    "evidence_files": [
+      {
+        "path": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "bytes": 21165,
+        "sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+        "role": "B03补证后的完整89行纯文本快照；覆盖Workstream 2、Deployment configuration、Validation results"
+      },
+      {
+        "path": "证据-W461逐条补证-99341686.json",
+        "bytes": 15770,
+        "sha256": "99341686b62a0e3becffa96b5bc7b6c4cc9ba83da98001b299095fbed516cefe",
+        "role": "B03 W461逐条断言核验与引句（A01–A14等）"
+      },
+      {
+        "path": "证据-W461核验说明-16071a5b.md",
+        "bytes": 10206,
+        "sha256": "16071a5be08eeca75517c376c68108b472458f8e84884337bd839a9e563377ac",
+        "role": "B03 W461原文补证与断言核验说明"
+      },
+      {
+        "path": "证据-原始HTML-aws-blog-cecfc8d9.html",
+        "bytes": 1611093,
+        "sha256": "cecfc8d9a89f64984a152872ebaedd42ad8edc4fd8f81ab1fda9e644746b7736",
+        "role": "2026-12-22T08:07:47Z GET回的原始AWS页面，供核对全文快照"
+      },
+      {
+        "path": "证据-fetch-headers-fdefccb3.txt",
+        "bytes": 855,
+        "sha256": "fdefccb3b0752d10b277c69c8de3d10a4124afedd956cd7b5fdf145ac00d371c",
+        "role": "原始获取响应头与GET时间记录"
+      }
+    ],
+    "evidence_snapshot": {
+      "claim_ref": "claim-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+      "source_ref": "source-rss-auto-a70992cd435c93caa7b81ca4:announcement@1",
+      "publisher": "Amazon Web Services",
+      "source_title": "Cyber security LLM training and long-context inference at TrendAI | Amazon Web Services",
+      "source_published_at": "2026-12-21T18:57:41+00:00",
+      "valid_until": "2026-12-24T18:57:41+00:00",
+      "source_sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+      "purpose": "仅作内部引用核验与许可证据附件；其中原始HTML/快照及JSON/MD的URL、脚注不进入读者可见标题、正文、图卡、封面或预览。"
+    }
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass",
+    "citation_map_complete": "pass",
+    "evidence_snapshot_integrity": "pass",
+    "claim_scope_boundaries": "pass",
+    "W463_self_review_and_font_binding": "pass"
+  },
+  "evidence_revision": {
+    "work_ref": "#W463",
+    "revision_kind": "targeted_evidence_supplement_new_version",
+    "issue_ref": "W459-issue-1",
+    "quality_receipt_work": "W459",
+    "quality_receipt_sha256": "1e0c844781109cd94dde28fe3d3d5b035ee9fb767324017dc1ffe342721be507",
+    "previous_work": "#W456",
+    "previous_manifest_sha256": "ed8dfa977e857a17bdeb119bfdbf82408b98259529f2899447ec65d7073de6fb",
+    "supplement_work": "#W461",
+    "source_snapshot": {
+      "package_file": "证据-原文全文快照-TrendAI-fcfeb030.txt",
+      "bytes": 21165,
+      "lines": 89,
+      "sha256": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+      "retrieved_at_utc": "2026-12-22T08:07:47Z",
+      "raw_html_package_file": "证据-原始HTML-aws-blog-cecfc8d9.html",
+      "raw_html_sha256": "cecfc8d9a89f64984a152872ebaedd42ad8edc4fd8f81ab1fda9e644746b7736",
+      "supplement_package_files": [
+        "证据-原文全文快照-TrendAI-fcfeb030.txt",
+        "证据-W461逐条补证-99341686.json",
+        "证据-W461核验说明-16071a5b.md",
+        "证据-原始HTML-aws-blog-cecfc8d9.html",
+        "证据-fetch-headers-fdefccb3.txt"
+      ],
+      "old_snapshot_policy": "旧10,755字节截断快照仅在W456原包与工作区审计记录中保留，不作为本轮任何优化/部署/验证断言的证据。",
+      "old_snapshot_sha256_audit_only": "bb3c4c3a9111072134f973be4df4ea013bfc1f312f0ca24af6f6070074f0b884"
+    },
+    "coverage": {
+      "claims": 32,
+      "note_paragraphs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "card_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "required_terms": [
+        "G7e",
+        "vLLM",
+        "TP=4",
+        "每实例 8 × 96 GB GPU",
+        "NVFP4 权重",
+        "FP8 KV 缓存",
+        "prefix caching",
+        "chunked prefill",
+        "speculative decoding（仅considered）",
+        "max_num_batched_tokens 8,192",
+        "并发",
+        "代表性流量",
+        "生产流量影子流程",
+        "结果随区域不同",
+        "推理性能与领域输出质量一起评估"
+      ],
+      "all_claim_sources": "fcfeb030114169af481df4fac7189b5600f5a6f3b862f5e57f352c60d072e240",
+      "note_paragraphs_mapped": "正文.md 第2/4/5段及第1/3/6段均逐条映射；card-02右栏与注、card-04两栏配置、card-05第03项均单列区域映射。"
+    },
+    "reader_visible_change": false,
+    "content_reuse": {
+      "title": "AWS与TrendAI：长文本推理看分布",
+      "note_sha256": "df1969040e09038c842c8214f0b42485391eb730f5930f0ad4b2c63a5c63d69b",
+      "preview_sha256": "7fc53e86da926b1c6d7aaf6373fa58494d026e685028cc76cf5336ed05213087",
+      "card_sha256": [
+        "ba9fb022e6e177e601e5d1181d081c366bf94a3f692ed040387fe51d30ca70a4",
+        "eb8feb13513899276bc2870f1791f53e78ba521851bf3ac89e68dcd9ab673101",
+        "d8cc417942312c5c986ca7402ef231889188c7b5788279007298392ad6dac34c",
+        "fa3a73f6f8f2123e64fee1ddf0ad11a4846441875787607c4c71c477bdfa619e",
+        "da76f522b6ec64b14e6e7fedf2bdecd8d6304b8d5fd784b760e50fb8e21754a4",
+        "f00654efd05936474d83bdc016f07fc83c3d1703e0661cea9546fdf412a19d7b"
+      ],
+      "visual_review_snapshot": "70dfea1258d5eea6749cc68fc8834bde34375e5f1432d604fddecb416f0f04cf",
+      "self_review_package_file": "出图自审.json",
+      "font_record_package_file": "字体与许可记录.json",
+      "new_work_bindings": "自审与字体许可记录均绑定 #W463；字体记录 record_sha256=61face4368bfe8e3e4e7b91556c4b75b809423e918cda40a3b204f673a62f84b；旧 W456 成品保持只读。"
+    },
+    "new_version_scope": "仅补充证据链并形成新版本；未改标题、正文、六张PNG或读者可见内容；未改任何opsloop脚本、规则或其他Bot设置。"
+  }
+}

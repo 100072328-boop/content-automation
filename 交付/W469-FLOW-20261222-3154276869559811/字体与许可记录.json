@@ -1,0 +1,145 @@
+{
+  "schema_version": "font-license-record-1.0",
+  "work_ref": "#W469",
+  "status": "verified",
+  "record_file": "字体与许可记录.json",
+  "verified_at": "2026-12-22T22:13:02+08:00",
+  "verification_basis": "C03本轮实际核对：三款字体原件与OFL 1.1全文位于本工单定稿/字体原件/，与W468定稿同名文件逐字节一致；读取三个OTF的name表确认family/style/fullName/version=2.004;hotconv 1.0.118;makeotfexe 2.5.65603，name_id_13为SIL Open Font License, Version 1.1；OFL原件含版权行、许可正文与免责声明。字体未修改，不依赖系统字库。",
+  "license": {
+    "name": "SIL Open Font License, Version 1.1",
+    "spdx": "OFL-1.1",
+    "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+    "bytes": 4301,
+    "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "source_description": "与三款字体同批保留的SIL OFL 1.1原文，本轮自W468定稿/字体原件/OFL-1.1.txt逐字节复制到W469定稿/字体原件/OFL-1.1.txt，SHA-256 6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制为根文件字体-LICENSE-Noto-OFL-1.1.txt。",
+    "available_channels": "本稿在本地内部审阅稿中用于PNG运行时不嵌入字体的栅格化，并按OFL-1.1条款随内部审阅包保留与复制原始字体、OFL许可全文作核验证据；对外的商业使用与再分发仍遵守OFL-1.1，字体不得单独出售，本稿未修改、未改名、未另行转授权。",
+    "conditions": [
+      "保留版权声明与本OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+      "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+      "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+      "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用作者自制文字、图形与三款OFL字体",
+      "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+    ],
+    "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+    "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+    "sublicense_under_other_license": false,
+    "license_header_markers_verified": [
+      "SIL Open Font License",
+      "Version 1.1"
+    ]
+  },
+  "fonts": [
+    {
+      "family": "Noto Sans CJK SC",
+      "style": "Bold",
+      "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+      "package_file": "字体-NotoSansCJKsc-Bold.otf",
+      "bytes": 17002248,
+      "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+      "format": "OpenType (CFF) font",
+      "source_file_extension": ".otf",
+      "license": "SIL Open Font License, Version 1.1",
+      "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+      "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "name_table_verified": {
+        "name_id_1_family": "Noto Sans CJK SC",
+        "name_id_2_style": "Bold",
+        "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+        "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+      },
+      "license_verification": {
+        "status": "verified",
+        "verified_at": "2026-12-22T22:13:02+08:00",
+        "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+      },
+      "use_scope": "W469六张卡片中文粗体：主标题、巨型字与数字、1-5档位标题、指标名、关键结论重点句；由W469制图.py font(bold,size)运行时栅格化。",
+      "rasterization_only": true,
+      "embedded_in_png_or_html": false,
+      "included_in_internal_package_as_evidence": true,
+      "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+    },
+    {
+      "family": "Noto Sans CJK SC",
+      "style": "Regular",
+      "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+      "package_file": "字体-NotoSansCJKsc-Regular.otf",
+      "bytes": 16437364,
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "format": "OpenType (CFF) font",
+      "source_file_extension": ".otf",
+      "license": "SIL Open Font License, Version 1.1",
+      "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+      "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "name_table_verified": {
+        "name_id_1_family": "Noto Sans CJK SC",
+        "name_id_2_style": "Regular",
+        "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+        "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+      },
+      "license_verification": {
+        "status": "verified",
+        "verified_at": "2026-12-22T22:13:02+08:00",
+        "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+      },
+      "use_scope": "W469六张卡片中文常规：正文说明、口径限定、表格短释义、底部注释与页脚；由W469制图.py font(reg,size)运行时栅格化。",
+      "rasterization_only": true,
+      "embedded_in_png_or_html": false,
+      "included_in_internal_package_as_evidence": true,
+      "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+    },
+    {
+      "family": "Noto Sans Mono CJK SC",
+      "style": "Regular",
+      "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+      "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+      "bytes": 16393784,
+      "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+      "format": "OpenType (CFF) font",
+      "source_file_extension": ".otf",
+      "license": "SIL Open Font License, Version 1.1",
+      "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+      "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "name_table_verified": {
+        "name_id_1_family": "Noto Sans Mono CJK SC",
+        "name_id_2_style": "Regular",
+        "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+        "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+      },
+      "license_verification": {
+        "status": "verified",
+        "verified_at": "2026-12-22T22:13:02+08:00",
+        "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+      },
+      "use_scope": "W469六张卡片等宽说明：页眉栏目/页码、英文栏题与编号、等号旁英文引题、表格英文小标与标签；由W469制图.py font(mono,size)运行时栅格化。",
+      "rasterization_only": true,
+      "embedded_in_png_or_html": false,
+      "included_in_internal_package_as_evidence": true,
+      "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+    }
+  ],
+  "renderer_and_scope": {
+    "rasterization_only": true,
+    "font_files_embedded_in_png_or_html": false,
+    "embedded_font_objects": false,
+    "usage_scope": "仅用于W469本地内部审阅稿六张1080×1440 PNG的运行时栅格化（Python Pillow ImageFont.truetype）；字体及OFL原件随内部审阅包留存作许可证据，不单独向读者分发，不声称可对外转授权。",
+    "rasterization_statement": "Python Pillow把Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形栅格化为PNG像素；字形未以字体文件、subset或嵌入资源写入PNG或HTML，读者端无需安装字体。",
+    "evaluated_not_loaded": [
+      "系统字库、其他Noto字重或第四款字体未用于本稿六张图；实际载入仅上述三款OTF。"
+    ],
+    "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+  },
+  "evidence_location": {
+    "record_file": "字体与许可记录.json",
+    "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+    "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+    "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+    "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+  },
+  "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。"
+}

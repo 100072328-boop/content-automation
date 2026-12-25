@@ -1,0 +1,933 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "硬件线稿可让48卡数量易记",
+      "limit": "可靠实物结构与图权不足",
+      "treatment": "仅以抽象点组交代六机，内页另画耗时轴"
+    },
+    "02": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "配置与吞吐能构成两组不等重的案例带",
+      "limit": "不借用实拍、照片框和点阵装饰",
+      "treatment": "改用低位主吞吐数字、异位初始值和共轴竖条，技术结论优先"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "仿真两端点可借试验前后叙事",
+      "limit": "像素数字不利小数点识别",
+      "treatment": "用两个文字读数代替像素屏，数字回归等宽字"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "耗时占比和显存配置需要精确标签",
+      "limit": "常见工程脚注易挤进手机底区",
+      "treatment": "用上部对象行、全宽横轴及条末比例完成关键阅读"
+    },
+    "05": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "分四层适合做记忆索引",
+      "limit": "剪贴会削弱两种配置的同指标关系",
+      "treatment": "保留无框编号和短说明，不做便签底"
+    },
+    "06": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "工业尺度可突出48卡",
+      "limit": "无可靠实物边界或图权",
+      "treatment": "以纯数字和小配置行代替设备剖面"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "中心数字可突出53.32",
+      "limit": "活动海报重心不利并读不同配置",
+      "treatment": "留一枚吞吐巨数，条件用清楚的左端短行"
+    },
+    "08": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "工程优化可分步骤解释",
+      "limit": "非教程且不能补截图",
+      "treatment": "开放文本条展示两个工程操作及一条观察"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "四页适合单案分解",
+      "limit": "近期W530刚用浅纸大案例且本题无需大幅实景",
+      "treatment": "保留中部数据图，不用案例照或暖纸账本"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "仿真试验可用观察窗",
+      "limit": "真实户外图会误解为实机",
+      "treatment": "用标明仿真的离散结果图替代窗口"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "发布方口径适合独立短注",
+      "limit": "纸墨引言易抢吞吐主焦点",
+      "treatment": "用开放错列数字配短边界而非大段引文"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 2
+      },
+      "evidence": "报道类稿能做场景拼接",
+      "limit": "缺授权现场实拍，本题也不需现场",
+      "treatment": "删照片拼贴，改量化图；风格收益不足"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "大数字适合吞吐和成功率",
+      "limit": "榜单容易把耗时占比误解为性能排名",
+      "treatment": "用同口径绘图取代排行或名次编号"
+    }
+  },
+  "selected": "02",
+  "selection_scores": {
+    "01": 57.0,
+    "02": 96.0,
+    "03": 63.0,
+    "04": 93.0,
+    "05": 65.0,
+    "06": 69.0,
+    "07": 54.0,
+    "08": 62.0,
+    "09": 77.0,
+    "10": 48.0,
+    "11": 77.0,
+    "12": 42.0,
+    "13": 78.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "以深底和高反差白字建立版面层次。",
+      "保留不同尺寸信息带错位并读的方式。",
+      "青色只标结果端和关键值，说明用浅灰。"
+    ],
+    "avoid": "不取样图、照片、点阵、胶囊、渐变和装饰括号；不能冒充实体硬件。"
+  },
+  "plans": [
+    {
+      "task": "48卡怎么训世界模型？",
+      "question": "先看48卡题和测试对象，再读两种配置与全局吞吐。",
+      "focus": "左侧标题和具体框架与型号入题；中下部右偏53.32大数字，左下7.8和对应配置分开，底部解释吞吐口径。",
+      "reading_order": "先看48卡题和测试对象，再读两种配置与全局吞吐。",
+      "must_read": "潞晨团队以 Cosmos3-Edge 训练10,000步；报道全局吞吐从单机8卡的7.8到6机48卡的53.32样本/秒。",
+      "relation": "两点为不同配置，不当作单卡指标或纯扩卡因果。",
+      "composition": "左侧标题和具体框架与型号入题；中下部右偏53.32大数字，左下7.8和对应配置分开，底部解释吞吐口径。",
+      "disclosure": "每页明示IT之家转述、潞晨团队测试及非独立实测；仿真页另列局数和检查点边界。",
+      "check_360": "开实际360图核对标题、各数字单位、对应关系、标签及末行归因是否完整。",
+      "style_rule": "深底大字，青只标本页关键比较端；开放排列，不复制实拍与装饰。",
+      "palette": "近黑蓝 #101922 底、骨白 #F2F2EC 主字、唯一亮青 #56D5EF、中性冷灰；Noto Sans CJK SC 常规/粗体与 Noto Sans Mono CJK SC 常规。",
+      "fonts": "近黑蓝 #101922 底、骨白 #F2F2EC 主字、唯一亮青 #56D5EF、中性冷灰；Noto Sans CJK SC 常规/粗体与 Noto Sans Mono CJK SC 常规。"
+    },
+    {
+      "task": "单步耗时，时间花在哪？",
+      "question": "先辨指标是单步耗时占比，再看同刻度的两项差别。",
+      "focus": "主体是中央两根同基线竖条，0–50%刻度在左，数值悬在各自条顶、名称落在条底。",
+      "reading_order": "先辨指标是单步耗时占比，再看同刻度的两项差别。",
+      "must_read": "报道中，视频编码占单步耗时的48.2%，反向传播占41.3%。两项共享同一百分比基准，不是优化后的提速幅度。",
+      "relation": "共同零基线；50%仅为图轴上界；未展示其余环节。",
+      "composition": "主体是中央两根同基线竖条，0–50%刻度在左，数值悬在各自条顶、名称落在条底。",
+      "disclosure": "每页明示IT之家转述、潞晨团队测试及非独立实测；仿真页另列局数和检查点边界。",
+      "check_360": "开实际360图核对标题、各数字单位、对应关系、标签及末行归因是否完整。",
+      "style_rule": "深底大字，青只标本页关键比较端；开放排列，不复制实拍与装饰。",
+      "palette": "近黑蓝 #101922 底、骨白 #F2F2EC 主字、唯一亮青 #56D5EF、中性冷灰；Noto Sans CJK SC 常规/粗体与 Noto Sans Mono CJK SC 常规。",
+      "fonts": "近黑蓝 #101922 底、骨白 #F2F2EC 主字、唯一亮青 #56D5EF、中性冷灰；Noto Sans CJK SC 常规/粗体与 Noto Sans Mono CJK SC 常规。"
+    },
+    {
+      "task": "等数据和调显存，是两件事",
+      "question": "读者按等待时间、保护设置、显存抖动三层扫读。",
+      "focus": "三个相错的证据行沿竖向推进：等待值居右；保护设置左重；显存抖动说明再回右；细线只分段。",
+      "reading_order": "读者按等待时间、保护设置、显存抖动三层扫读。",
+      "must_read": "团队称将数据等待压到2秒以内，显存保护从8 GiB调为4 GiB，同时报告消除了约30 GiB显存抖动。",
+      "relation": "三行分别是时间、配置与波动幅度，不做同比或单因果归因。",
+      "composition": "三个相错的证据行沿竖向推进：等待值居右；保护设置左重；显存抖动说明再回右；细线只分段。",
+      "disclosure": "每页明示IT之家转述、潞晨团队测试及非独立实测；仿真页另列局数和检查点边界。",
+      "check_360": "开实际360图核对标题、各数字单位、对应关系、标签及末行归因是否完整。",
+      "style_rule": "深底大字，青只标本页关键比较端；开放排列，不复制实拍与装饰。",
+      "palette": "近黑蓝 #101922 底、骨白 #F2F2EC 主字、唯一亮青 #56D5EF、中性冷灰；Noto Sans CJK SC 常规/粗体与 Noto Sans Mono CJK SC 常规。",
+      "fonts": "近黑蓝 #101922 底、骨白 #F2F2EC 主字、唯一亮青 #56D5EF、中性冷灰；Noto Sans CJK SC 常规/粗体与 Noto Sans Mono CJK SC 常规。"
+    },
+    {
+      "task": "闭环评测，只看这组仿真任务",
+      "question": "先看在哪测、测几局，再读两个训练检查点，最后看外推限制。",
+      "focus": "上部任务规模一行文字，中部两个离散检查点按纵轴高低错开并横向分置；末端交代仿真边界与未画中间结果。",
+      "reading_order": "先看在哪测、测几局，再读两个训练检查点，最后看外推限制。",
+      "must_read": "RoboLab含120个桌面操作任务、各10局。团队测了9个检查点；报道两个端点成功率为5.67%与20.00%。",
+      "relation": "两点按同一成功率刻度定位，不连线、不补中间趋势；仅仿真。",
+      "composition": "上部任务规模一行文字，中部两个离散检查点按纵轴高低错开并横向分置；末端交代仿真边界与未画中间结果。",
+      "disclosure": "每页明示IT之家转述、潞晨团队测试及非独立实测；仿真页另列局数和检查点边界。",
+      "check_360": "开实际360图核对标题、各数字单位、对应关系、标签及末行归因是否完整。",
+      "style_rule": "深底大字，青只标本页关键比较端；开放排列，不复制实拍与装饰。",
+      "palette": "近黑蓝 #101922 底、骨白 #F2F2EC 主字、唯一亮青 #56D5EF、中性冷灰；Noto Sans CJK SC 常规/粗体与 Noto Sans Mono CJK SC 常规。",
+      "fonts": "近黑蓝 #101922 底、骨白 #F2F2EC 主字、唯一亮青 #56D5EF、中性冷灰；Noto Sans CJK SC 常规/粗体与 Noto Sans Mono CJK SC 常规。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "round": 1,
+        "chosen": 1,
+        "snapshot": "663d3c9bb37422bebd5b460ea9fd1387ce94731008be7f68faa910c1f26173de",
+        "image_sha256": [
+          "689d26b51463a9c50c454bbadbf33d02bc2206a3493ec4ac60ebd0b60aced4c8",
+          "040d8bae92618230bcdc443decd389e8166ff9fdd90a542fa4f728f5556b473d",
+          "375d6efa3f3696dd7e15dbe3b0ee934a2d85a7a6b31eac88c779607baf2af8b0",
+          "6e235024abb6c784f6097204835c7da1791ece4dc7cfce46f4b957305d6ca460"
+        ],
+        "reference_path": "小红书五风格-v2/02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+        "work_ref": "#W542",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "开头明确IT之家报道，Colossal-AI/Cosmos3-Edge与昇腾Atlas 800T A2、10,000步在首图；两行112px主标题下副标题接住耗时问题。53.32在右下、7.8在左下，均有配置和单位，不与主标题抢同一行。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "深近黑底配骨白与冷灰；全篇一处强调色亮青，封面强调53.32、内页强调关键数据；没有其他彩色、渐变或投影。字系统Noto Sans和Noto Sans Mono，两家族。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "四页统一78/1002左右边界、112/1325页眉页脚线；P1对角双读数、P2柱形轴、P3三行错位、P4离散端点，信息造型逐页变化。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "P3原图的像素差异仅在第一行右上文字矩形(678,426)到(1000,513)，新值不压住左边说明，和下方 y=601 的分隔线保持近90px留白。其余图卡原图字节与W533一致。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P2统一零轴及线性百分比标尺，P4的5.67略高于5线而20恰落20线，等距刻度，无连接线或补造中间点；P3箭头只用于设置从8至4。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "四张本版360逐一打开；P3新文字一行、无裁切，与左标签明显分开。各页底注和轴刻度偏小，需停留看。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "P1 6机48卡／单机8卡及53.32／7.8样本/秒，P2 48.2%／41.3%，P3 2秒以内／8→4 GiB／约30 GiB，P4 120项每项10局、9检查点和5.67%／20.00%，均对照实际图及原报道。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "对照标题、正文及四张实际图片，不含URL、可点击来源、二维码或来源分节。正文及页脚保有报道机构归因。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "四组逐项对照IT之家2026-12-24报道的分布式协同、训练效率、模型精度正确性与效果三段：P1 6机48卡、10,000步及初始8卡7.8/扩展53.32；P2 视频编码48.2%和反传41.3%；P3 数据等待2秒以内、保护8到4 GiB和消除约30 GiB抖动；P4 RoboLab基于Isaac Sim，120项各10局、9检查点、第1个epoch 5.67%与10,000步20.00%。正式claim只支持公开转述和配置，余数仅按原报道归因，不作独立核验结论。 W540-P3-01：P3现在逐字使用2秒以内，不从报道推断严格不等式。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文首句IT之家援引华为计算、潞晨团队；每张原图页眉标IT之家报道，页脚左写IT之家转述华为计算及潞晨团队测试，右写非独立实测。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "所有数字均以发布方测试转述呈现。P4显著标明闭环仿真；不将测试当作已验证的真实操作能力。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "正文限定是两个配置全局吞吐、不比单卡，保留对照平台与完整复现配置披露不足；P2非提速，P3非总显存减半，P4只对这组仿真任务。未写算效倍数、成本承诺或其他模型表现。 P3的2秒以内与正文和报道用字一致，不声称有更精确测量值。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P2共基线两柱和P4两个点均是按报道数字重绘的图，不是实测截图或示意假成绩。P1是数字排版，P3是参数关系，不假装设备真实图。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "四张页脚与内容有分隔线及留白，手机版能找到左归因和右非独立实测；不含网址或AI创作过程。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "四张均本地Pillow原创排字和数据图，不使用来源照片；R1仅在第一行右端换字，其余图、正文不变。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "实际页码01/04至04/04：配置与全局吞吐、单步耗时、工程优化、闭环评测；各自匹配文件顺序和哈希。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "发布标题19、正文含话题544个UTF-16码元；四张1080×1440单帧PNG均远低于12 MiB；无来源链接及AI说明。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "内部比较“48卡昇腾怎么训世界模型”“视频编码为何占近半”“仿真分数能说明什么”三种角度，选带报道归因和集群规模的版本。首图“48卡怎么训世界模型？／看吞吐，更要看时间花在哪”合计约25字，配置和吞吐给出背景，P2具体回答时间花在哪。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "544码元：开头说清IT之家援引华为计算及潞晨团队，接着以训练配置、瓶颈、工程调整、仿真范围展开，短段落自然收束于报道边界，无默认CTA。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "图文无AI参与说明或采购CTA；非独立实测、仿真任务和未披露条件是事实限定。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "本轮原图与360实看：Colossal-AI、Cosmos3-Edge及10,000步在两行白字主标题上下；右下53.32对应6机48卡，左下7.8对应单机8卡初始版本，样本/秒均在各自读值旁。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "本轮原图与360实看：两柱同落0%基线，48.2%是视频编码、41.3%是反向传播；横线未穿两读数，下方注明不是优化后提速幅度。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "本轮原图与360实看：第一行右侧青色“2秒以内”一行清楚，无不等号或边缘裁切；左侧数据等待和小注没有和新字碰撞。下两行8→4 GiB与约30 GiB各对各项，细线不穿字，页脚保持非独立实测。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "本轮原图与360实看：5.67%的点略高于5线、20.00%在20线上，旁读值均避开刻度线；上方120任务各10局、下方共9检查点及仅限仿真清楚，未补中间曲线。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "fonts": [
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Bold",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Bold.otf",
+            "bytes": 17002248,
+            "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Bold",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-25T16:10:41+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "四页标题、关键数字和指标名。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Regular.otf",
+            "bytes": 16437364,
+            "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-25T16:10:41+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "四页的副标题、辅助数值单位、注释和页脚。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans Mono CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+            "bytes": 16393784,
+            "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans Mono CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-25T16:10:41+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "四页页码、P1框架与模型行、P2与P4轴刻度。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          }
+        ],
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W542",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-25T16:10:41+08:00",
+          "verification_basis": "本轮重渲时使用W530来源的同一组三款Noto OTF及OFL全文；逐件与W533已交付包重算SHA-256一致。针对当前原件实跑名称、样式、版本、许可证核验。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "原件来自W530许可包，与W533实际交付原件重算一致；保留未修改的OFL全文。",
+            "available_channels": "仅用于本地PNG栅格化和内部许可留档，遵守OFL-1.1，未改字库、不单独销售或另行转授权。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-25T16:10:41+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "四页标题、关键数字和指标名。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-25T16:10:41+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "四页的副标题、辅助数值单位、注释和页脚。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-25T16:10:41+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "四页页码、P1框架与模型行、P2与P4轴刻度。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W542局部返工四张PNG，字体原件保留作内部许可佐证，不嵌入PNG或HTML。",
+            "rasterization_statement": "OTF经Pillow ImageFont栅格化为PNG像素，PNG与HTML不嵌入字体。",
+            "evaluated_not_loaded": [
+              "实际只使用登记的三款OTF，未使用系统字体或其他字库。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "99dfe19d2bbc47ce503d0494dd2598a83c0c5bb839a86a596def7bb846b5f82e"
+        },
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "689d26b51463a9c50c454bbadbf33d02bc2206a3493ec4ac60ebd0b60aced4c8",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实开本轮原图：两组吞吐数、文字和细分隔线，服务器集群及模型仅文字命名。",
+            "no_object_reason": "两组吞吐数、文字和细分隔线，服务器集群及模型仅文字命名。"
+          },
+          {
+            "page": 2,
+            "sha256": "040d8bae92618230bcdc443decd389e8166ff9fdd90a542fa4f728f5556b473d",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实开本轮原图：百分比刻度、横线和双柱用于编码，未绘制任何实物。",
+            "no_object_reason": "百分比刻度、横线和双柱用于编码，未绘制任何实物。"
+          },
+          {
+            "page": 3,
+            "sha256": "375d6efa3f3696dd7e15dbe3b0ee934a2d85a7a6b31eac88c779607baf2af8b0",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实开本轮原图：参数箭头、三组文字及细分隔线；新青字只是时间标签，不是任何设备外观。",
+            "no_object_reason": "参数箭头、三组文字及细分隔线；新青字只是时间标签，不是任何设备外观。"
+          },
+          {
+            "page": 4,
+            "sha256": "6e235024abb6c784f6097204835c7da1791ece4dc7cfce46f4b957305d6ca460",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实开本轮原图：两个数据点和各自垂线，RoboLab及桌面操作任务都只以文字表示、无机器人或实景。",
+            "no_object_reason": "两个数据点和各自垂线，RoboLab及桌面操作任务都只以文字表示、无机器人或实景。"
+          }
+        ],
+        "five_rules_review": [
+          {
+            "page": 1,
+            "de_cardification": "无边框的两组读数，水平线不做容器",
+            "no_ai_decoration": "无渐变或装饰图形，横线区分两读数层",
+            "editorial_layout": "两行巨题靠左；53.32和初始7.8分置对角，型号行留有间距",
+            "visual_restraint": "亮青用于对象行与扩展吞吐，浅灰是附注",
+            "page_specific": "本页回答配置和总体吞吐，先读对象再读两种规模"
+          },
+          {
+            "page": 2,
+            "de_cardification": "开放两柱，不用卡底或色块容器",
+            "no_ai_decoration": "刻度线只用于读数，方柱表达占比",
+            "editorial_layout": "同一零线；柱上值、脚下名、左轴刻度三层不交叉",
+            "visual_restraint": "青柱与灰柱对比，类别以文字识别",
+            "page_specific": "耗时比例单独画柱，非封面读数或优化列表"
+          },
+          {
+            "page": 3,
+            "de_cardification": "三组直接落在深底，两端同开放版心；细线只分段，无容器。",
+            "no_ai_decoration": "没有装饰；参数箭头指设置从8到4 GiB，分隔线保持清楚。",
+            "editorial_layout": "第一行更长的2秒以内仍为右对齐，和左侧标签、小注及首条横线不相交。随后数据左、右错位。",
+            "visual_restraint": "新字沿用原亮青与相同的Noto Sans粗体，未增加颜色或字体家族。",
+            "page_specific": "时间、显存保护设置、抖动分三开放行，仍分别保留单位与各自含义。"
+          },
+          {
+            "page": 4,
+            "de_cardification": "只用标尺与点，不用图表外边框",
+            "no_ai_decoration": "圆点及竖线指示数值，不画虚拟界面",
+            "editorial_layout": "任务规模置上，坐标居中，标签与刻度线解耦，边界置底",
+            "visual_restraint": "后端点为青、早期为灰，仍以日期/步数辨识",
+            "page_specific": "本页只读两个仿真端点；不连线或补中间数据"
+          }
+        ],
+        "storyboard": {
+          "total_cards": 4,
+          "reason": "配置和吞吐先定读数口径，耗时占比需要共同基线，工程优化需要分清三个单位/含义，闭环仿真需要独立列评测范围；四层分别呈现，不用同一图合并不同指标。",
+          "breakdown": [
+            {
+              "page": 1,
+              "role": "48卡怎么训世界模型？"
+            },
+            {
+              "page": 2,
+              "role": "单步耗时，时间花在哪？"
+            },
+            {
+              "page": 3,
+              "role": "等数据和调显存，是两件事"
+            },
+            {
+              "page": 4,
+              "role": "闭环评测，只看这组仿真任务"
+            }
+          ]
+        },
+        "mainline_review": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "本轮原图与360实看：Colossal-AI、Cosmos3-Edge及10,000步在两行白字主标题上下；右下53.32对应6机48卡，左下7.8对应单机8卡初始版本，样本/秒均在各自读值旁。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "本轮原图与360实看：两柱同落0%基线，48.2%是视频编码、41.3%是反向传播；横线未穿两读数，下方注明不是优化后提速幅度。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "本轮原图与360实看：第一行右侧青色“2秒以内”一行清楚，无不等号或边缘裁切；左侧数据等待和小注没有和新字碰撞。下两行8→4 GiB与约30 GiB各对各项，细线不穿字，页脚保持非独立实测。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "本轮原图与360实看：5.67%的点略高于5线、20.00%在20线上，旁读值均避开刻度线；上方120任务各10局、下方共9检查点及仅限仿真清楚，未补中间曲线。"
+          }
+        ],
+        "revision_record": {
+          "revision": "R1",
+          "from_work": "W533",
+          "from_manifest_sha256": "4839028f1f00a326b3ed0d34191057dadbfaf104b6d56aa3c0c8a58f4a727074",
+          "quality_work": "W540",
+          "issue": "W540-P3-01",
+          "actual": "P3青色标签为2秒以内，正文逐字不变，P1/P2/P4字节不变。",
+          "reference_observation": "02原参考深底、大字号与青色错位重点，R1沿用原稿的对角量值排法，不搬照片、像素装饰、外框或标识。",
+          "render_source": "work/W542-昇腾48卡世界模型训练-R1/W542仅修第三页等待值制图.py",
+          "source_sha256": "eff7ec05e8dbac0b6db7461eea1aef3854958138a89abdda68df10b935014b73",
+          "engine": "Pillow 11.3.0",
+          "preview_sha256": [
+            "d5fb092d4eeb0cd68ad7e198373c570c85455c2d3081a140d791c0e07091134d",
+            "b43d00a6692cd60cfaae87b159042ee5dbe7979b0916467a286920aadb38a59a",
+            "d5efac2b4c9170199d71a9fe4922967c77f22158b057e21c87bee5ea9f3087f0",
+            "aceb39d102f432b97a88c96308a615a179328d08a3fb5aa742392dbddc82d469"
+          ]
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "663d3c9bb37422bebd5b460ea9fd1387ce94731008be7f68faa910c1f26173de",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "689d26b51463a9c50c454bbadbf33d02bc2206a3493ec4ac60ebd0b60aced4c8"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "040d8bae92618230bcdc443decd389e8166ff9fdd90a542fa4f728f5556b473d"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "375d6efa3f3696dd7e15dbe3b0ee934a2d85a7a6b31eac88c779607baf2af8b0"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "6e235024abb6c784f6097204835c7da1791ece4dc7cfce46f4b957305d6ca460"
+      }
+    ],
+    "selection_scores": {
+      "01": 57.0,
+      "02": 96.0,
+      "03": 63.0,
+      "04": 93.0,
+      "05": 65.0,
+      "06": 69.0,
+      "07": 54.0,
+      "08": 62.0,
+      "09": 77.0,
+      "10": 48.0,
+      "11": 77.0,
+      "12": 42.0,
+      "13": 78.0
+    },
+    "selected": "02",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W539",
+          "manifest_sha256": "2f75c358cd62531cfc6b6bdecc6db943b2f3ad6dd4e687c40a83c3cc3ead865e"
+        },
+        {
+          "work": "W530",
+          "manifest_sha256": "31f63b56097165b361b1ee51084b16f1206b8f31cc447455b4f5bae4c14a8b9d"
+        },
+        {
+          "work": "W524",
+          "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+        },
+        {
+          "work": "W518",
+          "manifest_sha256": "9c91598a7c889a13ba23a6149382fb97655492009da2a666bd07657a05c4a956"
+        },
+        {
+          "work": "W515",
+          "manifest_sha256": "e4e208cf87ba118c0520c31bf36ac1e8e70b79c0d0ad43089467f7337553ce18"
+        },
+        {
+          "work": "W507",
+          "manifest_sha256": "3934f9a91e2ad76090fe1d9c545d0cadaf3d9d99bcfdbfbdebbdab756f5cbfab"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W539",
+          "by_page": [
+            0.348,
+            0.458,
+            0.332,
+            0.417
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W530",
+          "by_page": [
+            0.389,
+            0.101,
+            0.408
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W524",
+          "by_page": [
+            0.393,
+            0.202,
+            0.295,
+            0.289
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W518",
+          "by_page": [
+            0.553,
+            0.243,
+            0.448,
+            0.575
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W515",
+          "by_page": [
+            0.352,
+            0.249,
+            0.214,
+            0.092
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W507",
+          "by_page": [
+            0.345,
+            0.278,
+            0.42,
+            0.551
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "读懂特定世界模型的分布式配置、两项耗时、工程调整与仿真结果的适用范围。",
+    "structure": "compare",
+    "anchor": "这是两个配置的全局吞吐，不是单卡速度",
+    "trials": {
+      "02": {
+        "cover": "小字报道口径和对象先定位，右侧低位53.32作最大焦点，对角小读数7.8标初始8卡。",
+        "key_card": "同基线两竖条，条内不塞字，数值在顶部、名称在底部。",
+        "reader_check": "360宽可同时辨两个配置和两个百分比；全局口径在读数前点明。"
+      },
+      "04": {
+        "cover": "封面上方先看框架和芯片平台，其下同起点画两条吞吐横线，右端注配置。",
+        "key_card": "两条横向耗时棒加工程批注，旁注展示指标口径。",
+        "reader_check": "可以顺读但右侧批注和百分号有争位，且横线封面近W530双输出带。"
+      }
+    },
+    "decision": "02把初始配置与扩展配置分在两个对角，无需两根封面横线；关键P2改共基线竖条，手机上比例更易直接比较。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W539",
+        "manifest_sha256": "2f75c358cd62531cfc6b6bdecc6db943b2f3ad6dd4e687c40a83c3cc3ead865e"
+      },
+      {
+        "work": "W530",
+        "manifest_sha256": "31f63b56097165b361b1ee51084b16f1206b8f31cc447455b4f5bae4c14a8b9d"
+      },
+      {
+        "work": "W524",
+        "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+      },
+      {
+        "work": "W518",
+        "manifest_sha256": "9c91598a7c889a13ba23a6149382fb97655492009da2a666bd07657a05c4a956"
+      },
+      {
+        "work": "W515",
+        "manifest_sha256": "e4e208cf87ba118c0520c31bf36ac1e8e70b79c0d0ad43089467f7337553ce18"
+      },
+      {
+        "work": "W507",
+        "manifest_sha256": "3934f9a91e2ad76090fe1d9c545d0cadaf3d9d99bcfdbfbdebbdab756f5cbfab"
+      }
+    ],
+    "concept": "以报道中实有的量化读数为主体：吞吐的对角双读数、单步耗时共基线柱、不同工程单位错位排列、仿真两端点。",
+    "contrasts": {
+      "W539": "W539封面用上缘时长箭头与右侧阶梯式条件，内页是左轴节点、中轴审批分流与折返；本稿以两个对角吞吐量、共零线数据柱、三组不同单位和离散端点读值，不用机制流程。",
+      "W530": "浅纸三行封面加双输出带、内页分叉与账本；本稿用中下右大吞吐、竖条、纵向错列指标与两点坐标，不复用输出带或账本。",
+      "W524": "浅蓝底长任务双轨、证据文字矩阵和约束清单；本稿以数字而非段落组织中央图形，用竖条基线和离散检查点。",
+      "W518": "米白纸面上有四动作横链、词条与回线；本稿封面不画流程，内页读定量坐标而非字段或动作链。",
+      "W515": "同属深底冷强调但原稿以像素日期、事件纵轨和安全边界清单为骨架；本稿无像素、无日期主图、无时间线，数字按配置和坐标读。",
+      "W507": "深底黄字、五项策略与清单是主要节奏；本稿第一视点为独立吞吐值，竖直柱图和离散端点不是编号列表。"
+    }
+  }
+}

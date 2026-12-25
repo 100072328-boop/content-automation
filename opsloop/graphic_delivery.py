@@ -11,7 +11,7 @@ import shutil
 import sys
 import tempfile
 
-from . import external_materials, graphic_handoff, planning_handoff as planning, selection, xhs_visual, xhs_payload, xhs_diversity
+from . import external_materials, font_license, graphic_handoff, planning_handoff as planning, publish_archive, selection, xhs_visual, xhs_payload, xhs_diversity
 from .graphic_design import choose_style, FONT_BODY, SIZE, write_image
 from .project_control import ProjectGate
 
@@ -84,6 +84,19 @@ def custom_cards(draft, draft_path):
     return paths
 
 
+def preview_html(title, note, images, cards):
+    paragraphs = "".join(f"<p>{escape(line.strip())}</p>" for line in note.split("\n") if line.strip())
+    gallery = "".join(f'<figure><img src="{name}" alt="{escape(card["title"], quote=True)}"></figure>'
+                      for name, card in zip(images, cards))
+    return (
+        f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+        f'<title>{escape(title)}</title><style>body{{max-width:48rem;margin:auto;padding:24px;'
+        'font:18px/1.75 system-ui,sans-serif;color:#202d29;background:#f5f2e9}'
+        'figure{margin:24px 0}img{width:100%;height:auto;border-radius:12px}</style>'
+        f'<main><h1>{escape(title)}</h1>{paragraphs}{gallery}</main></html>'
+    )
+
+
 def write_package(folder, project, flow, work, item, draft, *, card_images=None, history=None,
                   draft_path=None, rework=None):
     title, note, cards = content(draft, item)
@@ -124,6 +137,12 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
                 if image.size != SIZE or image.format != "PNG":
                     raise ValueError("定制图卡须为 1080×1440 PNG")
                 image.load()
+    font_summary, font_files = None, []
+    if draft.get("font_license") is not None:
+        if draft_path is None:
+            raise ValueError("登记字体许可证据须提供草稿路径")
+        font_summary, font_files = font_license.stage(
+            folder, draft["font_license"], draft_path.parent, work)
     material_evidence = None
     material_records, material_files, recipe_files = [], [], []
     final_paths = base_paths
@@ -142,21 +161,18 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
     if "xhs_visual" in draft:
         audit = xhs_visual.approved_review(
             draft, final_paths, history=history, material_evidence=material_evidence)
+        if font_summary:
+            reviewed_fonts = audit["review"]["rounds"][audit["review"]["chosen"] - 1].get("font_license")
+            if reviewed_fonts != font_summary:
+                raise ValueError("自审字体许可记录与交付目录中的实际字体证据不一致")
     visual_style = (
         f"{audit['version']}/{audit['selected']}" if audit else
         "custom" if card_images is not None else base_style
     )
     (folder / "正文.md").write_text(f"# {title}\n\n{body}\n",
                                    encoding="utf-8")
-    paragraphs = "".join(f"<p>{escape(line.strip())}</p>" for line in note.split("\n") if line.strip())
-    gallery = "".join(f'<figure><img src="{name}" alt="{escape(card["title"], quote=True)}"></figure>'
-                      for name, card in zip(images, cards))
     (folder / "预览.html").write_text(
-        f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-        f'<title>{escape(title)}</title><style>body{{max-width:48rem;margin:auto;padding:24px;'
-        'font:18px/1.75 system-ui,sans-serif;color:#202d29;background:#f5f2e9}'
-        'figure{margin:24px 0}img{width:100%;height:auto;border-radius:12px}</style>'
-        f'<main><h1>{escape(title)}</h1>{paragraphs}{gallery}</main></html>',
+        preview_html(title, note, images, cards),
         encoding="utf-8")
     audit_files = ("出图自审.json",) if audit else ()
     if audit:
@@ -175,6 +191,7 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
                             "sha256": sha256(data).hexdigest()})
     entries.extend(material_files)
     entries.extend(recipe_files)
+    entries.extend(font_files)
     manifest = {
         "candidate_result": {"project_id": project, "mode": "internal", "production_status": "local_files_created",
                              "delivery_status": "not_submitted", "service_result_code": None,
@@ -210,6 +227,8 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
             list(card.get("materials", [])) for card in cards
         ]
         manifest["material_composition"] = external_materials.manifest_composition(material_evidence)
+    if font_summary:
+        manifest["license_manifest"]["fonts"] = font_summary
     if rework:
         manifest["production_check"]["formal_rework"] = {
             "round": rework["round"], "from_manifest_sha256": rework["previous_manifest_sha256"]}
@@ -219,7 +238,82 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
     (folder / "成品清单.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def deliver(root, home, flow, work, draft, *, card_images=None, draft_path=None):
+def write_resubmission(folder, root, flow, work, item, draft, source_manifest, expected_sha256=None):
+    """Re-deliver one unchanged verified package under a new work order.
+
+    This is an exact-version resubmission: all previously delivered payload
+    files (note, preview, cards, author self-review and attachments) are
+    reused byte-for-byte. Only the manifest's work binding is renewed.
+    """
+    project = planning.PROJECT
+    root = Path(root).resolve()
+    source = Path(source_manifest)
+    if not source.is_absolute():
+        source = root / source
+    source = source.resolve(strict=True)
+    delivery_root = (root / "交付").resolve(strict=True)
+    if (not source.is_relative_to(delivery_root) or source.name != "成品清单.json"):
+        raise ValueError("同成品重交来源须为交付目录中的成品清单")
+    raw = source.read_bytes()
+    digest = sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ValueError("同成品重交来源清单 SHA-256 与指定值不符")
+    manifest = json.loads(raw)
+    old_variant, entries = publish_archive.manifest_files(manifest)
+    package = manifest["package_manifest"]
+    candidate = manifest["candidate_result"]
+    old_inputs = package["inputs"]
+    old_work = old_inputs["work_ref"].lstrip("#")
+    if (not re.fullmatch(r"W\d+", old_work) or old_work == work
+            or old_inputs["flow_ref"] != flow
+            or old_inputs["planning_work"] != "#" + item["planning_work"]
+            or old_inputs["angle_ref"] != item["angle_ref"]
+            or old_variant["format"] != item["format"]
+            or package.get("internal_only") is not True
+            or candidate.get("project_id") != project
+            or candidate.get("mode") != "internal"
+            or candidate.get("production_status") != "local_files_created"
+            or candidate.get("delivery_status") != "not_submitted"):
+        raise ValueError("同成品重交来源与本工单的项目、范围、格式或状态不一致")
+    source_dir = source.parent
+    if source_dir.name != f"{old_work}-{flow}":
+        raise ValueError("同成品重交来源目录与来源清单工单不符")
+    if publish_archive.actual_package_files(source_dir, source.name) != set(entries):
+        raise ValueError("同成品重交来源目录包含清单外文件或缺失文件")
+    for name, (size, expected) in entries.items():
+        path = publish_archive.confined(source_dir, source_dir / name)
+        data = path.read_bytes()
+        if len(data) != size or sha256(data).hexdigest() != expected:
+            raise ValueError(f"同成品重交来源文件字节或哈希不符：{name}")
+
+    title, note, cards = content(draft, item)
+    images = [f"card-{pos:02d}.png" for pos in range(1, len(cards) + 1)]
+    if (title != old_variant["title"]
+            or old_variant["note_file"] != "正文.md"
+            or old_variant.get("preview_file") != "预览.html"
+            or old_variant["card_order"] != images
+            or old_variant["card_titles"] != [card["title"].strip() for card in cards]
+            or entries["正文.md"][0] == 0
+            or (source_dir / "正文.md").read_bytes() != f"# {title}\n\n{note}\n".encode("utf-8")
+            or (source_dir / "预览.html").read_bytes() != preview_html(title, note, images, cards).encode("utf-8")):
+        raise ValueError("当前草稿内容与原交付不一致，不能作为同成品重交")
+
+    folder = Path(folder)
+    for name in entries:
+        destination = folder / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source_dir / name, destination)
+        if sha256(destination.read_bytes()).hexdigest() != entries[name][1]:
+            raise ValueError(f"同成品重交复制后哈希不符：{name}")
+    renewed = json.loads(raw)
+    renewed["package_manifest"]["inputs"]["work_ref"] = "#" + work
+    (folder / "成品清单.json").write_text(json.dumps(renewed, ensure_ascii=False, indent=2), encoding="utf-8")
+    if publish_archive.actual_package_files(folder) != set(entries):
+        raise ValueError("同成品重交暂存包文件集合与清单不一致")
+
+
+def deliver(root, home, flow, work, draft, *, card_images=None, draft_path=None,
+            resubmit_from=None, resubmit_sha256=None):
     gate = ProjectGate(root)
 
     def verify():
@@ -233,6 +327,18 @@ def deliver(root, home, flow, work, draft, *, card_images=None, draft_path=None)
             raise ValueError("项目已暂停")
         item = verify()
         target = root / "交付" / f"{work}-{flow}"
+        if resubmit_from is not None:
+            if target.exists():
+                raise ValueError("同成品重交目标目录已存在，拒绝覆盖")
+            staged = Path(tempfile.mkdtemp(prefix=".图文-", dir=target.parent))
+            try:
+                write_resubmission(staged, root, flow, work, item, draft, resubmit_from, resubmit_sha256)
+                verify()
+                staged.rename(target)
+            finally:
+                if staged.exists():
+                    shutil.rmtree(staged)
+            return {"manifest": str((target / "成品清单.json").relative_to(root))}
         if target.is_dir():
             manifest = json.loads((target / "成品清单.json").read_text(encoding="utf-8"))
             inputs = manifest["package_manifest"]["inputs"]
@@ -277,13 +383,21 @@ def main(argv=None):
     parser.add_argument("--flow", required=True)
     parser.add_argument("--work", required=True)
     parser.add_argument("--draft", required=True, type=Path)
+    parser.add_argument("--resubmit-from", type=Path,
+                        help="同一成品合规重交：旧交付成品清单路径；全部受登记文件逐字节复用，仅更新清单工单绑定")
+    parser.add_argument("--resubmit-sha256",
+                        help="同成品重交来源清单的预期 SHA-256，用于防止取错来源版本")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"FLOW-\d{8}-\d{16}", args.flow) or not re.fullmatch(r"W\d+", args.work):
         parser.error("flow 或工单编号无效")
+    if args.resubmit_sha256 and not args.resubmit_from:
+        parser.error("--resubmit-sha256 须与 --resubmit-from 一起使用")
     try:
         draft = json.loads(args.draft.read_text(encoding="utf-8"))
         receipt = deliver(planning.ROOT, planning.HARNESS_HOME, args.flow, args.work, draft,
-                          card_images=custom_cards(draft, args.draft), draft_path=args.draft)
+                          card_images=(None if args.resubmit_from else custom_cards(draft, args.draft)),
+                          draft_path=args.draft, resubmit_from=args.resubmit_from,
+                          resubmit_sha256=args.resubmit_sha256)
         print("图文回执 " + selection.encode(receipt))
     except (OSError, KeyError, TypeError, ValueError, ImportError) as error:
         print(selection.encode({"status": "blocked", "reason": str(error)}), file=sys.stderr)

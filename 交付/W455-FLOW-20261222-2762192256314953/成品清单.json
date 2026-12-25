@@ -1,0 +1,341 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261222-2762192256314953",
+      "work_ref": "#W455",
+      "planning_work": "#W440",
+      "angle_ref": "event-angle-b58cac26964cd931b700d9bf@5601655780927"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 2086,
+        "sha256": "bb4c48cd5faf48ba1ddbf24f70564ea3aa5e6313254b1321b28d623520f0c1ac"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 3007,
+        "sha256": "6d8835f8f695287515d172557bcbe97357b78b24eb08569fde9ca28ef5409e65"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 142601,
+        "sha256": "8953f4fd9612dc59b572bd6c275e15976b4b05d559f052267fdb8f11ddece460",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 164914,
+        "sha256": "12ac7740fa578398d6a370dc447b9f624d4e96558b4ceae5a7fbb188b3451aa3",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 188001,
+        "sha256": "846df9f789effe02e7adab7cc3aa9fb607052258a9d4ede53b1b06d6671760a6",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-04.png",
+        "bytes": 188565,
+        "sha256": "7ce1c943549e8712576243d27da3c2e287ef8bfd1d9861bf485bf3ba87d49cbd",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-05.png",
+        "bytes": 188361,
+        "sha256": "b829399b52a59ba20d9474b11afcb68baef079848e124111f7ed82bbcc072e62",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-06.png",
+        "bytes": 207823,
+        "sha256": "6c5d5149fb5d1e02871787433260a70a079db24156a09bc56d87358a6868dcd4",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 116694,
+        "sha256": "89ea8e07abe79b5f2f9be0d5694c868439644c3cd28529e3fda21fdba2d94b21"
+      },
+      {
+        "path": "字体-NotoSansCJKsc-Bold.otf",
+        "bytes": 17002248,
+        "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a"
+      },
+      {
+        "path": "字体-NotoSansCJKsc-Regular.otf",
+        "bytes": 16437364,
+        "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+      },
+      {
+        "path": "字体-NotoSansMonoCJKsc-Regular.otf",
+        "bytes": 16393784,
+        "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7"
+      },
+      {
+        "path": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+      },
+      {
+        "path": "字体与许可记录.json",
+        "bytes": 10495,
+        "sha256": "07834865b81b39ee48598ba152c5d12a7f7bac76a09ba154f58a1d0a7b1c3f5d"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Exynos 2700：CPU矩阵1→2",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png",
+      "card-04.png",
+      "card-05.png",
+      "card-06.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-open-v3/13",
+    "card_titles": [
+      "Exynos 2700：CPU矩阵单元1→2",
+      "CPU：矩阵单元1变2，支持SME2",
+      "GPU：Xclipse 970新增WMMA",
+      "NPU：4万个MAC，面向AI智能体任务",
+      "AI Studio 3.0：量化与图形调试更新",
+      "已量产，S27系列预计2027年初搭载"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-open-v3",
+      "style": "13",
+      "use": "内部风格对照"
+    }
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-47e81b874a37118e32990e08:announcement@1",
+        "claim": "据 IT之家对三星 Exynos 2700 发布的报道，该处理器将支持 Arm SME2 指令集的 CPU 专用矩阵运算单元由一个增加至两个，并在新一代 Xclipse 970 GPU 中引入专用 WMMA 矩阵加速器。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。原始事件时间 2026-12-21T16:00:00+00:00，定位：IT之家 12 月 22 日消息，三星今日正式发布了新一代旗舰移动处理器 Exynos 2700，预计将用于部分 Galaxy S27 系列机型。",
+        "publisher": "IT之家",
+        "source_title": "三星 Exynos 2700 移动处理器发布：第二代 2nm 工艺，GPU 性能最高提升 33%，Galaxy S27 系列手机有望首搭 - IT之家",
+        "source_url": "https://www.ithome.com/1/045/542.htm",
+        "source_locator": "三星今日正式发布了新一代旗舰移动处理器 Exynos 2700，预计将用于部分 Galaxy S27 系列机型。",
+        "source_sha256": "08c5bdda3352cb2837632ebfb5a43c819a89be2c65cb1fe3a6cafa3159564c2d",
+        "source_published_at": "2026-12-22T03:41:54+00:00",
+        "source_ref": "source-rss-auto-47e81b874a37118e32990e08:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-47e81b874a37118e32990e08:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2026-12-24T16:00:00+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-47e81b874a37118e32990e08:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-47e81b874a37118e32990e08:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-47e81b874a37118e32990e08:announcement@1"
+      ],
+      "card-04.png": [
+        "claim-rss-auto-47e81b874a37118e32990e08:announcement@1"
+      ],
+      "card-05.png": [
+        "claim-rss-auto-47e81b874a37118e32990e08:announcement@1"
+      ],
+      "card-06.png": [
+        "claim-rss-auto-47e81b874a37118e32990e08:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成",
+    "fonts": {
+      "schema_version": "font-license-record-1.0",
+      "work_ref": "#W455",
+      "status": "verified",
+      "record_file": "字体与许可记录.json",
+      "verified_at": "2026-12-22T16:14:06+08:00",
+      "verification_basis": "C03核对实际3个OTF的文件名、大小、SHA-256及随附OFL-1.1.txt哈希，3个OTF与W444同批原件哈希一致；核对OpenType name表的family/style/version及name_id_13的SIL OFL 1.1声明；原件原样保存于本工单 定稿/字体原件，并由交付程序暂存到交付目录；未修改字体，未使用系统字库。",
+      "license": {
+        "name": "SIL Open Font License, Version 1.1",
+        "spdx": "OFL-1.1",
+        "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+        "bytes": 4301,
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+        "source_description": "与字体原件同批保留的SIL OFL 1.1原文（自工作区 work/W444-AWS-Claude5.6-回执补交与字库补证/定稿/字体原件/OFL-1.1.txt 逐字节复制到本工单 定稿/字体原件/OFL-1.1.txt，SHA-256与W444登记一致）；原样复制入交付目录根文件 字体-LICENSE-Noto-OFL-1.1.txt。",
+        "available_channels": "SIL OFL 1.1：可免费使用、研究、复制、修改，并可随软件捆绑、嵌入或再分发（含商业软件）；字体本身不得单独出售；再分发须附版权声明与OFL原文，修改版须继续适用OFL 1.1，不得用保留字体名或作者名背书。本包为内部审阅证据，不用于公开分发字体。",
+        "conditions": [
+          "字体本身不得单独出售；可随软件捆绑、嵌入或再分发经修改或未修改的副本。",
+          "再分发须附版权声明与SIL OFL 1.1原文，不得改用其他许可。",
+          "修改版须继续适用SIL OFL 1.1，并遵守保留字体名与不得背书条款。",
+          "用字体生成的文档/图像不因OFL要求改为OFL；本稿仅输出栅格PNG，字体未嵌入图卡或HTML。"
+        ],
+        "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+        "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+        "sublicense_under_other_license": false,
+        "license_header_markers_verified": [
+          "SIL Open Font License",
+          "Version 1.1"
+        ]
+      },
+      "fonts": [
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Bold",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Bold.otf",
+          "bytes": 17002248,
+          "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Bold",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-22T16:14:06+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "P1–P6的中文粗体主标题、巨型数字（1/2、4×、40K、3.0、2027）、关键词、终端名称与结论重点句；实际由本工单 W455制图.py 的 font('bold', size) 调用。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansCJKsc-Regular.otf",
+          "bytes": 16437364,
+          "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-22T16:14:06+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "P1–P6的灰色说明、报道口径限定、底部注释、页脚‘IT之家｜2026-12-22’与‘发布报道解读 · 非独立评测’；实际由 W455制图.py 的 font('reg', size) 调用。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        },
+        {
+          "family": "Noto Sans Mono CJK SC",
+          "style": "Regular",
+          "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+          "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+          "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+          "bytes": 16393784,
+          "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+          "format": "OpenType (CFF) font",
+          "source_file_extension": ".otf",
+          "license": "SIL Open Font License, Version 1.1",
+          "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+          "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "name_table_verified": {
+            "name_id_1_family": "Noto Sans Mono CJK SC",
+            "name_id_2_style": "Regular",
+            "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+          },
+          "license_verification": {
+            "status": "verified",
+            "verified_at": "2026-12-22T16:14:06+08:00",
+            "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+          },
+          "use_scope": "P1–P6的页眉、亮黄页码、栏目题头（CPU/GPU/NPU、EXYNOS AI STUDIO、LAUNCH STATUS等）与四个Exynos工具名等英文标签；实际由 W455制图.py 的 font('mono', size) 调用。",
+          "rasterization_only": true,
+          "embedded_in_png_or_html": false,
+          "included_in_internal_package_as_evidence": true,
+          "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+        }
+      ],
+      "renderer_and_scope": {
+        "rasterization_only": true,
+        "font_files_embedded_in_png_or_html": false,
+        "embedded_font_objects": false,
+        "usage_scope": "仅用于W455的六张PNG（P1–P6）文字运行时栅格化；未修改字体文件，未嵌入PNG、HTML或正文。字体原件与OFL 1.1原文仅作为内部审阅包的许可核验附件原样保存，不用于公开发布或单独字体分发。",
+        "rasterization_statement": "由本地Python 3 + Pillow ImageFont.truetype载入下列3个实际OTF，在运行时栅格化为六张1080×1440 RGB单帧PNG；未载入任何系统字库或第4个字体，未嵌入字体到PNG/HTML。",
+        "evaluated_not_loaded": [
+          "系统字库、其他Noto字重或其他字体未用于本稿六张图；实际载入仅上述3个OTF文件。"
+        ],
+        "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+      },
+      "evidence_location": {
+        "record_file": "字体与许可记录.json",
+        "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+        "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+        "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+        "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+      },
+      "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+      "record_sha256": "07834865b81b39ee48598ba152c5d12a7f7bac76a09ba154f58a1d0a7b1c3f5d"
+    }
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

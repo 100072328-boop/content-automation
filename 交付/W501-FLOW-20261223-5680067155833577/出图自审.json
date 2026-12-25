@@ -1,0 +1,997 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "读01 TASTE：暗黑赛博机械线稿适合拆解单一精密器物，用橙线标部件。本题核心是物理机制、预训练数据与企业口径，没有一款获授权的TensorAxiom实体或可核实物件。",
+      "limit": "其视觉成立依赖可信机械结构；凭空把物理模型画成机械装置既无授权，也易落入具象结构硬门禁。",
+      "treatment": "若用01，会画发光工业机器或机械神经中枢，以铜橙引线标八类机制和1000×；物件不存在、结构无法核验，且辉光与机械奇观抢走证据边界，故不选。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读02 TASTE并看近期W495：近黑底、骨白巨字、荧光青很适合把抽象技术讲得锐利，大字信息层级对移动端友好，任务匹配度不低。",
+      "limit": "识别高度依赖暗场+荧光青信号；W495刚用02做六页全暗，若再全暗会与同周成品拥挤。本题还要审慎处理企业口径，警报式青字容易带出过度兴奋或故障感。",
+      "treatment": "若用02，会做六页全暗，用青色巨型“8”“1000×”与节点图讲机制路线；信息能讲清，但会与刚交W495形成连续暗场青字，且缺少暖纸页给评测数字降温。"
+    },
+    "03": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "读03 TASTE并看W472近期：Y2K像素、命令行、游戏化界面与复古终端是风格核心；本题是严肃的工业仿真研究报道与企业披露。",
+      "limit": "需像素界面/伪命令窗才能成立，题中没有获授权软件界面或历史终端素材；伪界面会误导为TensorAxiom已有可操作产品。",
+      "treatment": "若用03，会把预训练过程画成像素代码窗，把八类机制做成游戏技能树；界面与图形均无依据，也会把专业路线娱乐化，故不选。"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读04 TASTE并实看W496：冷灰蓝图、深靛主墨、红蓝批注很适合工程解释，给“企业口径非实测”加边注、圈出39.30%与≈1000×会很顺，是强备选。",
+      "limit": "W496刚以04冷灰纸+深靛+深红审阅交付，连续复用会像同一编辑栏目的换题续页；其蓝图网格、手绘圈线和拼贴若照搬也会把工程示意变成伪图纸。",
+      "treatment": "若用04，会做冷灰工程批注本：蓝灰网格纸、深靛大标题，红笔圈“企业披露”、蓝笔在39.30%旁写“相较从头训练”；会清楚但视觉与近期W496高度同族。故作为第二试排而不锁。"
+    },
+    "05": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读05 TASTE并看刚交W497：冰蓝工作纸、手册编号、勾选与索引能组织八机制/步骤/限定，且W497已证明纯文字也能清楚。",
+      "limit": "05刚被W497用于六页法务手册，再次冰蓝手册会形成连续重复；手账胶带、圆体、贴纸和可爱语气也不适合这篇硬科技前沿报道。",
+      "treatment": "若用05，会做冰蓝“物理预训练工作手册”，四行职责改成机制/数据/评测核对；可读但既撞刚交W497，又可能把企业自述做成像官方认证的勾选清单，故不选。"
+    },
+    "06": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读06 W111 TASTE并实看其三张登记样本及近期拼图：石墨黑银、暖纸白与铜橙工业编辑的对比强，粗体巨字与等宽小标有前沿工业气质；本篇是工业仿真、物理场和工程评测，语义与能量方向最贴合。",
+      "limit": "该风格以黑银实物图解出名，但本题无获授权的芯片、飞机、汽车、设备或产品图；不能把风格名当作可画具象物的许可。可借的是石墨/银白/铜橙的工业编辑语法，而不是实物外观。",
+      "treatment": "锁06后做“石墨与银纸上的工程场笔记”：取干钢石墨、暖银纸、唯一铜橙与粗细强对比，转译成纯文字、数字、开放流程图、评测读数带与证据核对；P1铜橙/银灰等值线是自行计算绘制的原创抽象纹样并标“非模型输出、非实测”，不是实物描摹。全组不画设备/芯片/汽车/厂房，不仿产品界面，保留W111的工业严肃而不冒充实物图解。"
+    },
+    "07": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读07 TASTE（历史观察，无本地原图）：暖金舞台、灯光、奖牌/日期铭牌属于活动发布海报；本题是技术发布解读，没有晚会、颁奖或线下现场。",
+      "limit": "需虚构舞台灯光与奖项装置，且暖金盛典语义会把“企业披露”包装成已获行业加冕的庆功结果，和审慎口径冲突。",
+      "treatment": "若用07，会把12月23日发布做成金色颁奖夜，颁“工业级精度大奖”；没活动事实也会夸大，故不选。"
+    },
+    "08": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "读08 TASTE（历史观察，无本地原图）：真实产品静物、亮色开关与清晰操作截图适合教已上线工具；本题是研究路线、企业评测与尚待实物的证据，不是软件使用教程。",
+      "limit": "需真实产品或授权界面，题中仅可读文章且明确避免未经授权图片；生成假界面更会误导产品可用状态。",
+      "treatment": "若用08，会做深底橙色大开关加“三步预测物理场”界面教程；实际没有官方UI授权或正式上线依据，假操作卡不可用，故不选。"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读09 TASTE并看W480、W469近期：暖纸、大案例、手绘括号与编号可把研究路径讲成可读档案，任务适配与实物对照也能列进去。",
+      "limit": "09在近期六篇中已有W480（并早前W469），暖纸大案例语言集中；案例图鉴语气容易把公司自述读成经挑选的成功案例集，温暖手绘也与硬科技工业气质有距离。",
+      "treatment": "若用09，会做暖米色“TensorAxiom案例档案”，大号写12领域30项、再逐案手绘括号；可行但会延续近期暖纸套路，且“案例集”易过度弘扬企业成绩。"
+    },
+    "10": {
+      "grades": {
+        "task": 1,
+        "structure": 1,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读10 TASTE（历史观察，无本地原图）：阳光草地、自然光、人物/作品窗口强调户外生活方式；本题是实验室/工业仿真、函数与证据边界，没有户外现场。",
+      "limit": "核心依赖获授权人物与户外实拍；生成假现场既无来源又完全不贴合工业计算主题。",
+      "treatment": "若用10，会拍工程师在晴空下举平板看物理场云图；无实拍授权也无场景依据，故不选。"
+    },
+    "11": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读11 TASTE（历史观察，无本地原图）：米白纸、靛蓝墨迹、少量朱红与留白适合缓慢解释研究不确定性，纸墨书卷气能表达审慎。",
+      "limit": "手工纸纹、书写笔触与人文叙述缺少工程图解的硬边数据层级；题中大量数值与机制需高对比工业编辑，朱红也不如铜橙贴题。",
+      "treatment": "若用11，会做“研究手记”，以靛蓝手写体区分观察与推测、朱红圈出待核实；气氛好但数字和流程会偏软，且近期刚用浅纸手册后更需换成硬边工业风。"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "读12 TASTE（历史观察，无本地原图）：现场实拍、错位人物/团队照、回形针便签拼贴靠真实工作现场讲故事；本题没有可商用人物、实验室或团队照片。",
+      "limit": "核心素材为真人现场摄影与未授权物件；捏造实验室或研究员拼贴会冒充实拍并带来肖像/场所许可风险。",
+      "treatment": "若用12，会把新闻照片撕纸拼贴成创始人/实验室特写；文章未给可用图，我们也不能使用原文图，故不选。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 5
+      },
+      "evidence": "读13 TASTE并看W471近期：黑底银白巨字、亮黄短签、强编号与移动端高可读，适合快速看要点和规格对照。",
+      "limit": "W471刚用13黑银+亮黄做芯片规格大字榜；竞速榜单与等宽参数表语气会把不同口径的企业披露数字排成可比排名，忽略限定条件。",
+      "treatment": "若用13，会做黑底大字榜“1000×　39.30%　30项”，亮黄签写企业口径；易读但会像硬件跑分榜，与W471相近且过度竞速，故不选。"
+    }
+  },
+  "selected": "06",
+  "selection_scores": {
+    "01": 48.0,
+    "02": 76.0,
+    "03": 43.0,
+    "04": 80.0,
+    "05": 71.0,
+    "06": 94.0,
+    "07": 35.0,
+    "08": 52.0,
+    "09": 76.0,
+    "10": 30.0,
+    "11": 75.0,
+    "12": 47.0,
+    "13": 74.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/06_W111黑银实物图解/card-01.png",
+    "rules": [
+      "借06的工业编辑语汇而不是复制实物：以石墨#10181D作暗场主锚，暖银纸#EDEEE7作亮页，银白#EDEEE7大字与唯一铜橙#C85828建立高对比、克制冷峻的气质；铜橙只给关键动作、口径词、读数、流程箭头和待核实编号。",
+      "将原风格的金属实物与橙色指示线转换为原创抽象物理场与工程信息图：仅P1自制等值线注明“非模型输出、非实测”，其余用数字、开放文字行、流程箭头、回线、细分割线；全篇不画机柜、芯片、飞机、汽车或其他设备，不借用W111原图、标题、图标、规格或“实测”含义。",
+      "按六页不同任务切换版面但统一页眉页脚、左右x72–1008基线、两套字族：封面命题+等值线；P2巨号8概念海报；P3石墨数据与两行流程；P4暖银纸读数报告；P5石墨三列协同回路；P6暖银纸四项开放核对清单。橙色出现必须有信息角色，不逐页套同一模板。"
+    ],
+    "avoid": "不搬W111的机柜或任何真实设备、实物摄影、产品界面、橙色引线框、原题名、品牌标识、参数/型号和实测结论；不把“黑银实物图解”理解为允许生成具象设备。参考样本、近期拼图只作内部学习，所有成品为本次自写文字、数字、箭头与自制等值线，无第三方图片素材。"
+  },
+  "plans": [
+    {
+      "task": "封面一眼交代谁发布、发布什么，以及全篇路线：从大量方程归纳机制，再用统一预训练共享权重。",
+      "question": "读者能否在首屏知道这是物原科技发布TensorAxiom的报道解读，且性能与落地收益尚待独立验证？",
+      "focus": "石墨底上142px银白TensorAxiom与两行124px中文巨题，铜橙只点“共用”；右下原创等值线示意作抽象物理场焦点。",
+      "reading_order": "页眉TENSORAXIOM／FIELD NOTES及01/06→铜橙发布小标→TensorAxiom巨字→“八类机制，共用一套权重。”→左下“为什么值得看／不只换一个仿真任务。”三行说明与“企业披露／非独立实测”→右侧原创抽象等值线及性质小注→底部收束“路线已亮相；性能与落地收益仍待独立验证。”→页脚。",
+      "must_read": "物原科技正式发布通用物理基础模型TensorAxiom；文章提出八类基本物理机制并采用统一预训练；主张先归纳共通机制，再让不同任务从同一权重出发适配。发布由量子位12月23日刊出，属企业披露、非独立实测。",
+      "relation": "内容主次为产品名→路线巨题→为何重要→边界；左侧全部为可读文字，右侧等值线不遮挡文字，只承担“物理场”的抽象视觉隐喻。",
+      "disclosure": "全页页脚左“量子位｜2026-12-23”、右“提供方文章解读 · 企业披露，非独立实测”；右下等值线紧贴“原创抽象等值线｜非模型输出、非实测”，底部再次写“性能与落地收益仍待独立验证”。",
+      "check_360": "已实际打开预览-final/card-01-360.png（360×480）：深石墨底上的银白TensorAxiom与124px两行巨题仍第一眼可读，“共用”铜橙和等值线焦点保留；左侧31px三行导语约10px仍可辨，底部橙句与发布方/日期可读，无压字或裁切。",
+      "style_rule": "取06黑银工业编辑的深底、银白巨字与工业警示式小标节奏，但不借用实物图解：无设备、芯片、汽车、厂房或橙色引线，改用石墨/暖银/铜橙与自制抽象等值线，保持克制。",
+      "composition": "1080×1440。顶部页眉y45与线y86；y126铜橙发布小标、y171的142px TensorAxiom；y359铜橙短线；y381“八类机制，”与y510“共用一套权重。”两行124px，铜橙仅“共用”。左下x72 y728“为什么值得看”、y786/845两行44px、y925三行31px说明、y1172性质标注；右下x528 y724的480×432原创等值线，y1178图注；y1242细线、y1264底部收束；页脚线y1336。",
+      "palette": "石墨#10181D（暗底/主墨）、暖银纸#EDEEE7（浅底）、唯一铜橙#C85828（强调）；中性辅助蓝灰#43565B、石墨上的银灰#ACBDC0、浅线#AAB5B2、深线#364851。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular，共两字族、三款OFL1.1 OTF；运行时栅格化，不嵌入。",
+      "five_rules_strategy": "去卡片：整版石墨平面，文字与等值线直接排布，无容器/色块/阴影；去装饰：等值线是标明性质的原创抽象场纹样，铜橙只引路线重点与边界，无渐变/发光/图标；编辑式：142/124/44/31px四级非对称，左侧文字与右下纹样错位留白；克制：石墨+暖银纸+唯一铜橙与蓝灰中性，两字族；逐页单独：本页是产品发布命题封面，非内页模板。"
+    },
+    {
+      "task": "解释八类机制从哪里来、指什么，以及为什么能跨场景：文章以芯片散热和赛车气流共同涉及扩散为例。",
+      "question": "读者能否明白“八类基本物理机制”是物原科技对控制方程与工程问题共性的归纳，而不是八个行业模型或已知型号？",
+      "focus": "暖银纸左侧455px铜橙巨号8，与右侧76px三行标题、下方两域名称形成海报式对照；橙只点“八类”与“扩散机制”。",
+      "reading_order": "页眉02/06→铜橙“01／机制：从方程到‘物理公理’”→左侧巨型8与右侧三行标题→解释段落→细线→“一个例子：同一种机制，跨出两类场景”→“芯片散热”与“赛车周围的气流”两组标题/英文小标→铜橙“共同点：都涉及扩散机制。”→航空航天/能源/船舶补充→页脚。",
+      "must_read": "物原科技从大量控制方程与工程应用问题归纳八类基本物理机制，文中称其为“物理公理”（Axioms）；文章未展开八类名称，本稿不编造。文章举例芯片散热和赛车周围气流都涉及扩散机制，并称类似共性广泛存在于航空航天、能源、船舶工程等。",
+      "relation": "巨型8是数量主锚；右侧标题解释来源，正文给出“物理公理”称谓与例子；底部两个领域并列由橙句“共同点”收束，非暗示两者工程结构相同。",
+      "disclosure": "页脚“量子位｜2026-12-23／提供方文章解读 · 企业披露，非独立实测”；底部机制例子与扩展领域均归文章所称，不把企业归纳写成学界已确认公理。",
+      "check_360": "已实际打开预览-final/card-02-360.png（360×480）：铜橙巨号8、右侧三行76px标题与橙“八类”清晰；“芯片散热”“赛车周围的气流”与橙句“共同点：都涉及扩散机制。”可顺读，底部蓝灰补充较小但完整，无重叠或越界。",
+      "style_rule": "沿用06的超大对比字形与单一暖强调，在浅纸上用巨号8与两域名称做编辑海报；不挪用W111实物照片、设备标注或技术规格。",
+      "composition": "1080×1440暖银纸。铜橙小标y126；x62 y167铜橙455px“8”，右侧x400 y214等宽微标、y267/361/455三行76px标题，“八类”为铜橙；y571起四行32px解释。线y908；y939铜橙例子小标；y1010左x72“芯片散热”66px、y1018右x560“赛车周围的气流”64px及各自英文小标；y1128铜橙36px“共同点：都涉及扩散机制。”；y1201一行30px蓝灰补充；页脚线y1336。",
+      "palette": "石墨#10181D（暗底/主墨）、暖银纸#EDEEE7（浅底）、唯一铜橙#C85828（强调）；中性辅助蓝灰#43565B、石墨上的银灰#ACBDC0、浅线#AAB5B2、深线#364851。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular，共两字族、三款OFL1.1 OTF；运行时栅格化，不嵌入。",
+      "five_rules_strategy": "去卡片：巨号8、右侧标题、下方两域与橙句全为开放排版，无方框无底色块；去装饰：巨8是核心信息数量，铜橙仅关键词与关系结论，无图标/渐变；编辑式：455px数字与76/66/32px四层强反差，左重右文、下疏不居中；克制：暖银纸+石墨墨+铜橙，中性蓝灰，两字族；逐页单独：本页是概念海报，用数字和并置例子讲机制，与数据页/流程页不同。"
+    },
+    {
+      "task": "说明技术路线与两组预训练数据规模：统一预训练共享权重，再用少量专用数据适配直接预测目标物理场。",
+      "question": "读者能否分清预训练数据规模、统一预训练目的与“仍需少量专用数据适配”，不把共享权重误读为零样本或无需训练？",
+      "focus": "石墨底上并置142px银白“1亿+”与铜橙“100多万”，下接42px两行流程；铜橙只标少量适配与箭头，底部银灰限定解释。",
+      "reading_order": "页眉03/06→“02／路线：共享权重，少量适配”→98px两行标题→“预训练数据的两组规模”→银白1亿+个仿真样本／铜橙100多万种三维几何结构→细线“从数据到一次预测”→第一行“多类方程与几何→统一预训练→同一组权重”→第二行“用少量专用数据适配→直接预测目标物理场”→四行限定说明→页脚。",
+      "must_read": "预训练使用超过1亿个仿真样本、覆盖100多万种三维几何结构；统一预训练让不同任务从同一组权重出发，以少量专用数据针对性适配，直接预测目标物理场。适配仍需专用数据，不等于无需训练、也不等于跨域表现已验证。",
+      "relation": "两个数据规模是同一预训练底座的两个维度（样本量与几何覆盖）；流程第一行走到“同一组权重”，缩进的第二行承接适配再预测；段末明确目的与未验证边界。",
+      "disclosure": "页脚及全组性质标注一致；数据规模、路线描述据物原科技提供文章；“意在让物理知识积累复用”为文章对路线目的的说明，不宣称已实现任意跨域。",
+      "check_360": "已实际打开预览-final/card-03-360.png（360×480）：“1亿+”“100多万”和两行标题显著，下方两行流程词与铜橙箭头在手机宽度不折行、不相撞；底部四行30px银灰限定约10px仍可辨，无压线、溢出或裁切。",
+      "style_rule": "用06的石墨深底、金银大字与铜橙标注节奏，把实物图解改为工程数据+流程；不画芯片/飞机/汽车，不设参数表或虚构性能规格。",
+      "composition": "1080×1440石墨。页眉与铜橙小标y126；98px标题y188/298，“少量适配”铜橙；银灰小标y462。左x72 y526银白142px“1亿+”，下方36px“个仿真样本”、22px等宽SIMULATION SAMPLES；右x468 y526铜橙142px“100多万”，下方“种三维几何结构／3D GEOMETRIES”。线y826；银灰小标y851；第一流程y921由x72向右三词两橙箭头；第二流程y1004自x132起铜橙“用少量专用数据适配”接橙箭头与银白“直接预测目标物理场”；y1114起四行30px银灰限定；页脚线y1336。",
+      "palette": "石墨#10181D（暗底/主墨）、暖银纸#EDEEE7（浅底）、唯一铜橙#C85828（强调）；中性辅助蓝灰#43565B、石墨上的银灰#ACBDC0、浅线#AAB5B2、深线#364851。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular，共两字族、三款OFL1.1 OTF；运行时栅格化，不嵌入。",
+      "five_rules_strategy": "去卡片：数据、流程与限定直接落在同一石墨平面，仅以细线分段，无数字卡或框；去装饰：橙只标第二个数据规模、适配环节与箭头，无渐变/光效/图标；编辑式：142px/98px/42px/30px强层级，两组数据不等底标位置、流程第二行缩进，非对称；克制：石墨+暖银+铜橙，蓝灰中性；逐页单独：本页是数据底座与路线流程，承接概念的8但不重复例子，也不列评测。"
+    },
+    {
+      "task": "把企业披露的性能与效率数字集中呈现，同时在第一行就标明口径、比较基准与适用条件。",
+      "question": "读者能否准确复述12领域30项、39.30%的基线、约1000×的速度前提，并知道所有数字均为物原科技披露而非独立实测？",
+      "focus": "暖银纸上的双行102px大标题与铜橙“口径”；三段报告用72px范围、150px铜橙39.30%、126px石墨≈1000×形成数字音阶，细线分隔，无仪表盘。",
+      "reading_order": "页眉04/06→铜橙“03／评测：企业披露的数字怎么读”→两行102px标题→32px粗体总声明→粗墨线→范围“12个领域·30项仿真任务”与企业称均达工业级精度→浅线→铜橙39.30%与右栏基线/误差说明→浅线→石墨≈1000×与右栏速度前提/边界→页脚。",
+      "must_read": "物原科技称在具身智能、飞机空气动力学、半导体制造、储能、地下勘探等12个领域30项仿真任务达到“工业级精度”；全部30项预测误差低于从头训练基线和此前GeoPT；相较从头训练误差降幅中位39.30%。完成训练适配后相关测试单样本预测数秒、加速约1000倍；均为企业口径，未独立复测，不代表所有工况或全流程成本。",
+      "relation": "12与30说明评测范围，39.30%说明相对从头训练的误差降幅，≈1000×说明部署/推理阶段在相关测试中的速度；三者不互相替代，右侧小注绑定各自比较或前提。",
+      "disclosure": "标题“先看口径”后立即以32px粗体声明“以下均为物原科技的披露口径，不是独立实测。”；误差条注明相较从头训练；速度条注明训练适配完成后及相关测试限定；页脚再次性质标注。",
+      "check_360": "已实际打开预览-final/card-04-360.png（360×480）：标题、“口径”、39.30%与≈1000×层级最突出，右栏30px基线/前提小注约10px较密但可辨；各带数字与小注、分隔线间留白清楚，无重叠、越界或裁切。",
+      "style_rule": "仍属06工业编辑体系，但本页转暖银纸像企业技术简报读数页：大数字用铜橙/石墨双色与细线、无发光跑分盘；数字是编辑性披露，不冒充实测曲线。",
+      "composition": "1080×1440暖银纸。铜橙小标y126；102px石墨标题y184/300，“口径”铜橙；32px粗声明y461；粗线y530。第一带y562 72px“12个领域·30项仿真任务”+y655 36px企业称工业级精度；浅线y733。第二带x72 y774铜橙150px“39.30%”，右x648 y793 38px“预测误差降幅中位数”及y861起三行30px基线说明；浅线y1032。第三带x72 y1075石墨126px“≈1000×”，右x654 y1088 38px“相关测试的仿真加速”及y1150起四行29px前提/边界；页脚线y1336。",
+      "palette": "石墨#10181D（暗底/主墨）、暖银纸#EDEEE7（浅底）、唯一铜橙#C85828（强调）；中性辅助蓝灰#43565B、石墨上的银灰#ACBDC0、浅线#AAB5B2、深线#364851。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular，共两字族、三款OFL1.1 OTF；运行时栅格化，不嵌入。",
+      "five_rules_strategy": "去卡片：三段读数靠粗/浅细线和大留白分区，无读数卡、仪表盘、底色块或阴影；去装饰：无图标、趋势线、奖章或渐变，橙只点“口径”与误差降幅；“≈1000×”用主墨不抢次级重点；编辑式：左数字右窄注的非对称三带，150/126/102/72/38/30多级；克制：暖银纸/石墨/铜橙，两字族；逐页单独：本页唯一读数报告，只讲企业披露评测，不讲八机制或流程闭环。"
+    },
+    {
+      "task": "说明TensorAxiom如何与GPT Astra及优化器进入设计—仿真—优化闭环，并报告企业给出的10项任务、20分钟与方案改善口径。",
+      "question": "读者能否说清三方角色和回路方向，并把10项/20分钟/均改善识读为物原科技自述而非独立验证？",
+      "focus": "石墨底上铜橙箭头串起建模定方向→每轮预测物理反馈→改方案再迭代，橙色回线闭合；底部122px铜橙“10项”与58px银白结果形成第二焦点。",
+      "reading_order": "页眉05/06→铜橙“04／设计：TensorAxiom × GPT Astra”→90px两行标题→31px说明→三列开放流程：GPT ASTRA＋CAD框架／建模定方向／描述，橙箭头→TENSORAXIOM每轮预测物理反馈→OPTIMIZER改方案再迭代→底部橙色返回线与“多轮迭代：设计→仿真→优化”→细线→左下10项设计优化任务、右侧均在20分钟内完成闭环优化/企业称均改善→页脚。",
+      "must_read": "物原科技展示TensorAxiom与GPT Astra协同的工程设计优化：公司自研CAD框架让Astra完成复杂工程对象三维建模并按性能目标规划优化方向；TensorAxiom为每轮设计调整提供快速物理预测；优化器据此持续修改方案，形成设计—仿真—优化闭环。公司称10项设计优化任务均在20分钟内完成，方案均改善。",
+      "relation": "三列是角色而非三张卡片：生成建模规划→物理预测→优化改案，橙色右箭头表推进、底部左向回线表再迭代；两个底部数字为同一组10项任务的时间与方案自述。",
+      "disclosure": "页眉下明确“物原科技展示的工程设计优化实验”；页脚企业披露标注；结果旁再写“物原科技称”，不把20分钟或均改善写成独立基准结论。",
+      "check_360": "已实际打开预览-final/card-05-360.png（360×480）：90px两行题、三列角色/关键词、橙右箭头与左向回线清楚；30px三列说明约10px仍可辨但最密，底部橙10项与右58px结果突出，回线标签不压字，无重叠或裁切。",
+      "style_rule": "沿用06石墨底与橙色信息线，但把硬件拆解线改为三列角色+回路线条；线箭头承担流程连接，不绘制实体设备、机械臂、飞机或产品界面。",
+      "composition": "1080×1440石墨。铜橙小标y126；90px两行标题y190/298，“先算物理”铜橙；31px银灰说明y432。y548三列：x72宽约280 GPT ASTRA＋CAD框架/建模定方向/三行30px说明；x484 TENSORAXIOM/每轮预测物理反馈/两行说明；x852 OPTIMIZER/改方案再迭代/三行说明。橙右箭头y652由x360→468、x744→834连接。铜橙回路线自x930 y868向下至y922，再左行至x106带左箭头，上方居中29px“多轮迭代：设计→仿真→优化”。深线y978；左下y1008铜橙122px“10项”+y1177 36px“设计优化任务”+y1233 mono小标；右下x490 y1026/1103两行58px“均在20分钟内／完成闭环优化。”、y1195 31px银灰企业称说明；页脚线y1336。",
+      "palette": "石墨#10181D（暗底/主墨）、暖银纸#EDEEE7（浅底）、唯一铜橙#C85828（强调）；中性辅助蓝灰#43565B、石墨上的银灰#ACBDC0、浅线#AAB5B2、深线#364851。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular，共两字族、三款OFL1.1 OTF；运行时栅格化，不嵌入。",
+      "five_rules_strategy": "去卡片：三列只用文字、留白与连接箭头，无三张色卡/圆角容器/阴影；去装饰：所有橙箭头/回线/大数字均表角色流向和结果，无渐变/霓虹/伪UI；编辑式：90px标题、58/48/31/26px角色与结果层级，三列宽度有意不等，底部巨大时间陈述压阵；克制：石墨/暖银/铜橙，两字族；逐页单独：本页唯一流程回路页，用连线讲协同优化，不重复数据或评测表。"
+    },
+    {
+      "task": "回到证据层：区分企业披露、待披露的实物对照与仍需核实的落地问题，给读者四个可继续追问的核对维度。",
+      "question": "读者能否看明白三项实物对照没有给出结果，因此不能认定实际效果；同时能复述任务适配、误差标准、实物对照、部署条件四个待核实问题？",
+      "focus": "暖银纸上100px两行标题与铜橙“证据”，下方32px粗体声明，再加四行铜橙编号01–04、石墨题头与开放正文的清单，无勾选框、警告三角或结论徽章。",
+      "reading_order": "页眉06/06→“05／边界：企业披露之后，还要核对什么”→100px两行标题“从发布到落地，还要补哪些证据？”→两行说明：三项实物对照及未给具体结果→粗线→01任务适配、02误差标准、03实物对照、04部署条件，每行编号-标题-三行具体待核实→页脚。",
+      "must_read": "物原科技团队称开展三项实物对照实验，用3D打印等工艺制作优化前后样件并以风洞等专业测量设备检验；文章没有给出具体结果，不能据此认定真实世界效果已证实。仍需核实：不同任务适配数据量/成本/跨域稳定性；误差定义、工况范围与独立复测；实物对照结果与真实改善；算力/部署成本、数据接口、稳定性、与现有求解流程衔接。",
+      "relation": "前两行把证据状态说清：有实验描述≠有结果≠效果已证实；四条编号是并列核对清单，不是企业已承认缺陷，也不表示每项已失败；语气为待核实。",
+      "disclosure": "页脚“量子位｜2026-12-23／提供方文章解读 · 企业披露，非独立实测”。正文以“文中称”“未展开”“仍需核实”标明认识边界；不把开放式核对问题包装成采购建议或确定性指控。",
+      "check_360": "已实际打开预览-final/card-06-360.png（360×480）：两行100px标题、橙“证据”、两行32px声明与橙号01–04四个核对项可辨；30px正文约10px最密但三行语义断行及分隔线留白清楚，底部无压线、溢出或重叠。",
+      "style_rule": "将06的工业编辑收束到暖银纸审计清单：高对比题头、铜橙序号、石墨事实与蓝灰限定；不沿用W111暗色产品标注或任何实测背书，纯开放文字行而非圆角卡。",
+      "composition": "1080×1440暖银纸。铜橙小标y126；100px标题y186/301，“证据”铜橙；y454 32px常规首句“文中称已开展三项实物对照实验，检验优化设计的真实表现。”；y507 32px粗体“但文章没有给出三项实验的具体结果，不能据此认定效果已证实。”；粗线y574。四行起点y612/777/942/1107：x72铜橙等宽46px编号01–04，x166石墨41px题头，x356起30px三行正文至x1008；前3行下浅线y+142；页脚线y1336。",
+      "palette": "石墨#10181D（暗底/主墨）、暖银纸#EDEEE7（浅底）、唯一铜橙#C85828（强调）；中性辅助蓝灰#43565B、石墨上的银灰#ACBDC0、浅线#AAB5B2、深线#364851。",
+      "typefaces": "Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular，共两字族、三款OFL1.1 OTF；运行时栅格化，不嵌入。",
+      "five_rules_strategy": "去卡片：四条核对项只是同一纸面的开放文字行与浅分隔线，无卡片、圆角、图标或色块；去装饰：橙仅编号与题眼“证据”，无警告三角/盾牌/勾选徽章/渐变；编辑式：100px标题→32px双性质说明→41px题头/30px正文的清单，上疏下密，编号悬挂但不作机械等宽卡片；克制：暖银纸/石墨/铜橙，两字族；逐页单独：本页唯一证据边界清单，不使用反向碳黑流程页或读数带。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "f388efe7410eb55710491faa365de6b2c8bba98a13bdacfcefb4433bda1fb819",
+        "image_sha256": [
+          "3c677d4170eac2627c2ffba794584598642b140756a37e488763a6c180b72b35",
+          "a54d855864283c2f958f33cf211cbceb7fa64572eab566cf149ccc844276028d",
+          "9294eef8d467987a0724e9bbcf848e54e8795a129c0ee5cbdf4ecff6c99e0c8a",
+          "778477415b3e1147c3bdcc1367fa21d9e61542ed7ef68fd9b38f1ecec8e97bb6",
+          "c6f8d8ce4ca3a9b6f370b1b65ee8bf427a8fde7798270fcffeaee8d9ce07fcc7",
+          "7e49a43dc7f0600845c4c6ab52bf14a5acfd948dbc6e1e5e336d281f5891355e"
+        ],
+        "reference_path": "小红书开放风格-v3/06_W111黑银实物图解/card-01.png",
+        "work_ref": "#W501",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "实际打开本轮最终card-01原图1080×1440及预览-final2/card-01-360.png：石墨#10181D满幅，页眉TENSORAXIOM／FIELD NOTES与01/06清楚；铜橙发布小标下是142px银白TensorAxiom巨字和124px两行“八类机制，／共用一套权重。”，只有“共用”铜橙，第二行字号与留白形成强视觉锚点。左下“不只换一个／仿真任务。”与三行31px说明完整可读，右下480×432原创抽象等值线以暗蓝灰、银白和一条铜橙线组织，紧贴“原创抽象等值线｜非模型输出、非实测”小注，不冒充实物或实测。底部“路线已亮相；性能与落地收益仍待独立验证。”完整，封面不靠产品照片也一眼是工业技术编辑气质；原图及360下无叠字、裁切、出框。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "逐张实看最终六张原图与360：全篇只以石墨#10181D与暖银纸#EDEEE7两种明暗主场（P1/P3/P5石墨，P2/P4/P6暖银纸），唯一强调铜橙#C85828；蓝灰#43565B、石墨上的银灰#ACBDC0、浅线#AAB5B2、深线#364851与等值线暗蓝灰#3D515B均为同一冷中性色阶。铜橙只承担阅读意义：P1发布小标/短线/“共用”/说明标题/性质与收束；P2巨号8/“八类”/关键词/例子与共同点句；P3“少量适配”/数据重点/适配流程/箭头；P4标题“口径”/39.30%/小标；P5标题“先算物理”/三列标签与箭头回线/10项/提醒；P6题眼“证据”/01–04编号/核对重点。无渐变、发光、玻璃、胶囊或第二彩色。字体只用Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF，归为CJK Sans与CJK Mono两字族；无其他字体或字重。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "六张统一1080×1440单帧、左右内容界x72–1008、页眉线y86、页脚线y1336与同页脚基线，但每页网格由信息任务长出：P1封面y171的142px产品名、y381/510两行124px巨题、y728左下栏与x528 y724右下等值线错位；P2暖银纸左侧x62的455px巨号8与右侧x400三行76px、下方y908横线后x72/x560两域并置；P3石墨y188/298的98px题后，左x72银白142px“1亿+”与右x468铜橙“100多万”非同宽双栏，y826线后两行流程y921与缩进x132的y1004；P4暖银纸y184/300两行102px题、y530/733/1032三条节奏线切分72px范围、150px/126px读数与x648/x654窄注释；P5石墨y190/298两行90px题，x72/484/852三列不等宽角色和y922回路线，y978线下122px橙“10项”与x490 58px结果左右对位；P6暖银纸y186/301两行100px题，y574粗线下x72橙编号、x166题头、x356正文的四条开放行，y612/777/942/1107间距一致。对齐来自基线与留白，非机械居中或全篇同模板。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "逐张打开本轮最终原图并按360预览复核：P1标题、三行说明、等值线标注、性质小标、底部收束与页脚全部在界内，左栏无孤字、图不压字；P2巨号8与右侧标题不重叠，“芯片散热”和“赛车周围的气流”之间留空，铜橙共同点句独占一行且不贴英文小标，底部补充未越界；P3两个大数字与下方“个仿真样本／种三维几何结构”之间留出清楚间距，两行流程的箭头只落词间，底部四行限定无压线或孤字；P4三带数字没有横跨压到右栏，39.30%与≈1000×各自独立在左，右栏基线说明三行、速度前提四行均在各自分隔线内，底行为文字底部距页脚线仍有留白；P5三列角色题和说明按语义断行，无明显孤字，橙箭头位于三列间隙，回线从第三列下方绕至左端，标签在线上方不与三列末行相撞，10项、设计优化任务与DESIGN TASKS上下分开；P6两行声明、四项编号/题头/三行正文各自成块，长句在语义处换行，末行与行间浅线不接触。未见缺字、乱码、裁切、异常覆盖或错位。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "六张图形均为自制抽象信息图而非实物描摹：P1唯一曲线图由脚本对自设解析标量场计算等值线得到，是主题“物理场”的原创编辑插图，已明标非模型输出、非实测，不声称真实坐标或实验数据；P2巨号8是“八类”计数，底部两域由橙句说明共同扩散，无结构示意图；P3为两组数据标签与开放流程链“多类方程与几何→统一预训练→同一组权重／用少量专用数据适配→直接预测目标物理场”，箭头仅示顺序；P4为带口径的读数编辑版，只有数字与文字注，无伪造曲线、仪表、排名或性能图；P5三列角色与右向箭头、返回折线只表达设计—仿真—优化多轮回路，连线不描画任何设备或实体管线；P6四行编号核对项是文字清单而非图标或警告牌。全篇无人物、芯片、飞机、赛车、机械、建筑、产品界面等具象主体。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实际打开预览-final2六张360×480并与原图对照：P1产品名、两行巨题与铜橙“共用”、等值线及底部企业披露声明仍可一眼辨识；P2巨号8、三行题、两域名称及共同点橙句可辨；P3两个大数字、两行流程与橙箭头清楚；P4标题、口径、39.30%与≈1000×层级仍强，右栏限定可读；P5三列角色/关键词、两箭头与回线、底部10项/20分钟突出；P6标题、粗体结论与四编号题头可辨，无重叠裁切出框。扣至4而非满分：30–31px的说明在360约10px，P3四行限定、P4右栏、P5三列说明和P6四行正文均偏小偏密，P5/P6最需慢读，但不阻断核心信息与限定识别。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐张打开本轮最终六张原图及360预览核对转录：P1 TensorAxiom、“八类机制，共用一套权重。”、“不只换一个仿真任务。”、“企业披露／非独立实测”、“路线已亮相；性能与落地收益仍待独立验证。”；P2“从大量方程里，归纳八类基本物理机制。”“物理公理”（Axioms）、芯片散热/赛车周围的气流/都涉及扩散机制、航空航天/能源/船舶；P3“先统一预训练，再少量适配。”、“1亿+”个仿真样本、“100多万”种三维几何结构、两行流程与四行限定；P4“这些性能数字，先看口径。”、“12个领域·30项仿真任务”、工业级精度、39.30%、≈1000×及基线/前提；P5“模型进了设计回路，每改一版先算物理。”、GPT ASTRA＋CAD框架/建模定方向、TENSORAXIOM/每轮预测物理反馈、OPTIMIZER/改方案再迭代、回线标签、10项、均在20分钟内完成闭环优化、物原科技称10项方案均得到改善；P6标题、三项实物对照及未给结果、四项编号与正文。与原图文字相符，无漏字错序，数字/单位/引号完整。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "检查定稿正文、标题与六张图卡及360预览的读者可见全部文字：只出现发布机构/资料归因“量子位”和日期，未出现http(s)、www、域名、来源URL、可点击外链、二维码、来源标题清单或“## 来源／参考来源”分节；没有把内部来源文件名、哈希或路径写进图卡。量子位原始HTML、可读文本与哈希仅存工作区内部证据。文末“资料归因：量子位，2026年12月23日。”是允许的发布方/日期归因。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "对照W501实时verify的已核验claim（claim-rss-auto-a4aa2141c3d36f8f55f501ee:announcement@1，verified、external_reference_allowed，量子位2026-12-23报道物原科技发布TensorAxiom；来源注明由物原科技提供、量子位获授权转载）及本轮本地证据/qbitai-readable.txt（SHA-256 672cc62b…；原文HTML SHA-256 8b3c29b3…）逐项映射：八类机制从控制方程与工程问题归纳、称物理公理、芯片散热/赛车气流扩散例、超1亿仿真样本/100多万种三维几何、共享权重并以少量专用数据适配、12领域30项工业级精度且全部低于从头基线和GeoPT、相对从头训练误差降幅中位39.30%、训练适配后单样本数秒/约1000倍、Astra建模规划/TensorAxiom物理预测/优化器改案、10项20分钟且企业称改善、三项实物对照无具体结果，均与原文及W500简报相符。全部绩效和改善均为企业披露并注明，未增因果、收益百分比或“已验证”结论。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "最终六张实图页脚逐页左侧为“量子位｜2026-12-23”，右侧为“提供方文章解读 · 企业披露，非独立实测”，深底P1/P3/P5以银灰/浅色清晰呈现，浅底P2/P4/P6以蓝灰呈现。定稿正文首段逐字含“量子位”，写“量子位12月23日刊出由物原科技提供、获授权转载的文章”，准确区分发布方、提供方与作者责任，没有把企业供稿冒充独立报道；末段“资料归因：量子位，2026年12月23日。”与页脚一致。图内观点均注明物原科技/文章/企业口径。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "整组明确是企业披露的技术解读而非独立实测：P1两处标非独立实测并写性能与落地收益仍待独立验证；P3称物原科技归纳并把物理公理加引号归属；P4标题即“先看口径”并用粗体总声明“以下均为物原科技的披露口径，不是独立实测。”；P5写“物原科技展示的工程设计优化实验”“物原科技称”；P6说明三项实物对照未给具体结果、不能认定实际效果已证实。正文多次使用“企业披露／公司称／文章未给出”，没有把机制归纳、企业评测或实物对照混为已证实；未写全面上线、行业共识、通用最优或确定性收益。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "关键限定逐项保留：八类“物理公理”为企业文章归纳而非本稿验证的定律；12领域30项“工业级精度”与方案改善是企业口径；误差低于从头训练基线及此前GeoPT，39.30%是相较从头训练的降幅中位数，非绝对误差或普适提升；约1000倍限于完成训练与任务适配后相关测试、单样本数秒，不等同所有工况、每次推理或全流程研发成本；适配仍需专用数据，不等于无需训练，也不等于跨域表现已验证；10项任务20分钟内完成与均改善为物原科技自述；三项实物对照没有具体结果，不能据此认定真实世界效果；部署算力/成本/接口/稳定性/现有求解流程衔接待核实。正文与图卡均无采购建议。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "本稿确实包含P1原创抽象等值线插图，非占位或第三方素材：由定稿/W501制图.py对自设数学标量场（高斯峰谷与微小波动）在内部网格采样并用等值线算法绘制，只有暗蓝灰、银白和一条铜橙等值线，无坐标、无实际单位、不来自TensorAxiom输出或任何实验。图旁显著写“原创抽象等值线｜非模型输出、非实测”，封面正文与页脚同样限定，只作物理场的抽象编辑隐喻，不冒充工程场图、地形或实测；其余五页没有独立叙事具象插图。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "逐张打开本轮最终六张原图及360：每张底部y1336有2px细线，线下左x72为22px“量子位｜2026-12-23”，右至x1008为22px“提供方文章解读 · 企业披露，非独立实测”；深底P1/P3/P5以银灰/浅色清晰，浅底P2/P4/P6以蓝灰显示，颜色同属中性色阶。六张位置、字号、文字一致；360缩略下发布方、日期与性质可辨。无URL、无AI参与说明、无CTA或互动引导。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无占位图、模板图、网络外链素材、AI生成图片、图库照片、原文图片或未授权工程图入稿。六张最终图均由本轮定稿/W501制图.py（SHA-256 24963b4b…）用Pillow和随包三款OFL Noto OTF原创排版、绘制文字/细线/箭头及自算等值线得到，成图在预检/出图-r1后原样复制为定稿card-01..06.png。06 W111参考、近期六篇对照与来源文章内图片只供内部学习/校验，均未进入成品；不存在用生成图冒充实拍或真实产品的情况。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "页序01/06→06/06、定稿card-01.png至card-06.png、预览-final快照images与自审image_sha256均逐张一致。阅读递进：P1发布与核心主张/不独立实测→P2八类机制概念与扩散例→P3数据底座与统一预训练/适配路线→P4企业性能数字及口径→P5 Astra协同设计回路及10项结果→P6三项实物对照未披露与四项待核实，最后落在证据边界。每页独立任务，前一页给出的机制或权重概念在后页进入评测/设计，不重复堆同一组事实，也无为凑数添加的摘要页。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "定稿标题“TensorAxiom：八类机制预训练”实测UTF-16码元19≤20；定稿正文含标点、换行、空格、资料归因与4个话题标签共839 UTF-16码元≤1000，见工作记录/W501标题与字数核对r2.json及r2正文。六张均真实单帧1080×1440 RGB PNG，逐张234,905／174,666／183,663／200,208／208,682／270,530字节，均≤12 MiB且六个SHA-256互异；每页title/body/claim_refs/visual_plan齐备。六张在1–6上限内，适合image_note本地内部审阅；没有第二平台版、外链或CTA。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "最终标题“TensorAxiom：八类机制预训练”清晰点出产品名与核心技术切口“八类机制/预训练”，简洁具体、不夸大。Python按UTF-16实测19码元≤20（W501标题与字数核对r2.json）。未写“领先/颠覆/已证千倍提效”等无证据词，未保留W500/W501或返工字样；与正文及封面“八类机制，共用一套权重。”一致，能让目标读者知道是不涉采购的企业发布解读。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "定稿正文实测839 UTF-16码元≤1000，七段结构：①量子位12月23日刊出物原提供获授权文章及正式发布、八类机制/统一预训练与全文企业披露限定；②从各领域重训到共享权重少量适配，扩散例及>1亿/100多万数据；③12领域30项企业称工业级精度、全部误差低于从头基线和GeoPT、相对从头训练降幅中位39.30%、无第三方复测；④训练适配后相关测试单样本数秒/约1000倍且非全部工况或全流程成本；⑤Astra/CAD建模规划、TensorAxiom每轮预测、优化器改案，10项均20分钟内完成且企业称均改善、三项实物对照无结果；⑥机制归纳/企业评测/实物对照三层不同证据与四项待核实；⑦资料归因与#TensorAxiom #工业仿真 #物理AI #AIforScience。无来源URL、无AI参与说明、无建议或CTA。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "检查最终标题、839码元正文、六张图页眉页脚、P1原创等值线注、各页正文与尾注，没有“AI参与写作/AI生成/本稿由AI制作/自动化创作”等创作过程说明或虚构作者。页脚“提供方文章解读 · 企业披露，非独立实测”与P1“原创抽象等值线｜非模型输出、非实测”是来源、性质与素材边界，不是AI参与说明。正文止于资料归因和话题标签；P6“仍需核实/逐项验证”是证据判断，不是采购建议或行动召唤。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "实际打开定稿card-01原图1080×1440及预览-final360×480：石墨底银白TensorAxiom、铜橙“共用”与两行124px巨题完整；左栏“不只换一个仿真任务。”、三行31px说明、性质小标与底部橙句保留充足留白；右下等值线、非模型输出/非实测小注清晰，无叠字、裁切、出框。360下产品名、巨题和等值线仍第一眼可读，小字可辨。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "实际打开定稿card-02原图与360：暖银纸上455px铜橙巨号8、右侧三行76px标题及“八类”橙完整；四行32px解释中的“物理公理”(Axioms)显示正确；下方两域标题与英文小标无相撞，铜橙“共同点：都涉及扩散机制。”独占一行，底部蓝灰补充与页脚不触线。360下巨号8、标题、两域名与共同点可辨。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "实际打开定稿card-03原图与360：石墨上98px两行标题、银白“1亿+”与铜橙“100多万”同基线但留出明显列间距，两行说明分别贴在各自数字下方且不相碰；两行开放流程与橙箭头清楚，“同一组权重”收在第一行尾，第二行以铜橙适配起首；四行30px限定及页脚完整，无溢出或压线。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "实际打开定稿card-04原图与360：暖银纸两行102px标题和“以下均为物原科技的披露口径，不是独立实测。”清楚；范围带、铜橙150px39.30%与右栏基线说明、石墨126px≈1000×与右栏速度前提三带分隔明确；右栏各行未触线或越界，底行与页脚间有空隙，360下数字层级最突出、限定小字较密但可辨。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "实际打开定稿card-05原图与360：石墨上两行90px标题和“先算物理”铜橙完整；三列GPT ASTRA＋CAD框架/建模定方向、TENSORAXIOM/每轮预测物理反馈、OPTIMIZER/改方案再迭代及说明均按语义断行，无孤字；右箭头位于列间，底部左向回线从第三列下方经过且标签不压三列文字；10项、设计优化任务、DESIGN TASKS与右栏20分钟/企业称说明在各自位置完整，无重叠裁切。"
+          },
+          {
+            "page": 6,
+            "result": "pass",
+            "observed": "实际打开定稿card-06原图与360：暖银纸100px两行标题及橙“证据”、两行32px说明（第二行粗体未给具体结果/不能认定已证实）完整；01–04橙编号、41px题头与30px三行正文沿x72/166/356对齐，三明治式分隔线均落在行间，语义换行无孤字；最后一行与页脚线间留白充足，360下可辨全部四项。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "fonts": [
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Bold",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Bold.otf",
+            "bytes": 17002248,
+            "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Bold",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T23:25:46+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W501六张卡片的大号中文与数字粗体：P1 TensorAxiom、两行124px题“八类机制，共用一套权重。”与左栏问题句；P2巨型8、三行标题、两域名称与橙句；P3大标题、数据大数字、流程词；P4总标题/口径、范围与两栏数字、栏目标；P5标题、三列角色词、10项、20分钟结果；P6标题、四项题头与强调声明；由定稿/W501制图.py的bold字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Regular.otf",
+            "bytes": 16437364,
+            "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T23:25:46+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W501六张卡片的中文常规与页脚：P1导语与等值线注；P2解释与补充；P3底部限定；P4读数小注与速度前提；P5三列说明及企业称；P6两行引入与四行待核实正文，以及各页“量子位｜2026-12-23”“提供方文章解读 · 企业披露，非独立实测”；由定稿/W501制图.py的reg字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans Mono CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+            "bytes": 16393784,
+            "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans Mono CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-23T23:25:46+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W501六张卡片的等宽字：页眉TENSORAXIOM／FIELD NOTES与01/06至06/06页码；P2 EIGHT MECHANISMS／AXIOMS、CHIP THERMAL、AIRFLOW AROUND A RACE CAR；P3 SIMULATION SAMPLES、3D GEOMETRIES；P5 GPT ASTRA＋CAD框架/TENSORAXIOM/OPTIMIZER/DESIGN TASKS；P6橙色01–04编号；由定稿/W501制图.py的mono字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          }
+        ],
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W501",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-23T23:25:46+08:00",
+          "verification_basis": "C03本轮将三款OTF与OFL 1.1原文放于W501定稿/字体原件并逐一重算SHA-256：NotoSansCJKsc-Bold b5f0d1a1…、NotoSansCJKsc-Regular 2c76254f…、NotoSansMonoCJKsc-Regular ec04cc37…、OFL-1.1.txt 6a73f954…。由opsloop.font_license.prepare直接读取实际三款OTF的name表，确认family/style/version为2.004;hotconv 1.0.118;makeotfexe 2.5.65603，license notice载明SIL Open Font License, Version 1.1；实际OFL原文含SIL Open Font License、Version 1.1标题与完整条款。字体未修改，未依赖系统字库。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "与三款字体同批保留的SIL OFL 1.1原文，自W497内部审阅稿定稿/字体原件/OFL-1.1.txt只读复制到W501定稿/字体原件/OFL-1.1.txt，两处哈希同为6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制为根文件字体-LICENSE-Noto-OFL-1.1.txt。",
+            "available_channels": "W501本地内部审阅稿中用于PNG运行时不嵌入字体的栅格化，并按OFL-1.1条款随内部审阅包保留与复制原始字体、OFL许可全文作核验证据；对外的商业使用与再分发仍遵守OFL-1.1，字体不得单独出售，本稿未修改、未改名、未另行转授权。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、自我计算等值线与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T23:25:46+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W501六张卡片的大号中文与数字粗体：P1 TensorAxiom、两行124px题“八类机制，共用一套权重。”与左栏问题句；P2巨型8、三行标题、两域名称与橙句；P3大标题、数据大数字、流程词；P4总标题/口径、范围与两栏数字、栏目标；P5标题、三列角色词、10项、20分钟结果；P6标题、四项题头与强调声明；由定稿/W501制图.py的bold字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T23:25:46+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W501六张卡片的中文常规与页脚：P1导语与等值线注；P2解释与补充；P3底部限定；P4读数小注与速度前提；P5三列说明及企业称；P6两行引入与四行待核实正文，以及各页“量子位｜2026-12-23”“提供方文章解读 · 企业披露，非独立实测”；由定稿/W501制图.py的reg字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-23T23:25:46+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W501六张卡片的等宽字：页眉TENSORAXIOM／FIELD NOTES与01/06至06/06页码；P2 EIGHT MECHANISMS／AXIOMS、CHIP THERMAL、AIRFLOW AROUND A RACE CAR；P3 SIMULATION SAMPLES、3D GEOMETRIES；P5 GPT ASTRA＋CAD框架/TENSORAXIOM/OPTIMIZER/DESIGN TASKS；P6橙色01–04编号；由定稿/W501制图.py的mono字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "仅用于W501本地内部审阅稿六张1080×1440 PNG的运行时字形栅格化：定稿/W501制图.py调用本地Pillow，最终成图由预检/出图-r1复制为定稿/card-01.png至card-06.png。字体原件与OFL全文随内部审阅包留存作核验证据，不向读者单独分发，不声称可对外转授权。",
+            "rasterization_statement": "本地Python 3 + Pillow ImageFont.truetype仅把Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形在运行时栅格化为1080×1440 RGB PNG像素。字形未以字体文件、subset或嵌入资源写入PNG或HTML，读者不需安装字体；文字已是PNG像素。",
+            "evaluated_not_loaded": [
+              "系统字库、其他Noto字重、其他未授权字库或第三方品牌字体均未用于W501六张图；实际载入仅下列三款OFL字体。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "c08b6588edddd3df3cadfbf38c3dde340deed9d0115eba3e887ac3f78cbc91d7"
+        },
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "3c677d4170eac2627c2ffba794584598642b140756a37e488763a6c180b72b35",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿card-01原图及360：画面仅石墨底、银白/铜橙/蓝灰文字与标点、铜橙短横线、右下等值线曲线和细页眉页脚线；曲线为平面连续等值轮廓，无机械、电子设备、人物、建筑、芯片、汽车或器物。",
+            "no_object_reason": "P1是纯文字命题封面加自算抽象等值线纹样，等值线不描摹任何实体、地形、工程装备或产品，且标明非模型输出非实测；无具象主体，structure/proportion/perspective/connections四项不适用。"
+          },
+          {
+            "page": 2,
+            "sha256": "a54d855864283c2f958f33cf211cbceb7fa64572eab566cf149ccc844276028d",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿card-02原图及360：只有暖银底、石墨/铜橙/蓝灰文字、巨大数字8、细横线及页脚，没有机器、分子模型、芯片、汽车或空气流线图。",
+            "no_object_reason": "八类机制用数字8和文字解释，芯片散热与赛车周围气流仅为文字例子，未画芯片或车辆；“Axioms”“CHIP THERMAL”为转录标签，无具象形体可检，四项不适用。"
+          },
+          {
+            "page": 3,
+            "sha256": "9294eef8d467987a0724e9bbcf848e54e8795a129c0ee5cbdf4ecff6c99e0c8a",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿card-03原图及360：仅有石墨底文字、巨大数值“1亿+”“100多万”、箭头符号/短线与页脚；无芯片、飞机、汽车、机械件、照片或真实数据集图形。",
+            "no_object_reason": "本页以文字、数字和抽象流程箭头说明预训练与适配，箭头是排版信息符号而非实体连接件；无具象主体，不涉及物体结构、比例、透视或连接检查。"
+          },
+          {
+            "page": 4,
+            "sha256": "778477415b3e1147c3bdcc1367fa21d9e61542ed7ef68fd9b38f1ecec8e97bb6",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿card-04原图及360：画面只含暖银纸底、深墨/铜橙数字与文字、粗细横线、约等号/乘号及页脚，没有曲线图、仪表、奖章、实物或人物。",
+            "no_object_reason": "12领域30项、39.30%、≈1000×均为文字读数与口径说明，不是实物、模型结构或真实曲线；所有字符与线纯信息排版，无具象对象四项不适用。"
+          },
+          {
+            "page": 5,
+            "sha256": "c6f8d8ce4ca3a9b6f370b1b65ee8bf427a8fde7798270fcffeaee8d9ce07fcc7",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿card-05原图及360：仅石墨底文字、字母缩写、铜橙箭头、底部折线回路、橙色10项与页脚；没有Astra/机柜/机器人/飞机/机械臂/界面，也无实体管线或电路。",
+            "no_object_reason": "三列角色与箭头回线为抽象流程关系，铜橙线是信息连接而非物理管线或产品结构；字母仅为文字标签，无具象物体，四项结构检查不适用。"
+          },
+          {
+            "page": 6,
+            "sha256": "7e49a43dc7f0600845c4c6ab52bf14a5acfd948dbc6e1e5e336d281f5891355e",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿card-06原图及360：只有暖银底、石墨正文、铜橙编号01–04与题眼、细横线和页脚；没有3D打印样件、风洞、飞机、芯片、设备、人物、锁或警告图标。",
+            "no_object_reason": "三项实物对照、3D打印与风洞只在文字中提及，没有描画任何实验装置或部件；四行是开放核对清单与分隔线，无具象主体，四项不适用。"
+          }
+        ],
+        "five_rules_review": [
+          {
+            "page": 1,
+            "de_cardification": "整版石墨开放平面，巨字、说明、等值线、底部短句直接排布；无卡片底、圆角容器、侧边色条、悬浮阴影或重复网格。",
+            "no_ai_decoration": "无渐变、发光、玻璃拟态、胶囊、图标或纯装饰几何；唯一曲线是服务于“物理场”主题的自算等值线，并显著标明原创抽象/非模型输出非实测；铜橙短线与小标承接发布信息，所有字色/线条均承担层级或边界。",
+            "editorial_layout": "142px拉丁产品名横贯上部，下接124px两行中文巨题；左下44/31px说明与右下等值线错位形成非对称双焦点，底部留白后以橙句收束；字号142→124→44→31→22级差大，左界稳定非机械居中。",
+            "visual_restraint": "石墨#10181D、暖银纸亮字#EDEEE7与唯一铜橙#C85828；说明银灰#ACBDC0、深线#364851与等值线暗蓝灰均为冷中性，无第二暖色或蓝紫科技渐变；Noto Sans CJK Bold/Regular与Mono两字族。",
+            "page_specific": "本页是发布命题封面：用产品名、两行路线口号、一段“为什么值得看”与抽象场纹样建立第一印象；不列八类名称、数据表或流程明细，与其他五页版式/任务不同。"
+          },
+          {
+            "page": 2,
+            "de_cardification": "暖银纸上一枚巨大8、右侧三行标题、下方两域词与橙句全为开放式海报排版；仅一条细横线分段，无卡片、色块、边框、圆角或阴影。",
+            "no_ai_decoration": "无渐变、纹理噪点、发光、胶囊或装饰图标；巨号8是信息数量“八类”，铜橙只标“八类”、例子重点与共同结论，正文/小标全是可读信息，没有图标化机器人或抽象插画。",
+            "editorial_layout": "455px巨号8在左形成压倒性尺寸锚点，右侧76px标题三行与32px说明以x400对齐；下半x72与x560两组例子不等宽，铜橙36px“共同点：都涉及扩散机制。”独立成行接续，再落30px蓝灰补充，重心左重、上下疏密有别。",
+            "visual_restraint": "暖银纸#EDEEE7、石墨主墨#10181D、唯一铜橙#C85828；英文小标与补充用蓝灰#43565B、细线#AAB5B2中性；“八类”和共同点句同橙不增第三色；两字族与原字重不变、未加花体或描边。",
+            "page_specific": "本页是概念解释海报，只回答“八类从哪里来、是什么、题中扩散例”；用数字纪念性与两域并置，既非封面的产品名/等值线，也非后面数据读数或流程。"
+          },
+          {
+            "page": 3,
+            "de_cardification": "所有数据、流程与限定直接落在石墨面上，仅靠细横线、留白、字号和缩进区分；没有数字卡、圆角流程框、发光连线或底面块。",
+            "no_ai_decoration": "无渐变、光晕、科技粒子、图标、装饰箭头；铜橙只标第二组数据、适配步骤、标题重点与流程箭头，箭头为直线加几何箭尖只表顺序，所有橙与线承载关系。",
+            "editorial_layout": "98px两行标题左对齐占上部；两组数据x72银白142px与x468铜橙142px并置但不同色/不同量词层级，下方流程以42px两行错位缩进：第一行走三站到“同一组权重”，第二行从x132起用铜橙与银白接续；底部30px四行疏排与顶部大尺度形成强对比。",
+            "visual_restraint": "石墨#10181D底，暖银白#EDEEE7与铜橙#C85828是仅有的高对比色；残白/银灰#ACBDC0承担说明、深线#364851分段，没有给不同步骤再添蓝绿黄；同三款OTF、两字族。",
+            "page_specific": "本页是唯一数据底板+预测路线页：先两组数据规模，再用两行开放流程讲共享权重和少量适配，并在底部四行紧守“仍需专用数据/未验证”；不重复P2八类例或P4指标。"
+          },
+          {
+            "page": 4,
+            "de_cardification": "暖银纸上的读数报告由三条横线分带，数字和小注直接排，无仪表卡、方块、进度条、阴影或圆角器件；层级的边界是留白和细线。",
+            "no_ai_decoration": "无渐变、发光、跑分光效、奖章、图标或曲线；铜橙只给标题“口径”、39.30%主亮点与小标，约等号和乘号是数值语义，不添加装饰性符号，其余大数用主墨沈稳表达。",
+            "editorial_layout": "102px两行标题后立即用32px粗声明压住口径；第一带72px范围通栏，第二带150px橙39.30%占左约半幅、右38px栏题+30px基线注释，第三带126px≈1000×与右窄栏四行前提。数字、栏题、注释三层不等宽，形成左重右细的读数节奏而非均分三卡。",
+            "visual_restraint": "暖银纸#EDEEE7、石墨主墨#10181D、唯一铜橙#C85828；注释同石墨、小标蓝灰#43565B、浅线#AAB5B2，“≈1000×”刻意用主墨以免与误差主焦点争橙；两字族且数字同为Sans粗体，无额外字重。",
+            "page_specific": "本页唯一职责是拆解企业披露的性能/速度数字并绑定各自口径，所以用报告读数式三带；不出现八机制图、预训练流程或设计回路，底部限定与页脚把报告性质说明白。"
+          },
+          {
+            "page": 5,
+            "de_cardification": "三列角色、两箭头、底部回线与结果直接画在石墨开放场，只有一条分隔底线；无流程卡片、圆角节点、浮层、阴影或底色盒。",
+            "no_ai_decoration": "无渐变、霓虹、发光电路、机械插画或装饰几何；铜橙箭头/回线是唯一连接符，表因果流程与多轮迭代；大号10项与橙色强调词服务标题/结果信息，没有科技HUD或图标。",
+            "editorial_layout": "90px两行大标题+31px导语后，y548三列宽度有意不等：x72建模定方向、x484预测物理反馈、x852改方案，各48px动词加30px说明；右向箭头只落在列间y652，长橙回线绕到下方，y978后122px“10项”对位x490两行58px结果和31px企业称，标题/流程/结果三层节奏清晰。",
+            "visual_restraint": "石墨#10181D与暖银字#EDEEE7、唯一铜橙#C85828；说明银灰#ACBDC0、等宽小标同铜橙但只作角色标签，深线#364851；不为三列分配三色，箭头均同橙同粗度，字体只用既定两字族。",
+            "page_specific": "本页是全组唯一设计协同回路图：用三列角色与返回箭头讲TensorAxiom如何进设计闭环，并以“10项/20分钟/企业称均改善”收束；不重复P3预训练或P4企业指标栏，也不是封面。"
+          },
+          {
+            "page": 6,
+            "de_cardification": "四条核对内容是同一纸面上的开放文字行，靠悬挂编号、对齐、字号与细线分隔，无侧边强调色卡片、圆角框、悬浮阴影或重复色块卡。",
+            "no_ai_decoration": "无警告三角、盾牌、勾选章、感叹号图标、渐变或装饰几何；铜橙只点标题“证据”、01–04序号与个别需要辨识的核对重点，黑色粗声明与横线纯承担层级和阅读顺序。",
+            "editorial_layout": "100px两行巨题→32px常规事实句+32px粗体限定→粗墨线→四行节拍清单；x72橙等宽编号、x166约41px粗题头、x356起30px三行正文，上下用有意留白与浅线分隔，上疏下匀，非居中公告，也不等分卡片。",
+            "visual_restraint": "暖银纸#EDEEE7、石墨#10181D、铜橙#C85828；正文为同一主墨不加多色，极小号英文无，蓝灰#43565B只用于页脚次文；字体仍Sans Bold/Regular+Mono，01–04等宽与P5标签同角色。",
+            "page_specific": "本页唯一结论/边界页：前两行说明三项实物对照无结果，四行分别追问任务适配、误差标准、实物对照、部署条件；与P4列企业已披露数字相反，此页集中列未证实/待核实，不用读数带或流程图。"
+          }
+        ],
+        "storyboard": {
+          "total_cards": 6,
+          "reason": "定稿正文839 UTF-16码元，信息跨越一条完整技术叙事，需要六个不同的理解动作，不能用一两张挤成海报或六张重复同一句。①先知道发布物、产品名与“八类机制—共享权重—待独立验证”总判断；②知道八类机制从哪里来、“物理公理”归谁、扩散例说明什么；③分清>1亿/100多万数据、统一预训练和仍需专用数据适配；④把12领域30项、39.30%（相较从头训练中位）、≈1000×（训练适配后相关测试）连同各自限定读准；⑤理解Astra建模规划、TensorAxiom物理预测、优化器改案的回路与10项/20分钟/企业称改善；⑥认识三项实物对照未披露结果，并把任务适配、误差标准、实物对照、部署条件作为待核实。六张在1–6内：合并①与②会弱化产品发布和概念定义，合并③与④会把路线与大组读数压成难读长表，删⑤会漏掉工业研发流程的具体例子，删⑥会把企业披露误读成实测；未为凑数添加重复信息。",
+          "breakdown": [
+            {
+              "page": 1,
+              "role": "封面/总判断：物原科技发布通用物理基础模型TensorAxiom，从八类机制到共用权重；首屏两处企业披露/非独立实测与底部独立验证收束。"
+            },
+            {
+              "page": 2,
+              "role": "机制概念：从大量方程与工程问题归纳八类基本物理机制，称为物理公理；芯片散热与赛车气流共同涉及扩散机制，列举更广领域并保留文章口径。"
+            },
+            {
+              "page": 3,
+              "role": "数据与路线：超1亿仿真样本、100多万种三维几何结构；多类方程与几何→统一预训练→同一组权重→少量专用数据适配→直接预测目标物理场；底部说明适配仍需数据且跨域未验证。"
+            },
+            {
+              "page": 4,
+              "role": "企业评测读数：12领域30项仿真任务、企业称工业级精度；全部误差低于从头基线与GeoPT，相较从头训练降幅中位39.30%；训练适配后相关测试单样本数秒/约1000×，限定所有工况与全流程成本。"
+            },
+            {
+              "page": 5,
+              "role": "设计闭环：GPT Astra＋CAD建模与规划方向，TensorAxiom每轮快速物理预测，优化器据反馈改案并回线多轮迭代；物原科技展示10项设计优化任务均在20分钟内完成，企业称方案均改善。"
+            },
+            {
+              "page": 6,
+              "role": "证据边界：团队称三项实物对照，文章未给具体结果，不能认定效果已证实；四项开放核对任务适配、误差标准、实物对照、部署条件，不提供采购建议。"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "f388efe7410eb55710491faa365de6b2c8bba98a13bdacfcefb4433bda1fb819",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "3c677d4170eac2627c2ffba794584598642b140756a37e488763a6c180b72b35"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "a54d855864283c2f958f33cf211cbceb7fa64572eab566cf149ccc844276028d"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "9294eef8d467987a0724e9bbcf848e54e8795a129c0ee5cbdf4ecff6c99e0c8a"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "778477415b3e1147c3bdcc1367fa21d9e61542ed7ef68fd9b38f1ecec8e97bb6"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "c6f8d8ce4ca3a9b6f370b1b65ee8bf427a8fde7798270fcffeaee8d9ce07fcc7"
+      },
+      {
+        "image": "card-06.png",
+        "sha256": "7e49a43dc7f0600845c4c6ab52bf14a5acfd948dbc6e1e5e336d281f5891355e"
+      }
+    ],
+    "selection_scores": {
+      "01": 48.0,
+      "02": 76.0,
+      "03": 43.0,
+      "04": 80.0,
+      "05": 71.0,
+      "06": 94.0,
+      "07": 35.0,
+      "08": 52.0,
+      "09": 76.0,
+      "10": 30.0,
+      "11": 75.0,
+      "12": 47.0,
+      "13": 74.0
+    },
+    "selected": "06",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W497",
+          "manifest_sha256": "257d327181f7d0f1328620c6850ac0be26c3767d69471b714861b8c9c37a13f7"
+        },
+        {
+          "work": "W496",
+          "manifest_sha256": "e92fda2ecc2e4f01448d3971685c186904f04f32dad32faef67d0a19a976c817"
+        },
+        {
+          "work": "W495",
+          "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+        },
+        {
+          "work": "W480",
+          "manifest_sha256": "3b9ad610ccf66d296407dd43d161961d17a3ea9a8aeb2ace98afa91af159f6a2"
+        },
+        {
+          "work": "W472",
+          "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+        },
+        {
+          "work": "W471",
+          "manifest_sha256": "1035998e4870600a69aaf283df16ac0fb3621d44b552281cd69f5a6db331af96"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W497",
+          "by_page": [
+            0.433,
+            0.196,
+            0.498,
+            0.592,
+            0.383,
+            0.734
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W496",
+          "by_page": [
+            0.484,
+            0.398,
+            0.334,
+            0.457,
+            0.335,
+            0.453
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W495",
+          "by_page": [
+            0.33,
+            -0.003,
+            0.278,
+            0.474,
+            0.431,
+            0.305
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W480",
+          "by_page": [
+            0.282,
+            0.06,
+            0.429,
+            0.407,
+            0.471
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W472",
+          "by_page": [
+            0.202,
+            0.21,
+            0.57,
+            0.566,
+            0.356,
+            0.564
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W471",
+          "by_page": [
+            0.223,
+            0.278,
+            0.517,
+            0.396,
+            0.473,
+            0.56
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "让关注工业AI、仿真与研发数字化的读者一页页看懂：TensorAxiom发布什么、八类机制和统一预训练共享权重的主张是什么、预训练数据两组规模、12领域30项/39.30%/≈1000×各自口径与基底、与GPT Astra协同的设计闭环、以及三项实物对照未给结果等证据边界。",
+    "structure": "explain",
+    "anchor": "不同任务从同一组权重出发",
+    "trials": {
+      "06": {
+        "cover": "实际P1：1080×1440石墨底，铜橙“通用物理基础模型／正式发布”，142px银白TensorAxiom，124px两行“八类机制，共用一套权重。”中仅“共用”为铜橙；左下31px三行导语+“企业披露／非独立实测”，右下480×432原创铜橙/银灰等值线并标非模型输出/非实测，底部橙句收束待独立验证。",
+        "key_card": "实际P4：暖银纸分带式读数页，102px两行“这些性能数字，先看口径。”中“口径”铜橙；先写全为企业口径非独立实测，再以铜橙150px“39.30%”、石墨126px“≈1000×”分两带，右窄栏逐一带基线/前提限定，无仪表盘或曲线。",
+        "reader_check": "360×480实看：封面深石墨底上的银白TensorAxiom、铜橙“共用”和右下等值线仍最先被读到；P4铜橙39.30%与石墨≈1000×占大半行宽，右栏30px小注约10px较密需稍停读，但“相较从头训练”“约1000×仅限相关测试”等限定可辨，无叠字。"
+      },
+      "04": {
+        "cover": "若04做同题：冷灰蓝图底+深靛大字+红蓝批注，“TensorAxiom”下以红圈标“企业披露非实测”、蓝笔在八类机制边画注释；视觉会像工程审阅蓝图，贴近解释但会与刚交W496冷灰纸红批注同族。",
+        "key_card": "若04做同题：P4把企业数字写成蓝图读数表，红笔斜线划在“39.30%”“≈1000×”旁并写“企业口径·待独立复测”，蓝线连向条件；边注能强化限制，但密集圈线会与W496的审阅语气和配色相撞。",
+        "reader_check": "若04试排，360下冷灰蓝图与深靛大字会先读主题，红蓝批注/圈线较细，阅读重心在旁批提醒而非巨数层级；39.30%等数字会退居批注解释，更像审阅稿且较慢，并与刚交W496的冷灰红批注语言过近。"
+      }
+    },
+    "decision": "按content-first-v2实评13套开放库方向后，06以黑银/铜橙的工业编辑气力、强字形与对本篇物理场和工程研发的语义贴合居首，04冷灰蓝图红蓝批注居第二；两者都进试排。04能表达工程审阅，但刚交W496与本轮同属冷灰纸+靛蓝+红色批注，连续感过强，且蓝图纹理/手绘圈线容易变成装饰性技术感。06尚未在近期六篇出现，石墨/暖银纸的高对比可以同时承担前沿工业气质与审慎读数编辑；关键风险是无实物授权，因此明确不描摹任何设备，而以纯文字/数字/箭头与标注性质的原创抽象等值线完成转译。xhs_visual select实测：06为94.0分，04为80.0分，06为最高且通过；其余为09/02各76.0、11为75.0、13为74.0、05为71.0，03/12/01/08/07/10更低。故锁06，04为试排第二。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W497",
+        "manifest_sha256": "257d327181f7d0f1328620c6850ac0be26c3767d69471b714861b8c9c37a13f7"
+      },
+      {
+        "work": "W496",
+        "manifest_sha256": "e92fda2ecc2e4f01448d3971685c186904f04f32dad32faef67d0a19a976c817"
+      },
+      {
+        "work": "W495",
+        "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+      },
+      {
+        "work": "W480",
+        "manifest_sha256": "3b9ad610ccf66d296407dd43d161961d17a3ea9a8aeb2ace98afa91af159f6a2"
+      },
+      {
+        "work": "W472",
+        "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+      },
+      {
+        "work": "W471",
+        "manifest_sha256": "1035998e4870600a69aaf283df16ac0fb3621d44b552281cd69f5a6db331af96"
+      }
+    ],
+    "concept": "W501原创视觉是“石墨与银纸上的工程场笔记”：以石墨#10181D深场与暖银纸#EDEEE7亮页交替六版，唯一铜橙#C85828作工业标记，中性蓝灰/银灰承担次文与线条；三张石墨、三张暖银纸，无任何照片、设备插画、产品界面或装饰图标。封面靠银白TensorAxiom巨字、铜橙关键动作与右下原创抽象等值线建立识别；内页依次为铜橙巨号8的概念海报、石墨上两组数据大数字与开放流程、暖银纸三带企业读数报告、石墨三列角色+橙色回线、暖银纸四项证据核对清单。两字族仅Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular，铜橙只标阅读意义。",
+    "contrasts": {
+      "W497": "W497刚用05做冰蓝#EAF2F5工作纸+深海军蓝#0E3B4C+柿橙，五浅一深，像可逐页翻阅的合规手册：职责悬挂表、引用四列、勾选框、反色Skill页与权限双栏。W501改用石墨深场3页与暖银纸3页交替，主墨/底关系与W497完全不同，没有冰蓝工作纸或勾选框；识别核心是封面的银白巨字+原创等值线、铜橙巨号8、读数带和三列协同回路。两者都使用无衬线+等宽与橙色强调，但色相、明暗节奏、图形母题与各页任务均不同。",
+      "W496": "W496是04冷灰纸#ECEDE8+深靛#1A2A4E+深卡红#B03641，六页全浅，靠批注式标题、细线和医学证据列表审阅。W501以三页深石墨+三页暖银纸交替，唯一暖强调是铜橙#C85828而非深红，主墨是近黑石墨而非靛蓝；不含红蓝批改笔、蓝图网格或全浅纸版式，并用巨号8、数据读数与工程流程回路建立不同节奏。",
+      "W495": "W495是02近黑底+骨白巨字+荧光青，六页全暗，靠节点/关键词向量/巨型加号制造信号感。W501只有P1/P3/P5为石墨，P2/P4/P6回到暖银纸亮底；强调是铜橙不是荧光青，没有霓虹圆节点轨道、发光渐变或+10%式绩效巨数。W501的39.30%等读数置于浅纸报告页，明确企业口径且无青色科技警报语气。",
+      "W480": "W480是09暖米褐纸+橙红与棕黑，通篇暖旧纸与粗手绘括号，横向把自然语言接到策略。W501的浅页是更冷静的暖银#EDEEE7，并与三张石墨深页交替；没有米褐复古底、手绘括号或自然语言→策略映射链，而用严格直边字形、等宽微标、数字读数、流程箭头与等值线。",
+      "W472": "W472是03暗黑底+蓝白代码/终端式报告，含等宽Python条目、深底代码块与青蓝流程。W501不使用终端窗、代码块、编程命令、青蓝信号色或报告式伪界面；等宽字只作页眉/英文小标签，P3是两组工业数据与预测流程，P5是角色回路而非代码执行。",
+      "W471": "W471是13黑底银白大字与亮黄短签的芯片规格榜，可见CPU/GPU/NPU等硬件项目。W501无任何芯片/设备/规格表或参数排名，强调色是铜橙不是亮黄色，深底页只有三张而非全暗；大数字39.30%、≈1000×、10项均置于限定语境（企业口径/相关测试/20分钟自述），不构成性能排行榜。"
+    }
+  }
+}

@@ -1,0 +1,1007 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读01 TASTE：暗黑赛博机械线稿靠橙线标部件、以机械结构承托技术解释；本篇是云安全策略的接入与决策机制，没有可核验的机械实体。",
+      "limit": "其成立依赖可信机械结构，且须通过具象结构门禁；本题没有任何获授权的器械、产品或零件可用于描摹。",
+      "treatment": "若用01，会把 gateway/policy engine 画成发光线稿机件并用橙线标注五家护栏；凭空造机器既无授权，也把抽象机制伪装成真实设备，故不选。"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "读02 TASTE并看近期W495：近黑底、骨白巨字与荧光青节点适合把抽象流程讲锐利，大字层级对手机友好。",
+      "limit": "W495刚以02交六页全暗青色稿；本题也是安全技术解释，再全暗青容易连续撞型，且荧光青会带警报/赛博味。",
+      "treatment": "若用02，会以青色节点把五家→gateway→policy engine→allow/deny 画成图鉴式节点图，大字标题与青色巨型“拒绝请求”；能读，但与刚交W495相邻且节点装饰多于必要。"
+    },
+    "03": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读03 TASTE并看W472近期：Y2K像素、命令行、游戏化界面是核心；本题是严格按 AWS 原文的接入机制解读，无终端界面或游戏语境。",
+      "limit": "需要像素界面或伪命令窗才能成风格；题中无获授权界面，自造 policy 控制台会误导为已有可用产品。",
+      "treatment": "若用03，会做“AI policy 命令行：ALLOW/DENY”像素终端与五家徽章；界面和徽章均无来源，且把严肃的安全边界娱乐化，故不选。"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "读04 TASTE并实看W496：冷灰蓝图、深靛大字与红蓝批注非常贴本文“请求链路＋边界核对”的工程解释，五家名单、链路和“非实测”都能被组织成批注，排第一。",
+      "limit": "W496刚用04交六页冷灰蓝图；其网格纸、红圈、蓝高亮与多层批注在 360px 的 8–10px 小字易显碎，连续同族感强。",
+      "treatment": "若用04，会把请求链路画成蓝图：白纸框串 gateway→policy engine→provider check→Cedar，红笔圈“拒绝”、蓝笔注“抑制脱敏仅作用输出”，页边写“非独立实测”；强项是工程审阅感，弱项是与W496同族且细批注在手机偏碎，因此保留为第二试排。"
+    },
+    "05": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读05 TASTE并看近期W497：冰蓝工作纸与手册编号能把条件逐条排开，W497已证明纯文字可清楚。",
+      "limit": "05刚被W497用于六页冰蓝手册；手账剪贴、勾选框与亲昵语气并非本篇“安全边界”的正确调性，连续复用会显出连续栏目感。",
+      "treatment": "若用05，会做冰蓝“AgentCore 接入手册”：五条件打勾、先用日志后强制的步骤页、BYOL 自查单；可读但会暗示已通过认证，且与W497冰蓝手册相邻。"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读06 W111 TASTE并实看W501：石墨、暖银纸、银白巨字与铜橙的工业编辑气质能承抽象技术，字级可做手机端强入口。",
+      "limit": "06的名字与常用手法是“实物图解”；本题无可授权实物图，且W501刚用06交六页石墨／暖银纸。若借其深底银白巨字会继续石墨近亲。",
+      "treatment": "若用06，会以石墨+铜橙做“护栏接入的工程场笔记”，用巨大五家名与等值线式抽象纹样；但等值线在这里无信息功能，且刚交W501，故不选。"
+    },
+    "07": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 1,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "读07 TASTE：暖金舞台、灯光与奖牌/日期铭牌属于活动发布海报；本题是云端安全机制的原文解读，没有舞台、奖项或现场。",
+      "limit": "需虚构灯光与奖杯装置；金色盛典语义会把“正式可用”夸成庆功加冕，与证据边界冲突。",
+      "treatment": "若用07，会做金色“AgentCore 安全护栏正式发布”舞台海报、颁奖词写五家名单；没有活动事实且会夸大，故不选。"
+    },
+    "08": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 1,
+        "mobile": 4
+      },
+      "evidence": "读08 TASTE（历史观察，无本地原图）：真实产品静物与清晰操作截图适合教已上线工具；本篇是机制解读而不是操作教程，且未获官方UI素材。",
+      "limit": "需真实产品或授权截图；题中仅有文章文字。自制 policy 控制台截图会显得像真界面，属误导。",
+      "treatment": "若用08，会做深底大开关＋“三步打开护栏”＋假配置面板截图；无授权界面且会把观点写成操作指南，故不选。"
+    },
+    "09": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "读09 TASTE并看W480近期：暖米纸、大案例、手绘括号与编号能把故事讲成档案；可用“一条请求被拦住”的案例路径帮助理解。",
+      "limit": "W480刚用09交暖纸手绘图鉴；本题是机制而非案例库，且暖纸手绘会把安全策略变成生活化手账，削弱严谨感。",
+      "treatment": "若用09，会以暖米纸手绘“一个请求的旅程”案例，画客户端/代理拟人小人并用括号标五家护栏；拟人图示会添加不存在的角色与场景，故不选。"
+    },
+    "10": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 2
+      },
+      "evidence": "读10 TASTE：清爽户外、人物场景与作品窗口是生活方式视觉；本题是云安全策略，没有户外、生活或人物场景。",
+      "limit": "需户外人物摄影或生活场景；无授权素材且题材不搭，无法承载技术机制。",
+      "treatment": "若用10，会用户外露营照片作底加窗口式大字“护栏上网”；与内容无关且要假借生活图，故不选。"
+    },
+    "11": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "读11 TASTE：纸墨人文与手工编辑适合长篇随笔式梳理，标题与留白有思考感；本篇“Field Note”也带笔记语气。",
+      "limit": "纸墨长文在360下字小、层级弱；话题是工程接入与决策机制，需要高对比扫读；手工纸墨会削弱“流程/条件”的清晰度。",
+      "treatment": "若用11，会做米白纸墨的“AgentCore 安全札记”，衬线或手写题配长段分栏；在手机缩略尺寸下难一眼读出五家与决策动词，故不选。"
+    },
+    "12": {
+      "grades": {
+        "task": 1,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 2
+      },
+      "evidence": "读12 TASTE：现场杂志实拍拼贴靠抓拍人物、会场与纸张质感；本题没有可授权的现场照片，也与技术机制无关。",
+      "limit": "缺真实现场素材；生成或拼贴伪造现场会违背许可与真实性。",
+      "treatment": "若用12，会做“发布会现场”拼贴配便签标题；无活动照片、现场事实不适用，故不选。"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "读13 TASTE（历史视觉观察，仅一元数据、无缓存原图）：黑底银白大字、亮黄短签、清晰入口适合快速看选项、判断与核心观点；本题有五家名单、四步链路、五条件、四边界与两栏证据，纯文字即可承载，360下大字最直接，且近期六篇未出现13。",
+      "limit": "原参考只有文字观察、无原图，不能假称逐像素比照；参考里的榜单名次、真实数据与图标不可复制，需自己原创只借“高对比+大字+清晰入口”的方法。",
+      "treatment": "锁13后做全六页深墨+银白+唯一信号黄的“决策注记”：封面160/150px巨字与三步词；P2五行大字名单；P3黄序号01–04链与巨幅允许/拒绝；P4五条前置清单；P5黄巨词“拒绝请求”与三行代价；P6两栏文中有/读不出。无照片、无截图、无图标、无卡片，只有文字、细线与两个功能箭头。"
+    }
+  },
+  "selected": "13",
+  "selection_scores": {
+    "01": 40.0,
+    "02": 73.0,
+    "03": 35.0,
+    "04": 90.0,
+    "05": 71.0,
+    "06": 66.0,
+    "07": 31.0,
+    "08": 52.0,
+    "09": 71.0,
+    "10": 32.0,
+    "11": 68.0,
+    "12": 32.0,
+    "13": 86.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+    "rules": [
+      "深墨底上以银白大字作第一层级，只用一种高亮黄承担关键词与入口，不加第二个强调色。",
+      "用 01–05 的等宽短编号、细分割线与统一左界组织榜单式信息，让读者先扫结构再读细节。",
+      "把最大字号留给全篇唯一的核心判断，次级信息退到 28–34px 与中性灰，以字号级差、留白和直线建立层级而不用容器。"
+    ],
+    "avoid": "不复制 REDSkill TOP100 的榜单名次、图标、界面与标识，也不照搬其具体版式；本稿只借其“高对比大字+清晰入口”的视觉方法。该参考是历史视觉观察文字，未绑定可重开原图，不声称重开或验证过原图；不把五家名单写成排名，不用任何品牌标识或奖牌图形。"
+  },
+  "plans": [
+    {
+      "task": "封面一眼交代谁发布、发生了什么：AWS 在 12 月 24 日的文章中宣布 AgentCore policy 正式支持第三方护栏，核心变化是检测留在提供方、决策回到网关。",
+      "question": "读者能否只看大字就说出“谁发布、发生了什么、决定在哪里”，并知道这是官方文章解读而非独立实测？",
+      "focus": "160px 银白 AgentCore 与两行 150px 中文巨题占据上半版；唯一信号黄只给“网关”，底部“检测→策略→决定”三步同权横排作第二焦点。",
+      "reading_order": "页眉 AGENTCORE POLICY ／ FIELD NOTE 与 01/06 → 黄字 AWS 官方文章／2026-12-24 → AgentCore → 第三方护栏，／进网关决策。→ WHAT CHANGED 小标 → 46px“第三方护栏负责检测，决策回到网关。”→ 34px 三行机制摘要 → 细线 → 检测→策略→决定 三步 → 页脚发布方与边界。",
+      "must_read": "Amazon Web Services 2026-12-24 宣布：Amazon Bedrock AgentCore policy 正式支持 Check Point AI Guardrails、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guard 五家第三方护栏，检查结果可用于提示词、模型响应和工具交互的策略决策。检测可能概率性，执行是确定的。",
+      "relation": "先叙事、再机制、后角色：大字命题 → 一句话主结论 → 三行摘要 → 三步关系条；只有两个水平箭头连接“检测→策略→决定”表达流程，不作装饰。",
+      "disclosure": "页脚左“Amazon Web Services｜2026-12-24”、右“官方文章解读 · 非独立实测”；kicker 为“AWS 官方文章／2026-12-24”；无 URL、无 CTA。",
+      "check_360": "已实际打开预览-r1/card-01-360.png（360×480）：深墨底上 AgentCore 与“第三方护栏，／进网关决策。”两行巨题仍是第一眼，黄“网关”清楚；三段34px导语缩后约11px可读；底部“检测→策略→决定”三步与黄箭头、页脚 Amazon Web Services｜2026-12-24 和“官方文章解读 · 非独立实测”均可辨，无压字、无裁切。",
+      "style_rule": "借 13 的“深底银白大字＋唯一亮黄短签＋清晰入口”，不复制其榜单、名次、样式或标识；该参考仅有历史视觉观察文字、未绑定原图，因此只用可迁移方法（高对比、强字级、明确入口）原创排版。",
+      "composition": "1080×1440 单列开放海报。页眉 y44 小字与 y88 细线；y150 黄 kicker；y203 AgentCore 160px；y398 与 y566 两行 150px 巨题，仅“网关”黄；y782 细线；y804 小标、y846 46px 主结论、y928 起三行 34px 摘要至 y1100；y1150 细线；y1174–1300 三步“检测／策略／决定”横排（54px 主词＋29px 注释，两个 3px 黄箭头）；页脚线 y1332、22px 页脚。全页左界 x72、右至 1008，重心在左上。",
+      "palette": "深墨 #0C100F 暗底（主色），银白 #F1F0E9 主墨，唯一强调色信号黄 #F5C642；中性灰 #9AA29A、#687069 与细线 #384039 只承担次级信息与分隔。",
+      "typefaces": "Noto Sans CJK SC Bold / Regular 与 Noto Sans Mono CJK SC Regular；两个字族、三款 OFL 1.1 OTF，仅运行时栅格化。",
+      "five_rules_strategy": "无卡片容器、圆角或阴影；无渐变、发光、装饰几何，黄色与箭头只标记“网关/流程关系”；编辑式非对称单列与 160/150/46/34/24 字级；深墨＋银白＋唯一信号黄、两字族；本页按封面命题单独构图。"
+    },
+    {
+      "task": "讲清正式可用的五家名单、检测对象，以及“过去各自接、现在收进一套策略”的变化。",
+      "question": "读者能否准确列出五家名字、区分 CrowdStrike 只是预公告，并知道检查覆盖提示词、模型响应、工具交互？",
+      "focus": "100px 巨题“五家护栏，／进入同一套策略”；中部五行 50px 公司名的榜单式名单（黄色 01–05 序号与细线）；底部三列检测对象。",
+      "reading_order": "黄 kicker 01／五家第三方护栏正式可用 → 两行巨题 → 两行 33px 今昔对比导语 → 金黄小标 AT LAUNCH → 五行公司名按原文列名顺序 → 灰色 CrowdStrike 限定 → 检测对象三列 → 页脚。",
+      "must_read": "五家正式可用：Check Point AI Guardrails、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guard；可检查提示词、模型响应、工具交互。CrowdStrike 是预公告的计划支持，不属于本次五家；名单按 AWS 原文列名顺序。",
+      "relation": "名单是主体，导语只做过去/现在对比，底部三列是检查对象；CrowdStrike 灰注紧贴名单下缘，以颜色与字号把“计划”与“正式”分开。",
+      "disclosure": "页脚“Amazon Web Services｜2026-12-24”与“官方文章解读 · 非独立实测”；发布方、日期同页可见，无 URL。",
+      "check_360": "已实际打开360：五行50px公司名缩后仍是大字名单，Check Point／Netskope／Rubrik／SentinelOne／Zscaler 全部完整可读；黄01–05序号、灰色CrowdStrike限定与底部三列“提示词／模型响应／工具交互”清楚；小号英文标签约7px可辨，无换行破名、无叠字。",
+      "style_rule": "借 13 的“榜单式清晰入口”：用编号、同一口径与细线形成扫描路径，但列出的是五家护栏而非名次，不复制其界面、成绩或标识。",
+      "composition": "1080×1440。页眉；y126 的 30px 黄 kicker；y182／288 两行 100px 巨题（“五家”黄）；y438 两行 33px 导语；y576 细线；y594 小标；y628–1035 五行名单 50px（行距约 84，编号 01–05 黄等宽 30px、行间细线）；y1055 的 30px CrowdStrike 灰注；y1146 细线＋小标；y1196–1300 三列 54px 检测对象与 22px 英文标签；页脚。",
+      "palette": "同上：深墨 #0C100F、银白 #F1F0E9、唯一信号黄 #F5C642、中性灰 #9AA29A 与线 #384039。",
+      "typefaces": "同上：Noto Sans CJK SC Bold / Regular 与 Noto Sans Mono CJK SC Regular，两字族。",
+      "five_rules_strategy": "无卡片底、圆角、边框容器；五行名单只用细线、字级与黄编号；非对称左界，100/50/33/30/22 级差；颜色只作角色（黄=编号/小标，灰=限定）；本页是名单页，构图不同于封面与流程页。"
+    },
+    {
+      "task": "把一条请求如何从客户端经 gateway、policy engine、护栏检测、Cedar 评估到允许/拒绝/输出抑制脱敏的链路讲清。",
+      "question": "读者能否按 01→04 复述请求路径，并知道决定在网关侧 policy engine、抑制/脱敏作用于输出、提供方出错会被拒绝？",
+      "focus": "两行 102px 巨题“检测在护栏，／决定在网关。”；中段贴左黄序号 01–04 的开放步骤列（46px 动词＋30–32px 说明）；下半 86px “允许”（白）与“拒绝”（黄）双结论。",
+      "reading_order": "kicker 02／请求链路 → 巨题 → 01 请求进来 → 02 命中策略 → 03 调用检测 → 04 评估结果 → 粗线 → 允许／拒绝 两行大字 → 底部 26px 三条小注（只发策略指定内容、Identity、Observability／CloudWatch）→ 页脚。",
+      "must_read": "请求先到 AgentCore gateway，再交给关联的 policy engine；命中策略后只把策略指定的内容发给所选检测（Bedrock Guardrails 与第三方护栏）；按 Cedar 策略评估后允许到网关目标、拒绝，或对输出抑制、脱敏；提供方异常时拒绝。API 密钥由 AgentCore Identity 存管；决定记入 AgentCore Observability 与 Amazon CloudWatch。",
+      "relation": "左侧 01–04 黄色序号给出唯一读序；每步右侧先 46px 动词再 30–32px 说明；后半用两条 86px 大结论形成对比，说明与各自结论同基线；不画拟物流程图，只靠序号、缩进与细线。",
+      "disclosure": "页脚同前；底部小注保留服务名原样（AgentCore Observability、Amazon CloudWatch）。",
+      "check_360": "已实际打开360：两行巨题下01–04黄序号与四步说明读序清楚；x292起的说明约10px仍可辨；86px“允许”“拒绝”对比强烈；底部两行26px小注约9px可读但为最小字，未压住页脚；无裁切。",
+      "style_rule": "延续 13 的深底银白／信号黄大字与编号入口，把流程写成编号决策清单而非流程插画；黄色只标序号、“网关”与“拒绝”。",
+      "composition": "1080×1440。y126 kicker；y180／296 两行 102px 巨题（“网关”黄）；y452 细线；y478–965 四行步骤：左侧 x72 黄等宽 42px 序号 01–04，右侧 x180 起 46px 标题与 30–32px 说明（每行约 118px，行间细线）；y982 粗线；y1000 起 86px“允许”（白）与“拒绝”（黄）上下两行，说明置于 x292 同基线；y1238–1300 两行 26px 小注；页脚。",
+      "palette": "同上：深墨 #0C100F、银白 #F1F0E9、唯一信号黄 #F5C642、中性灰 #9AA29A 与线 #384039。",
+      "typefaces": "同上：Noto Sans CJK SC Bold / Regular 与 Noto Sans Mono CJK SC Regular，两字族。",
+      "five_rules_strategy": "纯文字＋细线开放列，无卡片、圆角、阴影；无图标/装饰几何，黄色只编码读序与“网关/拒绝”；左序号轴与右文字轴形成非对称，102/86/46/32 级差；同套两字族与一强调色；本页是链路决策清单，非封面或名单的翻版。"
+    },
+    {
+      "task": "列清启用前要备齐的许可与凭据、提供方配置、策略引擎、执行角色、支持区域五点，并说明默认拒绝与先观察再强制的路径。",
+      "question": "读者能否按 01–05 自查缺哪一项，并知道默认拒绝、先有基线 permit、Emits logs only→Enforce 的观察路径？",
+      "focus": "两行 104px“先备齐五件事，／再谈强制执行。”（“强制执行”黄）；中段五条 01–05 的开放前置清单；底部 GO LIVE 带先讲默认拒绝、再讲日志模式。",
+      "reading_order": "kicker 03／启用条件 → 巨题 → 32px 引导句 → 01 许可与凭据 → 02 提供方配置 → 03 策略引擎 → 04 网关执行角色 → 05 支持区域 → 粗线 → GO LIVE 小标 → 默认拒绝／基线 permit → 28px 日志模式两行 → 页脚。",
+      "must_read": "有效的提供方许可；提供方 API 密钥存入 AgentCore Identity；提供方配置可用已有 profile，或选单项检测器并设阈值；policy engine 要与 AgentCore gateway 关联，一个网关只能关联一个；网关执行角色有读取凭据权限，注册时 AgentCore 验证 API 密钥；仅支持 AgentCore policy 的区域，AWS GovCloud (US) 除外。策略默认拒绝，先写允许调用的基线 permit，forbid 才生效；可先 Emits logs only 看 CloudWatch 的 AllowDecisions／DenyDecisions，再切 Enforce。",
+      "relation": "五个等宽编号沿左界垂直对齐，每项先 42px 名称后 29–30px 说明；底部 GO LIVE 带独立小标并与上方 01–05 隔粗线，提示这是上线路径而非第六条前置条件。",
+      "disclosure": "页脚同前；没有把 GO LIVE 写成推荐或采购建议，只转述原文的两种模式与指标名。",
+      "check_360": "已实际打开360：104px两行题与01–05五条清单层级清楚；29–30px说明约10px，02行两行文字和03行Gateway关联句未越界；底部 GO LIVE 带“默认拒绝／permit”与“Emits logs only→Enforce”可读，字小但无叠字、无截断。",
+      "style_rule": "借 13 的编号入口与深底黄白字级，转成“检查—观察—强制”的条件页；不使用勾选框、对钩、仪表盘或认证章，避免暗示已经审查通过。",
+      "composition": "1080×1440。y126 kicker；y180／288 两行 104px 巨题（“强制执行”黄）；y432 的 32px 引导；y490 细线；y510–1020 五行 01–05：黄等宽 40px 序号、42px 名称、29–30px 说明（02 为两行）、行间细线；y1068 粗线；y1084 GO LIVE 小标；y1122 默认拒绝句；y1166／1204 两行 28px 日志模式；页脚。",
+      "palette": "同上：深墨 #0C100F、银白 #F1F0E9、唯一信号黄 #F5C642、中性灰 #9AA29A 与线 #384039。",
+      "typefaces": "同上：Noto Sans CJK SC Bold / Regular 与 Noto Sans Mono CJK SC Regular，两字族。",
+      "five_rules_strategy": "开放悬挂编号清单，无卡片、色块、阴影；无对钩/警告三角/装饰；104/42/30 级差＋左编号轴线；深墨+银白+唯一信号黄与中性灰；本页是清单与上线路径，视觉任务与前三页不同。"
+    },
+    {
+      "task": "讲清失败关闭与运行代价：四种情况都会拒绝请求，检测概率性不等于执行不确定。",
+      "question": "读者能否说出四种失败都会拒绝、不会跳过检测，并知道同步检查、流式多评、数据处理三个代价？",
+      "focus": "150px 信号黄巨词“拒绝请求”占中部；上方两行 100px 标题与四因横排；下方 SYNC & STREAM 三行左右对照与底部黄句。",
+      "reading_order": "kicker 04／运行边界 → 巨题 → FAIL CLOSED 小标 → 不可达／超时／凭据被拒／报错 → 150px 拒绝请求 → 31px 两句解释 → 细线 → SYNC & STREAM 小标 → 同步检查、流式响应、数据范围 → 30px 黄句 → 页脚。",
+      "must_read": "提供方不可达、超时、拒绝凭据或返回错误时，请求被拒绝，不会跳过检测继续执行。检测可能是概率性的，但执行决定是确定的。同步检查会给每次命中增加延迟；流式响应可能触发多次评估，影响延迟、限流和费用；只把策略指定内容发给提供方，需核对其数据处理条款。原文没有给出检测准确率或防护效果的独立对比数据。",
+      "relation": "四因横排以黄色斜线分隔，直接压向黄巨词“拒绝请求”；下半三行采用“左 42px 名称／右 30px 说明”的读数式对照，黄色结论句单独收束。",
+      "disclosure": "页脚同前；“原文没有给出…独立对比数据”是证据边界，不是操作建议。",
+      "check_360": "已实际打开360：150px黄“拒绝请求”仍是最大焦点，上方四项失败原因与下方三行对照均可读；右栏30px说明约10px，折行完整（“影响延迟、限流和费用。”在第二行）；底部黄句与页脚完整，无压字。",
+      "style_rule": "用 13 的大字冲击把“拒绝请求”做成唯一焦点，再回到理性三行代价；不复制榜单，不加警报图标、红底或发光。",
+      "composition": "1080×1440。y126 kicker；y180／296 两行 100px 巨题（“确定”黄）；y450 细线；y468 小标；y512 四因 46px 横排（黄斜线）；y600 “拒绝请求”150px 黄；y796 两句 31px 解释；y896 细线；y914 小标；y952–1160 三行左右对照（左 42px 名称、右 30px 说明，x336 起）；y1246 的 30px 黄句；页脚。",
+      "palette": "同上：深墨 #0C100F、银白 #F1F0E9、唯一信号黄 #F5C642、中性灰 #9AA29A 与线 #384039。",
+      "typefaces": "同上：Noto Sans CJK SC Bold / Regular 与 Noto Sans Mono CJK SC Regular，两字族。",
+      "five_rules_strategy": "无卡片容器或警示色块；无图标、渐变、发光；以 150px 黄词为唯一重心，四因横排→巨词→三行对照形成非对称阅读路径；色仅三种角色（底/主文/强调＋中性灰）；本页是失败关闭海报，独有巨词与对照行。"
+    },
+    {
+      "task": "用左右两栏“文中说了／不能由此读出”做证据边界总结：机制已说明，效果未验证。",
+      "question": "读者能否分清公告写出的五家接入、集中决策、失败关闭、区域/BYOL，与公告没给出的独立验证、准确率、性能对比、账号支持结论？",
+      "focus": "两行 110px 巨题“正式可用，／不等于效果已证。”；中部左右两栏“文中说了”（黄标题）对“不能由此读出”（银白标题）；底部 50px“机制已说明，效果未验证。”",
+      "reading_order": "kicker 05／证据边界 → 巨题 → 31px 说明 → 左右栏头 → 左 01–04 文中说了／右 01–04 不能由此读出（逐条水平并读）→ 粗线 → 50px 收束句 → 发布方与日期 → 页脚。",
+      "must_read": "文中说了：五家正式可用并可检查三类对象；提供方检测、policy 在网关侧集中决策；四类失败拒绝；支持 AgentCore policy 的区域，GovCloud (US) 除外，第三方 BYOL。不能读出：独立验证或跨提供方对比；准确率/误报率数字；合作伙伴性能指标（AWS 称未独立核实）；你的账号与许可是否支持（AWS 建议向提供方确认）。",
+      "relation": "左右同宽以 x540 竖向细线分开，左列编号黄、右列编号灰；编号只是各自读序，列出的是“有／无”两类同层并读，不构成逐项对应字段。只读左栏得事实，只读右栏得界线。",
+      "disclosure": "尾部“发布方：Amazon Web Services｜2026年12月24日”；页脚再列同信息及“官方文章解读 · 非独立实测”。",
+      "check_360": "已实际打开360：两行110px巨题与左右“文中说了／不能由此读出”账本可读；左右各四条28px正文约9–10px是最小字，仍能逐条读；x540竖线与四道细线清楚，底部50px收束句、发布方行与页脚间距紧但不重叠，无裁切。",
+      "style_rule": "把 13 的大字对比转为证据对照：左侧黄标题、右栏同字号银白，用结构而非新色区分“有／无”；不做表格框、印章、叉号或警告图标。",
+      "composition": "1080×1440。y126 kicker；y180／300 两行 110px 巨题（“不等于”黄）；y454 的 31px 说明；y526 细线；y548 两栏栏头（x72 黄“文中说了”／x560 白“不能由此读出”＋各 20px 英文小标）；x540 竖线 y548–1180；左右各四条 28px、行距 39、序号 24px；y1200 粗线；y1218 的 50px 收束句；y1292 发布方行；页脚。",
+      "palette": "同上：深墨 #0C100F、银白 #F1F0E9、唯一信号黄 #F5C642、中性灰 #9AA29A 与线 #384039。",
+      "typefaces": "同上：Noto Sans CJK SC Bold / Regular 与 Noto Sans Mono CJK SC Regular，两字族。",
+      "five_rules_strategy": "两栏账本仅用一条竖线、四道细线与 28/24px 文本对齐，无卡片/圆角/底色；无装饰图形；非对称巨题压顶、左右同宽对照；黄只标“文中说了”与巨题关键词；本页是自审式证据账本，不重复前面任何页面构图。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "63b466435d469726ee4b1e3d2674f9c49e6cca05911f248e0372dedac67ae058",
+        "image_sha256": [
+          "85fafbf8aeb82b9f0239a59ccb106dad0252109905e725723e62100d6e99b447",
+          "420535428ec25e701b6bbfb5529fdc1da40b2f858e19a20732d3aa4796be4fdb",
+          "f07439df723202328aae2c717b1363830a5d09c8807c633b3e96eaf70e8b3f65",
+          "a16be229a018bcd67f1b700d0fcbdbb0e69f384f75869dd235f80e22ba4c3374",
+          "18467f5ad238f6bd0b8dac9019e8213bd16d185d67e22f72ccc9f8f5cb8eed65",
+          "b1f52100ce1cd8ddfd1ecb56d2affcd1a2138bab974c8b4e2b1689b3a387bdf7"
+        ],
+        "reference_path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+        "work_ref": "#W507",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "实际打开本轮定稿 card-01 原图 1080×1440 与 预览-final/card-01-360.png：深墨 #0C100F 满版，无任何图形素材；页眉 AGENTCORE POLICY ／ FIELD NOTE、01 / 06、黄字“AWS 官方文章／2026-12-24”、160px 银白 AgentCore、两行 150px “第三方护栏，／进网关决策。”构成第一眼阅读链，仅“网关”为信号黄。y782 细线下 24px 黄小标、46px 白主结论、三行 34px 摘要完整；底部三段“检测→策略→决定”与两个黄箭头可读；页脚发布方、日期与“官方文章解读 · 非独立实测”清楚。360 下巨题仍为第一眼，无叠字、裁切或出框。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "六张原图逐张实看：底色统一深墨 #0C100F，主文银白 #F1F0E9，唯一强调信号黄 #F5C642，次级用中性灰 #9AA29A/#687069 与细线 #384039；无第二彩色、无渐变、发光、玻璃拟态或照片自然色。黄只承担语义：P1“网关”、方案小标/黄字/两步箭头/“检测”；P2 kicker、五家序号、AT LAUNCH 与检测对象小标；P3 kicker、01–04 序号、“网关”“拒绝”；P4 kicker、01–05 序号、“强制执行”与 GO LIVE 小标；P5 kicker、“确定”、“拒绝请求”、FAIL CLOSED/SYNC 小标、黄结句；P6 kicker、“不等于”、文中说了与左栏序号。全篇两家字族三款 OTF：Noto Sans CJK SC Bold/Regular 与 Noto Sans Mono CJK SC Regular；无额外字重。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "六张统一 1080×1440、左右界 x72–1008、页眉线 y88、页脚线 y1332，但每页网格按任务重排：P1 160px 拉丁词/两行150px题/三段/三步横排的单列海报重心左上；P2 100px 题后接五行 50px 名单与底部三列检测对象，行间细线、黄序号 x72；P3 102px题后 x72 黄序号与 x180 文字轴的两列开放步骤，再到 86px 允许/拒绝；P4 104px题后 01–05 编号清单（x72 序号/x122 名称/说明）与独立 GO LIVE 带；P5 100px 题/四因横排/150px“拒绝请求”/三行左右对照（左42px名称，右 x336 起30px说明）；P6 110px题与 x540 竖线分开左右 28px 两条四行账本。全篇没有同宽重复卡片或机械居中，对齐来自共同左界、基线与大留白。"
+          },
+          "details": {
+            "grade": 5,
+            "evidence": "逐张打开最终原图及360预览核对：六页所有标题、正文、英文小标、编号、大小写（AgentCore policy、Cedar、gateway、policy engine、Bedrock Guardrails、AgentCore Identity、AgentCore Observability、Amazon CloudWatch、AllowDecisions／DenyDecisions、Emits logs only、Enforce、BYOL）与页脚均在界内；P1 三行摘要 y928–1090 与 y1150 线不撞；P2 五行名单未截名、CrowdStrike 灰注与三列检测对象不叠；P4 五条说明与底部日志两行均完整；P5 三行边界说明的折行完整；P6 左右两栏各四条都止于粗线 y1200 上方，底部 50px 结句、发布方行与页脚不重叠。360 下无缺字、无出框、无压字，最小 26px 注约 9px 仍可读。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "本稿只有文字关系图，无照片、产品截图或具象示意：P1“检测 → 策略 → 决定”三步与两枚 3px 黄箭头，对应“提供方检测→网关侧AgentCore policy→允许/拒绝”的真实机制摘要；P3 四步的“客户端 → AgentCore gateway → 关联的 policy engine”用文字箭头写链路，另有“调用 Bedrock Guardrails 与第三方护栏，取回结果”“按 Cedar 策略评估：允许、拒绝，或对输出抑制、脱敏”；P4 GO LIVE 只写“策略默认拒绝…”“Emits logs only…→…Enforce”两种模式；P5 用四因横排指向 150px“拒绝请求”，不是效果演示；P6 为两栏证据账本。箭头/斜线/竖线都只连接或分隔文字关系，无虚构界面、未模拟真实检测结果或安全效果；未出现任何具象物体，结构四项不适用。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "实际打开预览-final 的六张 360×480 并逐张读：P1 AgentCore、两行巨题、黄“网关”、三步词与页脚边界均可第一眼读出；P2 五家全名、P3 01–04 与允许/拒绝、P4 01–05 与 GO LIVE 带、P5 150px“拒绝请求”与三行对照、P6 两行巨题与两栏账本均可读。P3 底部两行 26px、P5 右栏 30px、P6 账本 28px 在 360 下约 9–10px，可辨但需稍停读，故 mobile 记 4 分而非 5；没有文字消失、叠压、截断或错序。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "逐张打开本轮最终 card-01..06 原图与 360 预览，逐条核对渲染文字与定稿：P1 “AWS 官方文章／2026-12-24”“AgentCore”“第三方护栏，／进网关决策。”“WHAT CHANGED ／ 检测还在提供方，决定来到网关”“第三方护栏负责检测，决策回到网关。”、三行 34px 摘要与三步“检测／策略／决定”均无缺字；P2 五家英文名逐一完整（Check Point AI Guardrails、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guard），“CrowdStrike 为预公告的计划支持，不在本次正式可用的五家之内。”及三列检测对象准确；P3 01–04 步骤、四行箭头句、“允许／拒绝”与底部两条 26px 小注完整；P4 01–05 五条与 GO LIVE 两句完整，英文 API 密钥、profile、permit、forbid、Emits logs only、Enforce、AllowDecisions／DenyDecisions 拼写正确；P5 四因、150px“拒绝请求”、三行边界与黄结句无漏；P6 两栏各四条、结句“机制已说明，效果未验证。”与“发布方：Amazon Web Services｜2026年12月24日”完整。无漏字、错序、重复或图中文字与定稿不一致。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "检查最终标题、979 UTF-16 正文、六张图卡及 360 预览的读者可见全部文字：仅出现发布机构与日期归因“Amazon Web Services”“2026-12-24”，没有 http(s)、域名、URL、可点击链接、二维码、来源列表或“## 来源／参考来源”分节。内部原文 HTML、可读文本与 SHA-256 仅在本工作区证据/工作记录中，未进入卡片或正文。文末“资料归因：Amazon Web Services，2026年12月24日。”是允许的发布机构与日期归因，无链接。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "逐项对照本轮 verify 绑定的 claim-rss-auto-a092e0bcda3a71b29cf17305:announcement@1（verified、external_reference_allowed；Amazon Web Services，2026-12-24 原文）与本地证据/aws-blog-readable.txt：五家提供方与“正式可用”对应原文 GA 公告；三类检查对象对应 prompt、model responses、tool interactions；P3 链路对应 client→AgentCore gateway→关联 policy engine→命中策略才向所选检测发策略指定内容→Bedrock Guardrails/第三方护栏返回结果→Cedar 评估 allow/deny/suppress/redact 输出；Identity 存 API key、决定记入 AgentCore Observability 与 CloudWatch 对应原文。P4 五条件对应有效许可、提供方配置（profile 或 individual detectors 与阈值）、网关只关联一个 policy engine、执行角色与注册时验证 API key、支持区域除 AWS GovCloud (US)；默认拒绝/基线 permit/forbid、Emits logs only→Enforce 与 CloudWatch 指标对应原文。P5 不可达/超时/凭据被拒/报错→拒绝、检测概率性与执行确定性、同步检查增延迟、流式多次评估影响延迟限流费用、仅策略指定内容发送与数据处理条款对应原文。P6 独立验证、准确率/误报率、合作伙伴陈述与 AWS 未独立核实其性能指标对应原文免责声明；未改主线、主结论、核验结果或范围，没有“全面上线”“国内首发”“已证实防护效果”等无据说法。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "六张最终实图页脚逐页左为“Amazon Web Services｜2026-12-24”，右为“官方文章解读 · 非独立实测”；P1 kicker 为“AWS 官方文章／2026-12-24”；P6 末尾另写“发布方：Amazon Web Services｜2026年12月24日”。定稿正文首句“Amazon Web Services 在 12 月 24 日的文章中宣布…”与文末“资料归因：Amazon Web Services，2026年12月24日。”一致；全部页面保留发布机构、原发日期与“官方文章解读”性质，没有把 AWS 官方文章改写成独立报道，也没有把发布方写成其他机构。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "全篇准确对应“已正式可用/已宣布 GA”的公告状态：P1 kicker“AWS 官方文章”与“官方文章解读 · 非独立实测”；P2 kicker“五家第三方护栏正式可用”与“AT LAUNCH”；P3 用“按 Cedar 策略评估”陈述机制；P4 写“启用前”的前置条件与“先观察，再强制”；P5 引原文“检测可能是概率的，但执行决定是确定的”；P6 巨题“正式可用，不等于效果已证。”、说明“AWS 这篇文章公布的是接入方式与决策机制，不是独立测试报告。”并列出不能由此读出的事项。没有把公告写成独立实测、第三方认证、兼容性全面保证或已证实的安全效果，也没有写“国内首发”或编造采用率。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "关键限定逐项保留且不夸大：P2 灰色注“CrowdStrike 为预公告的计划支持，不在本次正式可用的五家之内。”并写名单“按 AWS 原文列名顺序”；P3 写“命中后仅发送策略指定的内容”“AgentCore Identity 存管 API 密钥”“决定记入 AgentCore Observability 与 Amazon CloudWatch”；P4 写“一个网关只能关联一个策略引擎”“注册时 AgentCore 会验证 API 密钥”“AWS GovCloud (US) 除外”“策略默认拒绝：先写允许调用的基线 permit，forbid 策略才生效”“先 Emits logs only…再切 Enforce 强制执行”；P5 写失败一律拒绝、不会跳过检测、同步检查增加等待、流式可能多次评估影响延迟/限流/费用、策略指定内容会发给提供方须核对其数据处理条款；P6 明说合作伙伴陈述仅代表自身观点、AWS 未独立核实其性能指标、账号与许可是否支持需向提供方确认、区域与 BYOL 限定；P5 黄句“文章没有给出检测准确率或防护效果的独立对比数据”明确无独立效果数据。未把概率性检测写成确定性判断，未编造性能数字、价格、采用率或采购建议。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "本稿没有任何照片、截图、图标、产品图或具象插画，仅有文字关系示意：P1 底部三段“检测 → 策略 → 决定”及两枚黄箭头展示“提供方完成检测→网关侧 policy→允许/拒绝”的抽象机制；P3 四步文字中的“→”为请求路径的文字连接（客户端 → AgentCore gateway → 关联的 policy engine），非界面截图、非检测效果演示；P4 的编号清单与 GO LIVE 带只是步骤与模式名称；P5 四因横排指向黄巨词“拒绝请求”是规则陈述，不模拟拦截实测或攻击；P6 为左右文字账本。所有图都是抽象流程/关系说明，无具象主体，未暗示特定提供方的检测效果对比；不存在“仅作示意”掩盖结构错误的情形——因为根本没有具象对象。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "逐张打开本轮六张原图与 360：每页 y1332 有 2px 细线，线下左 x72 为 22px“Amazon Web Services｜2026-12-24”，右至 x1008 为 22px“官方文章解读 · 非独立实测”；顶部左为等宽 22px“AGENTCORE POLICY ／ FIELD NOTE”，右为 24px 信号黄“01 / 06”至“06 / 06”。六页位置、字号、文案一致，360 下可辨；无 URL、无 AI 参与说明、无 CTA 或互动引导。P6 还有“发布方：Amazon Web Services｜2026年12月24日”，与页脚一致不冲突。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无占位图、模板图、网络外链素材、AI生成图片、图库照片、原文图片、未授权产品截图或商标界面入稿。六张最终图均由本轮 定稿/W507制图.py（本轮文件）以 Python Pillow 与随包三款 OFL OTF 原创排版栅格化文字、细线、竖线、斜线与两个水平箭头得到；无外部图像读取或嵌入。最终图从预检/出图-r1v2 原样复制为 定稿/card-01..06.png，预检/预览-final 的 image sha 与定稿一致。参考 13 的 TASTE 为历史视觉观察文字，未绑定原图，只借“高对比大字+清晰入口”方法；近期六篇成品与原文只供内部对照，没有进入成品；不存在用生成图冒充实拍、真实产品或实际检测效果。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "页序 01 / 06 → 06 / 06、定稿 card-01.png 至 card-06.png、预览-final 快照 images 与自审 image_sha256 逐张一致。阅读递进：P1 事件与“检测在提供方、决策回网关”的总命题 → P2 五家名单、CrowdStrike 限定与三类检查对象（接入范围） → P3 请求经 gateway/policy engine/护栏/Cedar 到允许或拒绝的机制（怎么走） → P4 启用前五条件与先观察后强制（怎么上线） → P5 失败关闭与三种运行代价（边界） → P6 文中说了／不能由此读出（证据边界）→ 收束“机制已说明，效果未验证”。六页各承担一个独立问题，不重复同一组事实，无凑数摘要页。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "定稿标题“AgentCore：护栏检测，网关决策”实测 UTF-16 码元 19≤20；定稿正文含标点、换行、空格、资料归因与 4 个话题标签共 979 UTF-16≤1000，xhs_payload.text_problem 返回 None。六张均真实可解码单帧 1080×1440 RGB PNG，逐张字节 180,312／185,581／196,762／229,198／213,773／251,199，均≤12 MiB 且六个 SHA-256 互异；每卡 title/body/claim_refs/visual_plan 齐备，六张在 1–6 上限内。xhs_visual select 输出 selected=13、04=90.0、13=86.0。只有小 Red Book image_note 本地内部审阅稿，无第二平台版、无外链、无 CTA、无二维码。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "最终标题“AgentCore：护栏检测，网关决策”清晰具体：点出产品名 AgentCore（Amazon Bedrock AgentCore policy 的简称）、核心动作“护栏检测”与“网关决策”，形成一问一答式对照，与正文主线、封面“第三方护栏，／进网关决策。”、P3“检测在护栏，决定在网关。”完全一致。19 个 UTF-16 码元≤20，无错字，没有“领先/颠覆/已证实防护效果”“来了！”“重磅”等夸大或悬念词，也不含“改写/重制/返工”等生产词；能让 AI 基础设施感兴趣的读者在 20 字内知道主题。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "定稿正文实测 979 UTF-16≤1000，共 6 个自然段 + 资料归因 + #AgentCore #AI安全 #护栏 #AmazonBedrock：①AWS 12 月 24 日文章宣布 AgentCore policy 正式支持五家第三方护栏，用于提示词、模型响应、工具交互的策略决策；②过去每个代理各自接 API/凭据/结果格式/重试的重复痛点，现在检测仍由提供方、决策由 AgentCore policy 在网关侧作出；③请求到 gateway→policy engine，命中后发策略指定内容给护栏、按 Cedar 策略评估，允许到目标、拒绝或抑制脱敏输出；Identity 存管密钥；④启用五条件，默认拒绝、先基线 permit、可先日志后强制；⑤故障关闭、同步/流式延迟与费用、BYOL 与 GovCloud 例外、仅机制说明而无独立实测或效果对比；⑥发布机构与日期归因及四个相关标签。无来源 URL、无 AI 参与说明、无建议、无 CTA、无第二平台内容。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "检查最终标题、979 码元正文、六张图卡、页脚与尾注：没有“AI参与写作/AI生成/本稿由AI制作/自动化创作”等创作过程说明，无虚构作者，无 AI 生成标识的读者可见声明（平台原生标识由发布环节处理）。页脚“官方文章解读 · 非独立实测”与 P1 的“AWS 官方文章”是来源与证据性质说明，不是 AI 参与说明；正文止于资料归因与四个话题标签。全文没有采购建议、行动号召、互动引导或结尾劝告。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "实际打开定稿 card-01 原图 1080×1440 及 预览-final/card-01-360.png：深墨底上 160px 银白 AgentCore 与两行 150px 巨题完整，黄“网关”与底部“检测 → 策略 → 决定”形成记忆点；34px 三行摘要、46px 主结论、页脚“Amazon Web Services｜2026-12-24”“官方文章解读 · 非独立实测”均可读。无叠字、裁切、错位。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "实际打开定稿 card-02 原图与 360：100px 两行题下五行公司名 50px 完整无截断，黄 01–05 序号与细线形成清晰扫描列；导语两行对比清楚，CrowdStrike 灰注与五家名单分明，底部三列“提示词／模型响应／工具交互”读序正确。无错名、无压字。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "实际打开定稿 card-03 原图与 360：两行 102px 题下 01–04 四步的黄色序号、46px 动词与 30–32px 说明层层可读；86px“允许”（白）与“拒绝”（黄）对照强；底部两条 26px 小注完整且不贴页脚线。文字箭头链“客户端 → AgentCore gateway → 关联的 policy engine”清楚，无错位。"
+          },
+          {
+            "page": 4,
+            "result": "pass",
+            "observed": "实际打开定稿 card-04 原图与 360：104px 两行题与 01–05 五条开放清单清楚（许可与凭据、提供方配置、策略引擎、网关执行角色、支持区域），每条编号、名称、说明层级稳定；GO LIVE 带“默认拒绝—基线 permit—Emits logs only/Enforce”两段文字完整，没有和上方清单混为一条。无叠字、无截断。"
+          },
+          {
+            "page": 5,
+            "result": "pass",
+            "observed": "实际打开定稿 card-05 原图与 360：150px 信号黄“拒绝请求”为全页最强焦点，上方“不可达／超时／凭据被拒／报错”四因横排完整；下方 SYNC & STREAM 三行（同步检查／流式响应／数据范围）左右对照清晰，折行完整；底部黄句与页脚不相压。无错字。"
+          },
+          {
+            "page": 6,
+            "result": "pass",
+            "observed": "实际打开定稿 card-06 原图与 360：110px 两行题后，左右“文中说了／不能由此读出”两栏同宽、x540 竖线与四道细线清楚；左 01–04 与右 01–04 各四条 28px 正文完整可读；底部 50px“机制已说明，效果未验证。”与“发布方：Amazon Web Services｜2026年12月24日”及页脚不重叠。无裁切、无溢字。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {
+          "W501": "并排看近期拼图与本轮六张：W501（06）是石墨与暖银纸交替的三深三浅六页，封面右侧有铜橙等值线，P2 暖纸上是铜橙巨号 8，P4 是双大数字读数带，P6 是浅纸核对清单；其深页每页还带大数字、读数或三列结构。W507 六页同是深墨底，无浅纸反转、无等值线、无大数字读数带，封面只有银白字与两个黄箭头；P2 是五行公司名文字名单，P3 是 01–04 编号说明列，P5 是 150px 信号黄“拒绝请求”。相近处只是深底＋大字，实际色相、明暗节奏、图形母题与内页结构不同。",
+          "W497": "并排看：W497（05）以冰蓝纸白为主、深海军蓝主墨、柿橙点缀，只有一张深青反色 Skill 页；版式含勾选框、引用四列、说明栏、页签与圆角提示框。W507 全六页深墨近黑，无浅纸、无勾选框、无引用表、无页签、无圆角容器；强调色是亮信号黄而非柿橙，P4 是黄色 01–05 开放编号清单而非勾选步骤，P6 是仅靠竖线与细线的两栏文字账本，无卡片框。",
+          "W480": "并排看：W480（09）是暖米纸底、橙棕手绘括号与编号的案例图鉴，版面有自然语言→策略的对照故事与手绘圈线，字级带手写感。W507 六页深墨近黑，无暖纸、无手绘笔触与生活案例；以 150px 级无衬线大字、冷直细线与等宽小编号组织，只有封面两个功能箭头，其余页面靠编号与分栏而非图画。",
+          "W472": "并排看：W472（03）是暗底 Y2K 像素风，青蓝/骨白等宽字、终端窗、像素块与“步骤 01/02/03”教程式版面，主强调为蓝/青。W507 没有像素、终端窗、代码块或界面框，等宽只用于 22–24px 页眉与小编号，主体为银白中文粗黑体，唯一强调是信号黄；六页是名单、编号列、清单与两栏账本，不含任何界面或代码式分块。"
+        },
+        "fonts": [
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Bold",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Bold.otf",
+            "bytes": 17002248,
+            "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Bold",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-24T12:11:58+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W507六张卡片的大号中文与数字粗体：P1 AgentCore与两行主命题；P2–P6各页主标题、关键判断词、巨大数字、流程动词、结果词与题眼；由定稿/W507制图.py的bold字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansCJKsc-Regular.otf",
+            "bytes": 16437364,
+            "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-24T12:11:58+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W507六张卡片的中文常规正文、说明与页脚：P1导语；P2五家名单与检测对象说明；P3请求链路说明；P4前置条件与部署说明；P5边界说明；P6证据边界正文，以及各页“Amazon Web Services｜2026-12-24”“官方公告解读 · 非独立实测”；由定稿/W507制图.py的reg字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          },
+          {
+            "family": "Noto Sans Mono CJK SC",
+            "style": "Regular",
+            "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+            "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+            "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+            "bytes": 16393784,
+            "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+            "format": "OpenType (CFF) font",
+            "source_file_extension": ".otf",
+            "license": "SIL Open Font License, Version 1.1",
+            "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "name_table_verified": {
+              "name_id_1_family": "Noto Sans Mono CJK SC",
+              "name_id_2_style": "Regular",
+              "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+            },
+            "license_verification": {
+              "status": "verified",
+              "verified_at": "2026-12-24T12:11:58+08:00",
+              "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+            },
+            "use_scope": "W507六张卡片的等宽字：页眉AGENTCORE／POLICY NOTES与01/06至06/06页码；英文小标、流程步骤编号01–05、状态词ALLOW／DENY／LOG_ONLY等；由定稿/W507制图.py的mono字号运行时栅格化。",
+            "rasterization_only": true,
+            "embedded_in_png_or_html": false,
+            "included_in_internal_package_as_evidence": true,
+            "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+          }
+        ],
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W507",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-24T12:11:58+08:00",
+          "verification_basis": "C03本轮将三款OTF与OFL 1.1原文放于W507定稿/字体原件并逐一重算SHA-256：NotoSansCJKsc-Bold b5f0d1a190a7f9b4…、NotoSansCJKsc-Regular 2c76254f6fc379fd…、NotoSansMonoCJKsc-Regular ec04cc376b34887c…、OFL-1.1.txt 6a73f9541c2de741…。由opsloop.font_license.prepare直接读取实际三款OTF的name表，确认family/style/version为2.004;hotconv 1.0.118;makeotfexe 2.5.65603，license notice载明SIL Open Font License, Version 1.1；实际OFL原文含SIL Open Font License、Version 1.1标题与完整条款。字体未修改，未依赖系统字库。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "与三款字体同批保留的SIL OFL 1.1原文，自W501内部审阅稿定稿/字体原件/OFL-1.1.txt只读复制到W507定稿/字体原件/OFL-1.1.txt，两处哈希同为6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2；交付时原样复制为根文件字体-LICENSE-Noto-OFL-1.1.txt。",
+            "available_channels": "W507本地内部审阅稿中用于PNG运行时不嵌入字体的栅格化，并按OFL-1.1条款随内部审阅包保留与复制原始字体、OFL许可全文作核验证据；对外的商业使用与再分发仍遵守OFL-1.1，字体不得单独出售，本稿未修改、未改名、未另行转授权。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、线条箭头与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-24T12:11:58+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W507六张卡片的大号中文与数字粗体：P1 AgentCore与两行主命题；P2–P6各页主标题、关键判断词、巨大数字、流程动词、结果词与题眼；由定稿/W507制图.py的bold字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-24T12:11:58+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W507六张卡片的中文常规正文、说明与页脚：P1导语；P2五家名单与检测对象说明；P3请求链路说明；P4前置条件与部署说明；P5边界说明；P6证据边界正文，以及各页“Amazon Web Services｜2026-12-24”“官方公告解读 · 非独立实测”；由定稿/W507制图.py的reg字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-24T12:11:58+08:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W507六张卡片的等宽字：页眉AGENTCORE／POLICY NOTES与01/06至06/06页码；英文小标、流程步骤编号01–05、状态词ALLOW／DENY／LOG_ONLY等；由定稿/W507制图.py的mono字号运行时栅格化。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "仅用于W507本地内部审阅稿六张1080×1440 PNG的运行时字形栅格化：定稿/W507制图.py调用本地Pillow，将各轮渲染输出到预检/出图-rN，定稿采用轮次原样复制为定稿/card-01.png至card-06.png。字体原件与OFL全文随内部审阅包留存作核验证据，不向读者单独分发，不声称可对外转授权。",
+            "rasterization_statement": "本地Python 3 + Pillow ImageFont.truetype仅把Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形在运行时栅格化为1080×1440 RGB PNG像素。字形未以字体文件、subset或嵌入资源写入PNG或HTML，读者不需安装字体；文字已是PNG像素。",
+            "evaluated_not_loaded": [
+              "系统字库、其他Noto字重、其他未授权字库或第三方品牌字体均未用于W507六张图；实际载入仅下列三款OFL字体。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "b77b0048760982bd64d9c6616a21760867aaa7a4f885ed2f41ad28dd71ae026e"
+        },
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "85fafbf8aeb82b9f0239a59ccb106dad0252109905e725723e62100d6e99b447",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开本轮定稿 card-01 原图与 360：整页只有深墨底、银白与信号黄文字和标点、水平细线、两个黄箭头与“检测→策略→决定”三个词；底部无图标，无人物、动物、建筑、车辆、机械、设备、产品、界面或场景。",
+            "no_object_reason": "全页为纯文字命题封面，两个水平箭头只连接三个抽象词表示机制关系，不描摹实体、设备或产品界面；没有任何具象主体，structure/proportion/perspective/connections 四项不适用。"
+          },
+          {
+            "page": 2,
+            "sha256": "420535428ec25e701b6bbfb5529fdc1da40b2f858e19a20732d3aa4796be4fdb",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿 card-02 原图与 360：由五行公司名文字、01–05 数字、两行导语、灰色 CrowdStrike 注、三列检测对象词与水平细线组成；未见徽标、图标、认证章、截图、产品、人物或场景。",
+            "no_object_reason": "页面是文字名单与文字列，不含任何真实或绘制的具象物体、商标图形或界面；水平线仅分隔名单行，四项具象结构检查不适用。"
+          },
+          {
+            "page": 3,
+            "sha256": "f07439df723202328aae2c717b1363830a5d09c8807c633b3e96eaf70e8b3f65",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿 card-03 原图与 360：页面为 01–04 四步文字与序号、句子中的“→”文字箭头、86px“允许/拒绝”大字、底部两条小注与细线；没有网关/服务器/盾牌/锁类图标，没有截图或具象设备。",
+            "no_object_reason": "四步是抽象请求机制的文字说明，箭头只是句子中的路径连接符，不画实物、不冒充真实界面或设备；无具象主体，四项结构检查不适用。"
+          },
+          {
+            "page": 4,
+            "sha256": "a16be229a018bcd67f1b700d0fcbdbb0e69f384f75869dd235f80e22ba4c3374",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿 card-04 原图与 360：画面为 01–05 五条编号文字、标题、引导句、GO LIVE 两段小注与水平细线；没有对钩、勾选框、警告三角、证章、仪表盘、设备、人物或建筑。",
+            "no_object_reason": "全页仅有文字、编号、标点与分隔线，是抽象启用条件清单，不含任何具象实体、产品形或图形界面；四项结构检查不适用。"
+          },
+          {
+            "page": 5,
+            "sha256": "18467f5ad238f6bd0b8dac9019e8213bd16d185d67e22f72ccc9f8f5cb8eed65",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿 card-05 原图与 360：页面由两行标题、四因横排 46px 词、150px 黄“拒绝请求”、两句说明、三行文字对照、黄结句与细线/斜线组成；无盾牌、锁、警报、人物、机器人、设备或截图。",
+            "no_object_reason": "“拒绝请求”与四项失败条件均为抽象状态文字，斜线只分隔四因；画面没有具象物、产品外型或场景，四项结构检查不适用。"
+          },
+          {
+            "page": 6,
+            "sha256": "b1f52100ce1cd8ddfd1ecb56d2affcd1a2138bab974c8b4e2b1689b3a387bdf7",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际打开定稿 card-06 原图与 360：画面为两行巨题、31px 说明、左右两栏文字账本、x540 竖线、四道水平细线与底部结句/发布方行；所有元素均为文字、数字、标点或直线，无任何图标、人物、器物、建筑或截图。",
+            "no_object_reason": "本页是“文中说了／不能由此读出”的文字账本，竖线和细线只划分读栏与条目；没有具象主体，四项结构检查不适用。"
+          }
+        ],
+        "five_rules_review": [
+          {
+            "page": 1,
+            "de_cardification": "满版深墨开放平面：文字、两条水平细线、两个功能箭头直接排布；无圆角容器、卡片底、侧边色条、边框框体、重复网格或阴影，三步“检测/策略/决定”也不套在框里。",
+            "no_ai_decoration": "无渐变、发光、玻璃拟态、胶囊标签、图标或纯装饰几何；所有黄色只标读义（“网关”、kicker、结果“检测”与两箭头），两个箭头仅连接三步机制，细线只分隔层次与页脚。",
+            "editorial_layout": "160px 拉丁词 / 150px 两行题 / 46px 主结论 / 34px 摘要 / 24px 小标 / 22px 页脚六级字号，左界 x72 统一但重心偏左上的巨题，底部三步横向展开；强字号级差、刻意留白，非机械居中。",
+            "visual_restraint": "深墨 #0C100F、银白 #F1F0E9 与唯一信号黄 #F5C642 三主色，中性灰 #9AA29A/#687069 与线 #384039 只作次级；两字族三款 OFL OTF（Noto Sans CJK SC Bold/Regular、Noto Sans Mono CJK SC Regular），未混第二彩色或第三字族。",
+            "page_specific": "本页是封面/总命题：放大 AgentCore 与“第三方护栏，进网关决策。”，再用摘要与三步词预告全篇；不列五家名单、不列条件表、不做流程细目，构图与其他五页不同。"
+          },
+          {
+            "page": 2,
+            "de_cardification": "名单以五行文字和行间细线直接排在深墨平面上，无卡片底、圆角框、网格阵、阴影或边框容器；底部三列检测对象只是开放的三栏文字，不含色块。",
+            "no_ai_decoration": "无渐变、发光、胶囊、图标或装饰几何；黄只作 kicker、01–05 序号、小标与底部三列英文标签的读义色彩，无徽章/奖牌/认证图形，细线仅为分隔名单行。",
+            "editorial_layout": "100px 两行题压顶，y438 两行 33px 导语；y628–1035 的五行 50px 名字用黄等宽 30px 序号与 x72 统一左界形成榜样式扫读轴，底部 x72/392/712 三列 54px 词错落不等宽，重留白，不机械居中。",
+            "visual_restraint": "仍只用深墨 #0C100F、银白 #F1F0E9、唯一信号黄 #F5C642 与中性灰 #9AA29A；CrowdStrike 限定用灰而非另设红/橙，无第二强调色；同一字族两款 Noto Sans CJK SC 加等宽 Noto Sans Mono。",
+            "page_specific": "本页是“接入范围”的名单页：五行公司名构成版心，下方 CrowdStrike 灰注与三列检测对象作答；与封面的大命题、P3 的 01–04 步骤列和 P4 的清单版式不同。"
+          },
+          {
+            "page": 3,
+            "de_cardification": "步骤列、允/拒结论与小注全靠左侧编号、缩进和细线组织，无卡片、圆角容器、侧边色条、阴影或重复网格；每步不是独立框，而是在同一开放纸面上错位排列。",
+            "no_ai_decoration": "无装饰几何、图标、渐变或发光；唯一图形是 46px 动词/说明里的文字“→”和分隔细线、粗线，以及大黄 emphatic 的“拒绝”字样；黄色只编码序号、“网关”与“拒绝”。",
+            "editorial_layout": "102px 两行题；从 y478 到 y965 的四个 118px 节律行，x72 黄序号列与 x180 文字列；y982 粗线后 86px 白“允许”与 86px 黄“拒绝”上下两行，右接 x292 的说明，左重右轻、基线统一，非机械分栏。",
+            "visual_restraint": "主色/唯一强调/中性灰同前；白“允许”与黄“拒绝”只用既有两色形成语义对比，没有新增红绿；两字族三款 OTF；底部 26px 小注用中性灰。",
+            "page_specific": "本页是“请求链路”的编号步骤与结果页：01–04 四步读序＋两个大字结论是独有版式；未重复 P2 的榜单，也没有 P4 的 GO LIVE 带或 P5 的巨型词。"
+          },
+          {
+            "page": 4,
+            "de_cardification": "五条前置条件用开放悬挂清单排在一张深墨平面上：编号、名称、说明全部直接贴版，仅以水平细线分行；无圆角卡片、色块、边框、阴影或网格。",
+            "no_ai_decoration": "没有对钩、勾选框、奖章、警告三角、图标、渐变或胶囊；黄色只作 01–05 序号、“强制执行”、kicker 与 GO LIVE 小标；过渡只用细/粗线与留白，无装饰性几何。",
+            "editorial_layout": "104px 两行题＋32px 引导句；y510–1020 的五条清单以黄等宽 40px 序号、42px 名称、29–30px 说明（02 两行）对齐；y1068 粗线后另成 GO LIVE 带，y1122 默认拒绝句与 y1166/1204 两行 28px 日志模式形成“前置—上线”两级节奏。",
+            "visual_restraint": "沿用深墨、银白、唯一信号黄与中性灰；GO LIVE 带不另设色块或第二强调色，靠粗线与字号区分；同一字族两族三款 OTF；无任何照片或上级认证图形。",
+            "page_specific": "本页是“启用条件”的开放检查清单＋上线模式带；以 01–05 纵向编号列为主结构，与 P3 的 01–04 四步链路不同（五条前置 vs 四步请求），并独有 GO LIVE 带。"
+          },
+          {
+            "page": 5,
+            "de_cardification": "150px“拒绝请求”直接印在深墨底上，不加警示框、底色容器、圆角或阴影；其余元素是文字、细线、斜线与留白，三行对照没有表格边框。",
+            "no_ai_decoration": "无警示图标、红底、盾牌、锁、发光、渐变或装饰；四因用黄色斜线分隔（功能性分隔符），巨词为黄的唯一最大面积；FAIL CLOSED / SYNC & STREAM 为语义小标，不是装饰标签。",
+            "editorial_layout": "100px 两行题下方先四项 46px 失败条件横排，150px 黄巨词占中段，再接两句 31px 解释；y952 起三行“左 42px 名称 / 右 30px 说明”对照，底部 30px 黄句收束；字号落差与不对称重心为全篇最大，留白前后呼应。",
+            "visual_restraint": "仍是深墨 #0C100F、银白 #F1F0E9、唯一信号黄 #F5C642 与中性灰 #9AA29A；没有为“危险”新增红色，斜线也沿用黄；两字族三款 OTF；无额外图形与底色。",
+            "page_specific": "本页是“失败关闭”的巨词海报＋运行代价对照：以 150px“拒绝请求”为全篇最强焦点，上方四因、下方三行代价；无名单、无编号步骤、无两栏证据账本。"
+          },
+          {
+            "page": 6,
+            "de_cardification": "两栏文字账本只用 x540 一条竖线与四道水平细线划分，无卡片、圆角、底色块、边框或阴影；“文中说了”与“不能由此读出”是直接排在底上的文字栏，不是并排卡片。",
+            "no_ai_decoration": "无图标、对钩/叉号、印章、渐变或装饰几何；竖线承担左右分隔、细线承担条目分隔、粗线承担结论层级，所有线条有信息功能；黄只标“文中说了”、kicker“不等于”与左栏序号。",
+            "editorial_layout": "110px 两行题与 31px 说明；y642 起左右同宽两栏各四条 28px 正文/39px 行距、24px 序号对齐；x540 竖线分开“有/无”的并读关系；y1200 粗线后 50px 结句与发布方行收束。左右同宽但上题 x72 起与底部收束错位，不机械居中。",
+            "visual_restraint": "沿用深墨、银白、唯一信号黄与中性灰（右栏用 #9AA29A）；以字号/字色而非第二颜色区分“文中说了/不能由此读出”；两字族三款 OTF；无新增色相或字重标签。",
+            "page_specific": "本页是“证据边界”的两栏对照账本：左右各 01–04 并读“文中说了/不能由此读出”，并用 50px“机制已说明，效果未验证。”收束；与 P5 巨词海报、P4 清单、P3 步骤图皆不同。"
+          }
+        ],
+        "storyboard": {
+          "total_cards": 6,
+          "reason": "定稿正文 979 UTF-16 码元，信息跨五个必须分开的理解动作：①五家是谁、检查什么；②请求如何走、决定在哪；③启用前备齐什么、怎样从观测走到强制；④失败如何处理与延迟/费用代价；⑤公告说了什么、没证明什么。若合成 2–3 张会迫使 50–70 字小字或删去条件/边界，牺牲手机可读性；若再拆会对同一事实重复。按 1–6 张上限设 6 张，每张只承担一个问题：P1 事件总命题、P2 接入范围与名单、P3 请求链路、P4 启用条件与上线模式、P5 失败关闭与运行代价、P6 证据边界；不为凑数添加重复信息。",
+          "breakdown": [
+            {
+              "page": 1,
+              "role": "封面/总命题：AWS 12-24 宣布 AgentCore policy 正式支持第三方护栏；五家检测结果进入同一套策略评估；检测由提供方、决策回网关；标注非独立实测。"
+            },
+            {
+              "page": 2,
+              "role": "接入范围：正式可用五家按原文列名顺序；CrowdStrike 仅预公告计划支持；检测对象为提示词、模型响应、工具交互；过去各自接、现在同一套网关策略。"
+            },
+            {
+              "page": 3,
+              "role": "请求链路：client→gateway→policy engine；命中后仅发策略指定内容给所选检测（Bedrock Guardrails 与第三方护栏）；Cedar 评估后允许/拒绝/输出抑制脱敏；Identity 存 API 密钥、决定进 Observability 与 CloudWatch。"
+            },
+            {
+              "page": 4,
+              "role": "启用条件：许可与凭据、提供方配置、策略引擎（一网关一引擎）、网关执行角色、支持区域除 GovCloud (US)；默认拒绝需基线 permit；先 Emits logs only 看指标，再 Enforce。"
+            },
+            {
+              "page": 5,
+              "role": "运行边界：检测概率性、执行确定性；不可达/超时/凭据被拒/报错一律拒绝；同步检查增等待、流式可能多次评估影响延迟限流费用、策略指定内容外发需核对数据处理条款；无独立效果数据。"
+            },
+            {
+              "page": 6,
+              "role": "证据边界：文中说了（五家、集中决策、失败关闭、区域/BYOL）与不能由此读出（独立验证/跨提供方对比、准确率/误报率、合作伙伴性能指标、账号许可支持）；收束“机制已说明，效果未验证。”"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 97.6,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "63b466435d469726ee4b1e3d2674f9c49e6cca05911f248e0372dedac67ae058",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "85fafbf8aeb82b9f0239a59ccb106dad0252109905e725723e62100d6e99b447"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "420535428ec25e701b6bbfb5529fdc1da40b2f858e19a20732d3aa4796be4fdb"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "f07439df723202328aae2c717b1363830a5d09c8807c633b3e96eaf70e8b3f65"
+      },
+      {
+        "image": "card-04.png",
+        "sha256": "a16be229a018bcd67f1b700d0fcbdbb0e69f384f75869dd235f80e22ba4c3374"
+      },
+      {
+        "image": "card-05.png",
+        "sha256": "18467f5ad238f6bd0b8dac9019e8213bd16d185d67e22f72ccc9f8f5cb8eed65"
+      },
+      {
+        "image": "card-06.png",
+        "sha256": "b1f52100ce1cd8ddfd1ecb56d2affcd1a2138bab974c8b4e2b1689b3a387bdf7"
+      }
+    ],
+    "selection_scores": {
+      "01": 40.0,
+      "02": 73.0,
+      "03": 35.0,
+      "04": 90.0,
+      "05": 71.0,
+      "06": 66.0,
+      "07": 31.0,
+      "08": 52.0,
+      "09": 71.0,
+      "10": 32.0,
+      "11": 68.0,
+      "12": 32.0,
+      "13": 86.0
+    },
+    "selected": "13",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W501",
+          "manifest_sha256": "1baf9c3fe3001c80ea922e454236399ad226273d8411e8453cdc60e4e00da512"
+        },
+        {
+          "work": "W497",
+          "manifest_sha256": "257d327181f7d0f1328620c6850ac0be26c3767d69471b714861b8c9c37a13f7"
+        },
+        {
+          "work": "W496",
+          "manifest_sha256": "e92fda2ecc2e4f01448d3971685c186904f04f32dad32faef67d0a19a976c817"
+        },
+        {
+          "work": "W495",
+          "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+        },
+        {
+          "work": "W480",
+          "manifest_sha256": "3b9ad610ccf66d296407dd43d161961d17a3ea9a8aeb2ace98afa91af159f6a2"
+        },
+        {
+          "work": "W472",
+          "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W501",
+          "by_page": [
+            0.435,
+            0.26,
+            0.679,
+            0.649,
+            0.584,
+            0.679
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W497",
+          "by_page": [
+            0.552,
+            0.533,
+            0.69,
+            0.682,
+            0.506,
+            0.747
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W496",
+          "by_page": [
+            0.515,
+            0.533,
+            0.429,
+            0.729,
+            0.542,
+            0.446
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W495",
+          "by_page": [
+            0.435,
+            0.544,
+            0.456,
+            0.538,
+            0.662,
+            0.388
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W480",
+          "by_page": [
+            0.669,
+            0.692,
+            0.639,
+            0.254,
+            0.418
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W472",
+          "by_page": [
+            0.488,
+            0.672,
+            0.613,
+            0.838,
+            0.382,
+            0.648
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [
+        "W501",
+        "W497",
+        "W480",
+        "W472"
+      ],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "让手机端读者在一分钟内说清：五家第三方护栏做什么、AgentCore policy 在哪决策、启用要看什么、失败怎么处理，以及这篇 AWS 公告没有证明什么。",
+    "structure": "explain",
+    "anchor": "检测仍由提供方完成，决定由 AgentCore policy 在网关侧作出",
+    "trials": {
+      "13": {
+        "cover": "实际P1：深墨#0C100F底、银白#F1F0E9与唯一信号黄#F5C642；页眉 AGENTCORE POLICY／FIELD NOTE 与 01/06，y150黄字“AWS 官方文章／2026-12-24”，160px AgentCore 巨字，紧接两行 150px“第三方护栏，／进网关决策。”，仅“网关”为黄；y782细线后“WHAT CHANGED”小标、46px主结论、三行34px摘要；底部 y1174 三步“检测→策略→决定”开放横排，两个黄箭头。",
+        "key_card": "实际P3：y180／296 两行102px“检测在护栏，／决定在网关。”（“网关”黄）；y478 起开放四步：左 x72 黄等宽序号01–04，右 x180 的46px动词＋30–32px单行说明，行间细线；y982粗线后是86px白“允许”与86px黄“拒绝”两行大字及说明；底部两行26px小注。全页没有描摹任何产品界面。",
+        "reader_check": "360×480实看：封面 AgentCore 银白巨字与黄“网关”第一眼可读，34px导语约11px、三步“检测→策略→决定”与页脚边界清楚；P3缩后01–04序号链与“拒绝”仍可扫读，底部26px小注约9px能读但为最小字。两页均无重字、无裁切。"
+      },
+      "04": {
+        "cover": "若用04：冷灰蓝网格纸底、深靛大字两行“第三方护栏，／接到哪一层？”，红笔圈“不是独立实测”，蓝线把 gateway→policy engine→provider check 连到三个白纸框；像工程师批注本，更密、更工程，但灰格+红蓝批注与刚交W496同族。",
+        "key_card": "若用04：P3把请求链路做成一页蓝图评审批注：白纸框按 gateway／policy engine／provider check／Cedar 从左到右排列，蓝笔连箭头，红笔在“拒绝”处画圈、蓝笔在“抑制、脱敏”旁写“仅作用于输出”；信息齐全，但框线、网格、圈线多层叠加，360下小字与批注噪点会增多。",
+        "reader_check": "若用04：360下深靛大字与红圈仍可见，但细网格与8–12px批注会发灰发碎，视线先落在红蓝批注而非“拒绝”；强化审稿感。考虑刚交W496且手机端对比弱于13，因此锁13。"
+      }
+    },
+    "decision": "按 content-first-v2 完整实评13套开放方向：04“浅灰蓝图红蓝批注”得90分居首，13“高对比榜单与大字信息”得86分居次，二者为仅有的合格项（均≥75且 task/structure/assets 均≥3），分差4≤5，进入两套同题试排。04的工程批注最贴“请求链路＋边界核对”，但它刚在W496（12月23日）交六页冷灰蓝图；再交04会连续同族，且灰格、红圈与多层批注在360下会压过“拒绝/允许”的直视性。13未在近期六篇出现，只用其可迁移方法（黑底银白巨字、亮黄短签、编号与清晰入口）：深墨+银白+信号黄在360下把“AgentCore／进网关决策”与“拒绝请求”推到第一眼，不依赖照片、截图、图标，正好服务“说清机制、说准边界”的本题。xhs_visual select 实测输出：04=90.0、13=86.0，selected=13（第二名13在第一名5分以内，为合格备选）。两套试排后锁13，04留作对照。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W501",
+        "manifest_sha256": "1baf9c3fe3001c80ea922e454236399ad226273d8411e8453cdc60e4e00da512"
+      },
+      {
+        "work": "W497",
+        "manifest_sha256": "257d327181f7d0f1328620c6850ac0be26c3767d69471b714861b8c9c37a13f7"
+      },
+      {
+        "work": "W496",
+        "manifest_sha256": "e92fda2ecc2e4f01448d3971685c186904f04f32dad32faef67d0a19a976c817"
+      },
+      {
+        "work": "W495",
+        "manifest_sha256": "39609fa42c1d1f7811d416cf72f365bda75552ca6d4cf825da0b5fcca4558291"
+      },
+      {
+        "work": "W480",
+        "manifest_sha256": "3b9ad610ccf66d296407dd43d161961d17a3ea9a8aeb2ace98afa91af159f6a2"
+      },
+      {
+        "work": "W472",
+        "manifest_sha256": "8862b8402bbce03545cbbe5bd317bee46e1c1d2afcfd81ea01df5de79a3bc54a"
+      }
+    ],
+    "concept": "W507 是六页全暗的“Signal-yellow Decision Note”：同一深墨 #0C100F 底、银白 #F1F0E9 主文、唯一信号黄 #F5C642 做语义标记，无照片、无截图、无图标、无装饰图形，仅文字、细直线与两个功能箭头。六页用不同的信息结构而不是同一模板：P1 160px AgentCore + 150px 两行命题 + 三步横排；P2 五行公司名大字名单 + 底部三列检测对象；P3 左黄序号 01–04 的链路步骤 + 86px 允许/拒绝；P4 五条前置条件的开放悬挂清单 + GO LIVE 带；P5 150px 黄巨词“拒绝请求” + 三行左右对照；P6 左右两栏“文中说了／不能由此读出”账本。字号 160→150→104→86→54→28，黄只标读序、关键词与结论。",
+    "contrasts": {
+      "W501": "W501（06）是石墨与暖银纸交替的三深三浅工业编辑：封面铜橙等值线配银白 TensorAxiom，内页有铜橙巨号 8、读数带与三列协同回路；W507 六页同用深墨底，全程不换浅纸、无色块/曲线/读数带。W501 靠实物式工业图解气质，W507 只靠文字字级：封面是 AgentCore＋三步横排词，内页是名单、编号链路与两栏账本。",
+      "W497": "W497（05）是冰蓝纸白、深海军蓝与柿橙的工作手册，浅纸为主，含编号步骤、引用四列、勾选框与反色 Skill 页；W507 全六页深墨近黑，无浅纸、无勾选框、无表格框、无反色块，强调色是信号黄而非柿橙。W507 的名单是大字行、链路是序号列、边界是两栏文本，不做手册式勾选与页签。",
+      "W496": "W496（04）是冷灰蓝图底、深靛大字、红蓝水笔批注与网格/白纸框的工程审阅稿；W507 没有网格纸、没有红圈/蓝线/高亮批注、没有白纸框或多层拼贴，近黑底上只有银白与信号黄的大字和细直线，语气是直接陈述而非边注审校。",
+      "W495": "W495（02）是近黑底+荧光青的节点/关键词/向量图鉴，有青色节点线、巨型加号与百分比读图；W507 用暖信号黄而非荧光青，没有节点轨道、图标、科技装饰或数据符号。W507 的链路只是左序号+右文字四行，重点靠 150px“拒绝请求”而非图形节点。",
+      "W480": "W480（09）是暖米纸+橙棕的手绘感案例图鉴，有手绘括号、生活化语气与自然语言→策略的映射；W507 通篇深墨近黑，无暖纸、无手绘笔触与生活场景，只有无衬线巨字和冷直细线，且完全不讲使用案例故事。",
+      "W472": "W472（03）是暗黑 Y2K 像素风，青蓝/骨白的终端与代码式版式、像素块与复古界面；W507 不用像素、大段等宽代码、界面框或青蓝，等宽仅用于 22–24px 页眉与小编号，主体是银白粗黑体中文，以“决策注记”结构替代终端叙事。"
+    }
+  }
+}
