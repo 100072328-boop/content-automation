@@ -112,9 +112,11 @@ class CandidateReviewTest(unittest.TestCase):
                               "anchor_url": url, "basis": "本次公开报道的可定位说法"},
         }
         rights = f"测试依据：{auto_topic_review.RIGHTS_LOCATOR}。"
-        with self.assertRaisesRegex(auto_topic_review.ModelHold, "明确归因"):
-            unqualified = dict(response, title="Model-X 将调整复核队列")
-            auto_topic_review.build_review(draft, unqualified, evidence, rights, self.root.resolve(), {}, self.now)
+        independent = dict(response, title="Model-X 将调整复核队列", event_context=None)
+        file = auto_topic_review.build_review(draft, independent, evidence, rights, self.root.resolve(), {}, self.now)
+        bundle = json.loads(file.read_text())
+        self.assertEqual(bundle["title"], f"据{publisher}报道，Model-X 将调整复核队列")
+        self.assertNotIn("event_context", bundle)
         file = auto_topic_review.build_review(draft, response, evidence, rights, self.root.resolve(), {}, self.now)
         bundle = json.loads(file.read_text())
         self.assertEqual(bundle["reporting_publisher"], publisher)

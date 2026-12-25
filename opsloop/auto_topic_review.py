@@ -35,7 +35,7 @@ MODEL_LIMIT = 2
 RETRY = timedelta(minutes=12)
 SOURCE_RETRY = timedelta(hours=2)
 EVIDENCE_VERSION = 3
-REVIEW_POLICY_VERSION = 14
+REVIEW_POLICY_VERSION = 15
 TITLE_WORDS = re.compile(r"[a-z]+[0-9]*|[0-9]+[a-z]*|[\u3400-\u9fff]+")
 COMMON_TITLE_WORDS = set(
     "about across after agent agents announces artificial available based build building chat cloud "
@@ -471,7 +471,7 @@ production_feasibility 的 5 档要求核心资料和所需素材路径齐备，
     guide += """\nlocator_id 填 source.passages 中最直接支持 claim 的整数编号。把 claim 限定为该段能直接支持的事实。
 需要 event_context 时，entity 必须使用所选原文段中的实际拼写，不翻译、不添加型号或泛称。用 entity_locator_id 填含该拼写的 source.passages 编号。只有真实同事件才使用已有锚点。独立案例、方法或实测没有可聚合的热点主体时填 null。首发及媒体时间原句仍须逐字引用。"""
     if evidence.category == "media":
-        guide += """\n将本篇报道披露的新消息本身作为选题时，返回 report_as_event=true。题名明确写发布者及其说法，事实按报道归因，event_context 使用本篇报道的地址。注明消息实际阶段，已知旧事件的重述和同一消息的重复转载不能以刊发时间刷新。已有同一事件时沿用其事件锚点。"""
+        guide += """\n将本篇报道披露的新消息本身作为选题时，返回 report_as_event=true。题名用 source.publisher 的原名说明谁报道了什么，事实按报道归因。有原文可定位的事件主体时，event_context 使用本篇报道的地址。注明消息实际阶段，已知旧事件的重述和同一消息的重复转载不能以刊发时间刷新。已有同一事件时沿用其事件锚点。"""
     if trending:
         guide += "\n本条已有可追溯的近期升温信号，优先在眼前可定位的材料内找到可及时交接的角度。"
     payload = {
@@ -529,10 +529,12 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
         raise Hold("该角度已由运营处理")
     event_at = min(evidence.published, *(selection.timestamp(item["source_published_at"]) for item in draft["lead_refs"]))
     reported = response.get("report_as_event") is True
-    if reported and (evidence.category != "media" or evidence.publisher not in response["title"]
-                     or not re.search(r"据|称|报道|披露|爆料|消息", response["title"])
-                     or not response.get("event_context")):
-        raise ModelHold("报道型选题须在题名明确归因并绑定报道原文")
+    if reported:
+        if evidence.category != "media":
+            raise ModelHold("报道型选题须有登记媒体正文")
+        title = response["title"]
+        if evidence.publisher not in title or not re.search(r"据|称|报道|披露|爆料|消息", title):
+            response = dict(response, title=f"据{evidence.publisher}报道，{title}")
     if evidence.category == "media" and not reported:
         time_locator = response.get("event_time_locator")
         if (not isinstance(time_locator, str) or not 6 <= len(time_locator.strip()) <= 350
