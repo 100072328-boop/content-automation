@@ -146,7 +146,8 @@
     "rsshub-industry-x-perplexity_ai",
     "rsshub-industry-x-stabilityai",
     "rsshub-industry-x-runwayml",
-    "rsshub-industry-x-elevenlabsio"
+    "rsshub-industry-x-elevenlabsio",
+    "github-inclusionai-unimerge-atom"
   ],
   "require_ai_relevance": [
     "chinanews-finance-rss",

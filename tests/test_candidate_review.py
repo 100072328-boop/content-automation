@@ -315,18 +315,88 @@ class CandidateReviewTest(unittest.TestCase):
         response = {key: bundle[key] for key in ("title", "audience", "business_question", "angle", "judgements", "checks")}
         response.update(scope=bundle["audience_scope"], claim="项目宣布开放可配置审查队列。", locator=locator,
                         major_launch_locator=locator, event_at=self.source_time, event_time_locator=locator)
-        with patch.object(auto_topic_review, "first_party") as first_party, \
-                patch.object(auto_topic_review.EvidenceReader, "read", return_value=(self.signal["canonical_url"], page)), \
+        with patch.object(auto_topic_review.EvidenceReader, "read", return_value=(self.signal["canonical_url"], page)), \
                 patch.object(auto_topic_review, "assess", return_value=response), \
                 patch.object(auto_topic_review.EvidenceReader, "download", return_value=("", "单纯事实消息")), \
                 patch.object(auto_topic_review, "editorial_command", side_effect=lambda _, *args: self.run_command(*args)):
             result = auto_topic_review.run_cycle(self.state, ProjectGate(self.root), self.root / "data/b04-auto-review.json")
         self.assertEqual(result["counts"], {"admitted": 1})
-        first_party.assert_not_called()
         ledger = candidate_review.load_ledger(self.root / "data/b03-reviews/reviews.json")
         record = next(iter(ledger.values()))[-1]
         self.assertTrue(record["evidence"][0]["claim"].startswith("据合成权威媒体报道"))
         self.assertNotIn("major_launch", record["angle"])
+
+    def test_trusted_media_uses_linked_issuer_for_original_event_evidence(self):
+        config = self.root / "config"
+        (config / "b04-auto-review.json").write_text(json.dumps({
+            "project_id": selection.PROJECT, "primary_pages": {"issuer.example.test/posts/": "发布者"},
+            "discovery_sources": ["internal-rss"],
+        }))
+        (config / "b04-trusted-sources.json").write_text(json.dumps({
+            "project_id": selection.PROJECT, "official": [], "media": ["internal-rss"], "founders": {},
+        }))
+        (config / "collector-sources.json").write_text(json.dumps({"sources": [{
+            "source_id": "internal-rss", "name": "合成权威媒体", "enabled": True,
+            "license_status": analyzer.LICENSE, "allowed_hosts": ["rss.example.test"],
+            "intelligence": {"role": "media", "publisher_id": "test-media"},
+        }]}))
+        issuer_url = "https://issuer.example.test/posts/release"
+        locator = "The project officially released the configurable review queue for all users today."
+        media = auto_topic_review.Page(f'<title>Report</title><a href="{issuer_url}">Original</a>')
+        issuer = auto_topic_review.Page(
+            f'<meta property="article:published_time" content="{self.source_time}"><title>Release</title>'
+            f'<p>{locator} The documentation explains how developers enable it in shared workspaces.</p>'
+        )
+        bundle = self.review_package()
+        response = {key: bundle[key] for key in ("title", "audience", "business_question", "angle", "judgements", "checks")}
+        response.update(scope=bundle["audience_scope"], claim="项目开放可配置审查队列。", locator=locator)
+        with patch.object(auto_topic_review.EvidenceReader, "read", side_effect=[
+                (self.signal["canonical_url"], media), (issuer_url, issuer)]), \
+                patch.object(auto_topic_review, "assess", return_value=response), \
+                patch.object(auto_topic_review.EvidenceReader, "download", return_value=("", "单纯事实消息")), \
+                patch.object(auto_topic_review, "editorial_command", side_effect=lambda _, *args: self.run_command(*args)):
+            result = auto_topic_review.run_cycle(self.state, ProjectGate(self.root), self.root / "data/b04-auto-review.json")
+        self.assertEqual(result["counts"], {"admitted": 1})
+        ledger = candidate_review.load_ledger(self.root / "data/b03-reviews/reviews.json")
+        evidence = next(iter(ledger.values()))[-1]["evidence"][0]
+        self.assertEqual(evidence["source_url"], issuer_url)
+        self.assertEqual(evidence["source_published_at"], self.source_time)
+
+    def test_github_release_commit_binds_published_feed_entry_to_readme_changes(self):
+        sha = "a" * 40
+        repo = "issuer/project"
+        url = f"https://github.com/{repo}/commit/{sha}"
+        signal = dict(self.signal, canonical_url=url, title="release: add New Model")
+        source = {"url": f"https://github.com/{repo}/commits/main.atom", "platform_id": "github",
+                  "intelligence": {"role": "primary"}, "allowed_hosts": ["github.com"]}
+        policy = {"primary_pages": {f"github.com/{repo}/commit/": "发布者"}}
+        line = ("Released New Model weights and the evaluation setup. The guide explains the checkpoint sources, "
+                "the merging procedure and the baseline on which the published test results are based.")
+        record = {"sha": sha, "html_url": url,
+                  "commit": {"message": signal["title"], "committer": {"date": self.source_time}},
+                  "files": [{"filename": "README.md", "patch": f"-Previous version\n+{line}"}]}
+        reader = Mock()
+        reader.download.return_value = ("", json.dumps(record))
+        evidence = auto_topic_review.first_party(reader, signal, source, policy, self.now)
+        self.assertEqual(evidence.published, selection.timestamp(self.source_time))
+        self.assertIn(line, evidence.material)
+        self.assertNotIn("Previous version", evidence.material)
+        record["sha"] = "b" * 40
+        reader.download.return_value = ("", json.dumps(record))
+        with self.assertRaises(auto_topic_review.WaitingForSource):
+            auto_topic_review.first_party(reader, signal, source, policy, self.now)
+
+    def test_frontier_refresh_preserves_budget_when_coverage_is_sufficient(self):
+        context = {"entity": "New Model", "anchor_url": "https://rss.example.test/release",
+                   "anchor_at": self.source_time, "headline": "New Model", "basis": "发布依据"}
+        angle = {"event_context": context, "angle_ref": "model", "news_value": {"tier": "frontier"},
+                 "time_basis": self.source_time}
+        with patch.object(selection, "read_snapshot", return_value=(
+                {"angles": [angle], "attention": {"model": {"coverage": "sufficient"}}}, None)), \
+                patch.object(auto_topic_review.subprocess, "run") as refresh:
+            result = auto_topic_review.refresh_hotspot(self.root, self.now, {})
+        self.assertEqual(result["status"], "no_event_needs_refresh")
+        refresh.assert_not_called()
 
     def test_recent_media_reprint_requires_original_event_time(self):
         old = self.now - timedelta(hours=30)

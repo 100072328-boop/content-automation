@@ -35,7 +35,7 @@ MODEL_LIMIT = 2
 RETRY = timedelta(minutes=12)
 SOURCE_RETRY = timedelta(hours=2)
 EVIDENCE_VERSION = 3
-REVIEW_POLICY_VERSION = 12
+REVIEW_POLICY_VERSION = 13
 TITLE_WORDS = re.compile(r"[a-z]+[0-9]*|[0-9]+[a-z]*|[\u3400-\u9fff]+")
 COMMON_TITLE_WORDS = set(
     "about across after agent agents announces artificial available based build building chat cloud "
@@ -129,13 +129,13 @@ class EvidenceReader:
         self.robots = {}
         self.pages = {}
 
-    def download(self, url, hosts, limit):
+    def download(self, url, hosts, limit, *, accept="text/html,text/plain"):
         parsed = page_url(url)
         if parsed.hostname not in hosts:
             raise ValueError("来源主机不在已配置范围")
         opener = build_opener(EvidenceRedirect(hosts, self.robots.get(parsed.hostname)),
                               HTTPSHandler(context=trusted_ssl_context()))
-        request = Request(url, headers={"User-Agent": AGENT, "Accept": "text/html,text/plain"})
+        request = Request(url, headers={"User-Agent": AGENT, "Accept": accept})
         with opener.open(request, timeout=7) as response:
             final = response.geturl()
             page_url(final)
@@ -283,11 +283,43 @@ def related_sources(candidate, official):
     return [(url, date, version) for _, url, date, version in ranked[:2]]
 
 
+def github_release_commit(reader, signal, source, publisher, now):
+    url = signal["canonical_url"]
+    path = page_url(url)
+    match = re.fullmatch(r"/([\w.-]+/[\w.-]+)/commit/([a-f0-9]{40})", path.path, re.ASCII)
+    if path.hostname != "github.com" or not match:
+        return None
+    repo, sha = match.groups()
+    if source.get("url") != f"https://github.com/{repo}/commits/main.atom":
+        return None
+    published = analyzer.publication_time(signal)
+    if analyzer.freshness(published, now) != "fresh" or not signal["title"].lower().startswith("release:"):
+        raise WaitingForSource("仓库提交未记录近期版本发布")
+    api = f"https://api.github.com/repos/{repo}/commits/{sha}"
+    _, body = reader.download(api, ["api.github.com"], 2 * 1024 * 1024, accept="application/vnd.github+json")
+    record = json.loads(body)
+    message = record["commit"]["message"]
+    committed = analyzer.publication_time({"source_published_at": record["commit"]["committer"]["date"]})
+    if (record["sha"] != sha or record["html_url"] != url or committed != published
+            or not message.lower().startswith("release:") or SENSITIVE.search(message)):
+        raise WaitingForSource("仓库提交的身份、发布时间或发布声明无法核对")
+    lines = [line[1:].strip() for file in record["files"] if file["filename"].lower() == "readme.md"
+             for line in file.get("patch", "").splitlines() if line.startswith("+") and not line.startswith("+++")]
+    if sum(map(len, lines)) < 120:
+        raise WaitingForSource("新增发布说明不足以支撑正式复核")
+    return Evidence(url, publisher, message.splitlines()[0], published, "\n".join([message, *lines])[:10500])
+
+
 def first_party(reader, signal, source, policy, now, matches=()):
     url = signal["canonical_url"]
     pages = policy["primary_pages"]
     hosts = source.get("article_hosts", source.get("allowed_hosts", []))
     direct = source.get("intelligence", {}).get("role") == "primary" and publisher_for(url, pages)
+    if direct and source.get("platform_id") == "github":
+        release = github_release_commit(reader, signal, source, direct, now)
+        if release:
+            return release
+
     def links():
         if direct:
             yield url, analyzer.publication_time(signal)
@@ -434,7 +466,7 @@ application 只作补充。只有原文提供可独立核对的 AI 方法、对�
 business_value 衡量实际信息价值，角色、业务影响和可执行判断明确为 5；角色和业务影响明确为 3；一般关注为 1，无法对应受众问题为 0。
 evidence_quality 的 5 档要求关键判断的适用范围、方法和限制充分可核，且完成必要交叉验证；适格一手材料能支持限定范围内的关键陈述为 3；支撑不足须留待核验。
 differentiation 有材料支持新增判断和具体行动问题为 5，有可识别且有依据的角度差异为 3，只换措辞或形式为 1，无差异依据为 0。
-production_feasibility 的 5 档要求核心资料和所需素材路径齐备，可以按时、按预算完成本次内容。至少一种完整制作路径明确且剩余工作可控为 3；粗略设想为 1，关键材料不可取得为 0。用文字或原创示意即可完成时，按该内容实际需要的资料判断。
+production_feasibility 的 5 档要求核心资料和所需素材路径齐备，可以按时、按预算完成本次内容。至少一种完整制作路径明确且剩余工作可控为 3；粗略设想为 1，关键材料不可取得为 0。依据写明本次角度需要的资料和可用的成稿结构。用现有事实、文字或原创示意即可制作完整内容时，按实际缺少的证据或素材判断。常规归因和自审属于制作过程。证据不足时仍按 evidence_quality 审核。
 每项依据须与最终角度一致；不得为了填满题池提高分数。"""
     guide += """\nlocator_id 填 source.passages 中最直接支持 claim 的整数编号。把 claim 限定为该段能直接支持的事实。
 需要 event_context 时，entity 必须使用所选原文段中的实际拼写，不翻译、不添加型号或泛称。用 entity_locator_id 填含该拼写的 source.passages 编号。只有真实同事件才使用已有锚点。独立案例、方法或实测没有可聚合的热点主体时填 null。首发及媒体时间原句仍须逐字引用。"""
@@ -653,7 +685,8 @@ def check_candidate(candidate, config, state_dir, cutoff, registry, policy, read
     if not source:
         raise Hold("采集来源已停用")
     category = trusted.get(signal["source_id"])
-    if category and source_priority(signal, registry, policy) != 0:
+    # A registered media report can lead to a dated issuer announcement.
+    if category and category != "media" and source_priority(signal, registry, policy) != 0:
         evidence = trusted_article(reader, signal, source, category, config, now_utc())
     else:
         try:
@@ -713,11 +746,12 @@ def refresh_hotspot(base, now, previous):
         observations = snapshot.get("attention", {})
         angles = [angle for angle in snapshot["angles"] if hot_topics.valid_context(angle.get("event_context"))
                   and (hot_topics.trending(observations.get(angle["angle_ref"], {}))
-                       or angle.get("news_value", {}).get("tier") == "frontier")
+                       or (angle.get("news_value", {}).get("tier") == "frontier"
+                           and observations.get(angle["angle_ref"], {}).get("coverage") != "sufficient"))
                   and selection.timestamp(angle["event_context"]["anchor_at"]) <= now
                   < selection.timestamp(angle["event_context"]["anchor_at"]) + timedelta(hours=24)]
         if not angles:
-            return {"checked_at": now.isoformat(), "status": "no_trending_or_frontier_event"}
+            return {"checked_at": now.isoformat(), "status": "no_event_needs_refresh"}
         angles.sort(key=lambda item: item["time_basis"], reverse=True)
         angle = min(angles, key=lambda item: hot_topics.attention_order(observations.get(item["angle_ref"], {})))
         context = angle["event_context"]

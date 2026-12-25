@@ -10047,6 +10047,42 @@
       "rsshub_x_handle": "elevenlabsio",
       "source_id": "rsshub-industry-x-elevenlabsio",
       "url": "http://127.0.0.1:18763/twitter/user/elevenlabsio"
+    },
+    {
+      "access_basis": "发布方公开 GitHub 仓库提交订阅，用于发现发布记录；版本、发布时间及模型材料另行核验",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "config_version": "2026-12-25-uni-merge-v1",
+      "enabled": true,
+      "field_map": {
+        "published_at": [
+          "updated"
+        ],
+        "source": [
+          "author.name"
+        ],
+        "summary": [
+          "content"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "inclusionai",
+        "region": "domestic",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_items_per_run": 12,
+      "max_requests_per_day": 3,
+      "name": "GitHub · inclusionAI Uni-merge",
+      "platform_id": "github",
+      "poll_priority": 78,
+      "refresh_interval_seconds": 28800,
+      "source_id": "github-inclusionai-unimerge-atom",
+      "url": "https://github.com/inclusionAI/Uni-merge/commits/main.atom"
     }
   ]
 }
