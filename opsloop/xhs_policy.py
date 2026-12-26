@@ -162,8 +162,12 @@ def content(evidence, current):
         raise Block("FORMAT_UNSUPPORTED")
     body = xhs_payload.note_body(evidence["title"], evidence["note"])
     publisher = evidence.get("reporting_publisher")
-    if publisher and (publisher not in body[:250] or not re.search(r"据|称|报道|披露|爆料|消息", evidence["title"])):
-        raise Block("REPORT_ATTRIBUTION_REQUIRED")
+    if publisher:
+        title = evidence["title"]
+        attributed = re.search(r"据|称|报道|披露|爆料|消息", title) or re.search(
+            rf"{re.escape(publisher)}\s*(?:评测|测评|实测)", title)
+        if publisher not in body[:250] or not attributed:
+            raise Block("REPORT_ATTRIBUTION_REQUIRED")
     cards = variant["card_order"]
     if problem := xhs_payload.text_problem(evidence["title"], body):
         raise Block(problem)

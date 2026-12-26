@@ -383,6 +383,25 @@ class XiaohongshuPublishTest(unittest.TestCase):
         self.assertEqual("BLOCKED", blocked["status"])
         self.assertEqual("SOURCE_HEADING_IN_READER_TEXT", blocked["reason"])
 
+    def test_report_attribution_accepts_named_publisher_evaluation(self):
+        evidence = policy.source_evidence(self.root, "W1", None)
+        evidence["reporting_publisher"] = "示例来源"
+        for title in ("示例来源评测：显卡实测", "示例来源 测评：显卡记录", "示例来源实测：显卡记录"):
+            with self.subTest(title=title):
+                evidence["title"] = title
+                evidence["manifest_data"]["content_variant"]["title"] = title
+                evidence["note"] = f"# {title}\n示例来源刊发的评测明确了计数口径。"
+                payload, _ = policy.content(evidence, self.current)
+                self.assertEqual(title, payload["title"])
+        for title, body in (("显卡评测：实测记录", "示例来源刊发了评测。"),
+                            ("示例来源评测：显卡实测", "未注明原报道。")):
+            with self.subTest(title=title, body=body):
+                evidence["title"] = title
+                evidence["manifest_data"]["content_variant"]["title"] = title
+                evidence["note"] = f"# {title}\n{body}"
+                with self.assertRaisesRegex(policy.Block, "REPORT_ATTRIBUTION_REQUIRED"):
+                    policy.content(evidence, self.current)
+
     def test_legacy_file_has_no_submission_authority(self):
         write_json(self.worker / policy.RUNTIME / "approved/xhs-W1.json", {"policy_ref": "made-up"})
         with self.assertRaisesRegex(ValueError, "MANAGED_INTENT_REQUIRED"):
