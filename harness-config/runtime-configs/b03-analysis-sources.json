@@ -147,7 +147,10 @@
     "rsshub-industry-x-stabilityai",
     "rsshub-industry-x-runwayml",
     "rsshub-industry-x-elevenlabsio",
-    "github-inclusionai-unimerge-atom"
+    "github-inclusionai-unimerge-atom",
+    "sk-hynix-official-rss",
+    "github-deepseek-harness-releases",
+    "metr-official-rss"
   ],
   "require_ai_relevance": [
     "chinanews-finance-rss",
@@ -211,6 +214,7 @@
     "rsshub-industry-x-_akhaliq",
     "rsshub-industry-x-wesroth",
     "rsshub-industry-x-matthewberman",
-    "rsshub-industry-x-nvidia"
+    "rsshub-industry-x-nvidia",
+    "sk-hynix-official-rss"
   ]
 }

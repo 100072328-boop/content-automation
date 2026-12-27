@@ -12,6 +12,7 @@ class ControlPreflightTest(unittest.TestCase):
         self.state = {"mode": "running", "lastResetAt": None}
         self.gate = stack.enter_context(patch.object(preflight, "ProjectGate")).return_value
         self.gate.state.return_value = self.state
+        self.audit = stack.enter_context(patch.object(preflight.audit_handoff, "sync", return_value=0))
         self.recovery = stack.enter_context(patch.object(preflight.resilience, "Resilience")).return_value
         self.recovery.claim.return_value = {"status": "idle", "count": 0}
         self.db = self.recovery.connect.return_value.__enter__.return_value
@@ -33,6 +34,13 @@ class ControlPreflightTest(unittest.TestCase):
         self.assertFalse(preflight.check_cycle()["wake"])
         self.recovery.claim.assert_not_called()
         self.publication.assert_not_called()
+        self.audit.assert_not_called()
+
+    def test_completed_source_audit_precedes_selection(self):
+        self.audit.return_value = 1
+        self.publication.side_effect = lambda *a, **kw: (
+            {"status": "no_qualified_draft"} if self.audit.called else self.fail("source audit not applied"))
+        self.assertEqual(preflight.check_cycle()["checks"]["source_audits_applied"], 1)
 
     def test_recovery_or_expired_work_wakes(self):
         self.recovery.claim.return_value = {"status": "ready", "count": 1}

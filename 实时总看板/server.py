@@ -993,6 +993,8 @@ MONITOR_ALERT_TYPES = {
     "duplicate_open_work": ("同流程存在重复工单", "warning"),
     "handoff_not_picked": ("交接待接单", "warning"),
     "receipt_not_delivered": ("处置回执未送达", "warning"),
+    "daily_production_shortfall": ("已过保底时间，暂无合格待发稿", "warning"),
+    "control_model_errors": ("总控模型近一小时多次调用失败", "warning"),
 }
 RECOVERY_TYPES = {
     "completed_result_missing": "补齐有效结果",

@@ -179,6 +179,15 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(fixed["pool"]["changes"][0]["action"], "REMOVED")
         self.assertEqual(self.run_command("maintain")["pool"]["result"], "NO_CHANGE")
 
+    def test_version_bound_withdrawal_cannot_revoke_a_newer_review(self):
+        file = self.save(self.review_package())
+        self.run_command("review-submit", file)
+        args = ("review-revoke", "review-queue", "--reason", "核验发现原发超期", "--reviewer", "B03 W1")
+        refused = self.run_command(*args, "--expected-version", "2", expected=2)
+        self.assertIn("版本已变化", refused["reason"])
+        self.assertEqual(self.run_command(*args, "--expected-version", "1")["review"]["status"], "withdrawn")
+        self.assertEqual(self.run_command(*args, "--expected-version", "1")["pool"]["result"], "NO_CHANGE")
+
     def test_changed_source_rejected_at_intake_and_removed_after_approval(self):
         bundle = self.review_package()
         self.signal["version"] = 2
@@ -366,6 +375,22 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(evidence["source_published_at"], self.source_time)
         read.assert_called_once()
         first_party.assert_not_called()
+
+    def test_trusted_media_checks_matched_official_source_before_media(self):
+        candidate = {"title": self.signal["title"], "sources": [self.signal], "batch_id": "batch-1"}
+        config = {"project_id": selection.PROJECT}
+        registry = {"internal-rss": {"intelligence": {"role": "media"}}}
+        policy = {"primary_pages": {}, "discovery_sources": []}
+        matches = [("https://issuer.example.test/posts/release", self.now, 1)]
+        with patch.object(candidate_review, "lookup", return_value=({}, [])), \
+                patch.object(auto_topic_review, "first_party", side_effect=auto_topic_review.OriginalOutsideWindow(
+                    "原始公告超期")) as first_party, \
+                patch.object(auto_topic_review, "trusted_article") as media:
+            with self.assertRaises(auto_topic_review.OriginalOutsideWindow):
+                auto_topic_review.check_candidate(candidate, config, self.state, None, registry, policy,
+                    Mock(), Mock(), {}, [], {"remaining": 1}, matches, {"internal-rss": "media"})
+        self.assertEqual(first_party.call_args.args[-1], matches)
+        media.assert_not_called()
 
     def test_github_release_commit_binds_published_feed_entry_to_readme_changes(self):
         sha = "a" * 40

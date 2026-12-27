@@ -10086,6 +10086,115 @@
       "refresh_interval_seconds": 28800,
       "source_id": "github-inclusionai-unimerge-atom",
       "url": "https://github.com/inclusionAI/Uni-merge/commits/main.atom"
+    },
+    {
+      "access_basis": "发布方提供的官方公开订阅，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "news.skhynix.com"
+      ],
+      "article_hosts": [
+        "news.skhynix.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-27-original-source-v2",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary",
+          "content"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": true,
+        "dedicated_ai": false,
+        "publisher_id": "sk-hynix",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 3,
+      "name": "SK 海力士全球新闻中心官方 RSS",
+      "platform_id": "web",
+      "poll_enabled": true,
+      "poll_priority": 90,
+      "refresh_interval_seconds": 28800,
+      "source_id": "sk-hynix-official-rss",
+      "url": "https://news.skhynix.com/en/feed/"
+    },
+    {
+      "access_basis": "发布方提供的官方公开订阅，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "github.com"
+      ],
+      "article_hosts": [
+        "github.com"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-27-original-source-v1",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary",
+          "content"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "deepseek",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 3,
+      "name": "GitHub Releases · DeepSeek Harness",
+      "platform_id": "github",
+      "poll_enabled": true,
+      "poll_priority": 88,
+      "refresh_interval_seconds": 28800,
+      "source_id": "github-deepseek-harness-releases",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases.atom"
+    },
+    {
+      "access_basis": "发布方提供的官方公开订阅，限本地资讯线索元数据",
+      "allowed_hosts": [
+        "metr.org"
+      ],
+      "article_hosts": [
+        "metr.org"
+      ],
+      "capture_body": false,
+      "config_version": "2026-12-27-original-source-v2",
+      "enabled": true,
+      "field_map": {
+        "summary": [
+          "description",
+          "summary",
+          "content"
+        ]
+      },
+      "format": "rss",
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "metr",
+        "region": "international",
+        "role": "primary"
+      },
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 3,
+      "name": "METR 官方研究 RSS",
+      "platform_id": "web",
+      "poll_enabled": true,
+      "poll_priority": 86,
+      "refresh_interval_seconds": 28800,
+      "source_id": "metr-official-rss",
+      "url": "https://metr.org/feed.xml",
+      "max_feed_bytes": 4000000
     }
   ]
 }

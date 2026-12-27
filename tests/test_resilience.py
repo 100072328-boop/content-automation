@@ -1,6 +1,6 @@
 """End-to-end safety checks for versioned rules, checkpoints, and recovery."""
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -75,6 +75,33 @@ class ResilienceTest(unittest.TestCase):
                     error_json TEXT
                 );
             """)
+
+    def test_daily_shortfall_requires_a_current_fallback_receipt(self):
+        worker = self.root / "worker"
+        path = worker / "data/xhs-publish/daily-selection.json"
+        path.parent.mkdir(parents=True)
+        checked = datetime.fromisoformat("2026-12-27T11:38:00+08:00")
+        data = dict(date="2026-12-27", status="no_qualified_draft", automatic_intake=True, reset=None,
+                    fallback_at="2026-12-27T11:30:00+08:00", checked_at=checked.isoformat(),
+                    account="测试", remaining=3, reserved=0, verified_public=0)
+        path.write_text(json.dumps(data))
+        self.assertEqual(resilience_module.production_shortfall(worker, checked, None)["remaining"], 3)
+        self.assertIsNone(resilience_module.production_shortfall(worker, checked + timedelta(minutes=16), None))
+        self.assertIsNone(resilience_module.production_shortfall(worker, checked, checked.isoformat()))
+        path.write_text(json.dumps(dict(data, status="registered", reserved=1)))
+        self.assertIsNone(resilience_module.production_shortfall(worker, checked, None))
+
+    def test_control_model_alert_counts_only_recent_project_bot_errors(self):
+        path = self.home / "logs/diagnostics.jsonl"
+        path.parent.mkdir()
+        now = datetime.fromtimestamp(self.now / 1000, timezone.utc)
+        recent = dict(time=self.now - MINUTE, level="error", bot="总控Bot")
+        records = [dict(recent, code="TIMEOUT"), dict(recent, code="PI_AI_ERROR"), dict(recent, code="TIMEOUT"),
+                   dict(recent, code="TIMEOUT", bot="其他Bot"), dict(recent, code="TIMEOUT", time=self.now - 2 * HOUR)]
+        path.write_text("\n".join(map(json.dumps, records)))
+        self.assertEqual(resilience_module.control_model_errors(self.home, now, "总控Bot"),
+                         {"TIMEOUT": 2, "PI_AI_ERROR": 1})
+        self.assertIsNone(resilience_module.control_model_errors(self.home, now + timedelta(hours=1), "总控Bot"))
 
     def _write_bots(self):
         bots = {}

@@ -35,7 +35,7 @@ MODEL_LIMIT = 2
 RETRY = timedelta(minutes=12)
 SOURCE_RETRY = timedelta(hours=2)
 EVIDENCE_VERSION = 3
-REVIEW_POLICY_VERSION = 15
+REVIEW_POLICY_VERSION = 16
 TITLE_WORDS = re.compile(r"[a-z]+[0-9]*|[0-9]+[a-z]*|[\u3400-\u9fff]+")
 COMMON_TITLE_WORDS = set(
     "about across after agent agents announces artificial available based build building chat cloud "
@@ -717,7 +717,7 @@ def check_candidate(candidate, config, state_dir, cutoff, registry, policy, read
     if not source:
         raise Hold("采集来源已停用")
     category = trusted.get(signal["source_id"])
-    if category and source_priority(signal, registry, policy) != 0:
+    if category and source_priority(signal, registry, policy) != 0 and not matches:
         evidence = trusted_article(reader, signal, source, category, config, now_utc())
     else:
         try:

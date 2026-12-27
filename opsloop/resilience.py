@@ -20,7 +20,7 @@ import tempfile
 import uuid
 
 from . import production_receipt
-from .project_control import LIVE_ROOT, PROJECT, ProjectGate
+from .project_control import LIVE_ROOT, PROJECT, PUBLISH_RUNTIME, ProjectGate, read_json
 
 APP_SUPPORT = Path.home() / "Library" / "Application Support"
 LIVE_RUNTIME = APP_SUPPORT / "ContentResilience" / PROJECT
@@ -33,6 +33,45 @@ REMINDER_INTERVAL_SECONDS = 30 * 60
 MAX_RECOVERY_ATTEMPTS = 3
 MAX_RECOVERY_REMINDERS = 3
 WORK_TTL = timedelta(hours=36)
+
+
+def production_shortfall(worker, now, reset):
+    """Report a missed daily publish target from a fresh production check."""
+    selection = read_json(worker / "data/xhs-publish/daily-selection.json", {})
+    if (selection.get("status") != "no_qualified_draft" or selection.get("reset") != reset
+            or not selection.get("automatic_intake") or selection.get("verified_public") != 0
+            or selection.get("reserved") != 0):
+        return None
+    checked = datetime.fromisoformat(selection["checked_at"])
+    deadline = datetime.fromisoformat(selection["fallback_at"])
+    if (selection["date"] != now.astimezone(deadline.tzinfo).date().isoformat()
+            or not deadline <= checked <= now or now - checked > timedelta(minutes=15)):
+        return None
+    return {"account": selection["account"], "checked_at": selection["checked_at"],
+            "fallback_at": selection["fallback_at"], "remaining": selection["remaining"]}
+
+
+def control_model_errors(home, now, bot_name):
+    """Count recent streamed model errors from the Harness diagnostic receipt."""
+    path = home / "logs/diagnostics.jsonl"
+    counts = {"TIMEOUT": 0, "PI_AI_ERROR": 0}
+    since = int((now - timedelta(hours=1)).timestamp() * 1000)
+    until = int(now.timestamp() * 1000)
+    with path.open("rb") as log:
+        tail = max(0, path.stat().st_size - 128 * 1024)
+        log.seek(tail)
+        if tail:
+            log.readline()
+        for line in log:
+            try:
+                record = json.loads(line)
+            except (ValueError, UnicodeError):
+                continue
+            code, at = record.get("code"), record.get("time")
+            if (code in counts and type(at) is int and since < at <= until
+                    and record.get("bot") == bot_name and record.get("level") == "error"):
+                counts[code] += 1
+    return counts if sum(counts.values()) >= 3 else None
 
 # These are the states Harness actually uses for work that still needs attention.
 # ``paused`` and ``stopping`` are deliberately excluded: they can reflect a human
@@ -1422,6 +1461,22 @@ class Resilience:
                     current.append(alert)
                     if project.get("mode") == "running":
                         recoverable.append({**alert, "call": call})
+            if self.root == LIVE_ROOT and project["mode"] == "running":
+                now = datetime.fromtimestamp(at / 1000, timezone.utc)
+                try:
+                    shortfall = production_shortfall(PUBLISH_RUNTIME, now, project["lastResetAt"])
+                    if shortfall:
+                        current.append(self._alert("远朔每日精选", None, None, "daily_production_shortfall", at,
+                                                   shortfall, db=db))
+                except (OSError, KeyError, TypeError, ValueError):
+                    pass
+                try:
+                    errors = control_model_errors(self.home, now, "跨行业内容总控 Bot")
+                    if errors:
+                        current.append(self._alert("跨行业内容总控 Bot", None, None, "control_model_errors", at,
+                                                   errors, db=db))
+                except OSError:
+                    pass
             self._close_missing_alerts({item["alert_id"] for item in current}, at, db=db)
             db.execute("""INSERT INTO meta(key,value) VALUES('last_scan_at',?)
                 ON CONFLICT(key) DO UPDATE SET value=excluded.value""", (str(at),))

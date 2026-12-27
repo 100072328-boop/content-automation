@@ -238,6 +238,12 @@ def apply_review(args, ledger, config, now, reset, *, require_focus=False):
             raise ValueError("角度不存在")
         reason = candidate_review.required_text(args.reason, "撤回原因")
         reviewer = candidate_review.required_text(args.reviewer, "撤回人", 120)
+        expected = getattr(args, "expected_version", None)
+        if expected is not None and (expected < 1 or versions[-1]["version"] != expected):
+            if (versions[-1]["status"] == "withdrawn" and versions[-1]["version"] == expected + 1
+                    and versions[-1]["reason"] == reason and versions[-1]["reviewer"] == reviewer):
+                return versions[-1], False, captures
+            raise ValueError("复核角度版本已变化，请重新核验当前版本")
         if versions[-1]["status"] == "withdrawn":
             return versions[-1], False, captures
         record = {"status": "withdrawn", "version": versions[-1]["version"] + 1,
@@ -279,6 +285,7 @@ def main(argv=None):
     revoke.add_argument("angle_id")
     revoke.add_argument("--reason", required=True)
     revoke.add_argument("--reviewer", required=True)
+    revoke.add_argument("--expected-version", type=int, help="仅撤回本次核验的复核版本，防止误撤新版")
     parser.add_argument("--state-dir", type=Path, default=analyzer.BASE)
     args = parser.parse_args(argv)
     base = selection.store_root(selection.ROOT)

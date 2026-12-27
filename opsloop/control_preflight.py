@@ -8,7 +8,7 @@ import signal
 import sys
 from datetime import datetime, timezone
 
-from . import graphic_handoff, planning_handoff, quality_handoff, resilience, xhs_publish
+from . import audit_handoff, graphic_handoff, planning_handoff, quality_handoff, resilience, xhs_publish
 from .project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
 
 
@@ -17,8 +17,14 @@ def check_cycle(root=LIVE_ROOT, home=planning_handoff.HARNESS_HOME, worker=PUBLI
     state = gate.state()
     if state["mode"] != "running":
         return {"wake": False, "reason": "project_paused", "checks": {"project": state["mode"]}}
+    # A completed, version-bound source audit takes effect before downstream selection.
+    audited = audit_handoff.sync(root, home, datetime.now(timezone.utc), state["lastResetAt"])
+    if gate.state() != state:
+        return {"wake": True, "reason": "project_changed", "checks": {}}
     publication = xhs_publish.daily_pick(root, worker, nonblocking=True)
     checks = {"publication": publication["status"]}
+    if audited:
+        checks["source_audits_applied"] = audited
     if gate.state() != state:
         return {"wake": True, "reason": "project_changed", "checks": checks}
     if publication_only:
