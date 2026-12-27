@@ -1,0 +1,750 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "用单一环节的机械线稿解释堆叠",
+      "limit": "像真实芯片会暗示封装细节完整",
+      "treatment": "只做正视层线，深底不增加信息"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "用两种存储规格作为暗底并读对象",
+      "limit": "暗底双规格图鉴容易做成产品榜",
+      "treatment": "改成量产与送样阶段，不做排行榜"
+    },
+    "03": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 2,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "像素层块可表达8与12的计数",
+      "limit": "像素方式会弱化Gb与GB和针脚速率口径",
+      "treatment": "用正常字标单位，不模拟终端界面"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "以工程定位细线指向层数和时间节点，拆开容量、阶段、口径",
+      "limit": "删源样的网格、拼贴和色块，保留可追踪标注",
+      "treatment": "首图用同底线、可数层线和右侧大小字；双轨页明确只确认两个事件"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "手账式算式和两日期适于记忆",
+      "limit": "便签式外框会吞掉术语对照的空间",
+      "treatment": "只用正文和上下留白，不借贴纸"
+    },
+    "06": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "可用抽象剖面为主视觉，并以短注连接层数和基底",
+      "limit": "无本题权源实物，不能借真实银色芯片做主体",
+      "treatment": "黑底银层线，橙注仅标阶段和条件，不做透视"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 2,
+        "tone": 2,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "海报大字能突出8层开始量产",
+      "limit": "舞台的主次冲击会把12层误读成落后",
+      "treatment": "若用只能做发布大字，难承载阶段关系"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "产品教程适合拆解部件",
+      "limit": "没有可用实物图，不能伪造开箱或芯片照",
+      "treatment": "仅能换成不按比例的关系图"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "用浅纸大图支持同一件事的局部注释",
+      "limit": "此前模型稿已有浅纸两输出分流；本题要精确对准容量",
+      "treatment": "可用逐层示意，但不做故事截图或暖纸大幅案例帧"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "作品窗口能展示完整对象",
+      "limit": "户外作品不解释裸片和阶段",
+      "treatment": "只剩大幅窗口，删去造景后无额外收益"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "纸墨脚注可显式拆Gb与GB",
+      "limit": "若做术语表会失去12层未量产的阶段留白",
+      "treatment": "保留页脚归因，把层数与时间关系用主图表达"
+    },
+    "12": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "现场杂志可呈工业制造场景",
+      "limit": "没有许可产线/封装现场图",
+      "treatment": "不能用臆造的工厂或芯片实拍替代"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "大数字强调32GB和48GB",
+      "limit": "榜单语法暗示容量越大越好、量产是胜负",
+      "treatment": "只可用数字对照，且设清楚阶段语义"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 60.0,
+    "02": 80.0,
+    "03": 51.0,
+    "04": 100.0,
+    "05": 76.0,
+    "06": 90.0,
+    "07": 54.0,
+    "08": 74.0,
+    "09": 83.0,
+    "10": 43.0,
+    "11": 79.0,
+    "12": 40.0,
+    "13": 74.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "冷灰纸与蓝墨建立大标题与说明节奏。",
+      "红棕只作阶段、测量口径和局部标注。",
+      "批注靠近实际所指线条，保持结构与限定在一屏。"
+    ],
+    "avoid": "只看源样布局，不使用其图像、网格、票根、人物、标签、活动标识、第三彩色或拼贴框。"
+  },
+  "plans": [
+    {
+      "task": "拆算容量，首屏同时区分8层量产和12层送样。",
+      "question": "HBM4E为何8层先量产？",
+      "must_read": "SK海力士称，8层32GB先量产，12层48GB此前送样；8颗32Gb裸片合计32GB。",
+      "relation": "左中8条和12条抽象层线，从共同底线读层数；右侧分别标出整堆容量和阶段。底部另用算式解释Gb与GB。",
+      "disclosure": "厂商归因与日期留页眉；抽象示意不按比例，阶段与指标均标边界。",
+      "check_360": "检查主结论、缩写单位、轨端留空和指向；逐张读同版原图和360。",
+      "style_rule": "开放细线、无卡片、无装饰、字号分层；单独构图。",
+      "composition": "左中8条和12条抽象层线，从共同底线读层数；右侧分别标出整堆容量和阶段。底部另用算式解释Gb与GB。",
+      "focus": "拆算容量，首屏同时区分8层量产和12层送样。",
+      "reading_order": "左中8条和12条抽象层线，从共同底线读层数；右侧分别标出整堆容量和阶段。底部另用算式解释Gb与GB。",
+      "palette": "冷灰纸 #eef1f2、蓝墨 #183847、红棕 #ab4229 唯一强调；灰色说明。",
+      "fonts": "Noto Sans CJK SC 与 Noto Sans Mono CJK SC 两家族。"
+    },
+    {
+      "task": "比较两规格在6月、12月27日的阶段；解释客户需求是厂商给出的原因。",
+      "question": "6月送样，后来谁先量产？",
+      "must_read": "12层48GB于6月开始送样，公司同期准备8层；客户需求转向后，8层提前量产。量产级样品可用于验证，不等于验证完成或批量交付。",
+      "relation": "上端两个时间列，横向分别画两规格的事件轨；12层送样只放6月，不连到12月量产节点。下半展开原因与边界。",
+      "disclosure": "厂商归因与日期留页眉；抽象示意不按比例，阶段与指标均标边界。",
+      "check_360": "检查主结论、缩写单位、轨端留空和指向；逐张读同版原图和360。",
+      "style_rule": "开放细线、无卡片、无装饰、字号分层；单独构图。",
+      "composition": "上端两个时间列，横向分别画两规格的事件轨；12层送样只放6月，不连到12月量产节点。下半展开原因与边界。",
+      "focus": "比较两规格在6月、12月27日的阶段；解释客户需求是厂商给出的原因。",
+      "reading_order": "上端两个时间列，横向分别画两规格的事件轨；12层送样只放6月，不连到12月量产节点。下半展开原因与边界。",
+      "palette": "冷灰纸 #eef1f2、蓝墨 #183847、红棕 #ab4229 唯一强调；灰色说明。",
+      "fonts": "Noto Sans CJK SC 与 Noto Sans Mono CJK SC 两家族。"
+    },
+    {
+      "task": "读懂指标层级和器件构成，不用指标推整机。",
+      "question": "引脚速率不是整堆带宽",
+      "must_read": "厂商称每引脚超过16Gbps，较HBM4能效提升超过20%；采用1c DRAM、12nm基底裸片及先进MR-MUF封装，不外推整机。",
+      "relation": "左侧指标纵列；右下用抽象剖面关系展示堆叠在基底上及封装说明，尺寸和互连未画。",
+      "disclosure": "厂商归因与日期留页眉；抽象示意不按比例，阶段与指标均标边界。",
+      "check_360": "检查主结论、缩写单位、轨端留空和指向；逐张读同版原图和360。",
+      "style_rule": "开放细线、无卡片、无装饰、字号分层；单独构图。",
+      "composition": "左侧指标纵列；右下用抽象剖面关系展示堆叠在基底上及封装说明，尺寸和互连未画。",
+      "focus": "读懂指标层级和器件构成，不用指标推整机。",
+      "reading_order": "左侧指标纵列；右下用抽象剖面关系展示堆叠在基底上及封装说明，尺寸和互连未画。",
+      "palette": "冷灰纸 #eef1f2、蓝墨 #183847、红棕 #ab4229 唯一强调；灰色说明。",
+      "fonts": "Noto Sans CJK SC 与 Noto Sans Mono CJK SC 两家族。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "work_ref": "#W572",
+        "round": 1,
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_1_科技薯_来自小红书网页版.jpg",
+        "snapshot": "33c3db12ac458e626ff2241754adc5823a97666beec3097d28e27337a6fe76d5",
+        "image_sha256": [
+          "5e8da8335cc79105b2c64ff04f23a9d174f0b331d1f86913761846e7d9530ad7",
+          "7551556bb88d8c4448a9ebea99f2b706ab64babca221db3124f797ff180e6109",
+          "0b41ce8a0ad9a15e4003c87889c911fe1347d3c8c32dde28538164b4dc68152b"
+        ],
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "首屏读得到型号、量产与送样对比；右组12条与左组8条实际可数，主题不是抽象科技口号。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "两家族字体；蓝墨为主，暖红棕指关键阶段和数值；各页灰底和辅助线稳定。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1共同底边，P2日期两纵基线左短右长，P3指标及标注用错位而不遮挡；不同阅读结构。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "P1左右线组宽度不同，单颗说明在360较小而仍可读；页脚明确不按比例，避免把条宽读成物理尺寸。原图和360的单位、符号与线距完整。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "原图8/12线数与图下标签一致；P2将未知12层12月阶段留空；P3基底与DRAM引线不串位。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "三张360实查均无裁切或重叠，最小术语处仍读得到b/B、MR-MUF及脚注。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "实读三页，32Gb、32GB、48GB、>16 Gbps、>20%、1c、12nm、先进MR-MUF大小写和单位均如记录。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "标题、正文、卡图、预览文案不出现来源URL、链接、二维码或同名分节；机构名归因保留。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "核对SK海力士原始公告正文：8-High 32GB量产、每颗32Gb、12-High 48GB 6月送样、同期准备8层、按客户需求提前；1c、12nm、Advanced MR-MUF、每引脚和能效口径一致。8比特=1字节是解释，不是新增厂商数据。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文开头12月27日SK海力士宣布，三张页眉SK海力士公告，正文和P3页脚明确指标与基底披露皆厂商口径。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1 8层量产和12层送样分列，P2 量产级样品可供客户验证，与验证完成和批量交付均分开。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不写8层全面优于12层，不推整堆带宽、整机能效、良率、实际供货规模；未宣称产品验证完成。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P1与P3抽象层线，P2时间线；画面全部由本地字形和几何线绘制，不用原厂图，也不画有具体外观或尺寸的物件。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "三页真实可见脚注分别为抽象不按比例、阶段区别、构成关系非实物。机构归因在页眉，不留外链。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "三张PNG实渲染且各自打开，非占位图；不含旧包图和外部素材。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "01容量与层数、02为什么8层先量产、03指标和工艺。三页分别讲口径、时间事件和指标边界，不另凑总结页。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题19、正文含话题433 UTF-16码元；实渲1080×1440三页与同版360×480。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "选「SK海力士HBM4E：为何8层先量产？」而非只报容量或只报能效；首屏补12层此前送样，正文首段与P2用厂商给出的客户需求原因作答。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "首段区分事件和规格，第二段换算，第三段拆开验证与交付，第四段注明厂商指标和构成。不含引用原句、营销或预测。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "无AI参与说明、链接、默认CTA、采购或投资建议。示意非实物与厂商指标非整机实测都是事实限定。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "逐张实开原图及360：首屏同见SK海力士公告、HBM4E、为何8层先量产及红棕字「8层量产，12层此前送样」。中段从共同底边数出左8条/右12条，没有附加线冒充层数；左32GB进入量产，右48GB 6月开始送样。底部可见8 × 32 Gb ÷ 8 = 32 GB，小写b、大写B和单颗注释均可识别。左组较宽只是排版，页脚明确抽象层数示意不按比例。",
+            "visual_five_checks": [
+              "页内开放，标题、层线组与算式用留白和两条细线分隔，无圆角、卡托或阴影。",
+              "8和12条线用于计数，非肌理或点阵装饰；没有渐变或发光。",
+              "大标题左轴，下方两个不等宽的层数组共享底边，先扫阶段，后读容量换算。",
+              "蓝墨主色、红棕只强调阶段结论及32GB，冷灰底和灰注；两家族。",
+              "首图是可数层形与算式对照，不是线性时间轨或指标列表。"
+            ],
+            "mobile_sha256": "62caf8cde8a8d974fa31736544e222787b412dc6817159e2d99a9e33e7d4f7e2"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "逐张实开原图及360：两日期列从左到右为6月、12月27日，12层48GB的线在6月送样后结束，8层32GB同列先准备后提前量产。下方SK海力士称客户需求转向8层32GB，红棕量产级样品可供客户验证；接着明确不等于验证完成，也不等于批量交付。两条线与各轨末行不粘，12层右侧没有多画未知事件。",
+            "visual_five_checks": [
+              "时间轴是两条开放水平线，无卡片或色块容器。",
+              "短轨与长轨只表达已知事件末端，不以阴影、芯片外形装饰。",
+              "六月份两事件对齐同一竖向基线，右侧12层留白，轨下有间距讲原因与验证。",
+              "红棕只强调8层提前量产和客户验证，蓝墨为信息主体，两家族。",
+              "本页用按日期两轨，不把首图层线组当时间线。"
+            ],
+            "mobile_sha256": "b7340c8f0f246f3a8652a5b7e50422f80504e44273dc7dfae15bf4864245effa"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "逐张实开原图及360：>16 Gbps旁是每引脚速率，不是整堆带宽；>20%同一行是较HBM4能效提升，不是整机能效实测。下半八条蓝色层线与下方红棕基底表示构成，标签指向1c DRAM堆叠与12nm基底裸片，先进MR-MUF以封装方式标注，没有画伪接线或实际针脚；厂商称基底工艺考虑性能、质量、供货稳定。页脚标不是实物或工程图。",
+            "visual_five_checks": [
+              "指标与构成用细线隔开，无圆角面板、悬浮阴影。",
+              "两引线分别连接层组和基底，裸片矩形与线条只表达组成关系。",
+              "左边橙棕数字、右边口径；下半相反由左侧图示引到右侧注；标签不压线。",
+              "蓝墨主色、红棕注两个指标和基底，灰底中性色，两家族。",
+              "本页是口径并读加局部构成图，既不复用双规格层数对照，也不复用时间轨。"
+            ],
+            "mobile_sha256": "a9eaccbe361d46ee8b807d14444f7e14d4e57ab7b252cc755847df4a114ed767"
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "5e8da8335cc79105b2c64ff04f23a9d174f0b331d1f86913761846e7d9530ad7",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图两组水平短线分别8和12条，底部是大字和算式；无芯片外观或组件轮廓。",
+            "no_object_reason": "抽象层数对照，不构成实际封装或实际宽度示意。"
+          },
+          {
+            "page": 2,
+            "sha256": "7551556bb88d8c4448a9ebea99f2b706ab64babca221db3124f797ff180e6109",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图仅文字、日期、两根轨线与页脚，无产品形体。",
+            "no_object_reason": "用时间轨表示公告阶段，不使用设备、建筑或人物。"
+          },
+          {
+            "page": 3,
+            "sha256": "0b41ce8a0ad9a15e4003c87889c911fe1347d3c8c32dde28538164b4dc68152b",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图下半从8根水平线到1根粗色线，右侧两根细线是文字引线；上半为指标。",
+            "no_object_reason": "为抽象图例性质的二维构成关系，未绘制实际芯片外形、物理尺寸、封装边界或互连接线。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W572",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-27T12:48:09+00:00",
+          "verification_basis": "原样复制W560已核验的三款Noto OTF和OFL 1.1原文；重算SHA-256逐项核对。以字体检查工具直接读取实际OTF family、style、version和OFL通知。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "从W560交付包复制SIL OFL 1.1完整原文并按其清单复算SHA-256。",
+            "available_channels": "W572图文的本地PNG栅格化与本地审阅稿许可证据，若对外分发字体仍需遵守OFL。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-27T12:48:09+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W572本地Pillow：标题和关键容量、阶段与指标",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-27T12:48:09+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W572本地Pillow：正文和图注",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-27T12:48:09+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W572本地Pillow：模型号、页码、算式和时间轴数值",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W572三张本地内审PNG栅格化；内部包附未修改原件和全文许可，不作外部字体分发。",
+            "rasterization_statement": "本地Python 3 + Pillow ImageFont.truetype仅将Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形在运行时栅格化为1080×1440 RGB PNG像素；字形未以字体文件、subset或嵌入资源写入PNG/HTML，读者无需安装字体。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "7464c6ce11781aff7e0c2d7ec7471e9a78792bd464e0577b6d207e81bfca8354"
+        },
+        "ai_mainline_review": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "逐张实开原图及360：首屏同见SK海力士公告、HBM4E、为何8层先量产及红棕字「8层量产，12层此前送样」。中段从共同底边数出左8条/右12条，没有附加线冒充层数；左32GB进入量产，右48GB 6月开始送样。底部可见8 × 32 Gb ÷ 8 = 32 GB，小写b、大写B和单颗注释均可识别。左组较宽只是排版，页脚明确抽象层数示意不按比例。"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "逐张实开原图及360：两日期列从左到右为6月、12月27日，12层48GB的线在6月送样后结束，8层32GB同列先准备后提前量产。下方SK海力士称客户需求转向8层32GB，红棕量产级样品可供客户验证；接着明确不等于验证完成，也不等于批量交付。两条线与各轨末行不粘，12层右侧没有多画未知事件。"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "逐张实开原图及360：>16 Gbps旁是每引脚速率，不是整堆带宽；>20%同一行是较HBM4能效提升，不是整机能效实测。下半八条蓝色层线与下方红棕基底表示构成，标签指向1c DRAM堆叠与12nm基底裸片，先进MR-MUF以封装方式标注，没有画伪接线或实际针脚；厂商称基底工艺考虑性能、质量、供货稳定。页脚标不是实物或工程图。"
+          }
+        ],
+        "render_source": {
+          "path": "work/W572-HBM4E堆叠与量产/HBM4E图文制作.py",
+          "sha256": "2402ea5a1d370648ce9ead2d996590546205ad750acc7eebaedf0d16cf82665a",
+          "engine": "本地 Pillow 11.3.0，字形、直线与平面图例"
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "33c3db12ac458e626ff2241754adc5823a97666beec3097d28e27337a6fe76d5",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "5e8da8335cc79105b2c64ff04f23a9d174f0b331d1f86913761846e7d9530ad7"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "7551556bb88d8c4448a9ebea99f2b706ab64babca221db3124f797ff180e6109"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "0b41ce8a0ad9a15e4003c87889c911fe1347d3c8c32dde28538164b4dc68152b"
+      }
+    ],
+    "selection_scores": {
+      "01": 60.0,
+      "02": 80.0,
+      "03": 51.0,
+      "04": 100.0,
+      "05": 76.0,
+      "06": 90.0,
+      "07": 54.0,
+      "08": 74.0,
+      "09": 83.0,
+      "10": 43.0,
+      "11": 79.0,
+      "12": 40.0,
+      "13": 74.0
+    },
+    "selected": "04",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W560",
+          "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+        },
+        {
+          "work": "W554",
+          "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+        },
+        {
+          "work": "W549",
+          "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+        },
+        {
+          "work": "W542",
+          "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+        },
+        {
+          "work": "W524",
+          "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+        },
+        {
+          "work": "W518",
+          "manifest_sha256": "9c91598a7c889a13ba23a6149382fb97655492009da2a666bd07657a05c4a956"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W560",
+          "by_page": [
+            0.343,
+            0.704,
+            0.209
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W554",
+          "by_page": [
+            0.268,
+            0.801,
+            0.367
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W549",
+          "by_page": [
+            0.121,
+            0.568,
+            0.441
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W542",
+          "by_page": [
+            0.194,
+            0.34,
+            0.327
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W524",
+          "by_page": [
+            0.031,
+            0.547,
+            0.227
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W518",
+          "by_page": [
+            0.034,
+            0.661,
+            0.312
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "matching": {
+    "method": "content-first-v2",
+    "reader_goal": "理解8层32GB先量产而12层48GB此前送样，不把阶段当作优劣，并分清Gb、GB及每引脚速率。",
+    "structure": "explain",
+    "anchor": "客户对容量和堆叠层数的需求转向8层32GB",
+    "trials": {
+      "04": {
+        "cover": "浅灰纸正视层线对照，层数共底、容量靠右，阶段独立读，末段算式。",
+        "key_card": "双轨同时间列，下方单列厂商理由与验证边界；12层轨停于送样。",
+        "reader_check": "360下直接比线数并将阶段贴在对应规格旁，不混淆12层和宣布量产。"
+      },
+      "06": {
+        "cover": "黑底双组银色横截层，只以橙注标8层量产；容量大字靠右。",
+        "key_card": "转浅底，剖面线索上移，日期与双轨事件另留短段。",
+        "reader_check": "典型银色物件会让读者以为是器件定尺图，转浅底后又须重建节奏；采用04非写实批注。"
+      }
+    },
+    "decision": "两案同题试排：04正视层线加显式事件标注更容易并读，不需要假定真实封装；06可保留思路但实物为重的页面不如本题二维对照准确。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W560",
+        "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+      },
+      {
+        "work": "W554",
+        "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+      },
+      {
+        "work": "W549",
+        "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+      },
+      {
+        "work": "W542",
+        "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+      },
+      {
+        "work": "W524",
+        "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+      },
+      {
+        "work": "W518",
+        "manifest_sha256": "9c91598a7c889a13ba23a6149382fb97655492009da2a666bd07657a05c4a956"
+      }
+    ],
+    "concept": "同底线双层数条线、二规格时间轨、单页指标加抽象剖面各异。",
+    "contrasts": {
+      "W560": "暖纸版先问模型收尾，下接两条输出状态，内页为生成分叉/评测表；本题用同底线8和12条层线、独立规格阶段轨与剖面关系。",
+      "W554": "近期首图突出≥3门槛，内页短刻度把8张并为1款；本题首图是两个可数层组，图下换算Gb与GB，不画硬件数量门槛或成绩表。",
+      "W549": "近期以保存/校验/回退的节点流组织；本题是有日期的两规格并轨，没有流程节点条件分支。",
+      "W542": "深底图用带测量轴柱、折线表达训练效能；本题既无测量轴也不画整机性能趋势，重点为堆叠和量产边界。",
+      "W524": "冷纸大字围绕持续任务时长和验收约束；本题左中堆层、右侧阶段，第二页两规格上下横向读日期，不画时长连续性对照。",
+      "W518": "暖纸密集术语映射和成本问答四动作；本题层线可数、阶段双轨留空、两指标按口径隔离，无术语映射。"
+    }
+  }
+}
