@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T16:50:20+08:00",
+  "updated_at": "2026-12-27T21:06:11+08:00",
   "records": [
     {
       "work_ref": "W221",
@@ -103,6 +103,34 @@
       ],
       "order_control": {
         "old_work_ref": "W530",
+        "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
+    },
+    {
+      "work_ref": "W572",
+      "flow_ref": "FLOW-20261227-9005842380240664",
+      "angle_ref": "rss-angle-sk-hynix-hbm4e-20261227-original@1",
+      "delivery_dir": "交付/W572-FLOW-20261227-9005842380240664",
+      "title": "SK海力士HBM4E：为何8层先量产？",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "evidence": {
+        "manifest": "交付/W572-FLOW-20261227-9005842380240664/成品清单.json",
+        "manifest_sha256": "30035cb3caec54fcaa9c6b022fe788a1e580377a17fcfb699d35036c959e194c",
+        "reviewed_at": "2026-12-27T21:06:11+08:00",
+        "quality_receipt": "data/quality-receipts/W573-e0498635ae1bcf2d955761a3045eb3cbdcf0cd4e3f677cb98c22d8a3b1a0cd61.json",
+        "quality_receipt_sha256": "e0498635ae1bcf2d955761a3045eb3cbdcf0cd4e3f677cb98c22d8a3b1a0cd61"
+      },
+      "findings": [
+        {
+          "check": "editorial_focus",
+          "state": "fail",
+          "detail": "W573-AI-01（C02（核对工程解释口径）、C03（正文与关键页同步））：稿件解释了层数、量产先后和器件指标，但正文只在话题标签出现AI，关键页也未交代规格与AI加速器运行训练或推理工作负载的关系。原公告正文指出HBM堆是扩展AI加速器的部件；不能只以产品名和标签替代实际工程影响。 验收：正文及至少一张关键页补清一项可验证、带条件的AI工程影响，例如单堆容量对推理权重或KV缓存驻留的约束，明确还取决于单卡总HBM、模型及部署，不外推实际吞吐、整机能效、任一规格胜负或客户验证。若新增非原公告事实，补可核对出处并区分工程解释与本次厂商披露。先核对工程解释口径与已绑定原公告；若需新增主张证据，按正式证据补充及策划核验流程办理。"
+        }
+      ],
+      "order_control": {
+        "old_work_ref": "W572",
         "new_order_status": "NOT_CREATED",
         "restore_old_order_publish_eligibility": false
       }

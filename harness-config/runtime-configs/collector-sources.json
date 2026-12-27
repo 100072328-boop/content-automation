@@ -10186,6 +10186,7 @@
         "role": "primary"
       },
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_feed_bytes": 4000000,
       "max_requests_per_day": 3,
       "name": "METR 官方研究 RSS",
       "platform_id": "web",
@@ -10193,8 +10194,7 @@
       "poll_priority": 86,
       "refresh_interval_seconds": 28800,
       "source_id": "metr-official-rss",
-      "url": "https://metr.org/feed.xml",
-      "max_feed_bytes": 4000000
+      "url": "https://metr.org/feed.xml"
     }
   ]
 }
