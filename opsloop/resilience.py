@@ -51,6 +51,23 @@ def production_shortfall(worker, now, reset):
             "fallback_at": selection["fallback_at"], "remaining": selection["remaining"]}
 
 
+def uncertain_publications(worker):
+    """Surface real submitted jobs that still lack authoritative platform results."""
+    for path in sorted((worker / "data/xhs-publish/attempts").glob("xhs-W*.json")):
+        if path.name.endswith(".baseline.json"):
+            continue
+        try:
+            receipt = read_json(path, {})
+            if (receipt.get("status") == "UNKNOWN" and not receipt.get("archived")
+                    and (receipt.get("commit_at") or "publish_submit" in receipt.get("consumed", []))):
+                if receipt.get("job_id") != path.stem or not receipt.get("work"):
+                    continue
+                yield {key: receipt.get(key) for key in ("job_id", "work", "account_id", "attempted_at",
+                           "last_checked_at", "reason", "submission_reason", "reconcile_reason")}
+        except (OSError, ValueError, AttributeError, TypeError):
+            continue
+
+
 def control_model_errors(home, now, bot_name):
     """Count recent streamed model errors from the Harness diagnostic receipt."""
     path = home / "logs/diagnostics.jsonl"
@@ -1470,6 +1487,9 @@ class Resilience:
                                                    shortfall, db=db))
                 except (OSError, KeyError, TypeError, ValueError):
                     pass
+                for receipt in uncertain_publications(PUBLISH_RUNTIME):
+                    current.append(self._alert(receipt["job_id"], receipt["work"], None,
+                                               "publication_uncertain", at, receipt, db=db))
                 try:
                     errors = control_model_errors(self.home, now, "跨行业内容总控 Bot")
                     if errors:

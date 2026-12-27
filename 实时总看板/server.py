@@ -994,6 +994,7 @@ MONITOR_ALERT_TYPES = {
     "handoff_not_picked": ("交接待接单", "warning"),
     "receipt_not_delivered": ("处置回执未送达", "warning"),
     "daily_production_shortfall": ("已过保底时间，暂无合格待发稿", "warning"),
+    "publication_uncertain": ("已尝试发布，平台结果待核验", "critical"),
     "control_model_errors": ("总控模型近一小时多次调用失败", "warning"),
 }
 RECOVERY_TYPES = {

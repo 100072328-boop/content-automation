@@ -91,6 +91,21 @@ class ResilienceTest(unittest.TestCase):
         path.write_text(json.dumps(dict(data, status="registered", reserved=1)))
         self.assertIsNone(resilience_module.production_shortfall(worker, checked, None))
 
+    def test_unknown_submission_remains_visible_until_reconciled(self):
+        worker = self.root / "worker"
+        attempts = worker / "data/xhs-publish/attempts"
+        attempts.mkdir(parents=True)
+        committed = {"job_id": "xhs-W1", "work": "W1", "status": "UNKNOWN",
+                     "consumed": ["publish_submit"], "reason": "WAIT_RESULT_UNCONFIRMED"}
+        path = attempts / "xhs-W1.json"
+        path.write_text(json.dumps(committed))
+        (attempts / "xhs-W2.json").write_text(json.dumps(dict(committed, job_id="xhs-W2", work="W2", consumed=[])))
+        (attempts / "xhs-W1.baseline.json").write_text("[]")
+        receipts = list(resilience_module.uncertain_publications(worker))
+        self.assertEqual([receipt["work"] for receipt in receipts], ["W1"])
+        path.write_text(json.dumps(dict(committed, status="VERIFIED_PUBLIC", archived=True)))
+        self.assertEqual(list(resilience_module.uncertain_publications(worker)), [])
+
     def test_control_model_alert_counts_only_recent_project_bot_errors(self):
         path = self.home / "logs/diagnostics.jsonl"
         path.parent.mkdir()
