@@ -199,14 +199,14 @@ def material_snapshot(root, timing, now, reset):
     }
 
 
-def summarize(snapshot):
+def summarize(snapshot, *, extra_evidence_fields=()):
+    fields = ("claim_ref", "claim", "status", "publisher", "source_url",
+              "source_published_at", "source_locator", "rights_conditions")
     evidence = {}
     for row in snapshot["records"]:
         for item in row["evidence"]:
-            evidence[item["claim_ref"]] = {
-                key: item[key] for key in ("claim_ref", "claim", "status", "publisher", "source_url",
-                                          "source_published_at", "source_locator", "rights_conditions")
-            }
+            evidence[item["claim_ref"]] = {key: item[key] for key in fields}
+            evidence[item["claim_ref"]].update({key: item.get(key) for key in extra_evidence_fields})
     return {
         "week_start": snapshot["week_start"], "week_end": snapshot["week_end"],
         "partial": snapshot["partial"], "raw_count": snapshot["raw_count"],
@@ -675,10 +675,15 @@ structure_basis（该结构为什么适合本次主题、受众、场景和信�
 
 
 def quality(snapshot, candidate, article):
-    evidence = summarize(snapshot)["evidence"]
+    evidence = summarize(snapshot, extra_evidence_fields=("rights_kind", "rights_scope", "rights_basis"))["evidence"]
     result = model("C05 质检 Bot", """独立质检这篇公众号文章，检查逐段事实与证据、归因、重大事实/高风险内容、
 推断及适用限制、观点独立性、业务价值、原创表达、品牌口吻、引用与许可。rendered_sources 是内部证据，用于核对事实、归因与许可，
 不得要求把原文链接加入读者可见内容。检查标题、摘要、正文、封面和尾注没有来源链接，也不出现「来源」或「参考来源」分节。
+同时核对 rights_kind、rights_scope、rights_basis 和 rights_conditions。选题程序生成的项目事实转述约定使用
+documented_editorial_basis 和 fact_paraphrase，rights_basis 标明「项目现行事实转述依据」。当其条件原文为
+「保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。」时，按周刊规则检查
+读者可见稿是否归因到首发机构，以及内部证据是否保留原文地址。该模板措辞本身不构成权利方要求公开链接的证据。
+实际的权利方条款、需另核的引文和素材、缺失或不明确的许可仍按原要求检查，有明确冲突或需人工确认时不得通过。
 检查标题准确清晰、有吸引力且题文一致，内容以分享与分析为主，仅在确有需要时有建议，正文无 AI 参与说明。证据不足、事实错误、高风险待人工不得通过。返回
 pass（布尔值）、checks（facts、insight、originality、rights、risk、structure 六项分别为 true/false）、
 issues（具体问题字符串数组）、requires_human（布尔值）。

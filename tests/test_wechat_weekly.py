@@ -494,6 +494,27 @@ class WeeklyRuleTests(unittest.TestCase):
         self.assertFalse(result["expression_review"]["pass"])
         self.assertTrue(any("疑问句" in issue for issue in result["issues"]))
 
+    def test_quality_receives_rights_provenance_and_respects_human_review(self):
+        snapshot = self.snapshot()
+        evidence = snapshot["records"][0]["evidence"][0]
+        evidence.update(rights_kind="documented_editorial_basis", rights_scope="fact_paraphrase",
+                        rights_basis="项目现行事实转述依据", rights_conditions="另有权利方条款需人工核实")
+        review = {
+            "pass": False,
+            "checks": {key: key != "rights" for key in ("facts", "insight", "originality", "rights", "risk", "structure")},
+            "issues": ["权利方条款需人工核实"],
+            "requires_human": True,
+        }
+        with patch.object(weekly, "model", return_value=review) as model:
+            result = weekly.quality(snapshot, {"id": "c1"}, self.expression_article(refs=[evidence["claim_ref"]]))
+
+        payload = model.call_args.args[2]
+        supplied = payload["evidence"][evidence["claim_ref"]]
+        for field in ("rights_kind", "rights_scope", "rights_basis", "rights_conditions", "source_url"):
+            self.assertEqual(supplied[field], evidence[field])
+        self.assertFalse(result["pass"])
+        self.assertTrue(result["requires_human"])
+
     def test_issue_quality_cannot_override_template_question_packaging(self):
         first = self.expression_article(title="企业为什么开始重新评估模型成本")
         second = self.expression_article(
