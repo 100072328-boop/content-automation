@@ -1,0 +1,753 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 3
+      },
+      "evidence": "三输入和输出可转机械线迹",
+      "limit": "不需要科技硬件形体",
+      "treatment": "用剖线表示预训练输入，但会让读者误会是组件"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "暗色图鉴适合并读定义和数据范围",
+      "limit": "多型号列表会割断一个访谈主题",
+      "treatment": "把三输入做全幅青标，把判断与路线分篇"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "像素块可表达语料流",
+      "limit": "主语与边界复杂，仿终端有误读风险",
+      "treatment": "做短像素槽接入拟合，但不画真实界面"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "工程拉线有助解释三输入、预测与样本边界",
+      "limit": "近六主题三次使用，浅灰批注相似",
+      "treatment": "以线束和范围标注表示输入，不拆成三个白卡"
+    },
+    "05": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "手账适合记住限定词",
+      "limit": "胶带便签与话题不合，手机容易丢限定",
+      "treatment": "手写式批注强调公开和可爬取，不用拼贴"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "层级剖图有局部主角",
+      "limit": "需要实物感却没有真实部件",
+      "treatment": "仅用截面线说明供给范围，但不拟实"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "访谈叙事可用单人演讲式框架",
+      "limit": "无授权人物图，金色舞台易放大权威",
+      "treatment": "只用讲题排布聚焦问题，无现场肖像"
+    },
+    "08": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "可把路径写成方法流程",
+      "limit": "没有产品教程或实物；会像推荐",
+      "treatment": "将蒸馏仅标为受访者流程不提供步骤"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "以图鉴中的大范围示意解释不是全部数据",
+      "limit": "暖纸巨题和近日输出稿近似",
+      "treatment": "用放大的数据范围叠序并说明非按比例"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "可抽象为探索路径",
+      "limit": "无户外或可见作品窗口",
+      "treatment": "只可将路线变成展示窗口，丢失预训练定义"
+    },
+    "11": {
+      "grades": {
+        "task": 5,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "专访有适合纸墨编辑的主语和观点范围",
+      "limit": "历史样本实物书法不可搬，近期多浅底封面",
+      "treatment": "置主语边注，放大限定词逐层递进，三输入挪至内页式侧栏"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 1,
+        "mobile": 3
+      },
+      "evidence": "杂志图可锚定专访场景",
+      "limit": "无授权实拍或肖像",
+      "treatment": "不假造现场，退为纯文字会失去照片型风格"
+    },
+    "13": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "银白大字把定义输入、数据范围及融合路径作同口径分组",
+      "limit": "不借排名和成绩，无样本原图，仅历史观察",
+      "treatment": "亮黄信息始终指向限定：同增、特指、非实测；三页用合流、范围递进、路线三种组织"
+    }
+  },
+  "selected": "13",
+  "selection_scores": {
+    "01": 65.0,
+    "02": 80.0,
+    "03": 59.0,
+    "04": 88.0,
+    "05": 68.0,
+    "06": 72.0,
+    "07": 66.0,
+    "08": 60.0,
+    "09": 83.0,
+    "10": 47.0,
+    "11": 92.0,
+    "12": 58.0,
+    "13": 97.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+    "rules": [
+      "银白大尺度字组搭建同口径的信息入口。",
+      "用唯一信号黄标短限定而非画整片装饰。",
+      "色阶之外，以位置递进、字阶和有向汇合区分信息。"
+    ],
+    "avoid": "登记样本仅历史观察，无原图；不复制排行榜、项目标签、名次、短签框、源标识或示例文案。"
+  },
+  "plans": [
+    {
+      "task": "首屏同时交代专访问题和她所用的预训练定义。",
+      "question": "训练数据不够了？",
+      "must_read": "钛媒体专访中，杨红霞谈的是公开可爬取的高质量数据。她把Scaling Law解释为：高质量数据、算力、参数同步扩大，拟合规模与性能关系，预测增益。",
+      "relation": "高质量数据、算力、参数并行，不做排名，无量值；结论为定义非本次实验。",
+      "composition": "上方标题与归因，下方放大三项预训练输入，左列通过三条线汇到右侧「拟合关系→预测增益」，最下补小结；不画数据曲线。",
+      "focus": "首屏同时交代专访问题和她所用的预训练定义。",
+      "reading_order": "上方标题与归因，下方放大三项预训练输入，左列通过三条线汇到右侧「拟合关系→预测增益」，最下补小结；不画数据曲线。",
+      "disclosure": "标出钛媒体专访与杨红霞；图为概念关系而非实验。",
+      "check_360": "同版手机实际辨标题、限定、分支和字号，不以颜色单独区分。",
+      "style_rule": "开放式非对称排版、信息用线，不用卡片、渐变或装饰。",
+      "palette": "炭黑底#191919、银白主字#F2F1EB与中性灰、信号黄#EBD047唯一强调。",
+      "fonts": "Noto Sans CJK SC 与 Noto Sans Mono CJK SC。"
+    },
+    {
+      "task": "解释受访者判断只指公开可爬取项，并非全部高质量数据。",
+      "question": "受限的是哪类数据？",
+      "must_read": "杨红霞判断，供给受限指公开互联网上可爬取的高质量数据；不是所有高质量数据，也不足以从专访断言 Scaling Law 成立或失效。",
+      "relation": "缩进只表示范围依次收窄，不是数量、耗尽曲线或覆盖比例。",
+      "composition": "相继右缩进的三阶范围标注分别为公开互联网、可爬取、高质量；亮黄长横句在下方告知是她的供给判断，页末分两层解释不能外推。",
+      "focus": "解释受访者判断只指公开可爬取项，并非全部高质量数据。",
+      "reading_order": "相继右缩进的三阶范围标注分别为公开互联网、可爬取、高质量；亮黄长横句在下方告知是她的供给判断，页末分两层解释不能外推。",
+      "disclosure": "标出钛媒体专访与杨红霞；图为概念关系而非实验。",
+      "check_360": "同版手机实际辨标题、限定、分支和字号，不以颜色单独区分。",
+      "style_rule": "开放式非对称排版、信息用线，不用卡片、渐变或装饰。",
+      "palette": "炭黑底#191919、银白主字#F2F1EB与中性灰、信号黄#EBD047唯一强调。",
+      "fonts": "Noto Sans CJK SC 与 Noto Sans Mono CJK SC。"
+    },
+    {
+      "task": "从已有领域模型到后训练，区分路线主张与实测。",
+      "question": "模型融合是哪一段？",
+      "must_read": "据钛媒体同篇专访，杨红霞提出融合已有领域模型，将她所述方案归为后训练，以模型蒸馏为核心；它不是预训练扩展规律，也不是普遍有效的实测结论。",
+      "relation": "两支象征不同已有模型而不限定数量，连线只表达路径，无参数合并操作或实验结果。",
+      "composition": "中部左侧两条领域模型以抽象线汇入右侧「后训练」，亮黄字把模型蒸馏标成她所述方案核心；下方开放列用参与模型、任务、基线、评估口径收束。",
+      "focus": "从已有领域模型到后训练，区分路线主张与实测。",
+      "reading_order": "中部左侧两条领域模型以抽象线汇入右侧「后训练」，亮黄字把模型蒸馏标成她所述方案核心；下方开放列用参与模型、任务、基线、评估口径收束。",
+      "disclosure": "标出钛媒体专访与杨红霞；图为概念关系而非实验。",
+      "check_360": "同版手机实际辨标题、限定、分支和字号，不以颜色单独区分。",
+      "style_rule": "开放式非对称排版、信息用线，不用卡片、渐变或装饰。",
+      "palette": "炭黑底#191919、银白主字#F2F1EB与中性灰、信号黄#EBD047唯一强调。",
+      "fonts": "Noto Sans CJK SC 与 Noto Sans Mono CJK SC。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "work_ref": "#W583",
+        "round": 1,
+        "reference_path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+        "snapshot": "513a29fee3b3c394a6b550572f1610b783d74ebd35cef0ea405613ef89b409e9",
+        "image_sha256": [
+          "074e4da0c4095214d258ee98e828094357bfa7bd094da0a990e8fd0398d1cad8",
+          "70d146187bcd76baaa68c645cbd48325942e0627ff13103cbcb49cb132818030",
+          "69bff37c5435de2443bd1b5eddb176c50b20f14e4869aa95928ef391a0b43a9d"
+        ],
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "360下首屏主问与归因后立即出现公开可爬取的限定，中心汇流撑住主视觉。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "银白大字与黄色限定分工清楚；黑底与灰说明稳定，两家族。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1左侧输入右预测；P2范围按阶梯下沉；P3左两支右大字，底部评估条件单列。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "页码、脚注在360字号最小，仍可读；P1拟合关系与预测增益的窄竖箭头仍有独立留白，未贴字。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "原图三个输入实际可见、范围无数值坐标、后训练图无规模或性能断言。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实际打开逐张360，受限的语义、Scaling Law、模型蒸馏与后训练均清楚，无裁切。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "三页原图和360实读：同步扩大、拟合关系、预测增益、公开互联网与可爬取、模型蒸馏和后训练未断字；归因、日期、脚注逐页可见。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "读者可见只保留钛媒体、杨红霞与日期；无超链接、二维码或来源分节。内部才登记报道URL。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "核对专访中定义与供给原段，以及第04节谈融合训练好的领域模型、第05节称其为后训练且核心是模型蒸馏。只转述她所谈方案，不概括全部模型融合，不转录性能数字。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文开头为钛媒体刊发对杨红霞的专访，P1与P2以她的说法呈现，P3图上归因该专访方案。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "P1是预训练定义示意，P2是受访者的数据判断，P3是所述后训练探索；没有把任何一环写成已独立验证。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "数据限公开互联网上可爬取的高质量数据；专访不足以判定Scaling Law是否成立，融合效果保留口径和基线条件，无具体训练步骤。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "三个示意用斟酌过的词阶和线条；没有曲线、排名、仿画现场或取用原文章图片。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "逐图可见脚注指明概念示意、不代表数量/比例或实测；无营销话术或外链。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "三张都是新PNG渲染，身份是抽象关系图，无历史成品像素、占位或外部图。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "三张分别解释规律、范围、路线；删一张会混淆供给与定义或路线，不再堆总结页。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题16，正文含标签434 UTF-16码元；三张1080×1440与逐张360宽预览。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "选钛媒体专访：杨红霞谈训练数据瓶颈，不把她的口径写成数据将耗尽或 Scaling Law 尚有效的断言；P1/P2当页答出所指范围。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "以归因和公开数据限制开篇，之后解读定义和路径，结尾归于论证条件；正文和三图均不另作成本、效果或公司案例主张。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "无创作过程说明、默认互动或采购建议；模型与数据的术语是内容本身。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图和360实看：炭底银白双行主问先出现，紧接信号黄杨红霞谈公开数据与模型融合和白字「她指的是公开可爬取的高质量数据」。页眉钛媒体专访、姓名与12月28日可见。中部三输入按高质量数据、算力、模型参数逐行排列；三段银白横线右端接黄色竖线，「同步扩大」贴合右箭头，右侧「拟合关系」向下指「预测增益」。最后两句强调可预测性；页脚无实测曲线。360下几个术语均可辨，线未穿文字。",
+            "visual_five_checks": [
+              "开放无框，标题、汇流、结语各成区域，不以容器分割。",
+              "三段输入线、黄竖线和两方向箭头均指关系，无渐变、装饰。",
+              "左侧字阶较大，右侧输入结果一上一下，首屏限定另列一行。",
+              "炭底、银白主色、唯一信号黄，附中性灰，两家族。",
+              "封面中区以三条件汇流解释可预测性，不采用另两页的范围缩进或双分支路线。"
+            ],
+            "mobile_sha256": "db0f65a5a5ec864b186e3a3340f746f617e74a776482c7e2f3780802976364f3"
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "原图和360实看：公开互联网、可爬取、高质量数据逐行右缩进，灰阶梯线隔在词下与词左，唯一黄色突出最窄的目标群。下方两行分别是杨红霞的供给判断与不等于所有高质量数据都不足。分隔线下另写访谈不能判定Scaling Law仍然成立或已失效，底部说明缩进不代表比例和趋势。",
+            "visual_five_checks": [
+              "仅开放的字和灰线，主图不做卡托。",
+              "灰阶梯只表示词义范围收窄，非纯几何装饰。",
+              "缩进位置逐级右移，黄色高质量数据单独压重点，下方限定与结语分开。",
+              "银白主字与信号黄窄义标注，炭底灰线，两家族。",
+              "本页没有输入输出汇合箭头，而是用范围词阶梯与下方边界解读。"
+            ],
+            "mobile_sha256": "b6bad327ec75cbc9f859f63d9e721c75cfef3395574bf7fa69ac4046f1018b76"
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "原图和360实看：大字模型融合与另一段训练下紧接「按杨红霞在专访中介绍的方案」，左侧已有/其他领域模型两条银线汇入同一黄箭头，指右侧后训练与「以模型蒸馏为核心」。其下写探索路线不是预训练扩展规律；底段「参与模型 · 任务 · 对照基线 · 同口径评估」与「本文专访未对这些收益作独立验证」均可连续读出。页脚声明两条输入不表示参与数量或训练步骤。",
+            "visual_five_checks": [
+              "没有容器包住已有领域模型或后训练。",
+              "两条银线和一根黄箭头只表示汇入，分隔线明确切到评价部分。",
+              "左右非对称，左输入与右大字后训练对比，验证四项水平一行。",
+              "信号黄只标蒸馏与评估提问，银白主字、灰脚注，两家族。",
+              "此页左模型右路线，底部为验证判断，不重复封面表述Scaling Law或范围阶梯。"
+            ],
+            "mobile_sha256": "862eee51016310ca2c652c716e85c94597671a04fd824ad7b8edb4ef8b4d22e8"
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "074e4da0c4095214d258ee98e828094357bfa7bd094da0a990e8fd0398d1cad8",
+            "presence": "none",
+            "objects": [],
+            "evidence": "封面看见文字、三根白横线、黄竖线及黄箭头；没有人物、屏幕、设备或图照片。",
+            "no_object_reason": "用抽象汇流表达三种规模输入；不存在任何透视或实物部件。"
+          },
+          {
+            "page": 2,
+            "sha256": "70d146187bcd76baaa68c645cbd48325942e0627ff13103cbcb49cb132818030",
+            "presence": "none",
+            "objects": [],
+            "evidence": "全图只有词组、灰折线及分隔线，没有物件或屏幕。",
+            "no_object_reason": "阶梯拐点只编码范围缩进，并非台阶、建筑、实体或坐标图。"
+          },
+          {
+            "page": 3,
+            "sha256": "69bff37c5435de2443bd1b5eddb176c50b20f14e4869aa95928ef391a0b43a9d",
+            "presence": "none",
+            "objects": [],
+            "evidence": "全图下方为文字，中央两白支线和黄箭头连接语义，未画模型外形。",
+            "no_object_reason": "领域模型以文字表示，箭头是后训练路线的抽象概念图，不对应实际物理件。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "style_identity": {
+          "cover": "13的银白重字与信号黄短重点落在P1：三条银白大字输入读作同组，亮黄脊和右箭头标明同步扩大与拟合/预测的读序，超半页不是仅有标题和细线；无榜单位次。",
+          "key_card": "P2延用13的银白大尺度字，但以逐级偏右缩进和黄色窄义短语组织，亮黄在「高质量数据」处指出限制对象。原参考仅历史观察，无复制样本或用虚构排名。"
+        },
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W583",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-28T06:27:50+00:00",
+          "verification_basis": "只读从W574已交付包复制三款原OTF和SIL OFL 1.1全文，按原清单复算。用字体核验读取字体名称表、版本和许可通知。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "原样复制W574经核验的OFL 1.1全文，与清单SHA-256一致。",
+            "available_channels": "W583栅格化及本地审阅包，保留OFL，不单独出售。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-28T06:27:50+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W583本地栅格化：问题标题、输入与重点阶段",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-28T06:27:50+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W583本地栅格化：释义、条件小注",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-28T06:27:50+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W583本地栅格化：英文术语及页码",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W583三张本地原图栅格化及内部包证据，未嵌入预览或改动字体。",
+            "rasterization_statement": "本地Python 3 + Pillow ImageFont.truetype仅将Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形在运行时栅格化为1080×1440 RGB PNG像素；字形未以字体文件、subset或嵌入资源写入PNG/HTML，读者无需安装字体。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "06c4d304dca69ffb251ef5d946720292396623a6a6d8c217232d7d2fb9e98093"
+        },
+        "render_source": {
+          "path": "work/W583-预训练数据与模型融合/预训练数据与模型融合制图.py",
+          "sha256": "943ed6b0c88c9e69ebb0f2eb181978731a3ff5025c2ba06124dc1b0d29232da0",
+          "engine": "本地 Pillow 11.3.0，抽象关系线图和字体栅格化"
+        },
+        "evidence_anchors": {
+          "claim_ref": "claim-rss-auto-f5784541dcc97194ae538201:announcement@1",
+          "source_url": "https://www.tmtpost.com/8253975.html",
+          "coverage": {
+            "P1及P2": "访谈中杨红霞谈同步增加高质量数据、算力、参数和可预测性；她对公开可爬取高质量数据的判断。",
+            "P3": "同一专访第04节融已有领域模型，第05节称所述方案是后训练且以模型蒸馏为核心；限同篇报道的受访者表述。"
+          }
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "513a29fee3b3c394a6b550572f1610b783d74ebd35cef0ea405613ef89b409e9",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "074e4da0c4095214d258ee98e828094357bfa7bd094da0a990e8fd0398d1cad8"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "70d146187bcd76baaa68c645cbd48325942e0627ff13103cbcb49cb132818030"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "69bff37c5435de2443bd1b5eddb176c50b20f14e4869aa95928ef391a0b43a9d"
+      }
+    ],
+    "selection_scores": {
+      "01": 65.0,
+      "02": 80.0,
+      "03": 59.0,
+      "04": 88.0,
+      "05": 68.0,
+      "06": 72.0,
+      "07": 66.0,
+      "08": 60.0,
+      "09": 83.0,
+      "10": 47.0,
+      "11": 92.0,
+      "12": 58.0,
+      "13": 97.0
+    },
+    "selected": "13",
+    "similarity": {
+      "method": "layout-cover-v2",
+      "references": [
+        {
+          "work": "W574",
+          "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+        },
+        {
+          "work": "W560",
+          "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+        },
+        {
+          "work": "W554",
+          "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+        },
+        {
+          "work": "W549",
+          "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+        },
+        {
+          "work": "W542",
+          "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+        },
+        {
+          "work": "W524",
+          "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W574",
+          "by_page": [
+            0.359,
+            0.473,
+            0.544
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W560",
+          "by_page": [
+            0.383,
+            0.433,
+            0.344
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W554",
+          "by_page": [
+            0.432,
+            0.514,
+            0.576
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W549",
+          "by_page": [
+            0.235,
+            0.637,
+            0.573
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W542",
+          "by_page": [
+            0.492,
+            0.422,
+            0.458
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W524",
+          "by_page": [
+            0.169,
+            0.332,
+            0.305
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": [],
+      "cover_look": {
+        "kind": "dark_neutral",
+        "matches": [
+          "W542"
+        ],
+        "limit": 3,
+        "blocked": false
+      }
+    }
+  },
+  "matching": {
+    "method": "content-first-v3",
+    "reader_goal": "分清预训练的可预测规律、杨红霞对公开数据的供给判断与她提出的后训练方向。",
+    "structure": "explain",
+    "anchor": "受限的是公开互联网上可爬取的高质量数据",
+    "trials": {
+      "13": {
+        "cover": "深底上问题标题后，用银白大字三条输入汇到两行输出；亮黄在汇流处写同步扩大。范围限定在副题和引语段。",
+        "key_card": "第二页用三个不断向右缩进的大字范围词，黄色只落在受访者所指的高质量子集；在下面单独解释不是全部数据。",
+        "reader_check": "360时先读钛媒体和判断对象，再看预训练合流；同样的明度阶次使范围词即使去掉颜色也能读。"
+      },
+      "11": {
+        "cover": "浅纸以不跨页的边注放主语，将三项输入组合成低处的夹注，拟合结论用顶部墨字落题。",
+        "key_card": "第二页用左正文和右行间释义组成窄列索引，按可见范围标注供给判断；用墨色标题配细注。",
+        "reader_check": "360时边注容易读成次要信息，公开可爬取的限定容易弱化；不做未授权书法或实物。"
+      }
+    },
+    "decision": "原始分13为97、11为92；两项近期使用各0和0次。04近用3次被扣8分。深底大组输入到预测的主视觉和范围阶梯适合13，区别于近期浅底标题加细线。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W574",
+        "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+      },
+      {
+        "work": "W560",
+        "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+      },
+      {
+        "work": "W554",
+        "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+      },
+      {
+        "work": "W549",
+        "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+      },
+      {
+        "work": "W542",
+        "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+      },
+      {
+        "work": "W524",
+        "manifest_sha256": "43abffc1782ccea6c3fe06c5792c01184bcc907e9fa724ab66e6255e9d04de9b"
+      }
+    ],
+    "concept": "暗底三输入大字与宽汇流是封面主画面；关键页用递进范围词替换中心合流；末页汇合只标方案并列评估条件。",
+    "contrasts": {
+      "W574": "冷纸HBM4E封面以两组水平层线及容量大字、预算段为主；本稿深底上用三项预训练输入向拟合预测合流，不画两器件或下部容量预算。",
+      "W560": "暖纸封面围绕模型有没有收尾，下面两条输出带；本稿中央是三项共同进入预测，关键内页是数据范围递进，不画标记闭合。",
+      "W554": "浅底右侧用≥3门槛，左下核验条件；本稿无大数和门槛，三词沿同一汇流关系并读。",
+      "W549": "米白封面多为问题大字与关键词，后有保存、校验与回滚；本稿深底高对比，首屏中心是一组输入示意，关键内页用阶梯范围不画工作流。",
+      "W542": "近期暗底用青色53.32和坐标/数字证明训练观测，主焦点为量值；本稿用亮黄限定术语，主焦点为规模输入到拟合，不以量化坐标表达。",
+      "W524": "冷青纸用红墨大标题强调好结果以及时长，页组是长任务工程拆解；本稿不靠时长、符号或对错案例，分别画条件、范围和后训练路径。"
+    }
+  }
+}
