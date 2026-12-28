@@ -22,7 +22,7 @@ class AuditHandoffTest(unittest.TestCase):
             source_url = "https://issuer.example.test/original"
             receipt = {"flow": flow, "angle_ref": card["angle_ref"], "withdraw": [
                 {"angle_id": key, "version": 1, "reason": "原发超期", "source_url": source_url}
-                for key in ("a", "b", "other")]}
+                for key in ("rss-angle-a", "a", "rss-angle-b", "rss-angle-other")]}
             ledger = {key: [{"version": version, "status": "approved", "angle": {
                 "angle_ref": f"rss-angle-{key}@{version}"}}] for key, version in (("a", 1), ("b", 2), ("other", 1))}
             with sqlite3.connect(home / "coordination.sqlite") as db:

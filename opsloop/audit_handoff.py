@@ -20,6 +20,11 @@ def withdrawal_requests(receipt, card, ledger):
     requests = []
     for item in receipt.get("withdraw", []):
         key, version = item["angle_id"], item["version"]
+        if not isinstance(key, str):
+            continue
+        if key not in ledger:
+            # Some receipts use the displayed member ID without its version suffix.
+            key = key.removeprefix("rss-angle-")
         history = ledger.get(key, [])
         if (type(version) is not int or not history or history[-1]["status"] != "approved"
                 or history[-1]["version"] != version
