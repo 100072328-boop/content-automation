@@ -118,9 +118,10 @@ def valid_capture(directory, value):
     return path.is_file() and sha256(path.read_bytes()).hexdigest() == value
 
 
-def eligible_records(root, start, end, cutoff, reset):
+def eligible_records(root, start, end, cutoff, reset, *, archived_records=()):
     ledger_dir = root / "data/b03-reviews"
     ledger = candidate_review.load_ledger(ledger_dir / "reviews.json")
+    archived = {record["submission_digest"]: record for record in archived_records}
     records = []
     for versions in ledger.values():
         latest = versions[-1]
@@ -165,6 +166,8 @@ def eligible_records(root, start, end, cutoff, reset):
                 for ref in record["inputs"]:
                     row = db.execute("SELECT project_id,content_version,content_hash,source_config_version,"
                                      "license_status,source_id FROM raw_signals WHERE id=?", (ref["id"],)).fetchone()
+                    if row is None and archived.get(record["submission_digest"]) == record:
+                        continue
                     if (not row or row["project_id"] != PROJECT or row["content_version"] != ref["version"]
                             or any(row[key] != ref[key] for key in ("content_hash", "source_config_version",
                                                                   "license_status", "source_id"))):
@@ -1369,6 +1372,8 @@ def submit_visual_delivery(root, issue_id, covers, crops, *, work_ref=None, now=
             state = read(state_path)
             if state.get("status") not in (VISUAL_WAIT_STATES | {VISUAL_PASSED_STATE}):
                 raise ValueError("刊期当前状态不接受 C03 视觉交付")
+            if state.get("reset") != gate.state()["lastResetAt"]:
+                raise ValueError("刊期所属项目已重置，不能登记视觉交付")
             drafts = state.get("articles", [])
             if not isinstance(drafts, list) or not drafts or any(item.get("stage") != "draft" for item in drafts):
                 raise ValueError("刊期缺少待配图的已核验文章草稿")
@@ -1502,6 +1507,8 @@ def submit_visual_review(root, issue_id, review, *, now=None, gate=None):
                 return state
             if state.get("status") != "WAITING_C05_REVIEW":
                 raise ValueError("刊期当前不在等待 C05 复核状态")
+            if state.get("reset") != gate.state()["lastResetAt"]:
+                raise ValueError("刊期所属项目已重置，不能登记视觉复核")
             delivery = state.get("visual_delivery")
             if not isinstance(delivery, dict):
                 raise ValueError("缺少 C03 视觉交付登记")
@@ -1603,10 +1610,11 @@ def complete_visual_issue(root, issue_dir, state, snapshot, config, *, gate=None
     return state
 
 
-def revalidate(root, snapshot, articles):
+def revalidate(root, snapshot, articles, *, resumed=False):
     used = {ref for manifest in articles for ref in manifest["article"]["refs"]}
     fresh, _ = eligible_records(root, local(snapshot["week_start"]), local(snapshot["week_end"]),
-                                local(snapshot["cutoff"]), selection.timestamp(snapshot["reset"]) if snapshot["reset"] else None)
+                                local(snapshot["cutoff"]), selection.timestamp(snapshot["reset"]) if snapshot["reset"] else None,
+                                archived_records=snapshot["records"] if resumed else ())
     facts = {fact["claim_ref"]: fact for record in fresh for fact in record["evidence"]}
     original = {fact["claim_ref"]: fact for record in snapshot["records"] for fact in record["evidence"]}
     if not used <= facts.keys() or any(facts[ref] != original[ref] for ref in used):
@@ -1624,6 +1632,55 @@ def revalidate(root, snapshot, articles):
             raise ValueError("原始证据已变化或当前无法定位")
         verified.append({"ref": ref, "source_url": url, "source_sha256": fact["source_sha256"]})
     return {"checked_at": utcnow().isoformat(), "evidence": verified, "rules_version": RULES_VERSION}
+
+
+def resume_issue(root, config, issue_id, authorization, now=None):
+    """Resume a single explicitly authorized, complete weekly snapshot after reset."""
+    now = now or utcnow()
+    timing = schedule(now, config)
+    if issue_id != timing["issue_id"] or not authorization.strip():
+        raise ValueError("须指定当前正式刊期及用户明确授权")
+    if now < local(timing["cutoff"]) or now > local(timing["deadline"]):
+        raise ValueError("当前不在该刊期交接窗口内")
+    base = root / DATA
+    issue_dir = base / "issues" / issue_id
+    state_path = issue_dir / "状态.json"
+    gate = project_gate(root)
+    with file_lock(base / "worker.lock", fcntl.LOCK_EX | fcntl.LOCK_NB) as locked, gate.work() as running:
+        if not locked or not running:
+            raise RuntimeError("刊期正在处理，或项目已暂停或重置")
+        state = read(state_path)
+        snapshot = read(issue_dir / "素材快照.json")
+        reset = gate.state()["lastResetAt"]
+        previous_resume = state.get("resumption")
+        if previous_resume and state["reset"] == reset and previous_resume["authorization"] == authorization:
+            return state
+        if (state["status"] != "PRE_RESET_TASK" or not reset or reset == state["reset"]
+                or previous_resume or state.get("handoff_hash")):
+            raise ValueError("刊期不属于可恢复的重置前未交接任务")
+        if (snapshot.get("partial") is not False or snapshot["reset"] != state["reset"]
+                or any(snapshot[key] != value or state[key] != value for key, value in timing.items())
+                or local(snapshot["captured_at"]) >= local(reset)):
+            raise ValueError("原有完整周快照无法与刊期及重置时间对应")
+        articles = state["articles"]
+        quality = read(issue_dir / "整期质检.json")
+        brief = read(issue_dir / "视觉制作任务.json")
+        if (quality.get("pass") is not True or state.get("issue_quality") != quality
+                or not config["min_articles"] <= len(articles) <= config["max_articles"]
+                or not all(_valid_draft(issue_dir, item) and item["quality"].get("pass") is True for item in articles)
+                or brief.get("issue_id") != issue_id or digest(brief) != state.get("visual_brief_sha256")
+                or [item["article_sha256"] for item in brief["articles"]] !=
+                   [item["article_sha256"] for item in articles]):
+            raise ValueError("原稿、文字质检或视觉任务校验失败")
+        evidence = revalidate(root, snapshot, articles, resumed=True)
+        resumed_at = now.isoformat()
+        state.update(status="WAITING_C03_VISUAL", reset=reset, updated_at=resumed_at,
+                     reason="本期已依用户要求恢复，已复核原文证据，等待 C03 制作视觉",
+                     resumption={"authorization": authorization, "original_reset": snapshot["reset"],
+                                 "reset": reset, "resumed_at": resumed_at, "snapshot_hash": digest(snapshot),
+                                 "evidence": evidence})
+        write_json(state_path, state)
+        return state
 
 
 def validate_frozen_issue(issue_dir, state, snapshot, config):
@@ -1923,7 +1980,13 @@ def prepare_handoff(root, config, issue_dir, state, snapshot, now=None):
         state.update(status="EXPIRED", reason="人工交接准备超过刊期截止", updated_at=now.isoformat())
         return state
     try:
-        checked = revalidate(root, snapshot, issue["articles"])
+        resumed = state.get("resumption")
+        if resumed:
+            if resumed["reset"] != state["reset"] or resumed["snapshot_hash"] != digest(snapshot):
+                raise ValueError("恢复记录与本刊期素材快照不一致")
+            checked = revalidate(root, snapshot, issue["articles"], resumed=True)
+        else:
+            checked = revalidate(root, snapshot, issue["articles"])
     except (OSError, ValueError, RuntimeError) as error:
         state.update(status="BLOCKED", reason=f"交接前证据复核受阻：{type(error).__name__}", updated_at=now.isoformat())
         return state
@@ -2281,7 +2344,7 @@ def dashboard(root, config=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("tick", "preview", "status", "feedback",
-                                           "visual-deliver", "visual-review"))
+                                           "visual-deliver", "visual-review", "resume"))
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--issue-id")
     parser.add_argument("--feedback-file", type=Path)
@@ -2291,6 +2354,7 @@ def main():
                         help="visual-deliver：与封面中央安全区逐像素一致的 383×383 方裁，可重复")
     parser.add_argument("--work", help="关联的真实 Harness 工单号（仅记录实际给出的引用）")
     parser.add_argument("--review-file", type=Path, help="visual-review：C05 独立复核 JSON")
+    parser.add_argument("--authorization", help="resume：用户明确要求续做此刊期的原话及引用")
     args = parser.parse_args()
     root = args.root.resolve()
     config = read(root / CONFIG)
@@ -2325,6 +2389,10 @@ def main():
             result = submit_visual_review(root, args.issue_id, read(args.review_file), now=now)
     elif not config["enabled"]:
         result = {"status": "DISABLED"}
+    elif args.action == "resume":
+        if not args.issue_id or not args.authorization:
+            parser.error("resume 需要 --issue-id 和 --authorization")
+        result = resume_issue(root, config, args.issue_id, args.authorization, now)
     elif args.action == "preview":
         result = issue_tick(root, config, schedule(now, config, preview=True), now, preview=True)
     else:

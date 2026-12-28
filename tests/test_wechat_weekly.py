@@ -227,8 +227,21 @@ class WeeklyRuleTests(unittest.TestCase):
             records, excluded = weekly.eligible_records(root, start, end, cutoff, end)
             self.assertEqual(records, [])
             self.assertEqual(excluded, {"PRE_RESET": 1})
-            (captures / checksum).write_bytes(b"corrupted")
+            with sqlite3.connect(root / "data/collector.db") as db:
+                db.execute("UPDATE raw_signals SET content_version=2")
+            records, excluded = weekly.eligible_records(root, start, end, cutoff, None, archived_records=[record])
+            self.assertEqual(records, [])
+            self.assertEqual(excluded, {"SOURCE_CHANGED": 1})
+            with sqlite3.connect(root / "data/collector.db") as db:
+                db.execute("DELETE FROM raw_signals")
+            records, excluded = weekly.eligible_records(root, start, end, cutoff, None, archived_records=[record])
+            self.assertEqual(records, [record])
+            self.assertEqual(excluded, {})
             records, excluded = weekly.eligible_records(root, start, end, cutoff, None)
+            self.assertEqual(records, [])
+            self.assertEqual(excluded, {"SOURCE_CHANGED": 1})
+            (captures / checksum).write_bytes(b"corrupted")
+            records, excluded = weekly.eligible_records(root, start, end, cutoff, None, archived_records=[record])
             self.assertEqual(records, [])
             self.assertEqual(excluded, {"EVIDENCE_OR_RIGHTS": 1})
 
@@ -879,6 +892,39 @@ class WeeklyVisualGateTests(unittest.TestCase):
             self.assertEqual(manifest["cover_policy_version"], "C03-C05")
             self.assertEqual(manifest["cover_policy_version"], weekly.COVER_POLICY_VERSION)
             self.assertTrue(all(item["role"] == "main" for item in manifest["articles"][:1]))
+
+    def test_resume_requires_verified_complete_snapshot_and_keeps_later_resets_effective(self):
+        now = datetime(2026, 12, 21, 3, tzinfo=timezone.utc)
+        timing = weekly.schedule(now, self.config)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            issue_dir, snapshot, state = self.waiting_issue(root)
+            snapshot.update(timing, captured_at=timing["cutoff"])
+            state.update(timing, status="PRE_RESET_TASK",
+                         visual_brief_sha256=weekly.digest(weekly.read(issue_dir / "视觉制作任务.json")))
+            state_path = issue_dir / "状态.json"
+            snapshot_path = issue_dir / "素材快照.json"
+            weekly.write_json(state_path, state)
+            weekly.write_json(snapshot_path, snapshot)
+            gate = weekly.project_gate(root)
+            gate.save("running", lastResetAt="2026-12-21T02:00:00+00:00")
+            with patch.object(weekly, "revalidate", side_effect=ValueError("证据已撤销")):
+                with self.assertRaisesRegex(ValueError, "证据已撤销"):
+                    weekly.resume_issue(root, self.config, ISSUE_ID, "明确续做本期", now)
+            self.assertEqual(weekly.read(state_path), state)
+            with patch.object(weekly, "revalidate", return_value={"evidence": []}) as review:
+                resumed = weekly.resume_issue(root, self.config, ISSUE_ID, "明确续做本期", now)
+                self.assertEqual(resumed["status"], "WAITING_C03_VISUAL")
+                self.assertEqual(weekly.read(snapshot_path), snapshot)
+                self.assertEqual(resumed["resumption"]["snapshot_hash"], weekly.digest(snapshot))
+                self.assertEqual(resumed["reset"], gate.state()["lastResetAt"])
+                self.assertEqual(weekly.resume_issue(root, self.config, ISSUE_ID, "明确续做本期", now), resumed)
+                review.assert_called_once_with(root, snapshot, state["articles"], resumed=True)
+            gate.save("running", lastResetAt=now.isoformat())
+            covers, crops = self.covers(root)
+            with self.assertRaisesRegex(ValueError, "项目已重置"):
+                weekly.submit_visual_delivery(root, ISSUE_ID, covers, crops)
+            self.assertEqual(weekly.issue_tick(root, self.config, timing, now)["status"], "PRE_RESET_TASK")
 
 
 class HandoffPackageTests(unittest.TestCase):
