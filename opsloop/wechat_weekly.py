@@ -2195,6 +2195,8 @@ def dashboard(root, config=None):
             handoff_ready = False
             handoff_versions, handoff_legacy, handoff_active_version = [], None, None
             display_status, display_reason = state.get("status"), state.get("reason")
+            if display_status == "PRE_RESET_TASK" and state.get("visual_brief_sha256") and not state.get("handoff_hash"):
+                display_reason = "重置前已生成文案和配图任务，本期在配图交付及独立质检完成前停止，尚未生成人工交接单。"
             if mode == "issues":
                 try:
                     from . import wechat_weekly_versions as weekly_versions

@@ -159,7 +159,7 @@ def weekly_handoff_file(root, issue_id, parts):
     return path.read_bytes(), mime
 
 
-def weekly_handoff_version_file(root, issue_id, version_id, parts, *, download=False):
+def weekly_handoff_version_file(root, issue_id, version_id, parts, *, download=False, original=False):
     """Read one registered file from an immutable, hash-verified handoff version."""
     root = Path(root)
     if root.resolve() == LIVE_ROOT.resolve() and (wechat_weekly.RUNTIME / wechat_weekly.CONFIG).exists():
@@ -209,6 +209,8 @@ def weekly_handoff_version_file(root, issue_id, version_id, parts, *, download=F
         raise ValueError("版本交接文件类型不受支持")
     if view_mode == "historical" and relative == wechat_weekly_versions.LANDING and not download:
         return wechat_weekly_versions.landing_html(issue_id, version_id, manifest, historical=True).encode(), mime
+    if download and not original and relative in wechat_weekly_versions.article_html_paths(manifest):
+        return wechat_weekly_versions.offline_article_html(folder, manifest, relative), mime
     return path.read_bytes(), mime
 
 
@@ -1412,7 +1414,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def serve_weekly_handoff_version(self, path, *, head=False):
         from urllib.parse import parse_qs, unquote
-        download = parse_qs(urlsplit(self.path).query).get("download") == ["1"]
+        query = parse_qs(urlsplit(self.path).query)
+        download = query.get("download") == ["1"]
         try:
             encoded = path.removeprefix("/wechat-weekly/handoff-version/").split("/")
             if len(encoded) < 3:
@@ -1420,7 +1423,8 @@ class Handler(BaseHTTPRequestHandler):
             parts = [unquote(part) for part in encoded]
             issue_id, version_id, relative_parts = parts[0], parts[1], parts[2:]
             payload, mime = weekly_handoff_version_file(
-                self.server.inputs[0], issue_id, version_id, relative_parts, download=download)
+                self.server.inputs[0], issue_id, version_id, relative_parts,
+                download=download, original=query.get("original") == ["1"])
         except (OSError, ValueError, KeyError, TypeError):
             self.reply_json(404, {"error": "公众号版本化人工交接文件暂不可用"}, head=head)
             return

@@ -7,17 +7,20 @@ user explicitly approves that reviewed version. Nothing here publishes,
 uploads, or connects to the WeChat backend.
 """
 import argparse
+from base64 import b64encode
 import fcntl
 from datetime import datetime, timezone
 from hashlib import sha256
 from html import escape
 import json
+from mimetypes import guess_type
 import os
 from pathlib import Path
+import posixpath
 import re
 import shutil
 import tempfile
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
 
 from . import wechat_weekly as weekly
 from .project_control import file_lock, write_json
@@ -31,6 +34,7 @@ MANIFEST = "版本交接清单.json"
 LANDING = "发布交接单.html"
 REVIEW_COPY = "C05复核.json"
 SOURCE_ROOT = "交付原件"
+RASTER_MIME = {"image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"}
 
 
 def _now(now=None):
@@ -48,6 +52,71 @@ def _safe_rel(value):
 
 def _sha_file(path):
     return sha256(path.read_bytes()).hexdigest()
+
+
+def article_html_paths(manifest):
+    paths = {article["body_path"] for article in manifest["articles"]}
+    if manifest.get("full_issue_html_path"):
+        paths.add(manifest["full_issue_html_path"])
+    return paths
+
+
+class _OfflineImages(weekly.HTMLParser):
+    def __init__(self, html, resolve_image):
+        super().__init__()
+        self.html = html
+        self.resolve_image = resolve_image
+        self.line_starts = [0] + [match.end() for match in re.finditer("\n", html)]
+        self.parts = []
+        self.cursor = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "img":
+            return
+        line, column = self.getpos()
+        start = self.line_starts[line - 1] + column
+        self.parts.append(self.html[self.cursor:start])
+        self.parts.append("<img" + "".join(
+            f" {name}" if value is None else
+            f' {name}="{escape(self.resolve_image(value) if name == "src" else value, quote=True)}"'
+            for name, value in attrs
+        ) + ">")
+        self.cursor = start + len(self.get_starttag_text())
+
+    handle_startendtag = handle_starttag
+
+    def render(self):
+        self.feed(self.html)
+        self.close()
+        return ("".join(self.parts) + self.html[self.cursor:]).encode("utf-8")
+
+
+def offline_article_html(folder, manifest, relative):
+    """Embed images from the same validated version for a standalone download."""
+    if relative not in article_html_paths(manifest):
+        raise ValueError("正文 HTML 未登记")
+
+    def resolve_image(value):
+        value = value.strip()
+        if value.startswith(tuple(f"data:{mime};base64," for mime in RASTER_MIME)):
+            return value
+        url = urlsplit(value)
+        path = unquote(url.path)
+        if url.scheme or url.netloc or not path or path.startswith("/") or "\\" in path:
+            raise ValueError("交接配图必须引用本版素材")
+        image = posixpath.normpath(posixpath.join(posixpath.dirname(relative), path))
+        expected = manifest["files"].get(image)
+        mime = guess_type(image)[0]
+        if expected is None or mime not in RASTER_MIME:
+            raise ValueError(f"交接配图未登记：{image}")
+        asset = folder / _safe_rel(image)
+        payload = asset.read_bytes()
+        if sha256(payload).hexdigest() != expected:
+            raise ValueError(f"交接配图校验失败：{image}")
+        return f"data:{mime};base64,{b64encode(payload).decode('ascii')}"
+
+    html = (folder / _safe_rel(relative)).read_text(encoding="utf-8")
+    return _OfflineImages(html, resolve_image).render()
 
 
 class _VisibleHTML(weekly.HTMLParser):
@@ -184,12 +253,12 @@ def landing_html(issue_id, version_id, manifest, *, historical=False):
             return '<a href="' + quote(path) + '?download=1">' + escape(label) + "</a>"
         links = [
             link(item["cover_path"], "封面 PNG"),
-            link(item["body_path"], "逐篇正文 HTML"),
+            link(item["body_path"], "逐篇正文 HTML（含图片）"),
         ]
         if item.get("central_square_path"):
             links.append(link(item["central_square_path"], "中央方裁 PNG"))
         if manifest.get("full_issue_html_path"):
-            links.append(link(manifest["full_issue_html_path"], "整期发布 HTML"))
+            links.append(link(manifest["full_issue_html_path"], "整期发布 HTML（含图片）"))
         rows.append(
             "<section style=\"margin:24px 0;padding-top:16px;border-top:1px solid #d8e0e5\">"
             f"<h2>0{item['order']} · {escape(item['position'])} · {escape(item['title'])}</h2>"
@@ -198,9 +267,9 @@ def landing_html(issue_id, version_id, manifest, *, historical=False):
             f"<p>封面：{links[0]} · 正文：{links[1]}</p>"
             f"<p>{' · '.join(links[2:])}</p>"
             f"<p style=\"font-size:13px;color:#53626a\">封面 SHA-256：{item['cover_sha256']}<br>"
-            f"正文 SHA-256：{item['body_sha256']}</p>"
-            + ("<p style=\"font-size:13px;color:#53626a\">逐篇 HTML 与整期 HTML 为本版本 C03 实际交付的原件，"
-               "经 C05 独立复核；请按该版本人工发布，不混用旧 C01 封面或其他版本文件。</p>"
+            f"正文原件 SHA-256：{item['body_sha256']}</p>"
+            + ("<p style=\"font-size:13px;color:#53626a\">逐篇与整期 HTML 的下载版均嵌入经 C05 独立复核的本版配图。"
+               "请按该版本人工发布，并使用本版对应的封面文件。</p>"
                if not historical else "") +
             "</section>"
         )
@@ -706,11 +775,13 @@ def dashboard_versions(root, issue_id, state, *, view_mode):
             "files": [],
         }
         if available:
+            html_paths = article_html_paths(manifest)
             for rel in sorted(manifest["files"]):
                 if rel.endswith((".png", ".html")):
+                    query = "?download=1&original=1" if rel in html_paths else "?download=1"
                     row["files"].append({
                         "path": rel,
-                        "download_href": base + "/".join(quote(part) for part in rel.split("/")) + "?download=1",
+                        "download_href": base + quote(rel) + query,
                     })
         if entry.get("status") == "active" and available:
             valid_active = row

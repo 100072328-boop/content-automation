@@ -1407,6 +1407,7 @@ class HandoffPackageTests(unittest.TestCase):
             body.write_text(
                 f"<!doctype html><html><head><meta charset='utf-8'><title>第{order}篇</title></head>"
                 f"<body><h1>版本测试文章{order}</h1><p>正文事实，仅作版本交接界面测试。</p>"
+                f"<img src='../图片/{cover.name}' alt='封面' />"
                 "<p>发布机构 · 2026-12-21</p></body></html>", encoding="utf-8")
             articles.append({
                 "order": order,
@@ -1569,6 +1570,33 @@ class HandoffPackageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 server.weekly_handoff_version_file(root, ISSUE_ID, "v9", landing)
             self.assertIsNone(weekly.dashboard(root, self.config)["issues"][0]["handoff_href"])
+
+    def test_versioned_handoff_download_embeds_registered_images(self):
+        from base64 import b64encode
+
+        sys.path.insert(0, str(weekly.ROOT / "实时总看板"))
+        try:
+            import server
+        finally:
+            sys.path.pop(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fx = self.version_fixture(root)
+            version = weekly_versions.register_handoff_version(
+                root, ISSUE_ID, "v9", fx["source"], fx["spec"], fx["review_path"])
+            manifest = version["manifest"]
+            folder = root / version["version"]["handoff_path"]
+            article = manifest["articles"][0]
+            data_url = b"data:image/png;base64," + b64encode((folder / article["cover_path"]).read_bytes())
+            for rel in (manifest["full_issue_html_path"], article["body_path"]):
+                with self.subTest(path=rel):
+                    body, mime = server.weekly_handoff_version_file(root, ISSUE_ID, "v9", rel.split("/"), download=True)
+                    self.assertEqual(mime, "text/html; charset=utf-8")
+                    self.assertIn(b'src="' + data_url + b'"', body)
+                    original, _ = server.weekly_handoff_version_file(
+                        root, ISSUE_ID, "v9", rel.split("/"), download=True, original=True)
+                    self.assertEqual(weekly.sha256(original).hexdigest(), manifest["files"][rel])
+                    self.assertNotIn(data_url, original)
 
     def test_version_registration_requires_valid_c05_and_rejects_tampered_package(self):
         with tempfile.TemporaryDirectory() as tmp:
