@@ -23,6 +23,21 @@ class AnalyzePublicMetadataTests(unittest.TestCase):
         self.assertEqual(clusters[0]["handoff_status"], "blocked")
         self.assertEqual(clusters[0]["facts"][0]["use_scope"], "internal_only")
 
+    def test_recovers_duplicated_json_closing_delimiters_without_accepting_a_second_response(self):
+        signals = [dict(self.signals[0], source_id="sspai-consumer-rss")]
+        with TemporaryDirectory() as directory, patch.object(analyzer.subprocess, "run") as model:
+            policy = Path(directory) / "role.md"
+            policy.write_text("analysis instructions")
+            config = {"role_file": str(policy), "profile_patch": "test"}
+            response = model.return_value
+            response.returncode = 0
+            response.stdout = json.dumps(self.reply) + "]}"
+            [cluster] = analyzer.analyze(config, signals)
+            self.assertEqual(cluster["facts"][0]["status"], "attributed")
+            response.stdout = json.dumps(self.reply) + '\n{"clusters":[]}'
+            with self.assertRaises(json.JSONDecodeError):
+                analyzer.analyze(config, signals)
+
     def test_model_cannot_supply_verdict_or_rules_outside_current_cluster(self):
         candidate = self.reply["clusters"][0]
         candidate["publication_precheck"] = {"status": publication.PASSED}

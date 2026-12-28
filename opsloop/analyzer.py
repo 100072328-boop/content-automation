@@ -360,7 +360,14 @@ def analyze(config, signals):
     if len(reply) > 45000:
         raise ValueError("输出超出运行上限")
     try:
-        return approve_output(json.loads(reply), signals, publication.load_reviews(config.get("publication_reviews")),
+        try:
+            payload = json.loads(reply)
+        except json.JSONDecodeError as error:
+            # Harness can emit a duplicated final array/object close after the full result.
+            if error.msg != "Extra data" or reply[error.pos:].strip() != "]}":
+                raise
+            payload = json.loads(reply[:error.pos])
+        return approve_output(payload, signals, publication.load_reviews(config.get("publication_reviews")),
                               keep_unlocated_pending=True)
     except ValueError:
         debug = Path(config["role_file"]).with_name("last-model-reply.json")
