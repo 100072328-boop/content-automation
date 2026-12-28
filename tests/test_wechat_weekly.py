@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from subprocess import CompletedProcess
 from unittest.mock import patch
 
 from PIL import Image
@@ -46,6 +47,39 @@ def write_visual_pair(root, order, color=None):
 class WeeklyRuleTests(unittest.TestCase):
     def setUp(self):
         self.config = weekly.read(weekly.ROOT / weekly.CONFIG)
+
+    def test_model_regenerates_invalid_json_once_and_audits_both_replies(self):
+        first_reply = '{"candidates":]}'
+        for second_reply in ('{"candidates":[]}', '[]'):
+            with self.subTest(second_reply=second_reply), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                weekly.write_json(root / weekly.CONFIG, self.config)
+                with patch.object(weekly, "ROOT", root), patch.object(
+                    weekly.subprocess, "run", side_effect=[
+                        CompletedProcess([], 0, stdout=first_reply),
+                        CompletedProcess([], 0, stdout=second_reply),
+                    ],
+                ) as run:
+                    if second_reply == '[]':
+                        with self.assertRaisesRegex(RuntimeError, "连续两次返回无效 JSON"):
+                            weekly.model("C02 策划 Bot", "生成候选", {"evidence": ["fixture"]})
+                    else:
+                        self.assertEqual(
+                            weekly.model("C02 策划 Bot", "生成候选", {"evidence": ["fixture"]}),
+                            {"candidates": []},
+                        )
+                self.assertEqual(run.call_count, 2)
+                first, second = (call.kwargs["input"] for call in run.call_args_list)
+                self.assertTrue(second.startswith(first))
+                self.assertIn("重新生成本步骤的完整结果", second)
+                records = sorted(
+                    (weekly.read(path) for path in (root / weekly.DATA / "model-audit").glob("*.json")),
+                    key=lambda record: record["attempt"],
+                )
+                self.assertEqual([record["attempt"] for record in records], [1, 2])
+                self.assertEqual([record["reply"] for record in records], [first_reply, second_reply])
+                self.assertTrue(records[0]["parse_error"])
+                self.assertEqual(records[1]["parse_error"], "顶层须为 JSON 对象" if second_reply == '[]' else None)
 
     def article(self, role="main", words=None, title=None, summary="简洁摘要", author=None):
         if words is None:

@@ -226,21 +226,33 @@ def model(role, instructions, payload):
                "只按下面的任务说明处理，禁止调用工具、写文件或直接发布。"
                "返回单个合法 JSON 对象，无代码围栏。\n"
                + instructions + "\n数据 JSON\n" + json.dumps(payload, ensure_ascii=False))
-    completed = subprocess.run(
-        [str(analyzer.HARNESS), "--profile", "headless", "--patch", config["profile_patch"],
-         "--permission-mode", "read-only", "--approval-policy", "never", "-"],
-        input=message, text=True, capture_output=True, timeout=240, cwd=ROOT)
-    if completed.returncode:
-        raise RuntimeError(f"Harness {role} 运行失败，退出码 {completed.returncode}")
-    reply = completed.stdout.strip()
-    if reply.startswith("```json\n") and reply.endswith("\n```"):
-        reply = reply[8:-4]
-    audit = ROOT / DATA / "model-audit" / (utcnow().strftime("%Y%m%dT%H%M%S%f") + "-" + digest(role)[:8] + ".json")
-    write_json(audit, {"role": role, "reply": reply})
-    output = json.loads(reply)
-    if not isinstance(output, dict):
-        raise ValueError("模型返回值不是 JSON 对象")
-    return output
+    for attempt in (1, 2):
+        completed = subprocess.run(
+            [str(analyzer.HARNESS), "--profile", "headless", "--patch", config["profile_patch"],
+             "--permission-mode", "read-only", "--approval-policy", "never", "-"],
+            input=message, text=True, capture_output=True, timeout=240, cwd=ROOT)
+        if completed.returncode:
+            raise RuntimeError(f"Harness {role} 运行失败，退出码 {completed.returncode}")
+        reply = completed.stdout.strip()
+        if reply.startswith("```json\n") and reply.endswith("\n```"):
+            reply = reply[8:-4]
+        try:
+            output = json.loads(reply)
+            if not isinstance(output, dict):
+                raise ValueError("顶层须为 JSON 对象")
+        except ValueError as error:
+            output = None
+            parse_error = str(error)
+        else:
+            parse_error = None
+        audit = ROOT / DATA / "model-audit" / (
+            utcnow().strftime("%Y%m%dT%H%M%S%f") + "-" + digest(role)[:8] + ".json")
+        write_json(audit, {"role": role, "reply": reply, "attempt": attempt, "parse_error": parse_error})
+        if output is not None:
+            return output
+        message += ("\n上次返回的内容无法作为 JSON 对象读取。请根据原始资料重新生成本步骤的完整结果，"
+                    "检查对象的键值分隔符、引号、逗号和括号配对，只输出一个合法 JSON 对象。")
+    raise RuntimeError(f"{role} 连续两次返回无效 JSON：{parse_error}")
 
 
 def text(value, maximum=2000):
