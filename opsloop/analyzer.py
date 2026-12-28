@@ -83,7 +83,8 @@ def analysis_sources(config):
                  and source.get("license_status") == LICENSE
                  and (source.get("format", "rss") in {"rss", "html_article", "official_news_index"}
                       or (source.get("format") == "json" and not source.get("credential")
-                          and (source.get("platform_id") == "hugging-face" or source.get("json_shape") == "hn_search"))))
+                          and (source.get("platform_id") == "hugging-face"
+                               or source.get("json_shape") in {"hn_search", "github_releases"}))))
 
 
 def load_inputs(config, ids=None):

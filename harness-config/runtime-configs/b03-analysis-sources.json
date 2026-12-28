@@ -150,7 +150,9 @@
     "github-inclusionai-unimerge-atom",
     "sk-hynix-official-rss",
     "github-deepseek-harness-releases",
-    "metr-official-rss"
+    "metr-official-rss",
+    "github-vllm-releases",
+    "github-sglang-releases"
   ],
   "require_ai_relevance": [
     "chinanews-finance-rss",

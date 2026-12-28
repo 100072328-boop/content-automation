@@ -384,6 +384,9 @@ def ready_payload(card, attempt, revision, prior):
                                                       "claim", "status", "use_scope", "publisher", "source_published_at") if key in fact}
                            for fact in card["evidence"]]
     payload["precheck"] = card["precheck"]["review_ref"]
+    production_basis = card.get("score_detail", {}).get("production_feasibility", {}).get("basis")
+    if production_basis:
+        payload["production_basis"] = production_basis
     payload["editorial_priority"] = card.get("editorial_priority", selection.launch_priority.STANDARD)
     if "news_value" in card:
         payload["news_value"] = card["news_value"]

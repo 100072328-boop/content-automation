@@ -1,5 +1,6 @@
 import io
 import json
+import subprocess
 import tempfile
 import unittest
 import urllib.error
@@ -9,7 +10,7 @@ from unittest.mock import patch
 from uuid import UUID
 
 from opsloop.collector import CollectionError, Collector, parse_snapshot
-from opsloop.scheduler import Scheduler, stamp
+from opsloop.scheduler import Scheduler, read_snapshot, stamp
 
 
 class SchedulerTests(unittest.TestCase):
@@ -37,6 +38,23 @@ class SchedulerTests(unittest.TestCase):
         collector = Collector(self.config_path, self.db_path)
         self.addCleanup(collector.close)
         return Scheduler(collector)
+
+    def test_github_release_snapshot_preserves_conditional_requests_and_rate_limits(self):
+        source = dict(self.source, json_shape="github_releases", allowed_hosts=["api.github.com"],
+                      url="https://api.github.com/repos/example/engine/releases?per_page=10")
+        settings = {"max_feed_bytes": 1000, "timeout_seconds": 30}
+        responses = (
+            subprocess.CompletedProcess([], 0, b'HTTP/2.0 200 OK\r\nEtag: "v1"\r\n\r\n[]'),
+            subprocess.CompletedProcess([], 1, b'HTTP/2.0 304 Not Modified\r\nEtag: "v1"\r\n\r\n'),
+            subprocess.CompletedProcess([], 1, b'HTTP/2.0 403 Forbidden\r\nX-Ratelimit-Remaining: 0\r\n\r\n'),
+        )
+        with patch("opsloop.scheduler.subprocess.run", side_effect=responses) as cli:
+            self.assertEqual(read_snapshot(source, settings, {}), (b"[]", '"v1"', None))
+            self.assertEqual(read_snapshot(source, settings, {"If-None-Match": '"v1"'}), (None, None, None))
+            self.assertIn('If-None-Match: "v1"', cli.call_args.args[0])
+            with self.assertRaises(urllib.error.HTTPError) as err:
+                read_snapshot(source, settings, {})
+            self.assertEqual(err.exception.code, 429)
 
     def snapshot(self, count=1):
         date = (self.clock - timedelta(minutes=30)).strftime("%a, %d %b %Y %H:%M:%S GMT")

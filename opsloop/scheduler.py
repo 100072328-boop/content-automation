@@ -2,13 +2,18 @@
 import contextlib
 from collections import Counter
 import fcntl
+import http.client
+import io
 import json
 import os
+from pathlib import Path
 import random
+import shutil
 import socket
 import sqlite3
 import ssl
 import stat
+import subprocess
 import sys
 import time
 import urllib.error
@@ -43,6 +48,39 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def read_github_releases(url, settings, validators):
+    # Use the operating account's existing CLI login without exporting its token.
+    gh = shutil.which("gh") or str(Path.home() / ".local/bin/gh")
+    headers = [arg for name, value in validators.items() for arg in ("-H", f"{name}: {value}")]
+    fields = "map({name, tag_name, draft, html_url, published_at, body})"
+    try:
+        result = subprocess.run([gh, "api", "--hostname", "github.com", "--include", *headers,
+                                 "--jq", fields, url.path + "?" + url.query], capture_output=True,
+                                timeout=settings["timeout_seconds"], check=False)
+    except FileNotFoundError:
+        raise rss.CredentialError("未找到用于读取公开 GitHub Releases 的 GitHub CLI") from None
+    except subprocess.TimeoutExpired:
+        raise rss.TemporarySourceError("GitHub Releases 读取超时") from None
+    status, _, response = result.stdout.partition(b"\r\n")
+    parts = status.split()
+    if len(parts) < 2 or not parts[0].startswith(b"HTTP/") or not parts[1].isdigit():
+        raise rss.TemporarySourceError("GitHub CLI 未返回 HTTP 响应")
+    code = int(parts[1])
+    raw_headers, separator, body = response.partition(b"\r\n\r\n")
+    metadata = http.client.parse_headers(io.BytesIO(raw_headers + b"\r\n\r\n"))
+    if code == 304 and validators:
+        return None, None, None
+    if code == 403 and (metadata.get("X-RateLimit-Remaining") == "0" or metadata.get("Retry-After")):
+        code = 429
+    if code != 200:
+        raise urllib.error.HTTPError(url.geturl(), code, "GitHub Releases", metadata, None)
+    if result.returncode or not separator or not body:
+        raise rss.TemporarySourceError("GitHub Releases 响应不完整")
+    if len(body) > settings["max_feed_bytes"]:
+        raise rss.CollectionError("来源快照超出字节上限")
+    return body, metadata.get("ETag"), metadata.get("Last-Modified")
+
+
 def read_snapshot(source, settings, validators, credential_root=None):
     if source.get("format") == "xhs_search":
         from .xhs_reader import read_search
@@ -63,6 +101,8 @@ def read_snapshot(source, settings, validators, credential_root=None):
     if not local_rsshub and (url.scheme != "https" or url.hostname not in source["allowed_hosts"]
                             or url.username or url.password):
         raise rss.CollectionError("数据源地址不在授权 HTTPS 范围内")
+    if source.get("json_shape") == "github_releases":
+        return read_github_releases(url, settings, validators)
     address, authorization = rss.credential_request(source, credential_root)
     accept = {
         "json": "application/json",

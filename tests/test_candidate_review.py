@@ -124,6 +124,21 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertTrue(bundle["evidence"][0]["claim"].startswith("据合成媒体报道"))
         self.assertTrue(self.run_command("review-submit", str(file))["review"]["in_pool"])
 
+    def test_official_release_evidence_requires_matching_current_fresh_snapshot(self):
+        source = {"config_version": "v2"}
+        body = "Public release notes with verifiable dates, configuration and technical details. " * 3
+        row = (body, self.signal["title"], body, None, self.source_time, "v2")
+        with patch.object(auto_topic_review, "source_snapshot", return_value=row):
+            evidence = auto_topic_review.official_release(self.signal, source, "Issuer", {}, self.now)
+            self.assertEqual(evidence.material, body)
+            self.assertEqual(evidence.published.isoformat(), self.source_time)
+            for signal, config, now in (
+                    (self.signal, {"config_version": "v3"}, self.now),
+                    (dict(self.signal, source_published_at=self.deadline), source, self.now),
+                    (self.signal, source, self.now + timedelta(hours=24))):
+                with self.assertRaises(auto_topic_review.WaitingForSource):
+                    auto_topic_review.official_release(signal, config, "Issuer", {}, now)
+
     def test_local_and_unverified_reviews_are_blocked(self):
         bundle = self.review_package()
         bundle["audience_scope"] = {"status": "regional", "basis": "只适用于本市。"}

@@ -461,21 +461,36 @@
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A"
     },
     {
-      "access_basis": "官方公开仓库的 Releases Atom，内部观察版本及更新",
+      "access_basis": "GitHub 公开 Releases API，内部取证使用官方首发时间及发布说明，公开素材另行核权",
       "allowed_hosts": [
+        "api.github.com"
+      ],
+      "article_hosts": [
         "github.com"
       ],
-      "config_version": "2026-12-15-ai-public-v1",
+      "capture_body": true,
+      "config_version": "2026-12-28-official-release-time-v1",
       "enabled": true,
       "field_map": {
-        "source": [
-          "author.name"
+        "body": [
+          "body"
+        ],
+        "published_at": [
+          "published_at"
         ],
         "summary": [
-          "content"
+          "body"
+        ],
+        "title": [
+          "name",
+          "tag_name"
+        ],
+        "url": [
+          "html_url"
         ]
       },
-      "format": "rss",
+      "format": "json",
+      "github_repository_id": 965415649,
       "intelligence": {
         "ai_only_ingestion": false,
         "dedicated_ai": true,
@@ -483,13 +498,16 @@
         "region": "international",
         "role": "primary"
       },
+      "items_path": "",
+      "json_shape": "github_releases",
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
-      "max_requests_per_day": 12,
+      "max_requests_per_day": 3,
       "name": "GitHub Releases · OpenAI Codex",
       "platform_id": "github",
-      "refresh_interval_seconds": 86400,
+      "poll_priority": 88,
+      "refresh_interval_seconds": 28800,
       "source_id": "github-openai-codex-releases",
-      "url": "https://github.com/openai/codex/releases.atom"
+      "url": "https://api.github.com/repos/openai/codex/releases?per_page=10"
     },
     {
       "access_basis": "作者发布的公开文章 RSS，内部读取源摘要",
@@ -5758,26 +5776,36 @@
       "url": "https://deepmind.google/blog/rss.xml"
     },
     {
-      "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
+      "access_basis": "GitHub 公开 Releases API，内部取证使用官方首发时间及发布说明，公开素材另行核权",
       "allowed_hosts": [
+        "api.github.com"
+      ],
+      "article_hosts": [
         "github.com"
       ],
-      "capture_body": false,
-      "config_version": "2026-12-18-ai-industry-v1",
+      "capture_body": true,
+      "config_version": "2026-12-28-official-release-time-v1",
       "enabled": true,
       "field_map": {
-        "published_at": [
-          "published",
-          "pubdate",
-          "updated"
+        "body": [
+          "body"
         ],
-        "source": [
-          "creator",
-          "author.name",
-          "author"
+        "published_at": [
+          "published_at"
+        ],
+        "summary": [
+          "body"
+        ],
+        "title": [
+          "name",
+          "tag_name"
+        ],
+        "url": [
+          "html_url"
         ]
       },
-      "format": "rss",
+      "format": "json",
+      "github_repository_id": 937253475,
       "intelligence": {
         "ai_only_ingestion": false,
         "dedicated_ai": true,
@@ -5785,14 +5813,17 @@
         "region": "international",
         "role": "primary"
       },
+      "items_path": "",
+      "json_shape": "github_releases",
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
       "max_items_per_run": 25,
-      "max_requests_per_day": 2,
-      "name": "Anthropic · anthropic3-rss",
-      "poll_priority": 95,
-      "refresh_interval_seconds": 86400,
+      "max_requests_per_day": 3,
+      "name": "GitHub Releases · Anthropic Claude Code",
+      "platform_id": "github",
+      "poll_priority": 88,
+      "refresh_interval_seconds": 28800,
       "source_id": "industry-anthropic3-rss",
-      "url": "https://github.com/anthropics/claude-code/releases.atom"
+      "url": "https://api.github.com/repos/anthropics/claude-code/releases?per_page=10"
     },
     {
       "access_basis": "发布方公开订阅/API，限本地资讯线索元数据",
@@ -10124,24 +10155,36 @@
       "url": "https://news.skhynix.com/en/feed/"
     },
     {
-      "access_basis": "发布方提供的官方公开订阅，限本地资讯线索元数据",
+      "access_basis": "GitHub 公开 Releases API，内部取证使用官方首发时间及发布说明，公开素材另行核权",
       "allowed_hosts": [
-        "github.com"
+        "api.github.com"
       ],
       "article_hosts": [
         "github.com"
       ],
-      "capture_body": false,
-      "config_version": "2026-12-27-original-source-v1",
+      "capture_body": true,
+      "config_version": "2026-12-28-official-release-time-v1",
       "enabled": true,
       "field_map": {
+        "body": [
+          "body"
+        ],
+        "published_at": [
+          "published_at"
+        ],
         "summary": [
-          "description",
-          "summary",
-          "content"
+          "body"
+        ],
+        "title": [
+          "name",
+          "tag_name"
+        ],
+        "url": [
+          "html_url"
         ]
       },
-      "format": "rss",
+      "format": "json",
+      "github_repository_id": 1333065091,
       "intelligence": {
         "ai_only_ingestion": false,
         "dedicated_ai": true,
@@ -10149,6 +10192,8 @@
         "region": "international",
         "role": "primary"
       },
+      "items_path": "",
+      "json_shape": "github_releases",
       "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
       "max_requests_per_day": 3,
       "name": "GitHub Releases · DeepSeek Harness",
@@ -10157,7 +10202,7 @@
       "poll_priority": 88,
       "refresh_interval_seconds": 28800,
       "source_id": "github-deepseek-harness-releases",
-      "url": "https://github.com/deepseek-ai/deepseek-harness/releases.atom"
+      "url": "https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=10"
     },
     {
       "access_basis": "发布方提供的官方公开订阅，限本地资讯线索元数据",
@@ -10195,6 +10240,106 @@
       "refresh_interval_seconds": 28800,
       "source_id": "metr-official-rss",
       "url": "https://metr.org/feed.xml"
+    },
+    {
+      "access_basis": "GitHub 公开 Releases API，内部取证使用官方首发时间及发布说明，公开素材另行核权",
+      "allowed_hosts": [
+        "api.github.com"
+      ],
+      "article_hosts": [
+        "github.com"
+      ],
+      "capture_body": true,
+      "config_version": "2026-12-28-official-release-time-v1",
+      "enabled": true,
+      "field_map": {
+        "body": [
+          "body"
+        ],
+        "published_at": [
+          "published_at"
+        ],
+        "summary": [
+          "body"
+        ],
+        "title": [
+          "name",
+          "tag_name"
+        ],
+        "url": [
+          "html_url"
+        ]
+      },
+      "format": "json",
+      "github_repository_id": 599547518,
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "vllm",
+        "region": "international",
+        "role": "primary"
+      },
+      "items_path": "",
+      "json_shape": "github_releases",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 3,
+      "name": "GitHub Releases · vLLM",
+      "platform_id": "github",
+      "poll_enabled": true,
+      "poll_priority": 88,
+      "refresh_interval_seconds": 28800,
+      "source_id": "github-vllm-releases",
+      "url": "https://api.github.com/repos/vllm-project/vllm/releases?per_page=10"
+    },
+    {
+      "access_basis": "GitHub 公开 Releases API，内部取证使用官方首发时间及发布说明，公开素材另行核权",
+      "allowed_hosts": [
+        "api.github.com"
+      ],
+      "article_hosts": [
+        "github.com"
+      ],
+      "capture_body": true,
+      "config_version": "2026-12-28-official-release-time-v1",
+      "enabled": true,
+      "field_map": {
+        "body": [
+          "body"
+        ],
+        "published_at": [
+          "published_at"
+        ],
+        "summary": [
+          "body"
+        ],
+        "title": [
+          "name",
+          "tag_name"
+        ],
+        "url": [
+          "html_url"
+        ]
+      },
+      "format": "json",
+      "github_repository_id": 740303686,
+      "intelligence": {
+        "ai_only_ingestion": false,
+        "dedicated_ai": true,
+        "publisher_id": "sglang",
+        "region": "international",
+        "role": "primary"
+      },
+      "items_path": "",
+      "json_shape": "github_releases",
+      "license_status": "metadata_internal_only; publication_and_media_reuse_require_review",
+      "max_requests_per_day": 3,
+      "name": "GitHub Releases · SGLang",
+      "platform_id": "github",
+      "poll_enabled": true,
+      "poll_priority": 88,
+      "refresh_interval_seconds": 28800,
+      "source_id": "github-sglang-releases",
+      "url": "https://api.github.com/repos/sgl-project/sglang/releases?per_page=10"
     }
   ]
 }

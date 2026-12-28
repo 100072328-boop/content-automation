@@ -1113,6 +1113,8 @@ def parse_snapshot(payload, source, event_id=None):
     except (UnicodeError, ValueError, RecursionError) as exc:
         raise CollectionError("JSON API 响应无法解析") from exc
     shape = source.get("json_shape")
+    if shape == "github_releases":
+        return parse_github_releases(parsed, source)
     if shape == "authorized_delivery":
         items = parse_authorized_delivery(parsed, source, event_id)
     elif shape == "edgar_submissions":
@@ -1141,6 +1143,29 @@ def parse_snapshot(payload, source, event_id=None):
         raise CollectionError("JSON API 的 items_path 未返回记录数组")
     return validate_entries(items, [media_entry(lambda path: mapped_value(item, path), source, {})
                                     for item in items])
+
+
+def parse_github_releases(items, source):
+    if not isinstance(items, list) or any(not isinstance(item, dict) for item in items):
+        raise CollectionError("GitHub Releases API 未返回发布记录数组")
+    repo = urlsplit(source["url"]).path.removeprefix("/repos/").removesuffix("/releases")
+    entries = []
+    for item in items:
+        tag = item.get("tag_name")
+        body = item.get("body")
+        if (item.get("draft") is not False or not isinstance(tag, str)
+                or not re.fullmatch(r"[\w.-]+", tag, re.ASCII) or tag in (".", "..")
+                or not isinstance(body, str) or len(normalize_text(body)) < 120):
+            continue
+        url = f"https://github.com/{repo}/releases/tag/{tag}"
+        if item.get("html_url") != url:
+            raise CollectionError("GitHub 发布记录与配置的仓库或版本不一致")
+        entry = media_entry(item.get, source, {})
+        if entry and entry["source_published_at"]:
+            # Preserve identity for releases first seen through the Atom feed.
+            entry["source_object_id"] = f"tag:github.com,2008:Repository/{source['github_repository_id']}/{tag}"
+            entries.append(entry)
+    return entries
 
 
 def parse_xhs_search(payload, source):
@@ -1475,6 +1500,7 @@ def validate_source(source, has_scheduler):
             raise CollectionError("JSON API 必须配置 items_path、标题和原文链接")
     address = source["url"].split("?", 1)[0]
     shapes = {
+        "github_releases": r"https://api\.github\.com/repos/[\w.-]+/[\w.-]+/releases",
         "edgar_submissions": r"https://data\.sec\.gov/submissions/CIK[0-9]{10}\.json",
         "x_recent_search": r"https://api\.x\.com/2/tweets/search/recent",
         "hn_search": r"https://hn\.algolia\.com/api/v1/search_by_date",
@@ -1492,6 +1518,15 @@ def validate_source(source, has_scheduler):
     elif "json_shape" in source and (fmt != "json" or not isinstance(shape, str)
                                      or shape not in shapes or not re.fullmatch(shapes[shape], address)):
         raise CollectionError("json_shape 必须与对应的官方 JSON 端点匹配")
+    if shape == "github_releases" and (
+            source["url"] != address + "?per_page=10" or source["allowed_hosts"] != ["api.github.com"]
+            or source.get("article_hosts") != ["github.com"] or source.get("platform_id") != "github"
+            or source.get("items_path") != "" or source.get("capture_body") is not True
+            or source.get("credential") or source.get("trusted_local_push")
+            or type(source.get("github_repository_id")) is not int or source["github_repository_id"] <= 0
+            or mapping != {"title": ["name", "tag_name"], "url": ["html_url"], "summary": ["body"],
+                           "body": ["body"], "published_at": ["published_at"]}):
+        raise CollectionError("GitHub 发布源须绑定公开仓库、发布正文及官方 published_at 字段")
     version = source.get("linkedin_version")
     if (shape == "linkedin_org_posts" or "linkedin_version" in source) and (
             shape != "linkedin_org_posts" or not isinstance(version, str)

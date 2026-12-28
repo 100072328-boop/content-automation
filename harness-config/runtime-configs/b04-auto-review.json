@@ -29,6 +29,8 @@
     "github.com/deepseek-ai/deepseek-harness/releases/tag/": "DeepSeek",
     "github.com/inclusionAI/Uni-merge/commit/": "inclusionAI",
     "github.com/openai/codex/releases/tag/": "OpenAI Codex",
+    "github.com/sgl-project/sglang/releases/tag/": "SGLang",
+    "github.com/vllm-project/vllm/releases/tag/": "vLLM",
     "gradium.ai/blog/": "Gradium",
     "huggingface.co/blog/nvidia/": "NVIDIA（Hugging Face 官方发布账号）",
     "metr.org/blog/": "METR",

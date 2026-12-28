@@ -408,6 +408,30 @@ def first_party(reader, signal, source, policy, now, matches=()):
     raise WaitingForSource("暂未找到能核对同一事件的一手原文")
 
 
+def source_snapshot(config, signal):
+    if not config.get("collector_db"):
+        return None
+    address = Path(config["collector_db"]).resolve().as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(address, uri=True, timeout=5)) as db:
+        return db.execute("""SELECT v.body,v.title,v.summary,v.publisher,r.source_published_at,
+            r.source_config_version FROM raw_signal_versions v JOIN raw_signals r
+            ON r.id=v.raw_signal_id AND r.content_version=v.content_version
+            AND r.content_hash=v.content_hash WHERE r.project_id=? AND r.id=?
+            AND r.source_id=? AND v.content_version=? AND v.canonical_url=? AND r.license_status=?""",
+            (selection.PROJECT, signal["id"], signal["source_id"], signal["version"],
+             signal["canonical_url"], analyzer.LICENSE)).fetchone()
+
+
+def official_release(signal, source, publisher, config, now):
+    row = source_snapshot(config, signal)
+    published = analyzer.publication_time(signal)
+    if (not row or row[5] != source["config_version"] or row[1] != signal["title"]
+            or row[4] != signal["source_published_at"] or analyzer.freshness(published, now) != "fresh"
+            or not row[0] or len(row[0]) < 120):
+        raise WaitingForSource("官方发布正文、首发时间或当前采集版本无法核对")
+    return Evidence(signal["canonical_url"], publisher, row[1], published, row[0][:10500])
+
+
 def trusted_article(reader, signal, source, category, config, now):
     """Use the registered publisher's own public article as evidence of its report."""
     url = signal["canonical_url"]
@@ -417,30 +441,18 @@ def trusted_article(reader, signal, source, category, config, now):
     published = analyzer.publication_time(signal)
     if analyzer.freshness(published, now) != "fresh":
         raise WaitingForSource("报道已超出 24 小时复核窗口")
-    material = ""
     rsshub_post = bool(is_local_rsshub_x(source))
-    if config.get("collector_db"):
-        address = Path(config["collector_db"]).resolve().as_uri() + "?mode=ro"
-        with closing(sqlite3.connect(address, uri=True, timeout=5)) as db:
-            row = db.execute("""SELECT v.body,v.title,v.summary,v.publisher,r.source_published_at,
-                r.source_config_version FROM raw_signal_versions v JOIN raw_signals r
-                ON r.id=v.raw_signal_id AND r.content_version=v.content_version
-                AND r.content_hash=v.content_hash WHERE r.project_id=? AND r.id=?
-                AND r.source_id=? AND v.content_version=? AND v.canonical_url=? AND r.license_status=?""",
-                (selection.PROJECT, signal["id"], signal["source_id"], signal["version"], url,
-                 analyzer.LICENSE)).fetchone()
-        material = (row[0] or "").strip() if row else ""
-        if rsshub_post:
-            handle = source["rsshub_x_handle"].lower()
-            path = urlsplit(url).path
-            if (not row or not re.fullmatch(r"/" + re.escape(handle) + r"/status/[0-9]+", path)
-                    or (row[3] or "").lower() != handle or row[5] != source["config_version"]
-                    or analyzer.publication_time({"source_published_at": row[4]}) != published
-                    or row[1] != signal["title"] or not row[2] or SENSITIVE.search(row[1] or "")):
-                raise WaitingForSource("RSSHub 原帖快照、账号身份或当前配置版本无法核对")
-            return Evidence(url, source["name"], row[1], published, row[2][:4000], category)
+    row = source_snapshot(config, signal)
+    material = (row[0] or "").strip() if row else ""
     if rsshub_post:
-        raise WaitingForSource("RSSHub 原帖缺少当前生产快照")
+        handle = source["rsshub_x_handle"].lower()
+        path = urlsplit(url).path
+        if (not row or not re.fullmatch(r"/" + re.escape(handle) + r"/status/[0-9]+", path)
+                or (row[3] or "").lower() != handle or row[5] != source["config_version"]
+                or analyzer.publication_time({"source_published_at": row[4]}) != published
+                or row[1] != signal["title"] or not row[2] or SENSITIVE.search(row[1] or "")):
+            raise WaitingForSource("RSSHub 原帖快照、账号身份或当前配置版本无法核对")
+        return Evidence(url, source["name"], row[1], published, row[2][:4000], category)
     title = signal["title"]
     if len(material) < 120:
         final, article = reader.read(url, hosts)
@@ -495,7 +507,7 @@ application 只作补充。只有原文提供可独立核对的 AI 方法、对�
 business_value 衡量实际信息价值，角色、业务影响和可执行判断明确为 5；角色和业务影响明确为 3；一般关注为 1，无法对应受众问题为 0。
 evidence_quality 的 5 档要求关键判断的适用范围、方法和限制充分可核，且完成必要交叉验证；可定位的单篇可信报道或发布方材料能支持限定范围内的关键陈述为 3；支撑不足须留待核验。
 differentiation 有材料支持新增判断和具体行动问题为 5，有可识别且有依据的角度差异为 3，只换措辞或形式为 1，无差异依据为 0。
-production_feasibility 的 5 档要求核心资料和所需素材路径齐备，可以按时、按预算完成本次内容。至少一种完整制作路径明确且剩余工作可控为 3；粗略设想为 1，关键材料不可取得为 0。依据写明本次角度需要的资料和可用的成稿结构。用现有事实、文字或原创示意即可制作完整内容时，按实际缺少的证据或素材判断。常规归因和自审属于制作过程。证据不足时仍按 evidence_quality 审核。
+production_feasibility 按本次承诺制作的内容判断。先写清核心事实、适用边界和能直接交给策划的成稿结构，例如一张机制对照图配两段归因说明。5 档要求支撑该结构的核心资料和素材路径齐备，按时、按预算可完成。仍须取得明确且可控的资料或素材，才按 3 档；粗略设想为 1，关键材料不可取得为 0。把仍缺且确实需要的制作材料具体写入 basis。判断是否有独立复测、原始数据或额外报告时，先看定稿会不会声称已经验证效果或做复现；如果定稿只解释可核实的机制或准确转述实测，这些额外资料可作为证据边界。证据质量继续独立评分，必要的验证缺口不得用缩短篇幅回避。
 每项依据须与最终角度一致；不得为了填满题池提高分数。"""
     guide += """\nlocator_id 填 source.passages 中最直接支持 claim 的整数编号。把 claim 限定为该段能直接支持的事实。
 需要 event_context 时，entity 必须使用所选原文段中的实际拼写，不翻译、不添加型号或泛称。用 entity_locator_id 填含该拼写的 source.passages 编号。只有真实同事件才使用已有锚点。独立案例、方法或实测没有可聚合的热点主体时填 null。首发及媒体时间原句仍须逐字引用。"""
@@ -717,7 +729,10 @@ def check_candidate(candidate, config, state_dir, cutoff, registry, policy, read
     if not source:
         raise Hold("采集来源已停用")
     category = trusted.get(signal["source_id"])
-    if category and source_priority(signal, registry, policy) != 0 and not matches:
+    if source.get("json_shape") == "github_releases" and source_priority(signal, registry, policy) == 0:
+        publisher = publisher_for(signal["canonical_url"], policy["primary_pages"])
+        evidence = official_release(signal, source, publisher, config, now_utc())
+    elif category and source_priority(signal, registry, policy) != 0 and not matches:
         evidence = trusted_article(reader, signal, source, category, config, now_utc())
     else:
         try:
@@ -865,8 +880,8 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
             and registry.get(item["source_id"], {}).get("intelligence", {}).get("dedicated_ai")
             for item in sources)
         published = min(selection.timestamp(item["source_published_at"]) for item in sources)
-        return (hot_topics.attention_order(attention), -published.timestamp(), not likely_launch,
-                not international_primary, rank != 0 and not matches, rank)
+        return (hot_topics.attention_order(attention), rank != 0 and not matches and rank != 1,
+                not likely_launch, -published.timestamp(), not international_primary, rank)
 
     prepared.sort(key=priority)
     reader = EvidenceReader()

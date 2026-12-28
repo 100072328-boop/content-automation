@@ -30,6 +30,8 @@ Codex 本机定时任务每小时检查一次项目；主分支有合格的文�
 
 `runtime-configs/collector-sources.json` 的 `scheduler.prefer_international_sources` 启用海外优先。轮询优先取海外一手源、其他海外源，再取国内或地域未标注来源。覆盖试运行保留的 24 次重点额度使用同一配置中的海外白名单。迁移时将配置部署到 `ContentCollector/config/collector-sources.json`，以采集状态的 `scheduler.prefer_international_sources` 和 `coverage_trial.priority_sources` 核对。
 
+GitHub Releases 采集使用运行账号已登录的 `gh api`，仅请求配置中的公开发布列表。首次公开时间使用 `published_at`，发布说明用于内部核验。保留已有 Atom 记录的版本身份。每个仓库每 8 小时检查一次，沿用采集调度的额度、冷却和条件请求。迁移时验证后台进程可从 `PATH` 或 `~/.local/bin/gh` 运行已登录的 CLI。
+
 ## 总控五分钟程序预检
 
 总控 Bot 使用 `content-control-preflight` 本地 stdio MCP 常驻能力。命令为 `/usr/bin/python3`，每行一个参数：

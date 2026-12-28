@@ -92,6 +92,31 @@ class CollectorTests(unittest.TestCase):
         legacy_entry, = parse_feed(updated_only, self.source)
         self.assertIsNone(legacy_entry["source_published_at"])
 
+    def test_github_release_uses_official_publication_time_and_old_atom_identity(self):
+        source = dict(self.source, format="json", platform_id="github", json_shape="github_releases",
+                      url="https://api.github.com/repos/example/engine/releases?per_page=10",
+                      allowed_hosts=["api.github.com"], article_hosts=["github.com"],
+                      items_path="", github_repository_id=12345, capture_body=True,
+                      field_map={"title": ["name", "tag_name"], "url": ["html_url"],
+                                 "summary": ["body"], "body": ["body"], "published_at": ["published_at"]})
+        validate_source(source, True)
+        with self.assertRaises(CollectionError):
+            validate_source(dict(source, field_map={**source["field_map"], "published_at": ["updated_at"]}), True)
+
+        release = {"name": "Engine v1.0", "tag_name": "v1.0", "draft": False, "prerelease": False,
+                   "html_url": "https://github.com/example/engine/releases/tag/v1.0",
+                   "published_at": "2026-12-10T08:15:00Z", "updated_at": "2026-12-11T04:00:00Z",
+                   "body": "A documented change with verifiable technical details. " * 4}
+        payload = json.dumps([release, dict(release, draft=True), dict(release, published_at=None),
+                              dict(release, body="Release v1.0")]).encode()
+        entry, = parse_snapshot(payload, source)
+        self.assertEqual(entry["source_published_at"], "2026-12-10T08:15:00+00:00")
+        self.assertEqual(entry["source_object_id"], "tag:github.com,2008:Repository/12345/v1.0")
+        self.assertEqual(entry["body"], entry["summary"])
+        other = dict(release, html_url=release["html_url"].replace("example/", "other/"))
+        with self.assertRaises(CollectionError):
+            parse_snapshot(json.dumps([other]).encode(), source)
+
     def test_news_paginates_by_publication_date_not_insertion_order(self):
         collector = self.collector()
         self.addCleanup(collector.close)
