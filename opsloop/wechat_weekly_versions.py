@@ -177,7 +177,7 @@ def read_index(root, issue_id):
     return index
 
 
-def _landing_html(issue_id, version_id, manifest):
+def landing_html(issue_id, version_id, manifest, *, historical=False):
     rows = []
     for item in manifest["articles"]:
         def link(path, label):
@@ -199,22 +199,18 @@ def _landing_html(issue_id, version_id, manifest):
             f"<p>{' · '.join(links[2:])}</p>"
             f"<p style=\"font-size:13px;color:#53626a\">封面 SHA-256：{item['cover_sha256']}<br>"
             f"正文 SHA-256：{item['body_sha256']}</p>"
-            "<p style=\"font-size:13px;color:#53626a\">逐篇 HTML 与整期 HTML 为本版本 C03 实际交付的原件，"
-            "经 C05 独立复核；请按该版本人工发布，不混用旧 C01 封面或其他版本文件。</p>"
+            + ("<p style=\"font-size:13px;color:#53626a\">逐篇 HTML 与整期 HTML 为本版本 C03 实际交付的原件，"
+               "经 C05 独立复核；请按该版本人工发布，不混用旧 C01 封面或其他版本文件。</p>"
+               if not historical else "") +
             "</section>"
         )
-    return (
-        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width">'
-        f"<title>公众号周刊版本化人工交接单 · {escape(issue_id)} · {escape(version_id)}</title></head>"
-        '<body style="margin:0;background:#f5f7fb;color:#172940;font-family:-apple-system,BlinkMacSystemFont,\'PingFang SC\',sans-serif">'
-        '<main style="max-width:820px;margin:auto;padding:28px 22px;background:#ffffff">'
-        '<p style="padding:12px 16px;background:#e8f0ff;border-left:4px solid #2563eb;font-weight:700">'
+    notice = (
+        "重置前的历史交接单，仅供查阅。"
+        if historical else
         "版本化人工交接资料｜系统尚未发布、未连接公众号后台。仅由人工在公众号后台提交；"
-        "启用状态与用户认可记录以本项目版本索引为准。</p>"
-        f"<h1>公众号周刊版本化人工交接单</h1><p>刊期 {escape(issue_id)} · 版本 {escape(version_id)} · "
-        f"封面策略 {escape(manifest['cover_policy_version'])} · 规则 {escape(manifest['rules_version'])}</p>"
-        "<p style=\"font-size:13px;color:#53626a\">本版本交接包哈希：" + escape(manifest["handoff_hash"]) + "</p>"
+        "启用状态与用户认可记录以本项目版本索引为准。"
+    )
+    instructions = "" if historical else (
         "<h2>人工发布步骤</h2><ol>"
         "<li>核对本页版本号与总控给出的已获批版本一致；不使用旧 C01 抽象封面或其他版本文件。</li>"
         "<li>按 01、02、03 顺序在公众号后台新建图文，逐篇上传对应封面并填写标题、作者、摘要。</li>"
@@ -222,8 +218,22 @@ def _landing_html(issue_id, version_id, manifest):
         "来源链接只留内部证据，读者可见内容不得出现来源 URL 或 AI 参与说明。</li>"
         "<li>确认实际人工发布后，填写人工反馈模板并执行反馈命令登记；系统不会自动发布或上传。</li>"
         "</ol>"
-        f'<p>人工反馈模板：<a href="{quote(FEEDBACK_TEMPLATE)}">人工反馈模板.json</a> · '
-        f'<a href="{quote(REVIEW_COPY)}?download=1">C05 独立复核报告</a></p>'
+    )
+    review_link = f'<a href="{quote(REVIEW_COPY)}?download=1">C05 独立复核报告</a>'
+    if not historical:
+        review_link = f'人工反馈模板：<a href="{quote(FEEDBACK_TEMPLATE)}">人工反馈模板.json</a> · ' + review_link
+    return (
+        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width">'
+        f"<title>公众号周刊版本化人工交接单 · {escape(issue_id)} · {escape(version_id)}</title></head>"
+        '<body style="margin:0;background:#f5f7fb;color:#172940;font-family:-apple-system,BlinkMacSystemFont,\'PingFang SC\',sans-serif">'
+        '<main style="max-width:820px;margin:auto;padding:28px 22px;background:#ffffff">'
+        '<p style="padding:12px 16px;background:#e8f0ff;border-left:4px solid #2563eb;font-weight:700">'
+        f"{notice}</p>"
+        f"<h1>公众号周刊版本化人工交接单</h1><p>刊期 {escape(issue_id)} · 版本 {escape(version_id)} · "
+        f"封面策略 {escape(manifest['cover_policy_version'])} · 规则 {escape(manifest['rules_version'])}</p>"
+        "<p style=\"font-size:13px;color:#53626a\">本版本交接包哈希：" + escape(manifest["handoff_hash"]) + "</p>"
+        + instructions + f"<p>{review_link}</p>"
         "<p><a href='" + quote(MANIFEST) + "?download=1'>下载版本交接清单（含全部文件 SHA-256）</a></p>"
         + "".join(rows) +
         "<p style=\"font-size:12px;color:#64748b;margin-top:28px\">来源 URL、内部哈希与许可证据在交付原件/内部清单，"
@@ -469,7 +479,7 @@ def _write_staging_version(staging, root, issue_id, version_id, source, spec, re
     # Landing links only registered source files; keep the original C03
     # landing candidates as part of the immutable delivery, and generate our
     # version-indexed manual handoff sheet.
-    landing = _landing_html(issue_id, version_id, {**core, "handoff_hash": "（写入后见版本交接清单）"})
+    landing = landing_html(issue_id, version_id, {**core, "handoff_hash": "（写入后见版本交接清单）"})
     (staging / LANDING).write_text(landing, encoding="utf-8")
     files[LANDING] = sha256((staging / LANDING).read_bytes()).hexdigest()
     core["files"] = files
@@ -653,7 +663,15 @@ def update_version_status(root, issue_id, version_id, status, **fields):
     return None
 
 
-def dashboard_versions(root, issue_id, state):
+def permits_handoff_view(entry, view_mode):
+    return view_mode == "current" or (
+        view_mode == "historical"
+        and entry.get("status") in {"active", "superseded", "published", "returned"}
+        and bool(entry.get("activated_at") and entry.get("user_approval_ref"))
+    )
+
+
+def dashboard_versions(root, issue_id, state, *, view_mode):
     """Read-only projection for the dashboard; never mutates state or index."""
     index = read_index(root, issue_id)
     if index is None:
@@ -665,11 +683,15 @@ def dashboard_versions(root, issue_id, state):
         valid = False
         manifest = None
         try:
-            manifest = validate_handoff_version(folder, issue_id=issue_id, version_id=version_id,
-                                                expected_hash=entry["handoff_hash"])
+            checked = validate_handoff_version(folder, issue_id=issue_id, version_id=version_id,
+                                               expected_hash=entry["handoff_hash"])
+            if checked["issue_hash"] != state.get("package_hash"):
+                raise ValueError("版本交接与刊期哈希不一致")
+            manifest = checked
             valid = True
         except (OSError, ValueError, KeyError, TypeError):
             pass
+        available = valid and permits_handoff_view(entry, view_mode)
         base = "/wechat-weekly/handoff-version/" + quote(issue_id) + "/" + quote(str(version_id)) + "/"
         row = {
             "version_id": version_id, "status": entry.get("status"),
@@ -677,20 +699,20 @@ def dashboard_versions(root, issue_id, state):
             "created_at": entry.get("created_at"), "activated_at": entry.get("activated_at"),
             "user_approval_ref": entry.get("user_approval_ref"),
             "article_count": entry.get("article_count"),
-            "handoff_href": (base + quote(LANDING)) if valid else None,
-            "download_href": (base + quote(LANDING) + "?download=1") if valid else None,
-            "manifest_href": (base + quote(MANIFEST) + "?download=1") if valid else None,
-            "review_href": (base + quote(REVIEW_COPY) + "?download=1") if valid else None,
+            "handoff_href": (base + quote(LANDING)) if available else None,
+            "download_href": (base + quote(LANDING) + "?download=1") if available else None,
+            "manifest_href": (base + quote(MANIFEST) + "?download=1") if available else None,
+            "review_href": (base + quote(REVIEW_COPY) + "?download=1") if available else None,
             "files": [],
         }
-        if manifest is not None:
+        if available:
             for rel in sorted(manifest["files"]):
                 if rel.endswith((".png", ".html")):
                     row["files"].append({
                         "path": rel,
                         "download_href": base + "/".join(quote(part) for part in rel.split("/")) + "?download=1",
                     })
-        if entry.get("status") == "active" and valid:
+        if entry.get("status") == "active" and available:
             valid_active = row
         rows.append(row)
     legacy = {
@@ -736,7 +758,8 @@ def main():
         result = validate_handoff_version(folder, issue_id=args.issue_id, version_id=args.version_id)
     else:
         state = weekly.read(root / DATA / "issues" / args.issue_id / "状态.json")
-        result = dashboard_versions(root, args.issue_id, state)
+        view_mode = weekly.handoff_view_mode(state, weekly.project_gate(root).state()["lastResetAt"])
+        result = dashboard_versions(root, args.issue_id, state, view_mode=view_mode)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

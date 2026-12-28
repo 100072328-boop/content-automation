@@ -141,8 +141,7 @@ def weekly_handoff_file(root, issue_id, parts):
     if not isinstance(state, dict) or state.get("issue_id") != issue_id:
         raise ValueError("刊期状态无效")
     gate_state = wechat_weekly.project_gate(root).state()
-    if (state.get("reset") != gate_state.get("lastResetAt")
-            or state.get("status") in ("EXPIRED", "PRE_RESET_TASK")):
+    if wechat_weekly.handoff_view_mode(state, gate_state["lastResetAt"]) != "current":
         raise ValueError("刊期已失效")
     folder = base / "handoffs" / issue_id
     manifest = wechat_weekly.validate_handoff(
@@ -160,7 +159,7 @@ def weekly_handoff_file(root, issue_id, parts):
     return path.read_bytes(), mime
 
 
-def weekly_handoff_version_file(root, issue_id, version_id, parts):
+def weekly_handoff_version_file(root, issue_id, version_id, parts, *, download=False):
     """Read one registered file from an immutable, hash-verified handoff version."""
     root = Path(root)
     if root.resolve() == LIVE_ROOT.resolve() and (wechat_weekly.RUNTIME / wechat_weekly.CONFIG).exists():
@@ -182,8 +181,8 @@ def weekly_handoff_version_file(root, issue_id, version_id, parts):
     if not isinstance(state, dict) or state.get("issue_id") != issue_id:
         raise ValueError("刊期状态无效")
     gate_state = wechat_weekly.project_gate(root).state()
-    if (state.get("reset") != gate_state.get("lastResetAt")
-            or state.get("status") in ("EXPIRED", "PRE_RESET_TASK", "SKIPPED")):
+    view_mode = wechat_weekly.handoff_view_mode(state, gate_state["lastResetAt"])
+    if view_mode is None:
         raise ValueError("刊期已失效")
     index = wechat_weekly_versions.read_index(root, issue_id)
     if not index:
@@ -192,9 +191,13 @@ def weekly_handoff_version_file(root, issue_id, version_id, parts):
     if len(matched) != 1:
         raise ValueError("版本未登记")
     entry = matched[0]
+    if not wechat_weekly_versions.permits_handoff_view(entry, view_mode):
+        raise ValueError("该版本没有可查阅的历史交接")
     folder = root / wechat_weekly_versions._safe_rel(entry["handoff_path"])
     manifest = wechat_weekly_versions.validate_handoff_version(
-        folder, issue_id=issue_id, version_id=version_id, expected_hash=entry.get("handoff_hash"))
+        folder, issue_id=issue_id, version_id=version_id, expected_hash=entry["handoff_hash"])
+    if manifest["issue_hash"] != state.get("package_hash"):
+        raise ValueError("版本交接与刊期哈希不一致")
     relative = "/".join(parts)
     if relative not in set(manifest["files"]) | {wechat_weekly_versions.MANIFEST}:
         raise ValueError("版本交接文件未登记")
@@ -204,6 +207,8 @@ def weekly_handoff_version_file(root, issue_id, version_id, parts):
     mime = WEEKLY_HANDOFF_MIME.get(path.suffix.lower())
     if mime is None:
         raise ValueError("版本交接文件类型不受支持")
+    if view_mode == "historical" and relative == wechat_weekly_versions.LANDING and not download:
+        return wechat_weekly_versions.landing_html(issue_id, version_id, manifest, historical=True).encode(), mime
     return path.read_bytes(), mime
 
 
@@ -1407,6 +1412,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def serve_weekly_handoff_version(self, path, *, head=False):
         from urllib.parse import parse_qs, unquote
+        download = parse_qs(urlsplit(self.path).query).get("download") == ["1"]
         try:
             encoded = path.removeprefix("/wechat-weekly/handoff-version/").split("/")
             if len(encoded) < 3:
@@ -1414,11 +1420,10 @@ class Handler(BaseHTTPRequestHandler):
             parts = [unquote(part) for part in encoded]
             issue_id, version_id, relative_parts = parts[0], parts[1], parts[2:]
             payload, mime = weekly_handoff_version_file(
-                self.server.inputs[0], issue_id, version_id, relative_parts)
+                self.server.inputs[0], issue_id, version_id, relative_parts, download=download)
         except (OSError, ValueError, KeyError, TypeError):
             self.reply_json(404, {"error": "公众号版本化人工交接文件暂不可用"}, head=head)
             return
-        download = parse_qs(urlsplit(self.path).query).get("download") == ["1"]
         self.reply(200, payload, mime, head=head,
                    download_name=relative_parts[-1] if download else None)
 

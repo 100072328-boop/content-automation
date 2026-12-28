@@ -66,6 +66,18 @@ def project_gate(root):
     return ProjectGate(LIVE_ROOT if root.resolve() == RUNTIME.resolve() else root)
 
 
+def handoff_view_mode(state, last_reset):
+    """Classify handoff access for the dashboard and its read-only routes."""
+    status = state.get("status")
+    if status in {"EXPIRED", "PRE_RESET_TASK", "SKIPPED"}:
+        return None
+    if state.get("reset") == last_reset:
+        return "current"
+    if status == "MANUAL_HANDOFF_READY" or status in FEEDBACK_STATUSES:
+        return "historical"
+    return None
+
+
 def utcnow():
     return datetime.now(timezone.utc)
 
@@ -2159,6 +2171,7 @@ def dashboard(root, config=None):
     if config is None:
         config = read(root / CONFIG)
     base = root / DATA
+    last_reset = project_gate(root).state()["lastResetAt"]
     rolling = read(base / "rolling.json") if (base / "rolling.json").exists() else {}
     states = []
     for mode in ("issues", "previews"):
@@ -2170,10 +2183,11 @@ def dashboard(root, config=None):
             state = read(path)
             snapshot_path = path.parent / "素材快照.json"
             snapshot = read(snapshot_path) if snapshot_path.exists() else {}
+            view_mode = handoff_view_mode(state, last_reset)
             articles = []
             for manifest in state.get("articles", []):
                 article = {key: manifest["article"].get(key) for key in ("title", "role", "word_count", "score")}
-                if verify_manifest(path.parent, manifest):
+                if view_mode == "current" and verify_manifest(path.parent, manifest):
                     article["preview_href"] = "/wechat-weekly/" + "/".join(quote(part) for part in
                         (mode, path.parent.name, manifest["path"], "预览.html"))
                 articles.append(article)
@@ -2184,7 +2198,7 @@ def dashboard(root, config=None):
             if mode == "issues":
                 try:
                     from . import wechat_weekly_versions as weekly_versions
-                    projection = weekly_versions.dashboard_versions(root, path.parent.name, state)
+                    projection = weekly_versions.dashboard_versions(root, path.parent.name, state, view_mode=view_mode)
                 except (OSError, ValueError, KeyError, TypeError):
                     projection = None
                 if projection is not None:
@@ -2192,15 +2206,17 @@ def dashboard(root, config=None):
                     handoff_legacy = projection["legacy"]
                     active = projection.get("active")
                     if active is not None:
-                        handoff_href, handoff_ready = active["handoff_href"], True
-                        handoff_active_version = active["version_id"]
-                    elif state.get("status") == "MANUAL_HANDOFF_READY":
+                        handoff_href = active["handoff_href"]
+                        handoff_ready = view_mode == "current"
+                        if handoff_ready:
+                            handoff_active_version = active["version_id"]
+                    elif view_mode == "current" and state.get("status") == "MANUAL_HANDOFF_READY":
                         display_status = "VERSION_APPROVAL_PENDING"
                         display_reason = "旧 C01 自动封面交接包已冻结为只读历史；版本化新交接等待用户明确认可后激活。当前不进入人工发布。"
                         if not handoff_versions or not any(item.get("valid") for item in handoff_versions):
                             display_status = "BLOCKED"
                             display_reason = "版本索引存在但没有校验通过的候选交接包，旧 C01 交接包不得用于发布。"
-                else:
+                elif view_mode == "current":
                     folder = base / "handoffs" / path.parent.name
                     legacy_manifest = None
                     try:
@@ -2230,6 +2246,9 @@ def dashboard(root, config=None):
                         display_reason = (
                             "旧 C01 自动抽象封面交接包已冻结为只读历史；等待 C03 实际交付本版与 C05 独立复核后"
                             "再按版本登记，当前不可供人工发布。")
+                if view_mode == "historical":
+                    display_status = "HISTORICAL_HANDOFF"
+                    display_reason = "重置前的刊期，交接资料仅供查阅。"
             candidate_path = path.parent / "候选文章.json"
             candidates = read(candidate_path).get("candidates", []) if candidate_path.exists() else []
             insight_path = path.parent / "洞察报告.json"

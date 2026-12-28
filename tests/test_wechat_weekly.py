@@ -1528,6 +1528,48 @@ class HandoffPackageTests(unittest.TestCase):
             replay = weekly.record_feedback(root, ISSUE_ID, template, now=now)
             self.assertEqual(replay["status"], "MANUALLY_PUBLISHED")
 
+    def test_reset_keeps_approved_version_accessible_as_read_only_history(self):
+        sys.path.insert(0, str(weekly.ROOT / "实时总看板"))
+        try:
+            import server
+        finally:
+            sys.path.pop(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fx = self.version_fixture(root)
+            for version in ("v9", "v10"):
+                weekly_versions.register_handoff_version(
+                    root, ISSUE_ID, version, fx["source"], fx["spec"], fx["review_path"])
+            weekly_versions.activate_handoff_version(root, ISSUE_ID, "v9", "用户确认 v9")
+            landing = [weekly_versions.LANDING]
+            original, _ = server.weekly_handoff_version_file(root, ISSUE_ID, "v9", landing)
+            index_file = weekly_versions.index_path(root, ISSUE_ID)
+            approved_index = index_file.read_bytes()
+
+            weekly.project_gate(root).save("running", lastResetAt="2026-12-28T05:58:25+00:00")
+            issue = weekly.dashboard(root, self.config)["issues"][0]
+            self.assertEqual(issue["status"], "HISTORICAL_HANDOFF")
+            self.assertFalse(issue["handoff_ready"])
+            self.assertIsNone(issue["handoff_active_version"])
+            self.assertIn("/v9/", issue["handoff_href"])
+            self.assertIsNone(issue["handoff_versions"][1]["handoff_href"])
+
+            payload, mime = server.weekly_handoff_version_file(root, ISSUE_ID, "v9", landing)
+            self.assertEqual(mime, "text/html; charset=utf-8")
+            self.assertIn("重置前的历史交接单".encode(), payload)
+            self.assertNotIn("人工发布步骤".encode(), payload)
+            self.assertEqual(server.weekly_handoff_version_file(root, ISSUE_ID, "v9", landing, download=True)[0], original)
+            self.assertEqual((fx["issue_dir"] / "状态.json").read_bytes(), fx["old_state"])
+            self.assertEqual(index_file.read_bytes(), approved_index)
+            with self.assertRaises(ValueError):
+                server.weekly_handoff_version_file(root, ISSUE_ID, "v10", landing)
+
+            approved_file = weekly_versions.version_folder(root, ISSUE_ID, "v9") / landing[0]
+            approved_file.write_bytes(original + b"changed")
+            with self.assertRaises(ValueError):
+                server.weekly_handoff_version_file(root, ISSUE_ID, "v9", landing)
+            self.assertIsNone(weekly.dashboard(root, self.config)["issues"][0]["handoff_href"])
+
     def test_version_registration_requires_valid_c05_and_rejects_tampered_package(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

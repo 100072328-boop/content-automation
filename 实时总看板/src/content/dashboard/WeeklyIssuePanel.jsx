@@ -13,6 +13,7 @@ const STATUSES = {
   MANUAL_HANDOFF_READY: "人工交接包已生成，待人工发布",
   MANUALLY_PUBLISHED: "人工已回填发布", RETURNED_FOR_REVISION: "人工退回修改",
   BLOCKED: "交接准备受阻", RETRY: "待重试", SKIPPED: "本期停止", EXPIRED: "已过期",
+  PRE_RESET_TASK: "重置前任务已停止", HISTORICAL_HANDOFF: "历史交接 · 只读",
   VERIFIED_PUSH: "历史平台回执，只读兼容",
 };
 const STATUS_TONES = {
@@ -54,10 +55,13 @@ function IssueToggle({ issue, expanded, onToggle }) {
 
 function IssueDetails({ issue }) {
   const articles = issue.articles || [];
+  const historical = issue.status === "HISTORICAL_HANDOFF";
   return <div className="weekly-issue-body">
     <div className="weekly-issue-facts">
       <p>素材 {number(issue.raw_count)} 条 · 合格素材 {number(issue.eligible)} 条 · 候选 {number(issue.candidate_count)} 篇</p>
-      {issue.handoff_href && <a className="weekly-link" href={issue.handoff_href} target="_blank" rel="noreferrer">打开人工交接单 ↗</a>}
+      {issue.handoff_href && <a className="weekly-link" href={issue.handoff_href} target="_blank" rel="noreferrer">
+        {historical ? "查看历史交接单 ↗" : "打开人工交接单 ↗"}
+      </a>}
     </div>
     {issue.reason && <p className="weekly-issue-reason">{issue.reason}</p>}
     {!!issue.handoff_versions?.length && <div className="weekly-version-list" aria-label="版本化人工交接">
@@ -65,8 +69,8 @@ function IssueDetails({ issue }) {
       <ul>{issue.handoff_versions.map(version => <li key={version.version_id}>
         <div className="weekly-version-head">
           <strong>{version.version_id}</strong>
-          <span className="weekly-status" data-tone={version.status === "active" ? "mint" : version.status === "candidate" ? "amber" : "cyan"}>
-            {VERSION_STATUS_LABELS[version.status] || version.status}
+          <span className="weekly-status" data-tone={historical ? "muted" : version.status === "active" ? "mint" : version.status === "candidate" ? "amber" : "cyan"}>
+            {historical ? (version.status === "candidate" ? "重置前候选 · 未启用" : "历史版本 · 只读") : (VERSION_STATUS_LABELS[version.status] || version.status)}
           </span>
           {!version.valid && <span className="weekly-status" data-tone="amber">交接包校验未通过</span>}
         </div>
@@ -74,7 +78,7 @@ function IssueDetails({ issue }) {
         <p className="weekly-version-hash">版本包哈希：{version.handoff_hash?.slice(0, 16)}…</p>
         <div className="weekly-version-links">
           {version.handoff_href && <a className="weekly-link" href={version.handoff_href} target="_blank" rel="noreferrer">
-            {version.status === "candidate" ? "查看候选交接资料 ↗" : "打开版本交接单 ↗"}
+            {historical ? "查看版本存档 ↗" : version.status === "candidate" ? "查看候选交接资料 ↗" : "打开版本交接单 ↗"}
           </a>}
           {version.download_href && <a className="weekly-link" href={version.download_href}>下载交接单 HTML</a>}
           {version.manifest_href && <a className="weekly-link" href={version.manifest_href}>下载版本清单（SHA-256）</a>}
