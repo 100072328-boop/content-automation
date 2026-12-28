@@ -18,6 +18,9 @@ REFERENCES = ROOT / "视觉参考/小红书五风格-v2"
 SIZE = (1080, 1440)
 STYLE_IDS = ("01", "02", "03", "04", "05")
 MATCH_METHOD = "content-first-v2"
+COVER_MATCH_METHOD = "content-first-v3"
+# New Harness assignments issued from 2026-12-28 00:00 Asia/Shanghai.
+COVER_MATCH_REQUIRED_FROM_MS = 1798387200000
 LEGACY_MATCH_METHOD = "content-first-v1"
 # Harness assignments issued before 2026-12-17 11:58:20 Asia/Shanghai can finish on the old contract.
 MATCH_REQUIRED_FROM_MS = 1797479900000
@@ -52,7 +55,7 @@ def grades(values, weights, label):
 def match_context(protocol, draft):
     match = record(protocol.get("matching"),
                    ("method", "reader_goal", "structure", "anchor", "trials", "decision"), "文图匹配")
-    if (match["method"] not in (MATCH_METHOD, LEGACY_MATCH_METHOD)
+    if (match["method"] not in (COVER_MATCH_METHOD, MATCH_METHOD, LEGACY_MATCH_METHOD)
             or not isinstance(match["structure"], str) or match["structure"] not in STRUCTURES):
         raise ValueError("文图匹配方法或主结构无效")
     for key in ("reader_goal", "anchor", "decision"):
@@ -64,7 +67,11 @@ def match_context(protocol, draft):
 
 
 def diversity_enabled(protocol):
-    return protocol.get("matching", {}).get("method") == MATCH_METHOD
+    return protocol.get("matching", {}).get("method") in (MATCH_METHOD, COVER_MATCH_METHOD)
+
+
+def cover_check_enabled(protocol):
+    return protocol.get("matching", {}).get("method") == COVER_MATCH_METHOD
 
 
 def validate_composition(draft, history):
@@ -94,7 +101,7 @@ def style_library(version):
     return base, json.loads(manifest.read_text(encoding="utf-8"))["styles"]
 
 
-def selection(protocol, *, draft=None):
+def selection(protocol, *, draft=None, history=None):
     record(protocol, ("version", "candidates", "selected"), "视觉风格选型")
     base, library = style_library(protocol["version"])
     style_ids = tuple(library)
@@ -103,7 +110,11 @@ def selection(protocol, *, draft=None):
     if set(candidates) != set(style_ids):
         raise ValueError("应完整评估当前参考库的所有候选风格")
     match = match_context(protocol, draft) if "matching" in protocol else None
-    scores, ranked, treatments = {}, [], set()
+    check_cover = cover_check_enabled(protocol)
+    if check_cover and history is None:
+        raise ValueError("content-first-v3 须使用 --flow 读取近期成品")
+    usage = xhs_diversity.style_usage(history) if check_cover else {}
+    scores, adjusted, ranked, treatments = {}, {}, [], set()
     for style in style_ids:
         row = record(candidates[style], ("grades", "evidence", "limit"), f"{style} 的评分")
         g = row["grades"]
@@ -118,7 +129,10 @@ def selection(protocol, *, draft=None):
                 raise ValueError("各候选风格必须给出各自的文图表达，不能复制同一方案")
             treatments.add(normalized)
         eligible = scores[style] >= 75 and min(g["task"], g["structure"], g["assets"]) >= 3
-        ranked.append((not eligible, -scores[style], -g["structure"], -g["task"], -g["assets"], style))
+        recent_uses = usage.get(style, 0)
+        adjusted[style] = scores[style] - min(4 * recent_uses, 8)
+        ranked.append((not eligible, -adjusted[style], recent_uses, -g["structure"],
+                       -g["task"], -g["assets"], style))
     ranked.sort()
     winner = ranked[0][-1] if not ranked[0][0] else None
     if match:
@@ -135,11 +149,11 @@ def selection(protocol, *, draft=None):
             if variants[0] == variants[1]:
                 raise ValueError(f"两套版式小样的 {key} 须写明不同的画面安排或阅读取舍")
     selected = protocol["selected"]
-    # Under the new contract a close, qualifying alternative can win after trial
-    # layout comparison. Visual diversity never rescues an unqualified candidate.
-    if (match and match["method"] == MATCH_METHOD and winner is not None
-            and not ranked[1][0] and selected == ranked[1][-1]
-            and scores[winner] - scores[selected] <= 5):
+    # A close alternative can win after trials if it meets the content floor
+    # and, under v3, has been used no more often than the first-ranked style.
+    if (diversity_enabled(protocol) and winner is not None and not ranked[1][0]
+            and selected == ranked[1][-1] and adjusted[winner] - adjusted[selected] <= 5
+            and usage.get(selected, 0) <= usage.get(winner, 0)):
         winner = selected
     if selected != winner:
         raise ValueError("锁定风格与合格候选的排序不符")
@@ -186,7 +200,7 @@ def image_paths(draft, draft_path):
 
 def inspect(draft, paths, *, history=None, material_evidence=None):
     protocol = record(draft.get("xhs_visual"), ("version", "candidates", "selected", "reference"), "视觉风格选型")
-    scores, winner = selection(protocol, draft=draft)
+    scores, winner = selection(protocol, draft=draft, history=history)
     if winner is None:
         raise ValueError("no_suitable_reference：无风格通过选型，不出图")
     evidence = {k: protocol[k] for k in ("version", "candidates", "selected", "reference")}
@@ -226,7 +240,7 @@ def inspect(draft, paths, *, history=None, material_evidence=None):
     if material_summary is not None:
         result["material_composition"] = material_summary
     if diversity_enabled(protocol):
-        result["similarity"] = xhs_diversity.compare(paths, history)
+        result["similarity"] = xhs_diversity.compare(paths, history, check_cover=cover_check_enabled(protocol))
     return result, thumbs
 
 
@@ -346,10 +360,13 @@ def main(argv=None):
             p.error("select/preview 须提供 --draft")
         draft = json.loads(args.draft.read_text(encoding="utf-8"))
         if args.action == "select":
-            scores, winner = selection(draft["xhs_visual"], draft=draft)
-            if diversity_enabled(draft["xhs_visual"]) and winner is not None:
+            protocol = draft["xhs_visual"]
+            scores, winner = selection(protocol, draft=draft, history=history)
+            if diversity_enabled(protocol) and winner is not None:
                 validate_composition(draft, history)
             result = {"status": "selected" if winner else "no_suitable_reference", "scores": scores, "selected": winner}
+            if cover_check_enabled(protocol):
+                result["recent_style_usage"] = dict(xhs_diversity.style_usage(history))
         else:
             if args.out is None:
                 p.error("preview 须提供 --out")

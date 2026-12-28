@@ -1,5 +1,6 @@
 """Compare fresh visual compositions with recent distinct local image notes."""
 
+from collections import Counter
 from hashlib import sha256
 import json
 from math import sqrt
@@ -12,6 +13,8 @@ from .external_materials import MAX_PAGES
 
 LIMIT = 6
 METHOD = "layout-grid-v1"
+COVER_METHOD = "layout-cover-v2"
+COVER_REPEAT_LIMIT = 3
 
 
 def recent(root, project, flow, limit=LIMIT):
@@ -60,6 +63,15 @@ def references(rows):
     return [{"work": row["work"], "manifest_sha256": row["manifest_sha256"]} for row in rows]
 
 
+def style_usage(rows):
+    counts = Counter()
+    for row in rows:
+        style = row.get("style")
+        if isinstance(style, str) and re.fullmatch(r"xhs-(?:open-v3|five-v2)/\d{2}", style):
+            counts[style.rsplit("/", 1)[1]] += 1
+    return counts
+
+
 def contact_sheet(rows, out):
     out.mkdir()
     columns, cell_width, cell_height, label_height = 5, 144, 216, 24
@@ -79,7 +91,7 @@ def contact_sheet(rows, out):
     if not rows:
         draw.text((5, 5), "No other verified image notes", fill="black")
     canvas.save(out / "近期成品.png")
-    report = {"references": references(rows),
+    report = {"references": references(rows), "style_usage": dict(style_usage(rows)),
               "notes": [{k: row[k] for k in ("work", "flow", "title", "style")} for row in rows]}
     (out / "近期成品.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
@@ -123,7 +135,26 @@ def similarity(a, b):
     return round(.55 * correlation(a[0], b[0]) + .45 * correlation(a[1], b[1]), 3)
 
 
-def compare(paths, rows):
+def cover_look(path):
+    """Identify a largely flat, neutral cover with sparse contrasting content."""
+    with Image.open(path) as raw:
+        art = raw.convert("RGB").resize((180, 240)).crop((6, 17, 174, 224))
+    colors = Counter(tuple(channel // 12 * 12 for channel in pixel) for pixel in art.getdata())
+    (r, g, b), area = colors.most_common(1)[0]
+    luma = art.convert("L")
+    background = ImageStat.Stat(luma).median[0]
+    ink = sum(abs(value - background) >= 24 for value in luma.getdata())
+    size = art.width * art.height
+    if area / size < .55 or max(r, g, b) - min(r, g, b) > 48 or ink / size > .28:
+        return None
+    if background >= 190:
+        return "light_neutral"
+    if background <= 65:
+        return "dark_neutral"
+    return None
+
+
+def compare(paths, rows, *, check_cover=False):
     current = [features(path) for path in paths]
     hashes = {sha256(path.read_bytes()).hexdigest() for path in paths}
     matches, alerts, blockers = [], [], []
@@ -140,13 +171,32 @@ def compare(paths, rows):
             blockers.append(row["work"])
         elif by_page[0] >= .65 or sum(s >= .65 for s in by_page) >= 2:
             alerts.append(row["work"])
-    return {"method": METHOD, "references": references(rows), "matches": matches,
-            "alerts": alerts, "blockers": blockers}
+    report = {"method": COVER_METHOD if check_cover else METHOD, "references": references(rows),
+              "matches": matches, "alerts": alerts, "blockers": blockers}
+    if check_cover:
+        look = cover_look(paths[0])
+        similar = [row["work"] for row in rows if look and cover_look(row["images"][0]) == look]
+        report["cover_look"] = {"kind": look, "matches": similar, "limit": COVER_REPEAT_LIMIT,
+                                "blocked": len(similar) >= COVER_REPEAT_LIMIT}
+    return report
 
 
 def validate_review(report, review):
     if report["blockers"]:
         raise ValueError("近期不同主题成品构图高度重复，须调整实际画面：" + "、".join(report["blockers"]))
+    cover = report.get("cover_look")
+    if cover is not None:
+        if cover["blocked"]:
+            kind = "浅色" if cover["kind"] == "light_neutral" else "深色"
+            raise ValueError(
+                f"近期已有 {len(cover['matches'])} 张{kind}中性底、低画面覆盖的相似封面"
+                f"（{'、'.join(cover['matches'])}）。须重新设计封面主视觉后预检。")
+        identity = review.get("style_identity")
+        if not isinstance(identity, dict) or any(
+            not isinstance(identity.get(key), str) or not identity[key].strip()
+            for key in ("cover", "key_card")
+        ):
+            raise ValueError("须记录封面与关键页实图可见的风格特征（style_identity）")
     observations = review.get("similarity_observations", {})
     if not isinstance(observations, dict) or set(observations) != set(report["alerts"]):
         raise ValueError("须并排查看实图并记录相似提示的具体差异：" + "、".join(report["alerts"]))

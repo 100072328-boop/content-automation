@@ -1,6 +1,7 @@
 """Render a verified Harness graphic assignment into an internal review package."""
 
 import argparse
+import fcntl
 from datetime import datetime, timezone
 from hashlib import sha256
 from html import escape
@@ -13,7 +14,7 @@ import tempfile
 
 from . import external_materials, font_license, graphic_handoff, planning_handoff as planning, publish_archive, selection, xhs_visual, xhs_payload, xhs_diversity
 from .graphic_design import choose_style, FONT_BODY, SIZE, write_image
-from .project_control import ProjectGate
+from .project_control import ProjectGate, file_lock
 
 
 def short_text(value, label, minimum, maximum):
@@ -322,7 +323,7 @@ def deliver(root, home, flow, work, draft, *, card_images=None, draft_path=None,
             raise ValueError(f"图文工单当前不可交付：{result['status']}")
         return result["item"]
 
-    with gate.work() as running:
+    with file_lock(gate.directory / "graphic-delivery.lock", fcntl.LOCK_EX), gate.work() as running:
         if not running:
             raise ValueError("项目已暂停")
         item = verify()
@@ -363,6 +364,10 @@ def deliver(root, home, flow, work, draft, *, card_images=None, draft_path=None,
                 if (strict_contract and item["assignment_created_at"] >= xhs_visual.DIVERSITY_REQUIRED_FROM_MS
                         and protocol.get("version") != xhs_visual.OPEN_VERSION):
                     raise ValueError("新选题和返工稿须用 xhs-open-v3 开放风格库，含 W111 与早期科技薯案例")
+                if (strict_contract
+                        and item["assignment_created_at"] >= xhs_visual.COVER_MATCH_REQUIRED_FROM_MS
+                        and not xhs_visual.cover_check_enabled(protocol)):
+                    raise ValueError("新选题和返工稿须用 content-first-v3 复核风格与封面实图")
                 if xhs_visual.diversity_enabled(protocol):
                     history = xhs_diversity.recent(root, planning.PROJECT, flow)
                     xhs_visual.validate_composition(draft, history)

@@ -142,6 +142,77 @@ class TestXhsVisual(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "候选评分"):
                     xhs_visual.selection(protocol, draft=draft)
 
+    def test_recent_use_changes_the_shortlist_without_relaxing_the_content_floor(self):
+        _, library = xhs_visual.style_library(xhs_visual.OPEN_VERSION)
+        self.protocol["version"] = xhs_visual.OPEN_VERSION
+        self.protocol["selected"] = "06"
+        self.protocol["reference"]["path"] = library["06"]["samples"][0]["path"]
+        self.protocol["candidates"] = {
+            style: {"grades": dict.fromkeys(xhs_visual.MATCH, 4 if style in ("04", "06") else 3),
+                    "evidence": "原文设备设计", "limit": "有限的设备素材", "treatment": f"独立版式 {style}"}
+            for style in library
+        }
+        self.protocol["candidates"]["04"]["grades"]["mobile"] = 5
+        self.protocol["candidates"]["09"]["grades"] = dict.fromkeys(xhs_visual.MATCH, 5)
+        self.protocol["candidates"]["09"]["grades"]["assets"] = 2
+        anchor = "原文解释设备的部件和设计。"
+        self.protocol["matching"] = {
+            "method": xhs_visual.COVER_MATCH_METHOD, "reader_goal": "看懂设备取舍",
+            "structure": "explain", "anchor": anchor, "decision": "用剖面显示部件关系",
+            "trials": {
+                "04": {"cover": "工程图全景", "key_card": "水平标注", "reader_check": "从左到右阅读"},
+                "06": {"cover": "实物大比例剖面", "key_card": "垂直连接", "reader_check": "沿部件阅读"},
+            },
+        }
+        draft = {"note": anchor}
+        with self.assertRaisesRegex(ValueError, "--flow"):
+            xhs_visual.selection(self.protocol, draft=draft)
+        history = [{"style": "xhs-open-v3/04"}, {"style": "xhs-five-v2/04"}]
+        scores, winner = xhs_visual.selection(self.protocol, draft=draft, history=history)
+        self.assertEqual(scores["04"], 83)
+        self.assertEqual(scores["09"], 91)
+        self.assertEqual(winner, "06")
+        self.protocol["selected"] = "04"
+        with self.assertRaisesRegex(ValueError, "排序不符"):
+            xhs_visual.selection(self.protocol, draft=draft, history=history)
+
+    def test_repeated_cover_look_blocks_even_when_layouts_and_style_ids_differ(self):
+        def cover(name, color, bounds, ink="black"):
+            path = self.root / f"{name}.png"
+            canvas = Image.new("RGB", (180, 240), color)
+            ImageDraw.Draw(canvas).rectangle(bounds, fill=ink)
+            canvas.save(path)
+            return path
+
+        new = cover("new", "#f3efe8", (30, 26, 142, 62))
+        old = [
+            cover("old1", "#f4f5fa", (22, 148, 148, 176)),
+            cover("old2", "#f2ede4", (100, 89, 152, 140)),
+            cover("old3", "#e5eff0", (19, 117, 57, 203)),
+        ]
+        rows = [{"work": f"W{i}", "style": f"xhs-open-v3/0{i}", "manifest_sha256": str(i),
+                 "images": [path]} for i, path in enumerate(old, 1)]
+        legacy = xhs_diversity.compare([new], rows)
+        self.assertEqual(legacy["blockers"], [])
+        self.assertNotIn("cover_look", legacy)
+
+        report = xhs_diversity.compare([new], rows, check_cover=True)
+        self.assertEqual(report["cover_look"]["matches"], ["W1", "W2", "W3"])
+        with self.assertRaisesRegex(ValueError, "3 张浅色"):
+            xhs_diversity.validate_review(report, {})
+
+        report = xhs_diversity.compare([new], rows[:2], check_cover=True)
+        self.assertFalse(report["cover_look"]["blocked"])
+        with self.assertRaisesRegex(ValueError, "style_identity"):
+            xhs_diversity.validate_review(report, {})
+        xhs_diversity.validate_review(report, {
+            "style_identity": {"cover": "浅纸底上的关键词", "key_card": "大字标出关键步骤"}})
+
+        focal = cover("focal", "#f3efe8", (20, 80, 157, 194), "#283948")
+        report = xhs_diversity.compare([focal], rows, check_cover=True)
+        self.assertEqual(report["cover_look"]["matches"], [])
+        self.assertFalse(report["cover_look"]["blocked"])
+
     def test_recolored_duplicate_layout_is_blocked_but_new_composition_is_allowed(self):
         def cards(folder, fg, bg, vertical):
             folder.mkdir()

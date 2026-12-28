@@ -201,6 +201,21 @@ class GraphicHandoffTest(unittest.TestCase):
             graphic_delivery.deliver(self.root, self.home, FLOW, "W12", draft)
         self.assertEqual(list((self.root / "交付").iterdir()), [])
 
+    def test_current_assignments_reject_the_old_cover_contract(self):
+        self.plan(10)
+        self.add_assignment(12, "control", "article", f"[{FLOW} 自动图文制作] 测试", "open")
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.execute("UPDATE calls SET created_at=? WHERE call_id=12",
+                       (xhs_visual.COVER_MATCH_REQUIRED_FROM_MS,))
+        anchor = "本篇正文中真实存在的内容"
+        draft = {"note": anchor, "xhs_visual": {"version": xhs_visual.OPEN_VERSION, "matching": {
+            "method": xhs_visual.MATCH_METHOD, "reader_goal": "看懂关系", "structure": "compare",
+            "anchor": anchor, "trials": {}, "decision": "旧契约",
+        }}}
+        with self.assertRaisesRegex(ValueError, "content-first-v3"):
+            graphic_delivery.deliver(self.root, self.home, FLOW, "W12", draft)
+        self.assertEqual(list((self.root / "交付").iterdir()), [])
+
     def test_discarding_one_work_preserves_other_works_for_the_same_topic(self):
         (self.root / graphic_handoff.RETIREMENTS).write_text(json.dumps({"discarded_works": ["W12"]}))
         self.assertEqual(self.run_bridge("verify", FLOW, "W12")["status"], "withdrawn")
