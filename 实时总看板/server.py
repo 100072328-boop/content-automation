@@ -1449,7 +1449,7 @@ class Handler(BaseHTTPRequestHandler):
                     root = wechat_weekly.RUNTIME
             folder = root / wechat_weekly.DATA / mode / issue
             state = wechat_weekly.read(folder / "状态.json")
-            if state["reset"] != ProjectGate(root).state()["lastResetAt"] or state["status"] in ("EXPIRED", "PRE_RESET_TASK"):
+            if wechat_weekly.handoff_view_mode(state, wechat_weekly.project_gate(root).state()["lastResetAt"]) != "current":
                 raise ValueError("刊期已失效")
             manifest = next(item for item in state.get("articles", []) if item["path"] == article)
             if not wechat_weekly.verify_manifest(folder, manifest):
