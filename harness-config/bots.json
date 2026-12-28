@@ -41,7 +41,7 @@
     "model": "luoxiaorong/gpt-6.2-sol",
     "name": "跨行业内容发布 Bot",
     "packs": [],
-    "permission": "read-only",
+    "permission": "review",
     "role": "D01｜排期发布与公开回执",
     "workDir": "."
   },
