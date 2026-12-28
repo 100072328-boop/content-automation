@@ -392,7 +392,7 @@ def planning_receipt(row):
     return {"decision": decision, "title": title, "lines": display_lines, "mode": mode}
 
 
-def flow_receipts(db, matches, root, now, deadlines):
+def flow_receipts(db, matches, root, now, deadlines, reset=None):
     bot_roles = {item[0]: role for role, item in matches.items() if role in FLOW_ROLES}
     if "control" not in matches:
         return {}
@@ -410,9 +410,9 @@ def flow_receipts(db, matches, root, now, deadlines):
         WHERE c.visible_scope='direct' AND child.visibility='direct' AND parent.visibility='direct'
           AND child.privacy_scoped=0 AND parent.privacy_scoped=0
           AND child.workspace_dir=? AND parent.workspace_dir=?
-          AND child.title GLOB '[[]FLOW-*' AND child.work_ref IS NOT NULL
+          AND child.title GLOB '[[]FLOW-*' AND child.work_ref IS NOT NULL AND c.created_at>=?
         ORDER BY c.created_at DESC, child.work_ref DESC
-    """, (str(root), str(root))).fetchall()
+    """, (str(root), str(root), publish_archive.aware_time(reset).timestamp() * 1000 if reset else 0)).fetchall()
     flows, direct_topics, planning = {}, {}, []
     for row in reversed(rows):
         sender, recipient = bot_roles.get(row["sender"]), bot_roles.get(row["recipient"])
@@ -526,7 +526,8 @@ def read_harness(home, root, now, archived=frozenset()):
     live = harness_host_online(home)
     by_bot, events, receipts = {}, [], {}
     if matches:
-        deadlines = content_expiry.flow_deadlines(root, ProjectGate(root).state()["lastResetAt"])
+        reset = ProjectGate(root).state()["lastResetAt"]
+        deadlines = content_expiry.flow_deadlines(root, reset)
         ids = tuple(item[0] for item in matches.values())
         marks = ",".join("?" for _ in ids)
         with database(home / "coordination.sqlite") as db:
@@ -541,7 +542,7 @@ def read_harness(home, root, now, archived=frozenset()):
                   AND status != 'idle'
                 ORDER BY updated_at DESC
             """, ids).fetchall()
-            receipts = flow_receipts(db, matches, root, now, deadlines)
+            receipts = flow_receipts(db, matches, root, now, deadlines, reset)
             article = graphic_works(db, matches, root)
             video = graphic_works(db, matches, root, role="video")
             quality = quality_receipt.receipts(db, matches, root, limit=None, now=now, deadlines=deadlines)
@@ -715,6 +716,10 @@ def read_collector(root, now):
     names = collector_names(root)
     floor = now.replace(hour=now.hour - now.hour % 2, minute=0, second=0, microsecond=0)
     start = now - timedelta(hours=24)
+    reset = ProjectGate(root).state()["lastResetAt"]
+    reset_at = publish_archive.aware_time(reset) if reset else None
+    coverage_start = max(start, reset_at) if reset_at else start
+    coverage_label = "重置后" if coverage_start > start else "近 24 小时"
     first = floor - timedelta(hours=24)
     buckets = {}
     for offset in range(13):
@@ -753,7 +758,7 @@ def read_collector(root, now):
         status = run["status"] if run["status"] in {"success", "failed"} else "other"
         buckets[step][status] += 1
         totals[status] += 1
-        if run["inserted"]:
+        if run["inserted"] and at >= coverage_start:
             inserts[run["source_id"]] += run["inserted"]
 
     alerts = {}
@@ -771,11 +776,11 @@ def read_collector(root, now):
     status = "offline" if not alive else "running" if jobs.get("running") else "waiting" if jobs.get("waiting") else "ok"
     results = [collection_result(row, names, unchanged) for row in recent_rows]
     detail = f'{results[0]["label"]} · {results[0]["summary"]}' if results else "暂无运行记录"
-    coverage = "近 24 小时暂无新增线索"
+    coverage = f"{coverage_label}暂无新增线索"
     if inserts:
         top, added = inserts.most_common(1)[0]
         total = sum(inserts.values())
-        coverage = (f"近 24 小时新增 {total} 条，来自 {len(inserts)} 个来源"
+        coverage = (f"{coverage_label}新增 {total} 条，来自 {len(inserts)} 个来源"
                     f" · {names.get(top, top)} 占 {added / total:.0%}")
     run_events = [event(
         f'collection-{row["id"]}', "collector", row["label"], row["summary"], row["at"],

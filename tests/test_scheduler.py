@@ -6,11 +6,11 @@ import unittest
 import urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from uuid import UUID
 
 from opsloop.collector import CollectionError, Collector, parse_snapshot
-from opsloop.scheduler import Scheduler, read_snapshot, stamp
+from opsloop.scheduler import Scheduler, read_snapshot, stamp, zero_counts
 
 
 class SchedulerTests(unittest.TestCase):
@@ -1387,6 +1387,42 @@ class SchedulerTests(unittest.TestCase):
             self.assertEqual(expected["source_id"], sid)
             with scheduler.db:
                 scheduler.db.execute("UPDATE dispatch_jobs SET status='done' WHERE id=?", (job,))
+
+    def test_reset_reserves_one_slot_for_productive_sources_until_their_first_request(self):
+        def source(sid, region, role):
+            host = f"{sid}.example"
+            return dict(self.source, source_id=sid, url=f"https://{host}/rss",
+                        allowed_hosts=[host], poll_enabled=False, format="rss",
+                        intelligence={"publisher_id": sid, "role": role, "region": region})
+
+        official = source("official", "international", "primary")
+        overseas = source("overseas", "international", "media")
+        domestic = source("domestic", "domestic", "media")
+        self.config["sources"] = [official, overseas, domestic]
+        self.config["scheduler"].update(prefer_international_sources=True, project_concurrency=2)
+        scheduler = self.open()
+        reset = stamp(self.clock - timedelta(minutes=5))
+        for item in self.config["sources"]:
+            scheduler.enqueue(item["source_id"], "scheduled", item["source_id"])
+        with scheduler.db:
+            for item, added in ((domestic, 8), (overseas, 1)):
+                at = stamp(self.clock - timedelta(hours=2))
+                scheduler.collector._store_run(item, at, at, {**zero_counts(), "inserted": added}, "success")
+        scheduler.collector.gate = Mock()
+        scheduler.collector.gate.state.return_value = {"mode": "running", "lastResetAt": reset}
+
+        def dispatched():
+            with patch.object(scheduler, "_worker", return_value={"status": "ok"}) as worker:
+                scheduler._tick()
+            return {call.args[0] for call in worker.call_args_list}
+
+        self.assertEqual(dispatched(), {"official", "domestic"})
+        with scheduler.db:
+            scheduler.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                 (scheduler.project, domestic["source_id"], stamp(self.clock)))
+        self.assertEqual(dispatched(), {"official", "overseas"})
+        self.clock += timedelta(minutes=30)
+        self.assertFalse(scheduler._reset_discovery_yield(stamp(self.clock)))
 
     def test_international_official_poll_can_use_priority_allowance(self):
         self.enable_trial()

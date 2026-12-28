@@ -29,6 +29,7 @@ from .intelligence import coverage_snapshot, is_ai
 DAY = 86400
 TARGETED_CHECKS = ("watch_event", "targeted_check")
 OFFICIAL_LAUNCH_POLL_PRIORITY = 90
+RESET_DISCOVERY_SECONDS = 1800
 
 
 def stamp(value):
@@ -1099,6 +1100,19 @@ class Scheduler:
                 return {"status": "paused"}
             return self._tick()
 
+    def _reset_discovery_yield(self, now):
+        gate = self.collector.gate
+        reset = gate.state().get("lastResetAt") if gate else None
+        if not reset or reset > now or reset <= shift(now, -RESET_DISCOVERY_SECONDS):
+            return {}
+        return dict(self.db.execute("""SELECT s.source_id,
+                AVG(CASE WHEN s.status='success' THEN MIN(s.inserted,5) ELSE 0 END)
+            FROM source_runs s
+            WHERE s.project_id=? AND s.finished_at>=? AND s.finished_at<?
+              AND NOT EXISTS (SELECT 1 FROM source_requests r WHERE r.project_id=s.project_id
+                  AND r.source_id=s.source_id AND r.requested_at>=?)
+            GROUP BY s.source_id HAVING SUM(s.inserted)>0""", (self.project, shift(reset, -3 * DAY), reset, reset)))
+
     def _tick(self):
         lock_path = self.collector.db_path.with_suffix(".scheduler.lock")
         with lock_path.open("a") as lock:
@@ -1143,6 +1157,22 @@ class Scheduler:
             batch = {}
             scopes = set()
             capacity = min(self.policy["project_concurrency"], self.policy["global_concurrency"])
+            # Give one slot to discovery after reset while retaining the first normal
+            # poll and all staged and targeted work ahead of it.
+            recent_yield = self._reset_discovery_yield(now) if capacity > 1 else {}
+            if recent_yield:
+                first = next((index for index, job in enumerate(jobs) if order(job)[0] == 2), len(jobs))
+                if first + 1 < min(capacity, len(jobs)):
+                    scope = self.scope(self.sources[jobs[first]["source"]])
+                    candidates = (index for index in range(first + 1, len(jobs))
+                                  if jobs[index]["source"] in recent_yield
+                                  and jobs[index]["reason"] == "scheduled" and jobs[index]["mode"] == "live"
+                                  and not jobs[index]["attempts"]
+                                  and self.sources[jobs[index]["source"]].get("format", "rss") in ("rss", "json")
+                                  and self.scope(self.sources[jobs[index]["source"]]) != scope)
+                    best = max(candidates, key=lambda index: recent_yield[jobs[index]["source"]], default=None)
+                    if best is not None:
+                        jobs.insert(first + 1, jobs.pop(best))
             realtime = [job for job in jobs if job["mode"] in ("live", "push") or job["staged"] is not None]
             initial = None
             prefer_initial = False
