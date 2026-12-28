@@ -131,6 +131,17 @@ class TrustedTopicsTest(unittest.TestCase):
                 auto_topic_review.EvidenceReader().download(
                     "https://example.test/post", ["example.test"], 100)
 
+    def test_evidence_reader_applies_the_larger_limit_only_to_the_registered_publisher(self):
+        from opsloop.auto_topic_review import EvidenceReader
+
+        reader = EvidenceReader()
+        for host, mb in (("www.qbitai.com", 10), ("example.test", 3)):
+            url = f"https://{host}/post"
+            robots = (f"https://{host}/robots.txt", "User-agent: *\nAllow: /")
+            with patch.object(reader, "download", side_effect=[robots, (url, "<title>Post</title>")]) as fetch:
+                self.assertEqual(reader.read(url, [host])[1].title, "Post")
+                fetch.assert_called_with(url, [host], mb * 1024 * 1024)
+
     def test_original_publication_window_and_reset(self):
         self.add("company", "Meet Skydive", age=30)
         self.add("paper", "Hands on with Sky-Dive", age=2)

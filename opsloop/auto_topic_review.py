@@ -30,6 +30,8 @@ REVIEWER = "B04 自动选题复核"
 AGENT = "CrossIndustryContentCollector"
 RIGHTS_URL = "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html"
 RIGHTS_LOCATOR = "单纯事实消息"
+PAGE_BYTE_LIMIT = 3 * 1024 * 1024
+PUBLISHER_PAGE_BYTE_LIMITS = {"www.qbitai.com": 10 * 1024 * 1024}
 RUN_LIMIT = 10
 MODEL_LIMIT = 2
 RETRY = timedelta(minutes=12)
@@ -195,7 +197,8 @@ class EvidenceReader:
         rules = self.robots[host]
         if not rules.can_fetch(AGENT, url):
             raise ValueError("来源未开放此原文路径的自动读取")
-        final, html = self.download(url, [host], 3 * 1024 * 1024)
+        limit = PUBLISHER_PAGE_BYTE_LIMITS.get(host, PAGE_BYTE_LIMIT)
+        final, html = self.download(url, [host], limit)
         if not rules.can_fetch(AGENT, final):
             raise ValueError("原文重定向至未开放自动读取的路径")
         self.pages[key] = (final, Page(html, url=final))
