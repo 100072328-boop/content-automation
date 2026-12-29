@@ -466,13 +466,12 @@ class CandidateReviewTest(unittest.TestCase):
                   "commit": {"message": signal["title"], "committer": {"date": self.source_time}},
                   "files": [{"filename": "README.md", "patch": f"-Previous version\n+{line}"}]}
         reader = Mock()
-        reader.download.return_value = ("", json.dumps(record))
+        reader.github_commit.return_value = record
         evidence = auto_topic_review.first_party(reader, signal, source, policy, self.now)
         self.assertEqual(evidence.published, selection.timestamp(self.source_time))
         self.assertIn(line, evidence.material)
         self.assertNotIn("Previous version", evidence.material)
         record["sha"] = "b" * 40
-        reader.download.return_value = ("", json.dumps(record))
         with self.assertRaises(auto_topic_review.WaitingForSource):
             auto_topic_review.first_party(reader, signal, source, policy, self.now)
 
@@ -491,22 +490,29 @@ class CandidateReviewTest(unittest.TestCase):
                   "files": [{"filename": "README.md", "patch": f" unchanged benchmark\n+{line}"},
                             {"filename": "merger/model.py", "additions": 8}]}
         reader = Mock()
-        reader.download.return_value = ("", json.dumps(record))
+        reader.github_commit.return_value = record
         evidence = auto_topic_review.first_party(reader, signal, source, policy, self.now)
         self.assertEqual(evidence.stage, "main_branch_update")
         self.assertEqual(evidence.published, selection.timestamp(self.source_time))
         self.assertEqual(evidence.material, line)
 
         record["files"][1]["filename"] = "tests/test_model.py"
-        reader.download.return_value = ("", json.dumps(record))
         with self.assertRaisesRegex(auto_topic_review.WaitingForSource, "实现变更"):
             auto_topic_review.first_party(reader, signal, source, policy, self.now)
 
-        reader.download.reset_mock()
+        reader.github_commit.reset_mock()
         with self.assertRaises(auto_topic_review.WaitingForSource):
             auto_topic_review.first_party(reader, dict(signal, title="Merge pull request #42"),
                                           source, policy, self.now)
-        reader.download.assert_not_called()
+        reader.github_commit.assert_not_called()
+
+    def test_github_commit_reader_uses_the_configured_cli_endpoint(self):
+        record = {"sha": "a" * 40, "files": []}
+        with patch.object(auto_topic_review.subprocess, "run",
+                          return_value=Mock(returncode=0, stdout=json.dumps(record).encode())) as run:
+            self.assertEqual(auto_topic_review.EvidenceReader().github_commit("issuer/project", record["sha"]), record)
+        self.assertEqual(run.call_args.args[0][1:4], ["api", "--hostname", "github.com"])
+        self.assertEqual(run.call_args.args[0][-1], "repos/issuer/project/commits/" + record["sha"])
 
     def test_frontier_refresh_preserves_budget_when_coverage_is_sufficient(self):
         context = {"entity": "New Model", "anchor_url": "https://rss.example.test/release",

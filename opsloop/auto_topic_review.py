@@ -10,6 +10,7 @@ from http.client import IncompleteRead
 import json
 from pathlib import Path
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -39,6 +40,8 @@ SOURCE_RETRY = timedelta(hours=2)
 EVIDENCE_VERSION = 4
 REVIEW_POLICY_VERSION = 17
 GITHUB_FEATURE = re.compile(r"^feat(?:\([^)]+\))?!?:\s+\S", re.IGNORECASE)
+GITHUB_COMMIT_PATH = re.compile(r"/([\w.-]+/[\w.-]+)/commit/([a-f0-9]{40})", re.ASCII)
+GITHUB_COMMIT_EVIDENCE_VERSION = 2
 GITHUB_CODE_SUFFIXES = {".py", ".rs", ".go", ".js", ".mjs", ".ts", ".tsx", ".c", ".cc", ".cpp", ".cu", ".java", ".kt"}
 TITLE_WORDS = re.compile(r"[a-z]+[0-9]*|[0-9]+[a-z]*|[\u3400-\u9fff]+")
 COMMON_TITLE_WORDS = set(
@@ -184,6 +187,23 @@ class EvidenceReader:
                 raise ValueError("原文超过取证容量")
             return final, data.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
 
+    def github_commit(self, repo, sha):
+        gh = shutil.which("gh") or str(Path.home() / ".local/bin/gh")
+        fields = ('{sha,html_url,commit:{message:.commit.message,committer:{date:.commit.committer.date}},'
+                  'files:[.files[]|{filename,additions} + (if (.filename|ascii_downcase)=="readme.md" '
+                  'then {patch} else {} end)]}')
+        try:
+            result = subprocess.run([gh, "api", "--hostname", "github.com", "--jq", fields,
+                                     f"repos/{repo}/commits/{sha}"],
+                                    capture_output=True, timeout=12, check=False)
+        except (FileNotFoundError, subprocess.TimeoutExpired) as error:
+            raise OSError("GitHub 提交取证暂不可用，请检查已授权的 GitHub CLI") from error
+        if result.returncode:
+            raise OSError("GitHub 提交暂时无法读取，请检查服务及认证额度")
+        if len(result.stdout) > 2 * 1024 * 1024:
+            raise ValueError("GitHub 提交超过取证容量")
+        return json.loads(result.stdout)
+
     def read(self, url, hosts):
         host = page_url(url).hostname
         key = (url, tuple(sorted(hosts)))
@@ -325,7 +345,7 @@ def related_sources(candidate, official):
 def github_main_commit(reader, signal, source, publisher, now):
     url = signal["canonical_url"]
     path = page_url(url)
-    match = re.fullmatch(r"/([\w.-]+/[\w.-]+)/commit/([a-f0-9]{40})", path.path, re.ASCII)
+    match = GITHUB_COMMIT_PATH.fullmatch(path.path)
     if path.hostname != "github.com" or not match:
         return None
     repo, sha = match.groups()
@@ -336,9 +356,7 @@ def github_main_commit(reader, signal, source, publisher, now):
     release = feed_title.lower().startswith("release:")
     if analyzer.freshness(published, now) != "fresh" or not (release or GITHUB_FEATURE.match(feed_title)):
         raise WaitingForSource("仓库提交缺少时效内的发行或功能变更声明")
-    api = f"https://api.github.com/repos/{repo}/commits/{sha}"
-    _, body = reader.download(api, ["api.github.com"], 2 * 1024 * 1024, accept="application/vnd.github+json")
-    record = json.loads(body)
+    record = reader.github_commit(repo, sha)
     message = record["commit"]["message"]
     committed = analyzer.publication_time({"source_published_at": record["commit"]["committer"]["date"]})
     same_kind = message.lower().startswith("release:") if release else GITHUB_FEATURE.match(message)
@@ -347,7 +365,7 @@ def github_main_commit(reader, signal, source, publisher, now):
         raise WaitingForSource("仓库提交的身份、时间或变更声明无法核对")
     files = record["files"]
     lines = [line[1:].strip() for file in files if file["filename"].lower() == "readme.md"
-             for line in file.get("patch", "").splitlines() if line.startswith("+") and not line.startswith("+++")]
+             for line in (file.get("patch") or "").splitlines() if line.startswith("+") and not line.startswith("+++")]
     if sum(map(len, lines)) < 120:
         raise WaitingForSource("新增文档说明不足以支撑正式复核")
     if not release:
@@ -932,7 +950,12 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
             continue
         key = candidate_review.digest(sorted(item["event_id"] for item in sources))[:24]
         match_hash = candidate_review.digest([(url, date.isoformat(), version) for url, date, version in matches])
-        input_hash = candidate_review.digest(sorted((item["id"], item["version"]) for item in sources))
+        inputs = sorted((item["id"], item["version"]) for item in sources)
+        if any(item["canonical_url"].startswith("https://github.com/")
+               and GITHUB_COMMIT_PATH.fullmatch(item["canonical_url"].removeprefix("https://github.com"))
+               for item in sources):
+            inputs = [inputs, GITHUB_COMMIT_EVIDENCE_VERSION]
+        input_hash = candidate_review.digest(inputs)
         initial = {"title": candidate["title"], "signal_ids": [item["id"] for item in sources],
                    "official_matches": match_hash, "input_hash": input_hash,
                    "trending": hot_topics.trending(attention)}
