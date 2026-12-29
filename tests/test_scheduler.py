@@ -25,6 +25,7 @@ class SchedulerTests(unittest.TestCase):
         self.config.pop("ai_watch", None)
         self.config["scheduler"].pop("coverage_trial", None)
         self.config["scheduler"].pop("routine_pacing_window_hours", None)
+        self.config["scheduler"].pop("continuous_poll", None)
         self.config["sources"] = self.config["sources"][:1]
         self.source = self.config["sources"][0]
         self.source.pop("refresh_interval_seconds", None)
@@ -105,6 +106,81 @@ class SchedulerTests(unittest.TestCase):
         add_routine_usage(14, hours_ago=4)
         self.assertEqual(scheduler._request_ready_at(self.source, job, later)[0],
                          stamp(self.clock + timedelta(hours=20)))
+
+    def test_startup_and_idle_poll_choose_an_available_source(self):
+        alternate = dict(self.source, source_id="alternate", url="https://alternate.example/rss",
+                         allowed_hosts=["alternate.example"])
+        self.config["sources"].append(alternate)
+        self.config["scheduler"]["continuous_poll"] = {"gap_seconds": 1800, "sources": [self.source_id, "alternate"]}
+        scheduler = self.open()
+        now = stamp(self.clock)
+        due = stamp(self.clock + timedelta(hours=4))
+        with scheduler.transaction():
+            for source in scheduler.sources.values():
+                scheduler._state(source, now)
+                scheduler.db.execute("UPDATE dispatch_state SET next_due=? WHERE project=? AND source=?",
+                                     (due, *scheduler.identity(source)))
+            scheduler.db.execute("INSERT INTO dispatch_scope_holds(scope,until) VALUES(?,?)",
+                                 (scheduler.scope(self.source), due))
+            scheduler.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                                 (scheduler.project, "another-source", stamp(self.clock - timedelta(minutes=5))))
+
+        def alternate_snapshot(*args):
+            body, etag, modified = self.snapshot()
+            return body.replace(b"openai.com", b"alternate.example"), etag, modified
+
+        with patch("opsloop.scheduler.read_snapshot", side_effect=alternate_snapshot) as fetch:
+            self.assertEqual(scheduler.tick()["results"], [])
+            held = scheduler.enqueue(self.source_id, "manual", "queued-during-cooldown")["job_id"]
+            scheduler.tick(startup=True)
+            fetch.assert_called_once()
+            self.assertEqual(scheduler.db.execute("SELECT due FROM dispatch_jobs WHERE id=?", (held,)).fetchone()[0],
+                             due)
+            self.assertEqual(fetch.call_args.args[0]["source_id"], "alternate")
+            scheduler.tick()
+            fetch.assert_called_once()
+
+            self.clock += timedelta(minutes=10)
+            scheduler.tick()
+            self.assertEqual(fetch.call_count, 2)
+            self.clock += timedelta(minutes=30)
+            with scheduler.db:
+                scheduler.db.execute("UPDATE dispatch_runtime SET heartbeat=? WHERE project=?",
+                                     (stamp(self.clock - timedelta(seconds=15)), scheduler.project))
+            scheduler.tick()
+            self.assertEqual(fetch.call_count, 3)
+
+        rows = scheduler.db.execute("""SELECT source,status FROM dispatch_jobs WHERE operator_note='自动续采'
+                                       ORDER BY created""").fetchall()
+        self.assertEqual([tuple(row) for row in rows], [("alternate", "done")] * 3)
+        self.assertEqual(scheduler.db.execute("SELECT until FROM dispatch_scope_holds").fetchone()[0], due)
+
+    def test_startup_reclaims_a_lease_without_waiting_for_its_deadline(self):
+        self.source["poll_enabled"] = False
+        scheduler = self.open()
+        job_id = scheduler.enqueue(self.source_id, "manual", "interrupted")["job_id"]
+        future = stamp(self.clock + timedelta(minutes=3))
+        with scheduler.db:
+            scheduler.db.execute("UPDATE dispatch_jobs SET status='running',token='old',lease_until=? WHERE id=?",
+                                 (future, job_id))
+        with patch("opsloop.scheduler.read_snapshot", return_value=self.snapshot()) as fetch:
+            scheduler.tick()
+            fetch.assert_not_called()
+            scheduler.tick(startup=True)
+            fetch.assert_called_once()
+        job = scheduler.db.execute("SELECT status,attempts,token FROM dispatch_jobs WHERE id=?", (job_id,)).fetchone()
+        self.assertEqual(tuple(job), ("done", 1, None))
+
+    def test_small_source_cap_retains_most_requests_for_regular_polling(self):
+        self.source.update(max_requests_per_day=3, poll_enabled=False)
+        scheduler = self.open()
+        with patch("opsloop.scheduler.read_snapshot", return_value=self.snapshot()) as fetch:
+            for offset in range(3):
+                self.clock += timedelta(minutes=1)
+                scheduler.enqueue(self.source_id, "manual", f"poll:{offset}")
+                scheduler.tick()
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(scheduler.db.execute("SELECT COUNT(*) FROM source_requests").fetchone()[0], 2)
 
     def test_budget_change_revisits_request_waits_after_reload(self):
         self.config["scheduler"].update(project_request_limit=1, global_request_limit=1, scope_request_limit=1)

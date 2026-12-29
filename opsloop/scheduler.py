@@ -31,6 +31,7 @@ DAY = 86400
 TARGETED_CHECKS = ("watch_event", "targeted_check")
 OFFICIAL_LAUNCH_POLL_PRIORITY = 90
 RESET_DISCOVERY_SECONDS = 1800
+RESUME_HEARTBEAT_SECONDS = 120
 
 
 def stamp(value):
@@ -204,6 +205,14 @@ class Scheduler:
         pacing_hours = self.policy.get("routine_pacing_window_hours", 0)
         if type(pacing_hours) is not int or not 0 <= pacing_hours < 24:
             raise rss.CollectionError("常规采集节奏窗口须为 0–23 小时")
+        if "continuous_poll" in self.policy:
+            continuous = self.policy["continuous_poll"]
+            if (not isinstance(continuous, dict)
+                    or type(continuous.get("gap_seconds")) is not int
+                    or continuous["gap_seconds"] < self.settings["minimum_request_interval_seconds"]
+                    or not isinstance(continuous.get("sources"), list) or not continuous["sources"]
+                    or any(not isinstance(sid, str) or not sid for sid in continuous["sources"])):
+                raise rss.CollectionError("连续采集须配置来源和轮询间隔")
         if not self.policy["queue_low_percent"] < self.policy["queue_high_percent"] < 100:
             raise rss.CollectionError("积压水位配置无效")
         if not self.settings["retry_delays_seconds"] or any(type(value) is not int or value < 1
@@ -585,12 +594,69 @@ class Scheduler:
             self.db.execute("UPDATE dispatch_jobs SET due=?,deadline=?,request_wait_policy=? WHERE id=?",
                             (due, deadline, policy, job["id"]))
 
-    def _prepare(self, now):
+    def _poll_mode(self, source, state):
+        prior = self.db.execute("SELECT last_success_at FROM source_health WHERE project_id=? AND source_id=?",
+                                self.identity(source)).fetchone()
+        return "live" if state["coverage_end"] or (prior and prior[0]) else "baseline"
+
+    def _queue_continuous_poll(self, now, resumed):
+        continuous = self.policy.get("continuous_poll")
+        if not continuous:
+            return
+        if not resumed and self.db.execute("""SELECT 1 FROM source_requests
+            WHERE project_id=? AND requested_at>? LIMIT 1""",
+            (self.project, shift(now, -continuous["gap_seconds"]))).fetchone():
+            return
+        due_jobs = self.db.execute("""SELECT j.* FROM dispatch_jobs j JOIN dispatch_state s
+            ON s.project=j.project AND s.source=j.source AND s.config=j.config
+            WHERE j.project=? AND j.status IN ('pending','waiting') AND j.due<=?
+              AND j.staged IS NULL AND j.attempts<? AND s.blocked IS NULL""",
+            (self.project, now, self.settings["max_attempts"])).fetchall()
+        ready = False
+        for job in due_jobs:
+            source = self.sources[job["source"]]
+            due, recovery_at, _, _ = self._request_ready_at(source, job, now)
+            if due <= now:
+                ready = True
+            else:
+                self._wait_for_request(job, due, recovery_at, now)
+        if ready:
+            return
+
+        last_requests = dict(self.db.execute("""SELECT source_id, MAX(requested_at) FROM source_requests
+            WHERE project_id=? AND requested_at>? GROUP BY source_id""", (self.project, shift(now, -DAY))))
+        for sid in sorted(continuous["sources"], key=lambda key: last_requests.get(key, "")):
+            source = self.sources.get(sid)
+            if not source or source.get("format", "rss") not in ("rss", "json"):
+                continue
+            state = self._state(source, now)
+            if (not self._allowed(source, now) or not source.get("poll_enabled", True) or state["blocked"]
+                    or sid in self.catalogue_managers
+                    or self.db.execute("""SELECT 1 FROM dispatch_jobs WHERE project=? AND source=?
+                          AND status IN ('pending','waiting','running') LIMIT 1""", self.identity(source)).fetchone()):
+                continue
+            mode = self._poll_mode(source, state)
+            proposal = {"reason": "scheduled", "mode": mode, "attempts": 0, "target_url": None}
+            due, _, _, _ = self._request_ready_at(source, proposal, now)
+            if due > now:
+                continue
+            result = self._enqueue(source, "scheduled", "continuous:" + now, mode, None, None,
+                                   "自动续采", None, now)
+            if result["status"] == "queued":
+                self.db.execute("UPDATE dispatch_state SET next_due=? WHERE project=? AND source=?",
+                                (shift(now, self._window(source)), *self.identity(source)))
+            return
+
+    def _prepare(self, now, *, startup=False):
         with self.transaction():
+            previous = self.db.execute("SELECT heartbeat FROM dispatch_runtime WHERE project=?",
+                                       (self.project,)).fetchone()
+            resumed = startup or bool(previous and previous[0]
+                                      and previous[0] <= shift(now, -RESUME_HEARTBEAT_SECONDS))
             self.db.execute("""INSERT INTO dispatch_runtime(project,heartbeat) VALUES(?,?)
               ON CONFLICT(project) DO UPDATE SET heartbeat=excluded.heartbeat""", (self.project, now))
             self.db.execute("""UPDATE dispatch_jobs SET status='waiting',token=NULL,lease_until=NULL
-              WHERE project=? AND status='running' AND lease_until<=?""", (self.project, now))
+              WHERE project=? AND status='running' AND (lease_until<=? OR ?)""", (self.project, now, startup))
             # An initial scheduled snapshot has no fixed historical window. Preserve
             # its request and bounded retry allowance while waiting for dispatch capacity.
             self.db.execute("""UPDATE dispatch_jobs SET deadline=? WHERE project=?
@@ -667,9 +733,7 @@ class Scheduler:
                 recovery_at = self._recovery_at(source, now)
                 if recovery_at and recovery_at > now:
                     continue
-                prior = self.db.execute("""SELECT last_success_at FROM source_health
-                  WHERE project_id=? AND source_id=?""", identity).fetchone()
-                mode = "live" if state["coverage_end"] or (prior and prior[0]) else "baseline"
+                mode = self._poll_mode(source, state)
                 priority = extra_active and self._priority_check(source, {"reason": "scheduled", "mode": mode, "attempts": 0})
                 if pressure and not priority:
                     continue
@@ -682,6 +746,7 @@ class Scheduler:
                           (state["next_due"], result["job_id"]))
                     self.db.execute("UPDATE dispatch_state SET next_due=? WHERE project=? AND source=?",
                                     (shift(now, self._window(source)), *identity))
+            self._queue_continuous_poll(now, resumed)
             return pressure
 
     def _claim(self, source, job_id, token, now):
@@ -724,7 +789,7 @@ class Scheduler:
         source_limit = self._request_limit(source)
         if (not job["target_url"] and job["reason"] not in ("change", "recovery")
                 and not (job["mode"] in ("live","baseline") and job["attempts"])):
-            source_limit -= min(source_limit - 1, self.policy["reserved_requests"])
+            source_limit -= min(source_limit - 1, self.policy["reserved_requests"], (source_limit + 3) // 4)
         project_limit, global_limit = self._total_caps(now)
         scope_limit = self.policy.get("scope_request_limits", {}).get(scope, self.policy["scope_request_limit"])
         budgets = [
@@ -748,16 +813,19 @@ class Scheduler:
                 delay.append(pacing["next_capacity_at"])
         return max(delay, default=now), recovery_at, scope, lane
 
+    def _wait_for_request(self, job, due, recovery_at, now):
+        deadline = job["deadline"]
+        if recovery_at and recovery_at >= deadline:
+            deadline = shift(recovery_at, self.policy["recovery_seconds"])
+        self.db.execute("""UPDATE dispatch_jobs SET status='waiting',due=?,deadline=?,token=NULL,
+          lease_until=NULL,request_wait_policy=? WHERE id=?""",
+            (due, deadline, self._request_wait_policy(now), job["id"]))
+
     def _reserve(self, source, job, now):
         identity = self.identity(source)
         wait_until, recovery_at, scope, lane = self._request_ready_at(source, job, now)
         if wait_until > now:
-            deadline = job["deadline"]
-            if recovery_at and recovery_at >= deadline:
-                deadline = shift(recovery_at, self.policy["recovery_seconds"])
-            self.db.execute("""UPDATE dispatch_jobs SET status='waiting',due=?,deadline=?,token=NULL,
-              lease_until=NULL,request_wait_policy=? WHERE id=?""",
-                (wait_until, deadline, self._request_wait_policy(now), job["id"]))
+            self._wait_for_request(job, wait_until, recovery_at, now)
             return False
         request = self.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
                                   (*identity, now))
@@ -1139,11 +1207,11 @@ class Scheduler:
                 return {"job_id":job_id,"status":"blocked"}
             return self._save_batch(source,current,now)
 
-    def tick(self):
+    def tick(self, *, startup=False):
         with rss.project_control.managed_work(self.collector.gate) as allowed:
             if not allowed:
                 return {"status": "paused"}
-            return self._tick()
+            return self._tick(startup=startup)
 
     def _reset_discovery_yield(self, now):
         gate = self.collector.gate
@@ -1158,7 +1226,7 @@ class Scheduler:
                   AND r.source_id=s.source_id AND r.requested_at>=?)
             GROUP BY s.source_id HAVING SUM(s.inserted)>0""", (self.project, shift(reset, -3 * DAY), reset, reset)))
 
-    def _tick(self):
+    def _tick(self, *, startup=False):
         lock_path = self.collector.db_path.with_suffix(".scheduler.lock")
         with lock_path.open("a") as lock:
             try:
@@ -1167,7 +1235,7 @@ class Scheduler:
                 return {"status":"busy"}
             now = rss.utc_now()
             self._review_if_due(now)
-            pressure = self._prepare(now)
+            pressure = self._prepare(now, startup=startup)
             jobs = self.db.execute("""SELECT j.id,j.source,j.mode,j.reason,j.staged,j.attempts,j.poll_due,j.created,
                      j.window_start,j.window_end,j.target_url
               FROM dispatch_jobs j JOIN dispatch_state s ON s.project=j.project AND s.source=j.source
@@ -1641,11 +1709,14 @@ def cli(scheduler, args, parser):
 
 def serve(config_path, db_path):
     """Reload project policy for each pass so pause and config changes take effect."""
+    startup = True
     while True:
         try:
             collector = rss.Collector(config_path, db_path)
             try:
-                result = Scheduler(collector).tick()
+                result = Scheduler(collector).tick(startup=startup)
+                if result["status"] == "ok":
+                    startup = False
                 if result.get("results"):
                     print(json.dumps(result,ensure_ascii=False),flush=True)
             finally:
