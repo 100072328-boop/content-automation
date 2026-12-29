@@ -1551,6 +1551,35 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual((waiting["status"], waiting["attempts"]), ("waiting", 1))
         self.assertGreater(waiting["deadline"], baseline["deadline"])
 
+    def test_live_scheduled_poll_survives_when_quota_releases_after_deadline(self):
+        self.source["poll_enabled"] = False
+        self.config["scheduler"]["scope_request_limit"] = 1
+        scheduler = self.open()
+        start = self.clock
+        poll = scheduler.enqueue(self.source_id, "scheduled", "rolling-live")["job_id"]
+        fixed = scheduler.enqueue(self.source_id, "scheduled", "fixed-live",
+                                  start=stamp(start - timedelta(hours=1)), end=stamp(start))["job_id"]
+        self.clock += timedelta(minutes=1)
+        with scheduler.transaction():
+            reserved = scheduler.db.execute("""INSERT INTO source_requests(project_id,source_id,requested_at)
+                                               VALUES(?,?,?)""", (scheduler.project,self.source_id,stamp(self.clock)))
+            scheduler.db.execute("INSERT INTO dispatch_requests(request_id,scope) VALUES(?,?)",
+                                 (reserved.lastrowid,scheduler.scope(self.source)))
+
+        with patch("opsloop.scheduler.read_snapshot", return_value=(None, None, None)) as fetch:
+            scheduler.tick()
+            self.clock = start + timedelta(days=1)
+            scheduler.tick()
+            fetch.assert_not_called()
+            self.assertEqual(tuple(scheduler.db.execute("SELECT status,error FROM dispatch_jobs WHERE id=?",
+                                                        (fixed,)).fetchone()), ("failed", "recovery_deadline"))
+            self.clock += timedelta(minutes=1)
+            scheduler.tick()
+            fetch.assert_called_once()
+
+        self.assertEqual(tuple(scheduler.db.execute("SELECT status,attempts FROM dispatch_jobs WHERE id=?",
+                                                    (poll,)).fetchone()), ("done", 1))
+
     def test_international_primary_then_other_international_then_domestic(self):
         def source(sid, region, role, priority):
             host = f"{sid}.example"

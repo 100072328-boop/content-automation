@@ -665,14 +665,20 @@ class Scheduler:
               ON CONFLICT(project) DO UPDATE SET heartbeat=excluded.heartbeat""", (self.project, now))
             self.db.execute("""UPDATE dispatch_jobs SET status='waiting',token=NULL,lease_until=NULL
               WHERE project=? AND status='running' AND (lease_until<=? OR ?)""", (self.project, now, startup))
-            # An initial scheduled snapshot has no fixed historical window. Preserve
-            # its request and bounded retry allowance while waiting for dispatch capacity.
-            self.db.execute("""UPDATE dispatch_jobs SET deadline=? WHERE project=?
-              AND status IN ('pending','waiting') AND mode='baseline' AND reason IN ('scheduled','recovery')
+            # A scheduled feed fetch uses the available snapshot when it runs. Preserve
+            # its bounded retry allowance if capacity only returns after the old deadline.
+            polls_past_deadline = self.db.execute("""SELECT id,source,mode,due FROM dispatch_jobs WHERE project=?
+              AND status IN ('pending','waiting')
+              AND ((mode='baseline' AND reason IN ('scheduled','recovery')) OR (mode='live' AND reason='scheduled'))
               AND (attempts=0 OR (attempts<? AND error IN ('temporary_failure','source_rate_limited')))
               AND staged IS NULL AND target_url IS NULL
               AND window_start IS NULL AND window_end IS NULL AND deadline<=?""",
-              (shift(now, self.policy["recovery_seconds"]), self.project, self.settings["max_attempts"], now))
+              (self.project, self.settings["max_attempts"], now)).fetchall()
+            self.db.executemany("UPDATE dispatch_jobs SET deadline=? WHERE id=?", (
+                (shift(max(now, poll["due"]), self.policy["recovery_seconds"]), poll["id"])
+                for poll in polls_past_deadline
+                if poll["mode"] == "baseline" or self.sources.get(poll["source"], {}).get("format") != "ithome_archive"
+            ))
             self.db.execute("""UPDATE dispatch_jobs SET status='failed',error='recovery_deadline',finished=?,staged=NULL
               WHERE project=? AND status IN ('pending','waiting') AND deadline<=?""", (now, self.project, now))
             for job in self.db.execute("""SELECT * FROM dispatch_jobs WHERE project=? AND status='failed'
