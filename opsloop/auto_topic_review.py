@@ -561,7 +561,7 @@ production_feasibility 按本次承诺制作的内容判断。先写清核心事
     guide += """\nlocator_id 填 source.passages 中最直接支持 claim 的整数编号。把 claim 限定为该段能直接支持的事实。
 需要 event_context 时，entity 必须使用所选原文段中的实际拼写，不翻译、不添加型号或泛称。用 entity_locator_id 填含该拼写的 source.passages 编号。只有真实同事件才使用已有锚点。独立案例、方法或实测没有可聚合的热点主体时填 null。首发及媒体时间原句仍须逐字引用。"""
     if evidence.category == "media":
-        guide += """\n将本篇报道披露的新消息本身作为选题时，返回 report_as_event=true。题名用 source.publisher 的原名说明谁报道了什么，事实按报道归因。如果填写 event_context，工作题名 title 须含 entity 的同一原文拼写，并以本篇报道为锚点。没有可聚合的具体主体时，event_context 填 null。注明消息实际阶段，已知旧事件的重述和同一消息的重复转载不能以刊发时间刷新。已有同一事件时沿用其事件锚点。"""
+        guide += """\n将本篇报道首次披露的新消息、独立访谈或独立实测作为选题时，返回 report_as_event=true，并填 report_increment_locator_id，指向能直接支持本篇新增贡献的 source.passages 编号；report_increment_basis 用一句话交代本篇具体新增了什么及依据。报道归因于既已公开的榜单、长文、博客、帖子、产品说明或实测时，即使刊发时间较新，也须先核对所选事实的原始披露时间。如果本篇报道另有新测试或访谈，可以只选该新增内容。无法定位本篇独立新增且无法核实原发时间时，返回 hold。题名用 source.publisher 的原名说明谁报道了什么，事实按报道归因。如果填写 event_context，工作题名 title 须含 entity 的同一原文拼写，并以本篇报道为锚点。没有可聚合的具体主体时，event_context 填 null。"""
     if trending:
         guide += "\n本条已有可追溯的近期升温信号，优先在眼前可定位的材料内找到可及时交接的角度。"
     payload = {
@@ -596,6 +596,8 @@ production_feasibility 按本次承诺制作的内容判断。先写清核心事
         raise ValueError("复核模型返回未知决定")
     context = response.get("event_context")
     targets = [(response, "locator_id", "locator")]
+    if response.get("report_as_event") is True:
+        targets.append((response, "report_increment_locator_id", "report_increment_locator"))
     if isinstance(context, dict):
         targets.append((context, "entity_locator_id", "entity_locator"))
     for item, id_field, excerpt_field in targets:
@@ -622,6 +624,12 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
     if reported:
         if evidence.category != "media":
             raise ModelHold("报道型选题须有登记媒体正文")
+        increment_locator = response.get("report_increment_locator")
+        increment_basis = response.get("report_increment_basis")
+        if (not isinstance(increment_locator, str) or not 20 <= len(increment_locator.strip()) <= 350
+                or plain(increment_locator) not in plain(evidence.material)
+                or not isinstance(increment_basis, str) or not 8 <= len(increment_basis.strip()) <= 240):
+            raise ModelHold("报道缺少本篇独立新增的原文定位或说明，须核对原发时间")
         title = response["title"]
         if evidence.publisher not in title or not re.search(r"据|称|报道|披露|爆料|消息", title):
             response = dict(response, title=f"据{evidence.publisher}报道，{title}")
@@ -703,7 +711,8 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
         basis = "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。"
         if reported:
             draft["reporting_publisher"] = evidence.publisher
-            basis += f"本次可核对的是报道发表于 {evidence.published.isoformat()} 及其内容。"
+            basis += (f"本篇报道发表于 {evidence.published.isoformat()}。独立新增依据为{increment_basis.strip()}。"
+                      f"原文定位为 {increment_locator.strip()}")
         elif evidence.category == "media":
             basis += f"原始事件时间 {original_at.isoformat()}，定位：{time_locator.strip()}"
     draft["evidence"] = [{

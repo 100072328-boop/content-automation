@@ -101,13 +101,15 @@ class CandidateReviewTest(unittest.TestCase):
         url = self.signal["canonical_url"]
         evidence = auto_topic_review.Evidence(url, publisher, self.signal["title"],
             datetime.fromisoformat(self.source_time),
-            "This article describes the Model-X queue approach and pending implementation.", "media")
+            "In our first interview, the Model-X lead described the pending queue implementation.", "media")
         response = {
             "title": f"{publisher}称 Model-X 将调整复核队列", "report_as_event": True,
             "claim": "Model-X 将调整复核队列", "audience": draft["audience"],
             "business_question": draft["business_question"], "angle": draft["angle"],
             "judgements": draft["judgements"], "checks": draft["checks"], "scope": draft["audience_scope"],
             "locator": evidence.material,
+            "report_increment_locator": evidence.material,
+            "report_increment_basis": "本篇首次访谈 Model-X 团队负责人并公开队列计划",
             "event_context": {"entity": "Model-X", "entity_locator": evidence.material,
                               "anchor_url": url, "basis": "本次公开报道的可定位说法"},
         }
@@ -122,7 +124,20 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(bundle["reporting_publisher"], publisher)
         self.assertEqual(bundle["event_at"], self.source_time)
         self.assertTrue(bundle["evidence"][0]["claim"].startswith("据合成媒体报道"))
+        self.assertIn(response["report_increment_locator"], bundle["evidence"][0]["verification_basis"])
         self.assertTrue(self.run_command("review-submit", str(file))["review"]["in_pool"])
+
+    def test_media_cannot_retime_an_external_disclosure_without_an_original_reporting_increment(self):
+        source_time = datetime.fromisoformat(self.source_time)
+        snippet = "The project published the benchmark results on its own leaderboard several days earlier."
+        evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "合成媒体", "评测回顾",
+                                              source_time, snippet, "media")
+        draft = {"lead_refs": [{"source_published_at": self.source_time}]}
+        for locator in (None, "In our interview the project presented previously unpublished results."):
+            with self.subTest(locator=locator), self.assertRaisesRegex(auto_topic_review.ModelHold, "本篇独立新增"):
+                auto_topic_review.build_review(draft, {"report_as_event": True, "report_increment_locator": locator,
+                                                       "report_increment_basis": "声称本篇取得首次披露"}, evidence,
+                                               "", self.root, {}, self.now)
 
     def test_official_release_evidence_requires_matching_current_fresh_snapshot(self):
         source = {"config_version": "v2"}
