@@ -155,6 +155,42 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual([tuple(row) for row in rows], [("alternate", "done")] * 3)
         self.assertEqual(scheduler.db.execute("SELECT until FROM dispatch_scope_holds").fetchone()[0], due)
 
+    def test_transient_startup_failures_allow_an_earlier_poll_after_network_returns(self):
+        alternate = dict(self.source, source_id="alternate", url="https://alternate.example/rss",
+                         allowed_hosts=["alternate.example"])
+        self.config["sources"].append(alternate)
+        self.config["settings"]["retry_delays_seconds"] = [60, 300]
+        self.config["scheduler"]["retry_jitter_seconds"] = 0
+        self.config["scheduler"]["continuous_poll"] = {"gap_seconds": 1800, "sources": [self.source_id, "alternate"]}
+        scheduler = self.open()
+        startup = self.clock
+        due = stamp(startup + timedelta(hours=4))
+        network_returns = startup + timedelta(minutes=10)
+        with scheduler.transaction():
+            for source in scheduler.sources.values():
+                scheduler._state(source, stamp(startup))
+                scheduler.db.execute("UPDATE dispatch_state SET next_due=? WHERE project=? AND source=?",
+                                     (due, *scheduler.identity(source)))
+
+        def fetch(source, *args):
+            if self.clock < network_returns:
+                raise TimeoutError("network is not ready after startup")
+            self.assertEqual(source["source_id"], "alternate")
+            return None, None, None
+
+        with patch("opsloop.scheduler.read_snapshot", side_effect=fetch):
+            for minute in range(12):
+                self.clock = startup + timedelta(minutes=minute)
+                scheduler.tick(startup=minute == 0)
+
+        rows = scheduler.db.execute("""SELECT r.source_id,r.requested_at,j.status
+            FROM source_requests r JOIN dispatch_requests d ON r.id=d.request_id
+            JOIN dispatch_jobs j ON d.job_id=j.id ORDER BY r.id""").fetchall()
+        self.assertEqual([tuple(row) for row in rows], [
+            (self.source_id, stamp(startup + timedelta(minutes=minute)), "failed")
+            for minute in (0, 1, 6)
+        ] + [("alternate", stamp(startup + timedelta(minutes=11)), "done")])
+
     def test_startup_reclaims_a_lease_without_waiting_for_its_deadline(self):
         self.source["poll_enabled"] = False
         scheduler = self.open()

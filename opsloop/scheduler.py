@@ -603,10 +603,18 @@ class Scheduler:
         continuous = self.policy.get("continuous_poll")
         if not continuous:
             return
-        if not resumed and self.db.execute("""SELECT 1 FROM source_requests
-            WHERE project_id=? AND requested_at>? LIMIT 1""",
-            (self.project, shift(now, -continuous["gap_seconds"]))).fetchone():
-            return
+        if not resumed:
+            last = self.db.execute("""SELECT r.requested_at,j.error FROM source_requests r
+                LEFT JOIN dispatch_requests d ON d.request_id=r.id
+                LEFT JOIN dispatch_jobs j ON j.id=d.job_id
+                WHERE r.project_id=? AND r.requested_at>?
+                ORDER BY r.requested_at DESC,r.id DESC LIMIT 1""",
+                (self.project, shift(now, -continuous["gap_seconds"]))).fetchone()
+            if last:
+                # A failed network attempt should not restart the full idle window.
+                retry_cutoff = shift(now, -self.settings["retry_delays_seconds"][-1])
+                if last["error"] != "temporary_failure" or last["requested_at"] > retry_cutoff:
+                    return
         due_jobs = self.db.execute("""SELECT j.* FROM dispatch_jobs j JOIN dispatch_state s
             ON s.project=j.project AND s.source=j.source AND s.config=j.config
             WHERE j.project=? AND j.status IN ('pending','waiting') AND j.due<=?
