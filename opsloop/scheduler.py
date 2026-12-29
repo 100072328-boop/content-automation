@@ -200,6 +200,9 @@ class Scheduler:
             raise rss.CollectionError("预留额度须低于来源日限额")
         if type(self.policy.get("prefer_international_sources", False)) is not bool:
             raise rss.CollectionError("prefer_international_sources 须为布尔值")
+        pacing_hours = self.policy.get("routine_pacing_window_hours", 0)
+        if type(pacing_hours) is not int or not 0 <= pacing_hours < 24:
+            raise rss.CollectionError("常规采集节奏窗口须为 0–23 小时")
         if not self.policy["queue_low_percent"] < self.policy["queue_high_percent"] < 100:
             raise rss.CollectionError("积压水位配置无效")
         if not self.settings["retry_delays_seconds"] or any(type(value) is not int or value < 1
@@ -703,6 +706,10 @@ class Scheduler:
             release = self._budget_release(condition, values, cap, now)
             if release:
                 delay.append(release)
+        if lane == "routine":
+            pacing = self.routine_pacing(now)
+            if pacing and pacing["next_capacity_at"]:
+                delay.append(pacing["next_capacity_at"])
         return max(delay, default=now), recovery_at, scope, lane
 
     def _reserve(self, source, job, now):
@@ -1393,17 +1400,27 @@ class Scheduler:
             return "NOT EXISTS (SELECT 1 FROM dispatch_requests d WHERE d.request_id=r.id AND d.budget_lane<>'routine')"
         return "EXISTS (SELECT 1 FROM dispatch_requests d WHERE d.request_id=r.id AND d.budget_lane='" + lane + "')"
 
-    def _budget_release(self, condition, values, cap, now):
+    def _budget_release(self, condition, values, cap, now, window=DAY):
         row = self.db.execute(f"""SELECT r.requested_at FROM quota_source_requests r WHERE {condition}
           AND r.requested_at>? ORDER BY r.requested_at DESC,r.id DESC LIMIT 1 OFFSET ?""",
-          (*values, shift(now, -DAY), cap - 1)).fetchone()
-        return shift(row[0], DAY) if row else None
+          (*values, shift(now, -window), cap - 1)).fetchone()
+        return shift(row[0], window) if row else None
 
-    def _budget_status(self, scope, condition, values, limit, now):
+    def _budget_status(self, scope, condition, values, limit, now, window=DAY):
         count = self.db.execute(f"""SELECT COUNT(*) FROM quota_source_requests r WHERE {condition}
-          AND r.requested_at>?""", (*values, shift(now, -DAY))).fetchone()[0]
+          AND r.requested_at>?""", (*values, shift(now, -window))).fetchone()[0]
         return {"scope": scope, "used": count, "limit": limit, "exhausted": count >= limit,
-                "next_capacity_at": self._budget_release(condition, values, limit, now)}
+                "next_capacity_at": self._budget_release(condition, values, limit, now, window)}
+
+    def routine_pacing(self, now):
+        hours = self.policy.get("routine_pacing_window_hours", 0)
+        if not hours:
+            return None
+        daily_cap = min(self.policy["project_request_limit"], self.policy["global_request_limit"])
+        limit = (daily_cap * hours + 23) // 24
+        condition = "r.project_id=? AND " + self._lane_condition("routine")
+        return {"window_hours": hours, **self._budget_status("routine", condition, (self.project,), limit,
+                                                              now, hours * 3600)}
 
     def request_budgets(self, now):
         project_limit, global_limit = self._total_caps(now)
@@ -1501,6 +1518,7 @@ class Scheduler:
         result["scheduler"] = {
             "prefer_international_sources": self.policy.get("prefer_international_sources", False),
             "request_budgets": self.request_budgets(now),
+            "routine_pacing": self.routine_pacing(now),
             "source_scope_budgets": self.source_scope_budgets(now),
             "runtime": [dict(row) for row in self.db.execute("SELECT * FROM dispatch_runtime WHERE project=?",(self.project,))],
             "sources": [dict(row) for row in self.db.execute("""SELECT s.source,s.next_due,s.blocked,s.cooldown,

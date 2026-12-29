@@ -24,6 +24,7 @@ class SchedulerTests(unittest.TestCase):
                                   "harness-config/runtime-configs/collector-sources.json").read_text())
         self.config.pop("ai_watch", None)
         self.config["scheduler"].pop("coverage_trial", None)
+        self.config["scheduler"].pop("routine_pacing_window_hours", None)
         self.config["sources"] = self.config["sources"][:1]
         self.source = self.config["sources"][0]
         self.source.pop("refresh_interval_seconds", None)
@@ -71,6 +72,39 @@ class SchedulerTests(unittest.TestCase):
             "priority_sources": [self.source_id], "deprioritized_sources": [],
         }
         self.config["scheduler"]["coverage_trial"].update(params)
+
+    def test_routine_pacing_defers_bursts_and_preserves_priority_and_daily_caps(self):
+        self.enable_trial()
+        self.config["scheduler"].update(routine_pacing_window_hours=3, project_request_limit=16,
+                                        global_request_limit=16)
+        scheduler = self.open()
+        now = stamp(self.clock)
+
+        def add_routine_usage(count, hours_ago):
+            requested_at = stamp(self.clock - timedelta(hours=hours_ago))
+            with scheduler.db:
+                for _ in range(count):
+                    result = scheduler.db.execute(
+                        "INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                        (scheduler.project, "other-source", requested_at))
+                    scheduler.db.execute("INSERT INTO dispatch_requests(request_id,scope,budget_lane) VALUES(?,?,?)",
+                                         (result.lastrowid, "other-scope", "routine"))
+
+        add_routine_usage(2, hours_ago=1)
+        job = {"target_url": None, "reason": "manual", "mode": "live", "attempts": 0}
+        later = stamp(self.clock + timedelta(hours=2))
+        self.assertEqual(scheduler.routine_pacing(now), {"scope": "routine", "window_hours": 3, "used": 2,
+                         "limit": 2, "exhausted": True, "next_capacity_at": later})
+        priority = dict(job, reason="scheduled")
+        hotspot = dict(job, reason="targeted_check")
+        self.assertEqual(scheduler._request_ready_at(self.source, priority, now)[::3], (now, "priority"))
+        self.assertEqual(scheduler._request_ready_at(self.source, hotspot, now)[::3], (now, "hotspot"))
+        self.assertEqual(scheduler._request_ready_at(self.source, job, now)[0], later)
+        self.assertEqual(scheduler._request_ready_at(self.source, job, later)[0], later)
+
+        add_routine_usage(14, hours_ago=4)
+        self.assertEqual(scheduler._request_ready_at(self.source, job, later)[0],
+                         stamp(self.clock + timedelta(hours=20)))
 
     def test_scope_request_override_does_not_increase_other_shared_quotas(self):
         self.config["scheduler"].update(scope_request_limit=1, scope_request_limits={"rsshub-x-public": 2})
