@@ -564,7 +564,11 @@ production_feasibility 按本次承诺制作的内容判断。先写清核心事
         guide += """\n将本篇报道首次披露的新消息、独立访谈或独立实测作为选题时，返回 report_as_event=true，并填 report_increment_locator_id，指向能直接支持本篇新增贡献的 source.passages 编号；report_increment_basis 用一句话交代本篇具体新增了什么及依据。报道归因于既已公开的榜单、长文、博客、帖子、产品说明或实测时，即使刊发时间较新，也须先核对所选事实的原始披露时间。如果本篇报道另有新测试或访谈，可以只选该新增内容。无法定位本篇独立新增且无法核实原发时间时，返回 hold。题名用 source.publisher 的原名说明谁报道了什么，事实按报道归因。如果填写 event_context，工作题名 title 须含 entity 的同一原文拼写，并以本篇报道为锚点。没有可聚合的具体主体时，event_context 填 null。"""
     if trending:
         guide += "\n本条已有可追溯的近期升温信号，优先在眼前可定位的材料内找到可及时交接的角度。"
+    guide += ("\n当前复核时间以程序提供的 review_at 为准，使用带时区的时间计算。"
+              "核对事件时效、是否尚未发生及原文中的相对日期时，以此时间和来源原发证据为依据。"
+              "不得使用模型预设日期判断来源是否来自未来。")
     payload = {
+        "review_at": now_utc().isoformat(timespec="seconds"),
         "lead": {key: candidate[key] for key in ("title", "angle", "findings")},
         "source": {"publisher": evidence.publisher, "category": evidence.category, "title": evidence.title, "url": evidence.url,
                    "published_at": evidence.published.isoformat(),

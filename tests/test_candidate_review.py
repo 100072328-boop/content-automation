@@ -601,13 +601,19 @@ class CandidateReviewTest(unittest.TestCase):
                    "editorial_focus": {"track": "infrastructure", "subject": "Dogwood 审核队列",
                                        "increment": "新增可配置审核队列", "reader_value": "判断可配置的审核环节"},
                    "news_value": {"tier": "industry", "basis": "引入可配置的技术工作流"}}
-        with patch.object(auto_topic_review.subprocess, "run",
-                          return_value=Mock(returncode=0, stdout=json.dumps(payload))) as model:
+        with patch.object(auto_topic_review, "now_utc", return_value=self.now), \
+                patch.object(auto_topic_review.subprocess, "run",
+                             return_value=Mock(returncode=0, stdout=json.dumps(payload))) as model:
             result = auto_topic_review.assess({"profile_patch": "{}", "role_file": str(self.root / "role.md")},
                                               {"title": "标题", "angle": "角度", "findings": []}, evidence, [])
         self.assertEqual(result["locator"], original)
         self.assertEqual(result["event_context"]["entity_locator"], original)
-        self.assertIn("正文无需再次写出发布日期", model.call_args.kwargs["input"])
+        prompt = model.call_args.kwargs["input"]
+        self.assertIn("正文无需再次写出发布日期", prompt)
+        self.assertIn("当前复核时间以程序提供的 review_at 为准", prompt)
+        request = json.loads(prompt.rsplit("\n", 1)[1])
+        self.assertEqual(request["review_at"], self.now.isoformat(timespec="seconds"))
+        self.assertEqual(request["source"]["published_at"], date.isoformat())
 
     def test_integration_case_needs_transferable_evidence_before_approval(self):
         focus = {"track": "application", "subject": "商品搜索", "increment": "集成通用模型",
