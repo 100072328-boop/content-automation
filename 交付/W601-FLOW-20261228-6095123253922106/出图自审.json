@@ -1,0 +1,656 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "参数范围与架构条件",
+      "limit": "重机制不需要设备外形",
+      "treatment": "以抽象剖线区分参数入口与三兼容点，不拟机械"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "同一更新的三个兼容点可并读",
+      "limit": "近期已有暗色图鉴且无产品图",
+      "treatment": "黑底下以高亮术语串起参数和模型，不造真机"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "参数命令像界面入口",
+      "limit": "像素终端会被当成软件截图",
+      "treatment": "用短等宽命令而不画虚假终端输出"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "从参数入口到模型预设再接共同兼容边界是明确工程关系",
+      "limit": "近期重复两次，不能沿用双层堆或门槛标题板",
+      "treatment": "大尺寸冷蓝研究带承载横向入口到预设，砖红脚注标非实测，另对三处层面做开放批注"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "适合收藏参数和范围",
+      "limit": "手账层级会割裂同一提交",
+      "treatment": "把参数作大写注记，三兼容归一沿页边开放排列"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "剖层可帮助读者分辨架构处理",
+      "limit": "没有实物或真实画面，不做实体",
+      "treatment": "仅以软件术语代替实物剖层"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "一个入口可做全幅主词",
+      "limit": "发布会海报会让人误读正式发行",
+      "treatment": "去舞台把17改成配置范围，素材仅纯字"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "参数适于上手阅读",
+      "limit": "未提供跑通实测，不能仿教程结论",
+      "treatment": "入口对模型对象，省略安装截图和跑分"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "单一大示意能讲适用对象",
+      "limit": "近期同厂暖纸分支已出现",
+      "treatment": "用现场无关的开放横带而非输出停止的双分支"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "可用开放视窗概览配置",
+      "limit": "无户外作品，视窗会像界面",
+      "treatment": "退为一幅抽象出版图不造项目展示"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "可把三个架构词处理成编辑边注",
+      "limit": "实物与手工书法气质不匹配",
+      "treatment": "墨色放大参数范围，三术语侧注但不仿书写"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "公开代码更新可写成杂志报道",
+      "limit": "没有现场可合法展示",
+      "treatment": "只用文本不拼虚构现场"
+    },
+    "13": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 3
+      },
+      "evidence": "大字能把17定位为基线预设数量",
+      "limit": "数字过重会读成成绩，近期已有炭黄大字",
+      "treatment": "暗底放大17，银白术语分读，亮黄直接声明非实测"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 73.0,
+    "02": 80.0,
+    "03": 68.0,
+    "04": 100.0,
+    "05": 68.0,
+    "06": 69.0,
+    "07": 59.0,
+    "08": 73.0,
+    "09": 83.0,
+    "10": 43.0,
+    "11": 83.0,
+    "12": 57.0,
+    "13": 90.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_2_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "冷灰纸与同系蓝墨的工程印刷层级。",
+      "大尺度蓝色信息面承载主机制，邻近短批注对应到条件。",
+      "只用砖红标记证据边界，细线连真实语义。"
+    ],
+    "avoid": "不用参考原图的半调手臂、电视、海报文字、品牌、网格装饰、红框卡片或白角点。"
+  },
+  "plans": [
+    {
+      "task": "以一张讲清参数入口、特定架构和边界，避免拆页重复。",
+      "question": "Gemma-4融合怎么接，适用哪里？",
+      "must_read": "参数 --parameter-scope gemma4、指定专家、17个基线、三兼容与非实测。",
+      "relation": "只用一根水平箭头表示范围选择；三项是并列架构注意点，不是执行步骤。",
+      "disclosure": "inclusionAI主分支更新，按发布方README；机制示意、不代表实测。",
+      "check_360": "读出命令、型号、17个预设、三项与非实测限定。",
+      "style_rule": "冷灰蓝图、主蓝非对称、红限语，不用卡片或无意义纹样。",
+      "composition": "1080×1440，上部两行主标题；中段深蓝信息面左为参数右为专家和17，箭头横接；下部错列三项；底部边界。",
+      "palette": "冷矿纸、蓝墨、唯一砖红与中性色。",
+      "fonts": "Noto Sans CJK SC + Noto Sans Mono CJK SC。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "work_ref": "#W601",
+        "round": 1,
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_2_科技薯_来自小红书网页版.jpg",
+        "snapshot": "0c277ae8b816facd224d002a6567607c0e23cb53ff5a96eb40cac8443bb1282d",
+        "image_sha256": [
+          "6d0a585420c5fa0515dc5373351bcade797e9d182cbbf48c39e3e0066a9fc173"
+        ],
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "360显示完整 Gemma-4 主题与下一个信息带；重点17旁紧贴基线预设，不像性能排名。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "冷灰、深蓝和一处砖红，白字在蓝带易读；两家族分离命令和正文。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "原图上标题、单段横向蓝带与下方行注层级分离；间距与留白无穿字。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "360的页眉日期、页尾示意和 PMB/SMB 较主体小但可读，命令分行仍可完整识别。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "箭头只连接参数范围与目标专家，三项结构兼容另在箭头下方并列；没有实验或吞吐刻度。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实际 360 图读到参数、MergeBench-VL、Gemma-4-12B-IT、17和三项边界，没有裁切。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图及360纵向通读，型号、17、PMB/SMB、滑动窗口、全注意力和音频完整。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "仅读者可见机构归因；GitHub URL 保留在内部。正文、卡图无链接和出处分节。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "新增 README 的同一条说明含参数、17、绑定 lm_head.weight、两种注意力回放与音频保护；未引入原附表中的得分。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "图页首和正文首句明确 inclusionAI/Uni-merge，引用 12月28日记录日期而非精确推送时间。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "明确主分支代码更新，未写正式发行或新模型发布。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "仅 MergeBench-VL 的 Gemma-4-12B-IT 专家；不以保护音频推出音质增益。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "唯一横图为概念关系而非界面截图或实测。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "红字17为预设数；灰脚注说明机制示意、不代表实测效果。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "实际收到的是新渲染单页PNG；未使用参考像素或既有交付画面。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "单图上标题、中配置与适用范围、下架构并列，再收非实测。把三项拆页会重复同一个配置口径。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题18码元、实发正文355码元。1080×1440、360×480实际解码。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "前半标Gemma-4融合，后半问17个预设怎么跑；正文第一段和蓝带直接给参数与适用对象，不承诺实测。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "两段依次写适用范围、架构适配；收束只写性能未证实，不默认给建议。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "无AI参与说明、默认CTA或商业招揽；AI只在项目名和话题中作为内容。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图和360中，左侧参数范围与右侧目标由唯一箭头横接，17和基线预设同组；开放行分明，三处名称与解释逐行对位；底部砖红限定未贴边。",
+            "visual_five_checks": [
+              "全宽深蓝信息带只组织一组配置选择；下方靠文字基线加细横线并读，无单独容器或侧色卡。",
+              "只有一根箭头指参数到适用对象，行线隔开兼容点；无发光、纹样或无关刻度。",
+              "标题左对齐，深蓝带左命令右模型和17，字阶明显；下方助读列和脚注另成阅读段。",
+              "冷灰纸加深蓝墨与砖红一处限制；Regular/Bold 同一家族，命令使用等宽家族。",
+              "一张容纳完整窄问题，首屏是唯一配置主图，下方开放批注，不另拆三页重复。"
+            ],
+            "mobile_sha256": "98a299f547b8fd05f0cc62d2d50488b0bd555d3158fb078287dd15041fd1ed91"
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "6d0a585420c5fa0515dc5373351bcade797e9d182cbbf48c39e3e0066a9fc173",
+            "presence": "none",
+            "objects": [],
+            "evidence": "画面仅有蓝色信息带、文字、抽象水平箭头、横分隔线。",
+            "no_object_reason": "抽象配置选择和兼容性注记，不存在拟作真实的硬件、屏幕、人物、器件或实物透视。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "style_identity": {
+          "cover": "04 冷灰纸配深蓝的整幅横向工程标注，白字命令与目标型号绑定，砖红注释只在底部修正17的含义。",
+          "key_card": "单页关键图就是P1；上部蓝图标题、中部参数到目标的一根有向线、下部三条就地对应批注，不照搬参考的电视、手臂或红框卡片。"
+        },
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W601",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-29T01:37:02+00:00",
+          "verification_basis": "只读从W583已交包复算原字库与许可文本后复制。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "W583 已交包原样 OFL 1.1 全文与清单一致。",
+            "available_channels": "W601 栅格化及内部审阅证据包，保留许可。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与三款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T01:37:02+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W601 单张图的汉字与代码排版或许可记录",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T01:37:02+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W601 单张图的汉字与代码排版或许可记录",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans Mono CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansMonoCJKsc-Regular.otf",
+              "bytes": 16393784,
+              "sha256": "ec04cc376b34887cedbdf84074e2e226ed2761eeabdcb9173fc1dd7bfd153ef7",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans Mono CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T01:37:02+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W601 单张图的汉字与代码排版或许可记录",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W601单张本地原图栅格化及内部证据，未改字体。",
+            "rasterization_statement": "本地Python 3 + Pillow ImageFont.truetype仅将Noto Sans CJK SC Bold/Regular与Noto Sans Mono CJK SC Regular三款OTF字形在运行时栅格化为1080×1440 RGB PNG像素；字形未以字体文件、subset或嵌入资源写入PNG/HTML，读者无需安装字体。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "d2b1bc2257782fb5de5547c8c884b6d4a52a8fad1bdd79f0e06e47667c3a1068"
+        },
+        "render_source": {
+          "path": "work/W601-Uni-merge融合制图.py",
+          "sha256": "21ddf64df51be405a87931ea727d909f7ac5b7f0930e5d6a5795a0d3e51d14be",
+          "engine": "本地 Pillow 与授权字体"
+        },
+        "evidence_anchors": {
+          "claim_ref": "claim-rss-auto-13bceb1d82038d87261c62e7:announcement@1",
+          "source_url": "https://github.com/inclusionAI/Uni-merge/commit/6c3baf08c584d4bcdb2d3083c6de0fd5ec199871",
+          "coverage": {
+            "P1": "提交 API 返回同一绑定哈希，README diff 的 Native Gemma-4-12B-IT Support 新增行逐项支持配置范围、17个预设、兼容绑定输出层权重、混合注意力回放和音频保护。"
+          }
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "0c277ae8b816facd224d002a6567607c0e23cb53ff5a96eb40cac8443bb1282d",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "6d0a585420c5fa0515dc5373351bcade797e9d182cbbf48c39e3e0066a9fc173"
+      }
+    ],
+    "selection_scores": {
+      "01": 73.0,
+      "02": 80.0,
+      "03": 68.0,
+      "04": 100.0,
+      "05": 68.0,
+      "06": 69.0,
+      "07": 59.0,
+      "08": 73.0,
+      "09": 83.0,
+      "10": 43.0,
+      "11": 83.0,
+      "12": 57.0,
+      "13": 90.0
+    },
+    "selected": "04",
+    "similarity": {
+      "method": "layout-cover-v2",
+      "references": [
+        {
+          "work": "W583",
+          "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+        },
+        {
+          "work": "W574",
+          "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+        },
+        {
+          "work": "W560",
+          "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+        },
+        {
+          "work": "W554",
+          "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+        },
+        {
+          "work": "W549",
+          "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+        },
+        {
+          "work": "W542",
+          "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W583",
+          "by_page": [
+            0.256
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W574",
+          "by_page": [
+            0.383
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W560",
+          "by_page": [
+            0.196
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W554",
+          "by_page": [
+            0.228
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W549",
+          "by_page": [
+            0.356
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W542",
+          "by_page": [
+            0.28
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": [],
+      "cover_look": {
+        "kind": null,
+        "matches": [],
+        "limit": 3,
+        "blocked": false
+      }
+    }
+  },
+  "matching": {
+    "method": "content-first-v3",
+    "reader_goal": "读懂哪个配置入口适用哪些专家模型，以及融合仍要兼容的三处架构细节。",
+    "structure": "explain",
+    "anchor": "参数范围解决的是用哪套配置",
+    "trials": {
+      "04": {
+        "cover": "冷灰纸上两行主问，单块全宽蓝图信息面呈参数到指定专家及预设的横向关系；红字只标17不是实测。",
+        "key_card": "没有额外内页；同一页下方左窄边标题，右侧三行名称和释义，细线连接三者同属兼容点。",
+        "reader_check": "手机先找到参数和对象；17和基线同组，不把三项误认成流水线。"
+      },
+      "13": {
+        "cover": "深底右移超大17，左列交代配置和对象，用亮黄短限定，避免榜单样。",
+        "key_card": "同一页三大字词纵列，命令缩到大数字下作短注。",
+        "reader_check": "优点是数量醒目，缺点是受标题驱动，容易把17看成跑分，参数和目标对象也较晚才读到。"
+      }
+    },
+    "decision": "04原分100近期2次减8为92；13原分90近期1次减4为86；用同样信息试排后，04横向关系把命令、对象和预设贴住，比把17单独放大的13更清楚。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W583",
+        "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+      },
+      {
+        "work": "W574",
+        "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+      },
+      {
+        "work": "W560",
+        "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+      },
+      {
+        "work": "W554",
+        "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+      },
+      {
+        "work": "W549",
+        "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+      },
+      {
+        "work": "W542",
+        "manifest_sha256": "fad9d0e1b8d644a55bf745a6b34f5b0797e04ba61fbfd9b42260ac28d7881db1"
+      }
+    ],
+    "concept": "一张完成从参数到指定专家的横向入口，蓝色信息面与开放三项兼容批注分成不同读序，不复用近期构图。无需拆页重复同一项。",
+    "contrasts": {
+      "W583": "暗底大字三输入汇到预测；本篇是一横向入口到预设，三适配点在下方独立列注，不合流到结果。",
+      "W574": "浅底双层堆块比较容量；本篇中段深蓝横带承载单入口和指定对象，不画两实物或容量。",
+      "W560": "暖底两条输出带对照终止；本图冷色横带只有一个入口，无真假分支或终止符。",
+      "W554": "右侧红色≥3配左侧 CUDA 问题；本稿17置于承载命令的色带内，非门槛并与对象相贴。",
+      "W549": "开头页问题大字垂直居上、底部多条关键词；本图核心是横向配置对象，一张承载所有范围。",
+      "W542": "暗底右侧高亮53.32以及后续量化图表；本图同一蓝色信息带绑定入口与适用对象，17不画刻度或曲线。"
+    }
+  }
+}
