@@ -431,6 +431,38 @@ class CandidateReviewTest(unittest.TestCase):
         with self.assertRaises(auto_topic_review.WaitingForSource):
             auto_topic_review.first_party(reader, signal, source, policy, self.now)
 
+    def test_github_documented_feature_uses_only_new_readme_text_as_evidence(self):
+        sha = "a" * 40
+        repo = "issuer/project"
+        url = f"https://github.com/{repo}/commit/{sha}"
+        signal = dict(self.signal, canonical_url=url, title="feat(model): add hybrid attention support")
+        source = {"url": f"https://github.com/{repo}/commits/main.atom", "platform_id": "github",
+                  "intelligence": {"role": "primary"}}
+        policy = {"primary_pages": {f"github.com/{repo}/commit/": "发布者"}}
+        line = ("Hybrid model presets now preserve the original attention type per layer while merging weights. "
+                "The configuration requires checkpoints that share the same layer layout.")
+        record = {"sha": sha, "html_url": url,
+                  "commit": {"message": signal["title"], "committer": {"date": self.source_time}},
+                  "files": [{"filename": "README.md", "patch": f" unchanged benchmark\n+{line}"},
+                            {"filename": "merger/model.py", "additions": 8}]}
+        reader = Mock()
+        reader.download.return_value = ("", json.dumps(record))
+        evidence = auto_topic_review.first_party(reader, signal, source, policy, self.now)
+        self.assertEqual(evidence.stage, "main_branch_update")
+        self.assertEqual(evidence.published, selection.timestamp(self.source_time))
+        self.assertEqual(evidence.material, line)
+
+        record["files"][1]["filename"] = "tests/test_model.py"
+        reader.download.return_value = ("", json.dumps(record))
+        with self.assertRaisesRegex(auto_topic_review.WaitingForSource, "实现变更"):
+            auto_topic_review.first_party(reader, signal, source, policy, self.now)
+
+        reader.download.reset_mock()
+        with self.assertRaises(auto_topic_review.WaitingForSource):
+            auto_topic_review.first_party(reader, dict(signal, title="Merge pull request #42"),
+                                          source, policy, self.now)
+        reader.download.assert_not_called()
+
     def test_frontier_refresh_preserves_budget_when_coverage_is_sufficient(self):
         context = {"entity": "New Model", "anchor_url": "https://rss.example.test/release",
                    "anchor_at": self.source_time, "headline": "New Model", "basis": "发布依据"}
