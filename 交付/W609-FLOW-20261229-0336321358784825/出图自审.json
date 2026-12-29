@@ -1,0 +1,761 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "身份验明后仍要按域评估工具",
+      "limit": "无设备不能画硬件剖视",
+      "treatment": "只用三处线型断点标职责转换，机械味会削弱可读性"
+    },
+    "02": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "入口、策略和凭证是同一调用中的不同职责",
+      "limit": "没有实际照片，必须用关系图代替案例照片；分叉仍占阅读时间",
+      "treatment": "保留黑场白大字与青色信息名，沿斜向错位路径讲三步，末端分支讲权限归属"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "日志与强制执行需要分清",
+      "limit": "像素日志窗口容易读成真实产品界面",
+      "treatment": "只把日志状态当开口引注，不做仿窗口"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "三职责和日志阶段可用工程线与贴项批注",
+      "limit": "近期已三次使用；不做同款配置带",
+      "treatment": "冷纸上技术路径横读，策略旁独立红字批注，末端分个人和服务"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "员工和服务各自的权限可以速查",
+      "limit": "手账便签不利于连续路径",
+      "treatment": "把三个职责词排成有向清单、底部加权限索引"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "职责分层有剖面解释价值",
+      "limit": "无可信实物，不能虚构设备",
+      "treatment": "只画抽象剖层且不用设备轮廓，识别优势不足"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "身份问题可用舞台大字承载",
+      "limit": "发布会语气易被误读成新品",
+      "treatment": "只以问句占舞台，治理关系需另占较多面积"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "可按一次调用讲清凭证来源",
+      "limit": "无可用界面或生产素材",
+      "treatment": "把入口和出口做文字步骤，避免仿控制台"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "一个车道式案例图可串起三职责",
+      "limit": "浅底案例页在近期已显拥挤",
+      "treatment": "用一张完整调用大图和边上两条凭证解释，不做截图"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 2,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "可开窗口呈工具调用路径",
+      "limit": "无现场作品，窗口会像供应商产品",
+      "treatment": "取消窗口用开放浅背景路径，视觉识别减弱"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "可用边注标日志不拦、按域演进",
+      "limit": "纸墨人文气质不利于连续追踪",
+      "treatment": "把调用提成一条线，用分行短注写权限归属"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "发布方实践可用现场杂志语气",
+      "limit": "没有许可生产现场或人像",
+      "treatment": "退为黑白编辑文字，不伪造照片"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "用大字提出代理用谁的权限",
+      "limit": "大字排名语言不适合关系图，近期另有黄黑大字",
+      "treatment": "让权限词成为重点，工具职责可能退成小字"
+    }
+  },
+  "selected": "02",
+  "selection_scores": {
+    "01": 80.0,
+    "02": 97.0,
+    "03": 68.0,
+    "04": 100.0,
+    "05": 80.0,
+    "06": 66.0,
+    "07": 59.0,
+    "08": 73.0,
+    "09": 88.0,
+    "10": 48.0,
+    "11": 83.0,
+    "12": 57.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "黑场配骨白大字，青色只标关键技术角色。",
+      "按内容错位排布，沿真实阅读关系组织大幅主体与说明。",
+      "主要术语亮、解释用可读中性灰、页脚收束，不叠加其余色。"
+    ],
+    "avoid": "不照搬实拍、引语、商标、渐变、圆角胶囊、点阵装饰、小图标和参考构图。"
+  },
+  "plans": [
+    {
+      "task": "一张关系图说明同一次工具调用的三种职责，末端安置两类权限，拆页会丢失先后和条件。",
+      "question": "代理用谁的权限？为什么进得了网关仍不是下游凭证？",
+      "must_read": "Okta 核验、Cedar 按域评估、日志不等于拦截、AgentCore Identity、员工授权和服务凭证。",
+      "relation": "主干从上到下、向右拐逐级变换职责；斜线只编码读序，底部的两个支线是选择而不是连续执行。",
+      "disclosure": "AWS与WEX披露；原创机制示意，逐域启用，并非独立实测。",
+      "check_360": "打开360图读出三处技术名、日志限定、两类凭证及图示性质，核对箭头不与文本相交。",
+      "style_rule": "02黑场骨白大字，青色点亮技术术语，交错位置服务关系，非实拍拼贴。",
+      "composition": "深色1080×1440；顶部白色双层主问题，左至右下依次偏移三处同一调用职责；右侧日志短注贴策略；最下部回左分成两项权限，均为开放排版。",
+      "palette": "深海蓝 #101E2B 主色，唯一青 #64DED8 强调，骨白和中性灰辅助。",
+      "fonts": "Noto Sans CJK SC Bold/Regular，同一字族。"
+    }
+  ],
+  "review": {
+    "chosen": 2,
+    "rounds": [
+      {
+        "snapshot": "2373cffe338c324944645a9ecd2c0c6f433aa9115ee032b7119b84b13dad1260",
+        "image_sha256": [
+          "cf154556c1e36e4fca5d89ccf2fc7dea0713d27954cb3996dba32b938e64d103"
+        ],
+        "reference_path": "小红书五风格-v2/02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "手机主标题独占一行，副标题把WEX对象与三步读者任务说清；深底无干扰装饰。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "白负责职责名称，青标技术角色和路径，灰白写限定；同一Noto家族清晰分层。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "首题靠左，三个节点沿中段向右错移，末端转回左分支；上下边界与基线留白完整。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "360图图眉及页脚较核心信息小，但能直接读出AWS、WEX、日期、示意和逐域限定。"
+          },
+          "diagram": {
+            "grade": 2,
+            "evidence": "青线的第二折段触到日志提示的首字「日」，原图和360均可见。"
+          },
+          "mobile": {
+            "grade": 4,
+            "evidence": "手机标题及大字完整，但日志行首与线交接有干扰。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图和360图逐行读出Okta、Cedar、AgentCore Identity、员工及其代理和服务，名称与职责对应。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "读者可见只有AWS与WEX归因，无网址、链接或来源分节；原文链接与证据版本保存在内审。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "回查原文单次调用与身份和凭证两节：入站信任锚为Okta，Cedar在代理代码外进行工具调用评估，AgentCore identity承担下游凭证。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "首句和图眉写AWS与WEX、12月28日，按AWS发布记录的日期；不把技术叙述说成独立验证。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文说实践披露，不是新品发布；图脚按服务域逐步推进强制执行。"
+          },
+          "limits": {
+            "result": "fail",
+            "evidence": "图的第三段未在服务凭证行标明这是原文中的部分只读服务。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "图页尾标机制示意，非生产截图，没有复用公开示意图或原照。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "实际360图底部机制示意、按服务域逐步启用强制执行都完整。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "实际图为独立Pillow原绘，未使用参考图像素、品牌标志或示例截图。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "图上方从入口到策略再到下游凭证，末端才分两路；正文先给职责，再区分判定状态和权限归属。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题17、实发正文含话题408个UTF-16码元；原图1080×1440，手机图360×480，解码通过。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "候选为「AWS披露：WEX怎样管代理调用？」「WEX网关：代理用谁的权限？」「日志记下了，代理就会被拦吗？」；选首个，归因明确且正文和首图完整兑现三职责。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "开头给登录与工具凭证的反差；实发短段解释案例、阶段和边界，不写无证成效。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "稿件没有AI参与说明、默认CTA、攻击或绕过步骤，也无招揽。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "fail",
+            "observed": "实际原图与360显示第二斜线经过日志行首；出口的服务凭证描述还缺适用范围。",
+            "visual_five_checks": [
+              "开放排版中上下两条细线仅分隔题区和页脚；无独立卡片或容器。",
+              "三个青点定位职责，两枚箭头定位凭证选择，没有渐变、发光、图标装饰。",
+              "标题左置；中部斜向阶进；出口回左分路，同一落字基线但不均分。",
+              "主色深海蓝，唯一强调是同一青色，骨白和中性灰负责解释；Noto同字族两字重。",
+              "全图只承担一次工具调用读序，末端权限在本页就地解释，不另复制内页。"
+            ],
+            "mobile_sha256": "71246d78832831cb0446bd115f672a517b2cb660947c757b083841b8570e89b8",
+            "position": "P1中部Cedar日志行首与下段服务出口",
+            "expected": "日志行显而易读；服务凭证例子不能泛化",
+            "edit": "延后第二斜线拐点到日志行下缘；末支补部分只读服务",
+            "preserve": "黑底青线单轨、三个职责次序、员工一分支",
+            "recheck": "重新打开原图及360，线不穿字，末支范围读清"
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "cf154556c1e36e4fca5d89ccf2fc7dea0713d27954cb3996dba32b938e64d103",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际原图从标题到页脚只有文字、关系直线、圆点和向右箭头，未画人物、设备、产品外形或任何真实界面。",
+            "no_object_reason": "三职责及两类权限由抽象逻辑节点表示，不拟物、不涉及实体透视或部件关系。"
+          }
+        ],
+        "similarity_observations": {},
+        "blockers": [
+          "P1日志首字被线触碰，需移线；服务凭证例示补部分只读范围。"
+        ],
+        "style_identity": {
+          "cover": "02 的深色底、骨白大标题、只在职责名与轨迹上用单色青，黑场让读者先定位WEX问句。",
+          "key_card": "单页同为关键机制；借02错位展示节奏，把实体样张替换成斜向角色关系，末端以左侧分支保留两个清楚的基线。"
+        }
+      },
+      {
+        "snapshot": "2373cffe338c324944645a9ecd2c0c6f433aa9115ee032b7119b84b13dad1260",
+        "image_sha256": [
+          "5fdfce4af8a0609c2fc50b4e899c3ab4d94877cfb0fda49a74dd02e3574cc23a"
+        ],
+        "reference_path": "小红书五风格-v2/02_暗黑科技_蓝青大字图鉴风/TECHIRL｜良渚开发者图鉴_1_科技薯_来自小红书网页版.jpg",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "手机主标题独占一行，副标题把WEX对象与三步读者任务说清；深底无干扰装饰。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "白负责职责名称，青标技术角色和路径，灰白写限定；同一Noto家族清晰分层。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "首题靠左，三个节点沿中段向右错移，末端转回左分支；上下边界与基线留白完整。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "360图图眉及页脚较核心信息小，但能直接读出AWS、WEX、日期、示意和逐域限定。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "策略处青线在灰注左侧直行并在下缘开始倾斜；两个出口箭头分别在各行文字左侧停止。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实际360图可从Okta一路逐项读至AgentCore及两种下游用法，未叠字、未裁切。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图和360图逐行读出Okta、Cedar、AgentCore Identity、员工及其代理和服务，名称与职责对应。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "读者可见只有AWS与WEX归因，无网址、链接或来源分节；原文链接与证据版本保存在内审。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "回查原文单次调用与身份和凭证两节：入站信任锚为Okta，Cedar在代理代码外进行工具调用评估，AgentCore identity承担下游凭证。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "首句和图眉写AWS与WEX、12月28日，按AWS发布记录的日期；不把技术叙述说成独立验证。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文说实践披露，不是新品发布；图脚按服务域逐步推进强制执行。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "图中日志模式不等于强制拦截，员工权限归个人，服务凭证仅举部分只读服务；正文写可迁移条件并不外推成效或规模。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "图页尾标机制示意，非生产截图，没有复用公开示意图或原照。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "实际360图底部机制示意、按服务域逐步启用强制执行都完整。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "实际图为独立Pillow原绘，未使用参考图像素、品牌标志或示例截图。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "图上方从入口到策略再到下游凭证，末端才分两路；正文先给职责，再区分判定状态和权限归属。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题17、实发正文含话题408个UTF-16码元；原图1080×1440，手机图360×480，解码通过。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "候选为「AWS披露：WEX怎样管代理调用？」「WEX网关：代理用谁的权限？」「日志记下了，代理就会被拦吗？」；选首个，归因明确且正文和首图完整兑现三职责。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "开头给登录与工具凭证的反差；实发短段解释案例、阶段和边界，不写无证成效。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "稿件没有AI参与说明、默认CTA、攻击或绕过步骤，也无招揽。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图与360图均沿三处青色节点读到三个职责；日志灰字与青线分离，底部两箭头不接触文本，部分只读服务的限定和图示性清晰。",
+            "visual_five_checks": [
+              "开放排版中上下两条细线仅分隔题区和页脚；无独立卡片或容器。",
+              "三个青点定位职责，两枚箭头定位凭证选择，没有渐变、发光、图标装饰。",
+              "标题左置；中部斜向阶进；出口回左分路，同一落字基线但不均分。",
+              "主色深海蓝，唯一强调是同一青色，骨白和中性灰负责解释；Noto同字族两字重。",
+              "全图只承担一次工具调用读序，末端权限在本页就地解释，不另复制内页。"
+            ],
+            "mobile_sha256": "97fcbc1d36e2a5627d67c2e95bf70e0f77c18303af6e67e40472d9d547133d3a"
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "5fdfce4af8a0609c2fc50b4e899c3ab4d94877cfb0fda49a74dd02e3574cc23a",
+            "presence": "none",
+            "objects": [],
+            "evidence": "实际原图从标题到页脚只有文字、关系直线、圆点和向右箭头，未画人物、设备、产品外形或任何真实界面。",
+            "no_object_reason": "三职责及两类权限由抽象逻辑节点表示，不拟物、不涉及实体透视或部件关系。"
+          }
+        ],
+        "similarity_observations": {},
+        "blockers": [],
+        "style_identity": {
+          "cover": "02 的深色底、骨白大标题、只在职责名与轨迹上用单色青，黑场让读者先定位WEX问句。",
+          "key_card": "单页同为关键机制；借02错位展示节奏，把实体样张替换成斜向角色关系，末端以左侧分支保留两个清楚的基线。"
+        },
+        "render_source": {
+          "path": "work/W609-WEX网关制图-v3.py",
+          "sha256": "bccd614c49c627f22ae8b9af302cfec217cb12d940d22b6b7679dab234e386aa",
+          "engine": "本地 Pillow，授权 Noto Sans CJK SC 字体"
+        },
+        "evidence_anchors": {
+          "claim_ref": "claim-rss-auto-85af2b7d61e0f351b195ee30:announcement@1",
+          "source_sha256": "2c9ed8bc3a2b2edc976a35276854dc763b4be628dbca2c3fc9354964f7502f3c",
+          "source_url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+          "coverage": {
+            "P1": "Published architecture, identity separation and single governed tool call; root request initially validated via Okta, policy evaluation outside agent code, credential provider and scope split, log-only rollout by domain."
+          }
+        },
+        "feedback_note": "同类设计回查W114「图太丑了，AI味太重了，精细度也很差」和W117「字体排版都没有设计感太呆了，不灵动」；本图移除无意义图标和装饰，用非对称读序。首轮跨字已从节点下移青线并同时限定末端服务凭证；重开360字句完整。无本单用户审阅，不标可复用。",
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W609",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-29T01:58:11+00:00",
+          "verification_basis": "从W601已交包复算原始两款OTF及OFL许可后只读复制。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "W601内部审阅包OFL 1.1原文，与实际哈希一致。",
+            "available_channels": "W609原创关系图运行时栅格化及内部证据，不独立公开字体。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与两款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T01:58:11+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W609单页治理关系图内的字形栅格化和内部许可记录",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T01:58:11+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W609单页治理关系图内的字形栅格化和内部许可记录",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W609单张机制图本地渲染与内部许可留存",
+            "rasterization_statement": "本地 Pillow 仅将 Noto Sans CJK SC Bold/Regular 字形写入 PNG 像素，不嵌入字体资源。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "7ab0758bf3216006a704e1b03bf57c393258bfc1d9916a0abbec033690218383"
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 84.8,
+      "copy": 91,
+      "blocking": 2
+    },
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "2373cffe338c324944645a9ecd2c0c6f433aa9115ee032b7119b84b13dad1260",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "5fdfce4af8a0609c2fc50b4e899c3ab4d94877cfb0fda49a74dd02e3574cc23a"
+      }
+    ],
+    "selection_scores": {
+      "01": 80.0,
+      "02": 97.0,
+      "03": 68.0,
+      "04": 100.0,
+      "05": 80.0,
+      "06": 66.0,
+      "07": 59.0,
+      "08": 73.0,
+      "09": 88.0,
+      "10": 48.0,
+      "11": 83.0,
+      "12": 57.0,
+      "13": 83.0
+    },
+    "selected": "02",
+    "similarity": {
+      "method": "layout-cover-v2",
+      "references": [
+        {
+          "work": "W601",
+          "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+        },
+        {
+          "work": "W583",
+          "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+        },
+        {
+          "work": "W574",
+          "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+        },
+        {
+          "work": "W560",
+          "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+        },
+        {
+          "work": "W554",
+          "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+        },
+        {
+          "work": "W549",
+          "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W601",
+          "by_page": [
+            -0.031
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W583",
+          "by_page": [
+            0.333
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W574",
+          "by_page": [
+            0.154
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W560",
+          "by_page": [
+            0.264
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W554",
+          "by_page": [
+            0.188
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W549",
+          "by_page": [
+            0.137
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": [],
+      "cover_look": {
+        "kind": "dark_neutral",
+        "matches": [
+          "W583"
+        ],
+        "limit": 3,
+        "blocked": false
+      }
+    }
+  },
+  "matching": {
+    "method": "content-first-v3",
+    "reader_goal": "区分身份核验、工具调用策略与目标系统接受的凭证，并读懂日志模式和个人或服务权限的边界。",
+    "structure": "explain",
+    "anchor": "网关先确认是谁，再评估这次工具调用，最后用目标系统认可的凭证执行",
+    "trials": {
+      "02": {
+        "cover": "黑场白色双句左上；一条贯穿中段且按阶段向右下错移的青色调用轨迹，右下落到凭证后回左分两路；日志限定贴在Cedar位置。",
+        "key_card": "同一张图承担首屏与关键机制；末端的两路分别写员工及其代理、服务自身，带着前一步理解，不另拆页。",
+        "reader_check": "360先看到同一个问题，随后青线带到各责任，日志和策略在一起；唯一需防止末端两路字挤。"
+      },
+      "04": {
+        "cover": "冷灰纸上做横向三处带编号的工程注脚，以砖红向下引出日志，右端把凭证分成并排两个出口。",
+        "key_card": "同一张展开小幅线框；用两条与末端对齐的页边批注解释员工和服务。",
+        "reader_check": "360横排三处术语在同一基线上，便于总览，但 AgentCore Identity 和分支要缩字或回行，且更接近近期冷灰配置带。"
+      }
+    },
+    "decision": "02原分97、近期0次，排序97；04原分100、近期3次按上限减8为92；同信息试排02用斜移纵深延长术语可用行宽，日志贴在中段，末端两路各拥有完整行，不需压小字。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W601",
+        "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+      },
+      {
+        "work": "W583",
+        "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+      },
+      {
+        "work": "W574",
+        "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+      },
+      {
+        "work": "W560",
+        "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+      },
+      {
+        "work": "W554",
+        "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+      },
+      {
+        "work": "W549",
+        "manifest_sha256": "70d468cc016d58ca19b6919986051a2b1f5682e4e544d9c70a1aa0ab961f21f1"
+      }
+    ],
+    "concept": "黑底青色单条工具调用轨迹：中段逐次右移，凭证阶段之后才回左分出员工权限和服务身份。只做一张，读者不需翻页才能把某次调用的三种职责和出口归属对上。",
+    "contrasts": {
+      "W601": "冷灰封面贯穿一条深蓝横带，左右是命令和模型；本篇黑场上的斜向职责轨迹最后分权限，不用全宽带。",
+      "W583": "炭黑黄字，封面多输入汇成预测受阻，后有阶梯和后训练合流；本篇青白长轨单向检查后才分向两类凭证，不画输入收拢。",
+      "W574": "冷灰页的两组平码堆叠与红规格；本篇无尺寸比较或条纹，青线连接不均匀错位的职责。",
+      "W560": "暖底双线对照终止标记，接下来是分叉和等宽答案表；本篇只有一条调用主干，最后才按授权关系分支，没有真假判定。",
+      "W554": "浅纸右侧红色≥3及后续柱状笔画；本篇无阈值字、计数或刻度，全幅斜走而非左题右数。",
+      "W549": "浅纸大问题、后页左线与多行步骤/判断；本篇标题下斜移三步后回左转入末端两路，没有居中步骤清单。"
+    }
+  }
+}
