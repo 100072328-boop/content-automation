@@ -1,0 +1,623 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "初稿到人工两类修改可用线传递",
+      "limit": "本题是办公记录而非装置",
+      "treatment": "用单符号标编辑分叉，不画科幻工作站"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "作者和Claude的动作可用不同字阶列读",
+      "limit": "无权利明确的实拍，黑场近期已有",
+      "treatment": "把改稿路径分两行错位，不仿截图"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "对话与编辑属于两种入口",
+      "limit": "像素界面易被误读成产品实测",
+      "treatment": "退为粗像素标签讲动作，中文可读性有代价"
+    },
+    "04": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "分支和合流可用工程箭头",
+      "limit": "近期两次且案例语气不宜太硬",
+      "treatment": "用细线指编辑轨迹、朱红标个人观察，不作参数表"
+    },
+    "05": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "会议准备是可按步骤阅读的个人工作记录，直接改与对话改应区分",
+      "limit": "登记参考是原内页，不能称原封面或复制装饰",
+      "treatment": "用雾蓝页眉和纸张式正文，把输入与起草横接，后半以开放叉线表现双路改稿，落到一条作者边注"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "起草到编辑可用剖开层次",
+      "limit": "无实物设备且文档不应伪造",
+      "treatment": "把剖面退为抽象线序，有较大风格损失"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "谁的点子可用大字引读",
+      "limit": "海报容易被误读为发布或性能宣称",
+      "treatment": "只有作者回看字句做舞台落点，流程只能缩小"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "先起草再两路编辑适合工作记录",
+      "limit": "以教程发布会暗示具体功能路径",
+      "treatment": "以三个文字标记回顾过程，不做产品逐步教学"
+    },
+    "09": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "单一案例适合让大幅编辑图占主体",
+      "limit": "原观察未绑定原图，且近期使用过一次",
+      "treatment": "大案例图先出现，标题后置，原归因和改稿区贴注"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "可让会议工作像作品窗口展开",
+      "limit": "没有实际场景素材，窗口像原截图",
+      "treatment": "改为开放文本窗口，独特优势不足"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "作者想法与责任编辑观察可用纸墨边注",
+      "limit": "上一题同风格用过大书章结构",
+      "treatment": "把作者观察改红色侧注；中心用非拟物稿线"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "新闻稿适合杂志流程叙事",
+      "limit": "无许可现场图片或正式内部文档",
+      "treatment": "用文字板和抽象细线替换拼贴，不伪造场景"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "可强调改完后点子来自谁",
+      "limit": "容易把记忆问题当评测结论",
+      "treatment": "用一大问一小字归因，工作流不加排名或分值"
+    }
+  },
+  "selected": "05",
+  "selection_scores": {
+    "01": 71.0,
+    "02": 83.0,
+    "03": 73.0,
+    "04": 88.0,
+    "05": 100.0,
+    "06": 57.0,
+    "07": 63.0,
+    "08": 80.0,
+    "09": 97.0,
+    "10": 52.0,
+    "11": 92.0,
+    "12": 69.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_2_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "雾蓝题区与白纸主体分工。",
+      "深墨粗标题配蓝色动作词，保留安静笔记节奏。",
+      "暖色短注只提醒作者个人观察，不用同质容器。"
+    ],
+    "avoid": "参考是原内页不是原封面，不复制夹板、格纹、胶带、阴影、来源字样、商标、文字或布局；不用真实文档。"
+  },
+  "plans": [
+    {
+      "task": "一页呈现一次练习，初稿、双路改稿与作者回看放在同一眼前，不再拆页。",
+      "question": "作者在Claude起草后如何改稿，回看时为什么难分部分点子？",
+      "must_read": "作者给要点与资料、Claude起草、直接编辑、对话增删、会议讨论起点、个人回看。",
+      "relation": "横向交接后纵向两路修改并汇到讨论，用指向线而非颜色唯一表达关系。",
+      "disclosure": "The Verge · AI、Allison Johnson、12月29日，流程示意、个人体验非评测。",
+      "check_360": "核对标题、两个改稿路径、作者回看和页脚，线不穿字、无截图或内部数据。",
+      "style_rule": "05奶白和雾蓝的笔记感，暖色只有回看处，区块为开放段落。",
+      "composition": "1080×1440 上雾蓝整幅主题面；中段横向从人交给Claude，右下转折沿两段改稿分流合流；下方左侧一则结语，统一字基线而不等分。",
+      "palette": "雾蓝与深蓝同一主色，唯一强调棕橙、白纸墨灰中性色。",
+      "fonts": "Noto Sans CJK SC Bold/Regular，一家族。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "373522cff7f6e7fd61a0aaedae87fad1da483a32a501beff732e514cd7faa0f3",
+        "reference_path": "小红书五风格-v2/05_蓝白格纹_手账剪贴风/存档是为了珍藏每个创造瞬间🤲🏻_2_科技薯_来自小红书网页版.jpg",
+        "image_sha256": [
+          "b49b6867e6eab4d990b1bab5754b0c00194831e7cb9fa08f6f6196072294f869"
+        ],
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "主标题和点子问句在雾蓝题区完整显示，副标紧跟 Allison Johnson 的一次使用体验。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "雾蓝、深蓝同一色相，纸白正文，唯一暖色字提示回看；Noto一族两字重。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "首横从左给材料到右起草，主读序折回左侧分支；右侧汇合再返回左下作为讨论起点，标题和图注保持左基线。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "360图顶边作者归因与版末限定较主体小但读得出；双路汇合的上臂短，仍与上路同基线，未跨入文字。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "两枚分支箭头独立落到直接改和多轮对话，右边实线将两者收回讨论，暖色个人观察不接流程箭头。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实际360下完整读到会议要点、参考资料、初稿、两种改法和讨论，所有箭头均与文字有明显间距。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图和360图字形完整：The Verge · AI、Allison Johnson、Claude和12月29日可辨。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "图文无来源URL或来源分节，原文只在内部清单及自审锚点。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "落地稿对照 W622 实际简报、已核验证据原文锚点和补充段落摘要，仅写给材料、文档起草、两种编辑、讨论起点及作者回看。网页HTTP 200但提取仅得页首；未声称重读完整原文。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "归因同时落正文首段和图眉；来自一篇 The Verge · AI 作者 Allison Johnson 的12月29日记录。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "清楚写一次个人练习，不写性能评测、功能发行、平台覆盖或已验证通用效果。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "回看有些点子来源难分是作者自己的观察，不是归属判定，也不对著作权或署名作判断。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "原图页脚明确标注流程示意，图面不使用原文截图或真实会议材料。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "手机预览末行「流程示意 · 个人体验，不是性能评测」未遮挡、可读。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "全图重新栅格化，只有字与线，不含参考图像素、品牌标识或内部文件画面。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "一张完整保留从材料到起草、两种修改到讨论；作者回看置于流程之外，与事实区分。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "题目17、实发正文含话题291个UTF-16码元，两图实际解码通过。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "比较「Claude备策划会：一次改稿体验」「用Claude改完，点子是谁的？」「记者体验：Claude怎么帮备会？」；选第一条保留案例任务及体验措辞，首图具体给出谁在改。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "首段说作者与模型的分工，次段用作者回看引出溯源难点，末段不默认给建议。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "没有AI参与说明或CTA；Claude仅作为案例对象出现。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原尺寸和360顺序一致：左给材料，右起草，图线回左开两路，右合到讨论起点；末尾回看暖色单独放置，不会被读成判定。",
+            "mobile_sha256": "b508da35d0c164990dcc5ab7340e5c942d360f5c755023328e01b728a586e5f0",
+            "visual_five_checks": [
+              "雾蓝题区是连续背景，正文没有卡片、圆角、侧强调条或容器；两路靠折线与留白组织。",
+              "折线均承载交接、改稿分支及合流信息；没有渐变、阴影、无意义图标和装饰线。",
+              "上部标题对齐、流程区左右错位，两种动作在同区并列，末端回左后再读文末观察。",
+              "一主蓝一暖棕强调，纸白、灰为中性；Noto同族。",
+              "单页承载一个会议练习，双支与汇合是本题的核心，未复用套页。"
+            ]
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "b49b6867e6eab4d990b1bab5754b0c00194831e7cb9fa08f6f6196072294f869",
+            "presence": "none",
+            "objects": [],
+            "evidence": "检查实图全幅，只有文字、背景、转折线和箭头，不含人体、产品、真实纸件、真实显示器、设备或界面截图。",
+            "no_object_reason": "材料、初稿与改稿只用文字和抽象流程关系表达，并未绘制物体。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "style_identity": {
+          "cover": "05原内页的雾蓝与纸白分段、深墨粗体被迁移为标题和读序，不继承贴纸、方格或品牌。",
+          "key_card": "单页内的蓝色动作和留白用作笔记式复盘；仅页底暖色提示作者主观回看。"
+        },
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W624",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-29T15:56:34+00:00",
+          "verification_basis": "W623实际交付原字库及OFL原文复验后只读复制。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "W623已交包原样OFL原文且哈希与清单一致。",
+            "available_channels": "W624图卡栅格化与内部核验附件。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与两款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T15:56:34+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "本轮会议准备流程图字体及内部许可证明。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T15:56:34+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "本轮会议准备流程图字体及内部许可证明。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W624 单页流程示意字形栅格化及本地证据。",
+            "rasterization_statement": "本地 Pillow 仅将 Noto Sans CJK SC Bold/Regular 字形写入 PNG 像素，不嵌入字体资源。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "2bf79506469f0ec7faa48cceaa9ca808b756bd08da9ef4a7f01d4f13f7093bcc"
+        },
+        "render_source": {
+          "path": "work/W624-Claude策划会改稿制图.py",
+          "sha256": "1689cb0d8051dd6fcffa710b374ff0448127ac86cdb795ee8c68525d1d88f20c",
+          "engine": "本地Pillow，Noto Sans CJK SC两款OFL字体"
+        },
+        "evidence_anchors": {
+          "claim_ref": "claim-rss-auto-ce7dc77ba25403ee05637a12:announcement@1",
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+          "source_sha256": "f09f52e0506eaf999b9d54bb492c1ba054ec5bddfc69e06c95acfa742f038253",
+          "coverage": "W624验单中已核主张及source_locator支持给要点和参考制作文档，W622简报及原文第17–20段证据摘要支持两种编辑和个人观察；本轮网页回查提取仅得页首，不增加编辑细节、产出质量或范围。"
+        },
+        "feedback_note": "已回查W114「图太丑了，AI味太重了，精细度也很差」及W117「字体排版都没有设计感太呆了，不灵动」。本页删去装饰，按改稿实质另做路线，实际打开360确认元素作用和可读性。无本单用户复核，不标可复用。"
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "373522cff7f6e7fd61a0aaedae87fad1da483a32a501beff732e514cd7faa0f3",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "b49b6867e6eab4d990b1bab5754b0c00194831e7cb9fa08f6f6196072294f869"
+      }
+    ],
+    "selection_scores": {
+      "01": 71.0,
+      "02": 83.0,
+      "03": 73.0,
+      "04": 88.0,
+      "05": 100.0,
+      "06": 57.0,
+      "07": 63.0,
+      "08": 80.0,
+      "09": 97.0,
+      "10": 52.0,
+      "11": 92.0,
+      "12": 69.0,
+      "13": 83.0
+    },
+    "selected": "05",
+    "similarity": {
+      "method": "layout-cover-v2",
+      "references": [
+        {
+          "work": "W623",
+          "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+        },
+        {
+          "work": "W609",
+          "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+        },
+        {
+          "work": "W601",
+          "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+        },
+        {
+          "work": "W583",
+          "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+        },
+        {
+          "work": "W574",
+          "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+        },
+        {
+          "work": "W560",
+          "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W623",
+          "by_page": [
+            0.086
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W609",
+          "by_page": [
+            0.539
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W601",
+          "by_page": [
+            0.053
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W583",
+          "by_page": [
+            0.216
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W574",
+          "by_page": [
+            0.242
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W560",
+          "by_page": [
+            0.418
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": [],
+      "cover_look": {
+        "kind": null,
+        "matches": [],
+        "limit": 3,
+        "blocked": false
+      }
+    }
+  },
+  "matching": {
+    "method": "content-first-v3",
+    "reader_goal": "看清谁给材料、谁起草、作者如何改稿，以及她回看时的个人观察。",
+    "structure": "explain",
+    "anchor": "一边直接改文档，一边通过多轮对话让 Claude 增删内容",
+    "trials": {
+      "05": {
+        "cover": "淡蓝题区先落使用体验，白纸主体第一行左材料右初稿，第二层从右转入不等高双路，再收束讨论。",
+        "key_card": "同一页末端以暖墨记作者回看难分想法，和流程图区分，不再加页。",
+        "reader_check": "360按线从材料到初稿，再看直接改和对话改，字组不会被认作连续步骤。"
+      },
+      "09": {
+        "cover": "图先占主要版面，作者名与题靠底；图中以资料、文档、讨论为主要阶段并贴两条修改标签。",
+        "key_card": "单页大幅案例上放短批注；想法归属的句子紧靠大图右下。",
+        "reader_check": "大图有解释力，但标题与作者后置，读者易先把抽象线看成通用教程。"
+      }
+    },
+    "decision": "05原100，近期0次，排序100；09原97、近期1次减4至93。均以同一两路改稿事实试排；05先见一次作者记录，再读完整路径，局限不会掉到被忽略的图注。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W623",
+        "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+      },
+      {
+        "work": "W609",
+        "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+      },
+      {
+        "work": "W601",
+        "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+      },
+      {
+        "work": "W583",
+        "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+      },
+      {
+        "work": "W574",
+        "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+      },
+      {
+        "work": "W560",
+        "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+      }
+    ],
+    "concept": "一页解释一次工作流：雾蓝题区后，白纸上以横向交接、垂直分支、汇合到讨论和暖色个人边注组成读序。拆页会切断两条输入修改的对应。",
+    "contrasts": {
+      "W623": "书边竖向深蓝栏并列两个配置层次，本稿蓝色只在题区承载场景，下面是先后、分叉再合流。",
+      "W609": "暗底一路斜阶才分两凭证，本稿亮蓝段后左到右给材料和初稿，双路修改再合到单一讨论起点。",
+      "W601": "中央贯穿深蓝带左参数右模型，本稿无条带承载参数，白地交接、分支和合并各有空间。",
+      "W583": "暗黄配大字，多输入合到预测或训练，本稿没有技术因果和门槛，初稿是一分二、再合流。",
+      "W574": "两个横条堆叠对比内存数量，本稿不使用堆块、刻度、对称栏目或数值对照。",
+      "W560": "暖纸使用两道水平结果线和结束标记，本稿先有一段作者到Claude，分叉保留两条并行操作，最后合流而不判断对错。"
+    }
+  }
+}

@@ -1,0 +1,624 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "两项均是配置边界",
+      "limit": "不存在可剖析的物件",
+      "treatment": "用轮廓断点分两段，容易把授权和开关误画为串行"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "选模和电脑操作可分别按案例名识别",
+      "limit": "不具备照片，近期已有黑青轨迹",
+      "treatment": "以白标题与两处蓝色名词分读，不画箭头"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "预设开关容易借像素界面表达",
+      "limit": "仿UI会让读者误认实际入口",
+      "treatment": "只以像素字标切换不画按钮，低分辨字体压中文"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "设置项和边界适合蓝图批注",
+      "limit": "近期三次，且本题没有执行路线",
+      "treatment": "左右平行工程引线标作用范围，不用整体配置带"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "三个选模点与两项开关范围可整理成阅读笔记",
+      "limit": "贴纸夹板不符合当前规则",
+      "treatment": "用蓝色手写节奏标两处作用单位，其余开放落字"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "两个粒度可像剖面分层",
+      "limit": "没有设备参考且不应仿实物",
+      "treatment": "只留下抽象层次，削弱该风格的实物识别"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "预发行代号可占海报大字",
+      "limit": "容易夸大成正式发布",
+      "treatment": "把版本放注释，用两问做舞台字但第二问较弱"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "预设适用范围适合教程式阅读",
+      "limit": "当前未核配置路径和界面",
+      "treatment": "展示两项作用边界，不写点击导航，手机仍可能误认教程"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "可用一个版面讲具体alpha案例",
+      "limit": "无原图不宜放大截图，近期已有暖纸案例",
+      "treatment": "主体用两种范围的文字地图，不做配置演示"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "版本可做作品窗口",
+      "limit": "不是场景或户外作品",
+      "treatment": "仅留窗口外的开放文字，缺辨识与可用素材"
+    },
+    "11": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "同一预发行里的两个问题平行但作用在不同对象",
+      "limit": "历史观察无缓存原图，不能复刻书法实物",
+      "treatment": "用纸墨书页的章节留白与不等幅分栏，左边只标作用对象，右边落配置变化"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "技术发布可用杂志叙述",
+      "limit": "无授权现场或截图",
+      "treatment": "只取编排，不伪造发布会或生产现场"
+    },
+    "13": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "两句大字能读懂一个管模型，一个管工具",
+      "limit": "深底统计式节奏易误读为功能排名",
+      "treatment": "左右交错的高反差问句，下方高亮极简限定，不加名次和数值"
+    }
+  },
+  "selected": "11",
+  "selection_scores": {
+    "01": 66.0,
+    "02": 83.0,
+    "03": 73.0,
+    "04": 92.0,
+    "05": 83.0,
+    "06": 60.0,
+    "07": 59.0,
+    "08": 77.0,
+    "09": 83.0,
+    "10": 47.0,
+    "11": 100.0,
+    "12": 60.0,
+    "13": 93.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+    "rules": [
+      "米色纸底、靛墨主词和仅一处朱红限制。",
+      "使用书页式长纵线与不均分的偏置栏，留白分开两对象。",
+      "短章题大字、说明收小，读序按文字和对齐建立而非拟物。"
+    ],
+    "avoid": "历史观察无绑定原图，不声称重开；不仿书法卷轴、实物、纸纹噪点、图标、原帖或工具界面。"
+  },
+  "plans": [
+    {
+      "task": "一张展开页在同一视觉里对照两类配置；拆图不利于判断分别在哪一层。",
+      "question": "子智能体选模和电脑操作开关是同一个设置吗？",
+      "must_read": "版本、预发行、模型提供方、父模型单独授权、默认可锁、按Agent预设开关、极简模式默认不提供。",
+      "relation": "同页两段并列、不同段高；竖线区隔作用对象与具体配置，不当作时间线或点击路径。",
+      "disclosure": "DeepSeek 12月29日官方预发行；底部标配置关系示意，不代表已安装。",
+      "check_360": "检查作用对象与设置的对应，两条边线无穿字，版本与极简限定可读。",
+      "style_rule": "11纸墨风，靛墨主词、留白、朱红限定；参考为记录，不抄字画。",
+      "composition": "1080×1440，上方主标题向右稍移形成章页，下方以约四分之一宽的书边章题对右侧详述，第二段另有全宽细线，底部示意。",
+      "palette": "纸白中性、靛墨主色、唯一朱红强调及中性墨灰。",
+      "fonts": "Noto Sans CJK SC Bold/Regular，一族两字重。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "d76b0aee60ddc390badf3fa864fe2801feeeb372a6261d9601aad35cf880f7ad",
+        "image_sha256": [
+          "7761f920cfc21b8777260dd246e2342b22a58b11d95170018dabd36e825393f6"
+        ],
+        "reference_path": "小红书开放风格-v3/11_纸墨人文与手工编辑/TASTE.md",
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "两行靛墨问句在原图和360图完整；上侧留出DeepSeek Harness和alpha发行信息。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "米纸靛墨与中性说明，反白章题；朱红只落极简限定；Noto同字族两字重。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "上方章节题右移，书边与右正文宽度不同；两个对象在各自段落顶部一一对齐，有两处真正分界。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "360图的版本号与底注比关键内容小，但 v0.4.1-alpha.1、预发行、不代表本机安装均可读。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "两段关系借固定左章题和右落字明确，不用时间线、箭头、假开关或标尺。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实际360图上，父模型单独授权、默认选项锁定、实际按预设开关、极简默认不提供均完整，无碰线或裁切。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原尺寸及360镜像核对实际型号 v0.4.1-alpha.1、Computer Use、Agent 预设与极简限定。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "图卡和稿件不含来源URL、可点击链接或来源分节；原文地址仅在内部引用记录。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "官方 GitHub 发布条目的中英文说明逐项支持按提供方选模、单独允许父模型、锁默认项、按Agent预设开关和极简默认不提供。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文首句DeepSeek及12月29日；图眉显示DeepSeek Harness、相同日期与预发行编号。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "GitHub release prerelease=true；标题与首图显式预发行、正文不称正式上线。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "未验证或陈述本机安装、运行状态、兼容范围、权限绕过、性能或安全提高；页脚和正文明确限定。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "底注写配置关系示意，仅使用文字、章题色带与分隔线，无生产截图或仿界面。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "实际360图末行清楚写配置关系示意和不代表本机已安装或启用。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "本轮Pillow新画，参考为历史观察文字，无参考像素或标识用于输出。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "在同一张图按两种作用对象并读，概念并列非配置顺序；正文分别解释选模与电脑操作。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题18个UTF-16码元，正文含话题362个；实图1080×1440、手机图360×480。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "比较「Harness预发行：选模和电脑操作」「Harness子智能体怎么选模？」「极简模式默认有电脑操作吗？」；首个保留alpha定位，同时照应两个配置入口，首图和首段给出作用对象。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "首段即说明两件事不同；两段逐项归因，迁移只作官方提示，不添加步骤或默认建议。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "图文无AI参与说明，无营销CTA或配置操作步骤。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "实际原图和360图均可先读预发行与问句，再从靛蓝章题找到各项配置；两段由细线分界，右下红字限定保留，页脚单列。",
+            "mobile_sha256": "b617caa76c262e6c18bda45b7ae36d05b630859f05fb2a8ead5d025f89a35a1e",
+            "visual_five_checks": [
+              "左侧深靛是贯穿两段的对象栏，不是逐组卡片；右侧无封闭框体。",
+              "仅有章节书边和分隔线，没有渐变、影子、胶囊、装饰纹样或假控件。",
+              "题区从内侧起，右栏明显宽于左栏；对象与段落就地对位，红限定与尾注有呼吸。",
+              "一主靛墨一强调朱红加纸白、中性墨灰，Noto Sans CJK SC同族。",
+              "单页专门用于并读设置作用范围，不套流水线或平均三栏。"
+            ]
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "7761f920cfc21b8777260dd246e2342b22a58b11d95170018dabd36e825393f6",
+            "presence": "none",
+            "objects": [],
+            "evidence": "完整原图只有文字、两段共用的矩形色带与细线；无屏幕外壳、装置、人物、建筑、产品实物或模拟UI。",
+            "no_object_reason": "配置范围以并列排版表示，不画实体主体或物理连接。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "style_identity": {
+          "cover": "11的纸色、墨色大章题和明显留白，借书刊语法先识别两件事；参考仅为历史记录。",
+          "key_card": "同页以深靛书边标作用对象、米纸上写清正文；一处朱红强调极简限定，不借实物或书法。"
+        },
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W623",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-29T15:42:32+00:00",
+          "verification_basis": "逐项复验W609已交包原始字库和OFL字节；只读复制至W623新路径。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "W609交付原样OFL 1.1全文与清单一致。",
+            "available_channels": "W623图卡栅格化及内部证据附件。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与两款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T15:42:32+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W623 原样字体许可核对与单页文字栅格化",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T15:42:32+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W623 原样字体许可核对与单页文字栅格化",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W623 单页原创配置图运行时栅格化、内部许可留档。",
+            "rasterization_statement": "本地 Pillow 仅将 Noto Sans CJK SC Bold/Regular 字形写入 PNG 像素，不嵌入字体资源。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "a88e330ff7b1b4d0409e5e78b7d9b2ca088215b074038f6bf5e22ab9b442f269"
+        },
+        "render_source": {
+          "path": "work/W623-Harness配置边界制图-定稿.py",
+          "sha256": "457d569be474178172ac7ff91d26c22c7433755767264455968a43f24b49bcc7",
+          "engine": "本地Pillow及OFL字体，不读取DSH安装或执行状态"
+        },
+        "evidence_anchors": {
+          "claim_ref": "claim-rss-auto-0c9c3279e3fdc3535cab0a1a:announcement@1",
+          "source_sha256": "8a1ad6196c775426ac236819c3b09b42731b17a6d4330b251ef627f264b5e45c",
+          "source_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1",
+          "api_record": "https://api.github.com/repos/deepseek-ai/deepseek-harness/releases/tags/dsh-v0.4.1-alpha.1",
+          "coverage": "官方release body中英文对应两处体验优化；prerelease=true，published_at 2026-12-29T13:06:03Z；部分开发接口迁移见其他变更，未作扩展。"
+        },
+        "feedback_note": "回查W114「图太丑了，AI味太重了，精细度也很差」及W117「字体排版都没有设计感太呆了，不灵动」。本页删去装饰与假按钮，使用不等幅章题与明确字阶。360原图复核，版本和极简限定不丢；未获本单审阅，不标为可复用。"
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "d76b0aee60ddc390badf3fa864fe2801feeeb372a6261d9601aad35cf880f7ad",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "7761f920cfc21b8777260dd246e2342b22a58b11d95170018dabd36e825393f6"
+      }
+    ],
+    "selection_scores": {
+      "01": 66.0,
+      "02": 83.0,
+      "03": 73.0,
+      "04": 92.0,
+      "05": 83.0,
+      "06": 60.0,
+      "07": 59.0,
+      "08": 77.0,
+      "09": 83.0,
+      "10": 47.0,
+      "11": 100.0,
+      "12": 60.0,
+      "13": 93.0
+    },
+    "selected": "11",
+    "similarity": {
+      "method": "layout-cover-v2",
+      "references": [
+        {
+          "work": "W609",
+          "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+        },
+        {
+          "work": "W601",
+          "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+        },
+        {
+          "work": "W583",
+          "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+        },
+        {
+          "work": "W574",
+          "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+        },
+        {
+          "work": "W560",
+          "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+        },
+        {
+          "work": "W554",
+          "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W609",
+          "by_page": [
+            0.132
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W601",
+          "by_page": [
+            0.354
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W583",
+          "by_page": [
+            0.453
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W574",
+          "by_page": [
+            0.345
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W560",
+          "by_page": [
+            0.318
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W554",
+          "by_page": [
+            0.299
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": [],
+      "cover_look": {
+        "kind": null,
+        "matches": [],
+        "limit": 3,
+        "blocked": false
+      }
+    }
+  },
+  "matching": {
+    "method": "content-first-v3",
+    "reader_goal": "一句话分清子智能体选模型，以及Agent预设开关Computer Use。",
+    "structure": "compare",
+    "anchor": "子智能体用哪个模型，和某个 Agent 预设是否提供电脑操作，是两回事",
+    "trials": {
+      "11": {
+        "cover": "上方主标题先提出两项设置，书页式竖线下左为两个作用对象的章题，右侧三条选模和两条预设开关；不同段高。",
+        "key_card": "单页即关键页；对象各贴同高内容，朱红仅标极简模式默认不提供。",
+        "reader_check": "360从左侧作用对象自然向右读，不靠懂图标，词长的Computer Use与权限限定都有空间。"
+      },
+      "13": {
+        "cover": "黑场，两组极大反白动词在左右高低交替，亮黄标极简限定；顶端仍有同一预发行编号。",
+        "key_card": "同页把提供方、父模型、锁默认并列在白字短横行；下段用白字解释按预设开关。",
+        "reader_check": "问题抢眼，但巨大动词使Agent预设和子智能体都退为小字号，易先记动词而忽略各自作用范围。"
+      }
+    },
+    "decision": "11原100、近期0次，排序100；13原93、近期1次扣4，排序89。两套对同一问题试排，11章题直接写作用对象：留给三个选模点更多垂直空间，避免把两类规则当步骤。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W609",
+        "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+      },
+      {
+        "work": "W601",
+        "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+      },
+      {
+        "work": "W583",
+        "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+      },
+      {
+        "work": "W574",
+        "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+      },
+      {
+        "work": "W560",
+        "manifest_sha256": "ecfa6751ee73a18b93ce0ae76ce70b28690b3c6dd95931d006ec630124292f7d"
+      },
+      {
+        "work": "W554",
+        "manifest_sha256": "4893d8dad7edf532cb580989b8586a9aada6b8dc861ad785e8089c9d3a10d704"
+      }
+    ],
+    "concept": "一张就够：竖向书刊栏左边标两个配置层级，右边分别列变化，两个区域并非流水线，末端红限定就地阅读。",
+    "contrasts": {
+      "W609": "深海底青色路线上三职责接两凭证；本图无路径或箭头，左边是两个作用对象书边，右边并读。",
+      "W601": "横穿深蓝参数带和下方三注；本篇竖向书边贯穿两个段落，不用横带和入口箭头。",
+      "W583": "深底黄条及合流、阶梯、再分支；本篇为纸墨不等幅栏目，没合流、阶梯或性能暗示。",
+      "W574": "两堆横线指两个容量并列；本图用竖向书边隔开作用对象与变化，不画材料或刻度。",
+      "W560": "浅暖页两条输出协议对照与失配分叉；本图不分真假、也没有协议演示，按上下两对象读。",
+      "W554": "浅纸上大数字≥3为注意力中心，另有小标尺，本文没有门槛数字和表格，版面中心是竖向两段分工。"
+    }
+  }
+}
