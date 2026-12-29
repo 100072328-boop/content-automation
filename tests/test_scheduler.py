@@ -106,6 +106,47 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(scheduler._request_ready_at(self.source, job, later)[0],
                          stamp(self.clock + timedelta(hours=20)))
 
+    def test_budget_change_revisits_request_waits_after_reload(self):
+        self.config["scheduler"].update(project_request_limit=1, global_request_limit=1, scope_request_limit=1)
+        self.source["poll_enabled"] = False
+        for source_id, host in (("shared", "shared.example"), ("backoff", "backoff.example")):
+            self.config["sources"].append(dict(self.source, source_id=source_id, url=f"https://{host}/rss",
+                                               allowed_hosts=[host]))
+        scheduler = self.open()
+        earlier = stamp(self.clock - timedelta(hours=1))
+        old_due = stamp(self.clock + timedelta(hours=23))
+        retry_due = stamp(self.clock + timedelta(minutes=5))
+        resume = scheduler.enqueue(self.source_id, "manual", "scheduled-again")["job_id"]
+        shared = scheduler.enqueue("shared", "manual", "shared-wait")["job_id"]
+        backoff = scheduler.enqueue("backoff", "manual", "failure-backoff")["job_id"]
+        with scheduler.db:
+            used = scheduler.db.execute(
+                "INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
+                (scheduler.project, "another-source", earlier))
+            scheduler.db.execute("INSERT INTO dispatch_requests(request_id,scope) VALUES(?,?)",
+                                 (used.lastrowid, "shared.example"))
+            scheduler.db.execute("UPDATE dispatch_jobs SET attempts=1,error='temporary_failure' WHERE id=?", (resume,))
+            scheduler.db.execute("""UPDATE dispatch_jobs SET status='waiting',attempts=1,
+                                  error='temporary_failure',due=? WHERE id=?""", (retry_due, backoff))
+
+        def due(db, job):
+            return db.execute("SELECT due FROM dispatch_jobs WHERE id=?", (job,)).fetchone()[0]
+
+        with patch("opsloop.scheduler.read_snapshot", return_value=self.snapshot()) as fetch:
+            scheduler.tick()
+            fetch.assert_not_called()
+            self.assertEqual(due(scheduler.db, resume), old_due)
+            self.assertEqual(due(scheduler.db, shared), old_due)
+
+            self.config["scheduler"].update(project_request_limit=2, global_request_limit=2)
+            reloaded = self.open()
+            reloaded.tick()
+            fetch.assert_called_once()
+            resumed = reloaded.db.execute("SELECT status,attempts FROM dispatch_jobs WHERE id=?", (resume,)).fetchone()
+            self.assertEqual(tuple(resumed), ("done", 2))
+            self.assertEqual(due(reloaded.db, shared), old_due)
+            self.assertEqual(due(reloaded.db, backoff), retry_due)
+
     def test_scope_request_override_does_not_increase_other_shared_quotas(self):
         self.config["scheduler"].update(scope_request_limit=1, scope_request_limits={"rsshub-x-public": 2})
         scheduler = self.open()

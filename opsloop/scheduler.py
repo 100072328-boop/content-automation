@@ -2,6 +2,7 @@
 import contextlib
 from collections import Counter
 import fcntl
+import hashlib
 import http.client
 import io
 import json
@@ -266,7 +267,7 @@ class Scheduler:
         """)
         with self.transaction():
             for table, migrations in (
-                ("dispatch_jobs", ("target_url TEXT", "poll_due TEXT")),
+                ("dispatch_jobs", ("target_url TEXT", "poll_due TEXT", "request_wait_policy TEXT")),
                 ("dispatch_requests", ("budget_lane TEXT NOT NULL DEFAULT 'routine'", "job_id TEXT")),
             ):
                 columns = {row[1] for row in self.db.execute(f"PRAGMA table_info({table})")}
@@ -550,6 +551,40 @@ class Scheduler:
                           "官方目录只提供日期，读取原文发布时间", None, now, row["canonical_url"])
             break
 
+    def _request_wait_policy(self, now):
+        policy = {key: self.policy.get(key) for key in (
+            "project_request_limit", "global_request_limit", "scope_request_limit",
+            "scope_request_limits", "reserved_requests", "routine_pacing_window_hours",
+        )}
+        for key in ("max_requests_per_day", "minimum_request_interval_seconds"):
+            policy[key] = self.settings[key]
+        if self._extra_active(now):
+            for key in ("priority_requests", "hotspot_requests", "priority_sources", "first_run_priority_sources"):
+                policy[key] = self.trial.get(key)
+        return hashlib.sha256(json.dumps(policy, sort_keys=True).encode("utf-8")).hexdigest()
+
+    def _refresh_request_waits(self, now):
+        policy = self._request_wait_policy(now)
+        # A first attempt in waiting state can predate the request-wait marker.
+        # A legacy retry may still be in failure backoff and keeps its recorded due time.
+        jobs = self.db.execute("""SELECT j.* FROM dispatch_jobs j JOIN dispatch_state s
+            ON s.project=j.project AND s.source=j.source AND s.config=j.config
+            WHERE j.project=? AND j.status='waiting' AND j.due>? AND j.staged IS NULL
+              AND s.blocked IS NULL AND (j.request_wait_policy<>?
+                OR (j.request_wait_policy IS NULL AND j.attempts=0 AND j.error IS NULL))""",
+            (self.project, now, policy)).fetchall()
+        for job in jobs:
+            source = self.sources.get(job["source"])
+            if (not source or source["source_id"] in self.catalogue_managers
+                    or source["config_version"] != job["config"] or not self._allowed(source, now)):
+                continue
+            due, recovery_at, _, _ = self._request_ready_at(source, job, now)
+            deadline = job["deadline"]
+            if recovery_at and recovery_at >= deadline:
+                deadline = shift(recovery_at, self.policy["recovery_seconds"])
+            self.db.execute("UPDATE dispatch_jobs SET due=?,deadline=?,request_wait_policy=? WHERE id=?",
+                            (due, deadline, policy, job["id"]))
+
     def _prepare(self, now):
         with self.transaction():
             self.db.execute("""INSERT INTO dispatch_runtime(project,heartbeat) VALUES(?,?)
@@ -570,6 +605,7 @@ class Scheduler:
                 AND finished=? AND error='recovery_deadline'""", (self.project, now)):
                 self._gap(job["source"], job["window_start"] or job["created"], now, job["error"], now)
                 self._alert(job["source"], "task_failed", job["error"], now)
+            self._refresh_request_waits(now)
             runtime = self.db.execute("SELECT * FROM dispatch_runtime WHERE project=?", (self.project,)).fetchone()
             size = self.db.execute("""SELECT COUNT(*) FROM dispatch_jobs WHERE project=?
               AND status IN ('pending','waiting','running')""", (self.project,)).fetchone()[0]
@@ -719,14 +755,16 @@ class Scheduler:
             deadline = job["deadline"]
             if recovery_at and recovery_at >= deadline:
                 deadline = shift(recovery_at, self.policy["recovery_seconds"])
-            self.db.execute("""UPDATE dispatch_jobs SET status='waiting',due=?,deadline=?,token=NULL,lease_until=NULL
-              WHERE id=?""", (wait_until, deadline, job["id"]))
+            self.db.execute("""UPDATE dispatch_jobs SET status='waiting',due=?,deadline=?,token=NULL,
+              lease_until=NULL,request_wait_policy=? WHERE id=?""",
+                (wait_until, deadline, self._request_wait_policy(now), job["id"]))
             return False
         request = self.db.execute("INSERT INTO source_requests(project_id,source_id,requested_at) VALUES(?,?,?)",
                                   (*identity, now))
         self.db.execute("""INSERT INTO dispatch_requests(request_id,scope,budget_lane,job_id) VALUES(?,?,?,?)""",
                         (request.lastrowid, scope, lane, job["id"]))
-        self.db.execute("UPDATE dispatch_jobs SET attempts=attempts+1 WHERE id=?", (job["id"],))
+        self.db.execute("UPDATE dispatch_jobs SET attempts=attempts+1,request_wait_policy=NULL WHERE id=?",
+                        (job["id"],))
         return True
 
     def _owned(self, job_id, token, now):
