@@ -914,8 +914,8 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
             and registry.get(item["source_id"], {}).get("intelligence", {}).get("dedicated_ai")
             for item in sources)
         published = min(selection.timestamp(item["source_published_at"]) for item in sources)
-        return (hot_topics.attention_order(attention), rank != 0 and not matches and rank != 1,
-                not likely_launch, -published.timestamp(), not international_primary, rank)
+        return (hot_topics.attention_order(attention), rank > 1 and not matches,
+                not likely_launch, rank != 0, -published.timestamp(), not international_primary, rank)
 
     prepared.sort(key=priority)
     reader = EvidenceReader()

@@ -260,6 +260,38 @@ class CandidateReviewTest(unittest.TestCase):
             gate.save("paused")
             self.assertEqual(auto_topic_review.run_cycle(self.state, gate, status), {"state": "paused"})
 
+    def test_auto_review_gives_limited_model_slot_to_direct_primary_evidence(self):
+        config = self.root / "config"
+        (config / "b04-auto-review.json").write_text(json.dumps({
+            "project_id": selection.PROJECT, "primary_pages": {"issuer.example.test/news/": "发行方"},
+            "discovery_sources": [], "model_calls_per_run": 1,
+        }))
+        (config / "collector-sources.json").write_text(json.dumps({"sources": [
+            {"source_id": key, "intelligence": {"role": role}, "enabled": True, "license_status": analyzer.LICENSE}
+            for key, role in (("media", "media"), ("issuer", "primary"))
+        ]}))
+        (config / "b04-trusted-sources.json").write_text(json.dumps({"project_id": selection.PROJECT}))
+        original = dict(self.signal, id=51, event_id="original-51", source_id="issuer",
+                        title="Configurable review queues", canonical_url="https://issuer.example.test/news/queues")
+        media = dict(self.signal, source_id="media", title="Managing model review queues",
+                     source_published_at=(self.now - timedelta(minutes=5)).isoformat())
+        candidates = [{"title": source["title"], "sources": [source]} for source in (media, original)]
+
+        def review(candidate, config, state_dir, cutoff, registry, policy, reader, gate, ledger, related,
+                   slots, *args, **kwargs):
+            slots["remaining"] -= 1
+            raise auto_topic_review.ModelHold("单轮复核排序样例")
+
+        with patch.object(analyzer, "internal_candidates", return_value={"candidates": candidates}), \
+                patch.object(auto_topic_review.trusted_topics, "approved_sources", return_value={"media": ({}, "media")}), \
+                patch.object(auto_topic_review, "candidate_observations", return_value={0: {}, 1: {}}), \
+                patch.object(auto_topic_review, "check_candidate", side_effect=review) as check, \
+                patch.object(auto_topic_review, "editorial_command", return_value={}):
+            result = auto_topic_review.run_cycle(self.state, ProjectGate(self.root), self.root / "data/b04-review.json")
+        self.assertEqual(result["counts"], {"retry": 1, "queued": 1})
+        check.assert_called_once()
+        self.assertEqual(check.call_args.args[0], candidates[1])
+
     def test_model_hold_reconsiders_once_automatically(self):
         config = self.root / "config"
         (config / "b04-auto-review.json").write_text(json.dumps({
