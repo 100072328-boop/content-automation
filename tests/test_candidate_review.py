@@ -282,15 +282,19 @@ class CandidateReviewTest(unittest.TestCase):
             slots["remaining"] -= 1
             raise auto_topic_review.ModelHold("单轮复核排序样例")
 
-        with patch.object(analyzer, "internal_candidates", return_value={"candidates": candidates}), \
-                patch.object(auto_topic_review.trusted_topics, "approved_sources", return_value={"media": ({}, "media")}), \
-                patch.object(auto_topic_review, "candidate_observations", return_value={0: {}, 1: {}}), \
-                patch.object(auto_topic_review, "check_candidate", side_effect=review) as check, \
-                patch.object(auto_topic_review, "editorial_command", return_value={}):
-            result = auto_topic_review.run_cycle(self.state, ProjectGate(self.root), self.root / "data/b04-review.json")
-        self.assertEqual(result["counts"], {"retry": 1, "queued": 1})
-        check.assert_called_once()
-        self.assertEqual(check.call_args.args[0], candidates[1])
+        for count, first in ((1, original), (2, media)):
+            attention = {0: {"state": "observed", "recent_publisher_count": count}, 1: {}}
+            with self.subTest(recent_publishers=count), \
+                    patch.object(analyzer, "internal_candidates", return_value={"candidates": candidates}), \
+                    patch.object(auto_topic_review.trusted_topics, "approved_sources", return_value={"media": ({}, "media")}), \
+                    patch.object(auto_topic_review, "candidate_observations", return_value=attention), \
+                    patch.object(auto_topic_review, "check_candidate", side_effect=review) as check, \
+                    patch.object(auto_topic_review, "editorial_command", return_value={}):
+                status = self.root / f"data/b04-review-{count}.json"
+                result = auto_topic_review.run_cycle(self.state, ProjectGate(self.root), status)
+                self.assertEqual(result["counts"], {"retry": 1, "queued": 1})
+                check.assert_called_once()
+                self.assertEqual(check.call_args.args[0]["sources"], [first])
 
     def test_model_hold_reconsiders_once_automatically(self):
         config = self.root / "config"
