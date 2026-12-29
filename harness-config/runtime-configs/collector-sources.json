@@ -151,6 +151,22 @@
   },
   "scheduler": {
     "budget_warning_percent": 80,
+    "continuous_poll": {
+      "gap_seconds": 1800,
+      "sources": [
+        "openai-official-rss",
+        "google-gemini-official-rss",
+        "meta-ai-official-rss",
+        "nvidia-blog-rss",
+        "aws-ml-official-rss",
+        "mit-news-ai-rss",
+        "qbitai-ai-rss",
+        "infoq-cn-tech-rss",
+        "theverge-ai-rss",
+        "techcrunch-ai-rss",
+        "ithome-tech-rss"
+      ]
+    },
     "coverage_trial": {
       "deprioritized_sources": [
         "pr-newswire-releases-rss"
@@ -208,22 +224,6 @@
     "reserved_requests": 6,
     "retry_jitter_seconds": 10,
     "routine_pacing_window_hours": 1,
-    "continuous_poll": {
-      "gap_seconds": 1800,
-      "sources": [
-        "openai-official-rss",
-        "google-gemini-official-rss",
-        "meta-ai-official-rss",
-        "nvidia-blog-rss",
-        "aws-ml-official-rss",
-        "mit-news-ai-rss",
-        "qbitai-ai-rss",
-        "infoq-cn-tech-rss",
-        "theverge-ai-rss",
-        "techcrunch-ai-rss",
-        "ithome-tech-rss"
-      ]
-    },
     "scope_request_limit": 24,
     "scope_request_limits": {
       "rsshub-x-public": 30
