@@ -1,0 +1,623 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "标准工具到现场任务可用机械线槽的组织方式",
+      "limit": "具象机器人会被误认实际机型",
+      "treatment": "纯抽象断点区分现场与模型交付，不画机体"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "多个交付环节适合各自短字",
+      "limit": "近期暗底已有且无图鉴照片",
+      "treatment": "显示职责接续而不把环节当多个型号"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "量化可能借像素表达",
+      "limit": "仿软件窗口易被误认教程",
+      "treatment": "仅作终点文字，不能画控制台或脚本"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "模型在训练与部署之间交接，适合工程标记",
+      "limit": "近期同风格两版且结构容易像配置带",
+      "treatment": "以竖向行间图标识三人工环节，终点加红批，不画设备蓝图"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "可收藏工作分工梳理",
+      "limit": "上一题手账已做两路流，放松笔记感不宜强化安全操作错觉",
+      "treatment": "用开放短签对应三项人工任务，不放工具步骤"
+    },
+    "06": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "工业编辑语法有利表达交付",
+      "limit": "无获准准确的产品图，不能补机械",
+      "treatment": "退为黑底定向线及短注，不拟实物"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "末段自动化可用一处大字",
+      "limit": "舞台腔容易当新品或公司海报",
+      "treatment": "只留分工问题，大幅成果词不采用"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "交接流程有分段阅读价值",
+      "limit": "采访不提供操作界面或配置",
+      "treatment": "设置章节顺序而不画开关或模拟截图"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "一则交付案例可用占幅大的抽象编辑图",
+      "limit": "当前参考是观察记录无原图，传统浅底上红字偏小",
+      "treatment": "左起工具和人员，右下沿暖纸大幅呈部署；标题后置有误读范围风险"
+    },
+    "10": {
+      "grades": {
+        "task": 2,
+        "structure": 2,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "现场场景理论上可做一个视觉入口",
+      "limit": "无经许可现场影像，户外语气不匹配",
+      "treatment": "只能展示非实体关系，不做假场景"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "纸墨旁注可讲受访者视角",
+      "limit": "近期书边构图不宜复用",
+      "treatment": "用短章题区分工具、现场及自动，无法凸显切点"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "报道适合杂志段落",
+      "limit": "无可用人像、工厂、实拍",
+      "treatment": "仅做杂志式文字分工但少了该风格核心"
+    },
+    "13": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "一眼说清自动只在训练后是正文关键判断",
+      "limit": "历史观察无原图，不复刻榜单、不放排名或数据",
+      "treatment": "高对比排现场三行，不等幅留空；最强亮黄贯穿末段称自动量化部署，将受访者范围贴在结尾"
+    }
+  },
+  "selected": "13",
+  "selection_scores": {
+    "01": 80.0,
+    "02": 83.0,
+    "03": 63.0,
+    "04": 97.0,
+    "05": 79.0,
+    "06": 74.0,
+    "07": 59.0,
+    "08": 73.0,
+    "09": 92.0,
+    "10": 47.0,
+    "11": 83.0,
+    "12": 69.0,
+    "13": 100.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+    "rules": [
+      "炭黑银白的大字保证迅速识别主问题。",
+      "唯一亮黄定位关键判断，不拿色块当样式装饰。",
+      "用简短角色标签建立次序，以强弱字阶替代网格与图标。"
+    ],
+    "avoid": "参考为历史观察文字，无缓存原图不声称重开，不复制原榜单或标识、不画排名、跑分、设备或真实生产面板。"
+  },
+  "plans": [
+    {
+      "task": "以一张说明职责切点，三项人工动作落在同一段，末段才是自动。",
+      "question": "智元机器人交付中，现场人要做什么，自动化从哪里开始？",
+      "must_read": "钛媒体、姚卯青、标准工具链、点位控制、模型数据采集、后训练、自动量化部署。",
+      "relation": "工具作为准备，三项工作由现场研发人员执行；分隔线之后才是自动化，无分叉，不给操作步骤。",
+      "disclosure": "12月29日钛媒体专访，受访企业描述，流程示意并非实测。",
+      "check_360": "能分辨动作和角色且用文字编码自动段，不把颜色当唯一区别；检查归因与限制。",
+      "style_rule": "高反差大字、唯一亮黄色标自动段；黑白承载人工区，无排行。",
+      "composition": "上部白字靠左；入口横向文字；中部窄角色与宽动作列错层，最末全幅黄底近左落标题；不用卡片。",
+      "palette": "炭黑主色，唯一硫黄强调，银白和暖灰中性。",
+      "fonts": "Noto Sans CJK SC Bold、Regular，同一家族。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "0d60e36c820bbd3e6e2d6e294a791154d3c053350481146f81ca617510b76c8d",
+        "reference_path": "小红书开放风格-v3/13_高对比榜单与大字信息/TASTE.md",
+        "image_sha256": [
+          "a745a10923b3a3a6e38322ffaaf6e5b62c682b7d6ff5dfc1377232095d9d8faa"
+        ],
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "炭黑底的智元机器人交付、人员职责两行标题在实际360图第一眼完整。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "炭黑和银白为主，唯一硫黄指末段；Noto同家族两字重。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "工具链段左标签右详情；现场段动作起笔更向右，三行基线对齐；末段回全文左线。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "360图顶部归因和底部姓名比主体小，但日月、姚卯青姓名、流程示意均可读，留足边距。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "段线确切区分工具、人和末尾自动环节；黄面有「模型训练后」「不是全流程」文字，不只靠颜色。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "实图与360图均读得出点位、采集、后训练三行及末段结论，无裁切、压线或错位。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图和360图逐行核对图眉、现场三动作、自动量化部署和姚卯青；术语未写成机器人自己训练。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "来源URL只在内审锚点和引用记录；图、正文无网址、来源分节。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "钛媒体原文「一整套交付方案」段同时支持工具打包、点位控制、模型数据采集、后训练、随后自动量化部署；正文不搬用采访措辞，不扩展到客户细节。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "标题说钛媒体专访；首句和首图给12月29日，正文和页脚明确姚卯青及其联合创始人身份。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "只叙述受访者披露的实践，不声称发布、新品、行业首发或独立实验。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "图下注「自动化在末段」，正文区分现场交付和正式作业，未外推时长、效果、规模或跨工厂可复制性。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "原创职责关系，底部明确流程示意，未用照片、仿界面或拟真设备。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "360页脚可读姚卯青姓名和图示性质。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "本地Pillow全新渲染，仅使用自行组织的文字和分隔线，历史参考无缓存原图且未复用像素。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "首部工具准备、现场人员职责、训练后自动部署，自动化正好在边界以外；不指操作步骤。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题17、正文含话题271个UTF-16码元，实际1080×1440及360×480单帧。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "对照「钛媒体专访：智元交付哪一步自动化？」「智元交付，工程师做到哪一步？」「钛媒体专访：智元怎么把模型交到现场」；选择第一条保留报道归因和自动化问题，图中末段直接回答。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "首段先写工具和人工，次段限定自动阶段与证据边界，不引入下游案例数字或承诺。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "稿件不含AI参与说明、默认CTA、机器人操作教程或安全绕过内容。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图与360图同读序：标题、交付起点、现场研发人员对应三行工作、黄面自动化限定、采访归因。线只分层且不穿文。",
+            "mobile_sha256": "2e94c4b1e83b4c1175e9a83f11650153538eeee56d542b448adfca172f8d1bc4",
+            "visual_five_checks": [
+              "无圆角、侧强调卡片、阴影或网格；开放文字层次按细线划分。",
+              "整幅黄面仅用来标自动化末段；没有发光、渐变或无义图标。",
+              "标题左置，现场三动作向右偏置，黄面落回左基线。",
+              "炭黑主色、硫黄唯一强调，银白暖灰中性；仅Noto同家族。",
+              "一张图只回答现场人员与后段自动化，不复刻配对、分叉或排名。"
+            ]
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "a745a10923b3a3a6e38322ffaaf6e5b62c682b7d6ff5dfc1377232095d9d8faa",
+            "presence": "none",
+            "objects": [],
+            "evidence": "开全幅可见仅有标题、三行职责、线条和黄色末段；无机器人形体、设备零件、拟真屏幕、人物或建筑。",
+            "no_object_reason": "本页表达软件交付职责，不提供实物外形或操作画面。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "style_identity": {
+          "cover": "13历史观察的炭黑银白大字与黄强调在原图可见；没有名次、数字或虚构机型。",
+          "key_card": "同一P1用黑底开放列安置人工职责，黄面大幅只标训练后的自动量化部署及限定。"
+        },
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W626",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-29T16:04:16+00:00",
+          "verification_basis": "从W624真实已交包逐项核对许可原文及原始字体哈希，原字节只读复制。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "W624交付所列OFL 1.1许可原文。",
+            "available_channels": "W626本地栅格化与许可证据附件。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与两款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T16:04:16+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W626单页字形栅格化及许可证据。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-29T16:04:16+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W626单页字形栅格化及许可证据。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W626本地交付职责示意图字形栅格化及许可核验。",
+            "rasterization_statement": "本地 Pillow 仅将 Noto Sans CJK SC Bold/Regular 字形写入 PNG 像素，不嵌入字体资源。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "21eea77a2b7de7a85b213b4d30acd94211e21d81bbf985f6ada58cd282688c7a"
+        },
+        "render_source": {
+          "path": "work/W626-智元交付制图.py",
+          "sha256": "a7dc090e3f451a85672dac7f4583c622d91f8b13a43fbcb4820e8e3623ebe605",
+          "engine": "本地Pillow，OFL字体"
+        },
+        "evidence_anchors": {
+          "claim_ref": "claim-rss-auto-906bb36ca1ba04c0c2884f64:announcement@1",
+          "source_url": "https://www.tmtpost.com/8255718.html",
+          "source_sha256": "2593d3f28d9b1e02511fa2fcc7a2979dc732d9bff15231a28954cc7ab0a71aa3",
+          "coverage": "钛媒体12月29日刊发页面，「一整套交付方案」的标准工具链与现场交付段，与 W625 实际简报和登记证据一致；同篇其他案例及数字不用于本稿。"
+        },
+        "feedback_note": "回查W114「图太丑了，AI味太重了，精细度也很差」及W117「字体排版都没有设计感太呆了，不灵动」。实图用职责错位与整幅末段明暗对比而非发光和模板；打开原图及360见分界不压字。没有本单用户复核，不标可复用。"
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "0d60e36c820bbd3e6e2d6e294a791154d3c053350481146f81ca617510b76c8d",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "a745a10923b3a3a6e38322ffaaf6e5b62c682b7d6ff5dfc1377232095d9d8faa"
+      }
+    ],
+    "selection_scores": {
+      "01": 80.0,
+      "02": 83.0,
+      "03": 63.0,
+      "04": 97.0,
+      "05": 79.0,
+      "06": 74.0,
+      "07": 59.0,
+      "08": 73.0,
+      "09": 92.0,
+      "10": 47.0,
+      "11": 83.0,
+      "12": 69.0,
+      "13": 100.0
+    },
+    "selected": "13",
+    "similarity": {
+      "method": "layout-cover-v2",
+      "references": [
+        {
+          "work": "W624",
+          "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+        },
+        {
+          "work": "W623",
+          "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+        },
+        {
+          "work": "W609",
+          "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+        },
+        {
+          "work": "W601",
+          "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+        },
+        {
+          "work": "W583",
+          "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+        },
+        {
+          "work": "W574",
+          "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W624",
+          "by_page": [
+            0.133
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W623",
+          "by_page": [
+            0.167
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W609",
+          "by_page": [
+            0.378
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W601",
+          "by_page": [
+            -0.104
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W583",
+          "by_page": [
+            0.18
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W574",
+          "by_page": [
+            0.114
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": [],
+      "cover_look": {
+        "kind": null,
+        "matches": [],
+        "limit": 3,
+        "blocked": false
+      }
+    }
+  },
+  "matching": {
+    "method": "content-first-v3",
+    "reader_goal": "分清打包交付的工具、现场人员承担的工作，以及训练后的自动量化部署。",
+    "structure": "explain",
+    "anchor": "自动化接在模型训练之后：由流程完成量化和部署",
+    "trials": {
+      "13": {
+        "cover": "炭黑大题后用开放引首标工具来源，三条现场动作顺序排入右宽列，末段全幅亮黄大字标自动量化部署。",
+        "key_card": "一图同时覆盖工作角色和交接点；右列三行轨迹用细线落字，末段词为机制不是排名。",
+        "reader_check": "360先明白主题，暖黄只解释自动发生在哪；准备及训练仍是现场人员动作。"
+      },
+      "09": {
+        "cover": "浅纸版以大片交付流程作为先读内容，文字标题居下，暖色局部标支持工具与交接。",
+        "key_card": "同页三步现场工作用浅纸深字；末段贴近一侧的案例注释，不附实物。",
+        "reader_check": "360在图块先读时会暂时不知道是企业专访，末段另外贴注在技术名称旁易被读成第四个人工任务。"
+      }
+    },
+    "decision": "13原100，近1次减4为96；09原97，近0次为97。手机文字线框比较后选13需满足近期次数约束，因此将09按试排重评：归因靠后影响任务与移动理解，任务从5降4得92，13排序第一。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W624",
+        "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+      },
+      {
+        "work": "W623",
+        "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+      },
+      {
+        "work": "W609",
+        "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+      },
+      {
+        "work": "W601",
+        "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+      },
+      {
+        "work": "W583",
+        "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+      },
+      {
+        "work": "W574",
+        "manifest_sha256": "c45a271cac033902d8406a572f35fbb36619395ddf7b90801e5b4e9ac60e8a7f"
+      }
+    ],
+    "concept": "一张完成交接定位；前段给工具和人的三项职责，跨整幅黄面才进入自动化，避免拆页后把前段也当自动；与旧图的分叉、并列、数值堆不同。",
+    "contrasts": {
+      "W624": "淡蓝题区下先横对接、再成对分叉合流；本篇无分叉，人工三行然后跨截面进入全宽量化文字。",
+      "W623": "纸墨深蓝竖书边并列两个设置；本篇用整宽自动化段承接三行工作，不做对照侧栏。",
+      "W609": "海军蓝青色斜路径和分支，两末端口径；本篇无路径轨线，责任以文字层级和整宽交接面区分。",
+      "W601": "冷灰页中间全宽蓝带配左右配置，底部三注；本篇三项人工动作在先，最末大幅终点不做左右配对。",
+      "W583": "暗黄有三输入合流和局部黄条；本篇三行独立先后与大幅末段单句，无合流或预测。",
+      "W574": "浅纸容量双堆和数据对照；本篇无设备、数值、并栏或刻度，用上中下段讲角色交接。"
+    }
+  }
+}
