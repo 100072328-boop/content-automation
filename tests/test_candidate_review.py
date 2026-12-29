@@ -107,6 +107,10 @@ class CandidateReviewTest(unittest.TestCase):
             "claim": "Model-X 将调整复核队列", "audience": draft["audience"],
             "business_question": draft["business_question"], "angle": draft["angle"],
             "judgements": draft["judgements"], "checks": draft["checks"], "scope": draft["audience_scope"],
+            "editorial_focus": {"track": "application", "subject": "Model-X 复核队列",
+                                "increment": "团队披露待推出的队列功能",
+                                "reader_value": "了解项目团队计划调整的复核流程"},
+            "news_value": {"tier": "routine", "basis": "有具体用途的产品工作流计划"},
             "locator": evidence.material,
             "report_increment_locator": evidence.material,
             "report_increment_basis": "本篇首次访谈 Model-X 团队负责人并公开队列计划",
@@ -125,6 +129,7 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(bundle["event_at"], self.source_time)
         self.assertTrue(bundle["evidence"][0]["claim"].startswith("据合成媒体报道"))
         self.assertIn(response["report_increment_locator"], bundle["evidence"][0]["verification_basis"])
+        self.assertNotIn("transfer_basis", bundle["editorial_focus"])
         self.assertTrue(self.run_command("review-submit", str(file))["review"]["in_pool"])
 
     def test_media_cannot_retime_an_external_disclosure_without_an_original_reporting_increment(self):
@@ -615,15 +620,14 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(request["review_at"], self.now.isoformat(timespec="seconds"))
         self.assertEqual(request["source"]["published_at"], date.isoformat())
 
-    def test_integration_case_needs_transferable_evidence_before_approval(self):
-        focus = {"track": "application", "subject": "商品搜索", "increment": "集成通用模型",
-                 "reader_value": "了解某企业上线动态"}
+    def test_application_case_needs_a_concrete_change_before_approval(self):
+        focus = {"track": "application", "subject": "商品搜索", "reader_value": "了解某企业上线动态"}
         payload = {"decision": "approve", "editorial_focus": focus,
                    "news_value": {"tier": "industry", "basis": "企业宣布上线"}}
         evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "发布方", "发布", self.now, "正文")
         with patch.object(auto_topic_review.subprocess, "run",
                           return_value=Mock(returncode=0, stdout=json.dumps(payload))):
-            with self.assertRaisesRegex(auto_topic_review.ModelHold, "可迁移依据"):
+            with self.assertRaisesRegex(auto_topic_review.ModelHold, "证据支持的增量"):
                 auto_topic_review.assess({"profile_patch": "{}", "role_file": str(self.root / "role.md")},
                                          {"title": "标题", "angle": "角度", "findings": []}, evidence, [])
 
