@@ -407,6 +407,15 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertEqual(first_party.call_args.args[-1], matches)
         media.assert_not_called()
 
+    def test_export_control_legislation_requires_manual_review_before_model(self):
+        candidate = {"title": "AI 加速卡供应更新", "sources": [
+            dict(self.signal, title="A tougher AI export control bill advances")]}
+        with patch.object(candidate_review, "lookup") as lookup:
+            with self.assertRaisesRegex(auto_topic_review.Hold, "出口管制立法"):
+                auto_topic_review.check_candidate(candidate, {}, self.state, None, {}, {}, Mock(), Mock(),
+                                                 {}, [], {"remaining": 1}, [], {})
+        lookup.assert_not_called()
+
     def test_github_release_commit_binds_published_feed_entry_to_readme_changes(self):
         sha = "a" * 40
         repo = "issuer/project"

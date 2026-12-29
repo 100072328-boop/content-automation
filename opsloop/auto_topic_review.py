@@ -53,6 +53,10 @@ SENSITIVE = re.compile(
     r"bioweapon|pathogen|weaponiz|漏洞|攻击复现|入侵|木马|勒索软件|病原体|生物武器|武器化",
     re.I,
 )
+EXPORT_CONTROL_LEGISLATION = re.compile(
+    r"出口管制.{0,12}(?:法案|立法|条例)|\bexport[- ]controls?\b.{0,60}\b(?:bill|act|law|legislation)\b",
+    re.I,
+)
 
 
 def now_utc():
@@ -748,9 +752,12 @@ def ledger_context(ledger, current, cutoff):
 
 def check_candidate(candidate, config, state_dir, cutoff, registry, policy, reader, gate, ledger, related, slots,
                     matches, trusted, previous_hold=None, *, trending=False):
-    signal = min(candidate["sources"], key=lambda item: source_priority(item, registry, policy, trusted))
-    if SENSITIVE.search(candidate["title"]) or any(SENSITIVE.search(item["title"]) for item in candidate["sources"]):
+    titles = [candidate["title"], *(item["title"] for item in candidate["sources"])]
+    if any(EXPORT_CONTROL_LEGISLATION.search(title) for title in titles):
+        raise Hold("涉及出口管制立法，留人工复核")
+    if any(SENSITIVE.search(title) for title in titles):
         raise Hold("风险较高，保留人工复核")
+    signal = min(candidate["sources"], key=lambda item: source_priority(item, registry, policy, trusted))
     cluster, inputs = candidate_review.lookup(state_dir, config, candidate["batch_id"], signal["id"], now_utc(), cutoff)
     source = registry.get(signal["source_id"])
     if not source:
