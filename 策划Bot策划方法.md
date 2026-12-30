@@ -23,3 +23,5 @@
 正例和标题参考复用 `config/editorial-examples.json`，按题材和读者任务检索。已核验反馈进入 `data/editorial-copy/feedback.json`，注明适用范围和证据。每题原线索、备选、成稿简报、主编意见与用量保存在 `data/editorial-copy/plans/`。下游工单保留原简报关联。失败案例、人工修改、用户洞察和发布表现以同题、平台、账号及观察窗回流，由 D02/D03 保存真实指标与人工决策。缺证与待验证记录留档，经过核验且确认适用范围的经验才用作后续检索。不得以模型评分替代用户反馈或发布数据。
 
 已查证反馈可用 `python3 -B -m opsloop.editorial_copy learn --file <反馈JSON>` 录入，字段包括 source、original、problem、revision、reason、method、scope、verified_by、tags（词数组）、verified（true）。source 指向作品、编辑回改或已核实的复盘记录。AWS W636 → W637 是长期失败回归基线，案例答案独立于策划检索卡。回归使用历史输入和隔离输出目录。
+
+专业能力扩展以 `skills/content-strategy/SKILL.md` 为入口，长期方法版本和实证案例由 `opsloop.content_evolution retrieve --role C02 --query <当前任务>` 按需检索；不扩大已核实事实。简报 audience 写洞察依据，value 写传播动机，narrative 写情绪或认知推进，并给 C03 清晰视觉理解目标。

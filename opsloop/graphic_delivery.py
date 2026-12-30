@@ -404,6 +404,7 @@ def main(argv=None):
                           card_images=(None if args.resubmit_from else custom_cards(draft, args.draft)),
                           draft_path=args.draft, resubmit_from=args.resubmit_from,
                           resubmit_sha256=args.resubmit_sha256)
+        editorial_copy.content_evolution.index_after_work(planning.ROOT)
         print("图文回执 " + selection.encode(receipt))
     except (OSError, KeyError, TypeError, ValueError, ImportError) as error:
         print(selection.encode({"status": "blocked", "reason": str(error)}), file=sys.stderr)

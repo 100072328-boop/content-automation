@@ -55,3 +55,23 @@ import sys; sys.path.insert(0, "/Users/luoxiaorong/Desktop/内容自动化"); fr
 总控预检在登记发布和派发下游工单前接收《总控 Bot 运行指令》规定的原发复核回执。它只处理总控直派、分析 Bot 完成且送达的当前版本复核，并通过正式 `review-revoke` 重评题池。E01 巡检在超过保底时间且最新状态明确无合格稿时记录告警，出现排期或公开回执后自动解除。总控模型一小时内出现三次流式超时或解析错误时，E01 也会记录告警。
 
 回退时暂停检查脚本任务，恢复原指令任务「正式题池自动交策划」（每 5 分钟）；原任务保留供回退。避免同时开启两个定时任务。迁移或升级后先通过 Harness 的测试脚本入口确认本地工具正常返回，再切换任务。
+
+## C02/C03 专业知识与持续进化
+
+现行策划、图文和周刊入口自动加载 `skills/content-strategy/`、`skills/copywriting/` 和共同的 `skills/content-evolution/`。共享知识库使用本机 `~/Library/Application Support/ContentEvolution/data/evolution.sqlite`（WAL）；主仓 `data/content-evolution` 指向该存储。保留现有 `config/editorial-examples.json` 及正式业务账本。定时任务只维护学习知识和方法版本，不能改变生产权限、发布或硬标准。
+
+`harness-config/content-evolution.launchagent.plist` 在本机部署为 `~/Library/LaunchAgents/local.contentautomation.evolution.plist`，每小时检查一次日、周、月周期记录，遵循项目运行开关。日预算为一轮低推理强度模型调用、最多两个新原文、六次网络获取；周预算三轮独立模型调用（基线、候选、盲评）；月度诊断无额外模型。无新材料跳过，不重复调用已完成周期。储存以实际结果、适用范围和版本为依据。模拟验证通过的方法由活动版本引用；未确认真实传播效果仍保持待验证。
+
+后台代码运行于 `~/Library/Application Support/ContentEvolution/runtime`，规避 macOS 后台读取桌面的访问限制。升级时先备份后台现行文件及 SQLite 一致性副本，将仓库相关 `opsloop/` 模块、`config/content-evolution-*.json`、编辑案例与固定回归配置、三项 `skills/`、`harness-config/editorial-sol.patch.yml` 同步至该运行目录，并确认其 `data/content-evolution` 指向共享库。公众号后台 `~/Library/Application Support/ContentWechatWeekly/opsloop/` 同步 `wechat_weekly.py` 和 `content_evolution.py`，知识读取共用上述运行目录。已完成的正式策划、文案和交付即时索引本地记录；后台补充发布和周刊账本。
+
+维护时在主仓运行：
+
+```sh
+python3 -B -m opsloop.content_evolution status
+python3 -B -m opsloop.content_evolution retrieve --role C02 --query '用户需求'
+python3 -B -m opsloop.content_evolution retrieve --role C03 --query '中文表达'
+python3 -B -m opsloop.content_evolution rollback --role C02 --version base-v1
+launchctl print "gui/$(id -u)/local.contentautomation.evolution"
+```
+
+需要检查部署可使用 `launchctl kickstart "gui/$(id -u)/local.contentautomation.evolution"`；观察 `~/Library/Logs/ContentEvolution/cycle.log` 和 `cycle.err`。恢复程序请使用 `备份/双Bot专业能力升级前_20261230-150519/` 的文件和各运行目录副本，保留现有业务账本以及 SQLite 版本记录。回滚专业方法无需删除数据库。

@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 from datetime import datetime, timezone
 
-from . import graphic_handoff, planning_handoff
+from . import content_evolution, graphic_handoff, planning_handoff
 from .analyzer import HARNESS
 from .project_control import file_lock, write_json
 from .xhs_payload import text_problem, reporting_attribution
@@ -32,16 +32,16 @@ PLAN = """返回 JSON。顶层固定键 decision、reason、directions、chosen�
 先检查入选论点和表达边界能否被事实支持，再在合格方向中优先解决最值得读者理解的实际问题。
 如果一篇原文用具体案例解释一个更重要的问题，可以写有归因的个案和条件性判断；无需为了说明该机制
 存在而补全跨行业效果数据。不能把证据更好转述当作传播理由，也不以最容易写作为胜出条件。
-brief 是对象，含 topic、value（含时效）、audience（含具体处境及洞察依据性质）、thesis、opening、
-titles（三条不同阅读动机）、narrative、materials（带证据引用的文字条目）、visual_goal、boundaries。
+brief 是对象，含 topic、value（含时效、内容价值和真实分享动机）、audience（含具体处境及洞察依据性质）、thesis、opening、
+titles（三条不同阅读动机）、narrative（叙事结构与自然情绪/认知推进）、materials（带证据引用的文字条目）、visual_goal、boundaries。
 除 titles 和 materials 为字符串数组外，其余 brief 字段均为纯中文短文本字符串。简报全文约 450–850 个中文字符，材料条目用简短证据定位和主张，不复制长引文。对适合报道的题允许直接报道。标题和视觉分别关注阅读动机和理解目标，不制定版式。
 指定 editorial_focus 的 claim_ref 是正式事实锚点。胜出方向要能用它解释读者问题，
 首屏和关键视觉仍围绕该技术机制，事实锚点不直接决定传播命题。原文明确记录的背景和案例可逐条归因，
 超出原文的效果、普及程度或关键结论应另行核验或省去。写可读中文。"""
-PLAN_REVIEW = """返回 JSON。固定键 scores、facts、verdict、reason，修订时另含 revision。facts 和 verdict 使用以下英文枚举，reason 写中文。你是独立内容主编。先查事实是否准确、证据是否实际支持主张、读者观察和假设有无混淆。
+PLAN_REVIEW = """返回 JSON。固定键 scores、facts、verdict、reason，修订时另含 revision。facts 和 verdict 使用以下英文枚举，reason 写中文。你承担 C03 执行前的独立主编复审，给出对策划的专业异议。先查事实是否准确、证据是否实际支持主张、读者观察和假设有无混淆。
 就简报实质打分并逐项给理由。scores 对象键为 audience、value、creativity、insight、reach、logic、
 fit、guidance，满分依次 20、20、15、15、10、10、5、5。facts 为 pass、fail、unknown；verdict 为
-pass、revise、defer、reject；给 reason。评分用于定位问题，按证据和实质判断 verdict。只在影响理解或事实边界时要求修订，小幅措辞可交作者决定。
+pass、revise、defer、reject；给 reason。评分用于定位问题，按证据和实质判断 verdict；恰当、有充分证据才给高分。只在影响理解或事实边界时要求修订，小幅措辞可交作者决定。
 发现可修问题时用 revise，给完整的 revision 简报对象（字段和值类型与来稿相同，全文控制在 850 字左右）并说明关键改动。
 缺核心证据或编造关键事实时暂缓或退回。能在已核实材料内修正的局限可直接改。"""
 BRIEF_FIELDS = ("topic", "value", "audience", "thesis", "opening", "titles", "narrative", "materials",
@@ -73,6 +73,29 @@ reporting_publisher 时，前250字符逐字出现该发布者，标题有「据
 避免把作者体验写成实测。需要读者理解的证据和限制就地说清。按具体内容自然收束。"""
 
 
+
+COPY_POINTS = dict(attraction=15, narrative=15, chinese=20, emotion=10, authenticity=20, visual=10, platform=10)
+STRATEGY_POINTS = dict(audience=15, value=15, creativity=10, attraction=10, narrative=10, chinese=10,
+                       emotion=5, authenticity=10, reach=10, visual=5)
+
+
+def scored_review(report, points):
+    scores, basis = report.get("scores"), report.get("score_basis")
+    if (not isinstance(scores, dict) or not isinstance(basis, dict) or set(scores) != set(points)
+            or set(basis) != set(points) or any(type(scores[key]) is not int or not 0 <= scores[key] <= maximum
+                                               or not isinstance(basis[key], str) or len(basis[key].strip()) < 8
+                                               for key, maximum in points.items())):
+        raise ValueError("专业评分缺少逐维分值或具体依据")
+    return report
+
+
+def score_instruction(points, role):
+    return ("\n" + role + "：scores 为整数对象，满分依次 " + json.dumps(points, ensure_ascii=False)
+            + "。score_basis 键完全同 scores，每项写具体稿件/证据位置、实际缺陷及改法；满分也须依据。"
+              "过程评分不能作为发布许可。视觉仅评价分镜和读者理解目标，无实图时注明未验实图。"
+              "事实错误、数据造假、歪曲原意、虚构经历为硬失败，禁止靠其他维高分通过。")
+
+
 def digest(value):
     return sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
@@ -97,7 +120,7 @@ def feedback(root, query):
         term.casefold() in query.casefold() for term in note["tags"])][-2:]
 
 
-def request(root, instruction, payload):
+def request(root, instruction, payload, *, effort="medium"):
     """Call the same configured model in a new, non-project Harness session."""
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     message = (f"本次工单的可信核验时间（UTC）为 {now}，按该时间判断资料日期。\n"
@@ -105,7 +128,14 @@ def request(root, instruction, payload):
                + instruction + "\n资料 JSON\n" + json.dumps(payload, ensure_ascii=False))
     with tempfile.TemporaryDirectory(prefix="editorial-copy-") as private:
         started = datetime.now(timezone.utc)
-        proc = subprocess.run([str(HARNESS), "--profile", "headless", "--patch", str(root / PATCH), "--json",
+        patch = root / PATCH
+        if effort != "medium":
+            if effort != "low":
+                raise ValueError("unsupported editorial effort")
+            temporary_patch = Path(private) / "learning.patch.yml"
+            temporary_patch.write_text(patch.read_text().replace("reasoningEffort: medium", "reasoningEffort: low"))
+            patch = temporary_patch
+        proc = subprocess.run([str(HARNESS), "--profile", "headless", "--patch", str(patch), "--json",
                                "--permission-mode", "read-only", "--approval-policy", "never", "-"],
                               input=message, text=True, capture_output=True, cwd=private, timeout=180)
     if proc.returncode:
@@ -121,7 +151,7 @@ def request(root, instruction, payload):
     if not isinstance(output, dict):
         raise ValueError("独立文案返回须为 JSON 对象")
     usage = [event["usage"] for event in events if event.get("usage")]
-    return output, {"session": final["sessionId"], "configured_model": MODEL, "effort": "medium", "usage": usage,
+    return output, {"session": final["sessionId"], "configured_model": MODEL, "effort": effort, "usage": usage,
                     "seconds": (datetime.now(timezone.utc) - started).total_seconds()}
 
 
@@ -245,6 +275,9 @@ def brief_lines(brief):
 
 def review_plan(root, materials, brief, call, *, final=False):
     instruction = PLAN_REVIEW
+    skill = content_evolution.skill_context(root, "C03", json.dumps(materials, ensure_ascii=False)[:3000])
+    if skill:
+        instruction += skill + score_instruction(REVIEW_POINTS, "C03 对策划简报复审")
     if final:
         instruction += "\n这是修订后最终复核。事实正确且读者、选题及创作目标成立时给 pass，小幅表达留作者。仍有实质缺口时给 defer 或 reject。"
     review, run = call(root, instruction, {"material": materials, "brief": brief})
@@ -255,6 +288,9 @@ def review_plan(root, materials, brief, call, *, final=False):
             or review["verdict"] not in ("pass", "revise", "defer", "reject")
             or not isinstance(review["reason"], str) or not review["reason"].strip()):
         raise ValueError("主编策划复审回执无效")
+    if skill:
+        scored_review(review, REVIEW_POINTS)
+        run["skill"] = "copywriting"
     return review, run
 
 
@@ -267,8 +303,12 @@ def prepare_plan(root, topic, call=request):
     if focus := materials.get("editorial_focus"):
         materials["editorial_focus"] = {key: focus[key] for key in ("claim_ref", "track") if key in focus}
     materials["originals"] = topic.get("originals") or plan_originals(root, topic["evidence"])
-    plan, run = call(root, PLAN + "\n" + (root / METHOD).read_text(), {
+    skill = content_evolution.skill_context(root, "C02", query)
+    plan, run = call(root, PLAN + "\n" + (root / METHOD).read_text() + skill, {
         **materials, "examples": references(root, query), "corrections": feedback(root, query)})
+    if skill:
+        run["skill"] = "content-strategy"
+        run["skill_context_sha256"] = sha256(skill.encode()).hexdigest()
     decision = plan.get("decision")
     if decision not in ("pass", "defer", "reject") or not isinstance(plan.get("reason"), str) or not plan["reason"].strip():
         raise ValueError("策划必须明确接单、暂缓或退回及理由")
@@ -318,7 +358,21 @@ def produce(root, item, call=request):
                 fact.pop("nearby_verified_source", None)
     memo = {**materials, "brief": item["brief"], "examples": references(root, query),
             "corrections": feedback(root, query)}
-    result, writing = call(root, WRITE + "\n" + FORMAT, memo)
+    skill = content_evolution.skill_context(root, "C03", query)
+    writer_instruction = WRITE + "\n" + FORMAT
+    if skill:
+        writer_instruction += skill + "\n自审初稿并实际修复，再另附 self_review 对象，含 facts（pass/fail/unknown）、scores、score_basis。核心证据不足时返回 objection（具体原因和补证动作）并停止。" + score_instruction(COPY_POINTS, "C03 文案自审")
+    result, writing = call(root, writer_instruction, memo)
+    if skill:
+        writing["skill"] = "copywriting"
+        writing["skill_context_sha256"] = sha256(skill.encode()).hexdigest()
+        if result.get("objection"):
+            raise ValueError("C03 对策划提出异议：" + str(result["objection"]))
+        self_review = scored_review(result.get("self_review", {}), COPY_POINTS)
+        if self_review.get("facts") != "pass":
+            raise ValueError("C03 自审事实未通过")
+    else:
+        self_review = None
     options = result["options"]
     if (not isinstance(options, list) or len(options) != 3 or result["chosen"] not in range(3)
             or any(not all(isinstance(option.get(key), str) and option[key].strip()
@@ -330,7 +384,19 @@ def produce(root, item, call=request):
     edit_input = {"material": materials, "draft": draft}
     runs, rounds = [writing], []
     for attempt in (1, 2):
-        critique, editing = call(root, EDIT + "\n" + FORMAT, edit_input)
+        reviewer_skill = content_evolution.skill_context(root, "C02", query)
+        instruction = EDIT + "\n" + FORMAT
+        if reviewer_skill:
+            instruction += reviewer_skill + "\n你承担 C02 策划总监的交叉复审；复审首屏、价值、传播动机及证据，保留 EDIT 的修改职责。另附 strategy_review，含 facts（pass/fail/unknown）、scores、score_basis。仅基于最终修改稿评分。" + score_instruction(STRATEGY_POINTS, "C02 定稿复审")
+        critique, editing = call(root, instruction, edit_input)
+        if reviewer_skill:
+            editing["skill"] = "content-strategy"
+            editing["skill_context_sha256"] = sha256(reviewer_skill.encode()).hexdigest()
+            strategy_review = scored_review(critique.get("strategy_review", {}), STRATEGY_POINTS)
+            if strategy_review.get("facts") != "pass":
+                raise ValueError("C02 复审事实未通过")
+        else:
+            strategy_review = None
         runs.append(editing)
         findings = critique["findings"]
         if not isinstance(findings, list) or any(
@@ -352,7 +418,8 @@ def produce(root, item, call=request):
             edit_input = {"material": materials, "draft": edited, "delivery_issue": str(error)}
         else:
             return {"draft": draft, "options": options, "chosen": result["chosen"], "rounds": rounds,
-                    "final": final, "runs": runs, "examples": [card["id"] for card in memo["examples"]]}
+                    "final": final, "runs": runs, "examples": [card["id"] for card in memo["examples"]],
+                    "self_review": self_review, "strategy_review": strategy_review}
 
 
 def state_path(root, work):
@@ -389,6 +456,7 @@ def production(root, flow, work):
             raise ValueError("主编完成期间核实事实或策划版本有变化，请用当前工单重新取得输入")
         report["input"] = fingerprint
         write_json(path, report)
+        content_evolution.index_after_work(root)
         return report
 
 
@@ -412,6 +480,7 @@ def plan_assignment(root, flow):
         record = {**plan, "schema": 2, "input": fingerprint, "source": {
             key: topic[key] for key in ("title", "angle_ref", "source_published_at", "evidence") if key in topic}}
         write_json(path, record)
+        content_evolution.index_after_work(root)
         return planning_handoff.plan_receipt(path, record, topic)
 
 

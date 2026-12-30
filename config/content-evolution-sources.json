@@ -1,0 +1,117 @@
+{
+  "daily_source_limit": 2,
+  "daily_fetch_limit": 6,
+  "daily_model_calls": 1,
+  "weekly_model_calls": 3,
+  "monthly_model_calls": 0,
+  "seed": [
+    {
+      "id": "apple-macro",
+      "url": "https://www.apple.com/newsroom/2022/04/apple-unveils-the-best-photos-from-the-shot-on-iphone-macro-challenge/",
+      "domain": "www.apple.com",
+      "roles": [
+        "C02",
+        "C03"
+      ],
+      "category": "品牌传播与视觉案例"
+    },
+    {
+      "id": "gov-user-needs",
+      "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/identify-user-needs/",
+      "domain": "guidance.publishing.service.gov.uk",
+      "roles": [
+        "C02",
+        "C03"
+      ],
+      "category": "用户需求与内容设计"
+    },
+    {
+      "id": "nng-scan",
+      "url": "https://www.nngroup.com/articles/how-users-read-on-the-web/",
+      "domain": "www.nngroup.com",
+      "roles": [
+        "C03",
+        "C02"
+      ],
+      "category": "阅读注意力研究"
+    },
+    {
+      "id": "nng-writing",
+      "url": "https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/",
+      "domain": "www.nngroup.com",
+      "roles": [
+        "C03"
+      ],
+      "category": "写作实验与可读性"
+    },
+    {
+      "id": "nng-recall",
+      "url": "https://www.nngroup.com/articles/recognition-and-recall/",
+      "domain": "www.nngroup.com",
+      "roles": [
+        "C02",
+        "C03"
+      ],
+      "category": "认知心理与设计"
+    },
+    {
+      "id": "nng-reading",
+      "url": "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/",
+      "domain": "www.nngroup.com",
+      "roles": [
+        "C03"
+      ],
+      "category": "信息层级与扫读"
+    },
+    {
+      "id": "w3c-contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "domain": "www.w3.org",
+      "roles": [
+        "C03"
+      ],
+      "category": "可读性与视觉无障碍"
+    },
+    {
+      "id": "nng-social-proof",
+      "url": "https://www.nngroup.com/articles/social-proof-ux/",
+      "domain": "www.nngroup.com",
+      "roles": [
+        "C02",
+        "C03"
+      ],
+      "category": "消费心理与社会认同"
+    },
+    {
+      "id": "gutenberg-alice",
+      "url": "https://www.gutenberg.org/files/11/11-h/11-h.htm",
+      "domain": "www.gutenberg.org",
+      "roles": [
+        "C03"
+      ],
+      "category": "文学叙事与节奏（公版）"
+    }
+  ],
+  "feeds": [
+    {
+      "id": "apple-newsroom",
+      "url": "https://www.apple.com/newsroom/rss-feed.rss",
+      "domain": "www.apple.com",
+      "roles": [
+        "C02",
+        "C03"
+      ],
+      "category": "品牌案例与新品表达"
+    },
+    {
+      "id": "nng-feed",
+      "url": "https://www.nngroup.com/feed/rss/",
+      "domain": "www.nngroup.com",
+      "roles": [
+        "C02",
+        "C03"
+      ],
+      "category": "读者与认知设计"
+    }
+  ]
+}
