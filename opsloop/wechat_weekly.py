@@ -2352,6 +2352,8 @@ def dashboard(root, config=None):
                            "handoff_at", "deadline", "candidate_count", "preview", "updated_at")} |
                           {"status": display_status, "reason": display_reason,
                            "record_status": state.get("status"),
+                           "published_at": state.get("published_at"),
+                           "published_articles": state.get("published_articles", []),
                            "handoff_versions": handoff_versions, "handoff_legacy": handoff_legacy,
                            "handoff_active_version": handoff_active_version} |
                           {"raw_count": snapshot.get("raw_count"), "eligible": len(snapshot.get("records", [])),

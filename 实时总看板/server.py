@@ -16,7 +16,7 @@ import subprocess
 import sys
 import threading
 import time
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent))
@@ -347,17 +347,23 @@ def video_package(row, root):
     return None
 
 
+def archive_cover(name):
+    return re.fullmatch(r"(?:card[-_]?0*1|封面|cover)(?:[-_][^/]*)?\.(?:png|jpe?g|webp)", name, re.I)
+
+
 def published_archive_rows(entries):
     rows = []
     for entry, variant, files in entries:
         receipt = entry["receipt"]
         identity = entry["id"]
+        cover = next((i for i, name in enumerate(files) if archive_cover(name)), None)
         rows.append({
             "id": identity, "title": variant["title"], "format": variant["format"],
             "platform": receipt["platform"], "account": receipt["account_id"],
             "publishedAt": receipt.get("published_at"), "verifiedAt": receipt["verified_at"],
             "publicUrl": receipt.get("public_url"), "work": receipt["publish_job_id"],
             "archivedAt": entry["archivedAt"],
+            "coverHref": f"/api/dashboard/published-archive/{identity}/{cover}?preview=1" if cover is not None else None,
             "files": [{"name": name, "href": f"/api/dashboard/published-archive/{identity}/{index}"}
                       for index, name in enumerate(files)],
         })
@@ -403,7 +409,7 @@ def planning_receipt(row, *, root=None, flow=None):
             or any(not isinstance(line, str) or not line.strip() for line in brief)):
         return None
     display_lines = [line if len(line) <= 500 else line[:500] + "…" for line in brief]
-    return {"decision": decision, "title": title, "lines": display_lines, "mode": mode}
+    return {"decision": decision, "title": title, "lines": display_lines, "fullLines": brief, "mode": mode}
 
 
 def flow_receipts(db, matches, root, now, deadlines, reset=None):
@@ -546,7 +552,7 @@ def read_harness(home, root, now, archived=frozenset()):
         marks = ",".join("?" for _ in ids)
         with database(home / "coordination.sqlite") as db:
             rows = db.execute(f"""
-                SELECT bot_id, work_id, status, updated_at, kind,
+                SELECT bot_id, work_id, work_ref, status, updated_at, kind,
                   (SELECT group_concat(DISTINCT waits.kind) FROM waits
                    WHERE waits.work_id = works.work_id AND waits.status = 'open') AS waiting_on
                 FROM works
@@ -645,7 +651,13 @@ def read_harness(home, root, now, archived=frozenset()):
         latest = next(iter(current or work), None)
         state = "offline" if not live else "running" if running else "waiting" if pending else "idle"
         row = {"bot": name, "state": state, "running": running if live else None, "pending": pending if live else None}
+        row["workHistory"] = [
+            {"work": item["work_ref"], "status": WORK_STATES.get(item["status"], "状态待核实"),
+             "code": item["status"], "at": harness_at(item["updated_at"])}
+            for item in work[:20] if item["work_ref"]
+        ]
         if latest is not None:
+            row["currentWork"] = latest["work_ref"] if current else None
             at = iso(datetime.fromtimestamp(latest["updated_at"] / 1000, tz=timezone.utc))
             row.update(harnessStatus=WORK_STATES.get(latest["status"], "状态待核实"), harnessAt=at)
             if latest["waiting_on"]:
@@ -753,7 +765,7 @@ def read_collector(root, now):
             FROM source_runs WHERE project_id=? ORDER BY finished_at DESC, id DESC LIMIT 1
         """, (PROJECT,)).fetchone()
         alert_rows = db.execute("""
-            SELECT source, kind, updated FROM dispatch_alerts WHERE project=? AND closed IS NULL
+            SELECT source, kind, updated, opened FROM dispatch_alerts WHERE project=? AND closed IS NULL
             ORDER BY updated DESC
         """, (PROJECT,)).fetchall()
         recent_rows = runs[:10] or ([last] if last else [])
@@ -781,7 +793,8 @@ def read_collector(root, now):
         label, severity = ALERT_TYPES.get(kind, ("其他采集告警", "info"))
         group = alerts.setdefault(kind, {"id": kind, "stage": "collector", "title": label,
                                          "severity": severity, "at": row["updated"], "items": []})
-        group["items"].append({"label": names.get(row["source"], row["source"]), "at": row["updated"]})
+        group["items"].append({"label": names.get(row["source"], row["source"]), "at": row["updated"],
+                               "sourceId": row["source"], "code": kind, "firstAt": row["opened"]})
     rank = {"critical": 0, "warning": 1, "info": 2}
     sorted_alerts = sorted(alerts.values(), key=lambda group: (rank[group["severity"]], -len(group["items"])))
 
@@ -835,7 +848,8 @@ def read_analyzer(path, now):
     last = batches[0] if batches else None
     stage = {"business": f"待分析 {backlog} 条" if backlog is not None else "待分析数量待核实",
              "businessAt": last["finished_at"] if last else None, "serviceState": status,
-             "notice": issue if alive else "分析心跳超时", "latestBatch": last["batch_id"][:8] if last else None}
+             "notice": issue if alive else "分析心跳超时", "latestBatch": last["batch_id"][:8] if last else None,
+             "analysisPending": backlog}
     if alive and raw_status == "daily_budget_reached":
         stage["quotaResetAt"] = iso(now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1))
     alerts = []
@@ -879,10 +893,23 @@ def topic_angle_detail(angle):
     }
 
 
-def topic_slot_detail(slot):
+def topic_slot_detail(slot, reset=None):
+    angles = []
+    for angle in slot["angles"]:
+        detail = topic_angle_detail(angle)
+        try:
+            detail["flow"] = planning_handoff.flow_for(angle, reset)
+        except (KeyError, TypeError, ValueError):
+            pass
+        detail["scoreDetail"] = {
+            key: {"points": part.get("points", part.get("score")),
+                  "basis": part.get("basis") if isinstance(part.get("basis"), str) else None}
+            for key, part in angle.get("score_detail", {}).items() if isinstance(part, dict)
+        }
+        angles.append(detail)
     return {
         "id": slot["cluster_id"], "enteredAt": slot.get("entered_at"),
-        "angles": [topic_angle_detail(angle) for angle in slot["angles"]],
+        "angles": angles,
     }
 
 
@@ -960,13 +987,14 @@ def read_topics(root, now, control_mode="running"):
     editorial = topic_editorial_status(root)
     warning = notice or (review["text"] if review and review["state"] == "attention" else "")
     detail_notice = " · ".join(part for part in (supply, notice, review["text"] if review else "") if part)
-    details = [topic_slot_detail(slot) for slot in status["active"]] if valid else []
+    reset = ProjectGate(root).state()["lastResetAt"]
+    details = [topic_slot_detail(slot, reset) for slot in status["active"]] if valid else []
     if valid and len(details) != count:
         raise ValueError("topic count does not match active slots")
     return {
         "count": count, "capacity": capacity,
         "details": {"items": details, "revision": status["pool_revision"], "appliedAt": applied,
-                    "notice": detail_notice, "review": review, "editorial": editorial},
+                    "notice": detail_notice, "review": review, "editorial": editorial, "dispatchable": dispatch},
         "stage": {"business": " · ".join(filter(None, (f"正式题池 {count} / {capacity}", supply))) if valid else notice,
                   "serviceState": "waiting" if warning else "ok", "businessAt": applied,
                   "notice": detail_notice, "revision": status["pool_revision"]},
@@ -992,8 +1020,8 @@ def archive_roots(root):
 
 def read_publishing(root):
     runtime = PUBLISH_RUNTIME if root.resolve() == LIVE_ROOT else root
-    jobs = xhs_schedule.dashboard_rows(runtime)
-    stage = {"publicationJobs": jobs}
+    jobs = xhs_schedule.dashboard_rows(runtime, limit=250)
+    stage = {"publicationJobs": jobs[:12], "publicationHistory": jobs}
     selection_path = runtime / "data/xhs-publish/daily-selection.json"
     if selection_path.is_file():
         daily, _ = publish_archive.read_json(selection_path)
@@ -1075,7 +1103,7 @@ def read_monitor(root, now):
         meta = dict(db.execute("SELECT key,value FROM meta WHERE key IN ('last_scan_at','last_cycle_at','last_dispatch_status')"))
         alert_counts = dict(db.execute("SELECT status,COUNT(*) FROM alerts GROUP BY status"))
         recovery_counts = dict(db.execute("SELECT status,COUNT(*) FROM recoveries GROUP BY status"))
-        open_rows = db.execute("""SELECT a.alert_id,a.task_id,a.work_ref,a.flow,a.kind,a.last_seen_at,w.role
+        open_rows = db.execute("""SELECT a.alert_id,a.task_id,a.work_ref,a.flow,a.kind,a.first_seen_at,a.last_seen_at,w.role
             FROM alerts a LEFT JOIN works w ON w.work_id=a.task_id
             WHERE a.status='open' ORDER BY a.last_seen_at DESC,a.alert_id""").fetchall()
         recovery_rows = db.execute("""SELECT recovery_id,task_id,work_ref,flow,role,kind,status,attempts,
@@ -1097,7 +1125,9 @@ def read_monitor(root, now):
             "title": label, "severity": severity, "at": at, "items": []})
         role = resilience.ROLE_LABELS.get(row["role"])
         subject = monitor_subject(row)
-        group["items"].append({"label": f"{subject} · {role}" if role else subject, "at": at})
+        group["items"].append({"id": row["alert_id"], "label": f"{subject} · {role}" if role else subject, "at": at,
+            "work": row["work_ref"], "flow": row["flow"], "role": row["role"], "code": row["kind"],
+            "firstAt": harness_at(row["first_seen_at"])})
     rank = {"critical": 0, "warning": 1, "info": 2}
     alerts = sorted(groups.values(), key=lambda group: (rank[group["severity"]], -len(group["items"])))
     if not fresh:
@@ -1110,6 +1140,7 @@ def read_monitor(root, now):
             row["next_reminder_at"] if row["status"] in {"sent", "delivery_unconfirmed"} else None)
         receipts.append({"id": row["recovery_id"], "subject": monitor_subject(row),
                          "role": resilience.ROLE_LABELS.get(row["role"], "待核实"),
+                         "work": row["work_ref"], "flow": row["flow"], "code": row["status"],
                          "kind": RECOVERY_TYPES.get(row["kind"], "其他处置"),
                          "status": RECOVERY_LABELS.get(row["status"], "状态待核实"),
                          "attempts": row["attempts"], "at": harness_at(at),
@@ -1243,6 +1274,98 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
     }
 
 
+def read_signal_page(root, query):
+    names = collector_names(root)
+    with database(root / "data/collector.db") as db:
+        identity = query.get("id", [""])[0]
+        fields = """id, title, summary, source_id, canonical_url, source_published_at,
+                    first_discovered_at, last_collected_at, content_version"""
+        if identity:
+            row = db.execute(f"SELECT {fields} FROM raw_signals WHERE project_id=? AND id=?",
+                             (PROJECT, int(identity))).fetchone()
+            if row is None:
+                return None
+            versions = db.execute("""SELECT content_version, title, summary, canonical_url, observed_at
+                FROM raw_signal_versions WHERE raw_signal_id=? ORDER BY content_version DESC""", (row["id"],))
+            return {"item": signal_view(row, names),
+                    "versions": [{**dict(v), "canonical_url": topic_source_link(v["canonical_url"])} for v in versions]}
+        needle = query.get("q", [""])[0].strip()[:120]
+        requested = min(max(int(query.get("page", ["1"])[0]), 1), 100000)
+        sort = {"old": "first_discovered_at ASC, id ASC", "title": "title COLLATE NOCASE, id DESC"}.get(
+            query.get("sort", [""])[0], "first_discovered_at DESC, id DESC")
+        scope = "FROM raw_signals WHERE project_id=? AND (instr(lower(title), lower(?)) OR instr(lower(source_id), lower(?)) OR CAST(id AS TEXT)=?)"
+        args = (PROJECT, needle, needle, needle)
+        total = db.execute(f"SELECT COUNT(*) {scope}", args).fetchone()[0]
+        limit = 12
+        page = min(requested, max(1, (total + limit - 1) // limit))
+        rows = db.execute(f"SELECT {fields} {scope} ORDER BY {sort} LIMIT ? OFFSET ?", (*args, limit, (page - 1) * limit))
+        return {"items": [signal_view(row, names) for row in rows], "total": total, "page": page, "limit": limit}
+
+
+def signal_view(row, names):
+    return {**dict(row), "source": names.get(row["source_id"], row["source_id"]),
+            "canonical_url": topic_source_link(row["canonical_url"])}
+
+
+def read_monitor_details(root):
+    names = collector_names(root)
+    result = {"health": None, "collectorHistory": None, "monitorHistory": None}
+    try:
+        with database(root / "data/collector.db") as db:
+            health = db.execute("""SELECT source_id, status, last_checked_at, last_success_at, consecutive_failures, error_code
+                FROM source_health WHERE project_id=? ORDER BY source_id""", (PROJECT,))
+            result["health"] = [{**dict(row), "source": names.get(row["source_id"], row["source_id"])} for row in health]
+            history = db.execute("""SELECT source, kind, opened, updated, closed FROM dispatch_alerts
+                WHERE project=? AND closed IS NOT NULL ORDER BY closed DESC LIMIT 250""", (PROJECT,))
+            result["collectorHistory"] = [
+                {"id": f"collector:{row['source']}:{row['kind']}", "source": names.get(row["source"], row["source"]),
+                 "stage": "collector", "title": ALERT_TYPES.get(row["kind"], ("其他采集告警", "info"))[0],
+                 "severity": ALERT_TYPES.get(row["kind"], ("", "info"))[1], "code": row["kind"],
+                 "firstAt": row["opened"], "at": row["updated"], "closedAt": row["closed"]}
+                for row in history]
+    except (OSError, sqlite3.Error):
+        pass
+    try:
+        with database(resilience.runtime_directory(root) / "resilience.sqlite") as db:
+            history = db.execute("""SELECT a.alert_id,a.task_id,a.work_ref,a.flow,a.kind,a.first_seen_at,
+                a.last_seen_at,a.resolved_at,a.resolution,w.role
+                FROM alerts a LEFT JOIN works w ON w.work_id=a.task_id
+                WHERE a.status IN ('resolved','closed') ORDER BY resolved_at DESC,last_seen_at DESC LIMIT 250""")
+            result["monitorHistory"] = [
+                {"id": row["alert_id"], "source": monitor_subject(row), "stage": "monitor",
+                 "title": MONITOR_ALERT_TYPES.get(row["kind"], ("其他监控告警", "warning"))[0],
+                 "severity": MONITOR_ALERT_TYPES.get(row["kind"], ("", "warning"))[1],
+                 "code": row["kind"], "work": row["work_ref"], "flow": row["flow"], "role": row["role"],
+                 "firstAt": harness_at(row["first_seen_at"]), "at": harness_at(row["last_seen_at"]),
+                 "closedAt": harness_at(row["resolved_at"]), "resolution": row["resolution"]}
+                for row in history]
+    except (OSError, sqlite3.Error):
+        pass
+    return result
+
+
+def read_authorized_metrics(root):
+    path = root / "data/metric-import/metrics.db"
+    if not path.is_file():
+        return {"connected": False, "items": []}
+    with database(path) as db:
+        rows = db.execute("""SELECT payload_json FROM metric_snapshots WHERE namespace='production'
+            AND is_current=1 AND version_status='CURRENT' AND window_match='EXACT' AND window_status='COMPLETE'
+            ORDER BY created_at DESC LIMIT 500""")
+        snapshots = []
+        fields = ("snapshot_ref", "platform", "account_id", "object_type", "object_id", "publish_job_id",
+                  "target_window", "window_start", "window_end", "source_as_of", "captured_at", "platform_timezone",
+                  "organic_paid_scope", "source_type", "source_id")
+        for row in rows:
+            data = json.loads(row[0])
+            if (data.get("project_id") == PROJECT and data.get("mode") == "PRODUCTION"
+                    and data.get("synthetic") is False and data.get("source_type") == "AUTHORIZED_EXPORT"):
+                metrics = [{key: m.get(key) for key in ("metric_key", "metric_value", "unit", "availability_status",
+                           "availability_reason", "definition_version", "metric_name_native")} for m in data.get("metrics", [])]
+                snapshots.append({**{key: data.get(key) for key in fields}, "metrics": metrics})
+    return {"connected": True, "items": snapshots}
+
+
 class DashboardServer(ThreadingHTTPServer):
     def __init__(self, address, handler, root, harness_home, analyzer_path):
         super().__init__(address, handler)
@@ -1333,6 +1456,17 @@ class Handler(BaseHTTPRequestHandler):
             data = json.dumps(self.server.current(), ensure_ascii=False, separators=(",", ":")).encode()
             self.reply(200, data, "application/json; charset=utf-8", head=head)
             return
+        readers = {"/api/dashboard/monitor-details": read_monitor_details,
+                   "/api/dashboard/authorized-metrics": read_authorized_metrics,
+                   "/api/dashboard/signals": lambda root: read_signal_page(root, parse_qs(urlsplit(self.path).query))}
+        if path in readers:
+            try:
+                result = readers[path](self.server.inputs[0])
+                self.reply_json(200 if result is not None else 404, result if result is not None else
+                                {"error": "未找到线索或记录已归档。"}, head=head)
+            except (OSError, sqlite3.Error, ValueError, KeyError, TypeError):
+                self.reply_json(503, {"error": "本机记录暂不可读。"}, head=head)
+            return
         if path == "/api/dashboard/xhs-observations":
             self.serve_xhs_observations(head=head)
             return
@@ -1355,7 +1489,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         archive_match = ARCHIVE_ASSET.fullmatch(path)
         if archive_match:
-            self.serve_archive(archive_match[1], int(archive_match[2]), head=head)
+            self.serve_archive(archive_match[1], int(archive_match[2]), head=head,
+                               preview=urlsplit(self.path).query == "preview=1")
             return
         if path == "/api/project/reset-preview":
             try:
@@ -1533,7 +1668,7 @@ class Handler(BaseHTTPRequestHandler):
         except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
             self.reply_json(404, {"error": "视频成品暂不可读。"}, head=head)
 
-    def serve_archive(self, identity, index, *, head=False):
+    def serve_archive(self, identity, index, *, head=False, preview=False):
         root, _, _ = self.server.inputs
         for archive_root in archive_roots(root):
             try:
@@ -1543,7 +1678,12 @@ class Handler(BaseHTTPRequestHandler):
                 path = publish_archive.confined(base, base / "成品" / name)
             except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError):
                 continue
-            self.download(path, head=head)
+            if preview:
+                if not archive_cover(name):
+                    break
+                self.reply(200, path.read_bytes(), mimetypes.guess_type(name)[0], cache="private, max-age=300", head=head)
+            else:
+                self.download(path, head=head)
             return
         self.reply_json(404, {"error": "归档文件暂不可读。"}, head=head)
 

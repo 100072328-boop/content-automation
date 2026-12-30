@@ -1,0 +1,316 @@
+import React from "react";
+import { Icon } from "../../data-app-public.jsx";
+import { DetailSection, Empty, Fields, Link, Panel, RecordTable, Records, Search, SelectFilter, Tag, When, useViewState } from "./OperationsUI.jsx";
+import { CollectionRuns, StageDetails, Trend } from "./StageDetails.jsx";
+import { businessLabels, businessState, botGroups, dateKey, dailyPublished, needsVerification, number,
+  releaseIssue, runtimeLabels, runtimeState, stamp, tones } from "./operations-model.mjs";
+import { reasonLabel } from "./PublishingCenter.jsx";
+
+const severity = { critical: ["严重", "bad"], warning: ["重要", "warn"], info: ["提醒", "accent"], record: ["记录", "muted"] };
+const alertTone = value => severity[value] || severity.record;
+
+function AlertTag({ level }) {
+  const [label, tone] = alertTone(level);
+  return <Tag tone={tone} dot>{label}</Tag>;
+}
+
+export function alertGroups(snapshot) {
+  return (snapshot.alerts || []).map(group => ({
+    ...group, id: `${group.stage}:${group.id}`, source: snapshot.stages.find(stage => stage.id === group.stage)?.title
+      || (group.stage === "wechat-weekly" ? "公众号周刊" : group.stage),
+  })).sort((a, b) => ["critical", "warning", "info", "record"].indexOf(a.severity)
+    - ["critical", "warning", "info", "record"].indexOf(b.severity) || (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0));
+}
+
+function OverviewMetric({ label, value, note, page, tab, params }) {
+  return <Link page={page} tab={tab} params={params} className="od-metric od-metric-link">
+    <span>{label}<Icon name="arrowUpRight" size={14} /></span>
+    <strong>{number(value)}</strong>
+    <small>{note}</small>
+  </Link>;
+}
+
+function listSum(rows, predicate) {
+  return rows ? rows.filter(predicate).length : null;
+}
+
+export function OverviewPage({ snapshot, route, index, authorized }) {
+  const stages = Object.fromEntries(snapshot.stages.map(row => [row.id, row]));
+  const { metrics = {}, topics, publishedArchive: archive, wechatWeekly: weekly } = snapshot;
+  const jobs = stages.publish?.publicationHistory || stages.publish?.publicationJobs;
+  const today = dateKey(snapshot.generatedAt);
+  const publishKnown = snapshot.sources.some(source => source.id === "publish" && source.state === "ok");
+  const todayJobs = jobs?.filter(job => dateKey(job.starts_at) === today && job.status !== "PRE_RESET_TASK");
+  const verified = dailyPublished(archive, weekly, today);
+  const wechatCount = verified.issues.reduce((sum, item) => sum + (item.published_articles?.length || 0), 0);
+  const scheduled = listSum(todayJobs, () => true);
+  const pending = listSum(jobs, needsVerification);
+  const articles = stages.article?.graphicPreviews;
+  const videos = stages.video?.videoPreviews;
+  const deliverables = articles || videos ? [...(articles || []), ...(videos || [])] : null;
+  const planning = stages.planning?.planningPreviews;
+  const passed = listSum(deliverables, item => item.qualityPassed);
+  const rework = listSum(deliverables, item => item.qualityStatus === "退回返工");
+  const waiting = metrics.businessWaiting;
+  const manualAlerts = alertGroups(snapshot).filter(group =>
+    ["publish", "analysis", "wechat-weekly"].includes(group.stage) ||
+    group.stage === "monitor" && /manual_intervention|publication_uncertain|daily_production_shortfall|completed_without_valid_result/.test(group.id));
+  const releaseAttention = (jobs || []).filter(job => !job.historical && releaseIssue(job) &&
+    dateKey(job.attempted_at || job.starts_at) === today);
+  const jobRefs = new Set(releaseAttention.map(job => job.work));
+  const attention = [...releaseAttention.map(job => ({
+    id: job.job_id, title: job.title || job.job_id, label: reasonLabel(job.reason) || "发布回执待核对",
+    tone: "bad", action: () => route.open("content", index.jobKeys.get(job.job_id)),
+  })), ...manualAlerts.map(group => {
+    const items = group.items.filter(item => !jobRefs.has(item.work) || !group.id.includes("publication"));
+    if (!items.length) return null;
+    const [label, tone] = alertTone(group.severity);
+    return { id: group.id, title: group.title, label: `${group.source} · ${items.length} 项`, tone,
+      badge: label, action: () => route.open("alert", group.id) };
+  }).filter(Boolean)];
+  const steps = [
+    ["信息采集", snapshot.totals?.success ?? (snapshot.totals ? 0 : null), "近 24 小时成功", "monitoring", "collector"],
+    ["热点分析", stages.analysis?.analysisPending, "当前待分析", "bots", "flow", "analysis"],
+    ["选题管理", metrics.topicCount, "当前正式题池", "content", "topics"],
+    ["内容策划", planning?.length, "在期策划简报", "content", "plans"],
+    ["内容制作", deliverables?.length, "在期已回传", "content", "articles"],
+    ["内容质检", passed, "在期成品质检通过", "content", "passed"],
+    ["平台发布", scheduled, "今日计划", "publishing", "calendar"],
+    ["数据复盘", authorized?.data?.items?.length, authorized?.data?.connected ? "授权快照" : "授权数据待接入", "analytics", "review"],
+  ];
+  const countPublic = publishKnown ? verified.records.length + wechatCount : wechatCount || null;
+  const releaseHint = verified.unknown.length ? `${verified.unknown.length} 篇今日核验，实发时间缺失`
+    : publishKnown ? "按有记录的实际发布时间" : "发布账本暂不可读";
+  return <div className="od-stack od-overview">
+    <div className="od-metric-grid" aria-label="今日经营指标">
+      <OverviewMetric label="今日确认发布" value={countPublic} note={releaseHint} page="publishing" tab="archive" />
+      <OverviewMetric label="今日发布计划" value={scheduled} note={`待核验 ${number(pending)} 篇 · 含历史`} page="publishing" tab="calendar" />
+      <OverviewMetric label="正式题池" value={metrics.topicCount} note={`可派发 ${number(topics?.dispatchable)} 题 · 容量 ${number(metrics.topicCapacity)}`} page="content" tab="topics" />
+      <OverviewMetric label="在期已交付" value={deliverables?.length} note={`图文 ${number(articles?.length)} · 视频 ${number(videos?.length)}`} page="content" tab="articles" />
+      <OverviewMetric label="质检通过" value={passed} note={`在期成品返工 ${number(rework)} 份`} page="content" tab="passed" />
+      <OverviewMetric label="业务待处理" value={waiting} note={`Harness 待处理 ${number(metrics.waiting)} 个环节`} page="bots" tab="list" params={{ business: "waiting" }} />
+    </div>
+    <Panel title="内容运营流程" caption="各节点采用标注的统计范围" action={<Link page="bots" tab="flow">查看工作流程 →</Link>}>
+      <div className="od-flow">
+        {steps.map(([label, value, note, page, tab, bot], index) => <React.Fragment key={label}>
+          <Link className="od-flow-step" page={page} tab={tab} params={bot ? { detail: "bot", id: bot } : undefined}>
+            <span>{label}</span><strong>{number(value)}</strong><small>{note}</small>
+          </Link>
+          {index !== steps.length - 1 && <Icon name="chevronRight" size={12} className="od-flow-arrow" />}
+        </React.Fragment>)}
+      </div>
+    </Panel>
+    <div className="od-overview-grid">
+      <Panel title="需要关注" action={<Link page="monitoring" tab="alerts">告警中心 →</Link>}>
+        {attention.length ? <ul className="od-attention">{attention.slice(0, 4).map(item => <li key={item.id}>
+          <button type="button" onClick={item.action}><span className={`od-dot ${item.tone}`} />
+            <span><strong>{item.title}</strong><small>{item.label}</small></span>
+            <Icon name="chevronRight" size={13} /></button>
+        </li>)}</ul> : <Empty>当前可读回执中暂无明确业务异常</Empty>}
+        {attention.length > 4 && <div className="od-panel-foot">
+          <Link page="monitoring" tab="alerts">查看其余告警</Link><Link page="publishing" tab="jobs">查看发布异常</Link>
+        </div>}
+      </Panel>
+      <Panel title="平台运营" action={<Link page="publishing" tab="calendar">发布中心 →</Link>}>
+        <div className="od-platforms">
+          <Link className="od-platform" page="publishing" tab="jobs">
+            <span className="od-platform-icon xhs">红</span><span><strong>小红书</strong><small>{stages.publish?.dailySelection?.account || "发布账本"}</small></span>
+            <span><strong>{publishKnown ? `今日公开 ${verified.records.length}` : "账本待核实"}</strong><small>待核验 {number(pending)}</small></span>
+          </Link>
+          <Link className="od-platform" page="publishing" tab="weekly">
+            <span className="od-platform-icon wx">微</span><span><strong>微信公众号</strong><small>{weekly?.author || "账号待核实"}</small></span>
+            <span><strong>{weekly?.enabled ? "人工交接" : weekly ? "已停用" : "待接入"}</strong>
+              <small>{weekly?.next_handoff ? <>下期 <When value={weekly.next_handoff} /></> : "暂无交付计划"}</small></span>
+          </Link>
+        </div>
+      </Panel>
+    </div>
+  </div>;
+}
+
+function RuntimeTag({ row }) {
+  const state = runtimeState(row);
+  return <Tag tone={tones[state]} dot>{runtimeLabels[state]}</Tag>;
+}
+
+function BusinessTag({ row }) {
+  const state = businessState(row);
+  return <Tag tone={tones[state]} dot>{businessLabels[state]}</Tag>;
+}
+
+export function BotWorkbench({ snapshot, route }) {
+  const rows = snapshot.stages;
+  const [state, set] = useViewState(`bot-${route.tab}-${route.params.get("business") || "all"}`, {
+    q: "", runtime: "", business: route.params.get("business") || "",
+  });
+  const query = state.q.trim().toLowerCase();
+  const shown = rows.filter(row => (!query || `${row.title} ${row.bot || ""} ${row.business}`.toLowerCase().includes(query))
+    && (!state.runtime || runtimeState(row) === state.runtime)
+    && (!state.business || businessState(row) === state.business));
+  const open = id => route.open("bot", id);
+  return <Panel title={route.tab === "flow" ? "职责与交接" : "运行与业务清单"}
+    caption={`已匹配 ${number(snapshot.metrics?.registered)} / ${number(snapshot.metrics?.planned)} · Harness 等待 ${number(snapshot.metrics?.waiting)} · 业务待处理 ${number(snapshot.metrics?.businessWaiting)}`}
+    evidence={{ id: "operations-work-stages", query: "harness-stages", rows: shown }}>
+    <div className="od-toolbar">
+      <Search label="搜索环节或 Bot" value={state.q} onChange={q => set({ q })} />
+      <SelectFilter label="机器人运行" value={state.runtime} options={[["", "全部运行状态"], ...Object.entries(runtimeLabels)]}
+        onChange={runtime => set({ runtime })} />
+      <SelectFilter label="业务处理" value={state.business} options={[["", "全部业务状态"], ...Object.entries(businessLabels)]}
+        onChange={business => set({ business })} />
+    </div>
+    {route.tab === "flow" && shown.length ? <div className="od-bot-lanes">{botGroups.map(([title, ids]) => {
+      const group = ids.map(id => shown.find(row => row.id === id)).filter(Boolean);
+      if (!group.length) return null;
+      return <section key={title}><h3>{title}</h3><div>{group.map(row =>
+        <button type="button" key={row.id} onClick={() => open(row.id)}>
+          <strong>{row.title}</strong><span className="od-inline"><RuntimeTag row={row} /><BusinessTag row={row} /></span>
+          <small>{row.business}</small>
+        </button>)}</div></section>;
+    })}</div> : <RecordTable rows={shown} onOpen={row => open(row.id)} columns={[
+      ["工作环节", row => <><strong>{row.title}</strong><small>{row.bot || "未匹配机器人"}</small></>],
+      ["机器人运行", row => <RuntimeTag row={row} />], ["业务处理", row => <BusinessTag row={row} />],
+      ["当前任务", row => row.currentWork || "—"], ["最近业务结果", row => row.business],
+      ["最近执行", row => <When value={row.harnessAt} />]]} empty="当前组合下没有匹配环节" />}
+  </Panel>;
+}
+
+export function BotDetail({ row, route, snapshot }) {
+  const issues = alertGroups(snapshot).filter(group => group.stage === row.id || group.items.some(item => item.role === row.id));
+  return <>
+    <Fields items={[["机器人", row.bot || "未匹配"], ["机器人运行", <RuntimeTag row={row} />],
+      ["业务处理", <BusinessTag row={row} />], ["当前任务", row.currentWork || "暂无当前任务"]]} />
+    <div className="ops-stage-detail od-bot-detail">
+      <StageDetails row={row} topicCount={snapshot.metrics?.topicCount}
+        onOpenTopics={() => { window.location.hash = "/content/topics"; }} />
+    </div>
+    {issues.length > 0 && <DetailSection title="关联异常">
+      {issues.map(group => <button className="od-button" type="button" key={group.id} onClick={() => route.open("alert", group.id)}>{group.title}</button>)}
+    </DetailSection>}
+    <DetailSection title="近期执行记录">
+      <RecordTable rows={(row.workHistory || []).map((item, index) => ({ ...item, id: `${item.work}:${index}` }))}
+        columns={[["工单", item => item.work], ["执行状态", item => item.status], ["更新时间", item => <When value={item.at} />]]}
+        empty="暂无可读的历史执行记录" />
+    </DetailSection>
+  </>;
+}
+
+function ConnectionChecks({ checks }) {
+  const latest = checks.at(-1);
+  return <Panel title="本机请求心跳" caption="可见页面每 5 秒检查一次">
+    <Fields items={[["最近请求", latest ? latest.ok ? "成功" : "失败" : "等待请求"],
+      ["响应耗时", latest ? `${latest.duration} ms` : "—"], ["记录时间", latest && <When value={latest.at} />]]} />
+    <div className="od-heart" aria-label="近 12 次请求结果">{checks.map(check =>
+      <span key={check.id} className={check.ok ? "good" : "bad"} title={`${stamp(check.at)} · ${check.ok ? "成功" : "失败"} · ${check.duration}ms`} />)}</div>
+  </Panel>;
+}
+
+export function MonitorCenter({ snapshot, route, checks, detail }) {
+  const groups = alertGroups(snapshot);
+  const stage = name => snapshot.stages.find(row => row.id === name);
+  const monitor = stage("monitor")?.monitor;
+  const current = groups.reduce((sum, group) => sum + group.items.length, 0);
+  const status = route.params.get("status");
+  if (route.tab === "collector") {
+    const sources = detail.data?.health?.map(row => ({ ...row, id: row.source_id, title: row.source, at: row.last_checked_at }));
+    return <div className="od-stack">
+      <Trend data={snapshot.trend || []} total={snapshot.totals} />
+      <Panel title="来源健康" caption={sources ? `${sources.length} 个来源 · ${number(snapshot.sourceHealth?.failed)} 条失败状态` : undefined}>
+        {sources ? <Records stateKey="collector-source-health" rows={sources} label="搜索采集来源"
+          searchText={row => `${row.source} ${row.source_id} ${row.error_code || ""}`}
+          onOpen={row => route.open("source", row.id)} columns={[
+            ["来源", row => row.source], ["状态", row => <Tag tone={row.status === "success" ? "good" : "warn"}>{row.status === "success" ? "采集成功" : "采集异常"}</Tag>],
+            ["最近检查", row => <When value={row.last_checked_at} />], ["最近成功", row => <When value={row.last_success_at} />],
+            ["连续失败", row => number(row.consecutive_failures)]]} />
+          : <Empty error={detail.error} retry={detail.error && detail.refresh}>{detail.busy ? "正在读取来源健康" : "来源健康明细暂不可读"}</Empty>}
+      </Panel>
+      {stage("collector")?.collectionRuns?.length > 0 && <Panel title="最近采集执行" action={<Link page="bots" tab="flow"
+        params={{ detail: "bot", id: "collector" }}>采集环节 →</Link>}>
+        <CollectionRuns heading="运行结果" runs={stage("collector").collectionRuns} />
+      </Panel>}
+    </div>;
+  }
+  if (route.tab === "connections") return <div className="od-stack">
+    <Panel title="服务连接" evidence={{ id: "operations-connectivity", query: "source-health", rows: snapshot.sources }}>
+      <RecordTable rows={snapshot.sources} columns={[
+        ["数据连接", row => row.label], ["状态", row => <Tag tone={tones[row.state]} dot>{({ ok: "正常", attention: "需关注",
+          offline: "离线", unavailable: "读取中断" })[row.state] || row.state}</Tag>],
+        ["最近心跳 / 更新", row => <When value={row.at} />], ["来源说明", row => row.hint || "—"]]} />
+    </Panel>
+    <ConnectionChecks checks={checks} />
+  </div>;
+  if (route.tab === "logs") return <Panel title="最近运行更新" caption="可见业务账本的最近 18 条记录"
+    evidence={{ id: "operations-activity", query: "latest-events", rows: snapshot.events }}>
+    <Records stateKey="monitor-logs" rows={snapshot.events.map(row => ({ ...row, label: row.title }))} label="搜索运行记录"
+      searchText={row => `${row.title} ${row.detail}`} onOpen={row => route.open("log", row.id)} columns={[
+        ["事件", row => row.title], ["结果", row => row.detail], ["时间", row => <When value={row.at} />]]} />
+  </Panel>;
+  if (route.tab === "recovery") {
+    const rows = monitor?.receipts || [];
+    return <Panel title="自动处置记录" caption={`累计回执 ${number(monitor?.totalReceipts)} · 待确认 ${number(monitor?.pendingReceipts)} · 最近 20 条可查`}>
+      <Fields items={[["最近巡检", <When value={monitor?.scanAt} />], ["最近处置", <When value={monitor?.cycleAt} />],
+        ["最近通知结果", monitor?.lastDispatch]]} />
+      <div className="od-toolbar"><Link page="monitoring" tab="recovery">全部回执</Link>
+        <Link page="monitoring" tab="recovery" params={{ status: "recovered" }}>已核实恢复</Link></div>
+      <Records stateKey={`recovery-${status || "all"}`} rows={rows.filter(item => !status || item.code === status)}
+        onOpen={row => route.open("recovery", row.id)} label="搜索工单、环节或处置状态"
+        searchText={row => `${row.subject} ${row.role} ${row.kind} ${row.status}`} columns={[
+          ["影响对象", row => <>{row.subject}<small>{row.role}</small></>], ["处置类型", row => row.kind],
+          ["处置结果", row => <Tag tone={row.code === "recovered" ? "good" : "muted"}>{row.status}</Tag>],
+          ["记录时间", row => <When value={row.at} />]]} empty="当前范围没有可见处置回执" />
+    </Panel>;
+  }
+  const historical = status === "closed";
+  const historyRows = [...(detail.data?.collectorHistory || []), ...(detail.data?.monitorHistory || [])];
+  const filters = [{ id: "severity", label: "级别", options: [["", "全部级别"], ...Object.entries(severity).map(([id, [label]]) => [id, label])],
+    match: (row, value) => row.severity === value }];
+  return <Panel title={historical ? "历史已关闭告警" : "当前告警"}
+    caption={historical ? `来源：采集调度与 E01 · E01 累计已关闭 ${number(monitor?.closedAlerts)} 条`
+      : `${groups.length} 组 · ${current} 个未关闭或正在发生的告警条目 · E01 处置回执 ${number(monitor?.totalReceipts)} 条`}
+    evidence={{ id: historical ? "operations-closed-alerts" : "operations-alert-list", query: "active-alerts", rows: historical ? historyRows : groups }}>
+    <div className="od-toolbar"><Link page="monitoring" tab="alerts" className={historical ? "od-button" : "od-button active"}>当前</Link>
+      <Link page="monitoring" tab="alerts" params={{ status: "closed" }} className={historical ? "od-button active" : "od-button"}>历史已关闭</Link>
+      <Link page="monitoring" tab="recovery">查看处置 →</Link></div>
+    {historical && (!detail.data || detail.data.collectorHistory == null || detail.data.monitorHistory == null) &&
+      <p className="od-note">{detail.busy ? "正在读取历史告警账本" : "部分历史账本暂不可读"}</p>}
+    <Records stateKey={`alerts-${historical ? "closed" : "active"}`} rows={historical ? historyRows : groups}
+      filters={filters} label="搜索告警、来源或工单" searchText={row =>
+        `${row.title} ${row.source} ${row.work || ""} ${row.items?.map(item => item.label).join(" ") || ""}`}
+      onOpen={row => route.open(historical ? "closedAlert" : "alert", row.id)}
+      columns={[["告警", row => row.title], ["级别", row => <AlertTag level={row.severity} />], ["来源 / 环节", row => row.source],
+        [historical ? "关闭时间" : "告警条目", row => historical ? <When value={row.closedAt} /> : number(row.items.length)],
+        ["最近观察", row => <When value={row.at} />]]} empty={historical ? "当前范围无历史记录" : "当前范围无可见告警"} />
+  </Panel>;
+}
+
+export function AlertDetail({ group, snapshot, route, index }) {
+  const monitor = snapshot.stages.find(row => row.id === "monitor")?.monitor;
+  const items = group.items || [group];
+  return <>
+    <Fields items={[["级别", <AlertTag level={group.severity} />], ["来源 / 环节", group.source],
+      ["最近观察", <When value={group.at} />], ["关闭时间", group.closedAt && <When value={group.closedAt} />],
+      ["处置结果", group.resolution]]} />
+    <DetailSection title="影响对象与原始记录">
+      {items.map((item, position) => {
+        const related = (monitor?.receipts || []).filter(receipt =>
+          (item.work && receipt.work === item.work) || (item.flow && receipt.flow === item.flow));
+        const content = index.bound(item.work) || (item.flow && index.records.has(item.flow) ? item.flow : null);
+        return <div key={item.id || `${item.sourceId || item.label}:${position}`} className="od-detail-block">
+          <Fields items={[["影响对象", item.label || item.source || group.source], ["工单", item.work], ["FLOW", item.flow],
+            ["首次观察", item.firstAt && <When value={item.firstAt} />], ["最近观察", <When value={item.at} />],
+            ["原因代码", <code>{item.code || group.code || group.id}</code>]]} />
+          {content && <button className="od-button" type="button" onClick={() => route.open("content", content)}>查看内容链路</button>}
+          {related.length > 0 && <ul>{related.map(receipt => <li key={receipt.id}>
+            <button className="od-link od-text-button" type="button" onClick={() => route.open("recovery", receipt.id)}>
+              {receipt.status} · <When value={receipt.at} /></button>
+          </li>)}</ul>}
+        </div>;
+      })}
+    </DetailSection>
+  </>;
+}
+
+export function RecoveryDetail({ item }) {
+  return <Fields items={[["工单 / 对象", item.subject], ["业务环节", item.role], ["处置类型", item.kind],
+    ["处置结果", item.status], ["结果原因", item.reason], ["尝试次数", item.attempts], ["记录时间", <When value={item.at} />],
+    ["计划复核", item.nextAt && <When value={item.nextAt} />], ["状态码", item.code && <code>{item.code}</code>]]} />;
+}

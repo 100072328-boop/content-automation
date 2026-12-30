@@ -1,0 +1,703 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "录屏与字幕一起进智能体",
+      "limit": "近期黑色巨字，无对应实物",
+      "treatment": "黑场以两媒体标签合并，不用机械图"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "两类素材同一口径可并读",
+      "limit": "近期暗蓝，不是型号横评",
+      "treatment": "暗底分别显示时间文本和画面信息"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "剪辑有界面与帧的理解",
+      "limit": "不可模拟真实剪辑系统",
+      "treatment": "像素序列只做抽象帧位，无假截图"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "文件交接时序、双信息及反馈机制都有明确对象关系",
+      "limit": "无截图、帧、原字幕可用",
+      "treatment": "蓝墨工程页，P1巨型MP4加SRT输入，P2两种信息示意，P3反馈循环和人工界限红批注"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "个人工作笔记适用素材记录",
+      "limit": "近期手账且不是操作教程",
+      "treatment": "纸面列作者动作与观察，不画步骤界面"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "可强调媒体处理工程",
+      "limit": "无真实器材不做实物",
+      "treatment": "文字替代实物图，但缺核心风格"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "创作回顾可做主题海报",
+      "limit": "不宜庆典或效果宣传",
+      "treatment": "只保留大字两份文件，其他信息难组织"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "软件演示者理解素材先后",
+      "limit": "无授权界面，不能教程化",
+      "treatment": "抽象两文件与预览位置，非点击指引"
+    },
+    "09": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "作者回顾有完整案例和可分信息",
+      "limit": "仅历史观察，无原图；近期暖纸案例",
+      "treatment": "大幅案例图内强调视频与字幕，注释放外侧；两内页独立案例图"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "创作者有作品",
+      "limit": "不能复用原视频帧或成品",
+      "treatment": "文字叙事替代作品窗口，不够合适"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "个人实践有时间叙事",
+      "limit": "近期纸墨，不宜主图变成大段字",
+      "treatment": "作者叙事和反馈写成编辑边注"
+    },
+    "12": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "现场记录可做杂志",
+      "limit": "禁止原视频和截图",
+      "treatment": "使用纯抽象片段示意，缺实拍风格"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "两份文件可用醒目大字",
+      "limit": "近期黑黄，不是榜单",
+      "treatment": "重点加号串两素材，反馈另页"
+    }
+  },
+  "selected": "04",
+  "selection_scores": {
+    "01": 83.0,
+    "02": 83.0,
+    "03": 80.0,
+    "04": 100.0,
+    "05": 87.0,
+    "06": 57.0,
+    "07": 63.0,
+    "08": 77.0,
+    "09": 100.0,
+    "10": 57.0,
+    "11": 87.0,
+    "12": 74.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_2_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "冷灰蓝纸、蓝墨超大字标识具体对象，红只用于关键批注。",
+      "贴近对象的工程关系标线与大尺度信息图服务理解。",
+      "开放版式按文件输入、信息用途与反馈关系分别构图，不画原片帧。"
+    ],
+    "avoid": "不复刻原标识、人物、电视、真实截图、卡片或原文；不使用装饰网格、假刻度、影片帧及原字幕。"
+  },
+  "plans": [
+    {
+      "task": "双文件输入",
+      "question": "作者剪辑前准备哪两份文件？",
+      "must_read": "MP4未剪辑、Descript处理音频，MacWhisper生成SRT，Claude Code或Codex。",
+      "relation": "加号表示两个文件一起作为输入。",
+      "disclosure": "Simon Willison 项目回顾个人经验；原创关系示意，非真实字幕、界面、视频或效果。",
+      "check_360": "打开360逐字核对卡片及补充限定，查看标线指向，无重叠。",
+      "style_rule": "冷纸蓝墨大字与红批注、开放关系图，不用网格卡片。",
+      "composition": "巨型MP4/SRT横排，预处理说明在文件下，斜向题区与大字共输入末区，非重复卡片。",
+      "palette": "蓝墨主色，砖红唯一强调，冷灰与白中性。",
+      "fonts": "Noto Sans CJK SC Regular/Bold 同族。"
+    },
+    {
+      "task": "字幕与帧拼图用途",
+      "question": "为什么只看字幕不够？",
+      "must_read": "SRT定位讲解时间，帧拼图观察画面；说完不意味着鼠标操作结束。",
+      "relation": "两种信息互补；抽象时间段与帧位不是真实时间或画面。",
+      "disclosure": "Simon Willison 项目回顾个人经验；原创关系示意，非真实字幕、界面、视频或效果。",
+      "check_360": "打开360逐字核对卡片及补充限定，查看标线指向，无重叠。",
+      "style_rule": "冷纸蓝墨大字与红批注、开放关系图，不用网格卡片。",
+      "composition": "上方编辑题，下半页开列时间条与抽象不同帧位，红笔限定在末段。",
+      "palette": "蓝墨主色，砖红唯一强调，冷灰与白中性。",
+      "fonts": "Noto Sans CJK SC Regular/Bold 同族。"
+    },
+    {
+      "task": "持续反馈和人工预览",
+      "question": "作者如何沿用反馈？公开前还有什么？",
+      "must_read": "同一对话多期反馈、后续寻找素材并沿用要求；人工预览。",
+      "relation": "反馈影响后续剪辑，预览在公开之前。",
+      "disclosure": "Simon Willison 项目回顾个人经验；原创关系示意，非真实字幕、界面、视频或效果。",
+      "check_360": "打开360逐字核对卡片及补充限定，查看标线指向，无重叠。",
+      "style_rule": "冷纸蓝墨大字与红批注、开放关系图，不用网格卡片。",
+      "composition": "上方短题，中央多期剪辑与反馈的关系用开放标线，大幅后续文字；下方红线区分人工预览。",
+      "palette": "蓝墨主色，砖红唯一强调，冷灰与白中性。",
+      "fonts": "Noto Sans CJK SC Regular/Bold 同族。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "fb2fa578efb2a37394c70c8e0f422f65be6d726ba7a70b17a816ddd7badfd0d9",
+        "reference_path": "小红书五风格-v2/04_浅灰蓝图_红蓝批注工程风/世界的生成方式由你决定_2_科技薯_来自小红书网页版.jpg",
+        "image_sha256": [
+          "0a4dcb92bfff102ab8b97f659aab71d2511ff75e91a1b53801b1abb763980727",
+          "53828fc3f285e47c8ce97a9950fdf83f4f293c4886c2dcca28a7b6cd3fe48ed9",
+          "c1082a835f23983773593b579d78ab8922473e435f3cc46b98f6387c99ee71ac"
+        ],
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "P1巨型MP4与SRT加号先读，文件下方的Descript和MacWhisper及底部Claude Code或Codex完整，归因和题目明晰。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "三页冷蓝纸、蓝墨主色、唯一砖红的加号或批注，黑灰中性文字，Noto同族两字重。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "P1横置两类型并向下递进，P2两种信息的横向示意，P3反馈错位标线和底部红线，不均分卡片。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "三页页眉脚较小但360可读；P2帧位框及时间段和P3指向标线清晰，未压字。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "P1加号与共同交接句；P2时间段和抽象帧位区别，P3早期到反馈再到后续要求，人工预览在底部明确。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "三张360实图已逐张查看，MP4/SRT/工具名与各页关键限制均可辨，无裁切、字压线或错序。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "三张原图逐字与主编卡片相符：P1两文件，P2字幕找时间及帧拼图，P3同一对话反馈和类比短句；另加已核验的作者清单预览。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "读者可见正文、图卡尾注无来源链接和分节；内审保留原文网址。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "已实核3b3f4…捕获原文，未剪MP4+SRT、ffmpeg、contact sheets、长对话反馈、私密上传及公开前预览均获原文支撑；例子属于解释。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文开头明确Simon Willison，三页页眉为Simon Willison 12月29日项目回顾，P2/P3另有据作者描述/回顾。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "个人项目经验，不是模型或剪辑功能首发。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "不写独立测试或提效数字；作者清单不是保证每次执行；不泛化其他类型。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "P2时间段无数值；三个帧位明确称抽象帧位，非原视频画面；P1与P3标关系示意。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "三张均有示意性质与01/03至03/03标识，P3人工预览与作者清单同区。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无原视频、原截图、字幕原文、英文提示词或标识；中文类比句来自主编定稿对作者所述动作的转述，不展示原提示词。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "P1先双文件交接，P2时间与画面辅助，P3反馈衔接和公开前人工预览。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题13码元，正文含话题574码元，3个1080×1440与3个360×480实图均可解码。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "独立主编选定让智能体剪录屏先生成字幕的切口；P1清晰给出输入SRT和未剪MP4，全文首句明确作者与体验。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文保持主编定稿原文，例子用比如提示，ffmpeg与拼图保留作者观察归因，末尾明确不是效率测评。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "无AI参与说明、默认互动CTA、外链；不写操作复现教程。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "P1原图与360：MP4/SRT分别带工具说明，中间红加号表达共同交接，底部工具名未剪裁，归因与页序可读。",
+            "mobile_sha256": "0ea8c3aee9f102590ac2c51396ca30b847efe382fd1a969e8d844a0f25c44f78",
+            "visual_five_checks": [
+              "无卡片或边栏，MP4和SRT在开放空间。",
+              "加号承载两个文件共同输入，横线区分输入和接手；无装饰。",
+              "大字号横向非均分，工具在对应文件下，底部编码工具大字。",
+              "蓝墨主色，砖红加号，黑灰中性，Noto同族。",
+              "首图专门说明交接，不套内页结构。"
+            ]
+          },
+          {
+            "page": 2,
+            "result": "pass",
+            "observed": "P2原图与360：时间轴上的蓝段及三只标有帧位的空框功能不同，示意限定可读，无真实视频帧；红字强调说完不等于操作完成。",
+            "mobile_sha256": "be07f60998817ac788e0423b8aa7b52c77d55aaf6ca03142797383dac1a7acaf",
+            "visual_five_checks": [
+              "开放的两种信息示意，无卡片或网格容器；三个相邻空框是帧拼图抽象关系本身。",
+              "横轴和蓝段表示时间定位；帧位框对应画面序列，无假刻度或装饰。",
+              "时间片段在上，三帧位置在下，末段批注另起。",
+              "同篇蓝墨和砖红批注，文字中性，同一字族。",
+              "P2独立解释时间和画面，不重复首图工具交接。"
+            ]
+          },
+          {
+            "page": 3,
+            "result": "pass",
+            "observed": "P3原图与360：早期剪辑指向持续反馈，再向后续要求区回折；人工预览以红线另起，三段文字无覆盖。",
+            "mobile_sha256": "2b31a969892cb25ac8cc9c90b0024e348c30a37a938e4bc7c7ba2d585335a3ca",
+            "visual_five_checks": [
+              "开放文字和反馈线，无容器或侧栏。",
+              "两箭头承载早期剪辑经反馈影响后续，红线分开人工预览。",
+              "两端措辞错位，后续要求大字在左下，预览独立末段。",
+              "同冷纸蓝墨、唯一砖红批注、黑灰中性、同族。",
+              "P3独立说明反馈复用及公开前预览，非复刻前两页。"
+            ]
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "0a4dcb92bfff102ab8b97f659aab71d2511ff75e91a1b53801b1abb763980727",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图只有文件名大字、加号、横线、工具名和文字，没有实体设备、人物、视频或界面。",
+            "no_object_reason": "为媒体素材和工作关系的抽象示意，不表现具体物理部件、比例、透视或连接。"
+          },
+          {
+            "page": 2,
+            "sha256": "53828fc3f285e47c8ce97a9950fdf83f4f293c4886c2dcca28a7b6cd3fe48ed9",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图为文字、时间方向线、蓝色抽象时间段及三个写有帧位的空矩形，明确非原视频画面，不描绘具体设备、人物或场景。",
+            "no_object_reason": "为媒体素材和工作关系的抽象示意，不表现具体物理部件、比例、透视或连接。"
+          },
+          {
+            "page": 3,
+            "sha256": "c1082a835f23983773593b579d78ab8922473e435f3cc46b98f6387c99ee71ac",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图中只有文字、两段箭头、分界线及页号，不画实体设备、软件界面或人物。",
+            "no_object_reason": "为媒体素材和工作关系的抽象示意，不表现具体物理部件、比例、透视或连接。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "style_identity": {
+          "cover": "04冷灰蓝纸面、蓝墨大标题、红色加号及紧邻文件的工程说明，明确双文件输入，不照搬参考电视、标识或卡片。",
+          "key_card": "P2蓝墨时间轴与抽象帧位及红色编辑批注，P3蓝色反馈关系线和红色预览边界，分别表达互补信息及流程职责。"
+        },
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W654",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-30T06:52:09+00:00",
+          "verification_basis": "复验W650字体原件、OFL许可与清单后原字节复制。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "W650交付OFL 1.1原文。",
+            "available_channels": "W654本地栅格化与内部许可证据。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与两款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-30T06:52:09+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W654本地文字栅格化及内部许可记录。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-30T06:52:09+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W654本地文字栅格化及内部许可记录。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W654 三张原创媒体交接关系图栅格化及内部留档。",
+            "rasterization_statement": "本地 Pillow 仅将 Noto Sans CJK SC Bold/Regular 字形写入 PNG 像素，不嵌入字体资源。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "8147513b0bbb6e1139a68a131d7a5af2fee87be88c46b88641e8d27d6faeaa5b"
+        },
+        "render_source": {
+          "path": "work/W654-智能体剪辑制图.py",
+          "sha256": "133a157fa04c89169f8323d7655f5246142b4ee6dbe6b9e84ca83ffe2c3dc666",
+          "engine": "本地Pillow与OFL字体"
+        },
+        "evidence_anchors": {
+          "claim_ref": "claim-rss-auto-2b15d5f5e24b456c15177ea3:announcement@1",
+          "source_url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+          "source_sha256": "3b3f4ba62795a0f97fd3401458d453da205f39ca687d3cbedc0ca1eaffd97d78",
+          "coverage": "捕获原文哈希一致，实际读取了MP4及SRT、contact sheet与ffmpeg、长期同一对话反馈、私密上传后最后预览段。"
+        },
+        "feedback_note": "查W114图太丑了AI味太重和W117字体排版没有设计感：不做发光、实物假图或重复卡片；三页分别大类型、时间及帧位、反馈顺序，逐图360可读；未获用户认可不标可复用。",
+        "editorial_copy_record": {
+          "path": "data/editorial-copy/W654.json",
+          "sha256": "4f3815f352c410d4e93d1619a9118e988d09df327a78f588674b20188ec3829c"
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "fb2fa578efb2a37394c70c8e0f422f65be6d726ba7a70b17a816ddd7badfd0d9",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "0a4dcb92bfff102ab8b97f659aab71d2511ff75e91a1b53801b1abb763980727"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "53828fc3f285e47c8ce97a9950fdf83f4f293c4886c2dcca28a7b6cd3fe48ed9"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "c1082a835f23983773593b579d78ab8922473e435f3cc46b98f6387c99ee71ac"
+      }
+    ],
+    "selection_scores": {
+      "01": 83.0,
+      "02": 83.0,
+      "03": 80.0,
+      "04": 100.0,
+      "05": 87.0,
+      "06": 57.0,
+      "07": 63.0,
+      "08": 77.0,
+      "09": 100.0,
+      "10": 57.0,
+      "11": 87.0,
+      "12": 74.0,
+      "13": 83.0
+    },
+    "selected": "04",
+    "similarity": {
+      "method": "layout-cover-v2",
+      "references": [
+        {
+          "work": "W650",
+          "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+        },
+        {
+          "work": "W637",
+          "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+        },
+        {
+          "work": "W626",
+          "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+        },
+        {
+          "work": "W624",
+          "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+        },
+        {
+          "work": "W623",
+          "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+        },
+        {
+          "work": "W609",
+          "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W650",
+          "by_page": [
+            0.394
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W637",
+          "by_page": [
+            0.194
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W626",
+          "by_page": [
+            0.188
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W624",
+          "by_page": [
+            0.284
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W623",
+          "by_page": [
+            0.321
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W609",
+          "by_page": [
+            0.417
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": [],
+      "cover_look": {
+        "kind": "light_neutral",
+        "matches": [],
+        "limit": 3,
+        "blocked": false
+      }
+    }
+  },
+  "matching": {
+    "method": "content-first-v3",
+    "reader_goal": "看懂作者先生成字幕再将两份文件交给智能体，编码工具借时间与画面剪辑，最后还有人工预览。",
+    "structure": "explain",
+    "anchor": "还没剪过的 MP4 和带时间戳的 SRT 字幕",
+    "trials": {
+      "04": {
+        "cover": "题头蓝字，中部MP4与SRT大字横向加号，两个预处理工具贴近文件，末段共交Claude Code或Codex。",
+        "key_card": "P2左右错位以时间线和抽象帧位表示互补信息；P3从持续反馈连到后续剪辑，再隔线给人工预览。",
+        "reader_check": "360两个文件类型和加号先读；后面读到不能只听一句话及人工预览，不依赖截图。"
+      },
+      "09": {
+        "cover": "暖纸中部铺大幅暖色案例区，两文件用细线向公共输入点汇合，标题在下。",
+        "key_card": "P2两信息并排案例区，P3暖色案例大图以箭头表示反馈。",
+        "reader_check": "暖色汇合与近期W637接近，独立工程标签更便于把MP4和SRT区别开，避免大面积深色层。"
+      }
+    },
+    "decision": "04原100近用0，09原100近用1扣4为96；04用大号文件类型及工程批注更适合不复用实际截图并让手机看清文件功能。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W650",
+        "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+      },
+      {
+        "work": "W637",
+        "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+      },
+      {
+        "work": "W626",
+        "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+      },
+      {
+        "work": "W624",
+        "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+      },
+      {
+        "work": "W623",
+        "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+      },
+      {
+        "work": "W609",
+        "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+      }
+    ],
+    "concept": "共三张，主卡解释双文件交接，第二张说明时间与画面的不同信息，第三张说明同一对话累计反馈及发布前人工预览；各页任务独立，避免压满一页或重复正文。",
+    "contrasts": {
+      "W650": "黑底大动作纵箭头与底题。本图冷纸、主图是MP4与SRT并列大字的加号关系，题目在上。",
+      "W637": "暖纸中央色块双线合流并另授权段。本图无中央深色矩形；两个素材以大字加号并列，不用合流线，后页区分时间与图像。",
+      "W626": "黑黄表格末段黄带。本图无列表色带，巨型媒体类型展示输入，内页是抽象媒体信息与对话反馈。",
+      "W624": "蓝页眉，改稿后分流再合。本图不设页眉色带，也不画编辑两路；两输入并置，预览在末页。",
+      "W623": "米纸左书边右两段。本图无侧书边和纵分栏，文件标签构成横向关系，题在上。",
+      "W609": "黑底青斜折线多道门禁。本图蓝灰纸面，不画阶梯或门禁，末页展示同一对话如何吸收反馈。"
+    }
+  }
+}

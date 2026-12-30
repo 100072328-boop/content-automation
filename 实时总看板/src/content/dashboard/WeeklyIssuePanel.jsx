@@ -34,7 +34,7 @@ const VERSION_STATUS_LABELS = {
 };
 const date = value => value?.slice(0, 10) || "—";
 const number = value => value == null ? "—" : value.toLocaleString("zh-CN");
-const issueKey = issue => `${issue.issue_id}${issue.preview ? "-preview" : ""}`;
+export const issueKey = issue => `${issue.issue_id}${issue.preview ? "-preview" : ""}`;
 
 function Metric({ label, value, unit, tone }) {
   return <div className="weekly-metric" data-tone={tone}>
@@ -45,15 +45,15 @@ function Metric({ label, value, unit, tone }) {
 
 function IssueToggle({ issue, expanded, onToggle }) {
   const key = issueKey(issue);
-  return <button type="button" className="weekly-issue-toggle" aria-expanded={expanded === key}
-    aria-controls="weekly-issue-details" onClick={() => onToggle(key)}>
+  return <button type="button" className="weekly-issue-toggle" aria-haspopup="dialog"
+     onClick={() => onToggle(key)}>
     <span className="weekly-issue-heading"><strong>{issue.preview ? "本地试刊" : "刊期"}</strong><time dateTime={issue.week_start}>{date(issue.week_start)}</time></span>
     <span className="weekly-status" data-tone={STATUS_TONES[issue.status] || "muted"}>{STATUSES[issue.status] || issue.status || "状态未知"}</span>
     <span className="weekly-chevron" aria-hidden="true" />
   </button>;
 }
 
-function IssueDetails({ issue }) {
+export function IssueDetails({ issue }) {
   const articles = issue.articles || [];
   const historical = issue.status === "HISTORICAL_HANDOFF";
   return <div className="weekly-issue-body">
@@ -113,7 +113,7 @@ function IssueDetails({ issue }) {
   </div>;
 }
 
-export function WeeklyIssuePanel({ weekly }) {
+export function WeeklyIssuePanel({ weekly, onOpen }) {
   const [expanded, setExpanded] = useState(null);
   const [showHistory, setShowHistory] = useState(false);
   if (!weekly) return null;
@@ -121,7 +121,7 @@ export function WeeklyIssuePanel({ weekly }) {
   const issues = weekly.issues || [];
   const recent = [issues.find(issue => !issue.preview), issues.find(issue => issue.preview)].filter(Boolean);
   const history = issues.filter(issue => !recent.includes(issue));
-  const selectedIssue = issues.find(issue => issueKey(issue) === expanded);
+  
   const coverageOpen = expanded === "coverage" && !!gaps?.length;
   const toggle = key => setExpanded(previous => previous === key ? null : key);
   const manualHandoff = weekly.next_handoff?.replace("T", " ").slice(0, 16) || "—";
@@ -154,21 +154,18 @@ export function WeeklyIssuePanel({ weekly }) {
         {coverageOpen && <ul>{gaps.map((name, index) => <li key={`${name}-${index}`}>{name}</li>)}</ul>}
       </div>
       {!!recent.length && <div className="weekly-issues" aria-label="最近刊期及本地试刊">
-        {recent.map(issue => <IssueToggle key={issueKey(issue)} issue={issue} expanded={expanded} onToggle={toggle} />)}
+        {recent.map(issue => <IssueToggle key={issueKey(issue)} issue={issue} expanded={expanded} onToggle={onOpen} />)}
       </div>}
       {!!history.length && <>
         <button type="button" className="weekly-history-toggle" aria-expanded={showHistory} aria-controls="weekly-history"
           onClick={() => {
-            if (showHistory && history.includes(selectedIssue)) setExpanded(null);
+            
             setShowHistory(!showHistory);
           }}>{showHistory ? "收起历史刊期" : "更多历史刊期"} {history.length} 期 <span className="weekly-chevron" aria-hidden="true" /></button>
         <div id="weekly-history" className="weekly-issues" aria-label="历史刊期" hidden={!showHistory}>
-          {history.map(issue => <IssueToggle key={issueKey(issue)} issue={issue} expanded={expanded} onToggle={toggle} />)}
+          {history.map(issue => <IssueToggle key={issueKey(issue)} issue={issue} expanded={expanded} onToggle={onOpen} />)}
         </div>
       </>}
-      <div id="weekly-issue-details" hidden={!selectedIssue}>
-        {selectedIssue && <IssueDetails key={issueKey(selectedIssue)} issue={selectedIssue} />}
-      </div>
       <p className="weekly-account" role="status">{weekly.account_status}</p>
     </div>
   </DataComponent>;

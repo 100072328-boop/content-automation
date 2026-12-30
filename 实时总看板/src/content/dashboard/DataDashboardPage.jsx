@@ -1,145 +1,106 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import yosoaiMark from "./yosoai-approved-mark-reverse.png";
-import "./dashboard.css";
+import React from "react";
+import { DetailSection, Empty, Fields, Panel, Records, SelectFilter, Tag, When, useReadOnly, useViewState } from "./OperationsUI.jsx";
+import { number, platformName } from "./operations-model.mjs";
 
 export const DATA_ROUTE = "#/data-dashboard";
-const OVERVIEW_ROUTE = "#/overview";
+const labelByMetric = {
+  impressions: "曝光", views: "阅读 / 播放", reads: "阅读", ctr: "点击率", click_rate: "点击率",
+  interactions: "互动", likes: "点赞", comments: "评论", favorites: "收藏", shares: "分享",
+  new_followers: "涨粉", completion_rate: "完播率",
+};
 
-const time = new Intl.DateTimeFormat("zh-CN", {
-  timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-});
-const day = new Intl.DateTimeFormat("zh-CN", {
-  timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
-});
-const stamp = (value, formatter = time) => value ? formatter.format(new Date(value)) : "—";
-
-function useObservations() {
-  const [state, setState] = useState({ loading: true, error: false, data: null });
-  const ongoing = /** @type {import("react").MutableRefObject<AbortController | null>} */ (useRef(null));
-
-  const load = useCallback(async () => {
-    if (ongoing.current) return;
-    const request = new AbortController();
-    ongoing.current = request;
-    const timer = setTimeout(() => request.abort("timeout"), 6500);
-    try {
-      const response = await fetch("/api/dashboard/xhs-observations", { cache: "no-store", signal: request.signal });
-      if (!response.ok) throw new Error("unavailable");
-      const payload = await response.json();
-      if (!Array.isArray(payload.items)) throw new Error("invalid");
-      if (ongoing.current === request) setState({ loading: false, error: false, data: payload });
-    } catch {
-      if (ongoing.current === request) setState(previous => ({ ...previous, loading: false, error: true }));
-    } finally {
-      clearTimeout(timer);
-      if (ongoing.current === request) ongoing.current = null;
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-    const timer = setInterval(load, 15000);
-    return () => {
-      clearInterval(timer);
-      const request = ongoing.current;
-      ongoing.current = null;
-      request?.abort();
-    };
-  }, [load]);
-
-  return { ...state, reload: load };
+export function MetricsFields({ item }) {
+  return <>
+    <Fields items={[["平台 / 账号", `${platformName(item.platform)} · ${item.account_id}`],
+      ["采集来源", item.source_id || "授权导出"], ["统计窗口", item.target_window],
+      ["起止", <><When value={item.window_start} /> 至 <When value={item.window_end} /></>],
+      ["采集时间", <When value={item.captured_at} />], ["平台时区", item.platform_timezone],
+      ["流量口径", item.organic_paid_scope]]} />
+    <dl className="od-metrics-fields">{(item.metrics || []).map((metric, position) => <div key={`${metric.metric_key}:${position}`}>
+      <dt>{labelByMetric[metric.metric_key] || metric.metric_name_native || metric.metric_key || "指标"}</dt>
+      <dd>{metric.availability_status === "AVAILABLE" && metric.metric_value != null
+        ? <>{number(metric.metric_value)} {metric.unit}</> : <span title={metric.availability_reason || undefined}>缺失</span>}</dd>
+    </div>)}</dl>
+  </>;
 }
 
 function RestrictedObservation({ state }) {
-  const { loading, error, data, reload } = state;
+  const { busy, error, data, refresh } = state;
   const items = data?.items || [];
-  return <section className="ops-data-panel ops-data-restricted" aria-label="小红书受限观察">
-    <div className="ops-data-restricted-head">
-      <h2>小红书受限观察</h2>
-      <span className="ops-data-badge">受限证据 · 不可比较</span>
-      <span className="ops-data-badge neutral">非官方授权接口 / 非授权导出 / 非生产快照</span>
-      {error && <button type="button" className="ops-text-button ops-data-retry" onClick={reload}>重新读取</button>}
-    </div>
-    <div className="ops-data-scope" role="note">
-      <strong>口径边界</strong>
-      <ul>
-        <li>来源为创作者后台页面可见内容，不是官方授权指标接口，也不是授权导出或生产指标快照。</li>
-        <li>账号绑定状态为未验证；原生页面字段尚未映射标准指标，不可比较，不用于生产决策或 M3 验收。</li>
-        <li>页面仅显示 MM-DD；时区、统计边界、曝光定义及自然/付费范围均未核实。官方数据权限尚未取得。</li>
-        <li>近 7 日与近 30 日为独立统计窗口，仅按原样展示，不合并、不跨窗口汇总比较。</li>
-      </ul>
-    </div>
-    {loading && !data && <p className="ops-empty">正在读取本机受限观察记录</p>}
-    {error && <p className="ops-data-warning" role="status">
-      {data ? "受限观察记录暂时无法更新，当前显示上次成功读取的记录。" : "小红书受限观察记录暂不可用。"}
-    </p>}
-    {!loading && !error && data && items.length === 0 && <p className="ops-empty">
-      暂无小红书受限观察记录{data.databaseExists === false ? "（本机尚未生成观察记录库）" : ""}。取得官方数据权限前，本区不会调用平台接口。
-    </p>}
-    {items.length > 0 && <div className="ops-data-obs-grid">
-      {items.map((item, index) => <article key={`${item.periodLabel || "窗口"}-${item.capturedAt || index}`} className="ops-data-obs-card">
-        <div className="ops-data-obs-head">
-          <strong>{item.periodLabel || "观察窗口"}</strong>
-          <span className="ops-data-window">{item.windowDisplay || "日期未标注"}</span>
-          <span className="ops-data-badge neutral">账号绑定未验证 · 未映射标准指标</span>
-        </div>
-        <p className="ops-data-obs-meta">
-          账号 {item.accountId || "未标注"} · 采集于 {stamp(item.capturedAt, day)}（北京时间）· 记录为受限观察
-        </p>
-        <dl className="ops-data-metrics" data-reviewed-rows>
-          {(item.metrics || []).map((metric, metricIndex) => <div
-            key={`${metric.name || "指标"}-${metricIndex}`} className={`ops-data-metric${metric.available === false ? " unavailable" : ""}`}>
+  const [filter, set] = useViewState("restricted-observation", { window: "" });
+  const windows = [...new Set(items.map(item => item.periodLabel).filter(Boolean))];
+  const visible = filter.window ? items.filter(item => item.periodLabel === filter.window) : items;
+  return <Panel title="小红书受限观察" caption="来源为创作者后台页面可见内容"
+    action={<Tag tone="warn">账号绑定未验证 · 独立窗口</Tag>}>
+    <p className="od-note">原生字段尚未映射标准指标。页面只显示月日，时区、统计边界及自然/付费范围待核验。各窗口独立展示，数据仅供查阅。</p>
+    {error && <p className="od-note od-error" role="status">受限观察记录暂时无法更新{data && "，显示上次成功读取的记录"}。
+      <button type="button" className="od-button" onClick={refresh}>重新读取</button></p>}
+    {!data && busy && <Empty>正在读取本机受限观察记录</Empty>}
+    {data && !items.length && <Empty>{data.databaseExists === false ? "本机尚无受限观察记录库" : "暂无受限观察记录"}</Empty>}
+    {windows.length > 0 && <div className="od-toolbar">
+      <SelectFilter label="原生统计窗口" value={filter.window} options={[["", "显示各窗口"], ...windows.map(window => [window, window])]}
+        onChange={window => set({ window })} />
+      <button type="button" className="od-button" disabled={busy} onClick={refresh}>刷新观察记录</button>
+    </div>}
+    <div className="od-observation-grid">{visible.map((item, index) =>
+      <article className="od-observation" key={`${item.periodLabel}:${item.accountId}:${index}`}>
+        <header><h3>{item.periodLabel || "观察窗口"}</h3><span>{item.windowDisplay || "日期未标注"}</span></header>
+        <p className="od-meta">{item.accountId || "账号未标注"} · 采集于 <When value={item.capturedAt} /> · 北京时间</p>
+        <dl className="od-metrics-fields" data-reviewed-rows>
+          {(item.metrics || []).map((metric, position) => <div key={`${metric.name}:${position}`}>
             <dt>{metric.name || "未命名字段"}</dt>
-            <dd>{metric.available === false ? (metric.reason || "未读取") : (metric.value ?? "—")}</dd>
+            <dd>{metric.available === false ? metric.reason || "未读取" : metric.value ?? "—"}</dd>
           </div>)}
         </dl>
-        <p className="ops-data-obs-note">
-          {item.notice || "页面仅显示 MM-DD；时区、统计边界和曝光口径未验证；来源为创作者后台页面可见内容，不是官方授权指标接口。"}
-        </p>
-      </article>)}
-    </div>}
-  </section>;
+        {item.notice && <details className="od-observation-source"><summary>原始口径备注</summary><p>{item.notice}</p></details>}
+      </article>)}</div>
+  </Panel>;
 }
 
-export function DataDashboardPage({ value, error, working, refresh }) {
-  const observations = useObservations();
-  const liveState = error ? "offline" : !value ? "attention" : "ok";
-  const statusLabel = error ? "连接中断" : !value ? "读取中" : "数据已更新";
-  const refreshing = working || observations.loading;
+function pickOptions(rows, field, label = value => value) {
+  return [["", "全部"], ...[...new Set(rows.map(row => row[field]).filter(Boolean))].sort().map(value => [value, label(value)])];
+}
 
-  function refreshAll() {
-    refresh();
-    observations.reload();
+export function DataDashboardPage({ route, index, snapshot, authorized }) {
+  const observations = useReadOnly(route.tab === "account" ? "/api/dashboard/xhs-observations" : null, { interval: 15000 });
+  const all = authorized.data?.items || [];
+  const stage = name => snapshot.stages.find(row => row.id === name);
+  if (route.tab === "review" || route.tab === "changes") {
+    const bot = stage(route.tab === "review" ? "metrics" : "optimize");
+    return <Panel title={route.tab === "review" ? "运营复盘" : "优化记录"}>
+      <Empty>{bot?.business || "暂无可核对的复盘及策略记录"}</Empty>
+      {bot?.workHistory?.length > 0 && <div className="od-note">
+        <span>查看对应环节的实际执行记录</span><button type="button" className="od-button" onClick={() => route.open("bot", bot.id)}>
+          查看 {bot.title}</button>
+      </div>}
+    </Panel>;
   }
-
-  return <div className="ops-dashboard ops-data-page notranslate" lang="zh-CN" translate="no" data-dashboard-layout="full-width">
-    <header className="ops-hero ops-data-hero" data-status={liveState}>
-      <div className="ops-hero-context">
-        <div className="ops-brand">
-          <img src={yosoaiMark} alt="远朔科技 Logo" width="532" height="553" />
-          <div className="ops-brand-name"><strong>YoSoAi</strong><small>远朔科技</small></div>
-        </div>
-        <div>
-          <a className="ops-data-back" href={OVERVIEW_ROUTE}>← 返回总览</a>
-          <h1>数据看板</h1>
-          <div className="ops-project">各平台数据呈现 <span>{value?.project || "本机只读记录"}</span></div>
-        </div>
-      </div>
-      <div className="ops-hero-live">
-        <div className="ops-hero-status">
-          <div className="ops-hero-label" role="status"><i aria-hidden="true" />{statusLabel}</div>
-          <small>{value ? `更新于 ${stamp(value.generatedAt)} · 北京时间` : error ? "等待数据服务恢复" : "等待首份运行记录"}</small>
-        </div>
-        <button type="button" className="ops-refresh" onClick={refreshAll} aria-label="刷新数据看板" disabled={refreshing}>
-          <span aria-hidden="true" className={refreshing ? "is-refreshing" : ""}>↻</span> 刷新
-        </button>
-      </div>
-    </header>
-    {error && <p className="ops-connection-warning" role="status">
-      {value ? "暂时无法读取最新状态，当前显示上次成功读取的记录。" : "暂时无法连接数据服务，请重试。"}
-    </p>}
-    <div className="ops-data-content">
-      <RestrictedObservation state={observations} />
-    </div>
+  const isAccount = route.tab === "account";
+  const rows = all.filter(row => row.object_type === (isAccount ? "ACCOUNT" : "CONTENT")).map(row => {
+    const content = index.records.get(index.jobKeys.get(row.publish_job_id));
+    return { ...row, id: row.snapshot_ref, title: isAccount ? row.account_id : content?.title || row.object_id, at: row.captured_at };
+  });
+  const filters = [["platform", "平台", platformName], ["account_id", "账号"], ["target_window", "统计窗口"]]
+    .map(([id, label, presentation]) => ({ id, label, options: pickOptions(rows, id, presentation), match: (row, value) => row[id] === value }));
+  return <div className="od-stack">
+    <Panel title={isAccount ? "正式账号指标" : "正式作品指标"} caption="按授权快照与原统计窗口查看">
+      {rows.length ? <Records stateKey={`formal-${route.tab}`} rows={rows} filters={filters}
+        label={isAccount ? "搜索账号" : "搜索作品或账号"}
+        searchText={row => `${row.title} ${row.account_id}`} onOpen={row => route.open("metric", row.snapshot_ref)}
+        columns={[["名称", row => row.title], ["平台 / 账号", row => `${platformName(row.platform)} · ${row.account_id}`],
+          ["统计窗口", row => row.target_window], ["截止时间", row => <When value={row.window_end} />],
+          ["采集时间", row => <When value={row.captured_at} />]]} />
+        : <Empty error={authorized.error} retry={authorized.error && authorized.refresh}>{authorized.error ? "授权指标账本暂不可读"
+          : authorized.busy && !authorized.data ? "正在读取授权指标" : authorized.data?.connected
+            ? "当前暂无完整且窗口核验通过的授权指标" : "官方授权指标尚未接入"}</Empty>}
+    </Panel>
+    {isAccount && <RestrictedObservation state={observations} />}
   </div>;
+}
+
+export function MetricDetail({ item, onContent }) {
+  return <DetailSection title="授权统计快照">
+    <MetricsFields item={item} />
+    {onContent && <button type="button" className="od-button" onClick={onContent}>查看作品全链路</button>}
+  </DetailSection>;
 }
