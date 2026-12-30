@@ -13,6 +13,25 @@ TICK = timedelta(minutes=1)
 SLOT = timedelta(minutes=10)
 HORIZON = timedelta(days=14)
 CALENDAR_ERRORS = EVIDENCE_ERRORS + (ZoneInfoNotFoundError,)
+FINAL_CONTENT_BLOCKS = {"AI_FOCUS_NOT_CURRENT", "CONTENT_RETIRED", "EVENT_SUPERSEDED",
+                        "EVENT_ALREADY_SUBMITTED", "PACKAGE_CHANGED", "EDITORIAL_WINDOW_EXPIRED"}
+DRAFT_RETRY_REASON = "SET_DECLARATION_UNCONFIRMED"
+DRAFT_RETRY_DELAY = timedelta(minutes=1)
+
+
+
+def submitted(attempt):
+    if "consumed" in attempt:
+        return "publish_submit" in attempt["consumed"]
+    return bool(attempt.get("commit_at") or attempt.get("status") in {"ACCEPTED", "IN_REVIEW", "VERIFIED_PUBLIC"})
+
+def draft_retry_at(attempt, plan):
+    if (not plan or attempt.get("status") != "BLOCKED_BEFORE_SUBMIT"
+            or attempt.get("consumed") != ["media_upload"] or attempt.get("reason") != DRAFT_RETRY_REASON
+            or not attempt.get("editor_page") or attempt.get("submit_retries", 0)):
+        return None
+    due = aware_time(attempt.get("phase_at") or attempt["attempted_at"]) + DRAFT_RETRY_DELAY
+    return due if due < aware_time(plan["expires_at"]) else None
 
 
 def job_id(work):
@@ -94,6 +113,8 @@ def in_window(account, local):
 def reservations(root, intent, account, current, *, plans):
     slots = []
     attempted = set()
+    managed = intents(root) if plans else []
+    by_id = {item["job_id"]: item for item in managed}
     for path in (root / ATTEMPTS).glob("*.json"):
         if path.stem == intent["job_id"] or path.name.endswith(".baseline.json"):
             continue
@@ -103,25 +124,30 @@ def reservations(root, intent, account, current, *, plans):
                 and (not account["browser_account"] or row.get("browser_account") != account["browser_account"])):
             continue
         status = row["status"]
-        if status == "BLOCKED_BEFORE_SUBMIT" and not row.get("consumed"):
+        if status == "BLOCKED_BEFORE_SUBMIT" and "publish_submit" not in row.get("consumed", []):
+            if row.get("consumed"):
+                attempted.add(path.stem)
+                scheduled = by_id.get(path.stem) or {}
+                plan = scheduled.get("plan")
+                if (scheduled.get("reset") == intent["reset"] and plan
+                        and current < aware_time(plan["expires_at"]) and draft_retry_at(row, plan)
+                        and not graphic_handoff.retired(root, None, work)):
+                    slots.append((aware_time(plan["starts_at"]), "SCHEDULED"))
             continue
         attempted.add(path.stem)
         if status == "FAILED":
             continue
-        # Retiring the content cannot refund a submitted or indeterminate platform operation.
-        if (graphic_handoff.retired(root, None, work) and status == "BLOCKED_BEFORE_SUBMIT"
-                and "publish_submit" not in row.get("consumed", [])):
-            continue
         slots.append((aware_time(row.get("commit_at") or row["attempted_at"]), status))
     if not plans:
         return slots
-    for other in intents(root):
+    for other in managed:
         if graphic_handoff.retired(root, None, other["work"]):
             continue
         plan = other["plan"]
         if (other["job_id"] == intent["job_id"] or other["reset"] != intent["reset"] or not plan
                 or plan["account_id"] != account["id"] or other["job_id"] in attempted
                 or other["status"] in {"PRE_RESET_TASK", "VERIFIED_PUBLIC"}
+                or (other["status"] == "BLOCKED" and other.get("reason") in FINAL_CONTENT_BLOCKS)
                 or aware_time(plan["expires_at"]) <= current):
             continue
         slots.append((aware_time(plan["starts_at"]), "SCHEDULED"))
@@ -227,6 +253,7 @@ def summary(root, intent):
     reason = attempt.get("reason") or intent.get("reason")
     if past and not historical:
         status = reason = "PRE_RESET_TASK"
+    retry_at = draft_retry_at(attempt, plan) if not past else None
     return {
         "work": intent["work"], "job_id": intent["job_id"], "title": receipt.get("title"),
         "account": plan.get("account_name"), "account_id": plan.get("account_id"),
@@ -238,6 +265,14 @@ def summary(root, intent):
         "attempted_at": attempt.get("attempted_at"), "archived": attempt.get("archived", False),
         "phase": attempt.get("phase"), "phase_at": attempt.get("phase_at"),
         "submission_reason": attempt.get("submission_reason"), "reconcile_reason": attempt.get("reconcile_reason"),
+        "submit_retries": attempt.get("submit_retries", 0) if attempt else None,
+        "draft_retry_at": retry_at.isoformat() if retry_at else None,
+        "verification": attempt.get("verification"), "last_checked_at": attempt.get("last_checked_at"),
+        "replaces": (intent.get("daily_selection") or {}).get("replaces"),
+        "scheduled_history": [{"starts_at": item.get("starts_at"), "expires_at": item.get("expires_at")}
+                              for item in intent.get("plan_history", [])],
+        "selection_reason": (intent.get("daily_selection") or {}).get("selection_reason"),
+        "submitted": submitted(attempt),
     }
 
 

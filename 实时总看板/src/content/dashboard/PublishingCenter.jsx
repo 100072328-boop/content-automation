@@ -4,6 +4,7 @@ import { DetailSection, Empty, Fields, Link, Panel, RecordTable, Records, Tag, W
 import { WeeklyIssuePanel } from "./WeeklyIssuePanel.jsx";
 import { DAILY_SELECTION_STATES, PUBLICATION_PHASES, PUBLICATION_REASONS } from "./StageDetails.jsx";
 import { dateKey, needsVerification, number, platformName, publicationState, releaseIssue } from "./operations-model.mjs";
+import { recoveryActions } from "./OperatingUpgrade.jsx";
 
 const reasons = { ...PUBLICATION_REASONS,
   SET_DECLARATION_UNCONFIRMED: "未能确认内容声明，已停止提交",
@@ -12,6 +13,8 @@ const reasons = { ...PUBLICATION_REASONS,
   PLATFORM_CONFIRMED_SUBMIT: "平台已确认提交",
   OUTSIDE_SCHEDULE_WINDOW: "已超出本次排期窗口",
   OUTSIDE_ACCOUNT_WINDOW: "超出账号可发布时段",
+  MATCHING_MANAGER_RECORD_NOT_FOUND: "创作后台尚未找到可唯一关联的发布记录",
+  VERIFICATION_ATTEMPT_ERROR: "本次核验未取得有效结果",
 };
 export const reasonLabel = code => reasons[code] || (code ? "原因待核对" : null);
 
@@ -55,12 +58,14 @@ function ReleaseCalendar({ jobs, snapshot, openJob }) {
   const onDay = date => jobs.filter(job => dateKey(job.starts_at) === date && job.status !== "PRE_RESET_TASK");
   const todayJobs = onDay(today);
   const verify = jobs.filter(needsVerification);
+  const todayVerify = verify.filter(job => !job.historical && dateKey(job.attempted_at || job.starts_at) === today);
+  const historicalVerify = verify.filter(job => !todayVerify.includes(job));
   const noDate = jobs.filter(job => !job.starts_at && !job.historical && !["PRE_RESET_TASK", "VERIFIED_PUBLIC"].includes(job.status));
   const selection = snapshot.stages.find(row => row.id === "publish")?.dailySelection;
   return <div className="od-stack">
     <div className="od-metric-grid od-short-metrics">
       {[["今日计划", todayJobs.length, "按排期开启日期"], ["在排期", todayJobs.filter(job => job.status === "SCHEDULED").length, "今日计划仍待提交"],
-        ["提交待核验", verify.length, "含历史未对账"], ["今日剩余额度", selection?.remaining, selection?.account || "额度回执待接入"]]
+        ["提交待核验", todayVerify.length, `历史待核验 ${historicalVerify.length} 项`], ["今日剩余额度", selection?.remaining, selection?.account || "额度回执待接入"]]
         .map(([label, value, note]) => <div className="od-metric" key={label}><span>{label}</span><strong>{number(value)}</strong><small>{note}</small></div>)}
     </div>
     <Panel title="发布日历" caption="排期按北京时间显示" action={<div className="od-inline">
@@ -78,7 +83,8 @@ function ReleaseCalendar({ jobs, snapshot, openJob }) {
       <h3 className="od-table-caption">{selected === today ? "今日发布计划" : selected}</h3>
       <RecordTable columns={jobColumns} rows={onDay(selected)} onOpen={openJob} empty="该日无可见排期" />
     </Panel>
-    <Panel title="待核验任务"><RecordTable columns={jobColumns} rows={verify} onOpen={openJob} empty="账本中暂无待核验任务" /></Panel>
+    <Panel title="今日提交待核验"><RecordTable columns={jobColumns} rows={todayVerify} onOpen={openJob} empty="今日暂无待核验提交" /></Panel>
+    <Panel title="历史待核验"><RecordTable columns={jobColumns} rows={historicalVerify} onOpen={openJob} empty="账本中暂无历史待核验任务" /></Panel>
     {!!noDate.length && <Panel title="尚未排期"><RecordTable columns={jobColumns} rows={noDate} onOpen={openJob} /></Panel>}
   </div>;
 }
@@ -127,10 +133,17 @@ export function SelectionDetail({ selection, work }) {
   </DetailSection>;
 }
 
-export function PublishingCenter({ snapshot, route, index }) {
+export function PublishingCenter({ snapshot, route, index, insight }) {
   const stage = snapshot.stages.find(row => row.id === "publish");
   const jobs = (stage?.publicationHistory || stage?.publicationJobs || []).map(row => ({ ...row, id: row.job_id }));
-  const openJob = job => route.open("content", index.jobKeys.get(job.job_id));
+  const openJob = job => route.open("publication", job.job_id);
+  const attention = insight.data?.attention || [];
+  const actions = new Map(attention.map(row => [row.job, row]));
+  const columns = [...jobColumns, ["处置", row => {
+    const action = actions.get(row.job_id);
+    if (action?.replacedBy) return "已登记合格备用稿";
+    return recoveryActions[action?.decision] || "—";
+  }]];
   const filters = [{ id: "status", label: "状态", options: [["", "全部状态"], ["verify", "待核验"],
     ["issue", "发布异常"], ...Object.entries(publicationState).map(([id, [label]]) => [id, label])],
     match: (row, value) => value === "verify" ? needsVerification(row) : value === "issue" ? releaseIssue(row) : row.status === value,
@@ -163,7 +176,7 @@ export function PublishingCenter({ snapshot, route, index }) {
     <Records stateKey={`release-jobs-${route.params.get("status") || "all"}`}
       rows={route.params.get("status") === "verify" ? jobs.filter(needsVerification) :
         route.params.get("status") === "issue" ? jobs.filter(releaseIssue) : jobs}
-      columns={jobColumns} filters={filters} searchText={row => `${row.title || ""} ${row.work} ${row.job_id} ${row.account || ""} ${row.reason || ""} ${reasonLabel(row.reason) || ""}`}
+      columns={columns} filters={filters} searchText={row => `${row.title || ""} ${row.work} ${row.job_id} ${row.account || ""} ${row.reason || ""} ${reasonLabel(row.reason) || ""}`}
       onOpen={openJob} sortValue={row => row.attempted_at || row.starts_at} />
   </Panel>;
   return <ReleaseCalendar jobs={jobs} snapshot={snapshot} openJob={openJob} />;

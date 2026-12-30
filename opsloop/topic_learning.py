@@ -43,6 +43,7 @@ def record_import(business_key, version, result, snapshot):
                   "receipt_ref", "anchor_at", "target_window", "window_rule_version",
                   "captured_at", "organic_paid_scope", "synthetic")
         payload = {key: snapshot[key] for key in fields}
+        payload["window_match"] = snapshot.get("window_match")
         payload["metrics"] = [
             {key: row[key] for key in ("metric_key", "native_field_id", "definition_version",
                                       "availability_status", "metric_value")}
@@ -93,11 +94,12 @@ def join(db, root, worker, current):
     snapshots, metrics_source = data_rows(root / METRIC_DB, """
         SELECT payload_json FROM metric_snapshots
         WHERE namespace='production' AND is_current=1 AND object_type='CONTENT'
-          AND window_status='COMPLETE' AND window_match IN ('EXACT','APPROXIMATE')
+          AND window_status='COMPLETE' AND window_match='EXACT'
     """)
     mirrored = [json.loads(row[0]) for row in db.execute(
         "SELECT payload FROM publication_feedback WHERE payload IS NOT NULL")]
-    snapshots = list({item["snapshot_ref"]: item for item in [*snapshots, *mirrored]}.values())
+    snapshots = list({item["snapshot_ref"]: item for item in [*mirrored, *snapshots]
+                      if item.get("window_match") == "EXACT"}.values())
     publications = archived_publications(worker)
     restricted, restricted_source = data_rows(root / OBSERVATION_DB, """
         SELECT result_json FROM observation_evidence
@@ -172,8 +174,9 @@ def comparable(rows, config):
             # Ties receive zero; this stays bounded even when a cohort has a zero median.
             direction = -1 if key[3] == "negative_feedback_rate" else 1
             effect = direction * sum((value > other) - (value < other) for other in others) / len(others)
-            effects[(row["receipt"], row["window"])].append(effect)
-    return {key: median(values) for key, values in effects.items()}, dict(channels)
+            effects[(row["receipt"], row["window"])].append((key[2:], effect))
+    return {key: (median(value for _, value in values), tuple(sorted(
+        (basis for basis, _ in values), key=repr))) for key, values in effects.items()}, dict(channels)
 
 
 def current_strategy(db, config):
@@ -191,29 +194,45 @@ def review_strategy(db, active, samples, config, now):
     settings = config["learning"]
     trial = db.execute("SELECT state,created_at FROM strategy_versions WHERE version=?", (active["version"],)).fetchone()
     if trial and trial[0] == "trial":
-        age = now - selection.timestamp(trial[1])
-        cohorts = defaultdict(list)
+        started = selection.timestamp(trial[1])
+        deadline = started + timedelta(days=settings["validation_days"])
+        cohorts = defaultdict(dict)
         for row, value in samples:
             comparison = row["comparison"]
-            cohorts[(row["profile"], row["window"], comparison["kind"], comparison["strategy"])].append(value)
-        comparisons = []
-        for (profile, window, kind, version), after in cohorts.items():
+            version = comparison["strategy"]
+            if version == active["version"] and not started <= selection.timestamp(row["published_at"]) <= deadline:
+                continue
+            key = (row["profile"], row["window"], comparison["kind"], row["metric_basis"])
+            cohorts[key, version][row["receipt"]] = (row, value)
+        comparisons, matched = [], []
+        for (key, version), after in cohorts.items():
             if version != active["version"]:
                 continue
-            before = cohorts.get((profile, window, kind, active["parent"]), [])
-            if len(after) >= settings["topic_size"] and len(before) >= settings["topic_size"]:
-                comparisons.extend((value - median(before)) for value in after)
-        if len(comparisons) >= settings["trial_cohort_size"]:
-            approved = median(comparisons) >= 0
-        elif age >= timedelta(days=settings["validation_days"]):
-            approved = False
-        else:
-            return {"action": "continue_trial", "matched_trial_posts": len(comparisons)}
+            before = cohorts.get((key, active["parent"]), {})
+            if len(after) < settings["topic_size"] or len(before) < settings["topic_size"]:
+                continue
+            before_median = median(value for _, value in before.values())
+            after_median = median(value for _, value in after.values())
+            comparisons.extend(value - before_median for _, value in after.values())
+            matched.append({"profile": key[0], "window": key[1], "kind": key[2], "metric_basis": key[3],
+                            "before_median": before_median, "after_median": after_median,
+                            "before": [{"work": row["work"], "snapshot": row["snapshot"]} for row, _ in before.values()],
+                            "after": [{"work": row["work"], "snapshot": row["snapshot"]} for row, _ in after.values()]})
+        change = median(comparisons) if comparisons else None
+        enough = len(comparisons) >= settings["trial_cohort_size"]
+        evaluation = {"version": active["version"], "parent": active["parent"],
+                      "started_at": started.isoformat(), "deadline": deadline.isoformat(),
+                      "matched_trial_posts": len(comparisons), "required_trial_posts": settings["trial_cohort_size"],
+                      "median_change": change, "matched_groups": matched,
+                      "decline_beyond_tolerance": change is not None and change <= -settings["rollback_delta"]}
+        if not enough and now < deadline:
+            return dict(evaluation, action="continue_trial", reason="matched_samples_pending")
+        approved = enough and change >= 0
         db.execute("UPDATE strategy_versions SET state=? WHERE version=?",
                    ("active" if approved else "rolled_back", active["version"]))
-        return {"action": "confirmed" if approved else "rolled_back", "version": active["version"],
-                "matched_trial_posts": len(comparisons),
-                "decline_beyond_tolerance": bool(comparisons and median(comparisons) <= -settings["rollback_delta"])}
+        return dict(evaluation, action="confirmed" if approved else "rolled_back",
+                    reason="nonnegative_change" if approved else
+                    "negative_change" if enough else "insufficient_samples_at_deadline")
 
     groups = defaultdict(dict)
     for row, value in samples:
@@ -252,7 +271,10 @@ def run(db, root, worker, topic_root, config, now):
             if row["receipt"] not in records or {"24h": 0, "72h": 1, "7d": 2}[row["window"]] > records[row["receipt"]][0]:
                 records[row["receipt"]] = ({"24h": 0, "72h": 1, "7d": 2}[row["window"]],
                                             dict(row, comparison=decisions[row["flow"]]))
-    samples = [(row, effects[(row["receipt"], row["window"])]) for _, row in records.values()]
+    samples = []
+    for _, row in records.values():
+        effect, basis = effects[(row["receipt"], row["window"])]
+        samples.append((dict(row, metric_basis=basis), effect))
     outcomes = [{"flow": row["flow"], "planning": row["planning_work"], "production": row["work"],
                  "receipt": row["receipt"], "snapshot": row["snapshot"], "profile": row["profile"],
                  "window": row["window"], "observed_at": row["observed_at"],

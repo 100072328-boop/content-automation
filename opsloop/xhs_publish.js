@@ -112,18 +112,27 @@ async function control(page, selectors) {
 }
 
 async function declareAI(page) {
-  const labels = DECLARATION;
-  const current = await page.evaluate(({labels, expected}) => [...document.querySelectorAll(labels)]
-    .some((node) => node.getClientRects().length && node.innerText.trim() === expected), {labels, expected: AI_LABEL});
+  const selected = ({labels, expected}) => {
+    const visible = [...document.querySelectorAll(labels)].filter(node =>
+      node.getClientRects().length && node.checkVisibility({checkVisibilityCSS: true}));
+    return visible.length === 1 && visible[0].innerText.trim() === expected;
+  };
+  const input = {labels: DECLARATION, expected: AI_LABEL};
+  const current = await page.evaluate(selected, input);
   if (current) return;
-  const option = 'text="' + AI_LABEL + '"';
-  const open = await page.evaluate(expected => [...document.querySelectorAll(".d-option-content")]
-    .some(node => node.getClientRects().length && node.innerText.trim() === expected), AI_LABEL);
-  if (!open) await page.click(labels, { label: "打开内容类型声明" });
-  await page.waitForSelector(option, { state: "visible", timeout: 7000 });
-  await page.click(option, { label: "声明笔记含 AI 内容" });
-  await page.waitForFunction(({labels, expected}) => document.querySelector(labels)?.innerText.trim() === expected,
-    {labels, expected: AI_LABEL}, {timeout: 7000});
+  const optionIndexes = expected => [...document.querySelectorAll(".d-option-content")].flatMap((node, index) =>
+    node.getClientRects().length && node.checkVisibility({checkVisibilityCSS: true})
+      && node.innerText.trim() === expected ? [index] : []);
+  if (!(await page.evaluate(optionIndexes, AI_LABEL)).length) {
+    await page.click(await control(page, DECLARATION), { label: "打开内容类型声明" });
+  }
+  await page.waitForFunction(expected => [...document.querySelectorAll(".d-option-content")]
+    .filter(node => node.getClientRects().length && node.checkVisibility({checkVisibilityCSS: true})
+      && node.innerText.trim() === expected).length === 1, AI_LABEL, {timeout: 7000});
+  const indexes = await page.evaluate(optionIndexes, AI_LABEL);
+  if (indexes.length !== 1) throw new Error("SET_DECLARATION_UNCONFIRMED");
+  await page.click(".d-option-content >> nth=" + indexes[0], { label: "声明笔记含 AI 内容" });
+  await page.waitForFunction(selected, input, {timeout: 7000});
 }
 
 async function waitForMedia(page) {
@@ -181,7 +190,8 @@ function matchesForm({title, body, expectedTitle, expectedBody, ai, aiLabel, dec
   const visible = node => node.getClientRects().length && node.checkVisibility({checkVisibilityCSS: true});
   const only = selector => [...document.querySelectorAll(selector)].filter(visible);
   const inputs = only(title), editors = only(body), scopes = only(scope);
-  const markedAI = only(declaration).some(node => node.innerText.trim() === aiLabel);
+  const declarations = only(declaration);
+  const markedAI = declarations.length === 1 && declarations[0].innerText.trim() === aiLabel;
   const normalize = text => text.replaceAll("\u00a0", " ").replace(/\s+/gu, " ").trim();
   const cards = only(preview);
   return inputs.length === 1 && inputs[0].value === expectedTitle
@@ -332,7 +342,7 @@ async function reconcile(page) {
     return {status: "VERIFIED_PUBLIC", note_id: noteId,
       author_match: checked.author_match, title_match: checked.title_match,
       body_match: checked.body_match, body_similarity: checked.body_similarity,
-      match_rule: checked.match_rule};
+      match_rule: checked.match_rule, published_at: checked.published_at};
   }
   return {status, reason: "PUBLIC_READER_COULD_NOT_VERIFY",
     public_check_reason: checked.reason, author_match: checked.author_match,
@@ -369,7 +379,8 @@ async function publicPopup(page, noteId, title) {
       const authorPath = authorLink
         ? new URL(authorLink.getAttribute("href") || "/", origin).pathname : "";
       return {author_path: authorPath, title: titleNode?.textContent || "",
-        body: bodyNode?.textContent || ""};
+        body: bodyNode?.textContent || "",
+        published_at: document.querySelector('meta[property="article:published_time"]')?.getAttribute("content") || null};
     }, PUBLIC);
   } finally {
     await popup.close().catch(() => {});
@@ -392,7 +403,8 @@ async function publicDirect(page, noteId) {
     const authorPath = authorLink
       ? new URL(authorLink.getAttribute("href") || "/", url).pathname : "";
     return {author_path: authorPath, title: titleNode?.textContent || "",
-      body: bodyNode?.textContent || ""};
+      body: bodyNode?.textContent || "",
+      published_at: doc.querySelector('meta[property="article:published_time"]')?.getAttribute("content") || null};
   }, {url, noteId});
 }
 
@@ -415,10 +427,10 @@ async function verifyPublic(page, noteId, title) {
       author_match: false, title_match: false, body_match: false};
   }
   const authorId = /^\/user\/profile\/([a-f0-9]{24})\/?$/.exec(captured.author_path)?.[1] || "";
-  return xhsMatchPublishedContent(
+  return {...xhsMatchPublishedContent(
     {author: options.author, title: options.title, body: options.body},
     {author_id: authorId, title: captured.title, body: captured.body},
-  );
+  ), published_at: captured.published_at || null};
 }
 
 let result;

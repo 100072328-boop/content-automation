@@ -178,4 +178,6 @@ class EditorialDecisionTest(unittest.TestCase):
             result = topic_learning.review_strategy(db, trial, [],
                 config, NOW + timedelta(days=config["learning"]["validation_days"]))
             self.assertEqual(result["action"], "rolled_back")
+            self.assertEqual(result["reason"], "insufficient_samples_at_deadline")
+            self.assertIsNone(result["median_change"])
             self.assertEqual(topic_learning.current_strategy(db, config), strategy)

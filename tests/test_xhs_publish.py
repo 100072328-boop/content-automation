@@ -553,7 +553,7 @@ class XiaohongshuPublishTest(unittest.TestCase):
 
         def browser(options):
             self.consume(options, "media_upload")
-            return {"status": "BLOCKED_BEFORE_SUBMIT", "reason": "SET_DECLARATION_UNCONFIRMED"}
+            return {"status": "BLOCKED_BEFORE_SUBMIT", "reason": "SET_DECLARATION_UNCONFIRMED", "editor_page": "p1"}
 
         blocked = publisher.submit(self.worker, "xhs-W1", browser)
         self.assertEqual("BLOCKED_BEFORE_SUBMIT", blocked["status"])
@@ -646,6 +646,100 @@ class XiaohongshuPublishTest(unittest.TestCase):
             "author_match": author, "title_match": title,
             "body_match": body, "body_similarity": similarity,
         }
+
+    def test_declaration_retries_once_in_same_draft_and_keeps_window(self):
+        self.request()
+        self.due()
+        def first(options):
+            self.consume(options, "media_upload")
+            return {"status": "BLOCKED_BEFORE_SUBMIT", "reason": schedule.DRAFT_RETRY_REASON, "editor_page": "p2"}
+        publisher.submit(self.worker, "xhs-W1", first)
+        intent = schedule.get_intent(self.worker, "W1")
+        probe = {"job_id": "xhs-W2", "reset": intent["reset"]}
+        attempt = publisher.attempt_for(self.worker, "xhs-W1")
+        self.assertIsNone(attempt.get("commit_at"))
+        self.assertEqual(1, len(schedule.reservations(
+            self.worker, probe, self.account, self.current, plans=True)))
+        expiry = publisher.aware_time(intent["plan"]["expires_at"])
+        self.assertEqual([], schedule.reservations(self.worker, probe, self.account, expiry, plans=True))
+
+        def resume(options):
+            self.assertTrue(options["resumeDraft"])
+            self.assertEqual("p2", options["draftPage"])
+            self.assertEqual(["media_upload"], publisher.attempt_for(self.worker, "xhs-W1")["consumed"])
+            return {"status": "BLOCKED_BEFORE_SUBMIT", "reason": schedule.DRAFT_RETRY_REASON, "editor_page": "p2"}
+        with patch.object(publisher, "browser", side_effect=resume) as connector:
+            self.assertEqual([], publisher.dispatch(self.worker))
+            self.current += timedelta(minutes=1)
+            publisher.dispatch(self.worker)
+            publisher.dispatch(self.worker)
+            connector.assert_called_once()
+        self.assertEqual([], schedule.reservations(self.worker, probe, self.account, self.current, plans=True))
+
+    def test_crash_before_publish_checkpoint_never_queries_platform(self):
+        self.request()
+        self.due()
+
+        def crash(options):
+            self.consume(options, "media_upload")
+            raise KeyboardInterrupt()
+
+        job = "xhs-W1"
+        with self.assertRaises(KeyboardInterrupt):
+            publisher.submit(self.worker, job, crash)
+        with patch.object(publisher, "browser", side_effect=AssertionError("unexpected platform call")):
+            old = publisher.attempt_for(self.worker, job)
+            self.assertFalse(publisher.verification_due(old, self.current))
+            with self.assertRaisesRegex(ValueError, "未进入提交状态"):
+                publisher.reconcile(self.worker, job)
+            publisher.dispatch(self.worker)
+        attempt = publisher.attempt_for(self.worker, job)
+        self.assertEqual("INTERRUPTED_BEFORE_SUBMIT", attempt["reason"])
+        self.assertEqual("BLOCKED_BEFORE_SUBMIT", attempt["status"])
+
+    def test_uncertain_submit_only_checks_with_backoff_then_escalates(self):
+        self.accepted_attempt()
+        job = "xhs-W1"
+
+        def verify(options):
+            self.assertEqual("reconcile", options["action"])
+            return {"status": "UNKNOWN", "reason": "MATCHING_MANAGER_RECORD_NOT_FOUND"}
+
+        for minutes in (*publisher.VERIFY_BACKOFF, None):
+            publisher.reconcile(self.worker, job, run_browser=verify, automatic=True)
+            info = publisher.attempt_for(self.worker, job)["verification"]
+            if minutes is not None:
+                self.assertEqual(self.current + timedelta(minutes=minutes), publisher.aware_time(info["next_at"]))
+                self.assertIsNone(publisher.reconcile(self.worker, job, run_browser=verify, automatic=True))
+                self.current += timedelta(minutes=minutes)
+        self.assertEqual(("exhausted", 6, None), (info["state"], info["count"], info["next_at"]))
+        self.assertIsNone(publisher.reconcile(self.worker, job, run_browser=verify, automatic=True))
+        result = publisher.submit(self.worker, job, lambda _: self.fail("unexpected duplicate submit"))
+        self.assertEqual("ACCEPTED", result["status"])
+
+    def test_invalid_version_releases_slot_and_replacement_keeps_link(self):
+        self.request()
+        intent = schedule.get_intent(self.worker, "W1")
+        intent.update(status="BLOCKED", reason="AI_FOCUS_NOT_CURRENT", daily_selection={"selection_reason": "fallback"})
+        schedule.save_intent(self.worker, intent)
+        self.due()
+        probe = {"job_id": "xhs-W2", "reset": intent["reset"]}
+        self.assertEqual([], schedule.reservations(self.worker, probe, self.account, self.current, plans=True))
+        self.assertEqual("xhs-W1", publisher.replacement_for(
+            self.worker, self.account, intent["plan"]["starts_at"][:10], intent["reset"], self.current))
+
+    def test_archive_retry_reuses_bound_receipt_without_another_platform_read(self):
+        self.accepted_attempt()
+        job = "xhs-W1"
+        with patch.object(publisher, "archive_receipt", side_effect=OSError("temporary archive failure")):
+            result = publisher.reconcile(
+                self.worker, job, run_browser=lambda _: self.verified_result(), automatic=True)
+        self.assertEqual("VERIFICATION_ATTEMPT_ERROR", result["reason"])
+        self.current += timedelta(minutes=5)
+        result = publisher.reconcile(self.worker, job,
+            run_browser=lambda _: self.fail("receipt is already verified"), automatic=True)
+        self.assertEqual("VERIFIED_PUBLIC", result["status"])
+        self.assertTrue(publisher.attempt_for(self.worker, job)["archived"])
 
     def test_reconcile_accepts_body_similarity_at_ninety_percent_and_archives(self):
         self.accepted_attempt()

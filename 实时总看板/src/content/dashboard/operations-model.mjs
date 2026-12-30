@@ -25,7 +25,7 @@ export const publicationState = {
   VERIFIED_PUBLIC: ["确认公开", "good"], PRE_RESET_TASK: ["重置前工单", "muted"],
 };
 export const needsVerification = job => ["ACCEPTED", "IN_REVIEW", "UNKNOWN"].includes(job.status);
-export const releaseIssue = job => ["BLOCKED_BEFORE_SUBMIT", "FAILED"].includes(job.status);
+export const releaseIssue = job => ["BLOCKED", "BLOCKED_BEFORE_SUBMIT", "FAILED"].includes(job.status);
 
 export function runtimeState(row) {
   if (row.state === "idle" && row.workHistory?.[0]?.code === "failed") return "failed";
@@ -65,6 +65,7 @@ export function contentIndex(snapshot, metrics = []) {
   const workKeys = new Map();
   const identities = new Map();
   const jobKeys = new Map();
+  const metricKeys = new Map();
   const flows = new Map();
 
   function add(key, field, value) {
@@ -157,7 +158,15 @@ export function contentIndex(snapshot, metrics = []) {
   }
   for (const metric of metrics) {
     const key = jobKeys.get(metric.publish_job_id);
-    if (key) add(key, "metrics", metric);
+    const object = metric.platform_content_id || metric.object_id;
+    if (metric.object_type !== "CONTENT" || !key || !object || !metric.receipt_ref) continue;
+    const archive = records.get(key)?.archives.find(row => row.work === metric.publish_job_id
+      && row.platform === metric.platform && row.account === metric.account_id
+      && row.platformObjectId === object && row.receiptRef === metric.receipt_ref);
+    if (archive) {
+      add(key, "metrics", metric);
+      metricKeys.set(metric.snapshot_ref, key);
+    }
   }
 
   const rows = [...records.values()].map(row => {
@@ -179,7 +188,8 @@ export function contentIndex(snapshot, metrics = []) {
       : row.plans.length ? "策划已回传" : row.topics.length ? "在正式题池" : "阶段待核实";
     return row;
   }).sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0));
-  return { rows, records, bound, jobKeys, archiveKeys: new Map(rows.flatMap(row => row.archives.map(archive => [archive.id, row.id]))) };
+  return { rows, records, bound, jobKeys, metricKeys,
+    archiveKeys: new Map(rows.flatMap(row => row.archives.map(archive => [archive.id, row.id]))) };
 }
 
 export function dailyPublished(archive, weekly, today) {

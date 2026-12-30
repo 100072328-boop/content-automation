@@ -34,6 +34,8 @@ PROGRESS_STEPS = {
     "WAIT_RESULT", "USER_ACTION",
 }
 USER_ACTION_REASONS = {"ACCOUNT_LOGIN_REQUIRED", "PLATFORM_VERIFICATION_REQUIRED", "BROWSER_CONTROL_REQUIRED"}
+VERIFY_BACKOFF = (5, 15, 45, 120, 240)
+MAX_MCP_RETRIES = 2
 DISPATCH_ERRORS = policy.EVIDENCE_ERRORS + (subprocess.TimeoutExpired,)
 
 
@@ -329,7 +331,10 @@ def checkpoint_actions(root, job_id, actions, token):
                 or record_digest != attempt["approval_sha256"] or job["policy_ref"] != grant["ref"]):
             raise Block("POLICY_DECISION_CHANGED")
         attempt["consumed"].extend(actions)
-        attempt["commit_at"] = current.isoformat()
+        if "media_upload" in actions:
+            attempt["media_uploaded_at"] = current.isoformat()
+        if "publish_submit" in actions:
+            attempt["commit_at"] = current.isoformat()
         write_json(path, attempt)
 
 
@@ -355,7 +360,7 @@ def submit(root, job_id, run_browser=browser, *, resume_draft=False):
             return _submit(root, job_id, run_browser, resume_draft=resume_draft)
 
 
-def _submit(root, job_id, run_browser, *, resume_draft=False):
+def _submit(root, job_id, run_browser, *, resume_draft=False, retry=False):
     ensure_publishable(root, job_id)
     previous = attempt_for(root, job_id)
     resume = None
@@ -402,7 +407,8 @@ def _submit(root, job_id, run_browser, *, resume_draft=False):
         if (staged["title"] != payload["title"] or staged["format"] != "image"
                 or [Path(name).name for name in staged["files"]] != payload["media"]):
             raise Block("PAYLOAD_CHANGED")
-        return browser_attempt(root, intent, job, grant, staged, current, run_browser, resume=resume)
+        return browser_attempt(root, intent, job, grant, staged, current, run_browser, resume=resume,
+                               retries=(previous or {}).get("submit_retries", 0) + int(retry or bool(resume)))
 
 
 def managed_job_id(work, job_id):
@@ -426,6 +432,18 @@ def match_details(result):
     if isinstance(rule, str) and rule:
         details["match_rule"] = rule
     return details
+
+
+def verified_publish_time(result, attempt, verified_at):
+    value = result.get("published_at")
+    submitted_at = attempt.get("commit_at")
+    if not isinstance(value, str) or not submitted_at:
+        return None
+    try:
+        published = aware_time(value)
+        return published.isoformat() if aware_time(submitted_at) <= published <= verified_at else None
+    except (ValueError, TypeError):
+        return None
 
 
 def attempt_result(attempt):
@@ -458,7 +476,7 @@ def mcp_attempt(root, options, author, run_browser):
         return {"status": "UNKNOWN", "reason": str(error)}
 
 
-def browser_attempt(root, intent, job, grant, staged, current, run_browser, *, resume=None):
+def browser_attempt(root, intent, job, grant, staged, current, run_browser, *, resume=None, retries=0):
     job_id = job["job_id"]
     approved = root / RUNTIME / "approved" / f"{job_id}.json"
     write_json(approved, job)
@@ -473,6 +491,8 @@ def browser_attempt(root, intent, job, grant, staged, current, run_browser, *, r
         "consumed": resume["consumed"] if resume else [],
         "steps": resume.get("steps", []) if resume else [],
         "capability": policy.fingerprint(token),
+        "submit_retries": retries,
+        "last_attempt_at": current.isoformat(),
     }
     write_json(path, saved)
     baseline = path.with_suffix(".baseline.json")
@@ -508,94 +528,148 @@ def browser_attempt(root, intent, job, grant, staged, current, run_browser, *, r
     return attempt_result(saved)
 
 
-def reconcile(root, job_id, note_id=None, run_browser=browser):
+def verification_due(attempt, current):
+    status = attempt["status"]
+    info = attempt.get("verification") or {}
+    if info.get("state") in {"manual", "exhausted"}:
+        return False
+    if status == "VERIFIED_PUBLIC":
+        return not attempt.get("archived") and (
+            not info.get("next_at") or current >= aware_time(info["next_at"]))
+    if (status not in IN_FLIGHT or attempt.get("reason") in USER_ACTION_REASONS
+            or ("consumed" in attempt and not schedule.submitted(attempt))):
+        return False
+    stored = info.get("next_at")
+    checked = attempt.get("last_checked_at")
+    return current >= aware_time(stored) if stored else (
+        not checked or current >= aware_time(checked) + timedelta(minutes=VERIFY_BACKOFF[0]))
+
+
+def verify_with_backoff(root, job_id, run_browser, gate):
+    attempt = attempt_for(root, job_id)
+    current = now()
+    if not attempt or not verification_due(attempt, current):
+        return None
+    path = attempt_path(root, job_id)
+    count = (attempt.get("verification") or {}).get("count", 0) + 1
+    delay = VERIFY_BACKOFF[min(count - 1, len(VERIFY_BACKOFF) - 1)]
+    # Reserve the retry before opening the browser so a worker crash still respects backoff.
+    history = list((attempt.get("verification") or {}).get("history", []))[-len(VERIFY_BACKOFF):]
+    history.append({"at": current.isoformat(), "result": "started"})
+    info = {"state": "pending", "count": count, "checked_at": current.isoformat(),
+            "next_at": (current + timedelta(minutes=delay)).isoformat(), "history": history}
+    if count >= len(VERIFY_BACKOFF) + 1:
+        info.update(state="exhausted", next_at=None)
+    write_json(path, {**attempt, "verification": info})
+    try:
+        result = reconcile_locked(root, job_id, None, run_browser, gate)
+    except DISPATCH_ERRORS:
+        result = {"job_id": job_id, "status": "UNKNOWN", "reason": "VERIFICATION_ATTEMPT_ERROR"}
+    latest = attempt_for(root, job_id)
+    reason = result.get("reason")
+    history[-1].update(result=result.get("status"), reason=reason)
+    if result.get("status") in {"VERIFIED_PUBLIC", "FAILED"}:
+        info.update(state="resolved", next_at=None)
+    elif reason in USER_ACTION_REASONS or reason in {"BASELINE_MISSING", "PRE_RESET_TASK"}:
+        info.update(state="manual", next_at=None)
+    write_json(path, {**latest, "verification": info})
+    return result
+
+
+def reconcile(root, job_id, note_id=None, run_browser=browser, *, automatic=False):
     gate = ProjectGate(root)
     with gate.work() as running:
         if not running:
             raise ValueError("项目已暂停，回执登记与归档等待恢复")
         with file_lock(root / RUNTIME / "browser.lock", fcntl.LOCK_EX):
-            job, digest, _ = local_job(root, job_id)
-            attempt = root / RUNTIME / "attempts" / f"{job_id}.json"
-            current, _ = read_json(confined(attempt.parent, attempt))
-            if current["approval_sha256"] != digest:
-                raise ValueError("核准任务与原提交不符")
-            reset = gate.state()["lastResetAt"]
-            receipt_path = RECEIPTS / f"xhs-{job_id}.json"
-            has_receipt = (root / receipt_path).is_file()
-            submitted = (current.get("commit_at") or "publish_submit" in current.get("consumed", [])
-                         or current["status"] in {"ACCEPTED", "IN_REVIEW", "VERIFIED_PUBLIC"})
-            if reset and aware_time(job["approved_at"]) <= aware_time(reset) and not (has_receipt or submitted):
-                return {"job_id": job_id, "status": "BLOCKED", "reason": "PRE_RESET_TASK"}
-            if has_receipt:
-                receipt, _ = read_json(confined(root / RECEIPTS, root / receipt_path))
-                if any(receipt.get(key) != job[job_key] for key, job_key in (
-                        ("publish_job_id", "job_id"), ("account_id", "account_id"), ("platform", "platform"),
-                        ("package_manifest", "package_manifest"), ("package_sha256", "package_sha256"))):
-                    raise ValueError("既有回执与当前核准任务不符")
-                matched = match_details(current)
-            else:
-                if current["status"] not in IN_FLIGHT:
-                    raise ValueError("此任务未进入提交状态")
-                baseline_path = attempt.with_suffix(".baseline.json")
-                if not baseline_path.is_file():
-                    write_json(attempt, {**current, "status": "UNKNOWN", "reason": "BASELINE_MISSING",
-                                         "last_checked_at": now().isoformat()})
-                    return {"job_id": job_id, "status": "UNKNOWN", "reason": "BASELINE_MISSING"}
-                baseline, _ = read_json(confined(attempt.parent, baseline_path))
-                if (not isinstance(baseline, list)
-                        or any(not isinstance(item, str) or not XHS_ID.fullmatch(item) for item in baseline)):
-                    raise ValueError("提交前的笔记记录无效")
-                if note_id is not None and not XHS_ID.fullmatch(note_id):
-                    raise ValueError("小红书笔记 ID 无效")
-                result = run_browser({"action": "reconcile", "account": job["browser_account"],
-                                      "author": job["author_id"], "title": current["title"],
-                                      "body": job["body"], "baseline": baseline, "noteId": note_id})
-                matched = match_details(result)
-                if result.get("status") == "VERIFIED_PUBLIC" and "match_rule" in result:
-                    if (matched.get("match_rule") != MATCH_RULE
-                            or matched.get("author_match") is not True
-                            or matched.get("title_match") is not True
-                            or matched.get("body_match") is not True
-                            or matched.get("body_similarity", -1) < MATCH_THRESHOLD):
-                        result = {**result, "status": "UNKNOWN", "reason": "PUBLIC_MATCH_RULE_NOT_MET"}
-                if result.get("status") != "VERIFIED_PUBLIC":
-                    status = result.get("status")
-                    if status not in {"ACCEPTED", "IN_REVIEW", "FAILED"}:
-                        status = current["status"] if current["status"] in {"ACCEPTED", "IN_REVIEW"} else "UNKNOWN"
-                    reason = result.get("reason")
-                    current.update(status=status, reason=reason, reconcile_reason=reason,
-                                   last_checked_at=now().isoformat(), **matched)
-                    write_json(attempt, current)
-                    return attempt_result(current)
-                identifier = result["note_id"]
-                if not XHS_ID.fullmatch(identifier) or identifier in baseline:
-                    raise ValueError("公开笔记与本次发布不匹配")
-                evidence = {
-                    "source": "xiaohongshu_public_note_view",
-                    "author_id": job["author_id"], "note_id": identifier,
-                    "title": current["title"], "body_sha256": sha256(job["body"].encode()).hexdigest(),
-                    "verified_at": now().isoformat(), **matched,
-                }
-                evidence_path = RUNTIME / "evidence" / f"{job_id}.json"
-                receipt = {
-                    "schema_version": "1.0", "environment": "production", "project_id": PROJECT,
-                    "publication_status": "VERIFIED_PUBLIC", "account_id": job["account_id"],
-                    "platform": "xiaohongshu", "publish_job_id": job_id, "receipt_ref": receipt_path.as_posix(),
-                    "content_ref": job["content_ref"], "platform_content_id": identifier,
-                    "public_evidence_ref": evidence_path.as_posix(), "verified_at": evidence["verified_at"],
-                    "published_at": None, "public_url": f"https://www.xiaohongshu.com/explore/{identifier}",
-                    "package_manifest": job["package_manifest"], "package_sha256": job["package_sha256"],
-                }
-                # Commit the evidence before making the outbox receipt visible to the archiver.
-                write_json(root / evidence_path, evidence)
-                write_json(root / receipt_path, receipt)
-            archived = archive_receipt(root, receipt_path)
-            current.update(status="VERIFIED_PUBLIC", archived=True, reason=None,
-                           reconcile_reason=None, **matched)
-            write_json(attempt, current)
-            return {"job_id": job_id, "status": "VERIFIED_PUBLIC", "receipt": str(receipt_path),
-                    "archive": archived, **matched}
+            if automatic:
+                return verify_with_backoff(root, job_id, run_browser, gate)
+            return reconcile_locked(root, job_id, note_id, run_browser, gate)
 
+
+def reconcile_locked(root, job_id, note_id, run_browser, gate):
+    job, digest, _ = local_job(root, job_id)
+    attempt = root / RUNTIME / "attempts" / f"{job_id}.json"
+    current, _ = read_json(confined(attempt.parent, attempt))
+    if current["approval_sha256"] != digest:
+        raise ValueError("核准任务与原提交不符")
+    reset = gate.state()["lastResetAt"]
+    receipt_path = RECEIPTS / f"xhs-{job_id}.json"
+    has_receipt = (root / receipt_path).is_file()
+    submitted = schedule.submitted(current)
+    if reset and aware_time(job["approved_at"]) <= aware_time(reset) and not (has_receipt or submitted):
+        return {"job_id": job_id, "status": "BLOCKED", "reason": "PRE_RESET_TASK"}
+    if has_receipt:
+        receipt, _ = read_json(confined(root / RECEIPTS, root / receipt_path))
+        if any(receipt.get(key) != job[job_key] for key, job_key in (
+                ("publish_job_id", "job_id"), ("account_id", "account_id"), ("platform", "platform"),
+                ("package_manifest", "package_manifest"), ("package_sha256", "package_sha256"))):
+            raise ValueError("既有回执与当前核准任务不符")
+        matched = match_details(current)
+    else:
+        if current["status"] not in IN_FLIGHT or ("consumed" in current and not submitted):
+            raise ValueError("此任务未进入提交状态")
+        baseline_path = attempt.with_suffix(".baseline.json")
+        if not baseline_path.is_file():
+            write_json(attempt, {**current, "status": "UNKNOWN", "reason": "BASELINE_MISSING",
+                                 "last_checked_at": now().isoformat()})
+            return {"job_id": job_id, "status": "UNKNOWN", "reason": "BASELINE_MISSING"}
+        baseline, _ = read_json(confined(attempt.parent, baseline_path))
+        if (not isinstance(baseline, list)
+                or any(not isinstance(item, str) or not XHS_ID.fullmatch(item) for item in baseline)):
+            raise ValueError("提交前的笔记记录无效")
+        if note_id is not None and not XHS_ID.fullmatch(note_id):
+            raise ValueError("小红书笔记 ID 无效")
+        result = run_browser({"action": "reconcile", "account": job["browser_account"],
+                              "author": job["author_id"], "title": current["title"],
+                              "body": job["body"], "baseline": baseline, "noteId": note_id})
+        matched = match_details(result)
+        if result.get("status") == "VERIFIED_PUBLIC" and "match_rule" in result:
+            if (matched.get("match_rule") != MATCH_RULE
+                    or matched.get("author_match") is not True
+                    or matched.get("title_match") is not True
+                    or matched.get("body_match") is not True
+                    or matched.get("body_similarity", -1) < MATCH_THRESHOLD):
+                result = {**result, "status": "UNKNOWN", "reason": "PUBLIC_MATCH_RULE_NOT_MET"}
+        if result.get("status") != "VERIFIED_PUBLIC":
+            status = result.get("status")
+            if status not in {"ACCEPTED", "IN_REVIEW", "FAILED"}:
+                status = current["status"] if current["status"] in {"ACCEPTED", "IN_REVIEW"} else "UNKNOWN"
+            reason = result.get("reason")
+            current.update(status=status, reason=reason, reconcile_reason=reason,
+                           last_checked_at=now().isoformat(), **matched)
+            write_json(attempt, current)
+            return attempt_result(current)
+        identifier = result["note_id"]
+        if not XHS_ID.fullmatch(identifier) or identifier in baseline:
+            raise ValueError("公开笔记与本次发布不匹配")
+        verified_at = now()
+        published_at = verified_publish_time(result, current, verified_at)
+        evidence = {
+            "source": "xiaohongshu_public_note_view",
+            "author_id": job["author_id"], "note_id": identifier,
+            "title": current["title"], "body_sha256": sha256(job["body"].encode()).hexdigest(),
+            "verified_at": verified_at.isoformat(), "source_published_at": published_at, **matched,
+        }
+        evidence_path = RUNTIME / "evidence" / f"{job_id}.json"
+        receipt = {
+            "schema_version": "1.0", "environment": "production", "project_id": PROJECT,
+            "publication_status": "VERIFIED_PUBLIC", "account_id": job["account_id"],
+            "platform": "xiaohongshu", "publish_job_id": job_id, "receipt_ref": receipt_path.as_posix(),
+            "content_ref": job["content_ref"], "platform_content_id": identifier,
+            "public_evidence_ref": evidence_path.as_posix(), "verified_at": evidence["verified_at"],
+            "published_at": published_at, "public_url": f"https://www.xiaohongshu.com/explore/{identifier}",
+            "package_manifest": job["package_manifest"], "package_sha256": job["package_sha256"],
+        }
+        # Commit the evidence before making the outbox receipt visible to the archiver.
+        write_json(root / evidence_path, evidence)
+        write_json(root / receipt_path, receipt)
+    archived = archive_receipt(root, receipt_path)
+    current.update(status="VERIFIED_PUBLIC", archived=True, reason=None,
+                   reconcile_reason=None, **matched)
+    write_json(attempt, current)
+    return {"job_id": job_id, "status": "VERIFIED_PUBLIC", "receipt": str(receipt_path),
+            "archive": archived, **matched}
 
 def daily_pick(root, worker, *, preview=False, nonblocking=False):
     from .xhs_daily import shortlist
@@ -616,25 +690,58 @@ def daily_pick(root, worker, *, preview=False, nonblocking=False):
             enabled = account.get("auto_select_daily") is True
             result["automatic_intake"] = enabled
             if enabled and result["status"] == "ready":
-                selected = result["recommended"]
-                if aware_time(selected["decision_not_before"]) > current:
-                    result["status"] = "waiting_for_fallback"
-                elif aware_time(selected["starts_at"]) > current + timedelta(minutes=5):
-                    result["status"] = "waiting_for_window"
-                else:
-                    result["registration"] = register_intent(root, worker, selected["work"], account["id"],
-                        None, False, gate.state()["lastResetAt"], current, auto_selection=selected)
-                    if result["registration"]["status"] == "SCHEDULED":
-                        result["status"] = "registered"
+                generation = gate.state()["lastResetAt"]
+                replaces = replacement_for(worker, account, result["date"], generation, current)
+                for selected in result["candidates"]:
+                    if aware_time(selected["decision_not_before"]) > current:
+                        result["status"] = "waiting_for_fallback"
+                        break
+                    if aware_time(selected["starts_at"]) > current + timedelta(minutes=5):
+                        result["status"] = "waiting_for_window"
+                        break
+                    selection = {**selected, "replaces": replaces} if replaces else selected
+                    registration = register_intent(root, worker, selected["work"], account["id"],
+                                                    None, False, generation, current, auto_selection=selection)
+                    result["registration"] = registration
+                    if registration["status"] == "SCHEDULED":
+                        result.update(status="registered", recommended=selection)
                         result["reserved"] += 1
                         result["remaining"] -= 1
-                    else:
-                        result["status"] = "registration_blocked"
+                        break
+                    result["status"] = "registration_blocked"
+                    result["excluded"].append({"work": selected["work"], "flow": selected["flow"],
+                                               "reason": registration.get("reason")})
             result["checked_at"] = current.isoformat()
             result["reset"] = gate.state()["lastResetAt"]
             write_json(worker / RUNTIME / "daily-selection.json", result)
             return result
 
+
+
+def replacement_for(worker, account, date, generation, current):
+    """Associate a new plan with one failed same-day automatic slot, after release."""
+    rows = schedule.intents(worker)
+    referenced = {(item.get("daily_selection") or {}).get("replaces") for item in rows
+                  if item.get("status") == "SCHEDULED"}
+    released = []
+    for row in rows:
+        job_id = row["job_id"]
+        plan = row.get("plan")
+        if (not row.get("daily_selection") or not plan or row["reset"] != generation
+                or plan["account_id"] != account["id"] or plan["starts_at"][:10] != date or job_id in referenced):
+            continue
+        attempt = attempt_for(worker, job_id)
+        if attempt:
+            due = schedule.draft_retry_at(attempt, plan)
+            blocked = (attempt["status"] == "BLOCKED_BEFORE_SUBMIT" and "consumed" in attempt
+                       and "publish_submit" not in attempt["consumed"] and
+                       (current >= aware_time(plan["expires_at"]) or
+                        (bool(attempt["consumed"]) and not due)))
+        else:
+            blocked = row["status"] == "BLOCKED" and row.get("reason") in schedule.FINAL_CONTENT_BLOCKS
+        if blocked:
+            released.append((plan["starts_at"], job_id))
+    return max(released)[1] if released else None
 
 
 def main():
@@ -732,9 +839,28 @@ def dispatch(root):
                     if intent["reset"] != gate.state()["lastResetAt"]:
                         continue
                     attempt = attempt_for(root, job_id)
-                    if attempt and not (attempt["status"] == "BLOCKED_BEFORE_SUBMIT"
-                                        and not attempt["consumed"] and attempt["reason"] in mcp.RETRYABLE
-                                        and attempt.get("decision", {}).get("channel") == policy.MCP_CHANNEL):
+                    if (attempt and attempt["status"] == "SUBMITTING" and "consumed" in attempt
+                            and not schedule.submitted(attempt)):
+                        attempt.update(status="BLOCKED_BEFORE_SUBMIT", reason="INTERRUPTED_BEFORE_SUBMIT")
+                        attempt.pop("capability", None)
+                        write_json(attempt_path(root, job_id), attempt)
+                        results.append(attempt_result(attempt))
+                        continue
+                    if attempt:
+                        retry_at = schedule.draft_retry_at(attempt, intent.get("plan"))
+                        if (retry_at and retry_at <= current < aware_time(intent["plan"]["expires_at"])
+                                and not intent.get("immediate")
+                                and attempt.get("decision", {}).get("channel") == policy.CHANNEL):
+                            results.append(_submit(root, job_id, browser, resume_draft=True))
+                        elif (attempt["status"] == "BLOCKED_BEFORE_SUBMIT" and not attempt.get("consumed")
+                              and attempt.get("reason") in mcp.RETRYABLE
+                              and attempt.get("decision", {}).get("channel") == policy.MCP_CHANNEL
+                              and attempt.get("submit_retries", 0) < MAX_MCP_RETRIES and intent.get("plan")
+                              and not intent.get("immediate")
+                              and aware_time(attempt.get("last_attempt_at") or attempt["attempted_at"])
+                              + timedelta(minutes=2 ** attempt.get("submit_retries", 0)) <= current
+                              < aware_time(intent["plan"]["expires_at"])):
+                            results.append(_submit(root, job_id, browser, retry=True))
                         continue
                     before = (intent["status"], intent.get("reason"), intent["plan"])
                     if prepare(root, intent, current) and aware_time(intent["plan"]["starts_at"]) <= now():
@@ -743,19 +869,24 @@ def dispatch(root):
                         results.append(schedule.summary(root, intent))
                 except DISPATCH_ERRORS as error:
                     results.append({"job_id": job_id, "status": "BLOCKED", "reason": str(error)})
-    for path in sorted((root / schedule.ATTEMPTS).glob("*.json")):
+    due = []
+    for path in sorted((root / schedule.ATTEMPTS).glob("xhs-W*.json")):
         if path.name.endswith(".baseline.json"):
             continue
-        job_id = path.stem
         try:
-            state = attempt_for(root, job_id)
-            status = state["status"]
-            if state.get("reason") in USER_ACTION_REASONS:
-                continue
-            if status in IN_FLIGHT or (status == "VERIFIED_PUBLIC" and not state.get("archived")):
-                checked = state.get("last_checked_at")
-                if not checked or (now() - aware_time(checked)).total_seconds() >= 300:
-                    results.append(reconcile(root, job_id))
+            state = attempt_for(root, path.stem)
+            if state and verification_due(state, now()):
+                verification = state.get("verification") or {}
+                due.append((verification.get("checked_at") or state.get("last_checked_at") or "",
+                            path.stem))
+        except DISPATCH_ERRORS as error:
+            results.append({"job_id": path.stem, "status": "BLOCKED", "reason": str(error)})
+    if due:
+        job_id = min(due)[1]
+        try:
+            result = reconcile(root, job_id, automatic=True)
+            if result:
+                results.append(result)
         except DISPATCH_ERRORS as error:
             results.append({"job_id": job_id, "status": "BLOCKED", "reason": str(error)})
     return results

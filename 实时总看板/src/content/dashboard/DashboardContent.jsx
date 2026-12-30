@@ -3,8 +3,9 @@ import { Icon } from "../../data-app-public.jsx";
 import { ContentCenter, ContentDetail, SignalDetail } from "./ContentCenter.jsx";
 import { DataDashboardPage, MetricDetail, OptimizationDetail, ReviewDetail } from "./DataDashboardPage.jsx";
 import { AlertDetail, BotDetail, BotWorkbench, MonitorCenter, OverviewPage, RecoveryDetail, alertGroups } from "./OperationsPages.jsx";
-import { PublishingCenter, SelectionDetail } from "./PublishingCenter.jsx";
-import { Drawer, Empty, Fields, Link, Panel, Tabs, Tag, When, sections, useReadOnly, useRoute } from "./OperationsUI.jsx";
+import { JobDetail, PublishingCenter, SelectionDetail } from "./PublishingCenter.jsx";
+import { RecoveryProgress } from "./OperatingUpgrade.jsx";
+import { Drawer, Empty, Fields, Link, Panel, Tabs, Tag, When, sections, useReadOnly, useRoute, useViewState } from "./OperationsUI.jsx";
 import { ProjectControls } from "./ProjectControls.jsx";
 import { IssueDetails, issueKey } from "./WeeklyIssuePanel.jsx";
 import { contentIndex, dateKey, stamp } from "./operations-model.mjs";
@@ -43,7 +44,7 @@ function Sidebar({ route, collapsed, onCollapse }) {
   </aside>;
 }
 
-function Topbar({ snapshot, resource, authorized, monitoring }) {
+function Topbar({ snapshot, resource, authorized, monitoring, insight }) {
   const [control, tone] = controlLabels[snapshot?.control?.mode] || ["项目状态待核实", "muted"];
   const outage = snapshot?.sources?.some(source => ["offline", "unavailable"].includes(source.state));
   const connection = resource.error ? "连接中断" : !snapshot ? "正在连接" : outage ? "部分来源中断" : "数据已连接";
@@ -51,6 +52,7 @@ function Topbar({ snapshot, resource, authorized, monitoring }) {
     resource.refresh();
     authorized.refresh();
     monitoring.refresh();
+    insight.refresh();
   }
   return <header className="od-topbar">
     <div className="od-project" title={snapshot?.project}>AI 科技 B 端试点</div>
@@ -122,6 +124,10 @@ function DrawerContent({ route, snapshot, index, monitor, authorized, learning }
     title = id;
     subtitle = "自动精选";
     body = <SelectionDetail work={id} selection={snapshot.stages.find(row => row.id === "publish")?.dailySelection} />;
+  } else if (kind === "publication") {
+    data = snapshot.stages.find(row => row.id === "publish")?.publicationHistory?.find(job => job.job_id === id);
+    title = data?.title || id;
+    subtitle = "发布与异常处置";
   } else if (kind === "review") {
     data = learning.data?.reviews?.find(item => item.id === id);
     subtitle = "运营复盘";
@@ -149,8 +155,13 @@ function DrawerContent({ route, snapshot, index, monitor, authorized, learning }
     if (kind === "log") body = <Fields items={[["时间", <When value={data.at} />], ["结果", data.detail], ["环节", data.stage]]} />;
     if (kind === "review") body = <ReviewDetail row={data} />;
     if (kind === "optimization") body = <OptimizationDetail row={data} />;
+    if (kind === "publication") {
+      const content = index.jobKeys.get(id);
+      body = <><JobDetail job={data} /><RecoveryProgress job={data} route={route} at={snapshot.generatedAt} />
+        {content && <button className="od-button" type="button" onClick={() => route.open("content", content)}>查看内容与质检</button>}</>;
+    }
     if (kind === "metric") {
-      const contentId = index.jobKeys.get(data.publish_job_id);
+      const contentId = index.metricKeys.get(data.snapshot_ref);
       body = <MetricDetail item={data} onContent={contentId ? () => route.open("content", contentId) : undefined} />;
     }
   }
@@ -163,14 +174,21 @@ function DrawerContent({ route, snapshot, index, monitor, authorized, learning }
 
 export function DashboardContent() {
   const route = useRoute();
+  const [view, setView] = useViewState("operating-period", { period: "today" });
+  const period = view.period;
+  const setPeriod = period => setView({ period });
   const resource = useReadOnly(overviewEndpoint, { interval: 5000, validate: validateOverview });
   const snapshot = resource.data;
   const monitoring = useReadOnly(route.page === "monitoring" || ["closedAlert", "source"].includes(route.params.get("detail"))
     ? "/api/dashboard/monitor-details" : null, { interval: 30000 });
-  const authorized = useReadOnly(route.page === "analytics" || route.page === "overview" ||
+  const authorized = useReadOnly(route.page === "analytics" ||
     ["content", "metric"].includes(route.params.get("detail")) ? "/api/dashboard/authorized-metrics" : null, { interval: 30000 });
-  const learning = useReadOnly(route.page === "analytics" && ["review", "changes"].includes(route.tab)
+  const learning = useReadOnly((route.page === "analytics" && ["review", "changes"].includes(route.tab)) ||
+    ["review", "optimization"].includes(route.params.get("detail"))
     ? "/api/dashboard/learning-records" : null, { interval: 30000 });
+  const insight = useReadOnly(["overview", "publishing"].includes(route.page) ||
+    route.page === "bots" && route.params.get("view") === "usage"
+    ? `/api/dashboard/operating-insights?period=${period}` : null, { interval: 45000 });
   const index = useMemo(() => contentIndex(snapshot, authorized.data?.items), [snapshot, authorized.data]);
   const [collapsed, setCollapsed] = useState(() => window.innerWidth < 880);
   const scroll = useRef(null);
@@ -182,12 +200,12 @@ export function DashboardContent() {
     scroll.current.scrollTop = savedScroll.current[viewKey] || 0;
   }, [viewKey]);
 
-  const common = { snapshot, route, index, authorized, learning };
+  const common = { snapshot, route, index, authorized, learning, insight, period, setPeriod };
   return <div className="ops-dashboard od-shell notranslate" lang="zh-CN" translate="no" data-dashboard-layout="viewport"
     data-collapsed={collapsed}>
     <Sidebar route={route} collapsed={collapsed} onCollapse={() => setCollapsed(value => !value)} />
     <div className="od-workspace">
-      <Topbar snapshot={snapshot} resource={resource} authorized={authorized} monitoring={monitoring} />
+      <Topbar snapshot={snapshot} resource={resource} authorized={authorized} monitoring={monitoring} insight={insight} />
       <div className="od-scroll" ref={scroll} onScroll={event => { savedScroll.current[viewKey] = event.currentTarget.scrollTop; }}>
         <div className="od-page">
           <header className="od-page-head"><h1>{route.label}</h1>

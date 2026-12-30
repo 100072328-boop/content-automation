@@ -16,8 +16,12 @@ test("exact FLOW, work, quality and publication links lead to one record", () =>
         packageIdentity: "version", code: "QUALITY_CLEAR" }] },
       { id: "publish", publicationHistory: [{ work: "W637", job_id: "xhs-W637", quality_ref: "W640", status: "VERIFIED_PUBLIC" }] },
     ],
-    publishedArchive: [{ id: "version", work: "xhs-W637", sourceWork: "#W637", flow, title: "公开作品" }],
-  }, [{ snapshot_ref: "stats", publish_job_id: "xhs-W637" }]);
+    publishedArchive: [{ id: "version", work: "xhs-W637", sourceWork: "#W637", flow, title: "公开作品",
+      platform: "xiaohongshu", account: "bound", platformObjectId: "note", receiptRef: "receipt" }],
+  }, [{ snapshot_ref: "stats", publish_job_id: "xhs-W637", object_type: "CONTENT", object_id: "note",
+    account_id: "bound", platform: "xiaohongshu", receipt_ref: "receipt" },
+  { snapshot_ref: "wrong-account", publish_job_id: "xhs-W637", object_type: "CONTENT", object_id: "note",
+    account_id: "other", platform: "xiaohongshu", receipt_ref: "receipt" }]);
   assert.equal(index.rows.length, 1);
   const row = index.rows[0];
   assert.equal(row.id, flow);

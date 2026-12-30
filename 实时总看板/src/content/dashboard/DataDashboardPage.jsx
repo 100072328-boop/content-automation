@@ -1,5 +1,5 @@
 import React from "react";
-import { DetailSection, Empty, Fields, Panel, Records, SelectFilter, Tag, When, useReadOnly, useViewState } from "./OperationsUI.jsx";
+import { DetailSection, Empty, Fields, Panel, RecordTable, Records, SelectFilter, Tag, When, useReadOnly, useViewState } from "./OperationsUI.jsx";
 import { dateKey, number, platformName } from "./operations-model.mjs";
 
 export const DATA_ROUTE = "#/data-dashboard";
@@ -71,20 +71,41 @@ const actions = {
   previously_evaluated: "该版本已评估",
 };
 
+const evaluationReasons = {
+  matched_samples_pending: "等待足够的同口径作品", nonnegative_change: "观察到的相对表现未下降",
+  negative_change: "可比作品的相对表现下降", insufficient_samples_at_deadline: "观察期结束，样本仍不足",
+};
+
 export function ReviewDetail({ row }) {
-  return <DetailSection title="选题回看范围">
+  return <><DetailSection title="选题回看范围">
     <Fields items={[["周期", cycles[row.cycle]], ["统计期", row.period], ["生成时间", <When value={row.at} />],
       ["关联选题", row.linked], ["可比样本", row.comparable], ["策略版本", row.strategy],
-      ["评估结论", actions[row.action]], ["出版效果归因", "关联观察，标题、封面、正文、制作及分发影响需结合各自证据核对"]]} />
-  </DetailSection>;
+      ["评估结论", actions[row.action] || "观察中"], ["试验匹配样本", row.trial?.matched_trial_posts],
+      ["相对表现中位变化", row.trial?.median_change], ["评估依据", evaluationReasons[row.trial?.reason]],
+      ["前版", row.trial?.parent], ["所需匹配样本", row.trial?.required_trial_posts],
+      ["观察开始", row.trial?.started_at && <When value={row.trial.started_at} />],
+      ["观察截止", row.trial?.deadline && <When value={row.trial.deadline} />],
+      ["出版效果归因", "关联观察，标题、封面、正文、制作及分发影响需结合各自证据核对"]]} />
+  </DetailSection>
+    {!!row.outcomes?.length && <DetailSection title="关联作品与真实效果"><RecordTable rows={row.outcomes.map(item => ({ ...item, id: `${item.flow}:${item.snapshot}` }))}
+      columns={[["内容标识", item => item.flow], ["账号与形式", item => item.profile],
+        ["窗口", item => item.window], ["相对表现", item => number(item.effect)], ["授权快照", item => item.snapshot]]} /></DetailSection>}
+    {!!row.patterns?.length && <DetailSection title="可比选题表现"><RecordTable rows={row.patterns.map(item => ({ ...item, id: `${item.profile}:${item.window}:${item.kind}` }))}
+      columns={[["账号与形式", item => item.profile], ["窗口", item => item.window], ["方向", item => item.kind],
+        ["样本数", item => item.samples], ["相对表现", item => number(item.relative_response)]]} /></DetailSection>}
+  </>;
 }
 
 export function OptimizationDetail({ row }) {
   return <DetailSection title="方法或策略版本">
     <Fields items={[["版本", row.version], ["上版", row.parent], ["环节", row.role || "选题管理"],
       ["登记时间", <When value={row.at || row.created_at} />], ["状态", row.state ? optimizationLabels[row.state] : row.active ? "当前方法" : "历史方法"],
-      ["盲评案例数", row.cases], ["适用范围", row.scope], ["评估边界", row.limitations]]} />
+      ["盲评案例数", row.cases], ["评估题集版本", row.fixture], ["适用范围", row.scope], ["评估边界", row.limitations]]} />
     {row.method && <p>{row.method}</p>}
+    {row.shifts && <RecordTable rows={Object.entries(row.shifts).map(([id, shifts]) => ({ id, shifts }))} columns={[
+      ["账号与形式", item => item.id], ["方向调整", item =>
+        Object.entries(item.shifts).map(([kind, shift]) => `${kind} ${number(shift)}`).join(" · ")],
+    ]} />}
   </DetailSection>;
 }
 
@@ -95,7 +116,7 @@ function LearningRecords({ route, learning, snapshot }) {
   const rows = (review ? model?.reviews || [] : [...(model?.strategies || []), ...(model?.methods || [])].map(row => ({
     ...row, id: row.version, at: row.created_at || row.at,
   }))).map(row => ({ ...row, title: review ? `${cycles[row.cycle] || row.cycle} · ${row.period}` : row.method || row.version }));
-  return <Panel title={review ? "运营复盘" : "优化记录"} caption={review ? "选题运营回看 · 同口径可比样本"
+  return <div className="od-stack"><Panel title={review ? "运营复盘" : "优化记录"} caption={review ? "选题运营回看 · 同口径可比样本"
     : "选题策略和策划、图文方法版本"}>
     {rows.length ? <Records stateKey={`data-learning-${route.tab}`} rows={rows}
       label={review ? "搜索复盘周期或策略版本" : "搜索版本或方法"}
@@ -113,7 +134,14 @@ function LearningRecords({ route, learning, snapshot }) {
       </Empty>}
     <div className="od-note"><span>{review ? `授权指标：${stages.metrics?.business || "待核实"}` :
       `平台策略回写：${stages.optimize?.business || "待核实"}`}</span></div>
-  </Panel>;
+  </Panel>
+    {!review && <Panel title="最近学习到的内容" caption="候选经验与实际生效版本分别记录">
+      <RecordTable rows={model?.cases || []} empty={learning.busy ? "正在读取案例账本" : "暂无可读案例"}
+        columns={[["案例", row => <><strong>{row.source_title || "内部案例"}</strong><small>{row.role}</small></>],
+          ["发现与方法", row => <>{row.weakness || "问题待记录"}{row.method && <small>{row.method}</small>}</>],
+          ["业务效果", row => row.effect_evidence || "尚待验证"], ["收录", row => <When value={row.at} />]]} />
+    </Panel>}
+  </div>;
 }
 
 export function DataDashboardPage({ route, index, snapshot, authorized, learning }) {

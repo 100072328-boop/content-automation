@@ -5,6 +5,7 @@ import { CollectionRuns, StageDetails, Trend } from "./StageDetails.jsx";
 import { businessLabels, businessState, botGroups, dateKey, dailyPublished, needsVerification, number,
   releaseIssue, runtimeLabels, runtimeState, stamp, tones } from "./operations-model.mjs";
 import { reasonLabel } from "./PublishingCenter.jsx";
+import { OperatingBrief, OperatingDecisions, PeriodResults, UsagePanel } from "./OperatingUpgrade.jsx";
 
 const severity = { critical: ["严重", "bad"], warning: ["重要", "warn"], info: ["提醒", "accent"], record: ["记录", "muted"] };
 const alertTone = value => severity[value] || severity.record;
@@ -34,7 +35,7 @@ function listSum(rows, predicate) {
   return rows ? rows.filter(predicate).length : null;
 }
 
-export function OverviewPage({ snapshot, route, index, authorized }) {
+export function OverviewPage({ snapshot, route, insight, period, setPeriod }) {
   const stages = Object.fromEntries(snapshot.stages.map(row => [row.id, row]));
   const { metrics = {}, topics, publishedArchive: archive, wechatWeekly: weekly } = snapshot;
   const jobs = stages.publish?.publicationHistory || stages.publish?.publicationJobs;
@@ -42,8 +43,7 @@ export function OverviewPage({ snapshot, route, index, authorized }) {
   const publishKnown = snapshot.sources.some(source => source.id === "publish" && source.state === "ok");
   const todayJobs = jobs?.filter(job => dateKey(job.starts_at) === today && job.status !== "PRE_RESET_TASK");
   const verified = dailyPublished(archive, weekly, today);
-  const wechatCount = verified.issues.reduce((sum, item) => sum + (item.published_articles?.length || 0), 0);
-  const scheduled = listSum(todayJobs, () => true);
+  const scheduled = todayJobs?.filter(job => job.status === "SCHEDULED");
   const pending = listSum(jobs, needsVerification);
   const articles = stages.article?.graphicPreviews;
   const videos = stages.video?.videoPreviews;
@@ -52,6 +52,7 @@ export function OverviewPage({ snapshot, route, index, authorized }) {
   const passed = listSum(deliverables, item => item.qualityPassed);
   const rework = listSum(deliverables, item => item.qualityStatus === "退回返工");
   const waiting = metrics.businessWaiting;
+  const checks = insight.data?.decision;
   const manualAlerts = alertGroups(snapshot).filter(group =>
     ["publish", "analysis", "wechat-weekly"].includes(group.stage) ||
     group.stage === "monitor" && /manual_intervention|publication_uncertain|daily_production_shortfall|completed_without_valid_result/.test(group.id));
@@ -60,7 +61,7 @@ export function OverviewPage({ snapshot, route, index, authorized }) {
   const jobRefs = new Set(releaseAttention.map(job => job.work));
   const attention = [...releaseAttention.map(job => ({
     id: job.job_id, title: job.title || job.job_id, label: reasonLabel(job.reason) || "发布回执待核对",
-    tone: "bad", action: () => route.open("content", index.jobKeys.get(job.job_id)),
+    tone: "bad", action: () => route.open("publication", job.job_id),
   })), ...manualAlerts.map(group => {
     const items = group.items.filter(item => !jobRefs.has(item.work) || !group.id.includes("publication"));
     if (!items.length) return null;
@@ -69,37 +70,49 @@ export function OverviewPage({ snapshot, route, index, authorized }) {
       badge: label, action: () => route.open("alert", group.id) };
   }).filter(Boolean)];
   const steps = [
-    ["信息采集", snapshot.totals?.success ?? (snapshot.totals ? 0 : null), "近 24 小时成功", "monitoring", "collector"],
-    ["热点分析", stages.analysis?.analysisPending, "当前待分析", "bots", "flow", "analysis"],
-    ["选题管理", metrics.topicCount, "当前正式题池", "content", "topics"],
-    ["内容策划", planning?.length, "在期策划简报", "content", "plans"],
-    ["内容制作", deliverables?.length, "在期已回传", "content", "articles"],
-    ["内容质检", passed, "在期成品质检通过", "content", "passed"],
-    ["平台发布", scheduled, "今日计划", "publishing", "calendar"],
-    ["数据复盘", authorized?.data?.connected ? authorized.data.items.length : null, authorized?.data?.connected ? "授权快照" : "授权数据待接入", "analytics", "review"],
+    ["信息采集", "collector", stages.collector?.queue, snapshot.totals?.success, null, "最近 24 小时", "monitoring", "collector"],
+    ["热点分析", "analysis", stages.analysis?.analysisPending, null, null, "当前批次"],
+    ["选题管理", "topics", topics?.dispatchable, metrics.topicCount, null, "可派发 / 正式库存", "content", "topics"],
+    ["内容策划", "planning", null, planning?.length, null, "在期", "content", "plans"],
+    ["内容制作", "article", null, deliverables?.length, null, "在期", "content", "articles"],
+    ["内容质检", "quality", null, passed, rework, "在期", "content", "rework"],
+    ["平台发布", "publish", scheduled?.length, insight.data?.today?.published, checks?.todayIssues.length,
+      "北京时间今日", "publishing", "calendar", scheduled?.map(job => job.starts_at).sort()[0]],
+    ["数据复盘", "metrics", null, checks?.recentLearning?.comparable, null, "最近复盘可比样本", "analytics", "review"],
   ];
-  const countPublic = publishKnown ? verified.records.length + wechatCount : wechatCount || null;
-  const releaseHint = verified.unknown.length ? `${verified.unknown.length} 篇今日核验，实发时间缺失`
-    : publishKnown ? "按有记录的实际发布时间" : "发布账本暂不可读";
-  return <div className="od-stack od-overview">
-    <div className="od-metric-grid" aria-label="今日经营指标">
-      <OverviewMetric label="今日实际发布" value={countPublic} note={releaseHint} page="publishing" tab="archive" />
-      <OverviewMetric label="今日发布计划" value={scheduled} note={`待核验 ${number(pending)} 篇 · 含历史`} page="publishing" tab="calendar" />
+  return <div className="od-stack od-overview od-overview-upgraded">
+    <OperatingBrief insight={insight} snapshot={snapshot} route={route} />
+    <PeriodResults insight={insight} period={period} setPeriod={setPeriod} route={route} />
+    <div className="od-inventory-head"><h2>实时库存与进度</h2></div>
+    <div className="od-metric-grid od-inventory" aria-label="实时生产指标">
       <OverviewMetric label="正式题池" value={metrics.topicCount} note={`可派发 ${number(topics?.dispatchable)} 题 · 容量 ${number(metrics.topicCapacity)}`} page="content" tab="topics" />
       <OverviewMetric label="在期已交付" value={deliverables?.length} note={`图文 ${number(articles?.length)} · 视频 ${number(videos?.length)}`} page="content" tab="articles" />
       <OverviewMetric label="质检通过" value={passed} note={`在期成品返工 ${number(rework)} 份`} page="content" tab="passed" />
-      <OverviewMetric label="业务待处理" value={waiting} note={`Harness 待处理 ${number(metrics.waiting)} 个环节`} page="bots" tab="list" params={{ business: "waiting" }} />
+      <OverviewMetric label="业务待处理" value={waiting} note="查看等待原因" page="bots" tab="list" params={{ business: "waiting" }} />
     </div>
-    <Panel title="内容运营流程" caption="各节点采用标注的统计范围" action={<Link page="bots" tab="flow">查看工作流程 →</Link>}>
-      <div className="od-flow">
-        {steps.map(([label, value, note, page, tab, bot], index) => <React.Fragment key={label}>
-          <Link className="od-flow-step" page={page} tab={tab} params={bot ? { detail: "bot", id: bot } : undefined}>
-            <span>{label}</span><strong>{number(value)}</strong><small>{note}</small>
-          </Link>
-          {index !== steps.length - 1 && <Icon name="chevronRight" size={12} className="od-flow-arrow" />}
-        </React.Fragment>)}
+    <Panel title="内容运营流程" action={<Link page="bots" tab="flow">查看工作流程 →</Link>}>
+      <div className="od-flow od-flow-evidence">
+        {steps.map(([label, id, pending, completed, blocked, scope, page, tab, next], index) => {
+          const stage = stages[id];
+          const reserved = next && Date.parse(next) > Date.parse(snapshot.generatedAt) ? next : null;
+          const [status, tone] = blocked > 0 ? ["有阻塞", "bad"] : stage?.state === "running" ? ["执行中", "accent"] :
+            stage?.serviceState === "ok" ? ["正常", "good"] : stage?.serviceState === "waiting" ? ["等待", "warn"] :
+            ["待核实", "muted"];
+          return <React.Fragment key={label}>
+            <Link className="od-flow-step" page={page || "bots"} tab={tab || "flow"}
+              params={page ? undefined : { detail: "bot", id }}>
+              <strong>{label}</strong><Tag tone={tone} dot>{status}</Tag>
+              <small title={scope}>待处理 {number(pending)} · {id === "topics" ? "库存" : "完成"} {number(completed)}</small>
+              <small>阻塞 {number(blocked)} · {scope}</small>
+              <small>最近 <When value={stage?.businessAt || stage?.harnessAt} /></small>
+              <small>下次 {reserved ? <When value={reserved} /> : "未见计划回执"}</small>
+            </Link>
+            {index !== steps.length - 1 && <Icon name="chevronRight" size={12} className="od-flow-arrow" />}
+          </React.Fragment>;
+        })}
       </div>
     </Panel>
+    <OperatingDecisions insight={insight} route={route} />
     <div className="od-overview-grid">
       <Panel title="需要关注" action={<Link page="monitoring" tab="alerts">告警中心 →</Link>}>
         {attention.length ? <ul className="od-attention">{attention.slice(0, 4).map(item => <li key={item.id}>
@@ -138,7 +151,7 @@ function BusinessTag({ row }) {
   return <Tag tone={tones[state]} dot>{businessLabels[state]}</Tag>;
 }
 
-export function BotWorkbench({ snapshot, route }) {
+export function BotWorkbench({ snapshot, route, insight, period, setPeriod }) {
   const rows = snapshot.stages;
   const [state, set] = useViewState(`bot-${route.tab}-${route.params.get("business") || "all"}`, {
     q: "", runtime: "", business: route.params.get("business") || "",
@@ -148,10 +161,15 @@ export function BotWorkbench({ snapshot, route }) {
     && (!state.runtime || runtimeState(row) === state.runtime)
     && (!state.business || businessState(row) === state.business));
   const open = id => route.open("bot", id);
+  if (route.params.get("view") === "usage") return <div className="od-stack">
+    <div><Link className="od-button" page="bots" tab="list">返回环节列表</Link></div>
+    <UsagePanel insight={insight} period={period} setPeriod={setPeriod} snapshot={snapshot} route={route} />
+  </div>;
   return <Panel title={route.tab === "flow" ? "职责与交接" : "运行与业务清单"}
     caption={`已匹配 ${number(snapshot.metrics?.registered)} / ${number(snapshot.metrics?.planned)} · Harness 等待 ${number(snapshot.metrics?.waiting)} · 业务待处理 ${number(snapshot.metrics?.businessWaiting)}`}
     evidence={{ id: "operations-work-stages", query: "harness-stages", rows: shown }}>
     <div className="od-toolbar">
+      <Link className="od-button" page="bots" tab="list" params={{ view: "usage" }}>模型用量与成本</Link>
       <Search label="搜索环节或 Bot" value={state.q} onChange={q => set({ q })} />
       <SelectFilter label="机器人运行" value={state.runtime} options={[["", "全部运行状态"], ...Object.entries(runtimeLabels)]}
         onChange={runtime => set({ runtime })} />

@@ -117,6 +117,7 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
     ))
     if ProjectGate(root).state() != state:
         return {"status": "paused", "candidates": []}
+    result["eligible_count"] = len(result["candidates"])
     result["candidates"] = result["candidates"][:3]
     if result["candidates"]:
         return dict(result, status="ready", recommended=result["candidates"][0])

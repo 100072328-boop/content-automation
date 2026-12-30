@@ -24,6 +24,7 @@ from opsloop import content_expiry, graphic_handoff, planning_handoff, publish_a
 from opsloop.project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
 from opsloop import publication_corrections, resilience, wechat_weekly, wechat_weekly_versions
 from project_actions import ProjectActions
+import operating_insights
 from opsloop.production_receipt import MAX_CARD_BYTES, MAX_NOTE_BYTES, IMAGE_SIGNATURES, asset_bytes, graphic_works, package_for
 
 PROJECT = "ai-b2b-pilot"
@@ -362,6 +363,7 @@ def published_archive_rows(entries):
         rows.append({
             "id": identity, "title": variant["title"], "format": variant["format"],
             "platform": receipt["platform"], "account": receipt["account_id"],
+            "platformObjectId": receipt.get("platform_content_id"), "receiptRef": receipt.get("receipt_ref"),
             "publishedAt": receipt.get("published_at"), "verifiedAt": receipt["verified_at"],
             "publicUrl": receipt.get("public_url"), "work": receipt["publish_job_id"],
             "archivedAt": entry["archivedAt"],
@@ -1421,6 +1423,7 @@ def read_authorized_metrics(root):
             ORDER BY created_at DESC LIMIT 500""")
         snapshots = []
         fields = ("snapshot_ref", "platform", "account_id", "object_type", "object_id", "publish_job_id",
+                  "platform_content_id", "receipt_ref", "window_rule_version",
                   "target_window", "window_start", "window_end", "source_as_of", "captured_at", "platform_timezone",
                   "organic_paid_scope", "source_type", "source_id")
         for row in rows:
@@ -1428,14 +1431,15 @@ def read_authorized_metrics(root):
             if (data.get("project_id") == PROJECT and data.get("mode") == "PRODUCTION"
                     and data.get("synthetic") is False and data.get("source_type") == "AUTHORIZED_EXPORT"):
                 metrics = [{key: m.get(key) for key in ("metric_key", "metric_value", "unit", "availability_status",
-                           "availability_reason", "definition_version", "metric_name_native")} for m in data.get("metrics", [])]
+                           "availability_reason", "definition_version", "native_field_id", "metric_name_native")}
+                           for m in data.get("metrics", [])]
                 snapshots.append({**{key: data.get(key) for key in fields}, "metrics": metrics})
     return {"connected": True, "items": snapshots}
 
 
 def read_learning_records(root):
     from opsloop import content_evolution, topic_editorial
-    result = {"reviews": None, "strategies": None, "methods": None}
+    result = {"reviews": None, "strategies": None, "methods": None, "cases": None, "runs": None}
     try:
         path = selection.store_root(root) / topic_editorial.DATABASE
         with database(path) as db:
@@ -1448,10 +1452,13 @@ def read_learning_records(root):
                     "cycle": row["cycle"], "at": row["observed_at"], "linked": report.get("linked_b04"),
                     "comparable": report.get("comparable_b04"), "strategy": report.get("strategy"),
                     "action": (report.get("trial_evaluation") or report.get("evaluation") or {}).get("action"),
-                    "availability": report.get("availability")})
-            strategies = db.execute("""SELECT version,parent,state,created_at FROM strategy_versions
+                    "availability": report.get("availability"), "outcomes": (report.get("outcomes") or [])[:30],
+                    "patterns": report.get("topic_patterns"), "trial": report.get("trial_evaluation") or report.get("evaluation")})
+            strategies = db.execute("""SELECT version,parent,state,created_at,payload FROM strategy_versions
                 ORDER BY created_at DESC LIMIT 100""")
-            result["strategies"] = [dict(row) for row in strategies]
+            result["strategies"] = [{**{key: row[key] for key in ("version", "parent", "state", "created_at")},
+                                     "shifts": json.loads(row["payload"]).get("shifts")}
+                                    for row in strategies]
     except (OSError, sqlite3.Error, ValueError, TypeError):
         pass
     try:
@@ -1465,7 +1472,16 @@ def read_learning_records(root):
                 result["methods"].append({"version": row["version"], "role": row["role"], "parent": row["parent"],
                     "at": row["created"], "active": bool(row["active"]), "method": candidate.get("method"),
                     "scope": candidate.get("scope"), "limitations": assessment.get("limitations"),
-                    "cases": len(assessment.get("differences") or []), "promoted": assessment.get("promoted")})
+                    "cases": len(assessment.get("differences") or []), "promoted": assessment.get("promoted"),
+                    "differences": assessment.get("differences"), "fixture": assessment.get("fixture_version")})
+            result["cases"] = []
+            for row in db.execute("SELECT id,role,created,payload FROM records WHERE kind='case' ORDER BY created DESC LIMIT 20"):
+                case = json.loads(row["payload"])
+                result["cases"].append({"id": row["id"], "role": row["role"], "at": row["created"],
+                                        **{key: case.get(key) for key in ("source_title", "source", "weakness", "method",
+                                                                       "effect_evidence", "status")}})
+            result["runs"] = [dict(row) for row in db.execute(
+                "SELECT period,kind,started,status,calls FROM runs ORDER BY started DESC LIMIT 20")]
     except (OSError, sqlite3.Error, ValueError, TypeError):
         pass
     return result
@@ -1478,6 +1494,8 @@ class DashboardServer(ThreadingHTTPServer):
         self.refresh_lock = threading.Lock()
         self.latest = None
         self.checked = 0.0
+        self.insights_lock = threading.Lock()
+        self.insights_cache = {}
         self.actions = ProjectActions(root, analyzer_path, functools.partial(project_harness_busy, harness_home, root))
 
     def current(self):
@@ -1487,6 +1505,42 @@ class DashboardServer(ThreadingHTTPServer):
                 self.latest = {**snapshot(*self.inputs, control_mode=control["mode"]), "control": control}
                 self.checked = time.monotonic()
             return self.latest
+
+    def insights(self, period):
+        with self.insights_lock:
+            stored = self.insights_cache.get(period)
+            if stored and time.monotonic() - stored[0] < 45:
+                return stored[1]
+            root, home, _ = self.inputs
+            data = self.current()
+            current = utc_now()
+            interval, previous = operating_insights.windows(current, period)
+            publish = next(row for row in data["stages"] if row["id"] == "publish")
+            jobs = publish.get("publicationHistory") or []
+            attention = operating_insights.publication_attention(jobs, current)
+            learning = read_learning_records(root)
+            try:
+                roles = project_bots(home, root)
+                usage = operating_insights.project_usage(home, root, roles, current, period)
+                demand = operating_insights.planning_demand(home, root, roles.get("topics"), roles.get("planning"),
+                                                           current, data["control"].get("lastResetAt"))
+            except (OSError, sqlite3.Error, KeyError, TypeError, ValueError):
+                usage, demand = {"available": False, "rows": []}, None
+            try:
+                metrics = read_authorized_metrics(root)
+            except (OSError, sqlite3.Error, KeyError, TypeError, ValueError):
+                metrics = {"connected": None, "items": []}
+            result = {
+                "period": period, "at": iso(current),
+                "results": operating_insights.period_results(data, *interval, closed=period == "yesterday"),
+                "previous": operating_insights.period_results(data, *previous, closed=period == "yesterday"),
+                "today": operating_insights.period_results(data, *operating_insights.windows(current, "today")[0], closed=False),
+                "attention": attention, "usage": usage, "metricsConnected": metrics["connected"],
+                "accountMetrics": operating_insights.comparable_account_metrics(metrics["items"], *interval, previous),
+                "decision": operating_insights.decision_evidence(data, current, attention, learning, demand),
+            }
+            self.insights_cache[period] = (time.monotonic(), result)
+            return result
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -1562,6 +1616,13 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, data, "application/json; charset=utf-8", head=head)
             return
         query = parse_qs(urlsplit(self.path).query)
+        if path == "/api/dashboard/operating-insights":
+            period = query.get("period", ["today"])[0]
+            if period not in operating_insights.PERIODS:
+                self.reply_json(400, {"error": "无效的统计周期。"}, head=head)
+            else:
+                self.reply_json(200, self.server.insights(period), head=head)
+            return
         readers = {"/api/dashboard/monitor-details": read_monitor_details,
                    "/api/dashboard/flow-trace": lambda root: self.flow_trace(root, query),
                    "/api/dashboard/learning-records": read_learning_records,
