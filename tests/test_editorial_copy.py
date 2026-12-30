@@ -105,6 +105,7 @@ class EditorialCopyTests(unittest.TestCase):
                "work_status": "done", "delivery_status": "delivered"}
         self.assertEqual(planning.brief_receipt(row, topic, root=self.root), result["brief"])
         self.assertIsNone(planning.brief_receipt(row, {**topic, "angle_ref": "angle@2"}, root=self.root))
+        self.assertIsNone(planning.brief_receipt(row, {**topic, "platform": "小红书"}, root=self.root))
         path.write_text(path.read_text() + " ")
         self.assertIsNone(planning.brief_receipt(row, topic, root=self.root))
 

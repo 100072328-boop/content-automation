@@ -149,6 +149,7 @@ def plan_fingerprint(card):
     identity = {key: card.get(key) for key in (
         "flow", "angle_ref", "title", "audience", "business_question", "angle", "formats", "source_published_at",
         "handoff_until", "editorial_focus", "reporting_publisher", "event_context")}
+    identity.update({key: card[key] for key in ("account", "platform") if card.get(key)})
     keys = ("claim_ref", "claim", "status", "use_scope", "source_url", "source_locator", "source_sha256",
             "source_published_at", "publisher", "verification_basis")
     identity["evidence"] = [{key: fact.get(key) for key in keys} for fact in card["evidence"]]
