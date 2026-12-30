@@ -1,0 +1,623 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "资产到发现再到权限可用有向机制",
+      "limit": "不是机械设备，不拟轮廓",
+      "treatment": "用中部交汇线承载两类检索，不加赛博元素"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "同一架构三职责可分辨",
+      "limit": "暗蓝近期已用，且无真实案例照片",
+      "treatment": "暗底版用三处名字分读，但易近似WEX"
+    },
+    "03": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "融合检索可类比两入口",
+      "limit": "像素视窗易理解成服务已上线",
+      "treatment": "只留字和标线，不画软件产品窗口"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "关键词与语义信号有工程解释价值",
+      "limit": "近期有同风格，冷纸需要并列多标签",
+      "treatment": "将混合检索画成两条蓝线合流，红边注表示策略位置"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "可以像项目笔记交代职责",
+      "limit": "近期分支笔记与本题易重复",
+      "treatment": "短记限定不同职责，不做工具截图贴纸"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "治理流程可以用剖面结构理解",
+      "limit": "没有需要画的实物，黑银语言会失去主体",
+      "treatment": "用文字区分元数据和策略，不伪造硬件"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 2,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "搜到不等于能访问可作大字",
+      "limit": "容易像产品发布",
+      "treatment": "只保留问句及短注，机制面积不足"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "权限可以用从结果到访问的教学顺序解释",
+      "limit": "未知任何具体操作步骤",
+      "treatment": "做高层职责示意，绝不画可点击按钮"
+    },
+    "09": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "证据足以构成一个完整架构案例，图应先说明混合检索如何服务发现",
+      "limit": "仅有历史观察文字，无原图且不搬运任何案例帧",
+      "treatment": "中段用暖色占幅的大型双输入汇流作为案例图，之后隔线单读API权限，题署采用编辑式短行"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "目录本可用开放窗口说明",
+      "limit": "缺获准真实项目画面，不假拟设备",
+      "treatment": "去窗口只留能力标签，无法保留风格主体"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "目录与授权可用编辑边注写清",
+      "limit": "近期纸墨书边已用，不能复刻",
+      "treatment": "用纸底短文字解释而不挤检索关系"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "AWS发布文章可用杂志构成",
+      "limit": "无许可现场，禁止虚构",
+      "treatment": "用自行绘制抽象案头图代替实拍，风格特点不足"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "能放大搜到并不等于可访问",
+      "limit": "近期两次黑黄，不做门槛或榜单",
+      "treatment": "暗底高亮一问，压缩混合检索细节"
+    }
+  },
+  "selected": "09",
+  "selection_scores": {
+    "01": 76.0,
+    "02": 83.0,
+    "03": 63.0,
+    "04": 97.0,
+    "05": 83.0,
+    "06": 66.0,
+    "07": 59.0,
+    "08": 73.0,
+    "09": 100.0,
+    "10": 57.0,
+    "11": 87.0,
+    "12": 69.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书开放风格-v3/09_浅纸大案例图鉴/TASTE.md",
+    "rules": [
+      "米灰纸底与暖色主案例面形成明确主次。",
+      "案例图必须承担信息，大幅展示真实机制而非放陪衬图片。",
+      "用靠近对象的短注，末尾署明图示与归属。"
+    ],
+    "avoid": "仅历史观察文字无原图，不称重开或复刻。不搬原案例帧、照片、标识和文本，不仿 AWS 截图。"
+  },
+  "plans": [
+    {
+      "task": "用一张完整示意回答目录、检索、授权各负责什么，不拆页重复。",
+      "question": "工程师和智能体能搜到的资产，是否一定有权访问？",
+      "must_read": "安全审查状态、摘要、使用历史、关键词、语义向量、过滤排序、API执行权限以及不保证安全。",
+      "relation": "目录记录对象信息；两路检索在中段汇合；API授权在另一段独立标识，不把过滤排序当访问检查。",
+      "disclosure": "AWS文章12月29日归因；职责示意，非界面截图或上线公告。",
+      "check_360": "目视审查状态与限制，读通两条线汇合，确认API在分隔之外；尺寸实际解码。",
+      "style_rule": "米灰纸+暖色大幅案例图+贴对象注释，无照片复刻。",
+      "composition": "1080×1440，左开题，目录与右边界并列；暖玫棕大幅图区域内上下两信号汇向右侧候选，底部跨色面后授权左文字、右判断。",
+      "palette": "暖玫棕主色，唯一赤陶强调，米白与灰黑中性。",
+      "fonts": "Noto Sans CJK SC Regular/Bold 同族。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "fc56cb523b6f744f45fa17f9c4e4c22b20afff2341b4d3434670f6b69e4ac3a8",
+        "reference_path": "小红书开放风格-v3/09_浅纸大案例图鉴/TASTE.md",
+        "image_sha256": [
+          "add2651ad4fcc6fb46518e0e622a9ab82d0322b23a972daa6bacade01503e20e"
+        ],
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "实际360图上方两行完整读到 Reuse Layer 与「搜到资产，就能访问吗」，归因与日期在最上面可辨。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "米灰中性底，玫棕主色承载中央案例，赤陶只标两处权限限定；同一家族两字重。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "开放的左轴题区、右偏的审查批注，中部两路汇右，底部由横线另起且API居右。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "360赤陶审查限定及非开放公告较小，仍可读；它们和主字层级明显。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "两条白线由左部检索词共同指向相关候选，箭头与文字隔开；权限区不连入任何候选。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "手机图可以辨出关键词、语义向量、过滤排序、API及权限限定；没有字压线、重叠或裁切。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "实图和360读到安全审查、两类检索、过滤排序与API；源名Reuse Layer无误。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "正文、首图与页尾均无来源链接或分节；原文链接只入内审。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "原文的catalog、hybrid retrieval、API段分别支持收集及元数据、关键词与向量检索加筛选排序、API执行授权而非模型。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文首句用Amazon Web Services及12月29日，图眉为AWS架构披露及日期。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "正文和脚注均不写新品或地区开放；不归到WEX。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "安全审查状态不是授权或安全保证；未推断准确率、复用率、交付速度或地区可用性。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "底注为架构职责示意，中心图为自主绘制的检索关系，不是AWS原图或界面。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "360底部可读「架构职责示意 · 非产品开放公告」。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无第三方原图、产品截图、商标标识或旧版图片；全部文字和线在本地原创排版。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "先目录，再中心混合检索，底部另读API授权，不暗示检索与授权是同一种判断。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "实测标题16、含话题正文338个UTF-16码元；图片1080×1440与360×480单帧均解码。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "对照「AWS披露：搜到资产就能访问吗？」「AWS复用层怎么搜组件？」「资产审查过，智能体能直接用吗？」；选首条保留归因与访问问题，首图直接回答。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "两段各自处理资产发现和授权判断，结尾只写效果与地区证据边界。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "不含AI参与说明、CTA、绕过权限的流程或内部部署代码。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图和实际360图均可先看到目录元数据和非授权条件，然后两路检索汇合，最后沿横线下读API权限；线头到字之间有留白。",
+            "mobile_sha256": "98866b80430d27160b5d82461f715a19cd07fa7b4135bd3d4a5ddb385ea80737",
+            "visual_five_checks": [
+              "开放排版，中央玫棕是单一机制图背景，不是卡片或网格。",
+              "两线唯一作用是表示关键词和向量检索合到相关候选，其他两线分隔栏目；无渐变和装饰。",
+              "标题左轴，备注向右，中央双输入不等幅，API开放末段另起行。",
+              "一主玫棕一赤陶加米灰与中性墨；同一Noto家族。",
+              "单页集中于发现与权限的区分，不模仿计量表或配对开关。"
+            ]
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "add2651ad4fcc6fb46518e0e622a9ab82d0322b23a972daa6bacade01503e20e",
+            "presence": "none",
+            "objects": [],
+            "evidence": "原图全幅只有字、色面、细分隔线和双线汇流箭头；没有设备、实体产品、人物或软件真实截图。",
+            "no_object_reason": "该抽象机制图只画目录、检索与权限职责，不表现实体部件、透视或物理连接。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "style_identity": {
+          "cover": "09米灰纸和暖色大幅案例面在同页突出核心机制，非原图复刻。",
+          "key_card": "同一P1在暖玫棕中段用白线组织双检索并拢，贴近相关候选，下面另列限制。"
+        },
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W637",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-30T00:34:29+00:00",
+          "verification_basis": "复验已交付W626原字库、OFL许可与清单后原字节复制。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "W626交付的OFL 1.1原文。",
+            "available_channels": "W637本地栅格化及内部许可证据。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与两款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-30T00:34:29+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W637本地文字栅格化、内部许可记录。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-30T00:34:29+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W637本地文字栅格化、内部许可记录。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W637 单张原创架构示意图栅格化及内部许可留档。",
+            "rasterization_statement": "本地 Pillow 仅将 Noto Sans CJK SC Bold/Regular 字形写入 PNG 像素，不嵌入字体资源。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "72765f80a60ea6ee45dbd3c268439ebe861115ad0f85f6f6b7608dee0bbf2783"
+        },
+        "render_source": {
+          "path": "work/W637-ReuseLayer制图.py",
+          "sha256": "fbf99b9b4af0bafe88f1d6bd61f097fdf5112da8c71cc9bb45b16023ef8f98dd",
+          "engine": "本地Pillow和OFL字体"
+        },
+        "evidence_anchors": {
+          "claim_ref": "claim-rss-auto-8f2f4902f4730a6855ea7cc7:announcement@1",
+          "source_url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+          "source_sha256": "506dbbb8f699920cb026bb76259bf585d94c73ad1028a197d8c07cc2c3f44e00",
+          "coverage": "同一AWS原文的governed catalog说明安全审查状态、摘要、使用记录；Hybrid retrieval段确认关键词与向量加过滤排序；API授权段直陈模型不决定访问；未采用原文业绩或量值主张。"
+        },
+        "feedback_note": "回查W114「图太丑了，AI味太重了，精细度也很差」及W117「字体排版都没有设计感太呆了，不灵动」。本轮以同一主图的信息作用和双线关系替代图标装饰；360复核确认可读，未获本单认可，不标可复用。"
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "fc56cb523b6f744f45fa17f9c4e4c22b20afff2341b4d3434670f6b69e4ac3a8",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "add2651ad4fcc6fb46518e0e622a9ab82d0322b23a972daa6bacade01503e20e"
+      }
+    ],
+    "selection_scores": {
+      "01": 76.0,
+      "02": 83.0,
+      "03": 63.0,
+      "04": 97.0,
+      "05": 83.0,
+      "06": 66.0,
+      "07": 59.0,
+      "08": 73.0,
+      "09": 100.0,
+      "10": 57.0,
+      "11": 87.0,
+      "12": 69.0,
+      "13": 83.0
+    },
+    "selected": "09",
+    "similarity": {
+      "method": "layout-cover-v2",
+      "references": [
+        {
+          "work": "W626",
+          "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+        },
+        {
+          "work": "W624",
+          "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+        },
+        {
+          "work": "W623",
+          "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+        },
+        {
+          "work": "W609",
+          "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+        },
+        {
+          "work": "W601",
+          "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+        },
+        {
+          "work": "W583",
+          "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W626",
+          "by_page": [
+            0.245
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W624",
+          "by_page": [
+            0.033
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W623",
+          "by_page": [
+            0.188
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W609",
+          "by_page": [
+            0.227
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W601",
+          "by_page": [
+            0.318
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W583",
+          "by_page": [
+            0.189
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": [],
+      "cover_look": {
+        "kind": null,
+        "matches": [],
+        "limit": 3,
+        "blocked": false
+      }
+    }
+  },
+  "matching": {
+    "method": "content-first-v3",
+    "reader_goal": "看懂采集和元数据、混合检索、API执行访问权限是三个不同职责。",
+    "structure": "explain",
+    "anchor": "审查状态是目录记录，不是授权，也不是安全保证",
+    "trials": {
+      "09": {
+        "cover": "首屏先给AWS架构题与目录，暖色大幅中区让关键词与语义向量汇合到相关候选；授权放在图之外的开放末段。",
+        "key_card": "单页以两条交汇线作唯一主图，末端用全宽细分割隔离权限，不把权限画进检索。",
+        "reader_check": "360能沿两路读到过滤排序，授权判断独立；暖色中区只是发现功能，不像可用界面。"
+      },
+      "04": {
+        "cover": "冷灰纸以大号蓝图标题发问，两线从左接向中，红色注记在右指向授权。",
+        "key_card": "同页左列写目录元数据，右列写检索和权限两层，细蓝工程线贴着边注。",
+        "reader_check": "蓝图式批注能保留术语，但右侧并列注易让权限看成排序的一项，手机要在小字里区分。"
+      }
+    },
+    "decision": "09原100近期0次；04原97近期1次扣4为93。09大幅案例给检索输入与结果更多空间，保留一个独立的访问授权区；手机更易抓到职责差异。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W626",
+        "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+      },
+      {
+        "work": "W624",
+        "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+      },
+      {
+        "work": "W623",
+        "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+      },
+      {
+        "work": "W609",
+        "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+      },
+      {
+        "work": "W601",
+        "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+      },
+      {
+        "work": "W583",
+        "manifest_sha256": "b0c6498da8caf9690a7fc7fa495f95623798c20ef28191d32de89e14394e53b4"
+      }
+    ],
+    "concept": "一张足够，以暖色大幅案例图组织双检索汇流，非栅格；保留图外独立的授权段和目录边注，拆页会切断发现与访问的对照。",
+    "contrasts": {
+      "W626": "炭黑先读人工三动作再落大黄自动化；本图把暖色块放在中端承载双检索汇流，底部是开放的授权判定。",
+      "W624": "蓝上页眉，线在初稿后分两路编辑再合；本图题区无色带，中央两种检索输入只合不分，API另有横界。",
+      "W623": "深靛左书边对右两段设置；本图无贯穿书边，主图在中段整幅呈双检索合至候选。",
+      "W609": "黑青折线顺次确认身份工具和凭证，最后分两路；本图不说身份传播或凭证，不设斜阶或尾端分支。",
+      "W601": "整宽蓝带左右配置配对，再列兼容点；本图是两个独立检索输入转为一个候选输出，非配置命令或型号。",
+      "W583": "黑黄大字及训练输入合流后另拆页；本图首先用目录元数据，中心双检索横向从两输入至一个输出，页末明确独立权限边界。"
+    }
+  }
+}
