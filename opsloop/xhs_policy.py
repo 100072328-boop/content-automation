@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sqlite3
 
-from . import content_expiry, graphic_handoff, planning_handoff, publication_corrections, quality_receipt as quality, xhs_payload
+from . import content_expiry, graphic_handoff, planning_handoff, publication_corrections, quality_receipt as quality, xhs_design_engine, xhs_payload
 from .production_receipt import asset_bytes, graphic_works, manifest_links, read_package
 from .project_control import LIVE_ROOT, PROJECT, PUBLISH_RUNTIME
 from .publish_archive import DIGEST, aware_time, confined, read_json
@@ -102,7 +102,7 @@ def source_evidence(root, work, reset, *, home=None, workspace=None, require_rev
             binding = {"source_work": work, "manifest": package["manifest"],
                        "package_sha256": package["sha256"],
                        "structure_review_required": reviewed.get("structure_review_required") is True}
-            for key in ("card_order", "card_sha256"):
+            for key in ("card_order", "card_sha256", "visual_engine"):
                 if key in reviewed:
                     binding[key] = reviewed[key]
             if not require_review:
@@ -166,7 +166,8 @@ def content(evidence, current):
     cards = variant["card_order"]
     if problem := xhs_payload.text_problem(evidence["title"], body):
         raise Block(problem)
-    if (not 1 <= len(cards) <= 6
+    card_limit = 18 if xhs_design_engine.package_uses_engine(variant) else 6
+    if (not 1 <= len(cards) <= card_limit
             or any(Path(card).suffix.lower() not in {".png", ".jpg", ".jpeg"} for card in cards)):
         raise Block("PAYLOAD_INVALID")
     try:

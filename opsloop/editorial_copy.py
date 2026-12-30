@@ -160,9 +160,11 @@ def copy_fields(draft):
         {key: card[key] for key in ("title", "body", "claim_refs")} for card in draft["cards"]]}
 
 
-def validate(draft, item):
+def validate(draft, item, *, page_count=None):
     from .graphic_delivery import content
-    title, note, cards = content(draft, item)
+    title, note, cards = content(draft, item, design_engine=page_count is not None)
+    if page_count is not None and len(cards) != page_count:
+        raise ValueError(f"主编终稿必须与用户确认的 {page_count} 页一致")
     if problem := text_problem(title, note):
         raise ValueError(f"小红书文案未通过交付检查：{problem}")
     if not reporting_attribution(title, note, item.get("reporting_publisher")):
@@ -342,7 +344,13 @@ def prepare_plan(root, topic, call=request):
     return {"plan": plan, "brief": lines, "reviews": reviews, "runs": runs, "decision": decision, "reason": reason}
 
 
-def produce(root, item, call=request):
+def produce(root, item, call=request, *, page_count=None):
+    format_rule = FORMAT
+    if page_count is not None:
+        if type(page_count) is not int or page_count < 1:
+            raise ValueError("已确认页数须为正整数")
+        format_rule = FORMAT.replace("图卡1–6张", f"严格按已确认的 {page_count} 页拆解")
+        format_rule += "\n按披露边界组织各页的独立信息任务，封面概括核心主张，内页按需要区分主张、机制、验证边界与阅读方法。禁止逐段复述。"
     materials = evidence_input(root, item)
     query = json.dumps({key: value for key, value in materials.items() if key != "evidence"}, ensure_ascii=False)
     if item["brief"] and item["brief"][0].startswith("选题："):
@@ -359,7 +367,7 @@ def produce(root, item, call=request):
     memo = {**materials, "brief": item["brief"], "examples": references(root, query),
             "corrections": feedback(root, query)}
     skill = content_evolution.skill_context(root, "C03", query)
-    writer_instruction = WRITE + "\n" + FORMAT
+    writer_instruction = WRITE + "\n" + format_rule
     if skill:
         writer_instruction += skill + "\n自审初稿并实际修复，再另附 self_review 对象，含 facts（pass/fail/unknown）、scores、score_basis。核心证据不足时返回 objection（具体原因和补证动作）并停止。" + score_instruction(COPY_POINTS, "C03 文案自审")
     result, writing = call(root, writer_instruction, memo)
@@ -385,7 +393,7 @@ def produce(root, item, call=request):
     runs, rounds = [writing], []
     for attempt in (1, 2):
         reviewer_skill = content_evolution.skill_context(root, "C02", query)
-        instruction = EDIT + "\n" + FORMAT
+        instruction = EDIT + "\n" + format_rule
         if reviewer_skill:
             instruction += reviewer_skill + "\n你承担 C02 策划总监的交叉复审；复审首屏、价值、传播动机及证据，保留 EDIT 的修改职责。另附 strategy_review，含 facts（pass/fail/unknown）、scores、score_basis。仅基于最终修改稿评分。" + score_instruction(STRATEGY_POINTS, "C02 定稿复审")
         critique, editing = call(root, instruction, edit_input)
@@ -409,7 +417,7 @@ def produce(root, item, call=request):
         edited = copy_fields(critique["final"])
         rounds.append(critique)
         try:
-            final = validate(edited, item)
+            final = validate(edited, item, page_count=page_count)
             if findings and final == edit_input["draft"]:
                 raise ValueError("独立主编指出问题后须交修改稿")
         except ValueError as error:
@@ -441,7 +449,7 @@ def ready(root, flow, work):
     return result["item"]
 
 
-def production(root, flow, work):
+def production(root, flow, work, *, page_count=None):
     path = state_path(root, work)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     with file_lock(path.with_suffix(".lock"), fcntl.LOCK_EX):
@@ -449,12 +457,14 @@ def production(root, flow, work):
         fingerprint = identity(item)
         if path.is_file():
             existing = json.loads(path.read_text())
-            if existing["input"] == fingerprint:
+            if existing["input"] == fingerprint and existing.get("page_count") == page_count:
                 return existing
-        report = produce(root, item)
+        report = produce(root, item) if page_count is None else produce(root, item, page_count=page_count)
         if identity(ready(root, flow, work)) != fingerprint:
             raise ValueError("主编完成期间核实事实或策划版本有变化，请用当前工单重新取得输入")
         report["input"] = fingerprint
+        if page_count is not None:
+            report["page_count"] = page_count
         write_json(path, report)
         content_evolution.index_after_work(root)
         return report
@@ -529,6 +539,7 @@ def main():
     make = actions.add_parser("produce")
     make.add_argument("--flow", required=True)
     make.add_argument("--work", required=True)
+    make.add_argument("--pages", type=int, help="由用户确认的小红书设计引擎页数")
     args = parser.parse_args()
     try:
         if args.action == "references":
@@ -540,7 +551,7 @@ def main():
             print("策划回执 " + json.dumps(receipt, ensure_ascii=False, separators=(",", ":")))
             return
         else:
-            report = production(ROOT, args.flow, args.work)
+            report = production(ROOT, args.flow, args.work, page_count=args.pages)
             output = {"final": report["final"], "record": str(state_path(ROOT, args.work).relative_to(ROOT))}
     except (OSError, KeyError, TypeError, ValueError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"{error}\n")

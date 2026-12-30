@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import stat
-from . import content_expiry, planning_handoff, publish_archive
+from . import content_expiry, planning_handoff, publish_archive, xhs_design_engine
 
 IMAGE_SIGNATURES = {".png": b"\x89PNG\r\n\x1a\n", ".jpg": b"\xff\xd8\xff", ".jpeg": b"\xff\xd8\xff"}
 MANIFEST_LINK = re.compile(r"\]\(<?([^<>\r\n()]+\.json)>?\)")
@@ -231,7 +231,9 @@ def _read_verified_package(root, link, project, work_ref, flow, *, media="articl
                 "manifest": path.relative_to(root).as_posix(), "sha256": sha256(raw).hexdigest(),
                 "editorial_priority": priority, "sourceDeadline": source_deadline}
     cards = variant["card_order"]
-    if not 0 < len(title) <= 120 or not isinstance(cards, list) or not 1 <= len(cards) <= 6:
+    engine = xhs_design_engine.package_uses_engine(variant)
+    if (not 0 < len(title) <= 120 or not isinstance(cards, list) or not cards
+            or (not engine and len(cards) > 6)):
         raise ValueError("图文成品标题或图卡数量无效")
     if len(set(cards)) != len(cards):
         raise ValueError("图卡顺序包含重复文件")

@@ -12,7 +12,7 @@ import shutil
 import sys
 import tempfile
 
-from . import editorial_copy, external_materials, font_license, graphic_handoff, planning_handoff as planning, publish_archive, selection, xhs_visual, xhs_payload, xhs_diversity
+from . import editorial_copy, external_materials, font_license, graphic_handoff, planning_handoff as planning, publish_archive, selection, xhs_design_engine, xhs_visual, xhs_payload, xhs_diversity
 from .graphic_design import choose_style, FONT_BODY, SIZE, write_image
 from .project_control import ProjectGate, file_lock
 
@@ -34,11 +34,15 @@ def reader_text(value, label, minimum, maximum):
     return value
 
 
-def content(draft, item):
+def content(draft, item, *, design_engine=False):
     title = reader_text(draft["title"], "标题", 6, 64)
     note = reader_text(draft["note"], "正文", 150, 2800)
     cards = draft["cards"]
-    if not isinstance(cards, list) or not 1 <= len(cards) <= external_materials.MAX_PAGES:
+    uses_engine = item["format"] == "image_note" and (
+        design_engine or xhs_design_engine.active(draft.get("xhs_visual")))
+    if uses_engine and (not isinstance(cards, list) or not cards):
+        raise ValueError("图文至少要有一张封面")
+    if not uses_engine and (not isinstance(cards, list) or not 1 <= len(cards) <= external_materials.MAX_PAGES):
         raise ValueError(f"图卡须为 1–{external_materials.MAX_PAGES} 张")
     count = len(cards)
     references = {fact["claim_ref"] for fact in item["evidence"]}
@@ -175,11 +179,16 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
     (folder / "预览.html").write_text(
         preview_html(title, note, images, cards),
         encoding="utf-8")
+    engine_files = ()
+    if audit and xhs_design_engine.active(audit):
+        source = xhs_design_engine.source_bytes(draft, draft_path)
+        (folder / "排版源.html").write_bytes(source)
+        engine_files = ("排版源.html",)
     audit_files = ("出图自审.json",) if audit else ()
     if audit:
         (folder / audit_files[0]).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     entries = []
-    for name in ("正文.md", "预览.html", *images, *audit_files):
+    for name in ("正文.md", "预览.html", *images, *audit_files, *engine_files):
         data = (folder / name).read_bytes()
         entry = {"path": name, "bytes": len(data), "sha256": sha256(data).hexdigest()}
         if name in images:
@@ -222,6 +231,8 @@ def write_package(folder, project, flow, work, item, draft, *, card_images=None,
             manifest["production_check"]["xhs_layout_diversity"] = "pass"
     elif card_images is not None:
         manifest["content_variant"]["visual_reference"] = draft["visual_reference"]
+    if engine_files:
+        manifest["content_variant"]["render_source_file"] = engine_files[0]
     if material_records:
         manifest["material_sources"] = material_records
         manifest["content_variant"]["material_bindings"] = [
@@ -355,10 +366,17 @@ def deliver(root, home, flow, work, draft, *, card_images=None, draft_path=None,
             history = None
             if item["format"] == "image_note":
                 protocol = draft["xhs_visual"]
-                if rework or item["assignment_created_at"] >= xhs_visual.MATCH_REQUIRED_FROM_MS:
-                    xhs_visual.match_context(protocol, draft)
-                # Fresh topics and every formal rework use the complete current contract.
+                engine_enabled = root / xhs_design_engine.LIBRARY / "启用.json"
                 strict_contract = rework or not any((root / "交付").glob(f"W*-{flow}/成品清单.json"))
+                if (strict_contract and engine_enabled.is_file()
+                        and item["assignment_created_at"] >= json.loads(engine_enabled.read_text())["assignments_from_ms"]
+                        and not xhs_design_engine.active(protocol)):
+                    raise ValueError("新小红书图文须使用 AI 设计引擎，并完成本版确认与实图自审")
+                if xhs_design_engine.active(protocol):
+                    xhs_design_engine.source_bytes(draft, draft_path)
+                elif rework or item["assignment_created_at"] >= xhs_visual.MATCH_REQUIRED_FROM_MS:
+                    xhs_visual.match_context(protocol, draft)
+                strict_contract = strict_contract and not xhs_design_engine.active(protocol)
                 if (strict_contract and item["assignment_created_at"] >= xhs_visual.DIVERSITY_REQUIRED_FROM_MS
                         and not xhs_visual.diversity_enabled(protocol)):
                     raise ValueError("新选题和返工稿须用 content-first-v2 和近期实图构图对照")

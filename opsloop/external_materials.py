@@ -162,7 +162,7 @@ def normalized(draft, draft_path):
     if not isinstance(raw, list) or len(raw) > MAX_MATERIALS:
         raise ValueError(f"materials 须为不超过 {MAX_MATERIALS} 项的列表")
     cards = draft.get("cards", [])
-    if not isinstance(cards, list) or len(cards) > MAX_PAGES:
+    if not isinstance(cards, list) or not cards:
         raise ValueError("cards 无效")
     references = []
     for page, card in enumerate(cards, 1):
@@ -222,7 +222,7 @@ def normalized(draft, draft_path):
 def _placement_rows(raw, materials, cards, page_count):
     if raw is None:
         raw = []
-    if not isinstance(raw, list) or len(raw) > MAX_MATERIALS * MAX_PAGES:
+    if not isinstance(raw, list) or len(raw) > MAX_MATERIALS * page_count:
         raise ValueError("material_recipes 须为素材摆放配方列表")
     by_id = {item["id"]: item for item in materials}
     bindings = {}
@@ -274,7 +274,7 @@ def recipes(draft, materials, page_count=None):
     cards = draft.get("cards", [])
     if page_count is None:
         page_count = len(cards)
-    if not isinstance(cards, list) or len(cards) != page_count or not 1 <= page_count <= MAX_PAGES:
+    if not isinstance(cards, list) or len(cards) != page_count or page_count < 1:
         raise ValueError("素材配方图卡数量无效")
     raw = draft.get("material_recipes")
     placements = _placement_rows(raw, materials, cards, page_count)
@@ -376,7 +376,7 @@ def compose_cards(base_paths, output_paths, materials, placements, *, page_count
     """Compose final PNGs from base PNGs and return public replay evidence."""
     if page_count is None:
         page_count = len(base_paths)
-    if len(base_paths) != page_count or len(output_paths) != page_count or not 1 <= page_count <= MAX_PAGES:
+    if len(base_paths) != page_count or len(output_paths) != page_count or page_count < 1:
         raise ValueError("素材合成图卡数量无效")
     lookup = {material["package_file"]: _material_bytes(material) for material in materials}
     document = _recipe_document(materials, placements, page_count)
@@ -431,7 +431,7 @@ def validate_evidence(evidence, page_count=None):
         raise ValueError("真实素材配方摘要与内容不符")
     pages = evidence["pages"]
     materials = evidence["materials"]
-    if not isinstance(pages, list) or not pages or len(pages) > MAX_PAGES:
+    if not isinstance(pages, list) or not pages:
         raise ValueError("真实素材合成页面证据无效")
     if page_count is not None and len(pages) != page_count:
         raise ValueError("真实素材合成页数与图卡数量不符")
@@ -619,7 +619,7 @@ def verify_manifest(manifest, folder, entries):
     variant = manifest.get("content_variant", {})
     card_order = variant.get("card_order", [])
     bindings = variant.get("material_bindings")
-    if (not isinstance(card_order, list) or not 1 <= len(card_order) <= MAX_PAGES
+    if (not isinstance(card_order, list) or not card_order
             or len(set(card_order)) != len(card_order)
             or not isinstance(bindings, list) or len(bindings) != len(card_order)
             or any(not isinstance(row, list) or any(not isinstance(name, str) for name in row)

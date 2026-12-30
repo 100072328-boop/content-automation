@@ -9,7 +9,7 @@ import re
 import sys
 
 from PIL import Image
-from . import concrete_structure, external_materials, xhs_diversity
+from . import concrete_structure, external_materials, xhs_design_engine, xhs_diversity
 
 VERSION = "xhs-five-v2"
 OPEN_VERSION = "xhs-open-v3"
@@ -96,6 +96,9 @@ def style_library(version):
     elif version == OPEN_VERSION:
         base = ROOT / "视觉参考"
         manifest = base / "小红书开放风格-v3/参考清单.json"
+    elif version == xhs_design_engine.VERSION:
+        base = ROOT / xhs_design_engine.LIBRARY
+        manifest = base / "参考清单.json"
     else:
         raise ValueError("小红书风格库版本无效")
     return base, json.loads(manifest.read_text(encoding="utf-8"))["styles"]
@@ -104,6 +107,8 @@ def style_library(version):
 def selection(protocol, *, draft=None, history=None):
     record(protocol, ("version", "candidates", "selected"), "视觉风格选型")
     base, library = style_library(protocol["version"])
+    if xhs_design_engine.active(protocol):
+        return xhs_design_engine.select(protocol, base, library)
     style_ids = tuple(library)
     candidates = protocol["candidates"]
     record(candidates, style_ids, "候选评分")
@@ -209,6 +214,8 @@ def inspect(draft, paths, *, history=None, material_evidence=None):
     if diversity_enabled(protocol):
         validate_composition(draft, history)
         evidence["diversity"] = protocol["diversity"]
+    if xhs_design_engine.active(protocol):
+        evidence["design"] = protocol["design"]
     material_summary = None
     if material_evidence is not None:
         external_materials.validate_evidence(material_evidence, page_count=len(paths))
@@ -218,6 +225,8 @@ def inspect(draft, paths, *, history=None, material_evidence=None):
         payload["materials"] = draft["materials"]
     if material_summary is not None:
         payload["material_composition"] = material_summary
+    if xhs_design_engine.active(protocol):
+        payload["render_source"] = draft.get("render_source")
     payload["xhs_visual"] = evidence
     fingerprint = sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     rows, thumbs = [], []
@@ -300,6 +309,18 @@ def approved_review(draft, paths, *, history=None, material_evidence=None):
         raise ValueError("使用真实素材须先完成底图、原件与配方的合成，再对最终图自审")
     if not has_materials and material_evidence is not None:
         raise ValueError("没有登记真实素材却提供了素材合成证据")
+    protocol = draft["xhs_visual"]
+    if xhs_design_engine.active(protocol):
+        rendered, _ = inspect(draft, paths, history=history, material_evidence=material_evidence)
+        review = xhs_design_engine.check_review(draft, rendered)
+        xhs_design_engine.check_approvals(draft, rendered)
+        return {
+            "version": protocol["version"], "selection": protocol["candidates"],
+            "selected": rendered["selected"], "selection_scores": rendered["selection_scores"],
+            "reference": protocol["reference"], "design": protocol["design"],
+            "approvals": protocol["approvals"], "review": review, "rendered": rendered,
+            "plans": [card["visual_plan"] for card in draft["cards"]],
+        }
     review = record(draft["xhs_visual"].get("review"), ("rounds", "chosen"), "实图自审")
     rounds = review["rounds"]
     if not isinstance(rounds, list) or not 1 <= len(rounds) <= 3:
@@ -370,6 +391,8 @@ def main(argv=None):
         else:
             if args.out is None:
                 p.error("preview 须提供 --out")
+            if xhs_design_engine.active(draft.get("xhs_visual")):
+                xhs_design_engine.source_bytes(draft, args.draft)
             paths = image_paths(draft, args.draft)
             material_evidence = None
             if draft.get("materials") or draft.get("material_recipes") is not None:

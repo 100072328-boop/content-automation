@@ -9,7 +9,7 @@ import re
 import sqlite3
 import sys
 
-from . import concrete_structure, content_expiry, external_materials, graphic_handoff, planning_handoff, publish_archive, xhs_payload
+from . import concrete_structure, content_expiry, external_materials, graphic_handoff, planning_handoff, publish_archive, xhs_design_engine, xhs_payload
 from .production_receipt import asset_bytes, graphic_works, package_for
 from .project_control import LIVE_ROOT, PROJECT, PUBLISH_RUNTIME, ProjectGate, write_json
 
@@ -96,11 +96,20 @@ def review_source(root, work, package):
         result["material_sources"] = materials
     if variant["format"] == "image_note":
         cards = variant.get("card_order")
-        if (not isinstance(cards, list) or not 1 <= len(cards) <= 6
+        engine = xhs_design_engine.package_uses_engine(variant)
+        if (not isinstance(cards, list) or not cards or (not engine and len(cards) > 6)
                 or len(set(cards)) != len(cards) or any(name not in entries for name in cards)):
             raise ValueError("送检图卡页序无效")
         result["card_order"] = list(cards)
         result["card_sha256"] = [entries[name][1] for name in cards]
+        if engine:
+            if marker != "pass":
+                raise ValueError("设计引擎送检缺少 C03 结构检查")
+            for field in ("visual_review_file", "render_source_file"):
+                if variant.get(field) not in entries:
+                    raise ValueError("设计引擎送检缺少自审或排版源文件")
+                result[field] = variant[field]
+            result["visual_engine"] = xhs_design_engine.VERSION
         note_file = variant["note_file"]
         note = asset_bytes((publish_archive.confined(path.parent, path.parent / note_file),
                             *entries[note_file])).decode("utf-8")
@@ -207,6 +216,8 @@ def parse_receipt(line, flow, work, source, *, root=None):
                 receipt.get("structure_review"), expected_hashes, label="质检 Bot 具象主体结构审查")
             if code == "QUALITY_CLEAR" and not structure["passed"]:
                 return None
+            if code == "QUALITY_CLEAR" and source.get("visual_engine") == xhs_design_engine.VERSION:
+                xhs_design_engine.check_pages(receipt.get("design_review"), len(expected_hashes))
             if structure["failed"] and code != "QUALITY_REWORK":
                 return None
         return {"code": code, "label": RESULTS[code], "summary": summary,
