@@ -18,7 +18,7 @@ export const number = value => value == null ? ZERO_LABEL : value.toLocaleString
 export const workRef = value => /^#?W\d+$/.test(value || "") ? value.replace(/^#/, "") : null;
 export const platformName = value => ({ xiaohongshu: "小红书", wechat: "微信公众号", douyin: "抖音", bilibili: "哔哩哔哩" })[value] || value || "平台待核实";
 export const publicationState = {
-  SCHEDULED: ["已排期", "accent"], BLOCKED: ["待放行", "warn"],
+  SCHEDULED: ["已排期", "warn"], BLOCKED: ["待放行", "warn"],
   BLOCKED_BEFORE_SUBMIT: ["提交前中止", "bad"], SUBMITTING: ["正在提交", "accent"],
   ACCEPTED: ["已提交待核验", "warn"], IN_REVIEW: ["平台审核中", "warn"],
   UNKNOWN: ["待对账", "warn"], FAILED: ["发布失败", "bad"],
@@ -47,7 +47,7 @@ export const businessLabels = {
   offline: "离线", unavailable: "读取中断", attention: "需关注", unconnected: "未接入",
   noReceipt: "暂无回执",
 };
-export const tones = { ok: "good", running: "accent", waiting: "warn", offline: "bad", unavailable: "bad", attention: "warn", failed: "bad" };
+export const tones = { ok: "good", idle: "good", running: "accent", waiting: "warn", offline: "bad", unavailable: "bad", attention: "bad", failed: "bad" };
 
 export const botGroups = [
   ["总控调度", ["control"]],

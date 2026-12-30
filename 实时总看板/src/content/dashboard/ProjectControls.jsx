@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./project-controls.css";
+import { VisualIcon } from "./Visuals.jsx";
 
 const ACTIONS = {
   pause: { title: "暂停项目", detail: "停止接新任务。正在运行的任务会先收尾。", confirm: "确认暂停" },
@@ -112,9 +113,9 @@ export function ProjectControls({ control, unavailable, onApplied }) {
   return <div className="ops-project-controls">
     <div className="ops-project-actions" aria-label="项目管理">
       <button type="button" className="ops-control-button" onClick={() => setAction(runAction)}
-        disabled={!canOperate || !["running", "paused"].includes(mode)}>{runLabel}</button>
+        disabled={!canOperate || !["running", "paused"].includes(mode)}><VisualIcon name={runAction === "pause" ? "pause" : "playCircle"} size={17}/>{runLabel}</button>
       <button type="button" className="ops-control-button" data-danger="true" onClick={() => setAction("reset")}
-        disabled={!canOperate || mode === "pausing"}>{mode === "reset_failed" ? "重试重置" : ACTIONS.reset.title}</button>
+        disabled={!canOperate || mode === "pausing"}><VisualIcon name="trash" size={17}/>{mode === "reset_failed" ? "重试重置" : ACTIONS.reset.title}</button>
     </div>
     {(!passwordReady || mode === "reset_failed" || (mode === "paused" && cleared && lastResetAt)) &&
       <p className="ops-control-note" role="status">{!passwordReady ? "请先设置管理密码。" :

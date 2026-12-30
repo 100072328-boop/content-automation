@@ -1,5 +1,6 @@
 import React from "react";
 import { DetailSection, Empty, Fields, Link, Panel, RecordTable, SelectFilter, Tag, When } from "./OperationsUI.jsx";
+import { VisualIcon, Delta, ProgressRing, PlatformLogo, StatusMark } from "./Visuals.jsx";
 import { dateKey, number, platformName } from "./operations-model.mjs";
 
 export const periods = [["today", "今日"], ["yesterday", "昨日"], ["7d", "近 7 天"], ["30d", "近 30 天"]];
@@ -45,11 +46,22 @@ export function OperatingBrief({ insight, snapshot, route }) {
     active ? "当前发布任务受阻" : decision.risk === false ? "当前检查未见保底缺稿" : "发布风险依据待更新";
   const verified = decision.recoveries.length;
   const manual = decision.manual.length;
-  return <Panel title="AI 运营简报" action={<Tag dot tone={decision.risk || active || manual ? "warn" : decision.risk === false ? "good" : "neutral"}>
+  return <Panel title="AI 运营简报" action={<Tag dot tone={decision.risk || active || manual ? "bad" : decision.risk === false ? "good" : "neutral"}>
     {decision.risk || active || manual ? "业务需关注" : snapshot.control?.mode !== "running" ? "查看项目状态" :
       decision.risk == null ? "运行中 · 风险待核实" : "项目运行中"}
   </Tag>}>
-    <div className="od-brief" data-reviewed-rows>
+    <div className="od-brief-summary" data-reviewed-rows>
+      <div className="od-brief-primary"><StatusMark tone={decision.risk || active || manual ? "bad" : decision.risk === false ? "good" : "muted"} size={30}/>
+        <div><strong>{decision.risk ? "保底缺稿" : active ? "发布受阻" : manual ? "待人工处置" : decision.risk === false ? "运行正常" : "风险待核实"}</strong>
+        <span>{active?.title ? <button type="button" className="od-link od-text-button" onClick={() => routeIssue(active)}>{active.title}</button> : decision.risk ? "暂无合格稿可补位" : risk}</span></div></div>
+      <div className="od-brief-counts">
+        <button type="button" disabled={!active} onClick={() => active && routeIssue(active)}><strong>{decision.todayIssues.length}</strong><span>发布异常</span></button>
+        <Link page="publishing" tab="jobs" params={{ status: "verify" }}><strong>{decision.historicalVerify.length}</strong><span>历史待核验</span></Link>
+        <Link page="monitoring" tab="recovery" params={{ status: "recovered" }}><strong>{verified}</strong><span>近期恢复</span></Link>
+      </div>
+      <Link className="od-brief-action od-button" page="publishing" tab="selection">候选与保底<VisualIcon name="chevronRight" size={15}/></Link>
+    </div>
+    <details className="od-disclosure"><summary>运营简报详情</summary><div className="od-brief" data-reviewed-rows>
       <p><strong>今日</strong><span>{published}。{today.plans == null ? "发布计划待核实" : `登记 ${today.plans} 项发布计划`}。</span></p>
       <p><strong>重点</strong><span>{active && <button type="button" className="od-link od-text-button" onClick={() => routeIssue(active)}>
         {active.title || "当前发布异常"}</button>}{active && " · "}{risk}。</span></p>
@@ -59,7 +71,7 @@ export function OperatingBrief({ insight, snapshot, route }) {
         {verified > 0 && <> <Link page="monitoring" tab="recovery" params={{ status: "recovered" }}>可查近期恢复 {verified} 项</Link>。</>}
       </span></p>
       <p><strong>下一步</strong><span>{active ? recoveryActions[active.decision] : "按排期检查可发布内容"}。<Link page="publishing" tab="selection">查看候选与保底检查</Link>。</span></p>
-    </div>
+    </div></details>
   </Panel>;
 }
 
@@ -67,25 +79,23 @@ export function PeriodResults({ insight, period, setPeriod, route }) {
   const data = insight.data?.period === period ? insight.data : null;
   const results = data?.results;
   const prev = data?.previous;
-  const published = results?.published == null && results?.knownPublished != null
-    ? (results.knownPublished > 0 ? `≥ ${number(results.knownPublished)}` : "待核实") : number(results?.published);
+  const published = !data ? insight.error ? "读取失败" : "读取中" : results?.published == null && results?.knownPublished != null
+    ? (results.knownPublished > 0 ? `≥ ${number(results.knownPublished)}` : "待核实") : results?.published == null ? "缺数据" : number(results.published);
   const unresolved = (results?.undated || 0) + (results?.unverified || 0);
   const options = (data?.accountMetrics || []).filter(row => row.prior != null && row.value < row.prior);
   return <Panel title="经营结果" caption={results?.start && results?.end
     ? `${dateKey(results.start)} 至 ${dateKey(results.end)} · 北京时间` : undefined}
     action={<SelectFilter label="统计周期" value={period} onChange={setPeriod} options={periods} />}>
     <div className="od-result-strip" data-reviewed-rows>
-      <Link page="publishing" tab="archive"><small>实际发布</small><strong>{published}</strong>
-        <span>{unresolved ? `${unresolved} 项可能落入该期，结果或日期待核实` :
-          compare(results?.published, prev?.published, " 篇")}</span></Link>
-      <Link page="publishing" tab="calendar"><small>发布计划</small><strong>{number(results?.plans)}</strong>
-        <span>{compare(results?.plans, prev?.plans, " 项")}</span></Link>
-      <Link page="publishing" tab="jobs"><small>计划完成率</small>
-        <strong>{results?.completion == null ? "—" : `${results.completion}%`}</strong>
-        <span>{results?.pendingPlans ? `${results.pendingPlans} 项结果仍待对账` : results?.completion == null
-          ? "等待周期结算或计划证据" : compare(results.completion, prev?.completion, " 个百分点")}</span></Link>
-      <Link page="bots" tab="list" params={{ view: "usage" }}><small>成本与自动化</small><strong>—</strong>
-        <span>计价及全量自动执行证据缺失</span></Link>
+      <Link page="publishing" tab="archive"><small className="od-icon-label"><VisualIcon name="send"/>实际发布</small><strong>{published}</strong>
+        <span>{unresolved ? <Tag tone="warn">{unresolved} 项待核实</Tag> : <Delta value={results?.published} prior={prev?.published} unit=" 篇"/>}</span></Link>
+      <Link page="publishing" tab="calendar"><small className="od-icon-label"><VisualIcon name="calendar"/>发布计划</small><strong>{results?.plans == null ? "缺数据" : number(results.plans)}</strong>
+        <span><Delta value={results?.plans} prior={prev?.plans} unit=" 项"/></span></Link>
+      <Link page="publishing" tab="jobs"><small className="od-icon-label"><VisualIcon name="target"/>计划完成率</small>
+        <div className="od-ring-value"><strong>{results?.completion == null ? "待核实" : `${results.completion}%`}</strong><ProgressRing value={results?.completion} label="计划完成率"/></div>
+        <span>{results?.pendingPlans ? `${results.pendingPlans} 项待对账` : <Delta value={results?.completion} prior={prev?.completion} unit=" 个百分点"/>}</span></Link>
+      <Link page="bots" tab="list" params={{ view: "usage" }}><small className="od-icon-label"><VisualIcon name="coins"/>成本与自动化</small><strong className="od-value-unknown">缺数据</strong>
+        <span>计价及自动执行证据待补</span></Link>
     </div>
     {data?.accountMetrics?.length ? <details className="od-optional"><summary>同口径账号指标 · 下降 {options.length} 项</summary>
       <RecordTable rows={data.accountMetrics} onOpen={row => route.open("metric", row.ref)} columns={[
@@ -95,8 +105,8 @@ export function PeriodResults({ insight, period, setPeriod, route }) {
         ["数据截至", row => <When value={row.end} />],
         ["环比", row => compare(row.value, row.prior)],
       ]} />
-    </details> : <p className="od-period-note"><Link page="analytics" tab="account">曝光、阅读、播放、互动、收藏、分享、净增粉丝、咨询和线索</Link>{" "}
-      {data?.metricsConnected === false ? "等待授权数据" : "缺少对应窗口的授权数据"}。</p>}
+    </details> : <p className="od-period-note od-icon-label"><VisualIcon name="lock" size={14}/><Link page="analytics" tab="account" title="曝光、阅读、播放、互动、收藏、分享、净增粉丝、咨询和线索">账号指标</Link>
+      {data?.metricsConnected === false ? "未接入授权指标" : "授权窗口缺数据"}</p>}
   </Panel>;
 }
 
@@ -106,7 +116,12 @@ export function OperatingDecisions({ insight, route }) {
   const area = state.bottleneck;
   const where = area && workRoutes[area];
   return <Panel title="运营判断" action={<Link page="analytics" tab="review">查看复盘证据 →</Link>}>
-    <Fields items={[
+    <div className="od-decision-grid">
+      <Link page="content" tab="topics"><VisualIcon name="target" size={20}/><span>可派发选题<strong>{state.dispatchable == null ? "缺数据" : number(state.dispatchable)}</strong></span></Link>
+      <Link page="publishing" tab="selection"><VisualIcon name="package" size={20}/><span>今日合格稿<strong>{state.eligibleToday == null ? "缺数据" : number(state.eligibleToday)}</strong></span></Link>
+      <Link page={where?.[0] || "monitoring"} tab={where?.[1] || "alerts"}><StatusMark tone={where ? "bad" : "muted"} size={22}/><span>当前瓶颈<strong>{areas[area] || "待核实"}</strong></span></Link>
+    </div>
+    <details className="od-disclosure"><summary>判断依据与学习记录</summary><Fields items={[
       ["选题可支撑", <><Link page="content" tab="topics">{state.topicDays == null ? "数据不足" : `约 ${state.topicDays} 天`}</Link>
         {state.dispatchable != null && ` · 当前可派发 ${state.dispatchable} 题`}
         {state.topicDemand && ` · 近 ${state.topicDemand.days} 个完整日的日交接中位数 ${state.topicDemand.daily}`}</>],
@@ -125,7 +140,7 @@ export function OperatingDecisions({ insight, route }) {
         {state.recentLearning.comparable == null ? "复盘依据待核实" : `B04 可比样本 ${state.recentLearning.comparable} 项`}
       </button> : "业务反馈样本待接入"],
       ["用量异常", <Link page="bots" tab="list" params={{ view: "usage" }}>可查模型用量，重复及返工归因数据待补</Link>],
-    ]} />
+    ]} /></details>
   </Panel>;
 }
 

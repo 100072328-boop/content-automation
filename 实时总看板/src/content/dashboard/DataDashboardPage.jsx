@@ -1,8 +1,14 @@
+import { PlatformLogo } from "./Visuals.jsx";
 import React from "react";
 import { DetailSection, Empty, Fields, Panel, RecordTable, Records, SelectFilter, Tag, When, useReadOnly, useViewState } from "./OperationsUI.jsx";
 import { dateKey, number, platformName } from "./operations-model.mjs";
 
 export const DATA_ROUTE = "#/data-dashboard";
+const availabilityLabels = {
+  NOT_YET_DUE: ["等待统计窗口", "warn"], PENDING_SOURCE: ["等待数据源", "warn"],
+  MISSING: ["缺数据", "muted"], NOT_AUTHORIZED: ["未授权", "muted"],
+  NOT_SUPPORTED: ["平台不支持", "muted"], NOT_APPLICABLE: ["不适用", "muted"], INVALID: ["待核实", "bad"],
+};
 const labelByMetric = {
   content_impression: "曝光", content_view: "查看", content_read: "阅读", content_ctr: "点击率",
   read_completion_rate: "阅读完成率", video_completion_rate: "完播率",
@@ -21,7 +27,7 @@ export function MetricsFields({ item }) {
     <dl className="od-metrics-fields">{(item.metrics || []).map((metric, position) => <div key={`${metric.metric_key}:${position}`}>
       <dt>{labelByMetric[metric.metric_key] || metric.metric_name_native || metric.metric_key || "指标"}</dt>
       <dd>{metric.availability_status === "AVAILABLE" && metric.metric_value != null
-        ? <>{number(metric.metric_value)} {metric.unit}</> : <span title={metric.availability_reason || undefined}>缺失</span>}</dd>
+        ? <>{number(metric.metric_value)} {metric.unit}</> : <span title={metric.availability_reason || undefined}><Tag tone={availabilityLabels[metric.availability_status]?.[1] || "muted"}>{availabilityLabels[metric.availability_status]?.[0] || "待核实"}</Tag></span>}</dd>
     </div>)}</dl>
   </>;
 }
@@ -34,7 +40,7 @@ function RestrictedObservation({ state }) {
   const visible = filter.window ? items.filter(item => item.periodLabel === filter.window) : items;
   return <Panel title="小红书受限观察" caption="来源为创作者后台页面可见内容"
     action={<Tag tone="warn">账号绑定未验证 · 独立窗口</Tag>}>
-    <p className="od-note">原生字段尚未映射标准指标。页面只显示月日，时区、统计边界及自然/付费范围待核验。各窗口独立展示，数据仅供查阅。</p>
+    <details className="od-disclosure"><summary>查看受限数据口径</summary><p>原生字段尚未映射标准指标。页面只显示月日，时区、统计边界及自然/付费范围待核验。各窗口独立展示，数据仅供查阅。</p></details>
     {error && <p className="od-note od-error" role="status">受限观察记录暂时无法更新{data && "，显示上次成功读取的记录"}。
       <button type="button" className="od-button" onClick={refresh}>重新读取</button></p>}
     {!data && busy && <Empty>正在读取本机受限观察记录</Empty>}
@@ -46,12 +52,12 @@ function RestrictedObservation({ state }) {
     </div>}
     <div className="od-observation-grid">{visible.map((item, index) =>
       <article className="od-observation" key={`${item.periodLabel}:${item.accountId}:${index}`}>
-        <header><h3>{item.periodLabel || "观察窗口"}</h3><span>{item.windowDisplay || "日期未标注"}</span></header>
+        <header><h3 className="od-icon-label"><PlatformLogo platform="xiaohongshu" size={20}/>{item.periodLabel || "观察窗口"}</h3><span>{item.windowDisplay || "日期未标注"}</span></header>
         <p className="od-meta">{item.accountId || "账号未标注"} · 采集于 <When value={item.capturedAt} /> · 北京时间</p>
         <dl className="od-metrics-fields" data-reviewed-rows>
           {(item.metrics || []).map((metric, position) => <div key={`${metric.name}:${position}`}>
             <dt>{metric.name || "未命名字段"}</dt>
-            <dd>{metric.available === false ? metric.reason || "未读取" : metric.value ?? "—"}</dd>
+            <dd>{metric.available === false ? metric.reason || "未读取" : metric.value ?? "缺数据"}</dd>
           </div>)}
         </dl>
         {item.notice && <details className="od-observation-source"><summary>原始口径备注</summary><p>{item.notice}</p></details>}
@@ -160,7 +166,7 @@ export function DataDashboardPage({ route, index, snapshot, authorized, learning
       {rows.length ? <Records stateKey={`formal-${route.tab}`} rows={rows} filters={filters}
         label={isAccount ? "搜索账号" : "搜索作品或账号"}
         searchText={row => `${row.title} ${row.account_id}`} onOpen={row => route.open("metric", row.snapshot_ref)}
-        columns={[["名称", row => row.title], ["平台 / 账号", row => `${platformName(row.platform)} · ${row.account_id}`],
+        columns={[["名称", row => row.title], ["平台 / 账号", row => <span className="od-icon-label"><PlatformLogo platform={row.platform} size={21}/>{platformName(row.platform)} · {row.account_id}</span>],
           ["统计窗口", row => row.target_window], ["截止时间", row => <When value={row.window_end} />],
           ["采集时间", row => <When value={row.captured_at} />]]} />
         : <Empty error={authorized.error} retry={authorized.error && authorized.refresh}>{authorized.error ? "授权指标账本暂不可读"

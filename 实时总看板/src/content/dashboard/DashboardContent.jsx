@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Icon } from "../../data-app-public.jsx";
+import { VisualIcon as Icon } from "./Visuals.jsx";
 import { ContentCenter, ContentDetail, SignalDetail } from "./ContentCenter.jsx";
 import { DataDashboardPage, MetricDetail, OptimizationDetail, ReviewDetail } from "./DataDashboardPage.jsx";
 import { AlertDetail, BotDetail, BotWorkbench, MonitorCenter, OverviewPage, RecoveryDetail, alertGroups } from "./OperationsPages.jsx";
@@ -58,7 +58,7 @@ function Topbar({ snapshot, resource, authorized, monitoring, insight }) {
     <div className="od-project" title={snapshot?.project}>AI 科技 B 端试点</div>
     <div className="od-topbar-status">
       <Tag tone={tone} dot>{control}</Tag>
-      <Tag tone={resource.error ? "bad" : outage ? "warn" : "muted"} dot>{connection}</Tag>
+      <Tag tone={resource.error ? "bad" : outage ? "warn" : snapshot ? "good" : "muted"} dot>{connection}</Tag>
       <span className="od-update" title="北京时间">更新于 {stamp(snapshot?.generatedAt, false)}</span>
       <button type="button" className="od-button od-refresh" onClick={refresh} disabled={resource.busy} aria-label="立即刷新">
         <Icon name="refresh" size={14} /><span>刷新</span>

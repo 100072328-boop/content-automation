@@ -1,5 +1,5 @@
 import React from "react";
-import { Icon } from "../../data-app-public.jsx";
+import { VisualIcon as Icon, Capacity, PlatformLogo, StatusMark, Sparkline, stageIcons } from "./Visuals.jsx";
 import { DetailSection, Empty, Fields, Link, Panel, RecordTable, Records, Search, SelectFilter, Tag, When, useViewState } from "./OperationsUI.jsx";
 import { CollectionRuns, StageDetails, Trend } from "./StageDetails.jsx";
 import { businessLabels, businessState, botGroups, dateKey, dailyPublished, needsVerification, number,
@@ -23,10 +23,11 @@ export function alertGroups(snapshot) {
     - ["critical", "warning", "info", "record"].indexOf(b.severity) || (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0));
 }
 
-function OverviewMetric({ label, value, note, page, tab, params }) {
+function OverviewMetric({ label, value, note, page, tab, params, icon, capacity }) {
   return <Link page={page} tab={tab} params={params} className="od-metric od-metric-link">
-    <span>{label}<Icon name="arrowUpRight" size={14} /></span>
-    <strong>{number(value)}</strong>
+    <span><Icon name={icon} size={18}/>{label}<Icon name="arrowUpRight" size={13} /></span>
+    <strong>{value == null ? <span className="od-value-unknown">缺数据</span> : number(value)}</strong>
+    {capacity !== undefined && <Capacity value={value} max={capacity}/>}
     <small>{note}</small>
   </Link>;
 }
@@ -85,29 +86,33 @@ export function OverviewPage({ snapshot, route, insight, period, setPeriod }) {
     <PeriodResults insight={insight} period={period} setPeriod={setPeriod} route={route} />
     <div className="od-inventory-head"><h2>实时库存与进度</h2></div>
     <div className="od-metric-grid od-inventory" aria-label="实时生产指标">
-      <OverviewMetric label="正式题池" value={metrics.topicCount} note={`可派发 ${number(topics?.dispatchable)} 题 · 容量 ${number(metrics.topicCapacity)}`} page="content" tab="topics" />
-      <OverviewMetric label="在期已交付" value={deliverables?.length} note={`图文 ${number(articles?.length)} · 视频 ${number(videos?.length)}`} page="content" tab="articles" />
-      <OverviewMetric label="质检通过" value={passed} note={`在期成品返工 ${number(rework)} 份`} page="content" tab="passed" />
-      <OverviewMetric label="业务待处理" value={waiting} note="查看等待原因" page="bots" tab="list" params={{ business: "waiting" }} />
+      <OverviewMetric label="正式题池" icon="target" value={metrics.topicCount} capacity={metrics.topicCapacity ?? null} note={`可派发 ${number(topics?.dispatchable)}`} page="content" tab="topics" />
+      <OverviewMetric label="在期已交付" icon="package" value={deliverables?.length} note={`图文 ${number(articles?.length)} · 视频 ${number(videos?.length)}`} page="content" tab="articles" />
+      <OverviewMetric label="质检通过" icon="shieldCheck" value={passed} note={`在期成品返工 ${number(rework)} 份`} page="content" tab="passed" />
+      <OverviewMetric label="业务待处理" icon="clock" value={waiting} note="" page="bots" tab="list" params={{ business: "waiting" }} />
     </div>
     <Panel title="内容运营流程" action={<Link page="bots" tab="flow">查看工作流程 →</Link>}>
       <div className="od-flow od-flow-evidence">
         {steps.map(([label, id, pending, completed, blocked, scope, page, tab, next], index) => {
           const stage = stages[id];
           const reserved = next && Date.parse(next) > Date.parse(snapshot.generatedAt) ? next : null;
-          const [status, tone] = blocked > 0 ? ["有阻塞", "bad"] : stage?.state === "running" ? ["执行中", "accent"] :
-            stage?.serviceState === "ok" ? ["正常", "good"] : stage?.serviceState === "waiting" ? ["等待", "warn"] :
-            ["待核实", "muted"];
+          const [status, tone] = blocked > 0 || ["offline", "unavailable", "failed", "attention"].includes(stage?.serviceState) || ["offline", "unavailable", "failed"].includes(runtimeState(stage || {}))
+            ? ["异常", "bad"] : stage?.state === "running" || stage?.serviceState === "running" ? ["执行中", "accent"] :
+            stage?.serviceState === "ok" ? ["正常", "good"] : stage?.serviceState === "waiting" ? ["等待", "warn"] : ["待核实", "muted"];
+          const metric = ({collector:"24h 成功",analysis:"待分析",topics:"可派发",planning:"在期简报",article:"在期成品",quality:"已通过",publish:"今日实发",metrics:"可比样本"})[id];
+          const value = ["analysis", "topics"].includes(id) ? pending : completed;
+          const detail = `${scope} · 待处理 ${number(pending)} · ${id === "topics" ? "库存" : "完成"} ${number(completed)} · 阻塞 ${number(blocked)} · 最近 ${stamp(stage?.businessAt || stage?.harnessAt)} · 下次 ${reserved ? stamp(reserved) : "未见计划回执"}`;
           return <React.Fragment key={label}>
-            <Link className="od-flow-step" page={page || "bots"} tab={tab || "flow"}
-              params={page ? undefined : { detail: "bot", id }}>
-              <strong>{label}</strong><Tag tone={tone} dot>{status}</Tag>
-              <small title={scope}>待处理 {number(pending)} · {id === "topics" ? "库存" : "完成"} {number(completed)}</small>
-              <small>阻塞 {number(blocked)} · {scope}</small>
-              <small>最近 <When value={stage?.businessAt || stage?.harnessAt} /></small>
-              <small>下次 {reserved ? <When value={reserved} /> : "未见计划回执"}</small>
-            </Link>
-            {index !== steps.length - 1 && <Icon name="chevronRight" size={12} className="od-flow-arrow" />}
+            <div className={`od-flow-step od-flow-node ${tone}`} title={detail}>
+              <button type="button" className="od-node-main" onClick={() => route.open("bot", id)} aria-label={`${label} · ${status} · 查看详情`}>
+                <span className="od-node-icon"><Icon name={stageIcons[id]} size={23}/></span>
+                <strong>{label}</strong>
+                <span className="od-node-number">{value == null ? "—" : number(value)}<small>{value == null ? "待核实" : metric}</small>{id === "collector" && <Sparkline points={snapshot.trend?.map(point => point.success)} label="近24小时采集成功趋势"/>}</span>
+                <span className="od-node-status"><StatusMark tone={tone} size={13}/>{status}{blocked > 0 && ` ${blocked}`}</span>
+              </button>
+              {page && <Link className="od-node-link" page={page} tab={tab} title={`打开${label}记录`}><Icon name="arrowUpRight" size={14}/></Link>}
+            </div>
+            {index !== steps.length - 1 && <span className="od-flow-connector" aria-hidden="true"><Icon name="chevronRight" size={12}/></span>}
           </React.Fragment>;
         })}
       </div>
@@ -116,7 +121,7 @@ export function OverviewPage({ snapshot, route, insight, period, setPeriod }) {
     <div className="od-overview-grid">
       <Panel title="需要关注" action={<Link page="monitoring" tab="alerts">告警中心 →</Link>}>
         {attention.length ? <ul className="od-attention">{attention.slice(0, 4).map(item => <li key={item.id}>
-          <button type="button" onClick={item.action}><span className={`od-dot ${item.tone}`} />
+          <button type="button" onClick={item.action}><StatusMark tone={item.tone} size={18}/>
             <span><strong>{item.title}</strong><small>{item.label}</small></span>
             <Icon name="chevronRight" size={13} /></button>
         </li>)}</ul> : <Empty>当前可读回执中暂无明确业务异常</Empty>}
@@ -127,11 +132,11 @@ export function OverviewPage({ snapshot, route, insight, period, setPeriod }) {
       <Panel title="平台运营" action={<Link page="publishing" tab="calendar">发布中心 →</Link>}>
         <div className="od-platforms">
           <Link className="od-platform" page="publishing" tab="jobs">
-            <span className="od-platform-icon xhs">红</span><span><strong>小红书</strong><small>{stages.publish?.dailySelection?.account || "发布账本"}</small></span>
-            <span><strong>{publishKnown ? `今日公开 ${verified.records.length}` : "账本待核实"}</strong><small>待核验 {number(pending)}</small></span>
+            <PlatformLogo platform="xiaohongshu" size={30}/><span><strong>小红书</strong><small>{stages.publish?.dailySelection?.account || "发布账本"}</small></span>
+            <span><strong>{publishKnown ? `今日已核实 ${verified.records.length}` : "账本待核实"}</strong><small>待核验 {number(pending)}</small></span>
           </Link>
           <Link className="od-platform" page="publishing" tab="weekly">
-            <span className="od-platform-icon wx">微</span><span><strong>微信公众号</strong><small>{weekly?.author || "账号待核实"}</small></span>
+            <PlatformLogo platform="wechat" size={30}/><span><strong>微信公众号</strong><small>{weekly?.author || "账号待核实"}</small></span>
             <span><strong>{weekly?.enabled ? "人工交接" : weekly ? "已停用" : "待接入"}</strong>
               <small>{weekly?.next_handoff ? <>下期 <When value={weekly.next_handoff} /></> : "暂无交付计划"}</small></span>
           </Link>
@@ -181,11 +186,11 @@ export function BotWorkbench({ snapshot, route, insight, period, setPeriod }) {
       if (!group.length) return null;
       return <section key={title}><h3>{title}</h3><div>{group.map(row =>
         <button type="button" key={row.id} onClick={() => open(row.id)}>
-          <strong>{row.title}</strong><span className="od-inline"><RuntimeTag row={row} /><BusinessTag row={row} /></span>
-          <small>{row.business}</small>
+          <strong className="od-icon-label"><Icon name={stageIcons[row.id]} size={20}/>{row.title}</strong><span className="od-inline"><RuntimeTag row={row} /><BusinessTag row={row} /></span>
+          <small className="od-bot-summary" title={row.business}>{row.business}</small>
         </button>)}</div></section>;
     })}</div> : <RecordTable rows={shown} onOpen={row => open(row.id)} columns={[
-      ["工作环节", row => <><strong>{row.title}</strong><small>{row.bot || "未匹配机器人"}</small></>],
+      ["工作环节", row => <><strong className="od-icon-label"><Icon name={stageIcons[row.id]} size={18}/>{row.title}</strong><small>{row.bot || "未匹配机器人"}</small></>],
       ["机器人运行", row => <RuntimeTag row={row} />], ["业务处理", row => <BusinessTag row={row} />],
       ["当前任务", row => row.currentWork || "—"], ["最近业务结果", row => row.business],
       ["最近执行", row => <When value={row.harnessAt} />]]} empty="当前组合下没有匹配环节" />}
@@ -215,7 +220,7 @@ export function BotDetail({ row, route, snapshot }) {
 function ConnectionChecks({ checks }) {
   const latest = checks.at(-1);
   return <Panel title="本机请求心跳" caption="可见页面每 5 秒检查一次">
-    <Fields items={[["最近请求", latest ? latest.ok ? "成功" : "失败" : "等待请求"],
+    <Fields items={[["最近请求", <Tag tone={latest ? latest.ok ? "good" : "bad" : "warn"}>{latest ? latest.ok ? "成功" : "失败" : "等待请求"}</Tag>],
       ["响应耗时", latest ? `${latest.duration} ms` : "—"], ["记录时间", latest && <When value={latest.at} />]]} />
     <div className="od-heart" aria-label="近 12 次请求结果">{checks.map(check =>
       <span key={check.id} className={check.ok ? "good" : "bad"} title={`${stamp(check.at)} · ${check.ok ? "成功" : "失败"} · ${check.duration}ms`} />)}</div>
@@ -236,7 +241,7 @@ export function MonitorCenter({ snapshot, route, checks, detail }) {
         {sources ? <Records stateKey="collector-source-health" rows={sources} label="搜索采集来源"
           searchText={row => `${row.source} ${row.source_id} ${row.error_code || ""}`}
           onOpen={row => route.open("source", row.id)} columns={[
-            ["来源", row => row.source], ["状态", row => <Tag tone={row.status === "success" ? "good" : "warn"}>{row.status === "success" ? "采集成功" : "采集异常"}</Tag>],
+            ["来源", row => row.source], ["状态", row => <Tag tone={row.status === "success" ? "good" : row.status ? "bad" : "muted"}>{row.status === "success" ? "采集成功" : "采集异常"}</Tag>],
             ["最近检查", row => <When value={row.last_checked_at} />], ["最近成功", row => <When value={row.last_success_at} />],
             ["连续失败", row => number(row.consecutive_failures)]]} />
           : <Empty error={detail.error} retry={detail.error && detail.refresh}>{detail.busy ? "正在读取来源健康" : "来源健康明细暂不可读"}</Empty>}

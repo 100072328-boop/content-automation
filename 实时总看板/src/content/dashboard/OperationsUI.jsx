@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { DataComponent, Icon } from "../../data-app-public.jsx";
+import { DataComponent } from "../../data-app-public.jsx";
+import { VisualIcon as Icon, StatusMark } from "./Visuals.jsx";
 import { dateKey, number, stamp } from "./operations-model.mjs";
 
 export const sections = [
@@ -124,12 +125,12 @@ export function useReadOnly(path, { interval = 0, validate, resetOnPath = true }
 }
 
 export function Tag({ children, tone = "muted", dot = false }) {
-  return <span className={`od-tag ${tone}`}>{dot && <i aria-hidden="true" />}{children || "待核实"}</span>;
+  return <span className={`od-tag ${tone}`}><StatusMark tone={tone} size={14} />{children || "待核实"}</span>;
 }
 
 export function Empty({ children, error = false, retry }) {
   return <div className="od-empty" role={error ? "status" : undefined}>
-    <span>{children}</span>{retry && <button type="button" className="od-button" onClick={retry}>重试</button>}
+    <StatusMark tone={error ? "bad" : "muted"} size={20}/><span>{children}</span>{retry && <button type="button" className="od-button" onClick={retry}>重试</button>}
   </div>;
 }
 
@@ -146,8 +147,8 @@ export function Panel({ title, caption, action, children, evidence }) {
     <section className="od-panel">{content}</section>;
 }
 
-export function Link({ page, tab, params, children, className = "od-link", current }) {
-  return <a className={className} aria-current={current ? "page" : undefined} href={routeHref(page, tab, params)}>{children}</a>;
+export function Link({ page, tab, params, children, className = "od-link", current, title }) {
+  return <a className={className} title={title} aria-current={current ? "page" : undefined} href={routeHref(page, tab, params)}>{children}</a>;
 }
 
 export function Tabs({ route }) {

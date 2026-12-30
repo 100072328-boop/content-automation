@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { Tag } from "./OperationsUI.jsx";
+import { PlatformLogo, VisualIcon } from "./Visuals.jsx";
 import { DataComponent } from "../../data-app-public.jsx";
 import "./weekly-issue.css";
 
@@ -18,12 +20,12 @@ const STATUSES = {
 };
 const STATUS_TONES = {
   ANALYZING: "cyan", PLANNING: "cyan", PRODUCING: "cyan", READY: "cyan",
-  WAITING_C03_VISUAL: "cyan", WAITING_C05_REVIEW: "cyan", VISUAL_REVIEW_PASSED: "cyan",
+  WAITING_C03_VISUAL: "amber", WAITING_C05_REVIEW: "amber", VISUAL_REVIEW_PASSED: "cyan",
   VERSION_APPROVAL_PENDING: "amber",
   LEGACY_HANDOFF_FROZEN: "amber",
-  PREVIEW_READY: "mint", MANUAL_HANDOFF_READY: "mint", MANUALLY_PUBLISHED: "mint",
-  VERIFIED_PUSH: "mint", BLOCKED: "amber", RETRY: "amber", RETURNED_FOR_REVISION: "amber",
-  SKIPPED: "amber", EXPIRED: "amber",
+  PREVIEW_READY: "mint", MANUAL_HANDOFF_READY: "amber", MANUALLY_PUBLISHED: "mint",
+  VERIFIED_PUSH: "mint", BLOCKED: "red", RETRY: "amber", RETURNED_FOR_REVISION: "red",
+  SKIPPED: "muted", EXPIRED: "red", WAITING: "amber",
 };
 const VERSION_STATUS_LABELS = {
   candidate: "C05 已复核通过 · 待用户明确认可后激活",
@@ -38,7 +40,7 @@ export const issueKey = issue => `${issue.issue_id}${issue.preview ? "-preview" 
 
 function Metric({ label, value, unit, tone }) {
   return <div className="weekly-metric" data-tone={tone}>
-    <span>{label}</span>
+    <span className="od-icon-label"><VisualIcon name={{"本周素材":"package","合格选题":"target","独立出处":"link"}[label] || "database"}/>{label}</span>
     <strong>{number(value)} <small>{unit}</small></strong>
   </div>;
 }
@@ -48,7 +50,7 @@ function IssueToggle({ issue, onToggle }) {
   return <button type="button" className="weekly-issue-toggle" aria-haspopup="dialog"
      onClick={() => onToggle(key)}>
     <span className="weekly-issue-heading"><strong>{issue.preview ? "本地试刊" : "刊期"}</strong><time dateTime={issue.week_start}>{date(issue.week_start)}</time></span>
-    <span className="weekly-status" data-tone={STATUS_TONES[issue.status] || "muted"}>{STATUSES[issue.status] || issue.status || "状态未知"}</span>
+    <Tag tone={({cyan:"accent",mint:"good",amber:"warn",red:"bad"})[STATUS_TONES[issue.status]] || "muted"}>{STATUSES[issue.status] || issue.status || "状态未知"}</Tag>
     <span className="weekly-chevron" aria-hidden="true" />
   </button>;
 }
@@ -69,10 +71,10 @@ export function IssueDetails({ issue }) {
       <ul>{issue.handoff_versions.map(version => <li key={version.version_id}>
         <div className="weekly-version-head">
           <strong>{version.version_id}</strong>
-          <span className="weekly-status" data-tone={historical ? "muted" : version.status === "active" ? "mint" : version.status === "candidate" ? "amber" : "cyan"}>
+          <Tag tone={historical ? "muted" : version.status === "active" ? "good" : version.status === "candidate" ? "warn" : version.status === "returned" ? "bad" : "muted"}>
             {historical ? (version.status === "candidate" ? "重置前候选 · 未启用" : "历史版本 · 只读") : (VERSION_STATUS_LABELS[version.status] || version.status)}
-          </span>
-          {!version.valid && <span className="weekly-status" data-tone="amber">交接包校验未通过</span>}
+          </Tag>
+          {!version.valid && <Tag tone="bad">交接包校验未通过</Tag>}
         </div>
         {version.user_approval_ref && <p>用户认可依据：{version.user_approval_ref}</p>}
         <p className="weekly-version-hash">版本包哈希：{version.handoff_hash?.slice(0, 16)}…</p>
@@ -130,8 +132,8 @@ export function WeeklyIssuePanel({ weekly, onOpen }) {
     <div data-reviewed-rows>
       <header className="weekly-header">
         <div className="weekly-heading">
-          <h2>公众号周刊</h2>
-          {weekly.enabled === false && <span className="weekly-status" data-tone="amber">已停用</span>}
+          <h2 className="od-icon-label"><PlatformLogo platform="wechat" size={24}/>公众号周刊</h2>
+          {weekly.enabled === false && <Tag tone="muted">已停用</Tag>}
           <p className="weekly-period">本周素材窗口 <time dateTime={weekly.week_start}>{date(weekly.week_start)}</time> <span>至</span> <time dateTime={weekly.week_end}>{date(weekly.week_end)}</time></p>
         </div>
         <div className="weekly-handoff">

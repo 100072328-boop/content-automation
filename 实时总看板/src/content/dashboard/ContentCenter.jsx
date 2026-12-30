@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { DetailSection, Empty, Fields, Link, Pagination, Panel, Records, RecordTable,
   Search, SelectFilter, Tag, When, useReadOnly, useViewState } from "./OperationsUI.jsx";
+import { VisualIcon, Capacity, PlatformLogo } from "./Visuals.jsx";
 import { GraphicGallery } from "./GraphicGallery.jsx";
 import { GraphicText } from "./ContentPreviews.jsx";
 import { TopicAngle, TYPE_LABELS, FORMAT_LABELS } from "./TopicPool.jsx";
@@ -9,8 +10,8 @@ import { MetricsFields } from "./DataDashboardPage.jsx";
 import { platformName, number } from "./operations-model.mjs";
 
 const contentColumns = [
-  ["内容", row => <><strong>{row.title}</strong>{row.flows.length === 0 && <small>关联待核实</small>}</>],
-  ["当前阶段", row => <Tag tone={row.rework ? "warn" : row.archives.length || row.passed ? "good" : "muted"}>{row.stage}</Tag>],
+  ["内容", row => <><strong className="od-icon-label"><VisualIcon name={row.videos.length ? "video" : row.articles.length ? "image" : row.plans.length ? "textDocument" : row.topics.length ? "target" : "package"}/>{row.title}</strong>{row.flows.length === 0 && <small>关联待核实</small>}</>],
+  ["当前阶段", row => <Tag tone={row.rework ? "bad" : row.archives.length || row.passed ? "good" : "muted"}>{row.stage}</Tag>],
   ["选题分", row => number(row.score)],
   ["最近更新", row => <When value={row.at} />],
 ];
@@ -57,7 +58,7 @@ export function ContentCenter({ snapshot, route, index }) {
     match: (row, value) => row.stage === value };
   return <Panel title={title} evidence={{ id: `operations-content-${route.tab}`, query, rows }}>
     {route.tab === "topics" && topic && <div className="od-note">
-      <strong>正式题池 {number(snapshot.metrics?.topicCount)} / {number(snapshot.metrics?.topicCapacity)}</strong>
+      <strong>正式题池</strong><Capacity value={snapshot.metrics?.topicCount} max={snapshot.metrics?.topicCapacity}/>
       {topic.appliedAt && <span>入库于 <When value={topic.appliedAt} /> · 修订 {topic.revision}</span>}
       {topic.notice && <span>{topic.notice}</span>}
       {topic.editorial && <span>{topic.editorial.mode === "shadow" ? "影子评估" : "选题评估"} · 最近评估 {topic.editorial.scored} 个事件
@@ -122,7 +123,7 @@ function TopicDetail({ topic }) {
 
 function ArchiveDetail({ archive }) {
   return <div className="od-detail-block">
-    <Fields items={[["平台", platformName(archive.platform)], ["账号", archive.account],
+    <Fields items={[["平台", <span className="od-icon-label"><PlatformLogo platform={archive.platform} size={20}/>{platformName(archive.platform)}</span>], ["账号", archive.account],
       ["公开时间", <When value={archive.publishedAt} />], ["核验时间", <When value={archive.verifiedAt} />],
       ["归档时间", <When value={archive.archivedAt} />]]} />
     {!!archive.cards?.length && <GraphicGallery cards={archive.cards} compact />}
@@ -167,7 +168,7 @@ export function ContentDetail({ row, previewFirst }) {
     </DetailSection>
   </>;
   return <>
-    <Fields items={[["当前阶段", <Tag tone={row.archives.length ? "good" : row.rework ? "warn" : "accent"}>{row.stage}</Tag>],
+    <Fields items={[["当前阶段", <Tag tone={row.archives.length ? "good" : row.rework ? "bad" : "accent"}>{row.stage}</Tag>],
       ["最近更新", <When value={row.at} />]]} />
     {!row.flows.length && <p className="od-note">原始线索或生产流程的关联待核实。当前显示已有回执。</p>}
     {previewFirst && production}

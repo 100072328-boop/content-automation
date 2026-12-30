@@ -1,5 +1,5 @@
 import React from "react";
-import { Icon } from "../../data-app-public.jsx";
+import { VisualIcon as Icon, PlatformLogo, Capacity } from "./Visuals.jsx";
 import { DetailSection, Empty, Fields, Link, Panel, RecordTable, Records, Tag, When, useViewState } from "./OperationsUI.jsx";
 import { WeeklyIssuePanel } from "./WeeklyIssuePanel.jsx";
 import { DAILY_SELECTION_STATES, PUBLICATION_PHASES, PUBLICATION_REASONS } from "./StageDetails.jsx";
@@ -66,7 +66,7 @@ function ReleaseCalendar({ jobs, snapshot, openJob }) {
     <div className="od-metric-grid od-short-metrics">
       {[["今日计划", todayJobs.length, "按排期开启日期"], ["在排期", todayJobs.filter(job => job.status === "SCHEDULED").length, "今日计划仍待提交"],
         ["提交待核验", todayVerify.length, `历史待核验 ${historicalVerify.length} 项`], ["今日剩余额度", selection?.remaining, selection?.account || "额度回执待接入"]]
-        .map(([label, value, note]) => <div className="od-metric" key={label}><span>{label}</span><strong>{number(value)}</strong><small>{note}</small></div>)}
+        .map(([label, value, note]) => <div className="od-metric" key={label}><span><Icon name={{"今日计划":"calendar","在排期":"clock","提交待核验":"unknown","今日剩余额度":"package"}[label]}/>{label}</span><strong>{value == null ? "缺数据" : number(value)}</strong>{label === "今日剩余额度" && <Capacity value={value} max={selection?.daily_limit} label="剩余额度"/>}<small>{note}</small></div>)}
     </div>
     <Panel title="发布日历" caption="排期按北京时间显示" action={<div className="od-inline">
       <button type="button" className="od-button" aria-label="前一周" onClick={() => set({ day: offsetDay(selected, -7) })}><Icon name="chevronLeft" /></button>
@@ -99,9 +99,9 @@ function Selection({ selection, route, index }) {
   };
   return <div className="od-stack">
     <Panel title="今日自动精选" caption={`${selection.date} · ${selection.account || "账号待分配"}`}
-      action={<Tag tone="accent">{DAILY_SELECTION_STATES[selection.status] || "状态待核实"}</Tag>}>
+      action={<Tag tone={["registration_blocked","topic_pool_unverified","no_qualified_draft"].includes(selection.status) ? "bad" : ["fallback_satisfied","registered","ready"].includes(selection.status) ? "good" : DAILY_SELECTION_STATES[selection.status] ? "warn" : "muted"}>{DAILY_SELECTION_STATES[selection.status] || "状态待核实"}</Tag>}>
       <Fields items={[["每日额度", selection.daily_limit], ["已确认公开", selection.verified_public],
-        ["已排期或待核验", selection.reserved], ["剩余额度", selection.remaining],
+        ["已排期或待核验", selection.reserved], ["剩余额度", <Capacity value={selection.remaining} max={selection.daily_limit} label="剩余额度"/>],
         ["保底时间", selection.fallback_at && <When value={selection.fallback_at} />], ["候选门槛", selection.minimum_score], ["上次检查", <When value={selection.checked_at} />],
         ["登记结果", selection.registration?.reason && <>{reasonLabel(selection.registration.reason)} <code>{selection.registration.reason}</code></>]]} />
     </Panel>
@@ -163,7 +163,7 @@ export function PublishingCenter({ snapshot, route, index, insight }) {
         columns={[["作品", row => <span className="od-archive-title">
           {row.coverHref ? <img src={row.coverHref} alt="" loading="lazy" /> : <span className="od-cover-empty"><Icon name="textDocument" /></span>}
           <strong>{row.title}</strong></span>],
-          ["平台 / 账号", row => <>{platformName(row.platform)}<small>{row.account}</small></>],
+          ["平台 / 账号", row => <><span className="od-icon-label"><PlatformLogo platform={row.platform} size={23}/>{platformName(row.platform)}</span><small>{row.account}</small></>],
           ["发布时间", row => row.publishedAt ? <When value={row.publishedAt} /> : <span className="od-muted">未记录</span>],
           ["核验", row => <><Tag tone="good">确认公开</Tag><small><When value={row.verifiedAt} /></small></>],
           ["公开链接", row => row.publicUrl ? <a href={row.publicUrl} target="_blank" rel="noreferrer">打开 ↗</a> : "待补齐"]]} />
