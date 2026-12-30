@@ -1,6 +1,6 @@
 import React from "react";
 import { DetailSection, Empty, Fields, Link, Panel, RecordTable, SelectFilter, Tag, When } from "./OperationsUI.jsx";
-import { VisualIcon, Delta, ProgressRing, PlatformLogo, StatusMark } from "./Visuals.jsx";
+import { VisualIcon, Delta, ProgressRing, StatusMark } from "./Visuals.jsx";
 import { dateKey, number, platformName } from "./operations-model.mjs";
 
 export const periods = [["today", "今日"], ["yesterday", "昨日"], ["7d", "近 7 天"], ["30d", "近 30 天"]];
@@ -46,13 +46,19 @@ export function OperatingBrief({ insight, snapshot, route }) {
     active ? "当前发布任务受阻" : decision.risk === false ? "当前检查未见保底缺稿" : "发布风险依据待更新";
   const verified = decision.recoveries.length;
   const manual = decision.manual.length;
-  return <Panel title="AI 运营简报" action={<Tag dot tone={decision.risk || active || manual ? "bad" : decision.risk === false ? "good" : "neutral"}>
+  const projectMode = snapshot.control?.mode;
+  const projectLabel = { paused: "项目已暂停", pausing: "项目暂停中", resetting: "项目重置中", reset_failed: "重置异常" }[projectMode];
+  const overallTone = decision.risk || active || manual || projectMode === "reset_failed" ? "bad"
+    : projectLabel ? "warn" : projectMode === "running" && decision.risk === false ? "good" : "muted";
+  const overallLabel = decision.risk ? "保底缺稿" : active ? "发布受阻" : manual ? "待人工处置"
+    : projectLabel || (projectMode === "running" && decision.risk === false ? "运行正常" : "风险待核实");
+  return <Panel title="AI 运营简报" action={<Tag dot tone={overallTone}>
     {decision.risk || active || manual ? "业务需关注" : snapshot.control?.mode !== "running" ? "查看项目状态" :
       decision.risk == null ? "运行中 · 风险待核实" : "项目运行中"}
   </Tag>}>
     <div className="od-brief-summary" data-reviewed-rows>
-      <div className="od-brief-primary"><StatusMark tone={decision.risk || active || manual ? "bad" : decision.risk === false ? "good" : "muted"} size={30}/>
-        <div><strong>{decision.risk ? "保底缺稿" : active ? "发布受阻" : manual ? "待人工处置" : decision.risk === false ? "运行正常" : "风险待核实"}</strong>
+      <div className="od-brief-primary"><StatusMark tone={overallTone} size={30}/>
+        <div><strong>{overallLabel}</strong>
         <span>{active?.title ? <button type="button" className="od-link od-text-button" onClick={() => routeIssue(active)}>{active.title}</button> : decision.risk ? "暂无合格稿可补位" : risk}</span></div></div>
       <div className="od-brief-counts">
         <button type="button" disabled={!active} onClick={() => active && routeIssue(active)}><strong>{decision.todayIssues.length}</strong><span>发布异常</span></button>

@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { DataComponent } from "../../data-app-public.jsx";
+import { Tag } from "./OperationsUI.jsx";
+import { tones } from "./operations-model.mjs";
 import { GraphicGallery } from "./GraphicGallery.jsx";
 const time = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
@@ -22,7 +24,7 @@ function StageDetails({ row, onOpenTopics, topicCount }) {
     <dl>
       <div><dt>最近 Harness 状态</dt><dd>{row.harnessStatus || "暂无可见任务记录"}</dd></div>
       <div><dt>Harness 状态时间</dt><dd>{stamp(row.harnessAt, day)}</dd></div>
-      <div><dt>业务服务</dt><dd>{row.serviceState ? STATES[row.serviceState] : "未接入回执"}</dd></div>
+      <div><dt>业务服务</dt><dd><Tag tone={tones[row.serviceState] || "muted"}>{STATES[row.serviceState] || "未接入回执"}</Tag></dd></div>
       <div><dt>运行 / 等待任务</dt><dd>{count(row.running)} / {count(row.pending)}</dd></div>
       {row.businessAt && <div><dt>业务结果时间</dt><dd>{stamp(row.businessAt, day)}</dd></div>}
       {row.lastRun != null && <div><dt>最近采集运行编号</dt><dd>#{row.lastRun}</dd></div>}
@@ -274,8 +276,8 @@ function Trend({ data, total }) {
     kind="custom" variant="plain" className="ops-panel ops-chart" sourceRows={data}>
     {data.length ? <div className="ops-chart-body" data-reviewed-rows>
       <div className="ops-chart-summary">
-        <span><i className="series-key" />成功 <b>{count(total?.success ?? 0)}</b></span>
-        <span><i className="series-key failed" />失败 <b>{count(total?.failed ?? 0)}</b></span>
+        <span><i className="series-key" />成功 <b>{count(total?.success)}</b></span>
+        <span><i className="series-key failed" />失败 <b>{count(total?.failed)}</b></span>
         {(total?.other ?? 0) > 0 && <span><i className="series-key other" />其他 <b>{count(total.other)}</b></span>}
       </div>
       <div className="ops-plot">

@@ -7,11 +7,18 @@ import { GraphicText } from "./ContentPreviews.jsx";
 import { TopicAngle, TYPE_LABELS, FORMAT_LABELS } from "./TopicPool.jsx";
 import { JobDetail } from "./PublishingCenter.jsx";
 import { MetricsFields } from "./DataDashboardPage.jsx";
-import { platformName, number } from "./operations-model.mjs";
+import { platformName, number, publicationState } from "./operations-model.mjs";
 
+function contentTone(row) {
+  if (row.archives.length) return "good";
+  if (row.jobs.length) return publicationState[row.jobs[0].status]?.[1] || "muted";
+  if (row.rework) return "bad";
+  if (row.passed || row.articles.length || row.videos.length || row.plans.length) return "good";
+  return row.topics.length ? "warn" : "muted";
+}
 const contentColumns = [
   ["内容", row => <><strong className="od-icon-label"><VisualIcon name={row.videos.length ? "video" : row.articles.length ? "image" : row.plans.length ? "textDocument" : row.topics.length ? "target" : "package"}/>{row.title}</strong>{row.flows.length === 0 && <small>关联待核实</small>}</>],
-  ["当前阶段", row => <Tag tone={row.rework ? "bad" : row.archives.length || row.passed ? "good" : "muted"}>{row.stage}</Tag>],
+  ["当前阶段", row => <Tag tone={contentTone(row)}>{row.stage}</Tag>],
   ["选题分", row => number(row.score)],
   ["最近更新", row => <When value={row.at} />],
 ];

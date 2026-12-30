@@ -29,6 +29,7 @@ const paths = {
   playCircle: <><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></>,
   clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
   alert: <><path d="m12 3 10 18H2L12 3zM12 9v4m0 4h.01"/></>,
+  info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></>,
   unknown: <><circle cx="12" cy="12" r="9" strokeDasharray="3 3"/><path d="M9 12h6"/></>,
   lock: <><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></>,
   coins: <><ellipse cx="10" cy="6" rx="7" ry="3"/><path d="M3 6v4c0 4 14 4 14 0V6M3 10v4c0 3 8 4 12 1M3 14v4c0 3 7 4 11 2"/><circle cx="18" cy="17" r="4"/></>,
@@ -52,8 +53,8 @@ export const stageIcons = { control: "sliders", collector: "radar", analysis: "c
   planning: "textDocument", article: "image", video: "video", quality: "shieldCheck", publish: "send",
   metrics: "chart", optimize: "target", engage: "link", monitor: "monitor" };
 const stateIcons = { good: "checkCircle", accent: "playCircle", warn: "clock", bad: "alert", muted: "unknown" };
-export function StatusMark({ tone = "muted", size = 15 }) {
-  return <span className={`od-state-mark ${tone}`}><VisualIcon name={stateIcons[tone] || "unknown"} size={size}/></span>;
+export function StatusMark({ tone = "muted", size = 15, icon }) {
+  return <span className={`od-state-mark ${tone}`}><VisualIcon name={icon || stateIcons[tone] || "unknown"} size={size}/></span>;
 }
 
 export function PlatformLogo({ platform, size = 26 }) {

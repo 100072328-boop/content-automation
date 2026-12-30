@@ -38,6 +38,8 @@ function RestrictedObservation({ state }) {
   const [filter, set] = useViewState("restricted-observation", { window: "" });
   const windows = [...new Set(items.map(item => item.periodLabel).filter(Boolean))];
   const visible = filter.window ? items.filter(item => item.periodLabel === filter.window) : items;
+  const populated = visible.filter(item => item.metrics?.length);
+  const missing = visible.filter(item => !item.metrics?.length);
   return <Panel title="小红书受限观察" caption="来源为创作者后台页面可见内容"
     action={<Tag tone="warn">账号绑定未验证 · 独立窗口</Tag>}>
     <details className="od-disclosure"><summary>查看受限数据口径</summary><p>原生字段尚未映射标准指标。页面只显示月日，时区、统计边界及自然/付费范围待核验。各窗口独立展示，数据仅供查阅。</p></details>
@@ -50,7 +52,7 @@ function RestrictedObservation({ state }) {
         onChange={window => set({ window })} />
       <button type="button" className="od-button" disabled={busy} onClick={refresh}>刷新观察记录</button>
     </div>}
-    <div className="od-observation-grid">{visible.map((item, index) =>
+    <div className="od-observation-grid">{populated.map((item, index) =>
       <article className="od-observation" key={`${item.periodLabel}:${item.accountId}:${index}`}>
         <header><h3 className="od-icon-label"><PlatformLogo platform="xiaohongshu" size={20}/>{item.periodLabel || "观察窗口"}</h3><span>{item.windowDisplay || "日期未标注"}</span></header>
         <p className="od-meta">{item.accountId || "账号未标注"} · 采集于 <When value={item.capturedAt} /> · 北京时间</p>
@@ -62,6 +64,13 @@ function RestrictedObservation({ state }) {
         </dl>
         {item.notice && <details className="od-observation-source"><summary>原始口径备注</summary><p>{item.notice}</p></details>}
       </article>)}</div>
+    {missing.length > 0 && <details className="od-disclosure"><summary>未读取到指标的观察记录 · {missing.length} 条</summary>
+      {missing.map((item, index) => <div className="od-observation" key={index}>
+        <h3 className="od-icon-label"><PlatformLogo platform="xiaohongshu" size={20}/>{item.periodLabel || "观察窗口"} · {item.accountId || "账号未标注"}</h3>
+        <p className="od-meta">{item.windowDisplay || "日期未标注"} · 采集于 <When value={item.capturedAt} /></p>
+        <Tag tone="muted">缺数据</Tag>{item.notice && <p>{item.notice}</p>}
+      </div>)}
+    </details>}
   </Panel>;
 }
 

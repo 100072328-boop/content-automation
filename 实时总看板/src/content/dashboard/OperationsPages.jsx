@@ -12,7 +12,7 @@ const alertTone = value => severity[value] || severity.record;
 
 function AlertTag({ level }) {
   const [label, tone] = alertTone(level);
-  return <Tag tone={tone} dot>{label}</Tag>;
+  return <Tag tone={tone} icon={level === "critical" || level === "warning" ? "alert" : level === "info" ? "info" : "unknown"}>{label}</Tag>;
 }
 
 export function alertGroups(snapshot) {
@@ -36,7 +36,7 @@ function listSum(rows, predicate) {
   return rows ? rows.filter(predicate).length : null;
 }
 
-export function OverviewPage({ snapshot, route, insight, period, setPeriod }) {
+function overviewData(snapshot, insight) {
   const stages = Object.fromEntries(snapshot.stages.map(row => [row.id, row]));
   const { metrics = {}, topics, publishedArchive: archive, wechatWeekly: weekly } = snapshot;
   const jobs = stages.publish?.publicationHistory || stages.publish?.publicationJobs;
@@ -53,7 +53,25 @@ export function OverviewPage({ snapshot, route, insight, period, setPeriod }) {
   const passed = listSum(deliverables, item => item.qualityPassed);
   const rework = listSum(deliverables, item => item.qualityStatus === "退回返工");
   const waiting = metrics.businessWaiting;
-  const checks = insight.data?.decision;
+  const checks = insight?.data?.decision;
+  const steps = [
+    ["信息采集", "collector", stages.collector?.queue, snapshot.totals?.success, null, "最近 24 小时", "monitoring", "collector"],
+    ["热点分析", "analysis", stages.analysis?.analysisPending, null, null, "当前批次"],
+    ["选题管理", "topics", topics?.dispatchable, metrics.topicCount, null, "可派发 / 正式库存", "content", "topics"],
+    ["内容策划", "planning", null, planning?.length, null, "在期", "content", "plans"],
+    ["内容制作", "article", null, deliverables?.length, null, "在期", "content", "articles"],
+    ["内容质检", "quality", null, passed, rework, "在期", "content", "rework"],
+    ["平台发布", "publish", scheduled?.length, insight?.data?.today?.published, checks?.todayIssues?.length,
+      "北京时间今日", "publishing", "calendar", scheduled?.map(job => job.starts_at).sort()[0]],
+    ["数据复盘", "metrics", null, checks?.recentLearning?.comparable, null, "最近复盘可比样本", "analytics", "review"],
+  ];
+  return { stages, metrics, topics, archive, weekly, jobs, today, publishKnown, verified, pending,
+    articles, videos, deliverables, passed, rework, waiting, steps };
+}
+
+export function OverviewPage({ snapshot, route, insight, period, setPeriod }) {
+  const { stages, metrics, topics, archive, weekly, jobs, today, publishKnown, verified, pending,
+    articles, videos, deliverables, passed, rework, waiting, steps } = overviewData(snapshot, insight);
   const manualAlerts = alertGroups(snapshot).filter(group =>
     ["publish", "analysis", "wechat-weekly"].includes(group.stage) ||
     group.stage === "monitor" && /manual_intervention|publication_uncertain|daily_production_shortfall|completed_without_valid_result/.test(group.id));
@@ -70,25 +88,14 @@ export function OverviewPage({ snapshot, route, insight, period, setPeriod }) {
     return { id: group.id, title: group.title, label: `${group.source} · ${items.length} 项`, tone,
       badge: label, action: () => route.open("alert", group.id) };
   }).filter(Boolean)];
-  const steps = [
-    ["信息采集", "collector", stages.collector?.queue, snapshot.totals?.success, null, "最近 24 小时", "monitoring", "collector"],
-    ["热点分析", "analysis", stages.analysis?.analysisPending, null, null, "当前批次"],
-    ["选题管理", "topics", topics?.dispatchable, metrics.topicCount, null, "可派发 / 正式库存", "content", "topics"],
-    ["内容策划", "planning", null, planning?.length, null, "在期", "content", "plans"],
-    ["内容制作", "article", null, deliverables?.length, null, "在期", "content", "articles"],
-    ["内容质检", "quality", null, passed, rework, "在期", "content", "rework"],
-    ["平台发布", "publish", scheduled?.length, insight.data?.today?.published, checks?.todayIssues.length,
-      "北京时间今日", "publishing", "calendar", scheduled?.map(job => job.starts_at).sort()[0]],
-    ["数据复盘", "metrics", null, checks?.recentLearning?.comparable, null, "最近复盘可比样本", "analytics", "review"],
-  ];
   return <div className="od-stack od-overview od-overview-upgraded">
     <OperatingBrief insight={insight} snapshot={snapshot} route={route} />
     <PeriodResults insight={insight} period={period} setPeriod={setPeriod} route={route} />
     <div className="od-inventory-head"><h2>实时库存与进度</h2></div>
     <div className="od-metric-grid od-inventory" aria-label="实时生产指标">
       <OverviewMetric label="正式题池" icon="target" value={metrics.topicCount} capacity={metrics.topicCapacity ?? null} note={`可派发 ${number(topics?.dispatchable)}`} page="content" tab="topics" />
-      <OverviewMetric label="在期已交付" icon="package" value={deliverables?.length} note={`图文 ${number(articles?.length)} · 视频 ${number(videos?.length)}`} page="content" tab="articles" />
-      <OverviewMetric label="质检通过" icon="shieldCheck" value={passed} note={`在期成品返工 ${number(rework)} 份`} page="content" tab="passed" />
+      <OverviewMetric label="已知在期交付" icon="package" value={deliverables?.length} note={`图文 ${number(articles?.length)} · 视频 ${videos == null ? "无回执" : number(videos.length)}`} page="content" tab="articles" />
+      <OverviewMetric label="已核实质检通过" icon="shieldCheck" value={passed} note={`在期成品返工 ${number(rework)} 份`} page="content" tab="passed" />
       <OverviewMetric label="业务待处理" icon="clock" value={waiting} note="" page="bots" tab="list" params={{ business: "waiting" }} />
     </div>
     <Panel title="内容运营流程" action={<Link page="bots" tab="flow">查看工作流程 →</Link>}>
@@ -133,7 +140,7 @@ export function OverviewPage({ snapshot, route, insight, period, setPeriod }) {
         <div className="od-platforms">
           <Link className="od-platform" page="publishing" tab="jobs">
             <PlatformLogo platform="xiaohongshu" size={30}/><span><strong>小红书</strong><small>{stages.publish?.dailySelection?.account || "发布账本"}</small></span>
-            <span><strong>{publishKnown ? `今日已核实 ${verified.records.length}` : "账本待核实"}</strong><small>待核验 {number(pending)}</small></span>
+            <span><strong>{publishKnown && Array.isArray(archive) ? `今日已核实 ${verified.records.length}` : "账本待核实"}</strong><small>待核验 {number(pending)}</small></span>
           </Link>
           <Link className="od-platform" page="publishing" tab="weekly">
             <PlatformLogo platform="wechat" size={30}/><span><strong>微信公众号</strong><small>{weekly?.author || "账号待核实"}</small></span>
@@ -197,9 +204,16 @@ export function BotWorkbench({ snapshot, route, insight, period, setPeriod }) {
   </Panel>;
 }
 
-export function BotDetail({ row, route, snapshot }) {
+export function BotDetail({ row, route, snapshot, insight }) {
+  const flow = route.page === "overview" ? overviewData(snapshot, insight).steps.find(step => step[1] === row.id) : null;
   const issues = alertGroups(snapshot).filter(group => group.stage === row.id || group.items.some(item => item.role === row.id));
   return <>
+    {flow && <DetailSection title="流程统计详情">
+      <Fields items={[["统计范围", flow[5]], ["待处理", number(flow[2])], [row.id === "topics" ? "正式库存" : "完成", number(flow[3])],
+        ["阻塞", number(flow[4])], ["最近回执", <When value={row.businessAt || row.harnessAt}/>],
+        ["下次计划", flow[8] && Date.parse(flow[8]) > Date.parse(snapshot.generatedAt) ? <When value={flow[8]}/> : "未见计划回执"]]} />
+      {flow[6] && <Link className="od-button" page={flow[6]} tab={flow[7]}>查看{flow[0]}记录</Link>}
+    </DetailSection>}
     <Fields items={[["机器人", row.bot || "未匹配"], ["机器人运行", <RuntimeTag row={row} />],
       ["业务处理", <BusinessTag row={row} />], ["当前任务", row.currentWork || "暂无当前任务"]]} />
     <div className="ops-stage-detail od-bot-detail">

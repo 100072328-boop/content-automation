@@ -124,8 +124,8 @@ export function useReadOnly(path, { interval = 0, validate, resetOnPath = true }
   return { ...(path && path !== state.path ? { data: null, error: false, busy: true } : state), refresh, checks, applyData };
 }
 
-export function Tag({ children, tone = "muted", dot = false }) {
-  return <span className={`od-tag ${tone}`}><StatusMark tone={tone} size={14} />{children || "待核实"}</span>;
+export function Tag({ children, tone = "muted", icon }) {
+  return <span className={`od-tag ${tone}`}><StatusMark tone={tone} icon={icon} size={14} />{children || "待核实"}</span>;
 }
 
 export function Empty({ children, error = false, retry }) {
