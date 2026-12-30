@@ -24,7 +24,7 @@ try:
 except ImportError:  # pragma: no cover - Python 3.9+ always provides zoneinfo
     ZoneInfo = None  # type: ignore
 
-from .project_control import PROJECT, ProjectGate
+from .project_control import LIVE_ROOT, PROJECT, ProjectGate
 from .publish_archive import validate_receipt
 
 
@@ -1822,6 +1822,15 @@ def payload_has_mapping_conflict(unknown: Sequence[Dict[str, Any]]) -> bool:
     return any(item.get("reason") in {"METRIC_MAPPING_CONFLICT", "METRIC_MAPPING_FORBIDDEN", "METRIC_OBJECT_MISMATCH"} for item in unknown)
 
 
+def handoff_b04(business_key, version, result, snapshot):
+    try:
+        from . import topic_learning
+        topic_learning.record_import(business_key, version, result, snapshot)
+    except (ImportError, OSError, sqlite3.Error, ValueError, KeyError, TypeError):
+        return "pending_retry"
+    return "recorded"
+
+
 def import_authorized_metric_export(
     root: Path,
     command: Dict[str, Any],
@@ -1993,6 +2002,15 @@ def import_authorized_metric_export(
             stored = json.loads(existing_import["result_json"])
             stored["idempotent_replay"] = True
             connection.rollback()
+            if root == LIVE_ROOT and mode == PRODUCTION and processed["object_type"] == CONTENT:
+                row = connection.execute(
+                    "SELECT payload_json FROM metric_snapshots WHERE namespace=? AND business_key=? AND is_current=1",
+                    (namespace, business_key),
+                ).fetchone()
+                payload = json.loads(row[0]) if row else None
+                version = stored.get("revision_version")
+                if version and (payload is None or version == payload["version"]):
+                    stored["b04_feedback"] = handoff_b04(business_key, version, stored, payload)
             return stored
 
         current_snapshot = connection.execute(
@@ -2291,6 +2309,8 @@ def import_authorized_metric_export(
             events=events, now=current,
         )
         connection.commit()
+        if root == LIVE_ROOT and mode == PRODUCTION and processed["object_type"] == CONTENT:
+            result["b04_feedback"] = handoff_b04(business_key, version, result, snapshot_payload)
         return result
     except sqlite3.Error:
         if connection is not None:

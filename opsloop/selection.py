@@ -13,7 +13,7 @@ import sys
 import time
 
 
-from . import editorial_focus, hot_topics, launch_priority
+from . import editorial_focus, hot_topics, launch_priority, topic_editorial
 from .project_control import LIVE_ROOT, TOPIC_RUNTIME, ProjectGate, managed_work
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,7 +129,7 @@ def hot_event_age(angle, facts, baseline, now):
     return now - min(baseline, *published) if published else None
 
 
-def evaluate_angle(angle, evidence, project, now, attention=None):
+def evaluate_angle(angle, evidence, project, now, attention=None, *, evidence_only=False):
     if angle["project_id"] != project:
         return None, "PROJECT_FORBIDDEN"
     if angle["handoff_status"] != "eligible":
@@ -179,11 +179,17 @@ def evaluate_angle(angle, evidence, project, now, attention=None):
         baseline = min(baseline, timestamp(context["anchor_at"]))
     if baseline > now:
         return None, "TIME_BASIS_UNVERIFIED"
+    decision = angle.get("editorial_decision")
+    applied = not evidence_only and topic_editorial.qualified(decision)
     age = hot_event_age(angle, facts, baseline, now)
-    if age is not None and age > HOT_BACKUP_WINDOW:
+    if not evidence_only and not applied and age is not None and age > HOT_BACKUP_WINDOW:
         return None, HOT_EVENT_EXPIRED
     deadlines = {"topic_window": baseline + DURATIONS[angle["topic_type"]],
                  "precheck": timestamp(precheck["valid_until"])}
+    if evidence_only:
+        deadlines.pop("topic_window")
+    if applied:
+        deadlines["topic_window"] = timestamp(decision["valid_until"])
     if angle.get("business_deadline"):
         deadlines["business_deadline"] = timestamp(angle["business_deadline"])
     for fact in facts:
@@ -220,7 +226,8 @@ def evaluate_angle(angle, evidence, project, now, attention=None):
     score_detail = {name: {"grade": grade, "points": grade * weight // 5, "basis": reason}
                     for name, grade, weight, reason in zip(DIMENSIONS, grades, WEIGHTS, basis)}
     score = sum(item["points"] for item in score_detail.values())
-    if min(value, quality, difference, feasibility) < 3 or score < 60:
+    if quality < 3 or (not evidence_only and not applied
+                       and (min(value, difference, feasibility) < 3 or score < 60)):
         return None, "BELOW_SCORE_THRESHOLD"
     card = {key: angle[key] for key in ("cluster_ref", "angle_ref", "title", "audience",
                                         "business_question", "angle", "formats", "topic_type")}
@@ -240,6 +247,30 @@ def evaluate_angle(angle, evidence, project, now, attention=None):
     for field in ("event_context", "member_angle_refs", "member_titles", "reporting_publisher"):
         if field in angle:
             card[field] = angle[field]
+    if angle.get("editorial_required") and not evidence_only:
+        if not applied:
+            return None, "EDITORIAL_DECISION_REQUIRED"
+        card["editorial_required"] = True
+    if applied:
+        if not set(decision["evidence"]) <= set(claim_refs):
+            return None, "EDITORIAL_EVIDENCE_MISMATCH"
+        title = decision["title"]
+        if (publisher := angle.get("reporting_publisher")) and publisher not in title:
+            title = f"据{publisher}报道，{title}"
+        direction = "\n".join((decision["angle"], "关注动机 " + decision["motivation"],
+                               "信息增量 " + decision["insight"], "利益关联 " + decision["stakes"],
+                               "讨论问题 " + decision["discussion"], "差异 " + decision["differentiation"],
+                               "表达边界 " + decision["boundary"]))
+        if decision["unverified"]:
+            direction += "\n尚未证实 " + "；".join(decision["unverified"])
+        card.update(editorial_decision=decision, score=decision["score"],
+                    title=title, audience=decision["audience"],
+                    business_question=decision["question"], angle=direction,
+                    account=decision["account"], platform=decision["platform"],
+                    formats=[decision["format"]])
+        if decision["lifecycle"] == "ongoing_need":
+            card["topic_type"] = "evergreen"
+        return card, "QUALIFIED"
     if attention is not None:
         card["priority_score"], card["priority_detail"] = hot_topics.priority(card, attention, now)
     if age is not None and age > HOT_WINDOW:
@@ -258,6 +289,10 @@ def evaluate_angle(angle, evidence, project, now, attention=None):
 
 
 def angle_rank(card):
+    if card.get("editorial_required"):
+        value = card.get("editorial_decision") or {}
+        tier = {"priority": 0, "produce": 1}.get(value.get("tier"), 2)
+        return ((False,) if tier < 2 else (True,), tier, 0, -card["score"], 0, 0, card["angle_ref"])
     if "priority_score" in card:
         return (hot_topics.attention_order(card.get("priority_detail", {}).get("attention", {})),
                 editorial_focus.rank(card), launch_priority.rank(card), -card["priority_score"], launch_priority.news_rank(card),
@@ -356,10 +391,14 @@ def reconcile_state(data, previous, now):
                 continue
             weakest = max(replaceable, key=topic_rank)
             incoming_card, existing_card = item["angles"][0], weakest["angles"][0]
+            if incoming_card.get("editorial_required") and topic_rank(item) >= topic_rank(weakest):
+                continue
             focus_first = editorial_focus.rank(incoming_card) < editorial_focus.rank(existing_card)
             incoming_rank = launch_priority.news_rank(incoming_card)
             existing_rank = launch_priority.news_rank(existing_card)
-            if focus_first:
+            if incoming_card.get("editorial_required"):
+                reason = "EDITORIAL_SCORE_REPLACEMENT"
+            elif focus_first:
                 reason = "AI_CORE_TOPIC_PRIORITY"
             elif "priority_score" in incoming_card and "priority_score" in existing_card:
                 incoming_hot = hot_topics.trending(incoming_card.get("priority_detail", {}).get("attention", {}))

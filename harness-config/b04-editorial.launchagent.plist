@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>LANG</key>
+		<string>en_US.UTF-8</string>
+		<key>PYTHONIOENCODING</key>
+		<string>utf-8</string>
+	</dict>
+	<key>Label</key>
+	<string>local.contentautomation.topic-editorial</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>-B</string>
+		<string>-m</string>
+		<string>opsloop.topic_editorial_worker</string>
+		<string>once</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/luoxiaorong/Library/Logs/ContentTopicReview/editorial-cycle.err</string>
+	<key>StandardOutPath</key>
+	<string>/Users/luoxiaorong/Library/Logs/ContentTopicReview/editorial-cycle.log</string>
+	<key>StartInterval</key>
+	<integer>300</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/luoxiaorong/Library/Application Support/ContentTopicReview</string>
+</dict>
+</plist>

@@ -1,0 +1,84 @@
+{
+  "version": "editorial-1",
+  "mode": "shadow",
+  "weights": {
+    "motivation": 20,
+    "heat": 15,
+    "stakes": 15,
+    "insight": 15,
+    "discussion": 10,
+    "scarcity": 10,
+    "account_fit": 10,
+    "feasibility": 5
+  },
+  "thresholds": {
+    "priority": 85,
+    "produce": 75,
+    "observe": 65
+  },
+  "mix": {
+    "event": 25,
+    "discussion": 20,
+    "impact": 20,
+    "counterintuitive": 15,
+    "hands_on": 10,
+    "trend": 10
+  },
+  "hours": {
+    "breaking": 24,
+    "event": 72,
+    "derivative": 168,
+    "hands_on": 360,
+    "trend": 720,
+    "ongoing_need": 720
+  },
+  "minimum_angles": 3,
+  "unknown_grade": 2.5,
+  "long_term_share": 0.125,
+  "exploration_share": 0.1,
+  "minimum_exposure": 500,
+  "learning": {
+    "cohort_size": 8,
+    "topic_size": 4,
+    "trial_cohort_size": 12,
+    "maximum_grade_shift": 0.4,
+    "shrinkage": 12,
+    "rollback_delta": 0.1,
+    "validation_days": 30
+  },
+  "scheduled": {
+    "interval_minutes": 30,
+    "input_limit": 16,
+    "screen_limit": 1,
+    "deep_limit": 1,
+    "retry_minutes": 60,
+    "verify_limit": 1
+  },
+  "profiles": [
+    {
+      "id": "yuanshuo",
+      "platform": "xiaohongshu",
+      "format": "image_note",
+      "positioning": "AI 分享与分析",
+      "audiences": [
+        "正在使用或评估 AI 的职场人",
+        "创作者",
+        "关心具体 AI 应用的技术读者"
+      ],
+      "interests": [
+        "工作流与控制权",
+        "创作与学习",
+        "实际成本与使用条件",
+        "有具体影响的技术变化"
+      ],
+      "style": "用具体场景与可核实材料讲清判断",
+      "goal": "关注、收藏和分享兼顾",
+      "historical_strengths": [],
+      "historical_weaknesses": []
+    }
+  ],
+  "active_profiles": [
+    "xiaohongshu:yuanshuo:image_note"
+  ],
+  "verified_fact_hours": 336
+}

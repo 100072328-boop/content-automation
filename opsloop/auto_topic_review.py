@@ -21,7 +21,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, HTTPSHandler, Request
 from urllib.robotparser import RobotFileParser
 
-from . import analyzer, candidate_review, editorial_focus, editorial_handoff, hot_topics, publication, publication_corrections, selection, trusted_topics
+from . import analyzer, candidate_review, editorial_focus, editorial_handoff, hot_topics, publication, publication_corrections, selection, topic_editorial, trusted_topics
 from .collector import AllowedHostRedirect, CollectionError, trusted_ssl_context
 from .rsshub_source import is_local_rsshub_x
 from .project_control import APP_SUPPORT, LIVE_ROOT, ProjectGate, file_lock, read_json, write_json
@@ -515,7 +515,7 @@ def trusted_article(reader, signal, source, category, config, now):
     return Evidence(url, source["name"], title, published, material[:10500], category)
 
 
-def assess(config, candidate, evidence, related, previous_hold=None, *, trending=False):
+def assess(config, candidate, evidence, related, previous_hold=None, *, trending=False, editorial_active=False):
     passages = [excerpt for paragraph in evidence.material.splitlines()
                 for excerpt in wrap(plain(paragraph), width=280, break_on_hyphens=False)
                 if len(excerpt) >= 20]
@@ -560,6 +560,12 @@ production_feasibility 按本次承诺制作的内容判断。先写清核心事
 每项依据须与最终角度一致；不得为了填满题池提高分数。"""
     guide += """\nlocator_id 填 source.passages 中最直接支持 claim 的整数编号。把 claim 限定为该段能直接支持的事实。
 需要 event_context 时，entity 必须使用所选原文段中的实际拼写，不翻译、不添加型号或泛称。用 entity_locator_id 填含该拼写的 source.passages 编号。只有真实同事件才使用已有锚点。独立案例、方法或实测没有可聚合的热点主体时填 null。首发及媒体时间原句仍须逐字引用。"""
+    if editorial_active:
+        guide += """\n当前输出是 B04 原发事实及用途核验底稿。AI 与工作、职业、创作、学习、消费、
+日常生活、商业和社会现象的具体关系均可核验，按实际内容使用 application。无需先证明模型或硬件创新，
+也无需先证明传播价值。接受可定位的 AI 使用条件、个人经历、实测观察、受归因保护的观点、行业变化或
+一个有证据的读者处境。只能核验来源直接支持的事实、公开原发时间、适用范围和表达限制。
+低新闻等级不妨碍形成事实底稿。证据、许可、实质 AI 关联、内容风险及人工复核规则继续逐项核对。"""
     if evidence.category == "media":
         guide += """\n将本篇报道首次披露的新消息、独立访谈或独立实测作为选题时，返回 report_as_event=true，并填 report_increment_locator_id，指向能直接支持本篇新增贡献的 source.passages 编号；report_increment_basis 用一句话交代本篇具体新增了什么及依据。报道归因于既已公开的榜单、长文、博客、帖子、产品说明或实测时，即使刊发时间较新，也须先核对所选事实的原始披露时间。如果本篇报道另有新测试或访谈，可以只选该新增内容。无法定位本篇独立新增且无法核实原发时间时，返回 hold。题名用 source.publisher 的原名说明谁报道了什么，事实按报道归因。如果填写 event_context，工作题名 title 须含 entity 的同一原文拼写，并以本篇报道为锚点。没有可聚合的具体主体时，event_context 填 null。"""
     if trending:
@@ -617,7 +623,7 @@ production_feasibility 按本次承诺制作的内容判断。先写清核心事
     return response
 
 
-def build_review(draft, response, evidence, rights_text, directory, versions, now, related=()):
+def build_review(draft, response, evidence, rights_text, directory, versions, now, related=(), editorial_policy=None):
     key = "auto-" + candidate_review.digest(candidate_review.source_identity(evidence.url))[:24]
     history = versions.get(key, [])
     if history and (history[-1]["status"] == "withdrawn"
@@ -652,6 +658,12 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
     if analyzer.freshness(event_at, now) != "fresh":
         raise Hold("事件首发已超出 24 小时复核窗口")
     deadline = (event_at + selection.DURATIONS["hot_event"]).isoformat()
+    if editorial_policy and editorial_policy["mode"] == "active":
+        # This is the validity of the source review. Each derived angle has its own
+        # shorter decision window and still requires an independent review.
+        draft["topic_type"] = "industry_explainer"
+        draft["source_review_version"] = "editorial-source@1"
+        deadline = (event_at + timedelta(hours=editorial_policy["verified_fact_hours"])).isoformat()
     locator = candidate_review.required_text(response["locator"], "来源原文定位", 350)
     if len(locator) < 20 or plain(locator) not in plain(evidence.material):
         raise ValueError("复核陈述无法在所用来源正文中定位")
@@ -735,7 +747,8 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
         f"{evidence.url}\n{evidence.published.isoformat()}\n{evidence.title}\n\n{evidence.material}\n", encoding="utf8")
     (directory / "rights.txt").write_text(rights_text, encoding="utf8")
     launch_locator = response.get("major_launch_locator")
-    if (evidence.category == "official" and evidence.stage != "main_branch_update" and not editorial_focus.rank(draft)
+    if (draft["topic_type"] == "hot_event" and evidence.category == "official"
+            and evidence.stage != "main_branch_update" and not editorial_focus.rank(draft)
             and isinstance(launch_locator, str) and 20 <= len(launch_locator.strip()) <= 350
             and plain(launch_locator) in plain(evidence.material)
             and selection.launch_priority.release_statement(launch_locator)):
@@ -743,7 +756,8 @@ def build_review(draft, response, evidence, rights_text, directory, versions, no
     record, _ = candidate_review.compile_record(draft, directory, draft["lead_refs"], now)
     _, reason = selection.evaluate_angle(record["angle"], {row["claim_ref"]: row for row in record["evidence"]},
                                          selection.PROJECT, now)
-    if reason != "QUALIFIED":
+    if reason != "QUALIFIED" and not (
+            editorial_policy and editorial_policy["mode"] == "active" and reason == "BELOW_SCORE_THRESHOLD"):
         raise Hold("选题评分未达到正式入池门槛")
     package = directory / "review.json"
     write_json(package, draft)
@@ -782,7 +796,7 @@ def ledger_context(ledger, current, cutoff):
 
 
 def check_candidate(candidate, config, state_dir, cutoff, registry, policy, reader, gate, ledger, related, slots,
-                    matches, trusted, previous_hold=None, *, trending=False):
+                    matches, trusted, previous_hold=None, *, trending=False, editorial_policy=None):
     titles = [candidate["title"], *(item["title"] for item in candidate["sources"])]
     if any(EXPORT_CONTROL_LEGISLATION.search(title) for title in titles):
         raise Hold("涉及出口管制立法，留人工复核")
@@ -817,7 +831,8 @@ def check_candidate(candidate, config, state_dir, cutoff, registry, policy, read
         raise RuntimeError("项目已经暂停")
     slots["remaining"] -= 1
     response = assess(config, dict(candidate, findings=cluster["screening_findings"]), evidence, related,
-                      previous_hold, trending=trending)
+                      previous_hold, trending=trending,
+                      editorial_active=bool(editorial_policy and editorial_policy["mode"] == "active"))
     if gate.state()["mode"] != "running":
         raise RuntimeError("项目已经暂停")
     rights_host = page_url(RIGHTS_URL).hostname
@@ -825,7 +840,7 @@ def check_candidate(candidate, config, state_dir, cutoff, registry, policy, read
     with TemporaryDirectory(prefix="b04-review-") as temporary:
         draft = candidate_review.draft(candidate["batch_id"], signal["id"], cluster, inputs)
         path = build_review(draft, response, evidence, rights_text, Path(temporary).resolve(), ledger, now_utc(),
-                            related)
+                            related, editorial_policy=editorial_policy)
         outcome = editorial_command(state_dir, "review-submit", str(path))
     return outcome
 
@@ -902,6 +917,7 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
         return {"state": "paused"}
     cutoff = selection.timestamp(state["lastResetAt"]) if state["lastResetAt"] else None
     policy = candidate_review.protected_json(base / "config" / "b04-auto-review.json")
+    decision_policy = topic_editorial.policy(base)
     if policy["project_id"] != selection.PROJECT:
         raise ValueError("自动复核项目配置不符")
     model_limit = policy.get("model_calls_per_run", MODEL_LIMIT)
@@ -926,7 +942,8 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
     covered, related = ledger_context(ledger, current, cutoff)
 
     saved = read_json(status_path, {})
-    policy_hash = candidate_review.digest([EVIDENCE_VERSION, REVIEW_POLICY_VERSION, policy, trusted_policy])
+    policy_hash = candidate_review.digest([EVIDENCE_VERSION, REVIEW_POLICY_VERSION, policy, trusted_policy,
+                                            "editorial-active" if decision_policy and decision_policy["mode"] == "active" else "legacy"])
     previous = saved if saved.get("reset_at") == state["lastResetAt"] else {}
     old = previous.get("candidates", {}) if previous.get("policy_hash") == policy_hash else {}
     official = primary_index(config, registry, policy, start, cutoff)
@@ -997,7 +1014,7 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
                 continue
             outcome = check_candidate(candidate, config, state_dir, cutoff, registry, policy,
                                       reader, gate, ledger, related, slots, matches, trusted, previous_hold,
-                                      trending=initial["trending"])
+                                      trending=initial["trending"], editorial_policy=decision_policy)
             review = outcome["review"]
             submitted += 1
             statuses[key] = dict(initial, state="admitted" if review["in_pool"] else "standby",

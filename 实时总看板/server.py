@@ -867,6 +867,8 @@ def topic_angle_detail(angle):
         "editorialPriority": angle.get("editorial_priority"),
         "priorityScore": angle.get("priority_score"), "priorityDetail": angle.get("priority_detail"),
         "editorialFocus": angle.get("editorial_focus"),
+        "editorialRequired": angle.get("editorial_required", False),
+        "editorialDecision": angle.get("editorial_decision"),
         "memberTitles": angle.get("member_titles", []),
         "evidence": [
             {"id": evidence["claim_ref"], "claim": evidence["claim"], "publisher": evidence.get("publisher"),
@@ -908,6 +910,24 @@ def topic_review_status(root, now, control_mode):
         return {"state": "attention", "text": "自动复核状态暂不可读"}
 
 
+def topic_editorial_status(root):
+    from opsloop import topic_editorial
+    path = selection.store_root(root) / topic_editorial.DATABASE
+    if not path.is_file():
+        return None
+    try:
+        with database(path) as db:
+            row = db.execute("SELECT checked_at,result FROM worker_cycles ORDER BY id DESC LIMIT 1").fetchone()
+        if row:
+            value = json.loads(row["result"])
+            return {"mode": value["mode"], "checkedAt": row["checked_at"], "state": value["state"],
+                    "scored": value["scored_events"], "missing": value["missing_observation_inputs"],
+                    "errors": value["stats"].get("model_errors", 0)}
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
+        return None
+    return None
+
+
 def read_topics(root, now, control_mode="running"):
     cmd = [sys.executable, "-B", "-m", "opsloop.selection", "status", "--project", PROJECT]
     run = subprocess.run(cmd, cwd=root, capture_output=True, text=True, check=True, timeout=3)
@@ -937,6 +957,7 @@ def read_topics(root, now, control_mode="running"):
             pass
     supply = f"可新派策划 {dispatch} 题" if dispatch is not None else None
     review = topic_review_status(root, now, control_mode)
+    editorial = topic_editorial_status(root)
     warning = notice or (review["text"] if review and review["state"] == "attention" else "")
     detail_notice = " · ".join(part for part in (supply, notice, review["text"] if review else "") if part)
     details = [topic_slot_detail(slot) for slot in status["active"]] if valid else []
@@ -945,7 +966,7 @@ def read_topics(root, now, control_mode="running"):
     return {
         "count": count, "capacity": capacity,
         "details": {"items": details, "revision": status["pool_revision"], "appliedAt": applied,
-                    "notice": detail_notice, "review": review},
+                    "notice": detail_notice, "review": review, "editorial": editorial},
         "stage": {"business": " · ".join(filter(None, (f"正式题池 {count} / {capacity}", supply))) if valid else notice,
                   "serviceState": "waiting" if warning else "ok", "businessAt": applied,
                   "notice": detail_notice, "revision": status["pool_revision"]},

@@ -14,7 +14,7 @@ import sys
 import tempfile
 from urllib.parse import urlparse
 
-from . import analyzer, candidate_review, editorial_focus, hot_topics, publication, selection
+from . import analyzer, candidate_review, editorial_focus, hot_topics, publication, selection, topic_editorial
 from .project_control import LIVE_ROOT, TOPIC_RUNTIME, ProjectGate, write_json
 
 
@@ -166,8 +166,10 @@ def refresh_locked(catalogue, target, now, reviewed=(), *, focus_policy=None):
     revision = previous["revision"] if previous else 0
     current = snapshot(catalogue, now, revision + 1, reviewed, (previous or {}).get("angles", []),
                        focus_policy=focus_policy)
+    current = topic_editorial.attach_active(current, target.parents[2], now)
     if (previous and previous.get("capacity", 15) == current.get("capacity", 15)
             and previous.get("evergreen_limit") == current.get("evergreen_limit")
+            and previous.get("editorial_mode") == current.get("editorial_mode")
             and all(previous.get(field) == current[field] for field in ("angles", "evidence", "recheck_by"))):
         return previous, False
     with tempfile.NamedTemporaryFile("w", dir=target.parent, encoding="utf-8", delete=False) as file:

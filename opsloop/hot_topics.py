@@ -47,7 +47,7 @@ def merge_records(records, previous_angles=()):
     separate = []
     for record in records:
         context = record['angle'].get('event_context')
-        if record['angle']['topic_type'] == 'hot_event' and valid_context(context):
+        if (record["angle"]["topic_type"] == "hot_event" or record["angle"].get("source_review_version")) and valid_context(context):
             groups[identity(context)].append(record)
         else:
             separate.append(record)
@@ -184,7 +184,7 @@ def attention_data(storage, project, angles, facts, now):
     previous = now - timedelta(hours=12)
     platforms = {"x", "xiaohongshu", "weibo", "zhihu", "douyin", "bilibili", "youtube", "linkedin", "bluesky", "toutiao"}
     for angle in angles:
-        if angle['topic_type'] != 'hot_event':
+        if angle["topic_type"] != "hot_event" and not angle.get("source_review_version"):
             continue
         patterns = [value for alias in aliases_for(angle, fact_index) if (value := alias_regex(alias))]
         event_at = datetime.fromisoformat(angle.get("event_context", {}).get("anchor_at", angle["time_basis"]))
@@ -214,7 +214,7 @@ def attention_data(storage, project, angles, facts, now):
             seen_titles.add(headline)
             publisher = profile['publisher_id']
             item = {'id': row['id'], 'source_id': row['source_id'], 'publisher': publisher,
-                    'region': profile['region'], 'title': title, 'url': row['link'],
+                    'region': profile['region'], 'platform': profile.get('platform'), 'title': title, 'url': row['link'],
                     'published_at': row['published_at'], 'observed_at': row['first_discovered_at']}
             if social:
                 discussion_items.append(item)

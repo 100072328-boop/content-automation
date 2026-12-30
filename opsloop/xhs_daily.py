@@ -4,7 +4,8 @@ from datetime import datetime, time, timedelta
 import sqlite3
 
 from . import editorial_cadence as cadence, planning_handoff as planning
-from . import content_expiry, hot_topics, quality_receipt as quality, xhs_policy as policy, xhs_schedule as schedule
+from . import content_expiry, hot_topics, quality_receipt as quality, topic_editorial
+from . import xhs_policy as policy, xhs_schedule as schedule
 from .production_receipt import graphic_works
 from .project_control import ProjectGate
 from .publish_archive import aware_time
@@ -25,10 +26,13 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
     today = [status for stamp, status in schedule.reservations(worker, probe, account, now, plans=True)
              if stamp.astimezone(zone).date() == date]
     verified = today.count("VERIFIED_PUBLIC")
+    editorial_policy = topic_editorial.policy(planning.selection.store_root(root))
+    minimum_score = (editorial_policy["thresholds"]["produce"]
+                     if editorial_policy and editorial_policy["mode"] == "active" else cadence.MIN_SCORE)
     result = {"date": date.isoformat(), "account": account["name"], "daily_limit": account["daily_limit"],
               "fallback_at": decision_time.isoformat(), "verified_public": verified,
               "reserved": len(today) - verified, "remaining": max(0, account["daily_limit"] - len(today)),
-              "minimum_score": cadence.MIN_SCORE, "candidates": [], "excluded": []}
+              "minimum_score": minimum_score, "candidates": [], "excluded": []}
     if result["remaining"] == 0:
         return dict(result, status="day_reserved_or_used")
     existing = [intent for intent in schedule.intents(worker) if intent["reset"] == reset and (
@@ -45,8 +49,7 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
         for slot in pool[category]:
             for angle in slot["angles"]:
                 flow = planning.flow_for(angle, reset)
-                deadline = content_expiry.published_deadline(
-                    angle["evidence"], angle["score_detail"]["freshness"]["basis"])
+                deadline = content_expiry.card_deadline(angle)
                 if deadline is not None:
                     cards.setdefault(flow, {**angle, "flow": flow, "handoff_until": deadline.isoformat()})
 
@@ -88,8 +91,7 @@ def shortlist(root, worker, now, home=planning.HARNESS_HOME):
             deadline = min(rights_end, midnight)
             if hot:
                 deadline = min(deadline, aware_time(card["handoff_until"]))
-            elif source_end := content_expiry.published_deadline(
-                    card.get("evidence", []), card.get("score_detail", {}).get("freshness", {}).get("basis")):
+            elif source_end := content_expiry.card_deadline(card):
                 deadline = min(deadline, source_end)
             not_before = now if hot else max(now, decision_time)
             start, end = schedule.select_slot(worker, probe, account, zone, not_before, deadline)

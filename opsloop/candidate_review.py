@@ -247,6 +247,9 @@ def compile_record(review, root, inputs, now, *, require_focus=False):
             "analysis_batch_id": review["batch_id"], "lead_refs": inputs,
             "checks": checks, "final_release_review_required": True,
         })
+    if (reviewer == "B04 自动选题复核" and review.get("source_review_version") == "editorial-source@1"
+            and topic_type == "industry_explainer"):
+        angle["source_review_version"] = review["source_review_version"]
     reporting = review.get("reporting_publisher")
     if reporting is not None:
         if not any(fact["publisher"] == reporting and fact["status"] == "verified" for fact in cards):

@@ -1,7 +1,7 @@
 """Production capacity and editorial ordering for Xiaohongshu."""
 from datetime import datetime, time, timezone, timedelta
 
-from . import editorial_focus, hot_topics, launch_priority
+from . import editorial_focus, hot_topics, launch_priority, topic_editorial
 
 ZONE = timezone(timedelta(hours=8))
 MIN_SCORE = 70
@@ -19,6 +19,8 @@ def day_start_ms(now, reset=None):
 
 
 def qualified(card):
+    if card.get("editorial_required") or "editorial_decision" in card:
+        return topic_editorial.qualified(card.get("editorial_decision"))
     return (not launch_priority.rank(card) or card["score"] >= MIN_SCORE
             or card.get("topic_type") == "hot_event" and hot_topics.trending(
                 card.get("priority_detail", {}).get("attention", {})))
@@ -27,6 +29,14 @@ def qualified(card):
 
 def hot_priority(card):
     """Rank verified launches, other timely hotspots, and regular drafts."""
+    if card.get("editorial_required"):
+        value = card.get("editorial_decision") or {}
+        if value.get("tier") == "priority":
+            return 0
+        heat = value.get("breakdown", {}).get("heat", {})
+        if heat.get("quality") == "observed" and heat["basis"].get("lifecycle") == "rising":
+            return 1
+        return 2
     if card.get("topic_type") == "hot_event" and hot_topics.trending(card.get("priority_detail", {}).get("attention", {})):
         return 0
     if not launch_priority.rank(card) or (
@@ -37,6 +47,10 @@ def hot_priority(card):
 
 
 def order(card):
+    if card.get("editorial_required"):
+        value = card.get("editorial_decision") or {}
+        return (hot_priority(card), hot_topics.attention_order({}), 0, -card["score"],
+                -value.get("diversity_tiebreak", 0), 0, 0, card["handoff_until"], card["flow"])
     major = not launch_priority.rank(card)
     details = card.get("score_detail", {})
     if card.get("priority_score") is not None:
@@ -68,7 +82,7 @@ def allot(items, started, major_started, room, daily):
             continue
         major = not launch_priority.rank(card)
         if card["flow"] not in started:
-            cap = daily if major or major_started else daily - 1
+            cap = daily if major or major_started or card.get("editorial_required") else daily - 1
             if len(started) >= cap:
                 continue
             started.add(card["flow"])

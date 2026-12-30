@@ -20,6 +20,12 @@ def published_deadline(evidence, basis=None):
     return min(published) + WINDOW
 
 
+def card_deadline(card):
+    if "editorial_decision" in card:
+        return selection.timestamp(card["valid_until"])
+    return published_deadline(card.get("evidence", []), card.get("score_detail", {}).get("freshness", {}).get("basis"))
+
+
 def flow_deadlines(root, reset_at):
     storage = TOPIC_RUNTIME if root == PUBLISH_RUNTIME else selection.store_root(root)
     path = storage / "data/selection" / f"{selection.PROJECT}.sqlite"
@@ -36,7 +42,7 @@ def flow_deadlines(root, reset_at):
                     for card in slot["angles"]:
                         try:
                             flow = planning_handoff.flow_for(card, reset_at)
-                            deadline = published_deadline(card["evidence"], card["score_detail"]["freshness"]["basis"])
+                            deadline = card_deadline(card)
                         except (KeyError, ValueError, TypeError, AttributeError):
                             continue
                         if deadline is not None:

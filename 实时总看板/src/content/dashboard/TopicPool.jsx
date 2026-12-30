@@ -9,8 +9,17 @@ const beijingTime = new Intl.DateTimeFormat("zh-CN", {
 });
 
 function TopicAngle({ angle, alternative }) {
+  const decision = angle.editorialDecision;
+  const tier = { priority: "优先制作", produce: "正常制作", observe: "观察", hold: "暂不制作" };
   const fields = [
     ["选题评分", angle.score == null ? null : String(angle.score) + " 分"],
+    ["制作资格", decision ? tier[decision.tier] : angle.editorialRequired ? "待传播价值复核" : null],
+    ["置信度", decision ? (decision.confidence === "low" ? "低 · 热度证据不足" : "中 · 有限观察") : null],
+    ["用户为什么关注", decision?.motivation],
+    ["信息增量", decision?.insight],
+    ["利益关联", decision?.stakes],
+    ["讨论问题", decision?.discussion],
+    ["表达边界", decision?.boundary],
     ["合并材料", angle.memberTitles?.length > 1 ? angle.memberTitles.join("；") : null],
     ["关注依据", angle.priorityDetail?.attention?.basis],
     ["目标读者", angle.audience],
@@ -69,6 +78,10 @@ export function TopicPool({ pool, open, unavailable, onClose, panelRef }) {
         {items.length} 道有效选题
         {pool.revision > 0 && <span>题池修订 {pool.revision}</span>}
         {pool.appliedAt && <span>入库于 {beijingTime.format(new Date(pool.appliedAt))}</span>}
+      </p>}
+      {pool?.editorial && <p className="topic-pool-notice">
+        {pool.editorial.mode === "shadow" ? "新版影子评估" : "新版选题评估"} · 最近一轮评估 {pool.editorial.scored} 个事件
+        {pool.editorial.errors > 0 && ` · ${pool.editorial.errors} 次模型调用待重试`}
       </p>}
       {pool?.notice && <p className="topic-pool-notice" role="status">{pool.notice}</p>}
       <ol className="topic-pool-list ops-detail-list" data-reviewed-rows>

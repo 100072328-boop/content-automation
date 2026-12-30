@@ -58,7 +58,9 @@ def handoff_window(card):
     baseline = selection.timestamp(card["score_detail"]["freshness"]["basis"])
     if len(published) != len(evidence) or not published:
         raise ValueError("无法核实全部原发时间")
-    deadline = min(selection.timestamp(card["valid_until"]), min(baseline, *published) + timedelta(hours=24))
+    deadline = selection.timestamp(card["valid_until"])
+    if "editorial_decision" not in card:
+        deadline = min(deadline, min(baseline, *published) + timedelta(hours=24))
     return published, baseline, deadline
 
 
@@ -70,7 +72,11 @@ def eligible_cards(slots, now, reset_at):
                 reviewed = selection.timestamp(card["precheck"]["reviewed_at"])
                 if reset_at and reviewed <= selection.timestamp(reset_at):
                     continue
-                if not all(now - timedelta(hours=24) <= value <= now for value in [baseline, *published]):
+                if card.get("editorial_required") and not cadence.qualified(card):
+                    continue
+                start = baseline if "editorial_decision" in card else now - timedelta(hours=24)
+                if not all(value <= now and ("editorial_decision" in card or value >= start)
+                           for value in [baseline, *published]):
                     continue
             except (KeyError, ValueError, TypeError):
                 continue
@@ -150,6 +156,9 @@ def plan_fingerprint(card):
         "flow", "angle_ref", "title", "audience", "business_question", "angle", "formats", "source_published_at",
         "handoff_until", "editorial_focus", "reporting_publisher", "event_context")}
     identity.update({key: card[key] for key in ("account", "platform") if card.get(key)})
+    if decision := card.get("editorial_decision"):
+        identity["editorial_brief"] = {key: decision[key] for key in (
+            "motivation", "insight", "stakes", "discussion", "differentiation", "unverified", "boundary", "needs_test")}
     keys = ("claim_ref", "claim", "status", "use_scope", "source_url", "source_locator", "source_sha256",
             "source_published_at", "publisher", "verification_basis")
     identity["evidence"] = [{key: fact.get(key) for key in keys} for fact in card["evidence"]]
@@ -415,7 +424,8 @@ def run(root, home, now, requested=None, *, batch=False):
         started, major_started, usage = daily_allocation(root, cards, prior, now, project["lastResetAt"], home=home)
         ready = list(ready_cards(cards, prior))
         if active:
-            ready = [(card, attempt) for card, attempt in ready if not selection.launch_priority.rank(card)]
+            ready = [(card, attempt) for card, attempt in ready
+                     if card.get("editorial_required") or not selection.launch_priority.rank(card)]
         allotment = cadence.allot((card for card, _ in ready), started, major_started,
                                    max(0, BATCH_SIZE - len(active)), cadence.PLANNING_DAILY)
         attempts = {card["flow"]: attempt for card, attempt in ready}
@@ -454,7 +464,7 @@ def ready_payload(card, attempt, revision, prior):
     if "major_launch" in card:
         payload["major_launch"] = card["major_launch"]
     for field in ("audience_scope", "account", "platform", "event_context", "member_angle_refs", "member_titles", "priority_score", "priority_detail",
-                  "editorial_focus", "reporting_publisher"):
+                  "editorial_focus", "reporting_publisher", "editorial_decision"):
         if field in card:
             payload[field] = card[field]
     return {"status": "ready", "project_id": PROJECT, "pool_revision": revision, "attempt": attempt,
