@@ -144,7 +144,8 @@ function DrawerContent({ route, snapshot, index, monitor, authorized, learning }
 
   if (data) {
     title ||= data.title || data.subject || data.source || data.issue_id || data.account_id || data.period || data.version;
-    if (kind === "content") body = <ContentDetail row={data} />;
+    if (kind === "content") body = <ContentDetail row={data}
+      previewFirst={route.page === "content" && ["articles", "videos"].includes(route.tab)} />;
     if (kind === "bot") body = <BotDetail row={data} snapshot={snapshot} route={route} />;
     if (kind === "weekly") body = <IssueDetails issue={data} />;
     if (kind === "alert" || kind === "closedAlert") body = <AlertDetail group={data} snapshot={snapshot} route={route} index={index} />;

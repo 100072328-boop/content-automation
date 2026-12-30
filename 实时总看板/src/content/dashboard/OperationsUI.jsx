@@ -224,10 +224,15 @@ export function RecordTable({ columns, rows, onOpen, empty = "没有符合条件
   if (!rows.length) return <Empty>{empty}</Empty>;
   return <div className="od-table-scroll"><table className="od-table" data-reviewed-rows>
     <thead><tr>{columns.map(column => <th key={column[0]} scope="col">{column[0]}</th>)}{onOpen && <th aria-label="详情" />}</tr></thead>
-    <tbody>{rows.map(row => <tr key={row.id}>
+    <tbody>{rows.map(row => <tr key={row.id} className={onOpen ? "od-openable-row" : undefined}
+      onClick={onOpen ? event => {
+        if (event.defaultPrevented || event.target.closest("button, a, input, select, textarea, label, summary, [role='button'], [role='link']")) return;
+        event.currentTarget.querySelector(".od-record")?.focus({ preventScroll: true });
+        onOpen(row);
+      } : undefined}>
       {columns.map(([label, cell], index) => <td key={label}>{index === 0 && onOpen
-        ? <button type="button" className="od-record" onClick={() => onOpen(row)}>{cell(row)}</button> : cell(row)}</td>)}
-      {onOpen && <td className="od-table-arrow"><Icon name="chevronRight" size={13} /></td>}
+        ? <button type="button" className="od-record" aria-haspopup="dialog" onClick={() => onOpen(row)}>{cell(row)}</button> : cell(row)}</td>)}
+      {onOpen && <td className="od-table-arrow" title="查看详情"><Icon name="chevronRight" size={13} /></td>}
     </tr>)}</tbody>
   </table></div>;
 }

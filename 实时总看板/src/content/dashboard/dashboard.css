@@ -312,9 +312,12 @@
 .od-table td strong { font-weight: 560; color: var(--od-text); }
 .od-table td small { display: block; margin-top: 2px; color: var(--od-muted); font-size: 11px; }
 .od-table :is(time,code) { white-space: nowrap; }
-.od-table-arrow { width: 25px; color: var(--od-muted); }
+.od-table .od-table-arrow { width: 25px; color: var(--od-muted); }
 .od-record { display: block; border: 0; background: transparent; font-size: inherit; color: var(--od-text); text-align: left; padding: 3px 0; }
-.od-record:hover, .od-record:hover strong { color: var(--od-accent); }
+.od-openable-row, .od-record { cursor: pointer; }
+.od-table .od-openable-row:is(:hover, :focus-within) td { background: var(--od-hover); }
+.od-table .od-openable-row:is(:hover, :focus-within) :is(.od-record, .od-record strong, .od-table-arrow) { color: var(--od-accent); }
+.od-record:focus-visible { outline: 2px solid var(--od-accent); outline-offset: 3px; border-radius: 2px; }
 .od-pagination { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 15px; border-top: 1px solid var(--od-border); color: var(--od-muted); font-size: 12px; }
 .od-pagination > div { display: flex; gap: 6px; }
 .od-pagination button { min-width: 28px; min-height: 27px; padding: 0; }

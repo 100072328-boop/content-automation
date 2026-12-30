@@ -135,27 +135,14 @@ function ArchiveDetail({ archive }) {
   </div>;
 }
 
-export function ContentDetail({ row }) {
+export function ContentDetail({ row, previewFirst }) {
   const flow = row.flows[0];
   const query = new URLSearchParams({ flow: flow || "", archive: row.topics.length ? "" : row.archives[0]?.id || "" });
   const trace = useReadOnly(flow ? `/api/dashboard/flow-trace?${query}` : null);
   const topics = row.topics.length ? row.topics : trace.data?.topic ? [trace.data.topic] : [];
   const plans = [...row.plans, ...(trace.data?.plans || []).filter(plan => !row.plans.some(item => item.work === plan.work))];
   const handoffs = trace.data?.steps?.length ? trace.data.steps : row.handoffs;
-  return <>
-    <Fields items={[["当前阶段", <Tag tone={row.archives.length ? "good" : row.rework ? "warn" : "accent"}>{row.stage}</Tag>],
-      ["最近更新", <When value={row.at} />]]} />
-    {!row.flows.length && <p className="od-note">原始线索或生产流程的关联待核实。当前显示已有回执。</p>}
-    <DetailSection title="原始线索与选题">
-      {topics.length ? topics.map(topic => <TopicDetail key={topic.id} topic={topic} />)
-        : <p className="od-muted">当前快照无可关联的正式选题或原文记录</p>}
-    </DetailSection>
-    <DetailSection title="策划简报">
-      {plans.length ? plans.map(plan => <div key={plan.work} className="od-detail-block">
-        <p className="od-meta">{plan.decision} · {plan.mode} · {plan.work} · <When value={plan.receivedAt} /></p>
-        {(plan.fullLines || plan.lines || []).map((line, index) => <p key={index}>{line}</p>)}
-      </div>) : <p className="od-muted">暂无可关联的策划简报</p>}
-    </DetailSection>
+  const production = <>
     <DetailSection title="成品与预览">
       {[...row.articles, ...row.videos].map((item, index) => <div key={item.identity || item.work} className="od-detail-block">
         <h4>{item.title}</h4>
@@ -178,6 +165,23 @@ export function ContentDetail({ row }) {
           {issue.location} · {issue.problem} · 处理方 {issue.owner}</li>)}</ul>}
       </div>) : <p className="od-muted">暂无可关联的质检回执</p>}
     </DetailSection>
+  </>;
+  return <>
+    <Fields items={[["当前阶段", <Tag tone={row.archives.length ? "good" : row.rework ? "warn" : "accent"}>{row.stage}</Tag>],
+      ["最近更新", <When value={row.at} />]]} />
+    {!row.flows.length && <p className="od-note">原始线索或生产流程的关联待核实。当前显示已有回执。</p>}
+    {previewFirst && production}
+    <DetailSection title="原始线索与选题">
+      {topics.length ? topics.map(topic => <TopicDetail key={topic.id} topic={topic} />)
+        : <p className="od-muted">当前快照无可关联的正式选题或原文记录</p>}
+    </DetailSection>
+    <DetailSection title="策划简报">
+      {plans.length ? plans.map(plan => <div key={plan.work} className="od-detail-block">
+        <p className="od-meta">{plan.decision} · {plan.mode} · {plan.work} · <When value={plan.receivedAt} /></p>
+        {(plan.fullLines || plan.lines || []).map((line, index) => <p key={index}>{line}</p>)}
+      </div>) : <p className="od-muted">暂无可关联的策划简报</p>}
+    </DetailSection>
+    {!previewFirst && production}
     <DetailSection title="排期与发布记录">
       {row.jobs.map(job => <JobDetail key={job.job_id} job={job} />)}
       {row.archives.map(archive => <ArchiveDetail key={archive.id} archive={archive} />)}
