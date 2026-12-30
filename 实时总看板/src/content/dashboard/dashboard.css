@@ -415,7 +415,7 @@
   .od-bot-lanes > section { grid-template-columns: minmax(0, 1fr); }
 }
 
-.od-overview-upgraded { gap: 12px; }
+.od-overview-upgraded { gap: 10px; }
 .od-brief { display: grid; gap: 5px; padding: 0 15px 13px; }
 .od-brief p { display: grid; grid-template-columns: 3.25em minmax(0, 1fr); gap: 6px; margin: 0; line-height: 1.55; font-size: 13px; color: var(--od-secondary); }
 .od-brief p > strong { color: var(--od-text); font-weight: 620; }
@@ -426,14 +426,16 @@
 .od-shell .od-result-strip a:hover { background: var(--od-hover); }
 .od-result-strip strong { font-size: 27px; line-height: 1.18; font-weight: 650; letter-spacing: -.02em; }
 .od-result-strip small, .od-result-strip a > span { color: var(--od-secondary); font-size: 12px; line-height: 1.4; }
-.od-period-note, .od-optional { margin: 8px 15px 12px; color: var(--od-secondary); font-size: 12px; }
+.od-shell .od-period-note, .od-shell .od-optional { margin: 6px 15px 10px; color: var(--od-secondary); font-size: 12px; }
 .od-optional summary { cursor: pointer; margin-bottom: 7px; }
 .od-inventory-head h2 { margin: 0; font-size: 13px; color: var(--od-secondary); font-weight: 620; }
 .od-inventory.od-metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .od-shell .od-inventory .od-metric { min-height: 74px; gap: 1px; padding: 8px 11px; }
 .od-inventory .od-metric strong { font-size: 24px; }
 .od-inventory .od-metric small { color: var(--od-secondary); font-size: 12px; }
-.od-flow-evidence .od-flow-step { min-height: 110px; align-content: start; gap: 3px; }
+.od-flow-evidence { align-items: stretch; padding-bottom: 12px; }
+.od-flow-evidence .od-flow-arrow { align-self: center; }
+.od-flow-evidence .od-flow-step { min-height: 110px; align-content: start; gap: 2px; }
 .od-flow-evidence .od-flow-step > strong { font-size: 13px; }
 .od-flow-evidence .od-flow-step > .od-tag { justify-self: start; font-size: 11px; }
 .od-flow-evidence .od-flow-step > small { color: var(--od-secondary); font-size: 11px; overflow-wrap: anywhere; }

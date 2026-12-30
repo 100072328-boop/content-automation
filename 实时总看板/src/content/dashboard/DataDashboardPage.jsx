@@ -150,7 +150,7 @@ export function DataDashboardPage({ route, index, snapshot, authorized, learning
   if (route.tab === "review" || route.tab === "changes") return <LearningRecords route={route} learning={learning} snapshot={snapshot} />;
   const isAccount = route.tab === "account";
   const rows = all.filter(row => row.object_type === (isAccount ? "ACCOUNT" : "CONTENT")).map(row => {
-    const content = index.records.get(index.jobKeys.get(row.publish_job_id));
+    const content = index.records.get(index.metricKeys.get(row.snapshot_ref));
     return { ...row, windowEnd: dateKey(row.window_end), id: row.snapshot_ref, title: isAccount ? row.account_id : content?.title || row.object_id, at: row.captured_at };
   });
   const filters = [["platform", "平台", platformName], ["account_id", "账号"], ["target_window", "统计窗口"], ["windowEnd", "窗口截止日期"]]

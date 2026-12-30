@@ -1536,7 +1536,8 @@ class DashboardServer(ThreadingHTTPServer):
                 "previous": operating_insights.period_results(data, *previous, closed=period == "yesterday"),
                 "today": operating_insights.period_results(data, *operating_insights.windows(current, "today")[0], closed=False),
                 "attention": attention, "usage": usage, "metricsConnected": metrics["connected"],
-                "accountMetrics": operating_insights.comparable_account_metrics(metrics["items"], *interval, previous),
+                "accountMetrics": operating_insights.comparable_account_metrics(
+                    metrics["items"], *interval, previous, closed=period == "yesterday"),
                 "decision": operating_insights.decision_evidence(data, current, attention, learning, demand),
             }
             self.insights_cache[period] = (time.monotonic(), result)

@@ -91,14 +91,21 @@ def period_results(snapshot, start, end, closed):
             within(plan.get("starts_at"), start, end) for plan in job.get("scheduled_history", [])))}
     dated, missing, wechat = period_publications(archive, snapshot.get("wechatWeekly"), jobs, start, end)
     fulfilled = {belongs.get(row.get("work")) for row in dated} & planned
-    unresolved = {belongs.get(job["job_id"]) for job in jobs if job["status"] in VERIFY} & planned
-    uncertain = unresolved | ({belongs.get(row.get("work")) for row in missing} & planned)
+    already_archived = {row.get("work") for row in archive}
+    unchecked = [job for job in jobs if job["status"] in VERIFY and job.get("submitted")
+                 and job["job_id"] not in already_archived and (
+                     not timestamp(job.get("attempted_at")) or timestamp(job.get("attempted_at")) < end)]
+    uncertain = ({belongs.get(job["job_id"]) for job in unchecked}
+                 | {belongs.get(row.get("work")) for row in missing}) & planned
+    future = {belongs.get(job["job_id"]) for job in jobs if job["status"] == "SCHEDULED"
+              and timestamp(job.get("expires_at")) and timestamp(job.get("expires_at")) > end} & planned
     known = len(dated) + wechat
     return {"start": start.isoformat(), "end": end.isoformat(), "source": "publication_ledger",
-            "published": known if not missing else None, "knownPublished": known, "undated": len(missing),
+            "published": known if not missing and not unchecked else None, "knownPublished": known,
+            "undated": len(missing), "unverified": len(unchecked),
             "plans": len(planned), "fulfilled": len(fulfilled), "pendingPlans": len(uncertain - fulfilled),
             "completion": round(100 * len(fulfilled) / len(planned), 1)
-            if planned and not (uncertain - fulfilled) and (closed or fulfilled == planned) else None}
+            if planned and not (uncertain - fulfilled) and (closed or not (future - fulfilled)) else None}
 
 
 def backend_recovery(job, current):
@@ -110,6 +117,8 @@ def backend_recovery(job, current):
     if status == "VERIFIED_PUBLIC":
         return "resolved" if job.get("archived") else "archiving"
     if status in VERIFY:
+        if status == "SUBMITTING" and job.get("submitted") is False:
+            return None
         if reason in HUMAN or verification.get("state") in {"manual", "exhausted"}:
             return "manual_verify"
         return "reconciling"
@@ -217,17 +226,18 @@ MEASURE_KEYS = {"content_impression", "content_view", "play_count", "interaction
                 "account_net_followers_change", "content_read", "content_play", "like_rate", "comment_rate"}
 
 
-def comparable_account_metrics(items, start, end, prior):
-    """Use only exact account windows with identical source field, scope and time zone."""
-    def boundary(item, left, right):
-        return timestamp(item.get("window_start")) == left and timestamp(item.get("window_end")) == right
-
-    cohorts = defaultdict(list)
+def comparable_account_metrics(items, start, end, prior, *, closed=False):
+    """Compare exact authorized snapshots at the same elapsed time within each period."""
+    cohorts = defaultdict(lambda: defaultdict(list))
     for item in items:
         if item.get("object_type", "").upper() != "ACCOUNT":
             continue
-        period = "current" if boundary(item, start, end) else "prior" if boundary(item, *prior) else None
-        if not period:
+        left, right = timestamp(item.get("window_start")), timestamp(item.get("window_end"))
+        if left == start and right and start < right <= end and (not closed or right == end):
+            period, elapsed = "current", right - start
+        elif left == prior[0] and right and left < right <= prior[1]:
+            period, elapsed = "prior", right - left
+        else:
             continue
         signature = tuple(item.get(key) for key in ("platform", "account_id", "platform_timezone",
                                                    "organic_paid_scope", "window_rule_version"))
@@ -238,15 +248,22 @@ def comparable_account_metrics(items, start, end, prior):
             definition, native = metric.get("definition_version"), metric.get("native_field_id")
             if (key in MEASURE_KEYS and definition and native and metric.get("availability_status") == "AVAILABLE"
                     and type(value) in {int, float} and isfinite(value)):
-                cohorts[signature + (key, definition, native, metric.get("unit"), period)].append((value, item["snapshot_ref"]))
+                basis = signature + (key, definition, native, metric.get("unit"), item.get("source_id"),
+                                     item.get("target_window"))
+                cohorts[basis][period, elapsed].append((value, item["snapshot_ref"]))
     rows = []
-    for (*key, period), values in cohorts.items():
-        if period != "current" or len(values) != 1:
+    for key, snapshots in cohorts.items():
+        elapsed = max((elapsed for period, elapsed in snapshots if period == "current"), default=None)
+        if elapsed is None:
             continue
-        previous = cohorts.get(tuple(key) + ("prior",), [])
+        values = snapshots["current", elapsed]
+        if len(values) != 1:
+            continue
+        previous = snapshots.get(("prior", elapsed), [])
         value, ref = values[0]
-        rows.append({"id": f"{ref}:{key[5]}:{key[7]}", "platform": key[0], "account": key[1], "scope": key[3], "metric": key[5],
-                     "unit": key[-1], "value": value, "ref": ref,
+        rows.append({"id": f"{ref}:{key[5]}:{key[7]}", "platform": key[0],
+                     "account": key[1], "scope": key[3], "metric": key[5],
+                     "unit": key[8], "value": value, "ref": ref, "end": (start + elapsed).isoformat(),
                      "prior": previous[0][0] if len(previous) == 1 else None})
     return rows
 

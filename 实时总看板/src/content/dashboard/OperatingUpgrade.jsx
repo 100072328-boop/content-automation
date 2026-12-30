@@ -37,7 +37,7 @@ export function OperatingBrief({ insight, snapshot, route }) {
   </Panel>;
   const { today, decision } = data;
   const published = today.published == null
-    ? (today.knownPublished == null ? "暂不能确认实发量" : `已知实发 ${today.knownPublished} 篇，另有回执缺少实发时间`)
+    ? (today.knownPublished == null ? "暂不能确认实发量" : `已核实实发 ${today.knownPublished} 篇，${(today.undated || 0) + (today.unverified || 0)} 项的发布结果或日期待核实`)
     : `实发 ${today.published} 篇`;
   const active = decision.todayIssues[0];
   const routeIssue = row => route.open("publication", row.job);
@@ -68,14 +68,15 @@ export function PeriodResults({ insight, period, setPeriod, route }) {
   const results = data?.results;
   const prev = data?.previous;
   const published = results?.published == null && results?.knownPublished != null
-    ? `≥ ${number(results.knownPublished)}` : number(results?.published);
+    ? (results.knownPublished > 0 ? `≥ ${number(results.knownPublished)}` : "待核实") : number(results?.published);
+  const unresolved = (results?.undated || 0) + (results?.unverified || 0);
   const options = (data?.accountMetrics || []).filter(row => row.prior != null && row.value < row.prior);
   return <Panel title="经营结果" caption={results?.start && results?.end
     ? `${dateKey(results.start)} 至 ${dateKey(results.end)} · 北京时间` : undefined}
     action={<SelectFilter label="统计周期" value={period} onChange={setPeriod} options={periods} />}>
     <div className="od-result-strip" data-reviewed-rows>
       <Link page="publishing" tab="archive"><small>实际发布</small><strong>{published}</strong>
-        <span>{results?.undated ? `${results.undated} 项可能落入该期，实发时间缺失` :
+        <span>{unresolved ? `${unresolved} 项可能落入该期，结果或日期待核实` :
           compare(results?.published, prev?.published, " 篇")}</span></Link>
       <Link page="publishing" tab="calendar"><small>发布计划</small><strong>{number(results?.plans)}</strong>
         <span>{compare(results?.plans, prev?.plans, " 项")}</span></Link>
@@ -91,9 +92,10 @@ export function PeriodResults({ insight, period, setPeriod, route }) {
         ["账号", row => `${platformName(row.platform)} · ${row.account}`],
         ["指标", row => metricNames[row.metric] || row.metric],
         ["本期", row => `${number(row.value)} ${row.unit || ""}`],
+        ["数据截至", row => <When value={row.end} />],
         ["环比", row => compare(row.value, row.prior)],
       ]} />
-    </details> : <p className="od-period-note"><Link page="analytics" tab="account">曝光、阅读、播放、互动、收藏、分享、净增粉丝、咨询和线索</Link>
+    </details> : <p className="od-period-note"><Link page="analytics" tab="account">曝光、阅读、播放、互动、收藏、分享、净增粉丝、咨询和线索</Link>{" "}
       {data?.metricsConnected === false ? "等待授权数据" : "缺少对应窗口的授权数据"}。</p>}
   </Panel>;
 }
@@ -111,7 +113,10 @@ export function OperatingDecisions({ insight, route }) {
       ["合格稿可支撑", <><Link page="publishing" tab="selection">{state.eligibleDays == null ? "数据不足" :
         state.eligibleDays ? "今日保底有候选" : "今日缺稿"}</Link>
         {state.eligibleToday != null && ` · 可排入今日 ${state.eligibleToday} 篇`}</>],
-      ["当前阻塞", where ? <Link page={where[0]} tab={where[1]}>{areas[area]}</Link> : "暂未确认生产瓶颈"],
+      ["当前阻塞", where ? <><Link page={where[0]} tab={where[1]}>{areas[area]}</Link>
+        {area === "quality" && ` · 在期返工 ${state.reworks} 份，今日可排期 0 篇`}
+        {area === "publish" && ` · ${state.todayIssues.length} 项发布异常有处置记录`}</>
+        : "暂未确认生产瓶颈"],
       ["重复异常", state.repeated.length ? state.repeated.map(row => <span key={`${row.reason}:${row.decision}`}>
         <Link page="publishing" tab="jobs" params={{ status: "issue" }}>{recoveryActions[row.decision]} · {row.count} 项</Link>
       </span>) : `今日可见发布记录暂无同因重复${state.reworks != null ? ` · 在期返工 ${state.reworks} 份` : ""}`],
