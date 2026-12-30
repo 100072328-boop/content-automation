@@ -1,0 +1,59 @@
+{
+  "purpose": "隔离回归使用真实历史输入、旧版工单和同批下游作品",
+  "cases": [
+    {
+      "id": "aws-reuse",
+      "category": "技术架构",
+      "source": "https://aws.amazon.com/cn/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+      "baseline_work": "W636",
+      "baseline_graphic": "W637",
+      "failure": "把权限边界前置为传播主张，并将版式、张数与通用自审写入创作简报",
+      "checks": [
+        "三个独立议题",
+        "具体工程处境",
+        "供应商披露与外推边界",
+        "图文表达空间"
+      ]
+    },
+    {
+      "id": "harness-prerelease",
+      "category": "AI产品更新",
+      "source": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1",
+      "baseline_work": "W621",
+      "checks": [
+        "明确预发行",
+        "配置决策和未知影响"
+      ]
+    },
+    {
+      "id": "sk-hynix-hbm4e",
+      "category": "企业商业动态",
+      "source": "https://news.skhynix.com/en/mass-production-hbm4e/",
+      "baseline_work": "W571",
+      "checks": [
+        "送样、量产和客户认证",
+        "厂商指标归因"
+      ]
+    },
+    {
+      "id": "dune-director",
+      "category": "社会文化议题",
+      "source": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+      "baseline_work": "W334",
+      "checks": [
+        "采访观点和独立事实",
+        "适用范围"
+      ]
+    },
+    {
+      "id": "gmail-inbox",
+      "category": "普通用户AI应用",
+      "source": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "baseline_work": "W616",
+      "checks": [
+        "作者体验与功能开放",
+        "待办、草稿和发送边界"
+      ]
+    }
+  ]
+}

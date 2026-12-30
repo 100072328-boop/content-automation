@@ -124,6 +124,7 @@ def task_payload(card, brief, plan_ref, attempt):
         "member_titles": card.get("member_titles", []),
         "news_value": card.get("news_value"),
         "editorial_focus": card.get("editorial_focus"),
+        "reporting_publisher": card.get("reporting_publisher"),
         "handoff_until": card["handoff_until"], "brief": brief, "audience_scope": card["audience_scope"],
         "audience": card["audience"], "angle": card["angle"], "evidence": card["evidence"],
         "editorial_priority": card.get("editorial_priority", selection.launch_priority.STANDARD),
@@ -177,7 +178,7 @@ def run(root, home, now, action, flow=None, work=None):
             continue
         delivered = plan["delivered_at"]
         valid_plan = delivered and (not reset or delivered / 1000 > selection.timestamp(reset).timestamp())
-        brief = planning.brief_receipt(plan, card, home=home) if valid_plan else None
+        brief = planning.brief_receipt(plan, card, home=home, root=root) if valid_plan else None
         if not brief:
             excluded.append({"flow": key, "planning_work": plan["work_ref"], "reason": "no_accepted_brief"})
             continue

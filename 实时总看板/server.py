@@ -364,7 +364,7 @@ def published_archive_rows(entries):
     return rows
 
 
-def planning_receipt(row):
+def planning_receipt(row, *, root=None, flow=None):
     result = (row["result_summary"] or "").strip()
     if row["status"] != "done" or row["delivery_status"] != "delivered" or not result:
         return None
@@ -379,7 +379,14 @@ def planning_receipt(row):
     if lines[0].startswith("策划回执 "):
         try:
             payload = json.loads(lines[0].removeprefix("策划回执 "))
-            decision, title, brief = (payload[key] for key in ("decision", "title", "brief"))
+            decision, title = (payload[key] for key in ("decision", "title"))
+            if payload.get("schema") == 2:
+                record = planning_handoff.load_plan_record(root, payload, flow=flow) if root else None
+                if record is None:
+                    return None
+                brief = record["brief"] if decision == "接单" else [record["reason"]]
+            else:
+                brief = payload["brief"]
         except (ValueError, TypeError, KeyError):
             return None
     elif mode == "内部模拟" and lines[0] == "1) 接单。":
@@ -391,7 +398,7 @@ def planning_receipt(row):
     else:
         return None
 
-    if (decision not in ("接单", "退回") or not isinstance(title, str) or not 0 < len(title.strip()) <= 120
+    if (decision not in ("接单", "暂缓", "退回") or not isinstance(title, str) or not 0 < len(title.strip()) <= 120
             or not isinstance(brief, list) or not ((3 if decision == "接单" else 1) <= len(brief) <= 5)
             or any(not isinstance(line, str) or not line.strip() for line in brief)):
         return None
@@ -471,7 +478,7 @@ def flow_receipts(db, matches, root, now, deadlines, reset=None):
     latest_receipt = None
     for receipt_flow, work_row in reversed(planning):
         receipt = {"flow": receipt_flow, "work": f'#{work_row["work_ref"]}', "prior": receipt_flow != flow,
-                   "receivedAt": harness_at(work_row["read_at"]), **(planning_receipt(work_row) or {})}
+                   "receivedAt": harness_at(work_row["read_at"]), **(planning_receipt(work_row, root=root, flow=receipt_flow) or {})}
         if latest_receipt is None:
             latest_receipt = receipt
         if "lines" in receipt:

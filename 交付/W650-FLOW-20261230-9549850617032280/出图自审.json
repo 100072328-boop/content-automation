@@ -1,0 +1,629 @@
+{
+  "version": "xhs-open-v3",
+  "selection": {
+    "01": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "个人造物体验，语音是输入，模型发送是输出",
+      "limit": "不描绘设备、实物、源码或测量值",
+      "treatment": "黑色展台以三个大尺度文字动作与两枚硬边方向箭头构成核心；青色唯一强调发送边界，标题放靠下"
+    },
+    "02": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "语音建模及发送可分为动作",
+      "limit": "近期暗蓝，非多方案图鉴",
+      "treatment": "青色短标配独立三动作，不做案例矩阵"
+    },
+    "03": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 4,
+        "mobile": 4
+      },
+      "evidence": "有软件间任务衔接",
+      "limit": "像素窗口易误为真实界面",
+      "treatment": "以方角箭头表现顺序，不模拟系统窗"
+    },
+    "04": {
+      "grades": {
+        "task": 5,
+        "structure": 5,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 5
+      },
+      "evidence": "工程流程可以在最后一段截断",
+      "limit": "近期蓝图一次，不能画真实机具",
+      "treatment": "浅灰图解用三段标线及红色未披露批注，末段用横界分开"
+    },
+    "05": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "作者经历可写成工作笔记",
+      "limit": "无教程或实际截图",
+      "treatment": "以文字剪贴组织描述、建模、发送"
+    },
+    "06": {
+      "grades": {
+        "task": 3,
+        "structure": 4,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 4
+      },
+      "evidence": "造物主题可做工业图解",
+      "limit": "未知设备和结果，缺实物素材",
+      "treatment": "弃实物，只留任务顺序，不够支撑黑银实物"
+    },
+    "07": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 4,
+        "mobile": 3
+      },
+      "evidence": "一次造物体验可做动作大字",
+      "limit": "易成新品宣传",
+      "treatment": "大字讲发送，短注保留归因"
+    },
+    "08": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 3,
+        "assets": 3,
+        "mobile": 4
+      },
+      "evidence": "从口述到建模过程有读者价值",
+      "limit": "非操作教程，不能展示设备",
+      "treatment": "单页动作图代替截图，不写配置步骤"
+    },
+    "09": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "一次个人案例可用占幅图",
+      "limit": "近期暖纸案例，缺实物",
+      "treatment": "一块图解区承载三个动作和界限"
+    },
+    "10": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 3,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "有创作者作品语境",
+      "limit": "结果和作品均未披露",
+      "treatment": "只用文字记录，不建作品窗口"
+    },
+    "11": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 5,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "个人记录适合编辑式纸面",
+      "limit": "近期书边构图",
+      "treatment": "将作者归因与三动作分段呈现，不用书边"
+    },
+    "12": {
+      "grades": {
+        "task": 3,
+        "structure": 3,
+        "tone": 4,
+        "assets": 2,
+        "mobile": 3
+      },
+      "evidence": "个人经历可作杂志报道",
+      "limit": "无现场照片、禁止补造",
+      "treatment": "仅用文字做纪实页，缺实拍风格主体"
+    },
+    "13": {
+      "grades": {
+        "task": 4,
+        "structure": 4,
+        "tone": 4,
+        "assets": 5,
+        "mobile": 4
+      },
+      "evidence": "记录的终点可放大",
+      "limit": "近期黑黄，非榜单",
+      "treatment": "以强对比大字呈现发送边界，不做榜单位次"
+    }
+  },
+  "selected": "01",
+  "selection_scores": {
+    "01": 100.0,
+    "02": 83.0,
+    "03": 80.0,
+    "04": 100.0,
+    "05": 87.0,
+    "06": 65.0,
+    "07": 63.0,
+    "08": 73.0,
+    "09": 87.0,
+    "10": 57.0,
+    "11": 87.0,
+    "12": 61.0,
+    "13": 83.0
+  },
+  "reference": {
+    "path": "小红书五风格-v2/01_暗黑赛博_机械线稿风/mushenzhen｜Maker们集合了🛠️_1_科技薯_来自小红书网页版.jpg",
+    "rules": [
+      "黑场中集中展现一个动作关系，白字与唯一电青强调形成强烈读序。",
+      "大尺度硬边图形表现真实动作顺序，以大字替代没有证据的机械手。",
+      "下方粗标题收束核心，保持黑场留白，不用发光与装饰。"
+    ],
+    "avoid": "不复制机械手、标识、原文、假坐标、纹理或卡片；不造设备、模型实物、界面或打印成品。"
+  },
+  "plans": [
+    {
+      "task": "以一页说明个人记录中语音介入的环节及已披露终点。",
+      "question": "口述到三维打印的记录进行到哪里？",
+      "must_read": "据 Simon Willison 自述，口述简单三维物体、系统建模、模型发送到打印机，未披露实物结果。",
+      "relation": "两个硬边方向箭头依次连入口、建模、发送，之后无箭头或输出图；题目收束为记录止于发送。",
+      "disclosure": "12月30日个人记录；流程示意，不代表打印结果，不是操作教程。",
+      "check_360": "读通三组动作及下方题意，末端无输出箭头；图中归因和结果缺口可读。",
+      "style_rule": "黑底、白青巨字、硬边方向符号、黑场留白；不用机械手或界面。",
+      "composition": "1080×1440，最上作者日期；中上大字动作平行左轴、箭头切入中央；第三动作文字集中，底部大号题与未披露句，非均分模块。",
+      "palette": "黑场中性色、冷白主字、电青唯一强调，灰次字。",
+      "fonts": "Noto Sans CJK SC Regular/Bold 同族。"
+    }
+  ],
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "c244b6851b5c697d0c047e3960a1116f38d4164b547504bc58812aa1e9532309",
+        "reference_path": "小红书五风格-v2/01_暗黑赛博_机械线稿风/mushenzhen｜Maker们集合了🛠️_1_科技薯_来自小红书网页版.jpg",
+        "image_sha256": [
+          "a6281de7ef9d4e751971d79ece2c1689f9b00bbd734ace64fac64388d07ee581"
+        ],
+        "visual": {
+          "cover": {
+            "grade": 5,
+            "evidence": "原图和360都先读作者归因，再看大字口述、建模、发送，发送为电青，底部标题把终点讲明。"
+          },
+          "type_color": {
+            "grade": 5,
+            "evidence": "黑场中性、冷白为主、电青只用于箭头及发送，灰色限归因与标题小字。同族Noto两字重。"
+          },
+          "grid": {
+            "grade": 5,
+            "evidence": "首尾动作左轴，中心建模右偏，两个箭头同轴，题目落在细横线下。开放非均分，不是卡片。"
+          },
+          "details": {
+            "grade": 4,
+            "evidence": "日期灰字比动作小，在360仍读出12月30日和个人记录；箭头与下一组文字留白。"
+          },
+          "diagram": {
+            "grade": 5,
+            "evidence": "两枚箭头明确从口述至建模再发送；第三组后无箭头或实物结果，横线分隔题意。"
+          },
+          "mobile": {
+            "grade": 5,
+            "evidence": "360实际打开，三步、归因、记录到这里和有没有打出实物均可读，无遮挡或裁切。"
+          }
+        },
+        "copy": {
+          "transcription": {
+            "result": "pass",
+            "evidence": "原图和手机图上的三步和末句与主编终稿卡片一致；自然换行，补12月30日个人记录。"
+          },
+          "sources": {
+            "result": "pass",
+            "evidence": "正文、图卡和尾注没有外链或来源分节，原始URL只留内部引用。"
+          },
+          "fidelity": {
+            "result": "pass",
+            "evidence": "绑定原文锚点支持口述简单物体后建模并发送至打印机，正文交代Skydive和Mac上的Bambu Studio。"
+          },
+          "attribution": {
+            "result": "pass",
+            "evidence": "正文首句明确Simon Willison与12月30日个人记录，首图顶端据Simon Willison自述。"
+          },
+          "status": {
+            "result": "pass",
+            "evidence": "作者称、个人记录，不写功能发布、可用范围或复现承诺。"
+          },
+          "limits": {
+            "result": "pass",
+            "evidence": "发送不等于打印完成；正文不补配置、支持账号、具体操作、实物、成功率或性能。"
+          },
+          "illustration": {
+            "result": "pass",
+            "evidence": "图只以文字和两枚箭头串接流程，标流程示意，非产品界面或打印照片。"
+          },
+          "footer": {
+            "result": "pass",
+            "evidence": "底部可阅读有没有打出实物？原文没说。"
+          },
+          "replacement": {
+            "result": "pass",
+            "evidence": "无任何第三方图、标识、截图及实物；本地绘制文字、箭头和横线。"
+          },
+          "sequence": {
+            "result": "pass",
+            "evidence": "顺序口述、建模、发送，再收束未披露实物；无输出箭头。"
+          },
+          "fit": {
+            "result": "pass",
+            "evidence": "标题19、含话题正文258个UTF-16码元，单图1080×1440、手机360×480均解码。"
+          },
+          "title": {
+            "result": "pass",
+            "evidence": "采用独立主编定稿，首图大字动作兑现口述至发送，作者称保留归因；非打印完成。"
+          },
+          "body": {
+            "result": "pass",
+            "evidence": "正文保留主编终稿原样，首段体验，次段说语音从建模前介入并限定条件和结果。"
+          },
+          "disclosure": {
+            "result": "pass",
+            "evidence": "无AI参与说明、默认CTA、教程或读者可见来源链接。"
+          }
+        },
+        "cards": [
+          {
+            "page": 1,
+            "result": "pass",
+            "observed": "原图和360均明确看到作者归因、三步动作、终止横线及未披露打印结果；两方向符号均不压字。",
+            "mobile_sha256": "d7fa05c997ed57dff6d8a85f98d163b25db6c586bab41583a6ec33c997282397",
+            "visual_five_checks": [
+              "全幅开放字排，无圆角、卡片、阴影或重复网格。",
+              "两个青色箭头表动作传递，横线界定记录与结论，均有信息作用；无发光装饰。",
+              "大幅动作字占中上，建模右移，标题落下；有意黑场留白和连续读序。",
+              "冷白主字、唯一电青强调、黑灰中性；Noto同族两字重。",
+              "一页专门解释此次顺序与终点，无模板化分栏，不添加未披露实物。"
+            ]
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "a6281de7ef9d4e751971d79ece2c1689f9b00bbd734ace64fac64388d07ee581",
+            "presence": "none",
+            "objects": [],
+            "evidence": "完整原图只有作者与流程文字、两枚向下箭头和一条细横线；不显示三维物体、机器、人物、设备、软件界面或实物。",
+            "no_object_reason": "本页是文字动作关系图，不表现真实物体结构、比例、透视或机械连接。"
+          }
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "style_identity": {
+          "cover": "01黑场、大字白青对比、硬边箭头构成唯一顺向动作主视觉；非机械手或原图复刻。",
+          "key_card": "单页同P1，两个大箭头仅支持已披露动作，青字发送突出记录终点，底部巨字收束。"
+        },
+        "font_license": {
+          "schema_version": "font-license-record-1.0",
+          "work_ref": "#W650",
+          "status": "verified",
+          "record_file": "字体与许可记录.json",
+          "verified_at": "2026-12-30T06:42:36+00:00",
+          "verification_basis": "复验W637实际OFL字体原件、许可与清单后原字节复制。",
+          "license": {
+            "name": "SIL Open Font License, Version 1.1",
+            "spdx": "OFL-1.1",
+            "package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+            "bytes": 4301,
+            "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+            "source_description": "W637交付的OFL 1.1原文。",
+            "available_channels": "W650本地栅格化与内部许可证据。",
+            "conditions": [
+              "保留版权声明与OFL许可原文；本稿原件与许可文件已随内部审阅包留存",
+              "字体不得单独出售；本稿仅作图文成品的栅格化使用",
+              "字体修改或改名衍生须遵守OFL；本稿未修改字体，不适用改名或衍生声明",
+              "许可文本只约束字体，不自动授权商标、素材或第三方内容；本稿仅使用自制文字、细线、箭头与两款OFL字体",
+              "本稿仅栅格化为PNG，不向读者端嵌入或分发字体文件；内部包保留原件供核验"
+            ],
+            "commercial_use": "允许（按OFL 1.1条件；字体本身不得单独出售）",
+            "modification_allowed": "允许（修改版须继续适用OFL 1.1并遵守保留字体名条款）",
+            "sublicense_under_other_license": false,
+            "license_header_markers_verified": [
+              "SIL Open Font License",
+              "Version 1.1"
+            ]
+          },
+          "fonts": [
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Bold",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Bold.otf",
+              "bytes": 17002248,
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Bold",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-30T06:42:36+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W650本地文字栅格化、内部许可记录。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            },
+            {
+              "family": "Noto Sans CJK SC",
+              "style": "Regular",
+              "version": "2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "version_full": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+              "copyright": "© 2014-2021 Adobe (http://www.adobe.com/).",
+              "package_file": "字体-NotoSansCJKsc-Regular.otf",
+              "bytes": 16437364,
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "format": "OpenType (CFF) font",
+              "source_file_extension": ".otf",
+              "license": "SIL Open Font License, Version 1.1",
+              "license_package_file": "字体-LICENSE-Noto-OFL-1.1.txt",
+              "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "name_table_verified": {
+                "name_id_1_family": "Noto Sans CJK SC",
+                "name_id_2_style": "Regular",
+                "name_id_5_version": "Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603",
+                "name_id_13_license_notice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+              },
+              "license_verification": {
+                "status": "verified",
+                "verified_at": "2026-12-30T06:42:36+00:00",
+                "method": "直接读取实际OTF的name表（family/style/version/license notice）并重算文件SHA-256；与实际OFL 1.1原文哈希交叉核对。"
+              },
+              "use_scope": "W650本地文字栅格化、内部许可记录。",
+              "rasterization_only": true,
+              "embedded_in_png_or_html": false,
+              "included_in_internal_package_as_evidence": true,
+              "public_distribution_note": "字体原件仅作为内部审阅包的许可核验附件原样保存；图卡PNG和预览HTML不嵌入字体，不用于公开发布或单独字体分发。"
+            }
+          ],
+          "renderer_and_scope": {
+            "rasterization_only": true,
+            "font_files_embedded_in_png_or_html": false,
+            "embedded_font_objects": false,
+            "usage_scope": "W650 单张原创语音建模流程图栅格化及内部许可留档。",
+            "rasterization_statement": "本地 Pillow 仅将 Noto Sans CJK SC Bold/Regular 字形写入 PNG 像素，不嵌入字体资源。",
+            "evaluated_not_loaded": [
+              "系统字库、其他字族/字重及第三方品牌字体均未载入。"
+            ],
+            "rendering_tools": "本地 Python 3 + Pillow ImageFont.truetype；仅运行时栅格化为1080×1440 RGB单帧PNG。"
+          },
+          "evidence_location": {
+            "record_file": "字体与许可记录.json",
+            "fonts_and_license_files": "交付目录根目录，文件名以 字体- 开头（清单与记录逐项列出实际文件名和哈希）",
+            "package_manifest_registration": "本记录、3个实际OTF文件与OFL 1.1许可原文均列入成品清单 package_manifest.files（含bytes与SHA-256）",
+            "manifest_field": "license_manifest.fonts（与本记录一致，并附record_sha256）",
+            "self_review_field": "出图自审.json review.rounds[0].font_license/fonts"
+          },
+          "scope_note": "本记录可仅凭交付目录核验：字体原件、OFL 1.1原文、本记录及清单登记均在交付目录内。原字体文件未修改，仅用于图卡文字运行时栅格化；未嵌入PNG或HTML。",
+          "record_sha256": "1f5f74da3c87a69f3fd3b251ca937c519eb2f2a4c487928bd5fe0e5ccc2a32ed"
+        },
+        "render_source": {
+          "path": "work/W650-语音建模制图.py",
+          "sha256": "aee99e2c19c13691b30378d3ad3505e5d698f2128dfbcb9826b61b166ae8c227",
+          "engine": "本地Pillow与OFL字体"
+        },
+        "evidence_anchors": {
+          "claim_ref": "claim-rss-auto-164a486b1300c37f5cdbdf8e:announcement@1",
+          "source_url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+          "source_sha256": "608653ea8e3162f2a8f35d6f30aaf4ce9c90672cc79269fda28d07583a2c8fad",
+          "coverage": "绑定的作者原句明确使用Skydive语音控制Mac上的Bambu Studio，描述简单三维物体后建模并发送，没有确认打印完成。"
+        },
+        "feedback_note": "回查W114图太丑了、AI味太重了、精细度也很差及W117字体排版都没有设计感太呆了、不灵动：本轮无光效与虚构物件，字阶显著对比，非对称动线，360复核可读；待用户反馈，不标可复用。",
+        "editorial_copy_record": {
+          "path": "data/editorial-copy/W650.json",
+          "sha256": "bfe9f09cea2d4b3d4914e83b21dc125a11adcd32b66b061f11a9128ad9b87184"
+        }
+      }
+    ]
+  },
+  "scores": [
+    {
+      "visual": 96.8,
+      "copy": 100,
+      "blocking": 0
+    }
+  ],
+  "rendered": {
+    "snapshot": "c244b6851b5c697d0c047e3960a1116f38d4164b547504bc58812aa1e9532309",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "a6281de7ef9d4e751971d79ece2c1689f9b00bbd734ace64fac64388d07ee581"
+      }
+    ],
+    "selection_scores": {
+      "01": 100.0,
+      "02": 83.0,
+      "03": 80.0,
+      "04": 100.0,
+      "05": 87.0,
+      "06": 65.0,
+      "07": 63.0,
+      "08": 73.0,
+      "09": 87.0,
+      "10": 57.0,
+      "11": 87.0,
+      "12": 61.0,
+      "13": 83.0
+    },
+    "selected": "01",
+    "similarity": {
+      "method": "layout-cover-v2",
+      "references": [
+        {
+          "work": "W637",
+          "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+        },
+        {
+          "work": "W626",
+          "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+        },
+        {
+          "work": "W624",
+          "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+        },
+        {
+          "work": "W623",
+          "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+        },
+        {
+          "work": "W609",
+          "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+        },
+        {
+          "work": "W601",
+          "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W637",
+          "by_page": [
+            -0.019
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W626",
+          "by_page": [
+            0.23
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W624",
+          "by_page": [
+            0.04
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W623",
+          "by_page": [
+            0.324
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W609",
+          "by_page": [
+            0.208
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W601",
+          "by_page": [
+            0.212
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": [],
+      "cover_look": {
+        "kind": "dark_neutral",
+        "matches": [
+          "W609"
+        ],
+        "limit": 3,
+        "blocked": false
+      }
+    }
+  },
+  "matching": {
+    "method": "content-first-v3",
+    "reader_goal": "理解作者的语音描述如何接到建模和发送打印，并区分发送与打印完成。",
+    "structure": "explain",
+    "anchor": "这段记录说到了发送，但没说机器是否打出了实物",
+    "trials": {
+      "01": {
+        "cover": "黑场先读作者归属，三组大动作沿两枚硬边向下箭头连读，送达停在第三组；下方大字题意及问答限定。",
+        "key_card": "单页中上部占幅动作序列，底部标题的青色关键词突出记录终点，不画实物或模型。",
+        "reader_check": "360先看清口述、建模、发送，第三步之后没有向下箭头；底部明确未披露结果。"
+      },
+      "04": {
+        "cover": "浅灰底把三个动作串成一条工程标线，红注贴发送处，标题在上。",
+        "key_card": "同页细标线在左，右边逐动作短注，在最后一步以红横线停止。",
+        "reader_check": "注释须小些，手机要读到细注才能知道记录边界；近六有冷纸蓝图。"
+      }
+    },
+    "decision": "01原100近用0次，04原100近用1次扣4为96；01的大尺寸动作文字与终止标题可在360更清楚分离发送和完成，且不造设备。"
+  },
+  "diversity": {
+    "recent": [
+      {
+        "work": "W637",
+        "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+      },
+      {
+        "work": "W626",
+        "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+      },
+      {
+        "work": "W624",
+        "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+      },
+      {
+        "work": "W623",
+        "manifest_sha256": "3335d405b4b92ab323d4a67bc101100cf4a729da5d0e1fcafa604dce821a8a7b"
+      },
+      {
+        "work": "W609",
+        "manifest_sha256": "d7f7c9a0183420458f541e838eae2d1204a53104f1ebec73478a97ce883b857e"
+      },
+      {
+        "work": "W601",
+        "manifest_sha256": "85e9d1b8de41cee2d26ea3d78b8af6e5f066da2fed4c5e9c0276f947769185d3"
+      }
+    ],
+    "concept": "一张足够；三步动作叙事紧接归因，宽排动作和两个硬边箭头集中在中上部，题意及结果缺口落在下方；不分出无证据的内页。",
+    "contrasts": {
+      "W637": "近期暖纸中心双线汇流。本图黑场、两个顺向大箭头连接动作，题目置于下方，非合流。",
+      "W626": "近期黑黄表格分组末段黄带。本图无表格或色带，动作文字占上中部，末端大字标题集中于下方。",
+      "W624": "近期蓝白两叉流程。本图无分支与回流，方向向下且在发送处停止。",
+      "W623": "近期米纸左书边分两类配置。本图无贯穿色栏，动作和大字标题独立对齐。",
+      "W609": "近期黑青小字斜折线及末端分叉。本图正向两个粗箭头及大字动作，末段没有分叉，标题在流程之后。",
+      "W601": "近期浅灰双列蓝带及多行兼容点。本图无分栏或参数栏，用单向动作串联。"
+    }
+  }
+}

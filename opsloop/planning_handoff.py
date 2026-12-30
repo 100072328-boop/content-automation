@@ -139,7 +139,60 @@ def full_brief_line(home, result_ref, summary):
     return None
 
 
-def brief_receipt(row, card, *, home=None):
+def planning_record(root, flow):
+    if not isinstance(flow, str) or not re.fullmatch(r"FLOW-\d{8}-\d{16}", flow):
+        raise ValueError("策划回执流程编号无效")
+    return root / "data/editorial-copy/plans" / f"{flow}.json"
+
+
+def plan_fingerprint(card):
+    identity = {key: card.get(key) for key in (
+        "flow", "angle_ref", "title", "audience", "business_question", "angle", "formats", "source_published_at",
+        "handoff_until", "editorial_focus", "reporting_publisher", "event_context")}
+    keys = ("claim_ref", "claim", "status", "use_scope", "source_url", "source_locator", "source_sha256",
+            "source_published_at", "publisher", "verification_basis")
+    identity["evidence"] = [{key: fact.get(key) for key in keys} for fact in card["evidence"]]
+    return sha256(json.dumps(identity, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def plan_receipt(path, record, topic):
+    decision = {"pass": "接单", "defer": "暂缓", "reject": "退回"}[record["decision"]]
+    receipt = {"schema": 2, "decision": decision, "title": topic["title"], "flow": topic["flow"],
+               "brief_sha256": sha256(path.read_bytes()).hexdigest()}
+    if focus := topic.get("editorial_focus"):
+        receipt["focus_claim_ref"] = focus["claim_ref"]
+    if decision != "接单":
+        receipt["reason"] = record["reason"][:220]
+    return receipt
+
+
+def load_plan_record(root, receipt, *, flow, card=None):
+    if receipt.get("schema") != 2 or receipt.get("flow") != flow:
+        return None
+    try:
+        path = planning_record(root, flow)
+        if path.is_symlink():
+            return None
+        with path.open("rb") as handle:
+            raw = handle.read(RESULT_FILE_LIMIT + 1)
+        if len(raw) > RESULT_FILE_LIMIT or sha256(raw).hexdigest() != receipt.get("brief_sha256"):
+            return None
+        record = json.loads(raw)
+        if record["schema"] != 2 or {"pass": "接单", "defer": "暂缓", "reject": "退回"}.get(
+                record["decision"]) != receipt["decision"]:
+            return None
+        if record["decision"] == "pass":
+            reviews = record.get("reviews") or []
+            if not reviews or reviews[-1].get("facts") != "pass" or reviews[-1].get("verdict") != "pass":
+                return None
+        if card is not None and record["input"] != plan_fingerprint(card):
+            return None
+        return record
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
+
+
+def brief_receipt(row, card, *, home=None, root=ROOT):
     if (row["status"], row["work_status"], row["delivery_status"]) != ("done", "done", "delivered"):
         return None
     summary = row["result_summary"] or ""
@@ -151,6 +204,7 @@ def brief_receipt(row, card, *, home=None):
         line = full_brief_line(home, row["result_ref"], summary) or line
     focus = card.get("editorial_focus") or {}
     focus_required = focus.get("plan_required") is True
+    line_limit = 1000
     if line.startswith(BRIEF_PREFIX):
         try:
             receipt = json.loads(line.removeprefix(BRIEF_PREFIX))
@@ -158,7 +212,12 @@ def brief_receipt(row, card, *, home=None):
                 return None
             if focus_required and receipt.get("focus_claim_ref") != focus["claim_ref"]:
                 return None
-            brief = receipt["brief"]
+            if receipt.get("schema") == 2:
+                record = load_plan_record(root, receipt, flow=card["flow"], card=card)
+                brief = record["brief"] if record else None
+                line_limit = 4500
+            else:
+                brief = receipt["brief"]
         except (KeyError, ValueError, TypeError):
             return None
     elif (not focus_required and lines[0] == "接单"
@@ -168,7 +227,7 @@ def brief_receipt(row, card, *, home=None):
     else:
         return None
     if (not isinstance(brief, list) or not 3 <= len(brief) <= 5
-            or any(not isinstance(line, str) or not 0 < len(line.strip()) <= 1000 for line in brief)):
+            or any(not isinstance(line, str) or not 0 < len(line.strip()) <= line_limit for line in brief)):
         return None
     return brief
 
@@ -307,7 +366,7 @@ def daily_allocation(root, cards, prior, now, reset_at, *, home):
         if now < deadline:
             continue  # Still eligible for the existing retry path.
         if any(row["delivered_at"] and row["delivered_at"] <= deadline.timestamp() * 1000
-               and brief_receipt(row, card, home=home) for row in chain["planning_receipts"]):
+               and brief_receipt(row, card, home=home, root=root) for row in chain["planning_receipts"]):
             continue  # A real, timely planning brief consumed today's place.
         released.add(flow)
     occupied = attempted - released
@@ -381,7 +440,8 @@ def ready_payload(card, attempt, revision, prior):
               "source_published_at", "handoff_until")
     payload = {key: card[key] for key in fields}
     payload["evidence"] = [{key: fact[key] for key in ("claim_ref", "source_url", "source_locator",
-                                                      "claim", "status", "use_scope", "publisher", "source_published_at") if key in fact}
+                                                      "claim", "status", "use_scope", "publisher", "source_published_at",
+                                                      "source_sha256", "verification_basis") if key in fact}
                            for fact in card["evidence"]]
     payload["precheck"] = card["precheck"]["review_ref"]
     production_basis = card.get("score_detail", {}).get("production_feasibility", {}).get("basis")
@@ -392,7 +452,7 @@ def ready_payload(card, attempt, revision, prior):
         payload["news_value"] = card["news_value"]
     if "major_launch" in card:
         payload["major_launch"] = card["major_launch"]
-    for field in ("event_context", "member_angle_refs", "member_titles", "priority_score", "priority_detail",
+    for field in ("audience_scope", "account", "platform", "event_context", "member_angle_refs", "member_titles", "priority_score", "priority_detail",
                   "editorial_focus", "reporting_publisher"):
         if field in card:
             payload[field] = card[field]

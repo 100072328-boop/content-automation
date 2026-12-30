@@ -42,6 +42,14 @@ def text_problem(title, body):
     return None
 
 
+def reporting_attribution(title, body, publisher):
+    if not publisher:
+        return True
+    attributed = re.search(r"据|称|报道|披露|爆料|消息", title) or re.search(
+        rf"{re.escape(publisher)}\s*(?:评测|测评|实测)", title)
+    return publisher in body[:250] and bool(attributed)
+
+
 def note_body(title, note):
     heading, _, remainder = note.partition("\n")
     return remainder.strip() if heading == "# " + title else note.strip()

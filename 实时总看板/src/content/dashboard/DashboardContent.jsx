@@ -344,7 +344,7 @@ function CollectionRuns({ heading, runs }) {
 
 function PlanningReceipt({ receipt }) {
   return <section className="stage-receipts">
-    <h4>{receipt.prior && "上次"}{receipt.decision === "接单" ? "接单与策划简报" : "策划交接记录"}</h4>
+    <h4>{receipt.prior && "上次"}{receipt.decision === "接单" ? "接单与策划简报" : `策划${receipt.decision || "交接记录"}`}</h4>
     <div>选题 Bot → 策划 Bot · {receipt.flow} · {receipt.work}
       {receipt.mode && ` · ${receipt.mode}`}
       {receipt.receivedAt && ` · 收到于 ${stamp(receipt.receivedAt, day)}`}

@@ -44,7 +44,7 @@ function PlanningPreviews({ title, stage, unavailable, format }) {
     empty={unavailable ? "暂时无法读取策划简报" : stage?.business || "正在读取策划简报"}
     render={(receipt, key) => <PreviewItem key={key} receipt={receipt} meta={<>
       <span className="ops-preview-tag" data-returned={receipt.decision === "退回"}>
-        {receipt.decision === "退回" ? "已退回" : receipt.mode}
+        {receipt.decision === "退回" ? "已退回" : receipt.decision === "暂缓" ? "暂缓策划" : receipt.mode}
       </span>
       {receipt.decision === "退回" && <span>{receipt.mode}</span>}
       {receipt.prior && <span>历史回执</span>}

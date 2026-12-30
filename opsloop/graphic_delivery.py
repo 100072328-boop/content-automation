@@ -12,7 +12,7 @@ import shutil
 import sys
 import tempfile
 
-from . import external_materials, font_license, graphic_handoff, planning_handoff as planning, publish_archive, selection, xhs_visual, xhs_payload, xhs_diversity
+from . import editorial_copy, external_materials, font_license, graphic_handoff, planning_handoff as planning, publish_archive, selection, xhs_visual, xhs_payload, xhs_diversity
 from .graphic_design import choose_style, FONT_BODY, SIZE, write_image
 from .project_control import ProjectGate, file_lock
 
@@ -348,6 +348,7 @@ def deliver(root, home, flow, work, draft, *, card_images=None, draft_path=None,
                     or inputs["angle_ref"] != item["angle_ref"]):
                 raise ValueError("同名交付目录与本工单不符")
         else:
+            editorial_copy.check_delivery(root, item, work, draft)
             rework = item.get("rework")
             if item["format"] == "image_note" and "xhs_visual" not in draft:
                 raise ValueError("新的小红书图文须按现行视觉选型方案完成选型与实图自审")
@@ -375,7 +376,7 @@ def deliver(root, home, flow, work, draft, *, card_images=None, draft_path=None,
             try:
                 write_package(staged, planning.PROJECT, flow, work, item, draft, card_images=card_images,
                               history=history, draft_path=draft_path, rework=rework)
-                verify()
+                editorial_copy.check_delivery(root, verify(), work, draft)
                 staged.rename(target)
             finally:
                 if staged.exists():
