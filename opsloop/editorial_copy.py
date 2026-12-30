@@ -47,17 +47,20 @@ pass、revise、defer、reject；给 reason。评分用于定位问题，按证�
 BRIEF_FIELDS = ("topic", "value", "audience", "thesis", "opening", "titles", "narrative", "materials",
                 "visual_goal", "boundaries")
 REVIEW_POINTS = dict(audience=20, value=20, creativity=15, insight=15, reach=10, logic=10, fit=5, guidance=5)
-WRITE = """你是写科学技术的中文作者，也是负责读者体验的新媒体主编。依据策划与核实材料，给同一
-核心观点写三组实质不同的标题和前三句话。可从真实动作、关键差异、直接判断或其他贴题方式
+WRITE = """你是写科学技术的中文作者，也是负责读者体验的新媒体主编。先读核实事实和本题原文，抓住支撑核心观点的
+机制、真实细节及适用边界。简报提供读者和方向，叙事依本题证据决定。给核心观点写三组实质不同的标题和前三句话。可从真实动作、关键差异、直接判断或其他贴题方式
 切入，按读者最早获得的信息和准确性选一组再写完全文。如果两个方向的叙事取舍都成立且值得
 比较，可以完成两版再选择。用具体的人、动作、东西和条件承载判断，必要的术语就地解释。
-写完通读，删掉任何主题都适用的句子、重复归因、说教和可以由图交代的重复信息。这个账号分享事实与分析，正文写到最有价值的判断就可以结束。只有读者遇到必须讲清的操作问题时，才需要给具体做法。限定落到对应
+原文的概括或示例保持其性质，不能写成一次已发生的个案。日期、数字和效果必须贴在原文明确支持的
+动作与范围上；缺少适用边界会改变读者判断时，用一句话就地说明。写完通读，删掉任何主题都适用的句子、重复归因、说教和可以由图交代的重复信息。这个账号分享事实与分析，正文写到最有价值的判断就可以结束。只有读者遇到必须讲清的操作问题时，才需要给具体做法。限定落到对应
 句子，发生过的情景才当作事实。给每张图一个正文无法同样清楚地交代的任务，图中文字需要独立成立。
 范文只迁移方法，勿移用原作者的话、人物和结构。反馈仅在同类问题出现时使用。返回 JSON，
 含 options（三个对象，字段 title、opening），chosen（胜出编号 0–2），draft（下述成稿格式）。"""
 EDIT = """你是独立主编，收到的唯一文本是待刊稿。逐读前3句，看读者何时得到一个具体且值得
 继续看的东西，检查失去兴趣的位置、值得记住的判断、可直接删除的字、真实口语感，以及对
-证据的偷换或虚构。检查标题、首屏和关键图卡围绕同一事实，图文各自有信息，事实归因准确。删去稿尾为了收束临时拼出的建议、行动清单或劝告，让结尾落在本题的具体观察、判断或尚缺的证据上。
+证据的偷换或虚构。逐句对照原文查数字范围、概述与实例、披露与独立观察。原文在一个句子里列了数个
+动作，逐个确认时间或结果实际修饰哪个动作。检查稿件是否丢掉了让核心判断成立的机制和要紧的限制，
+可用精短的已核证据补回。检查标题、首屏和关键图卡围绕同一事实，图文各自有信息，事实归因准确。删去稿尾为了收束临时拼出的建议、行动清单或劝告，让结尾落在本题的具体观察、判断或尚缺的证据上。
 对每一处有影响的问题返回 quote（原句，逐字引用）、why（实际问题）、rewrite（实际改写，可空串删除）。
 按修改意见直接交付一份完整终稿，保住初稿本来好的句子和必要限定。遇到核心证据不足交回，
 不靠补造信息完成。返回 JSON，含 status（pass 或 blocked）、findings（数组）、final（成稿或 null）。
@@ -180,7 +183,7 @@ def evidence_input(root, item):
     return materials
 
 
-def plan_originals(root, evidence):
+def plan_originals(root, evidence, *, captured_only=False):
     """Reuse authorized original text already captured by project collection."""
     urls = list(dict.fromkeys(fact["source_url"] for fact in evidence if fact.get("source_url")))[:4]
     if not urls:
@@ -198,7 +201,7 @@ def plan_originals(root, evidence):
                 body = content.decode("utf-8", errors="replace")
                 by_url[url] = {"url": url, "text": body[:limit], "partial": len(body) > limit}
     database = root / "data/collector.db"
-    if database.is_file() and len(by_url) < len(urls):
+    if not captured_only and database.is_file() and len(by_url) < len(urls):
         with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True, timeout=3) as db:
             for url in (url for url in urls if url not in by_url):
                 row = db.execute(
@@ -307,6 +310,12 @@ def produce(root, item, call=request):
             materials.pop(key, None)
         if focus := materials.get("editorial_focus"):
             materials["editorial_focus"] = {key: focus[key] for key in ("claim_ref", "track") if key in focus}
+    originals = plan_originals(root, item["evidence"], captured_only=True)
+    if originals:
+        materials["originals"] = originals
+        for fact in materials["evidence"]:
+            if any(source["url"] == fact.get("source_url") and not source["partial"] for source in originals):
+                fact.pop("nearby_verified_source", None)
     memo = {**materials, "brief": item["brief"], "examples": references(root, query),
             "corrections": feedback(root, query)}
     result, writing = call(root, WRITE + "\n" + FORMAT, memo)
