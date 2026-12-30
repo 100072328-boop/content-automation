@@ -57,7 +57,7 @@ export const botGroups = [
   ["系统保障", ["monitor"]],
 ];
 
-const newest = (...values) => values.filter(Boolean).sort().at(-1);
+const newest = (...values) => values.filter(Boolean).sort((left, right) => Date.parse(left) - Date.parse(right)).at(-1);
 
 export function contentIndex(snapshot, metrics = []) {
   const stage = Object.fromEntries((snapshot?.stages || []).map(row => [row.id, row]));
@@ -123,6 +123,16 @@ export function contentIndex(snapshot, metrics = []) {
     }
   }
 
+  for (const archive of snapshot?.publishedArchive || []) {
+    if (!archive.flow || (identities.has(archive.id) && identities.get(archive.id) !== archive.flow)) continue;
+    const key = withFlow(archive.flow);
+    identities.set(archive.id, key);
+    add(key, "archives", archive);
+    bindFlow(key, archive.flow);
+    bindWork(key, archive.sourceWork);
+    bindWork(key, archive.planningWork);
+  }
+
   for (const job of stage.publish?.publicationHistory || stage.publish?.publicationJobs || []) {
     const production = bound(job.work);
     const review = bound(job.quality_ref);
@@ -135,9 +145,9 @@ export function contentIndex(snapshot, metrics = []) {
   for (const archive of snapshot?.publishedArchive || []) {
     const byJob = jobKeys.get(archive.work);
     const byIdentity = identities.get(archive.id);
-    const key = (byJob && byIdentity && byJob !== byIdentity ? null : byJob || byIdentity) || `archive:${archive.id}`;
+    const key = byIdentity || byJob || `archive:${archive.id}`;
     add(key, "archives", archive);
-    jobKeys.set(archive.work, key);
+    if (!byJob || byJob === key) jobKeys.set(archive.work, key);
   }
   for (const step of stage.control?.flowSteps || []) {
     const key = bound(step.work) || flows.get(stage.control.flow);
@@ -169,7 +179,7 @@ export function contentIndex(snapshot, metrics = []) {
       : row.plans.length ? "策划已回传" : row.topics.length ? "在正式题池" : "阶段待核实";
     return row;
   }).sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0));
-  return { rows, records, bound, jobKeys };
+  return { rows, records, bound, jobKeys, archiveKeys: new Map(rows.flatMap(row => row.archives.map(archive => [archive.id, row.id]))) };
 }
 
 export function dailyPublished(archive, weekly, today) {

@@ -24,7 +24,7 @@ from opsloop import content_expiry, graphic_handoff, planning_handoff, publish_a
 from opsloop.project_control import LIVE_ROOT, PUBLISH_RUNTIME, ProjectGate
 from opsloop import publication_corrections, resilience, wechat_weekly, wechat_weekly_versions
 from project_actions import ProjectActions
-from opsloop.production_receipt import asset_bytes, graphic_works, package_for
+from opsloop.production_receipt import MAX_CARD_BYTES, MAX_NOTE_BYTES, IMAGE_SIGNATURES, asset_bytes, graphic_works, package_for
 
 PROJECT = "ai-b2b-pilot"
 POLL_SECONDS = 5
@@ -347,25 +347,30 @@ def video_package(row, root):
     return None
 
 
-def archive_cover(name):
-    return re.fullmatch(r"(?:card[-_]?0*1|封面|cover)(?:[-_][^/]*)?\.(?:png|jpe?g|webp)", name, re.I)
-
-
 def published_archive_rows(entries):
     rows = []
     for entry, variant, files in entries:
         receipt = entry["receipt"]
         identity = entry["id"]
-        cover = next((i for i, name in enumerate(files) if archive_cover(name)), None)
+        urls = {name: f"/api/dashboard/published-archive/{identity}/{index}" for index, name in enumerate(files)}
+        cards = [
+            {"label": "封面" if index == 0 else f"图卡 {index + 1}", "href": f"{urls[name]}?preview=1"}
+            for index, name in enumerate(variant.get("card_order") or [])
+            if name in urls and Path(name).suffix.lower() in IMAGE_SIGNATURES
+        ]
+        note = urls.get(variant.get("note_file"))
         rows.append({
             "id": identity, "title": variant["title"], "format": variant["format"],
             "platform": receipt["platform"], "account": receipt["account_id"],
             "publishedAt": receipt.get("published_at"), "verifiedAt": receipt["verified_at"],
             "publicUrl": receipt.get("public_url"), "work": receipt["publish_job_id"],
             "archivedAt": entry["archivedAt"],
-            "coverHref": f"/api/dashboard/published-archive/{identity}/{cover}?preview=1" if cover is not None else None,
-            "files": [{"name": name, "href": f"/api/dashboard/published-archive/{identity}/{index}"}
-                      for index, name in enumerate(files)],
+            "flow": variant.get("archive_flow") if re.fullmatch(FLOW_ID, variant.get("archive_flow") or "") else None,
+            "sourceWork": variant.get("archive_work") if re.fullmatch(r"#W\d+", variant.get("archive_work") or "") else None,
+            "angleRef": variant.get("archive_angle"), "planningWork": variant.get("archive_plan"),
+            "coverHref": cards[0]["href"] if cards else None, "cards": cards,
+            "textHref": f"{note}?preview=1" if note else None,
+            "files": [{"name": name, "href": url} for name, url in urls.items()],
         })
     return rows
 
@@ -1166,7 +1171,7 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
     now = utc_now()
     entries = {}
     for archive_root in archive_roots(root):
-        for item in publish_archive.archive_entries(archive_root):
+        for item in publish_archive.archive_entries(archive_root, include_inputs=True):
             entries.setdefault(item[0]["id"], item)
     archives = sorted(entries.values(), key=lambda item: publish_archive.aware_time(item[0]["receipt"]["verified_at"]),
                       reverse=True)
@@ -1274,6 +1279,68 @@ def snapshot(root, harness_home, analyzer_path, control_mode="running"):
     }
 
 
+def archived_topic(root, archive):
+    angle = archive.get("angleRef")
+    cutoff = archive.get("publishedAt") or archive.get("verifiedAt")
+    if not angle or not cutoff:
+        return None
+    with database(selection.store_root(root) / f"data/selection/{PROJECT}.sqlite") as db:
+        row = db.execute("""SELECT s.applied_at, s.pool_revision, a.value AS angle FROM snapshots s,
+            json_each(s.state, '$.active') slot, json_each(slot.value, '$.angles') a
+            WHERE json_extract(a.value, '$.angle_ref')=? AND julianday(s.applied_at) <= julianday(?)
+            ORDER BY s.pool_revision DESC LIMIT 1""", (angle, cutoff)).fetchone()
+    if row:
+        return {**topic_angle_detail(json.loads(row["angle"])), "enteredAt": row["applied_at"],
+                "revision": row["pool_revision"], "historical": True}
+    return None
+
+
+def read_flow_trace(root, home, flow, archive=None):
+    if not re.fullmatch(FLOW_ID, flow):
+        return None
+    topic = None
+    if archive:
+        try:
+            topic = archived_topic(root, archive)
+        except (OSError, sqlite3.Error, ValueError, TypeError, KeyError):
+            pass
+    matches = project_bots(home, root)
+    roles = {match[0]: role for role, match in matches.items()}
+    if not roles:
+        return {"steps": [], "plans": [], "topic": topic}
+    steps, plans = [], []
+    with database(home / "coordination.sqlite") as db:
+        records = db.execute("""SELECT parent.bot_id AS sender, child.bot_id AS recipient, child.work_ref,
+            child.title, c.status, c.delivery_status, c.created_at, c.delivered_at, c.result_summary
+            FROM calls c
+            JOIN works parent ON parent.work_id=c.parent_work_id AND parent.bot_id=c.caller_bot_id
+            JOIN works child ON child.work_id=c.child_work_id AND child.bot_id=c.callee_bot_id
+                             AND child.parent_work_id=parent.work_id
+            WHERE parent.workspace_dir=? AND child.workspace_dir=? AND c.visible_scope='direct'
+                 AND child.visibility='direct' AND parent.visibility='direct'
+                 AND child.privacy_scoped=0 AND parent.privacy_scoped=0 AND child.title GLOB ?
+                 AND child.work_ref IS NOT NULL ORDER BY c.created_at DESC LIMIT 100""",
+            (str(root), str(root), f"[[]{flow}*"))
+        for row in records:
+            sender, recipient = roles.get(row["sender"]), roles.get(row["recipient"])
+            tag = FLOW_TAG.match(row["title"])
+            if not sender or not recipient or not tag or tag[1] != flow:
+                continue
+            at = harness_at(row["delivered_at"] or row["created_at"])
+            work = f'#{row["work_ref"]}'
+            label = ("结果未送达" if row["delivery_status"] == "undeliverable" else
+                     "结果已回传" if row["status"] == "done" and row["delivery_status"] == "delivered" else
+                     WORK_STATES.get(row["status"], "等待回执"))
+            steps.append({"from": ROLE_TITLES[sender], "to": ROLE_TITLES[recipient], "work": work,
+                          "status": label, "at": at, "role": recipient})
+            if sender == "topics" and recipient == "planning":
+                plan = planning_receipt(row, root=root, flow=flow)
+                if plan:
+                    plans.append({**plan, "flow": flow, "work": work, "receivedAt": at, "prior": True})
+    return {"steps": steps, "plans": plans, "topic": topic}
+
+
+
 def read_signal_page(root, query):
     names = collector_names(root)
     with database(root / "data/collector.db") as db:
@@ -1330,7 +1397,7 @@ def read_monitor_details(root):
             history = db.execute("""SELECT a.alert_id,a.task_id,a.work_ref,a.flow,a.kind,a.first_seen_at,
                 a.last_seen_at,a.resolved_at,a.resolution,w.role
                 FROM alerts a LEFT JOIN works w ON w.work_id=a.task_id
-                WHERE a.status IN ('resolved','closed') ORDER BY resolved_at DESC,last_seen_at DESC LIMIT 250""")
+                WHERE a.status IN ('resolved','closed') ORDER BY a.resolved_at DESC,a.last_seen_at DESC LIMIT 250""")
             result["monitorHistory"] = [
                 {"id": row["alert_id"], "source": monitor_subject(row), "stage": "monitor",
                  "title": MONITOR_ALERT_TYPES.get(row["kind"], ("其他监控告警", "warning"))[0],
@@ -1364,6 +1431,44 @@ def read_authorized_metrics(root):
                            "availability_reason", "definition_version", "metric_name_native")} for m in data.get("metrics", [])]
                 snapshots.append({**{key: data.get(key) for key in fields}, "metrics": metrics})
     return {"connected": True, "items": snapshots}
+
+
+def read_learning_records(root):
+    from opsloop import content_evolution, topic_editorial
+    result = {"reviews": None, "strategies": None, "methods": None}
+    try:
+        path = selection.store_root(root) / topic_editorial.DATABASE
+        with database(path) as db:
+            reviews = db.execute("""SELECT period,cycle,observed_at,report FROM learning_runs
+                ORDER BY observed_at DESC, period DESC LIMIT 60""")
+            result["reviews"] = []
+            for row in reviews:
+                report = json.loads(row["report"])
+                result["reviews"].append({"id": f'{row["cycle"]}:{row["period"]}', "period": row["period"],
+                    "cycle": row["cycle"], "at": row["observed_at"], "linked": report.get("linked_b04"),
+                    "comparable": report.get("comparable_b04"), "strategy": report.get("strategy"),
+                    "action": (report.get("trial_evaluation") or report.get("evaluation") or {}).get("action"),
+                    "availability": report.get("availability")})
+            strategies = db.execute("""SELECT version,parent,state,created_at FROM strategy_versions
+                ORDER BY created_at DESC LIMIT 100""")
+            result["strategies"] = [dict(row) for row in strategies]
+    except (OSError, sqlite3.Error, ValueError, TypeError):
+        pass
+    try:
+        with database(root / content_evolution.STORE / "evolution.sqlite") as db:
+            methods = db.execute("""SELECT m.version,m.role,m.parent,m.created,m.candidate,m.assessment,a.version AS active
+                FROM methods m LEFT JOIN active a ON a.role=m.role AND a.version=m.version
+                ORDER BY m.created DESC LIMIT 100""")
+            result["methods"] = []
+            for row in methods:
+                candidate, assessment = json.loads(row["candidate"]), json.loads(row["assessment"])
+                result["methods"].append({"version": row["version"], "role": row["role"], "parent": row["parent"],
+                    "at": row["created"], "active": bool(row["active"]), "method": candidate.get("method"),
+                    "scope": candidate.get("scope"), "limitations": assessment.get("limitations"),
+                    "cases": len(assessment.get("differences") or []), "promoted": assessment.get("promoted")})
+    except (OSError, sqlite3.Error, ValueError, TypeError):
+        pass
+    return result
 
 
 class DashboardServer(ThreadingHTTPServer):
@@ -1456,9 +1561,12 @@ class Handler(BaseHTTPRequestHandler):
             data = json.dumps(self.server.current(), ensure_ascii=False, separators=(",", ":")).encode()
             self.reply(200, data, "application/json; charset=utf-8", head=head)
             return
+        query = parse_qs(urlsplit(self.path).query)
         readers = {"/api/dashboard/monitor-details": read_monitor_details,
+                   "/api/dashboard/flow-trace": lambda root: self.flow_trace(root, query),
+                   "/api/dashboard/learning-records": read_learning_records,
                    "/api/dashboard/authorized-metrics": read_authorized_metrics,
-                   "/api/dashboard/signals": lambda root: read_signal_page(root, parse_qs(urlsplit(self.path).query))}
+                   "/api/dashboard/signals": lambda root: read_signal_page(root, query)}
         if path in readers:
             try:
                 result = readers[path](self.server.inputs[0])
@@ -1508,6 +1616,15 @@ class Handler(BaseHTTPRequestHandler):
             return
         mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
         self.reply(200, file.read_bytes(), mime, head=head)
+
+    def flow_trace(self, root, query):
+        flow = query.get("flow", [""])[0]
+        identity = query.get("archive", [""])[0]
+        archive = None
+        if publish_archive.DIGEST.fullmatch(identity):
+            archive = next((row for row in self.server.current()["publishedArchive"]
+                            if row["id"] == identity and row.get("flow") == flow), None)
+        return read_flow_trace(root, self.server.inputs[1], flow, archive)
 
     def serve_xhs_observations(self, *, head=False):
         from opsloop import xhs_creator_metrics
@@ -1672,16 +1789,26 @@ class Handler(BaseHTTPRequestHandler):
         root, _, _ = self.server.inputs
         for archive_root in archive_roots(root):
             try:
-                _, _, files = publish_archive.read_archive(archive_root, identity)
+                _, variant, files = publish_archive.read_archive(archive_root, identity)
                 base = archive_root / publish_archive.ARCHIVE / identity
                 name = list(files)[index]
                 path = publish_archive.confined(base, base / "成品" / name)
             except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError):
                 continue
             if preview:
-                if not archive_cover(name):
+                image = name in (variant.get("card_order") or []) and path.suffix.lower() in IMAGE_SIGNATURES
+                note = name == variant.get("note_file") and path.suffix.lower() in {".md", ".txt"}
+                if not (image or note):
                     break
-                self.reply(200, path.read_bytes(), mimetypes.guess_type(name)[0], cache="private, max-age=300", head=head)
+                try:
+                    size, digest = files[name]
+                    if size > (MAX_CARD_BYTES if image else MAX_NOTE_BYTES):
+                        break
+                    content = asset_bytes((path, size, digest), image=image)
+                except (OSError, ValueError, KeyError):
+                    break
+                mime = mimetypes.guess_type(name)[0] if image else "text/plain; charset=utf-8"
+                self.reply(200, content, mime, cache="private, max-age=300", head=head)
             else:
                 self.download(path, head=head)
             return

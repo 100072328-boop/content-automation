@@ -1,9 +1,11 @@
 import React from "react";
 import { DetailSection, Empty, Fields, Panel, Records, SelectFilter, Tag, When, useReadOnly, useViewState } from "./OperationsUI.jsx";
-import { number, platformName } from "./operations-model.mjs";
+import { dateKey, number, platformName } from "./operations-model.mjs";
 
 export const DATA_ROUTE = "#/data-dashboard";
 const labelByMetric = {
+  content_impression: "曝光", content_view: "查看", content_read: "阅读", content_ctr: "点击率",
+  read_completion_rate: "阅读完成率", video_completion_rate: "完播率",
   impressions: "曝光", views: "阅读 / 播放", reads: "阅读", ctr: "点击率", click_rate: "点击率",
   interactions: "互动", likes: "点赞", comments: "评论", favorites: "收藏", shares: "分享",
   new_followers: "涨粉", completion_rate: "完播率",
@@ -61,26 +63,69 @@ function pickOptions(rows, field, label = value => value) {
   return [["", "全部"], ...[...new Set(rows.map(row => row[field]).filter(Boolean))].sort().map(value => [value, label(value)])];
 }
 
-export function DataDashboardPage({ route, index, snapshot, authorized }) {
+const cycles = { daily: "日度", weekly: "周度", monthly: "月度" };
+const optimizationLabels = { active: "已生效", trial: "试运行", rolled_back: "已回滚" };
+const actions = {
+  shadow: "影子评估", confirmed: "已确认", rolled_back: "已回滚", continue_trial: "继续试运行",
+  trial_started: "试运行已开始", insufficient_evidence_or_no_change: "证据不足或无需调整",
+  previously_evaluated: "该版本已评估",
+};
+
+export function ReviewDetail({ row }) {
+  return <DetailSection title="选题回看范围">
+    <Fields items={[["周期", cycles[row.cycle]], ["统计期", row.period], ["生成时间", <When value={row.at} />],
+      ["关联选题", row.linked], ["可比样本", row.comparable], ["策略版本", row.strategy],
+      ["评估结论", actions[row.action]], ["出版效果归因", "关联观察，标题、封面、正文、制作及分发影响需结合各自证据核对"]]} />
+  </DetailSection>;
+}
+
+export function OptimizationDetail({ row }) {
+  return <DetailSection title="方法或策略版本">
+    <Fields items={[["版本", row.version], ["上版", row.parent], ["环节", row.role || "选题管理"],
+      ["登记时间", <When value={row.at || row.created_at} />], ["状态", row.state ? optimizationLabels[row.state] : row.active ? "当前方法" : "历史方法"],
+      ["盲评案例数", row.cases], ["适用范围", row.scope], ["评估边界", row.limitations]]} />
+    {row.method && <p>{row.method}</p>}
+  </DetailSection>;
+}
+
+function LearningRecords({ route, learning, snapshot }) {
+  const review = route.tab === "review";
+  const model = learning.data;
+  const stages = Object.fromEntries(snapshot.stages.map(row => [row.id, row]));
+  const rows = (review ? model?.reviews || [] : [...(model?.strategies || []), ...(model?.methods || [])].map(row => ({
+    ...row, id: row.version, at: row.created_at || row.at,
+  }))).map(row => ({ ...row, title: review ? `${cycles[row.cycle] || row.cycle} · ${row.period}` : row.method || row.version }));
+  return <Panel title={review ? "运营复盘" : "优化记录"} caption={review ? "选题运营回看 · 同口径可比样本"
+    : "选题策略和策划、图文方法版本"}>
+    {rows.length ? <Records stateKey={`data-learning-${route.tab}`} rows={rows}
+      label={review ? "搜索复盘周期或策略版本" : "搜索版本或方法"}
+      searchText={row => `${row.title} ${row.strategy || row.version || ""}`}
+      onOpen={row => route.open(review ? "review" : "optimization", row.id)}
+      columns={review ? [["复盘周期", row => row.title], ["关联选题", row => number(row.linked)],
+        ["可比样本", row => number(row.comparable)], ["状态", row => actions[row.action] || (row.comparable ? "已有样本" : "观察中")],
+        ["记录时间", row => <When value={row.at} />]] : [["版本 / 方法", row => row.title],
+        ["环节", row => ({ C02: "策划", C03: "图文制作" })[row.role] || "选题管理"],
+        ["状态", row => <Tag tone={row.active || row.state === "active" ? "good" : "muted"}>
+          {optimizationLabels[row.state] || (row.active ? "当前方法" : "历史方法")}</Tag>],
+        ["记录时间", row => <When value={row.at} />]]} />
+      : <Empty error={learning.error} retry={learning.error && learning.refresh}>
+        {learning.busy ? "正在读取本机账本" : learning.error ? "现有复盘与优化账本暂不可读" : "当前无可读复盘或策略版本"}
+      </Empty>}
+    <div className="od-note"><span>{review ? `授权指标：${stages.metrics?.business || "待核实"}` :
+      `平台策略回写：${stages.optimize?.business || "待核实"}`}</span></div>
+  </Panel>;
+}
+
+export function DataDashboardPage({ route, index, snapshot, authorized, learning }) {
   const observations = useReadOnly(route.tab === "account" ? "/api/dashboard/xhs-observations" : null, { interval: 15000 });
   const all = authorized.data?.items || [];
-  const stage = name => snapshot.stages.find(row => row.id === name);
-  if (route.tab === "review" || route.tab === "changes") {
-    const bot = stage(route.tab === "review" ? "metrics" : "optimize");
-    return <Panel title={route.tab === "review" ? "运营复盘" : "优化记录"}>
-      <Empty>{bot?.business || "暂无可核对的复盘及策略记录"}</Empty>
-      {bot?.workHistory?.length > 0 && <div className="od-note">
-        <span>查看对应环节的实际执行记录</span><button type="button" className="od-button" onClick={() => route.open("bot", bot.id)}>
-          查看 {bot.title}</button>
-      </div>}
-    </Panel>;
-  }
+  if (route.tab === "review" || route.tab === "changes") return <LearningRecords route={route} learning={learning} snapshot={snapshot} />;
   const isAccount = route.tab === "account";
   const rows = all.filter(row => row.object_type === (isAccount ? "ACCOUNT" : "CONTENT")).map(row => {
     const content = index.records.get(index.jobKeys.get(row.publish_job_id));
-    return { ...row, id: row.snapshot_ref, title: isAccount ? row.account_id : content?.title || row.object_id, at: row.captured_at };
+    return { ...row, windowEnd: dateKey(row.window_end), id: row.snapshot_ref, title: isAccount ? row.account_id : content?.title || row.object_id, at: row.captured_at };
   });
-  const filters = [["platform", "平台", platformName], ["account_id", "账号"], ["target_window", "统计窗口"]]
+  const filters = [["platform", "平台", platformName], ["account_id", "账号"], ["target_window", "统计窗口"], ["windowEnd", "窗口截止日期"]]
     .map(([id, label, presentation]) => ({ id, label, options: pickOptions(rows, id, presentation), match: (row, value) => row[id] === value }));
   return <div className="od-stack">
     <Panel title={isAccount ? "正式账号指标" : "正式作品指标"} caption="按授权快照与原统计窗口查看">

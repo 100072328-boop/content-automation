@@ -103,7 +103,7 @@ function TopicDetail({ topic }) {
     <Fields items={[["选题评分", topic.score != null ? `${topic.score} 分` : "待核实"],
       ["选题类型", TYPE_LABELS[topic.type] || topic.type],
       ["适合形式", topic.formats?.map(format => FORMAT_LABELS[format] || format).join("、")],
-      ["正式入库", <When value={topic.enteredAt} />], ["发布优先级", topic.priorityScore]]} />
+      [topic.historical ? "历史快照" : "正式入库", <When value={topic.enteredAt} />], ["题池修订", topic.revision], ["发布优先级", topic.priorityScore]]} />
     <TopicAngle angle={topic} alternative={false} />
     {topic.editorialFocus && <Fields items={[["技术主题", topic.editorialFocus.subject], ["本次变化", topic.editorialFocus.increment],
       ["读者价值", topic.editorialFocus.reader_value]]} />}
@@ -125,7 +125,9 @@ function ArchiveDetail({ archive }) {
     <Fields items={[["平台", platformName(archive.platform)], ["账号", archive.account],
       ["公开时间", <When value={archive.publishedAt} />], ["核验时间", <When value={archive.verifiedAt} />],
       ["归档时间", <When value={archive.archivedAt} />]]} />
-    {archive.coverHref && <GraphicGallery cards={[{ href: archive.coverHref, label: "归档封面" }]} compact />}
+    {!!archive.cards?.length && <GraphicGallery cards={archive.cards} compact />}
+    {archive.textHref && <details><summary>归档正文</summary><div className="ops-preview-prose">
+      <GraphicText href={archive.textHref} title={archive.title} /></div></details>}
     {archive.publicUrl && <a href={archive.publicUrl} target="_blank" rel="noreferrer">查看公开作品 ↗</a>}
     <details><summary>下载归档附件 · {archive.files.length} 项</summary><ul>
       {archive.files.map(file => <li key={file.href}><a href={file.href}>{file.name}</a></li>)}
@@ -134,16 +136,22 @@ function ArchiveDetail({ archive }) {
 }
 
 export function ContentDetail({ row }) {
+  const flow = row.flows[0];
+  const query = new URLSearchParams({ flow: flow || "", archive: row.topics.length ? "" : row.archives[0]?.id || "" });
+  const trace = useReadOnly(flow ? `/api/dashboard/flow-trace?${query}` : null);
+  const topics = row.topics.length ? row.topics : trace.data?.topic ? [trace.data.topic] : [];
+  const plans = [...row.plans, ...(trace.data?.plans || []).filter(plan => !row.plans.some(item => item.work === plan.work))];
+  const handoffs = trace.data?.steps?.length ? trace.data.steps : row.handoffs;
   return <>
     <Fields items={[["当前阶段", <Tag tone={row.archives.length ? "good" : row.rework ? "warn" : "accent"}>{row.stage}</Tag>],
       ["最近更新", <When value={row.at} />]]} />
     {!row.flows.length && <p className="od-note">原始线索或生产流程的关联待核实。当前显示已有回执。</p>}
     <DetailSection title="原始线索与选题">
-      {row.topics.length ? row.topics.map(topic => <TopicDetail key={topic.id} topic={topic} />)
+      {topics.length ? topics.map(topic => <TopicDetail key={topic.id} topic={topic} />)
         : <p className="od-muted">当前快照无可关联的正式选题或原文记录</p>}
     </DetailSection>
     <DetailSection title="策划简报">
-      {row.plans.length ? row.plans.map(plan => <div key={plan.work} className="od-detail-block">
+      {plans.length ? plans.map(plan => <div key={plan.work} className="od-detail-block">
         <p className="od-meta">{plan.decision} · {plan.mode} · {plan.work} · <When value={plan.receivedAt} /></p>
         {(plan.fullLines || plan.lines || []).map((line, index) => <p key={index}>{line}</p>)}
       </div>) : <p className="od-muted">暂无可关联的策划简报</p>}
@@ -181,11 +189,13 @@ export function ContentDetail({ row }) {
       <Link page="analytics" tab="works">作品分析 →</Link>
     </DetailSection>
     <DetailSection title="版本与交接记录">
-      <Fields items={[["FLOW", row.flows.join("、") || "待核实"], ["工单", row.works.join("、") || "暂无可核对编号"],
+      <Fields items={[["FLOW", row.flows.join("、") || "待核实"], ["工单", [...new Set([...row.works, ...handoffs.map(item => item.work?.replace(/^#/, ""))])].filter(Boolean).join("、") || "暂无可核对编号"],
         ["选题版本", row.topics.map(item => item.id).join("、")]]} />
-      {!!row.handoffs.length && <ul>{row.handoffs.map(step => <li key={step.work}>
+      {!!handoffs.length && <ul>{handoffs.map((step, index) => <li key={`${step.work}:${index}`}>
         {step.from} → {step.to} · {step.work} · {step.status} · <When value={step.at} />
       </li>)}</ul>}
+      {flow && trace.busy && <p className="od-muted">正在读取该流程的历史交接</p>}
+      {trace.error && <Empty error retry={trace.refresh}>历史交接暂不可读</Empty>}
       <details><summary>成品版本凭据</summary><ul>
         {[...row.articles, ...row.videos, ...row.archives].map(item => <li key={item.identity || item.id}>
           {item.work} · {item.identity || item.id}</li>)}

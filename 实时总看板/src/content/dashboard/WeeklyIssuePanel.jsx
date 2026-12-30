@@ -43,7 +43,7 @@ function Metric({ label, value, unit, tone }) {
   </div>;
 }
 
-function IssueToggle({ issue, expanded, onToggle }) {
+function IssueToggle({ issue, onToggle }) {
   const key = issueKey(issue);
   return <button type="button" className="weekly-issue-toggle" aria-haspopup="dialog"
      onClick={() => onToggle(key)}>
@@ -121,7 +121,7 @@ export function WeeklyIssuePanel({ weekly, onOpen }) {
   const issues = weekly.issues || [];
   const recent = [issues.find(issue => !issue.preview), issues.find(issue => issue.preview)].filter(Boolean);
   const history = issues.filter(issue => !recent.includes(issue));
-  
+
   const coverageOpen = expanded === "coverage" && !!gaps?.length;
   const toggle = key => setExpanded(previous => previous === key ? null : key);
   const manualHandoff = weekly.next_handoff?.replace("T", " ").slice(0, 16) || "—";
@@ -154,16 +154,15 @@ export function WeeklyIssuePanel({ weekly, onOpen }) {
         {coverageOpen && <ul>{gaps.map((name, index) => <li key={`${name}-${index}`}>{name}</li>)}</ul>}
       </div>
       {!!recent.length && <div className="weekly-issues" aria-label="最近刊期及本地试刊">
-        {recent.map(issue => <IssueToggle key={issueKey(issue)} issue={issue} expanded={expanded} onToggle={onOpen} />)}
+        {recent.map(issue => <IssueToggle key={issueKey(issue)} issue={issue} onToggle={onOpen} />)}
       </div>}
       {!!history.length && <>
         <button type="button" className="weekly-history-toggle" aria-expanded={showHistory} aria-controls="weekly-history"
           onClick={() => {
-            
             setShowHistory(!showHistory);
           }}>{showHistory ? "收起历史刊期" : "更多历史刊期"} {history.length} 期 <span className="weekly-chevron" aria-hidden="true" /></button>
         <div id="weekly-history" className="weekly-issues" aria-label="历史刊期" hidden={!showHistory}>
-          {history.map(issue => <IssueToggle key={issueKey(issue)} issue={issue} expanded={expanded} onToggle={onOpen} />)}
+          {history.map(issue => <IssueToggle key={issueKey(issue)} issue={issue} onToggle={onOpen} />)}
         </div>
       </>}
       <p className="weekly-account" role="status">{weekly.account_status}</p>

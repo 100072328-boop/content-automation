@@ -43,7 +43,7 @@ function GraphicDialog({ cards, startAt, onClose }) {
   }
 
   return <dialog className="ops-graphic-dialog" ref={dialog} aria-labelledby={titleId}
-    onClose={onClose} onKeyDown={handleKey}
+    onClose={onClose} onCancel={event => event.stopPropagation()} onKeyDown={handleKey}
     onClick={event => { if (event.target === event.currentTarget) dialog.current.close(); }}>
     <div className="ops-graphic-viewer">
       <header className="ops-graphic-viewer-header">

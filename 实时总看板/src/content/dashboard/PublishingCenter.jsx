@@ -96,7 +96,7 @@ function Selection({ selection, route, index }) {
       action={<Tag tone="accent">{DAILY_SELECTION_STATES[selection.status] || "状态待核实"}</Tag>}>
       <Fields items={[["每日额度", selection.daily_limit], ["已确认公开", selection.verified_public],
         ["已排期或待核验", selection.reserved], ["剩余额度", selection.remaining],
-        ["保底时间", selection.fallback_at], ["候选门槛", selection.minimum_score], ["上次检查", <When value={selection.checked_at} />],
+        ["保底时间", selection.fallback_at && <When value={selection.fallback_at} />], ["候选门槛", selection.minimum_score], ["上次检查", <When value={selection.checked_at} />],
         ["登记结果", selection.registration?.reason && <>{reasonLabel(selection.registration.reason)} <code>{selection.registration.reason}</code></>]]} />
     </Panel>
     <Panel title="候选内容">
@@ -139,8 +139,13 @@ export function PublishingCenter({ snapshot, route, index }) {
     onOpen={id => route.open("weekly", id)} /> : <Empty>公众号周刊还没有可读账本</Empty>;
   if (route.tab === "archive") {
     const rows = snapshot.publishedArchive || [];
+    const archiveFilters = [["platform", "平台", platformName], ["account", "账号", value => value]]
+      .map(([id, label, display]) => ({
+        id, label, options: [["", "全部"], ...[...new Set(rows.map(row => row[id]).filter(Boolean))].sort().map(value => [value, display(value)])],
+        match: (row, value) => row[id] === value,
+      }));
     return <Panel title="公开作品" caption="由公开核验回执和冻结成品组成" evidence={{ id: "operations-published-archive", query: "published-archive", rows }}>
-      <Records stateKey="release-archive" rows={rows} onOpen={row => route.open("content", index.jobKeys.get(row.work))}
+      <Records stateKey="release-archive" rows={rows} filters={archiveFilters} onOpen={row => route.open("content", index.archiveKeys.get(row.id))}
         searchText={row => `${row.title} ${row.account} ${row.work}`} sortValue={row => row.publishedAt || row.verifiedAt}
         columns={[["作品", row => <span className="od-archive-title">
           {row.coverHref ? <img src={row.coverHref} alt="" loading="lazy" /> : <span className="od-cover-empty"><Icon name="textDocument" /></span>}
@@ -156,7 +161,8 @@ export function PublishingCenter({ snapshot, route, index }) {
   if (route.tab === "selection") return <Selection selection={stage?.dailySelection} route={route} index={index} />;
   if (route.tab === "jobs") return <Panel title="发布工单" caption="含最近的历史工单、原因和执行回执">
     <Records stateKey={`release-jobs-${route.params.get("status") || "all"}`}
-      rows={route.params.get("status") === "verify" ? jobs.filter(needsVerification) : jobs}
+      rows={route.params.get("status") === "verify" ? jobs.filter(needsVerification) :
+        route.params.get("status") === "issue" ? jobs.filter(releaseIssue) : jobs}
       columns={jobColumns} filters={filters} searchText={row => `${row.title || ""} ${row.work} ${row.job_id} ${row.account || ""} ${row.reason || ""} ${reasonLabel(row.reason) || ""}`}
       onOpen={openJob} sortValue={row => row.attempted_at || row.starts_at} />
   </Panel>;

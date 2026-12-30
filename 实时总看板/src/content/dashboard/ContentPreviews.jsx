@@ -30,4 +30,3 @@ export function GraphicText({ href, title }) {
       ? <a href={paragraph} target="_blank" rel="noreferrer">{paragraph}</a> : paragraph}
   </p>);
 }
-

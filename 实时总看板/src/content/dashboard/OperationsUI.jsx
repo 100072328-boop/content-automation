@@ -74,7 +74,7 @@ export function useReadOnly(path, { interval = 0, validate, resetOnPath = true }
     active.current = request;
     setState(previous => ({
       path, data: resetOnPath && previous.path !== path ? null : previous.data,
-      checkedAt: previous.checkedAt, error: false, busy: true,
+      checkedAt: previous.checkedAt, error: previous.path === path && previous.error, busy: true,
     }));
     let ok = false;
     try {
@@ -146,8 +146,8 @@ export function Panel({ title, caption, action, children, evidence }) {
     <section className="od-panel">{content}</section>;
 }
 
-export function Link({ page, tab, params, children, className = "od-link" }) {
-  return <a className={className} href={routeHref(page, tab, params)}>{children}</a>;
+export function Link({ page, tab, params, children, className = "od-link", current }) {
+  return <a className={className} aria-current={current ? "page" : undefined} href={routeHref(page, tab, params)}>{children}</a>;
 }
 
 export function Tabs({ route }) {
@@ -171,7 +171,11 @@ export function Drawer({ title, subtitle, onClose, children }) {
     };
   }, []);
   return <dialog ref={dialog} className="od-drawer" aria-labelledby={id}
-    onCancel={event => { event.preventDefault(); onClose(); }}
+    onCancel={event => {
+      if (event.target !== event.currentTarget) return;
+      event.preventDefault();
+      onClose();
+    }}
     onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="od-drawer-frame">
       <header>

@@ -76,14 +76,14 @@ export function OverviewPage({ snapshot, route, index, authorized }) {
     ["内容制作", deliverables?.length, "在期已回传", "content", "articles"],
     ["内容质检", passed, "在期成品质检通过", "content", "passed"],
     ["平台发布", scheduled, "今日计划", "publishing", "calendar"],
-    ["数据复盘", authorized?.data?.items?.length, authorized?.data?.connected ? "授权快照" : "授权数据待接入", "analytics", "review"],
+    ["数据复盘", authorized?.data?.connected ? authorized.data.items.length : null, authorized?.data?.connected ? "授权快照" : "授权数据待接入", "analytics", "review"],
   ];
   const countPublic = publishKnown ? verified.records.length + wechatCount : wechatCount || null;
   const releaseHint = verified.unknown.length ? `${verified.unknown.length} 篇今日核验，实发时间缺失`
     : publishKnown ? "按有记录的实际发布时间" : "发布账本暂不可读";
   return <div className="od-stack od-overview">
     <div className="od-metric-grid" aria-label="今日经营指标">
-      <OverviewMetric label="今日确认发布" value={countPublic} note={releaseHint} page="publishing" tab="archive" />
+      <OverviewMetric label="今日实际发布" value={countPublic} note={releaseHint} page="publishing" tab="archive" />
       <OverviewMetric label="今日发布计划" value={scheduled} note={`待核验 ${number(pending)} 篇 · 含历史`} page="publishing" tab="calendar" />
       <OverviewMetric label="正式题池" value={metrics.topicCount} note={`可派发 ${number(topics?.dispatchable)} 题 · 容量 ${number(metrics.topicCapacity)}`} page="content" tab="topics" />
       <OverviewMetric label="在期已交付" value={deliverables?.length} note={`图文 ${number(articles?.length)} · 视频 ${number(videos?.length)}`} page="content" tab="articles" />
@@ -108,7 +108,7 @@ export function OverviewPage({ snapshot, route, index, authorized }) {
             <Icon name="chevronRight" size={13} /></button>
         </li>)}</ul> : <Empty>当前可读回执中暂无明确业务异常</Empty>}
         {attention.length > 4 && <div className="od-panel-foot">
-          <Link page="monitoring" tab="alerts">查看其余告警</Link><Link page="publishing" tab="jobs">查看发布异常</Link>
+          <Link page="monitoring" tab="alerts">查看其余告警</Link><Link page="publishing" tab="jobs" params={{ status: "issue" }}>查看发布异常</Link>
         </div>}
       </Panel>
       <Panel title="平台运营" action={<Link page="publishing" tab="calendar">发布中心 →</Link>}>

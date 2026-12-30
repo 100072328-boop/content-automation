@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../../data-app-public.jsx";
 import { ContentCenter, ContentDetail, SignalDetail } from "./ContentCenter.jsx";
-import { DataDashboardPage, MetricDetail } from "./DataDashboardPage.jsx";
+import { DataDashboardPage, MetricDetail, OptimizationDetail, ReviewDetail } from "./DataDashboardPage.jsx";
 import { AlertDetail, BotDetail, BotWorkbench, MonitorCenter, OverviewPage, RecoveryDetail, alertGroups } from "./OperationsPages.jsx";
 import { PublishingCenter, SelectionDetail } from "./PublishingCenter.jsx";
 import { Drawer, Empty, Fields, Link, Panel, Tabs, Tag, When, sections, useReadOnly, useRoute } from "./OperationsUI.jsx";
@@ -27,12 +27,12 @@ function Sidebar({ route, collapsed, onCollapse }) {
     <nav className="od-nav" aria-label="工作台导航">
       {sections.filter(section => section[0] !== "settings").map(([id, label, icon]) =>
         <Link key={id} page={id} className={`od-nav-item ${route.page === id ? "selected" : ""}`}
-          params={{}}>
+          current={route.page === id}>
           <Icon name={icon} size={17} /><span>{label}</span><i aria-hidden="true" />
         </Link>)}
     </nav>
     <div className="od-sidebar-foot">
-      <nav aria-label="项目管理入口"><Link page="settings" className={`od-nav-item ${route.page === "settings" ? "selected" : ""}`}>
+      <nav aria-label="项目管理入口"><Link page="settings" current={route.page === "settings"} className={`od-nav-item ${route.page === "settings" ? "selected" : ""}`}>
         <Icon name="settings" size={17} /><span>项目设置</span><i aria-hidden="true" />
       </Link></nav>
       <button className="od-nav-item od-collapse" type="button" onClick={onCollapse} aria-label={collapsed ? "展开侧栏" : "折叠侧栏"}
@@ -80,7 +80,7 @@ function ProjectSettings({ snapshot, resource }) {
   </div>;
 }
 
-function DrawerContent({ route, snapshot, index, monitor, authorized }) {
+function DrawerContent({ route, snapshot, index, monitor, authorized, learning }) {
   const kind = route.params.get("detail");
   const id = route.params.get("id");
   const retained = useRef(null);
@@ -122,6 +122,12 @@ function DrawerContent({ route, snapshot, index, monitor, authorized }) {
     title = id;
     subtitle = "自动精选";
     body = <SelectionDetail work={id} selection={snapshot.stages.find(row => row.id === "publish")?.dailySelection} />;
+  } else if (kind === "review") {
+    data = learning.data?.reviews?.find(item => item.id === id);
+    subtitle = "运营复盘";
+  } else if (kind === "optimization") {
+    data = [...(learning.data?.strategies || []), ...(learning.data?.methods || [])].find(item => item.version === id);
+    subtitle = "优化记录";
   } else if (kind === "metric") {
     data = authorized.data?.items?.find(item => item.snapshot_ref === id);
     subtitle = "统计快照";
@@ -131,7 +137,7 @@ function DrawerContent({ route, snapshot, index, monitor, authorized }) {
   else if (retained.current?.kind === kind && retained.current?.id === id) data = retained.current.data;
 
   if (data) {
-    title ||= data.title || data.subject || data.source || data.issue_id || data.account_id;
+    title ||= data.title || data.subject || data.source || data.issue_id || data.account_id || data.period || data.version;
     if (kind === "content") body = <ContentDetail row={data} />;
     if (kind === "bot") body = <BotDetail row={data} snapshot={snapshot} route={route} />;
     if (kind === "weekly") body = <IssueDetails issue={data} />;
@@ -141,6 +147,8 @@ function DrawerContent({ route, snapshot, index, monitor, authorized }) {
       ["最近检查", <When value={data.last_checked_at} />], ["最近成功", <When value={data.last_success_at} />],
       ["连续失败", data.consecutive_failures], ["原始错误码", data.error_code]]} />;
     if (kind === "log") body = <Fields items={[["时间", <When value={data.at} />], ["结果", data.detail], ["环节", data.stage]]} />;
+    if (kind === "review") body = <ReviewDetail row={data} />;
+    if (kind === "optimization") body = <OptimizationDetail row={data} />;
     if (kind === "metric") {
       const contentId = index.jobKeys.get(data.publish_job_id);
       body = <MetricDetail item={data} onContent={contentId ? () => route.open("content", contentId) : undefined} />;
@@ -149,7 +157,7 @@ function DrawerContent({ route, snapshot, index, monitor, authorized }) {
 
   return <Drawer key={`${kind}:${id}`} title={title || "记录详情"} subtitle={subtitle} onClose={route.close}>
     {!live && data && <p className="od-note" role="status">记录已退出当前查询范围，显示上次读取的详情。</p>}
-    {body || <Empty>{monitor.busy || authorized.busy ? "正在读取详细记录" : "当前回执中没有这条记录"}</Empty>}
+    {body || <Empty>{monitor.busy || authorized.busy || learning.busy ? "正在读取详细记录" : "当前回执中没有这条记录"}</Empty>}
   </Drawer>;
 }
 
@@ -161,6 +169,8 @@ export function DashboardContent() {
     ? "/api/dashboard/monitor-details" : null, { interval: 30000 });
   const authorized = useReadOnly(route.page === "analytics" || route.page === "overview" ||
     ["content", "metric"].includes(route.params.get("detail")) ? "/api/dashboard/authorized-metrics" : null, { interval: 30000 });
+  const learning = useReadOnly(route.page === "analytics" && ["review", "changes"].includes(route.tab)
+    ? "/api/dashboard/learning-records" : null, { interval: 30000 });
   const index = useMemo(() => contentIndex(snapshot, authorized.data?.items), [snapshot, authorized.data]);
   const [collapsed, setCollapsed] = useState(() => window.innerWidth < 880);
   const scroll = useRef(null);
@@ -172,7 +182,7 @@ export function DashboardContent() {
     scroll.current.scrollTop = savedScroll.current[viewKey] || 0;
   }, [viewKey]);
 
-  const common = { snapshot, route, index, authorized };
+  const common = { snapshot, route, index, authorized, learning };
   return <div className="ops-dashboard od-shell notranslate" lang="zh-CN" translate="no" data-dashboard-layout="viewport"
     data-collapsed={collapsed}>
     <Sidebar route={route} collapsed={collapsed} onCollapse={() => setCollapsed(value => !value)} />

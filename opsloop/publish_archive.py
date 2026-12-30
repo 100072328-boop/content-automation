@@ -166,7 +166,7 @@ def copy_verified(source, target, expected):
         fsync(outgoing.fileno())
 
 
-def read_archive(root, identity):
+def read_archive(root, identity, *, include_inputs=False):
     if not DIGEST.fullmatch(identity):
         raise ValueError("归档编号无效")
     base = root / ARCHIVE / identity
@@ -188,6 +188,10 @@ def read_archive(root, identity):
         folded[key] = name
         if confined(base, base / "成品" / name).stat().st_size != size:
             raise ValueError("归档文件大小不符")
+    if include_inputs:
+        inputs = manifest["package_manifest"].get("inputs") or {}
+        variant = {**variant, "archive_flow": inputs.get("flow_ref"), "archive_work": inputs.get("work_ref"),
+                   "archive_angle": inputs.get("angle_ref"), "archive_plan": inputs.get("planning_work")}
     return entry, variant, files
 
 
@@ -252,7 +256,7 @@ def archive_receipt(root, receipt_path):
     return {"status": "archived", "archive_id": identity}
 
 
-def archive_entries(root):
+def archive_entries(root, *, include_inputs=False):
     base = root / ARCHIVE
     if not base.is_dir() or base.resolve() != base:
         return []
@@ -261,7 +265,7 @@ def archive_entries(root):
         if not DIGEST.fullmatch(path.name):
             continue
         try:
-            entries.append(read_archive(root, path.name))
+            entries.append(read_archive(root, path.name, include_inputs=include_inputs))
         except (OSError, ValueError, TypeError, KeyError, AttributeError):
             continue
     return sorted(entries, key=lambda item: aware_time(item[0]["receipt"]["verified_at"]), reverse=True)

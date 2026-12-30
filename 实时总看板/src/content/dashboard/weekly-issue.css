@@ -14,7 +14,7 @@
   --weekly-accent: var(--ops-secondary);
   position: relative; min-width: 0; display: grid; align-content: center; gap: 3px;
   padding: 9px 14px; text-align: left; border: 1px solid var(--ops-soft-border); border-radius: 7px;
-  background: linear-gradient(115deg, color-mix(in srgb, var(--weekly-accent) 6%, var(--ops-inset)), var(--ops-inset) 80%);
+  background: var(--ops-inset);
   color: var(--ops-secondary);
 }
 .weekly-metric[data-tone="cyan"], .weekly-status[data-tone="cyan"] { --weekly-accent: var(--ops-cyan); }
