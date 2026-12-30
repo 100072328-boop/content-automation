@@ -17,15 +17,15 @@
   min-height: 36px;
   padding: 5px 12px;
   color: var(--ops-text);
-  background: #162b40;
-  border: 1px solid #34566d;
+  background: light-dark(#f0f5fc, #162b40);
+  border: 1px solid light-dark(#cbd7e6, #34566d);
   border-radius: 6px;
   font-size: 12px;
 }
 .ops-dashboard .ops-control-button[data-danger="true"] {
-  color: #ffcbd0;
-  border-color: #79454d;
-  background: #35222c;
+  color: light-dark(#b8283a, #ffcbd0);
+  border-color: light-dark(#e4aeb7, #79454d);
+  background: light-dark(#ffebed, #35222c);
 }
 .ops-dashboard .ops-control-button:hover:not(:disabled) { filter: brightness(1.18); }
 .ops-dashboard .ops-control-button:disabled { opacity: .55; cursor: default; }
@@ -36,7 +36,7 @@
   overflow: auto;
   padding: 21px;
   color: var(--ops-text);
-  border: 1px solid #34566d;
+  border: 1px solid light-dark(#cbd7e6, #34566d);
   border-radius: 11px;
   background: var(--ops-panel);
 }
@@ -44,7 +44,7 @@
 .ops-control-dialog form { display: grid; gap: 13px; }
 .ops-control-dialog h2 { margin: 0; font-size: 21px; }
 .ops-control-dialog p { color: var(--ops-secondary); }
-.ops-control-dialog .ops-control-error { color: #ffadb3; }
+.ops-control-dialog .ops-control-error { color: light-dark(#b8283a, #ffadb3); }
 .ops-reset-counts {
   display: grid;
   gap: 4px;
@@ -60,7 +60,7 @@
   width: 100%;
   padding: 8px;
   color: var(--ops-text);
-  border: 1px solid #34566d;
+  border: 1px solid light-dark(#cbd7e6, #34566d);
   border-radius: 6px;
   background: var(--ops-inset);
   font: inherit;

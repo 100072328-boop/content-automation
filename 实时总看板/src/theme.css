@@ -43,32 +43,25 @@
 
 :root:not([data-app-theme]),
 :root:is([data-app-theme="original"], [data-app-theme="codex-classic"]) {
-  --dashboard-background: light-dark(color-mix(in srgb, var(--background) 98.6%, var(--text)), var(--background));
-}
-
-:root:not([data-app-theme]),
-:root:is([data-app-theme="original"], [data-app-theme="codex-classic"]) {
-  color-scheme: dark;
-  --adaptive-theme: 0;
-  --background: #0c0d10;
-  --dashboard-background: #0c0d10;
-  --surface: #15171b;
-  --surface-raised: #1b1d22;
-  --muted: #22242a;
-  --control: #1b1d22;
-  --control-hover: #242730;
-  --text: #eef0f5;
-  --secondary: #a5abb9;
-  --border: #272a30;
-  --border-strong: #3a3e48;
-  --accent: #a3b6ff;
-  --positive: #55c999;
-  --negative: #f28084;
-  --data-card-background: #15171b;
-  --data-app-chrome-background: #111216;
-  --data-app-chrome-text: #eef0f5;
-  --chart-1: #a3b6ff;
-  --chart-2: #55c999;
-  --chart-3: #b8a8ff;
-  --chart-4: #edb86c;
+  --background: light-dark(#f5f7fb, #0c0d10);
+  --dashboard-background: var(--background);
+  --surface: light-dark(#fff, #15171b);
+  --surface-raised: light-dark(#fff, #1b1d22);
+  --muted: light-dark(#edf2f8, #22242a);
+  --control: light-dark(#fff, #1b1d22);
+  --control-hover: light-dark(#eaf1fc, #242730);
+  --text: light-dark(#192b43, #eef0f5);
+  --secondary: light-dark(#64748b, #a5abb9);
+  --border: light-dark(#e2e8f0, #272a30);
+  --border-strong: light-dark(#cbd7e6, #3a3e48);
+  --accent: light-dark(#2161d4, #a3b6ff);
+  --positive: light-dark(#137e5d, #55c999);
+  --negative: light-dark(#c93442, #f28084);
+  --data-card-background: var(--surface);
+  --data-app-chrome-background: light-dark(#fff, #111216);
+  --data-app-chrome-text: var(--text);
+  --chart-1: light-dark(#2563eb, #a3b6ff);
+  --chart-2: light-dark(#138060, #55c999);
+  --chart-3: light-dark(#5455b2, #b8a8ff);
+  --chart-4: light-dark(#b96a06, #edb86c);
 }
