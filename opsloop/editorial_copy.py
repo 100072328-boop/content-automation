@@ -65,6 +65,7 @@ EDIT = """你是独立主编，收到的唯一文本是待刊稿。逐读前3句
 按修改意见直接交付一份完整终稿，保住初稿本来好的句子和必要限定。遇到核心证据不足交回，
 不靠补造信息完成。返回 JSON，含 status（pass 或 blocked）、findings（数组）、final（成稿或 null）。
 只打分、只写建议和照单通过有问题的初稿都不能交付。"""
+REWORK = "\n逐条处理 rework_findings 中涉及正文、标题和图卡文字的返工意见。以当前正式证据核实每处改动。未获证据支持的非核心细节可删减或收窄，核心主张缺证时交回补证。"
 FORMAT = """成稿为 JSON 对象 title、note（含需要的话题）、cards。每张 cards 含 title、body、claim_refs。
 小红书标题最多20个 UTF-16 码元，正文含话题最多1000；正文至少150字，图卡1–6张，标题4–38字，
 卡正文18–115字，同篇图卡标题不重复。图卡事实使用实际 claim_refs。读者可见文字保留事实归因，
@@ -405,6 +406,9 @@ def produce(root, item, call=request, *, page_count=None):
         for fact in materials["evidence"]:
             if any(source["url"] == fact.get("source_url") and not source["partial"] for source in originals):
                 fact.pop("nearby_verified_source", None)
+    if rework := item.get("rework"):
+        materials["rework_findings"] = rework["findings"]
+        format_rule += REWORK
     memo = {**materials, "brief": item["brief"], "examples": references(root, query),
             "corrections": feedback(root, query)}
     skill = content_evolution.skill_context(root, "C03", query)
@@ -429,7 +433,7 @@ def produce(root, item, call=request, *, page_count=None):
             or len({option["opening"].strip() for option in options}) != 3):
         raise ValueError("写作阶段须有三组完整且不同的标题和开头")
     draft = copy_fields(result["draft"])
-    # Independent editor sees the manuscript and factual brief only.
+    # The independent editor sees current facts and rework findings, without the writer's deliberation.
     edit_input = {"material": materials, "draft": draft}
     runs, rounds = [writing], []
     for attempt in (1, 2):

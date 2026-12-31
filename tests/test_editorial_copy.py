@@ -70,6 +70,28 @@ class EditorialCopyTests(unittest.TestCase):
         self.assertEqual(result["final"], final)
         self.assertEqual(len(calls), 2)
 
+    def test_formal_rework_findings_reach_writer_and_independent_editor(self):
+        (self.root / "config").mkdir()
+        (self.root / editorial.LIBRARY).write_text("[]")
+        findings = ["删去缺少正式证据的范围描述。"]
+        item = {**self.item, "rework": {"findings": findings}}
+        calls = []
+
+        def simulate(root, instruction, payload):
+            calls.append(payload)
+            materials = payload if len(calls) == 1 else payload["material"]
+            self.assertEqual(materials["rework_findings"], findings)
+            self.assertEqual(materials["evidence"], self.item["evidence"])
+            self.assertIn("以当前正式证据核实", instruction)
+            if len(calls) == 1:
+                return {"options": [{"title": f"标题{i}", "opening": f"开头{i}"} for i in range(3)],
+                        "chosen": 1, "draft": self.draft}, {}
+            return {"status": "pass", "final": self.draft, "findings": []}, {}
+
+        result = editorial.produce(self.root, item, call=simulate)
+        self.assertEqual(result["final"], self.draft)
+        self.assertEqual(len(calls), 2)
+
     def test_planning_brief_comes_from_independently_reviewed_record(self):
         from opsloop import planning_handoff as planning
 
