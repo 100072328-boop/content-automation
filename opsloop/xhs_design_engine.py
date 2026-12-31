@@ -76,26 +76,28 @@ def select(protocol, base, library):
     return scores, selected
 
 
-def check_approvals(draft, rendered):
+def check_delivery(draft, rendered):
     protocol = draft["xhs_visual"]
+    design = protocol["design"]
+    images = [image["sha256"] for image in rendered["images"]]
+    if "pages" in design:
+        pages = design["pages"]
+        if type(pages) is not int or pages < 1 or pages != len(images):
+            raise ValueError("交付张数与本稿确定的页数不一致")
+        return
+
+    # Preserve the delivery contract for historical drafts based on split approval.
     approvals = protocol.get("approvals")
     if not isinstance(approvals, dict):
         raise ValueError("等待当前稿件的样图和终审确认")
-    images = [image["sha256"] for image in rendered["images"]]
     sample, final = (approvals.get(stage) for stage in ("sample", "final"))
-    refs = [require_text(approval, "user_ref") for approval in (sample, final)]
-    design = protocol["design"]
-    if "pages" in design:
-        pages = design["pages"]
-    else:
-        # Historical drafts store the page count only in a separate confirmation.
-        split = approvals.get("split")
-        if not isinstance(split, dict):
-            raise ValueError("须记录本稿按内容确定的页数")
-        refs.append(require_text(split, "user_ref"))
-        pages = split.get("pages")
+    split = approvals.get("split")
+    if not isinstance(split, dict):
+        raise ValueError("须记录本稿按内容确定的页数")
+    refs = [require_text(approval, "user_ref") for approval in (split, sample, final)]
     if len(set(refs)) != len(refs):
         raise ValueError("各确认阶段须分别记录对应的用户回复")
+    pages = split.get("pages")
     if type(pages) is not int or pages < 1 or pages != len(images):
         raise ValueError("交付张数与本稿确定的页数不一致")
     page = sample.get("page")

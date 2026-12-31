@@ -1,0 +1,291 @@
+{
+  "version": "xhs-design-engine-v2",
+  "selection": {
+    "2A": {
+      "grades": {
+        "content_type": 5,
+        "tone": 5,
+        "density": 5,
+        "assets": 5
+      },
+      "evidence": "moffiar 第三排左的 Before/After 实卡用等宽两栏、齐平的比较行，能在手机上反复左右扫。同样是两栏，但本题不是前后关系。",
+      "treatment": "共享入口短签置中；深藏青一体，三组横向逐行蓝白配对格，不复制前后关系。"
+    },
+    "4A": {
+      "grades": {
+        "content_type": 3,
+        "tone": 2,
+        "density": 3,
+        "assets": 4
+      },
+      "evidence": "紫黑01上排右用两块数字突出增长结果；若把两组预算变成巨字，读者容易把不同预算错看成测出来的优劣。",
+      "treatment": "左上先见斜拼的两个大数字，右下读单位和背景，最后看共同入口。"
+    },
+    "5D": {
+      "grades": {
+        "content_type": 3,
+        "tone": 4,
+        "density": 2,
+        "assets": 3
+      },
+      "evidence": "velovis 上右大色场中央单个 /lab 模块可强调入口，但会吞掉并列技术空间，两个算法容易退为小字。",
+      "treatment": "从居中巨大入口标记读到下方两段纵向解释，整体视觉是单核，经实图参照不适合本题。"
+    }
+  },
+  "selected": "2A",
+  "selection_scores": {
+    "2A": 20,
+    "4A": 12,
+    "5D": 12
+  },
+  "reference": {
+    "path": "交接包-20261230/小红书卡片风格参考/风格2_蓝白企业科技_01_moffiar拼板.jpg",
+    "region": "1080×1920 拼板第三排最左 Before/After Techy，x=50–373、y=1056–1458，取藏青底、三组左白右蓝的横向配对。",
+    "rules": [
+      "深藏青贯穿全页，不给中段整块灰白底。",
+      "三个维度各成一对，左白右蓝，格宽、高、文字等级一致。",
+      "共用入口用居中短签，三组同维横读；不迁移 Before/After、品牌、箭头或优劣语义。"
+    ],
+    "avoid": "不采用 BEFORE/AFTER、增益色、放大差值、方向箭头或虚构的性能；不用参考品牌及原素材。"
+  },
+  "design": {
+    "purpose": "先确认 InvSpec 与 PythaFold 共用命令行入口，再让工程读者横向对照各自的校准预算与 FP32 Gram 缓存改动。",
+    "disclosure": "只转述项目 README 的方法表和实现，不是同条件测试或显存性能排行。",
+    "pages": 2,
+    "page_count_reason": "首屏用一张聚合同一入口、技术变化、每专家样本和缓存；第二页单独交代适用架构、参数范围及同条件实测缺口，避免在首图堆推荐与数据。",
+    "decision": "锁 2A 第三排最左：使用共享入口短签并让主视觉落在三组蓝白对照；比较过 A（每行一对，同维横读）与 B（左白右蓝两条贯通竖柱，容易整列竖扫）；选 A。",
+    "page_tasks": [
+      "P1：共同入口下，横向比较校准预算和缓存等技术变化。",
+      "P2：同一入口为何不等于同条件实测，解释模型、参数和适用性。"
+    ]
+  },
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "e4f45d32abc48ef581387e20cb812830758032ae4041819ab109775ad976d43f",
+        "image_sha256": [
+          "6eeccf9ab27fcc50edf7850cef0cae11b3617eaadf66b1877de245fa71745330",
+          "de2668c7a20e6025a1f6cc025971525eac8ce0ea946017a2b979f671556609a1"
+        ],
+        "reference_path": "交接包-20261230/小红书卡片风格参考/风格2_蓝白企业科技_01_moffiar拼板.jpg",
+        "blockers": [],
+        "similarity_observations": {},
+        "cards": [
+          {
+            "page": 1,
+            "match": {
+              "result": "pass",
+              "evidence": "与用户确认首图逐字节相同，藏青一体底、逐行左白右蓝对应 2A。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "360 px 同版预览未变，共用入口及对应三排清晰，默认值不串栏。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "完整组合标志、非性能对比及不等于零显存的边界清楚；两列无箭头或优劣。"
+            }
+          },
+          {
+            "page": 2,
+            "match": {
+              "result": "pass",
+              "evidence": "沿用藏青层级、蓝线和白场，但改用按指标从上读到下的释义；白栏用于额外场景条件，不是第三种方法。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "360 px，RDR-8 与 eigh、0 GB Gram 保持一行，条件四行不断词，最后结论有独立安全空间。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "原图两种方法的语义边界与 README 一致，窄蓝边不穿字；适用建议有 README 归因，参数范围限定及非同条件独立对照都可读。"
+            }
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "6eeccf9ab27fcc50edf7850cef0cae11b3617eaadf66b1877de245fa71745330",
+            "presence": "none",
+            "evidence": "逐页实图只有字、线、色块与无字底纹。",
+            "objects": [],
+            "no_object_reason": "纸面比较及指标文字，不呈现具象物。"
+          },
+          {
+            "page": 2,
+            "sha256": "de2668c7a20e6025a1f6cc025971525eac8ce0ea946017a2b979f671556609a1",
+            "presence": "none",
+            "evidence": "逐页实图只有字、线、色块与无字底纹。",
+            "objects": [],
+            "no_object_reason": "纸面比较及指标文字，不呈现具象物。"
+          }
+        ]
+      }
+    ]
+  },
+  "rendered": {
+    "snapshot": "e4f45d32abc48ef581387e20cb812830758032ae4041819ab109775ad976d43f",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "6eeccf9ab27fcc50edf7850cef0cae11b3617eaadf66b1877de245fa71745330"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "de2668c7a20e6025a1f6cc025971525eac8ce0ea946017a2b979f671556609a1"
+      }
+    ],
+    "selection_scores": {
+      "2A": 20,
+      "4A": 12,
+      "5D": 12
+    },
+    "selected": "2A",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W687",
+          "manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0"
+        },
+        {
+          "work": "W672",
+          "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+        },
+        {
+          "work": "W654",
+          "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+        },
+        {
+          "work": "W650",
+          "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+        },
+        {
+          "work": "W637",
+          "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+        },
+        {
+          "work": "W626",
+          "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W687",
+          "by_page": [
+            0.318,
+            0.166
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W672",
+          "by_page": [
+            -0.043,
+            0.227
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W654",
+          "by_page": [
+            0.379,
+            0.026
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W650",
+          "by_page": [
+            0.08
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W637",
+          "by_page": [
+            0.349
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W626",
+          "by_page": [
+            0.008
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "plans": [
+    {
+      "task": "确认共用 CLI 后，按相同维度核对两种方法示例预算和缓存证据。",
+      "question": "共用入口后，校准样本与 FP32 Gram 缓存有什么不同？",
+      "must_read": "两种融合方法共用一个入口",
+      "relation": "同一入口后，按改动、每专家校准样本、缓存依次横读两种方法；左右同等，无方向和排名。",
+      "disclosure": "README 归因；不保留此项缓存不等于零显存；不推断 InvSpec 的同条件缓存量。",
+      "check_360": "两个方法名、FP32 Gram、范围和默认值不拆；共享单位贴近两栏，列归属无误，边界可读。",
+      "style_rule": "2A 深藏青贯穿，六块相同尺寸，以左白右蓝组成三对，不用浅色整板。",
+      "composition": "标题和短入口标签居中，下方两列各有方法名及三排等宽蓝白配对块，浅字/墨字对比都清晰。"
+    },
+    {
+      "task": "解释披露的局部指标、适用场景与缺少同条件独立对照。",
+      "question": "局部谱求解加速和不保留缓存分别能说明什么？",
+      "must_read": "同一入口不等于同条件实测",
+      "relation": "左右不是方法对比；先由方法名定位本方法的指标口径，再读项目推荐的场景。",
+      "disclosure": "局部比较非整次融合或推理；0 GB 是单项缓存；推荐不等于效果保证。",
+      "check_360": "方法名、RDR-8、eigh、0 GB Gram 与段落正确对应，底部结论清楚。",
+      "style_rule": "2A 深藏青贯穿，以皇家蓝细线分开两条释义，并用近白场景区托住条件，不重复封面的六个并排块。",
+      "composition": "左轴题头；两条纵排指标释义，从左方法定位读向右句，再看下部适用场景和证据边界。"
+    }
+  ],
+  "approvals": {
+    "sample": {
+      "page": 1,
+      "sha256": "6eeccf9ab27fcc50edf7850cef0cae11b3617eaadf66b1877de245fa71745330",
+      "user_ref": "跨行业内容总控 Bot 转达，原 W688；总控会话 part 12 #7291 为发审引用，C05 W699；用户逐单确认 W688 v3 首图，原话「我这边确认没问题，你去通知。」是用户转达 Codex 审图，不作 Codex 原始消息 ID。",
+      "sample_snapshot": "99eb835b1009ea9210081efa56c02fa526ba4b35c2d4bed863e219e0efb1c38a"
+    }
+  },
+  "diversity": {
+    "concept": "三排对照一眼配对。标题和共享入口是起点，两种方法各等宽，三个维度只能横向逐行对读。",
+    "recent": [
+      {
+        "work": "W687",
+        "manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0"
+      },
+      {
+        "work": "W672",
+        "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+      },
+      {
+        "work": "W654",
+        "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+      },
+      {
+        "work": "W650",
+        "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+      },
+      {
+        "work": "W637",
+        "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+      },
+      {
+        "work": "W626",
+        "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+      }
+    ],
+    "contrasts": {
+      "W687": "暖纸蓝夹层按六关纵读，后两页错层呈现范数和筛查；本稿深藏青底按同一维度横读三对格，第二页才逐条解释指标口径与场景。",
+      "W672": "旧图左上堆两三行和右下玻璃物；本卡共享入口带横跨双列，中部对照文字就是视觉主体。",
+      "W654": "旧封面的双文件名用加号表示为剪辑输入，其内页才是时间轴；本卡两者互为方法选项，不是相加的文件，也没有时间轴。",
+      "W650": "黑底原图从口述沿青箭头到打印，不是两个方案横读；本卡没有因果或阶段箭头。",
+      "W637": "Reuse Layer 的中段是两条路汇入同一候选，方向是收束；本图是已经共用入口的两种方法按属性逐行对照，无汇入线。",
+      "W626": "从左标签右任务一路下读到底部黄色揭示，主张逐层展开；本卡门面两列等权、共享指标居中，末尾只提示边界。"
+    }
+  }
+}

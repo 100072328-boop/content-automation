@@ -1,0 +1,141 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261231-7480192190451941",
+      "work_ref": "#W687",
+      "planning_work": "#W683",
+      "angle_ref": "event-angle-aebadc2c93ea05869845b253@4902262397016"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1370,
+        "sha256": "16745e455ab31f0de8e7c3618bf7fbfd7ebcfa221dd390042fbd67db939be9b6"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2024,
+        "sha256": "8a89802c9dc0943bdee7ca83075e7c79a179abd07d6e92c2cb22bb7061675105"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 957372,
+        "sha256": "55232c0909ffcdc6ec973ecb4107c4dee37db0eea89a3d2544215b8ad7a26a95",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 944012,
+        "sha256": "8949bce6aca5d2b0f99ef8fdf28d514f0ca60e52fbda15d5cfd9972ee63e9110",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-03.png",
+        "bytes": 994969,
+        "sha256": "0650182a7958147a556378058139e93e8f67e707840ba0ca44a4e8996ec1ff21",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 14424,
+        "sha256": "3c1e84911836e83ffcce72688a1b3a18869d8fcebdcd354081637533834ae573"
+      },
+      {
+        "path": "排版源.html",
+        "bytes": 46744127,
+        "sha256": "245b6263b1990b7d5816b37c470bdc3daeff8085be5194320c130bbc5d462940"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Uni-merge披露融合前六关",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png",
+      "card-03.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-design-engine-v2/3A",
+    "card_titles": [
+      "选好求解器，只到第三关",
+      "权重能对上，模板还要单独查",
+      "六条提示词筛的是候选模型"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-design-engine-v2",
+      "style": "3A",
+      "use": "内部风格对照"
+    },
+    "render_source_file": "排版源.html"
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-961cdd4baa28e6461d24d725:announcement@1",
+        "claim": "inclusionAI 在 Uni-merge 本次主分支更新的 README 中称，新增的 Pre-Merge Expert Audit & Solver Router 包含技能文件和三个命令行工具，提供默认拒绝式六门筛查，包括 LoRA 目标检查、权重变化范数、基础模型模板格式漂移冒烟测试及自动求解器路由。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "inclusionAI",
+        "source_title": "feat(skills): add 6-gate expert-premerge-audit skill, CLIs, and solver router",
+        "source_url": "https://github.com/inclusionAI/Uni-merge/commit/a7df84543a0bdd92a4887f44e6de9dd1f5728cc3",
+        "source_locator": "- `[2026-12-31]` **`Pre-Merge Expert Audit & Solver Router`** (`SKILL.md` + 3 CLIs): fail-closed 6-Gate screening (LoRA target check, ΔW norm, Base-template format-drift smoke test & auto solver routing) — [Audit Skill ↗](skills/expert-premerge-audit/SKILL.md)",
+        "source_sha256": "bb8780d9a2f7c18e93eb3067ed876a1bb88e87e74caf0de5b07e3a1b51feed1a",
+        "source_published_at": "2026-12-30T23:06:44+00:00",
+        "source_ref": "source-rss-auto-961cdd4baa28e6461d24d725:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-961cdd4baa28e6461d24d725:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2027-01-02T23:06:44+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-961cdd4baa28e6461d24d725:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-961cdd4baa28e6461d24d725:announcement@1"
+      ],
+      "card-03.png": [
+        "claim-rss-auto-961cdd4baa28e6461d24d725:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

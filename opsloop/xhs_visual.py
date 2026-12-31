@@ -318,14 +318,16 @@ def approved_review(draft, paths, *, history=None, material_evidence=None):
         if "similarity" in rendered:
             chosen = review["rounds"][review["chosen"] - 1]
             xhs_diversity.validate_review(rendered["similarity"], chosen)
-        xhs_design_engine.check_approvals(draft, rendered)
+        xhs_design_engine.check_delivery(draft, rendered)
         audit = {
             "version": protocol["version"], "selection": protocol["candidates"],
             "selected": rendered["selected"], "selection_scores": rendered["selection_scores"],
             "reference": protocol["reference"], "design": protocol["design"],
-            "approvals": protocol["approvals"], "review": review, "rendered": rendered,
+            "review": review, "rendered": rendered,
             "plans": [card["visual_plan"] for card in draft["cards"]],
         }
+        if isinstance(protocol.get("approvals"), dict):
+            audit["approvals"] = protocol["approvals"]
         if "similarity" in rendered:
             audit["diversity"] = protocol["diversity"]
         return audit

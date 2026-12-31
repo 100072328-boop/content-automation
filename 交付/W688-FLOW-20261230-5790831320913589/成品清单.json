@@ -1,0 +1,129 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261230-5790831320913589",
+      "work_ref": "#W688",
+      "planning_work": "#W684",
+      "angle_ref": "rss-angle-auto-b243b841c3c9801e25a20d8d@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1475,
+        "sha256": "7be3ff3207c2f1dbbd0e338fc65a301ed12863711fba62efad6f7c9645d2c48f"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2047,
+        "sha256": "93f6e3479061d578a5dadf7d84368128f95577cb626eb63a5fb58e2db7d1e75f"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 898877,
+        "sha256": "6eeccf9ab27fcc50edf7850cef0cae11b3617eaadf66b1877de245fa71745330",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 998715,
+        "sha256": "de2668c7a20e6025a1f6cc025971525eac8ce0ea946017a2b979f671556609a1",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 12538,
+        "sha256": "937e64f1539c2713665158161854ccc93bf31446f9d4a1ba5a520bff285e0bbe"
+      },
+      {
+        "path": "排版源.html",
+        "bytes": 46227547,
+        "sha256": "cdb39e98cbb84b51949f7b3b226bd1f7b0c9e934dbe9558aa40bc0b12362f304"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Uni-merge称两种方法共用入口",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-design-engine-v2/2A",
+    "card_titles": [
+      "两种融合方法共用一个入口",
+      "同一入口不等于同条件实测"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-design-engine-v2",
+      "style": "2A",
+      "use": "内部风格对照"
+    },
+    "render_source_file": "排版源.html"
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-b243b841c3c9801e25a20d8d:announcement@1",
+        "claim": "inclusionAI 在本次 Uni-merge 主分支更新的 README 中称，InvSpec 和 PythaFold 可通过统一 CLI 运行，作为其支持的模型融合方法。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "inclusionAI",
+        "source_title": "feat(smb): integrate InvSpec (RDR-8) and zero-Gram PythaFold solvers",
+        "source_url": "https://github.com/inclusionAI/Uni-merge/commit/ee4d6a9936e7853b5d40c41509b6a93d788095d3",
+        "source_locator": "- **19 merging methods** — Run InvSpec (RDR-8), PythaFold (0-GB Gram), CalibFlow (dense & Sparse-MoE), CADS-Flow, ModuleFit, and 14 baselines across PMB, SMB, and EMPP from one CLI.",
+        "source_sha256": "d9a3d40b9e14c7c0911e7dd8c58e3d5b1d38011ad0fdc55a1090d9e35cb007ad",
+        "source_published_at": "2026-12-30T15:39:18+00:00",
+        "source_ref": "source-rss-auto-b243b841c3c9801e25a20d8d:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-b243b841c3c9801e25a20d8d:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2027-01-02T15:39:18+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-b243b841c3c9801e25a20d8d:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-b243b841c3c9801e25a20d8d:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

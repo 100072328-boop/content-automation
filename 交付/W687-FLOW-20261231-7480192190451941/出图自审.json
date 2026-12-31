@@ -1,0 +1,330 @@
+{
+  "version": "xhs-design-engine-v2",
+  "selection": {
+    "3A": {
+      "grades": {
+        "content_type": 5,
+        "tone": 5,
+        "density": 5,
+        "assets": 5
+      },
+      "evidence": "存档创造瞬间4用暖纸、棕黑标题、蓝色数字纸签和错落贴注让读者逐一定位。裁掉照片和夹子，只迁移标号与材料，适合六个先后节点。",
+      "treatment": "暖纸棕墨题头，下方用蓝夹层托近白单页；蓝签编号贴回各自左右错落的说明，沿中轴向下。"
+    },
+    "2E": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 3,
+        "assets": 4
+      },
+      "evidence": "蓝白05上右以巨大的5和浮球组织低密度概念，最多看清主数，不易从大数字辨清第3和第4的接续。",
+      "treatment": "把巨大总数 6 作为整版视心，下面走横向折返小节点。读者先理解关数、后找关次，手机难一眼知道重点。"
+    },
+    "1F": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 4,
+        "assets": 4
+      },
+      "evidence": "Demo征集1用黑底粗像素、正中物件和外圈连线，读序多入口且会与本批 W695 黑底极客路线混淆。",
+      "treatment": "中央仅置一枚求解器概念窗，外围顺时针环布其余关位，第一眼偏主体且末位有回到起点的误读。"
+    }
+  },
+  "selected": "3A",
+  "selection_scores": {
+    "3A": 20,
+    "2E": 13,
+    "1F": 14
+  },
+  "reference": {
+    "path": "交接包-20261230/小红书卡片风格参考/风格3_浅色拼贴手帐_03_存档创造瞬间4.jpg",
+    "region": "1080×1440 原参考：上段棕墨编号题头 x=240–815、y=55–195；中段蓝夹层、白活页和贴在内容角上的编号 x=124–1079、y=278–1000。",
+    "rules": [
+      "暖纸肌理和棕墨粗字保持，蓝夹层作为近白活页的可见托层。",
+      "蓝色编号与各自关卡纸条明确相连，沿中轴从 01 顺读到 06。",
+      "03 深蓝只做定位，紧接 04，不使用通过符号；参考的照片、文件夹实物、夹子和绳子不进入成品。"
+    ],
+    "avoid": "不用原图照片、纸夹、人物、原画暗纹。没有已通过标志、试运行日志或生产认证，没有成功支线。"
+  },
+  "design": {
+    "purpose": "让读者沿编号看懂六道融合前筛查，定位第三关选求解器、第四关检查输出和第六关试运行签核。",
+    "disclosure": "只转述项目 README，不把顺序示意当成实测、成功融合、安全或合规认证。",
+    "pages": 3,
+    "page_count_reason": "P1 一张先看六关与第三关所在位置；P2 拆权重键、模板和权重变化；P3 以六条提示词讲行为筛查与试运行边界。合成两张会挤压关键限制，逐关六张会拆散整体流程。",
+    "decision": "3A 同一张近白活页承载六节点，以蓝色夹层的外露页签及纸边保留拼贴质感。另一案六张分散错叠使读者找错下一关，不选；同一活页确保 03 后直接读 04。",
+    "page_tasks": [
+      "P1 六关及求解器位置",
+      "P2 权重键、视觉组件、模板与权重变化",
+      "P3 候选行为筛查、后续校准和试运行边界"
+    ]
+  },
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "0442aafc413a53739da92ae7b730b779bf21c1af972b5c7beed74aa2ce26b9d0",
+        "image_sha256": [
+          "55232c0909ffcdc6ec973ecb4107c4dee37db0eea89a3d2544215b8ad7a26a95",
+          "8949bce6aca5d2b0f99ef8fdf28d514f0ca60e52fbda15d5cfd9972ee63e9110",
+          "0650182a7958147a556378058139e93e8f67e707840ba0ca44a4e8996ec1ff21"
+        ],
+        "reference_path": "交接包-20261230/小红书卡片风格参考/风格3_浅色拼贴手帐_03_存档创造瞬间4.jpg",
+        "blockers": [],
+        "similarity_observations": {},
+        "cards": [
+          {
+            "page": 1,
+            "match": {
+              "result": "pass",
+              "evidence": "与样图阶段逐字节同一 PNG；蓝层页签托近白路线，保留暖纸与棕墨。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "同版 360 预览未变。沿轴顺读 01–06，03 紧接 04，标签贴对本关。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "原图底部说明不是独立实测、安全认证或融合成功；原版组合标志保持清楚。"
+            }
+          },
+          {
+            "page": 2,
+            "match": {
+              "result": "pass",
+              "evidence": "棕墨、蓝托近白页延续 3A，但以 02 纸张和右移 03 公式取代贯穿路线。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "360 px，02 的三项紧靠同一说明，03 的范数与除号在同一水平线上，未截字。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "无数值或阈值虚构，原图清楚显示改变量的范数除以基础权重的范数；原版 Logo 完整。"
+            }
+          },
+          {
+            "page": 3,
+            "match": {
+              "result": "pass",
+              "evidence": "蓝色方法签导向独立近白清单及窗外边界，读序不沿节点，也不是两组公式。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "360 px 三种情形各整行，非阶段序号；模板说明、清单、结论独立可读。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "图上未暗示清单穷尽或测试通过，明确筛候选而非融合产物；原版 Logo 与纸层无遮挡。"
+            }
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "55232c0909ffcdc6ec973ecb4107c4dee37db0eea89a3d2544215b8ad7a26a95",
+            "presence": "none",
+            "evidence": "实际 PNG 只有编辑纸层、文字和六关路线标记。",
+            "objects": [],
+            "no_object_reason": "流程或技术关系示意，未描绘具象对象。"
+          },
+          {
+            "page": 2,
+            "sha256": "8949bce6aca5d2b0f99ef8fdf28d514f0ca60e52fbda15d5cfd9972ee63e9110",
+            "presence": "none",
+            "evidence": "实际 PNG 只有编辑纸层、文字和范数关系。",
+            "objects": [],
+            "no_object_reason": "流程或技术关系示意，未描绘具象对象。"
+          },
+          {
+            "page": 3,
+            "sha256": "0650182a7958147a556378058139e93e8f67e707840ba0ca44a4e8996ec1ff21",
+            "presence": "none",
+            "evidence": "实际 PNG 只有编辑纸层、文字和非计数的异常清单。",
+            "objects": [],
+            "no_object_reason": "流程或技术关系示意，未描绘具象对象。"
+          }
+        ]
+      }
+    ]
+  },
+  "rendered": {
+    "snapshot": "0442aafc413a53739da92ae7b730b779bf21c1af972b5c7beed74aa2ce26b9d0",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "55232c0909ffcdc6ec973ecb4107c4dee37db0eea89a3d2544215b8ad7a26a95"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "8949bce6aca5d2b0f99ef8fdf28d514f0ca60e52fbda15d5cfd9972ee63e9110"
+      },
+      {
+        "image": "card-03.png",
+        "sha256": "0650182a7958147a556378058139e93e8f67e707840ba0ca44a4e8996ec1ff21"
+      }
+    ],
+    "selection_scores": {
+      "3A": 20,
+      "2E": 13,
+      "1F": 14
+    },
+    "selected": "3A",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W672",
+          "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+        },
+        {
+          "work": "W654",
+          "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+        },
+        {
+          "work": "W650",
+          "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+        },
+        {
+          "work": "W637",
+          "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+        },
+        {
+          "work": "W626",
+          "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+        },
+        {
+          "work": "W624",
+          "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W672",
+          "by_page": [
+            0.167,
+            0.536
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W654",
+          "by_page": [
+            0.422,
+            0.457,
+            0.548
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W650",
+          "by_page": [
+            0.176
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W637",
+          "by_page": [
+            0.234
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W626",
+          "by_page": [
+            0.065
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W624",
+          "by_page": [
+            0.395
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "plans": [
+    {
+      "task": "从完整六关路线理解自动选求解器的位置与后续步骤。",
+      "question": "自动选求解器结束后，此次披露的融合前审计还要做什么？",
+      "must_read": "选好求解器，只到第三关",
+      "relation": "中轴的六个等序位置承接主次，说明文字交替依附；03加蓝只标出关注点，不能被读为已通过。",
+      "disclosure": "项目 README 的顺序示意，默认不放行；试运行非正式融合、独立实测或安全认证。",
+      "check_360": "01–06逐关可见、不跳号，03和04标签对准对应节点，字号能在手机看清，页底边界与标志不重叠。",
+      "style_rule": "3A：暖纸棕墨题头、蓝夹层露页签和页边，托住近白活页。编号与本关纸条锚定。",
+      "composition": "先读棕墨题头，再从蓝夹层里的近白活页顶端沿中轴顺读 01 到 06，说明依节点交替。03 的深蓝签只定位，04 紧随；底部另写验证边界。"
+    },
+    {
+      "task": "区分第二关的比对内容和第三关的相对权重改动计算。",
+      "question": "权重键和模板分别查什么，权重改动何时量化？",
+      "must_read": "权重能对上，模板还要单独查",
+      "relation": "上层三项属于第02关；下层范数关系属于第03关。",
+      "disclosure": "仅为 README 所述流程，不给实际权重或阈值。",
+      "check_360": "模板、组件及公式完整；不要读成三项依次执行。",
+      "style_rule": "3A 近白活页靠左，蓝纸露边，棕墨标题与底部蓝色公式页错叠。",
+      "composition": "先读上方的 02 同关内容，再读右移的 03 公式，不用封面的中轴。"
+    },
+    {
+      "task": "说明第04关用什么模板筛哪些异常，以及能说明什么。",
+      "question": "六条提示词筛查的对象与结果边界是什么？",
+      "must_read": "六条提示词筛的是候选模型",
+      "relation": "先用指定模板，再读三个并列隔离情形；不是三步筛查。",
+      "disclosure": "仅为 README 所列情形，非安全认证或融合成效测评。",
+      "check_360": "三条异常不拆词，边界不得压缩为性能结论。",
+      "style_rule": "3A 以浅蓝纸条托上游方法，近白侧移纸页承载实际隔离情形，暖纸收边。",
+      "composition": "先读入口说明和六条提示词；再在右移单页读三条隔离情形，最后读范围。"
+    }
+  ],
+  "approvals": {
+    "sample": {
+      "page": 1,
+      "sha256": "55232c0909ffcdc6ec973ecb4107c4dee37db0eea89a3d2544215b8ad7a26a95",
+      "user_ref": "跨行业内容总控 Bot 转达，原 W687；总控会话 part 12 #7307 为本次发审引用，C05 W700；用户逐单确认 W687 v3 首图，原话「我这边确认没问题，你去通知。」这是用户转达 Codex 审图，不作 Codex 原始消息 ID。",
+      "sample_snapshot": "8512b8c80d7d4f4ce0a29ff948c4c4e3603c6d6de1d848133e1a0fd5f968c2ca"
+    }
+  },
+  "diversity": {
+    "concept": "文件夹活页的蓝白纸层承托纵向六关，中轴和交错纸条让流程顺次读，而不是左右对照。",
+    "recent": [
+      {
+        "work": "W672",
+        "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+      },
+      {
+        "work": "W654",
+        "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+      },
+      {
+        "work": "W650",
+        "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+      },
+      {
+        "work": "W637",
+        "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+      },
+      {
+        "work": "W626",
+        "manifest_sha256": "4dc13ef89fa9b098f701b3401eff84d62a95d365c67a785c335d9e32be15ad02"
+      },
+      {
+        "work": "W624",
+        "manifest_sha256": "ba3d9ea8acb4420d942d47d41d01ed07dc9bc0b5a22835aa5a79225c360a141f"
+      }
+    ],
+    "contrasts": {
+      "W672": "该成品两张以左题和右下物带阅读；本卡视觉主体是横跨左右的六关线路、没有概念模型。",
+      "W654": "时间轴示意左右定位字幕；本卡是从上向下逐关而非媒体时间，比对词条交替贴线。",
+      "W650": "原稿是一组靠左到中的三行流程，末底部另设发送结论；本卡六号全在画面正中一条线路，左右错落且强调第三不是末关。",
+      "W637": "原稿中段双路搜索汇成候选，本文无汇聚和支线，是六道串行节点。",
+      "W626": "原稿是暗底交付清单和底部黄色结论；本图暖纸中心读序，在三关中段打高亮而不是底部揭晓。",
+      "W624": "原稿是蓝色标题带后两种改写路径；本文没有方案比较或二选一，只有序号定义的审查顺序。"
+    }
+  }
+}
