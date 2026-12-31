@@ -21,6 +21,8 @@ BATCH_SIZE = 5
 RESULT_SUMMARY_LIMIT = 2000
 RESULT_FILE_LIMIT = 128 * 1024
 BRIEF_PREFIX = "策划回执 "
+RETRY_PREFIX = "策划程序重试 "
+LEGACY_VALIDATION_ERROR = "专业评分缺少逐维分值或具体依据"
 RESULT_FILE = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.txt")
 FINISHED_STATUSES = {"done", "failed", "stopped"}
 ROLE_NAMES = {
@@ -266,9 +268,11 @@ def history(home, root, day_start):
             match = FLOW_PATTERN.match(row["title"] or "")
             if match:
                 flow = flows.setdefault(match[1], {"topics": [], "planning": [], "started_today": False,
-                                                  "planning_receipts": [], "unfinished": False})
+                                                  "planning_receipts": [], "topic_created": [], "unfinished": False})
                 role = "topics" if row["bot_id"] == ids["topics"] else "planning"
                 flow[role].append(row["work_status"])
+                if role == "topics":
+                    flow["topic_created"].append(row["created_at"])
                 flow["started_today"] |= row["created_at"] >= day_start
                 flow["unfinished"] |= (row["work_status"] not in FINISHED_STATUSES
                                        or row["status"] not in FINISHED_STATUSES)
@@ -386,6 +390,30 @@ def daily_allocation(root, cards, prior, now, reset_at, *, home):
                                     "daily_limit": cadence.PLANNING_DAILY}
 
 
+def retryable_planning(chain, flow):
+    """One replacement only after a delivered technical failure, never a business rejection."""
+    if len(chain.get("planning", [])) != 1 or chain["planning"][0] != "done":
+        return False
+    rows = chain.get("planning_receipts", [])
+    if len(rows) != 1:
+        return False
+    row = rows[0]
+    if (row["status"], row["work_status"], row["delivery_status"]) != ("done", "done", "delivered"):
+        return False
+    summary = (row["result_summary"] or "").strip()
+    if not summary or summary.startswith(BRIEF_PREFIX):
+        return False
+    line = summary.splitlines()[0]
+    if line.startswith(RETRY_PREFIX):
+        try:
+            receipt = json.loads(line.removeprefix(RETRY_PREFIX))
+            return receipt.get("flow") == flow and isinstance(receipt.get("reason"), str) and bool(receipt["reason"].strip())
+        except (ValueError, TypeError, AttributeError):
+            return False
+    # The original live C02 contract reported validation failures in plain text.
+    return LEGACY_VALIDATION_ERROR in summary and "未生成简报" in summary
+
+
 def ready_cards(cards, prior):
     selected = set()
 
@@ -394,9 +422,15 @@ def ready_cards(cards, prior):
         chain = prior.get(flow, {"topics": [], "planning": []})
         if flow in selected:
             continue
-        if chain["planning"] or len(chain["topics"]) >= MAX_ATTEMPTS:
+        if chain["planning"]:
+            if not retryable_planning(chain, flow):
+                continue
+            failure_at = chain["planning_receipts"][0]["delivered_at"]
+            if not failure_at or any(at >= failure_at for at in chain.get("topic_created", [])):
+                continue  # The single replacement has already been requested.
+        elif len(chain["topics"]) >= MAX_ATTEMPTS:
             continue
-        if any(status not in FINISHED_STATUSES for status in chain["topics"]):
+        if chain.get("unfinished") or any(status not in FINISHED_STATUSES for status in chain["topics"]):
             continue
         selected.add(flow)
         yield card, len(chain["topics"]) + 1
@@ -467,8 +501,12 @@ def ready_payload(card, attempt, revision, prior):
                   "editorial_focus", "reporting_publisher", "editorial_decision"):
         if field in card:
             payload[field] = card[field]
+    chain = prior.get(card["flow"], {})
+    retry = retryable_planning(chain, card["flow"])
+    planning_request = f'{card["flow"]}-C02' + ("-2" if retry else "")
     return {"status": "ready", "project_id": PROJECT, "pool_revision": revision, "attempt": attempt,
-            "already_delivered": bool(prior.get(card["flow"], {}).get("planning")), "topic": payload}
+            "request_id": f'{card["flow"]}-B04-{max(1, attempt)}', "planning_request_id": planning_request,
+            "planning_retry": retry, "already_delivered": bool(chain.get("planning")) and not retry, "topic": payload}
 
 
 def main(argv=None):

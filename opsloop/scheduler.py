@@ -567,6 +567,7 @@ class Scheduler:
         )}
         for key in ("max_requests_per_day", "minimum_request_interval_seconds"):
             policy[key] = self.settings[key]
+        policy["source_request_limits"] = {sid: self._request_limit(source) for sid, source in self.sources.items()}
         if self._extra_active(now):
             for key in ("priority_requests", "hotspot_requests", "priority_sources", "first_run_priority_sources"):
                 policy[key] = self.trial.get(key)

@@ -275,6 +275,47 @@ def brief_lines(brief):
     return lines
 
 
+class PlanningValidationError(ValueError):
+    """A model response could not satisfy the formal planning contract after retries."""
+
+
+class PlanningEligibilityChanged(ValueError):
+    """The original topic cannot be used for another model call."""
+
+
+def validated_planning_call(root, instruction, payload, call, validate):
+    runs = []
+    correction = ""
+    for attempt in range(3):
+        run = {}
+        try:
+            response, run = call(root, instruction + correction, payload)
+            validate(response)
+            return response, [*runs, run]
+        except PlanningEligibilityChanged:
+            raise
+        except (ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+            runs.append({**run, "validation_error": str(error), "attempt": attempt + 1})
+            correction = ("\n上次返回格式未通过程序校验：" + str(error)[:240]
+                          + "。重新独立核对同一材料，完整返回规定 JSON、逐维整数分值和逐项具体依据。"
+                            "保持事实与合规标准，不得为了通过而改变事实或补造依据。")
+    raise PlanningValidationError("策划模型返回连续三次未通过校验：" + runs[-1]["validation_error"])
+
+
+def validate_plan_review(review, require_scores):
+    scores = review["scores"]
+    if (not isinstance(scores, dict) or set(scores) != set(REVIEW_POINTS) or any(
+            type(scores[k]) is not int or not 0 <= scores[k] <= limit for k, limit in REVIEW_POINTS.items())
+            or review["facts"] not in ("pass", "fail", "unknown")
+            or review["verdict"] not in ("pass", "revise", "defer", "reject")
+            or not isinstance(review["reason"], str) or not review["reason"].strip()):
+        raise ValueError("主编策划复审回执无效")
+    if require_scores:
+        scored_review(review, REVIEW_POINTS)
+    if review["verdict"] == "revise":
+        brief_lines(review["revision"])
+
+
 def review_plan(root, materials, brief, call, *, final=False):
     instruction = PLAN_REVIEW
     skill = content_evolution.skill_context(root, "C03", json.dumps(materials, ensure_ascii=False)[:3000])
@@ -282,18 +323,29 @@ def review_plan(root, materials, brief, call, *, final=False):
         instruction += skill + score_instruction(REVIEW_POINTS, "C03 对策划简报复审")
     if final:
         instruction += "\n这是修订后最终复核。事实正确且读者、选题及创作目标成立时给 pass，小幅表达留作者。仍有实质缺口时给 defer 或 reject。"
-    review, run = call(root, instruction, {"material": materials, "brief": brief})
-    scores = review["scores"]
-    if (set(scores) != set(REVIEW_POINTS) or any(
-            type(scores[k]) is not int or not 0 <= scores[k] <= limit for k, limit in REVIEW_POINTS.items())
-            or review["facts"] not in ("pass", "fail", "unknown")
-            or review["verdict"] not in ("pass", "revise", "defer", "reject")
-            or not isinstance(review["reason"], str) or not review["reason"].strip()):
-        raise ValueError("主编策划复审回执无效")
+    review, runs = validated_planning_call(root, instruction, {"material": materials, "brief": brief}, call,
+                                           lambda response: validate_plan_review(response, bool(skill)))
     if skill:
-        scored_review(review, REVIEW_POINTS)
-        run["skill"] = "copywriting"
-    return review, run
+        for run in runs:
+            run["skill"] = "copywriting"
+    return review, runs
+
+
+def validate_plan(plan):
+    decision = plan.get("decision")
+    if decision not in ("pass", "defer", "reject") or not isinstance(plan.get("reason"), str) or not plan["reason"].strip():
+        raise ValueError("策划必须明确接单、暂缓或退回及理由")
+    if decision == "pass":
+        directions = plan["directions"]
+        keys = ("name", "reader", "judgment", "basis", "limit", "tradeoff")
+        if (not isinstance(directions, list) or len(directions) < 3
+                or any(not isinstance(d, dict) or any(not isinstance(d.get(k), str) or not d[k].strip()
+                                                     for k in keys) for d in directions)
+                or len({d["name"].strip() for d in directions}) != len(directions)
+                or len({d["judgment"].strip() for d in directions}) != len(directions)
+                or plan["chosen"] not in {d["name"] for d in directions}):
+            raise ValueError("正式策划须比较至少三个实质不同的方向并选择其一")
+        brief_lines(plan["brief"])
 
 
 def prepare_plan(root, topic, call=request):
@@ -306,32 +358,21 @@ def prepare_plan(root, topic, call=request):
         materials["editorial_focus"] = {key: focus[key] for key in ("claim_ref", "track") if key in focus}
     materials["originals"] = topic.get("originals") or plan_originals(root, topic["evidence"])
     skill = content_evolution.skill_context(root, "C02", query)
-    plan, run = call(root, PLAN + "\n" + (root / METHOD).read_text() + skill, {
-        **materials, "examples": references(root, query), "corrections": feedback(root, query)})
+    plan, runs = validated_planning_call(root, PLAN + "\n" + (root / METHOD).read_text() + skill, {
+        **materials, "examples": references(root, query), "corrections": feedback(root, query)}, call, validate_plan)
     if skill:
-        run["skill"] = "content-strategy"
-        run["skill_context_sha256"] = sha256(skill.encode()).hexdigest()
-    decision = plan.get("decision")
-    if decision not in ("pass", "defer", "reject") or not isinstance(plan.get("reason"), str) or not plan["reason"].strip():
-        raise ValueError("策划必须明确接单、暂缓或退回及理由")
-    reviews, runs = [], [run]
+        for run in runs:
+            run["skill"] = "content-strategy"
+            run["skill_context_sha256"] = sha256(skill.encode()).hexdigest()
+    decision = plan["decision"]
+    reviews = []
     lines = None
     if decision == "pass":
-        directions = plan["directions"]
-        keys = ("name", "reader", "judgment", "basis", "limit", "tradeoff")
-        if (not isinstance(directions, list) or len(directions) < 3
-                or any(not isinstance(d, dict) or any(not isinstance(d.get(k), str) or not d[k].strip()
-                                                     for k in keys) for d in directions)
-                or len({d["name"].strip() for d in directions}) != len(directions)
-                or len({d["judgment"].strip() for d in directions}) != len(directions)
-                or plan["chosen"] not in {d["name"] for d in directions}):
-            raise ValueError("正式策划须比较至少三个实质不同的方向并选择其一")
         candidate = plan["brief"]
-        brief_lines(candidate)
         for attempt in range(2):
-            review, review_run = review_plan(root, materials, candidate, call, final=bool(attempt))
+            review, review_runs = review_plan(root, materials, candidate, call, final=bool(attempt))
             reviews.append(review)
-            runs.append(review_run)
+            runs.extend(review_runs)
             if review["verdict"] == "pass" and review["facts"] == "pass":
                 lines = brief_lines(candidate)
                 break
@@ -483,10 +524,17 @@ def plan_assignment(root, flow):
             saved = json.loads(path.read_text())
             if saved.get("schema") == 2 and saved.get("input") == fingerprint:
                 return planning_handoff.plan_receipt(path, saved, topic)
-        plan = prepare_plan(root, topic)
-        current = planning_handoff.run(root, planning_handoff.HARNESS_HOME, datetime.now(timezone.utc), flow)
-        if current["status"] != "ready" or planning_handoff.plan_fingerprint(current["topic"]) != fingerprint:
-            raise ValueError("策划期间工单资格、时限或证据发生变化")
+        def verify_current():
+            current = planning_handoff.run(root, planning_handoff.HARNESS_HOME, datetime.now(timezone.utc), flow)
+            if current["status"] != "ready" or planning_handoff.plan_fingerprint(current["topic"]) != fingerprint:
+                raise PlanningEligibilityChanged("策划期间工单资格、时限或证据发生变化")
+
+        def checked_request(root, instruction, payload):
+            verify_current()
+            return request(root, instruction, payload)
+
+        plan = prepare_plan(root, topic, call=checked_request)
+        verify_current()
         record = {**plan, "schema": 2, "input": fingerprint, "source": {
             key: topic[key] for key in ("title", "angle_ref", "source_published_at", "evidence") if key in topic}}
         write_json(path, record)
@@ -547,7 +595,12 @@ def main():
         elif args.action == "learn":
             output = learn(ROOT, args.file)
         elif args.action == "plan":
-            receipt = plan_assignment(ROOT, args.flow)
+            try:
+                receipt = plan_assignment(ROOT, args.flow)
+            except PlanningValidationError as error:
+                print(planning_handoff.RETRY_PREFIX + json.dumps({"flow": args.flow, "reason": str(error)},
+                                                                ensure_ascii=False, separators=(",", ":")))
+                return
             print("策划回执 " + json.dumps(receipt, ensure_ascii=False, separators=(",", ":")))
             return
         else:

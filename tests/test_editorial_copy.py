@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from opsloop import editorial_copy as editorial
 
@@ -108,6 +109,43 @@ class EditorialCopyTests(unittest.TestCase):
         self.assertIsNone(planning.brief_receipt(row, {**topic, "platform": "小红书"}, root=self.root))
         path.write_text(path.read_text() + " ")
         self.assertIsNone(planning.brief_receipt(row, topic, root=self.root))
+
+    def test_planning_review_repairs_missing_scoring_basis_without_changing_brief(self):
+        material, brief = {"evidence": ["source"]}, {"topic": "待审简报"}
+        response = {"facts": "pass", "verdict": "pass", "reason": "已核对", "scores": editorial.REVIEW_POINTS}
+        correct = {**response, "score_basis": {key: "原文具体事实与简报相符" for key in editorial.REVIEW_POINTS}}
+        calls = []
+
+        def simulate(root, instruction, payload):
+            calls.append(instruction)
+            self.assertEqual(payload, {"material": material, "brief": brief})
+            return (response if len(calls) == 1 else correct), {"session": str(len(calls))}
+
+        with patch.object(editorial.content_evolution, "skill_context", return_value="复审技能"):
+            review, runs = editorial.review_plan(self.root, material, brief, simulate)
+        self.assertEqual(review, correct)
+        self.assertEqual(len(runs), 2)
+        self.assertIn("专业评分缺少逐维分值或具体依据", calls[1])
+        self.assertIn("validation_error", runs[0])
+        self.assertNotIn("validation_error", runs[1])
+
+    def test_invalid_review_is_bounded_and_real_rejection_is_not_retried(self):
+        wrong = {"facts": "fail", "verdict": "reject", "reason": "事实不足", "scores": {}}
+        calls = []
+
+        def simulate(root, instruction, payload):
+            calls.append(instruction)
+            return wrong, {}
+
+        with patch.object(editorial.content_evolution, "skill_context", return_value="复审技能"):
+            with self.assertRaises(editorial.PlanningValidationError):
+                editorial.review_plan(self.root, {}, {}, simulate)
+            self.assertEqual(len(calls), 3)
+            wrong.update(scores=dict.fromkeys(editorial.REVIEW_POINTS, 0),
+                         score_basis=dict.fromkeys(editorial.REVIEW_POINTS, "缺少原文核查无法通过"))
+            review, runs = editorial.review_plan(self.root, {}, {}, simulate)
+            self.assertEqual(review["verdict"], "reject")
+            self.assertEqual(len(runs), 1)
 
     def test_editorial_rejection_does_not_create_a_brief(self):
         (self.root / "config").mkdir()

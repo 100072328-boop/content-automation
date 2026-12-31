@@ -132,6 +132,28 @@ class CandidateReviewTest(unittest.TestCase):
         self.assertNotIn("transfer_basis", bundle["editorial_focus"])
         self.assertTrue(self.run_command("review-submit", str(file))["review"]["in_pool"])
 
+    def test_exact_verified_event_entity_repairs_report_headline(self):
+        draft = self.review_package()
+        evidence = auto_topic_review.Evidence(self.signal["canonical_url"], "合成媒体", self.signal["title"],
+            datetime.fromisoformat(self.source_time),
+            "In our first interview, the Model-X lead described the pending queue implementation.", "media")
+        response = {"title": "合成媒体报道新复核队列", "report_as_event": True,
+            "claim": "Model-X 将调整复核队列", "audience": draft["audience"],
+            "business_question": draft["business_question"], "angle": draft["angle"],
+            "judgements": draft["judgements"], "checks": draft["checks"], "scope": draft["audience_scope"],
+            "locator": evidence.material, "report_increment_locator": evidence.material,
+            "report_increment_basis": "本篇首次访谈项目负责人并公开队列计划",
+            "event_context": {"entity": "Model-X", "entity_locator": evidence.material,
+                              "anchor_url": evidence.url, "basis": "本次公开报道的可定位说法"}}
+        rights = f"测试依据：{auto_topic_review.RIGHTS_LOCATOR}。"
+        file = auto_topic_review.build_review(draft, response, evidence, rights, self.root.resolve(), {}, self.now)
+        bundle = json.loads(file.read_text())
+        self.assertEqual(bundle["event_context"]["headline"], "Model-X｜合成媒体报道新复核队列")
+        self.assertEqual(bundle["event_context"]["anchor_at"], self.source_time)
+        response["event_context"]["entity"] = "Model-Y"
+        with self.assertRaisesRegex(auto_topic_review.ModelHold, "主体无法定位"):
+            auto_topic_review.build_review(draft, response, evidence, rights, self.root.resolve(), {}, self.now)
+
     def test_media_cannot_retime_an_external_disclosure_without_an_original_reporting_increment(self):
         source_time = datetime.fromisoformat(self.source_time)
         snippet = "The project published the benchmark results on its own leaderboard several days earlier."
@@ -525,6 +547,33 @@ class CandidateReviewTest(unittest.TestCase):
             auto_topic_review.first_party(reader, dict(signal, title="Merge pull request #42"),
                                           source, policy, self.now)
         reader.github_commit.assert_not_called()
+
+    def test_github_fix_requires_actual_code_diff_and_documented_technical_detail(self):
+        sha, repo = "a" * 40, "issuer/project"
+        url = f"https://github.com/{repo}/commit/{sha}"
+        signal = dict(self.signal, canonical_url=url, title="fix(model): preserve attention layout")
+        source = {"url": f"https://github.com/{repo}/commits/main.atom", "platform_id": "github",
+                  "intelligence": {"role": "primary"}}
+        policy = {"primary_pages": {f"github.com/{repo}/commit/": "发布者"}}
+        line = ("Hybrid model presets preserve the original attention type per layer when merging weights. "
+                "The configuration requires checkpoints that share the same layer layout.")
+        patch_text = "-return default_layout\n+return layouts[layer_idx]"
+        record = {"sha": sha, "html_url": url,
+                  "commit": {"message": signal["title"], "committer": {"date": self.source_time}},
+                  "files": [{"filename": "README.md", "patch": f"+{line}"},
+                            {"filename": "merger/model.py", "additions": 1, "patch": patch_text}]}
+        reader = Mock()
+        reader.github_commit.return_value = record
+        evidence = auto_topic_review.first_party(reader, signal, source, policy, self.now)
+        self.assertEqual(evidence.stage, "main_branch_fix")
+        self.assertIn(patch_text, evidence.material)
+        self.assertIn(line, evidence.material)
+        record["files"][1]["patch"] = None
+        with self.assertRaisesRegex(auto_topic_review.WaitingForSource, "实现差异"):
+            auto_topic_review.first_party(reader, signal, source, policy, self.now)
+        record["files"][1]["filename"] = "tests/test_model.py"
+        with self.assertRaisesRegex(auto_topic_review.WaitingForSource, "实现变更"):
+            auto_topic_review.first_party(reader, signal, source, policy, self.now)
 
     def test_github_commit_reader_uses_the_configured_cli_endpoint(self):
         record = {"sha": "a" * 40, "files": []}

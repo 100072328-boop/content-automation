@@ -64,7 +64,7 @@ class PlanningQuotaTest(unittest.TestCase):
             state = {'active': [{'angles': [card]} for card in self.cards], 'backups': []}
             db.execute('INSERT INTO snapshots VALUES (?,?,?,?,?)', (1, 1, 'test', stamp(-7), json.dumps(state)))
 
-    def assign(self, card, role='topics', work='stopped', call=None, delivered=-2, receipt=None):
+    def assign(self, card, role='topics', work='stopped', call=None, delivered=-2, receipt=None, created=-5):
         self.number += 1
         n = self.number
         sender, tag = ('control', '自动选题交接') if role == 'topics' else ('topics', '策划直交]【真实内部策划】')
@@ -76,10 +76,10 @@ class PlanningQuotaTest(unittest.TestCase):
             db.execute('INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?,?,NULL,NULL)',
                        (p, sender, None, str(self.root), 'direct', 0, None, 'done', 'parent', millis(-5)))
             db.execute('INSERT INTO works VALUES (?,?,?,?,?,?,?,?,?,?,NULL,NULL)',
-                       (c, role, p, str(self.root), 'direct', 0, f'W{n}', work, title, millis(-5)))
+                       (c, role, p, str(self.root), 'direct', 0, f'W{n}', work, title, millis(created)))
             db.execute('INSERT INTO calls VALUES (?,?,?,?,?,?,?,?,?,?,?,NULL)',
                        (n, p, c, sender, role, 'direct', call, delivery,
-                        millis(delivered) if delivered is not None else None, receipt, millis(-5)))
+                        millis(delivered) if delivered is not None else None, receipt, millis(created)))
 
     def accepted(self, card, delivered, decision='接单'):
         self.assign(card, 'planning', 'done', delivered=delivered,
@@ -166,6 +166,35 @@ class PlanningQuotaTest(unittest.TestCase):
         self.assertEqual(result['released_today'], 0)
         self.assertEqual(result['started_today'], 1)
         self.assertEqual(result['items'][0]['attempt'], 2)
+
+    def test_technical_planning_failure_retries_same_flow_only_once(self):
+        failed = self.card('程序失败', 5)
+        self.assign(failed, work='done')
+        self.assign(failed, 'planning', 'done', receipt='W669 未正式提交。专业评分缺少逐维分值或具体依据，未生成简报。')
+        self.save_pool()
+        result = self.run_bridge([failed])
+        item = result['items'][0]
+        self.assertEqual(result['started_today'], 1)
+        self.assertTrue(item['planning_retry'])
+        self.assertFalse(item['already_delivered'])
+        self.assertEqual(item['request_id'], self.flow(failed) + '-B04-2')
+        self.assertEqual(item['planning_request_id'], self.flow(failed) + '-C02-2')
+        self.assign(failed, work='done', created=-1)
+        self.assertEqual(self.run_bridge([failed])['status'], 'no_eligible_topic')
+        self.accepted(failed, delivered=-0.5)
+        self.assertEqual(self.run_bridge([failed])['status'], 'no_eligible_topic')
+
+    def test_structured_failure_can_retry_but_defer_cannot(self):
+        failed = self.card('格式失败', 5)
+        deferred = self.card('业务阻断', 5)
+        for card in (failed, deferred):
+            self.assign(card, work='done')
+        self.assign(failed, 'planning', 'done', receipt=planning.RETRY_PREFIX + json.dumps(
+            {'flow': self.flow(failed), 'reason': '连续校验失败'}, ensure_ascii=False))
+        self.accepted(deferred, delivered=-1, decision='暂缓')
+        self.save_pool()
+        result = self.run_bridge([failed, deferred])
+        self.assertEqual([item['topic']['flow'] for item in result['items']], [self.flow(failed)])
 
 
 if __name__ == '__main__':
