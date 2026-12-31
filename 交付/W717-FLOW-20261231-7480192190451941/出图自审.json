@@ -1,0 +1,288 @@
+{
+  "version": "xhs-design-engine-v2",
+  "selection": {
+    "3A": {
+      "grades": {
+        "content_type": 5,
+        "tone": 5,
+        "density": 5,
+        "assets": 5
+      },
+      "evidence": "原卡上部棕色粗题、中部凸起蓝夹层托白页；可迁移层次而无须借用照片、夹子或纹理。",
+      "treatment": "先读暖纸顶部棕墨题与 README 归因，再读白活页四条同权例子与不排序限定，最后读页外的核验边界。"
+    },
+    "2E": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 3,
+        "assets": 4
+      },
+      "evidence": "蓝白05上右的巨大数字和蓝球使数字先占视觉；放大 6 会压住四个例子非完整清单的限定。",
+      "treatment": "以巨大的 6 做中轴，再读其下小字说明；不取。"
+    },
+    "1F": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 4,
+        "assets": 4
+      },
+      "evidence": "Demo征集1用黑底、中心物件和外圈多个小窗；容易让四项被误读成一个模型操作界面。",
+      "treatment": "先从中央极客主窗入场，再读四周批注；不取。"
+    }
+  },
+  "selected": "3A",
+  "selection_scores": {
+    "3A": 20,
+    "2E": 13,
+    "1F": 14
+  },
+  "reference": {
+    "path": "交接包-20261230/小红书卡片风格参考/风格3_浅色拼贴手帐_03_存档创造瞬间4.jpg",
+    "region": "1080×1440 原参考：上段棕墨编号题头 x=240–815、y=55–195；中段蓝夹层、白活页和贴在内容角上的编号 x=124–1079、y=278–1000。",
+    "rules": [
+      "保留暖米底与棕墨粗字，底色为本地自制纯色；无生成纹理。",
+      "蓝夹层和外露蓝纸肩托住近白活页，四枚同权蓝方点不编号、不连线。",
+      "纸夹、人物、照片与原图装饰不入稿，侧重中文断词、手机尺寸的主次与色对比。"
+    ],
+    "avoid": "不用旧图、参考照片、夹具、绳结、底纹或认证标记。无六步轴线或顺序暗示，无实测界面。"
+  },
+  "design": {
+    "purpose": "让读者区分项目披露了哪些融合前检查，与哪些效果尚不能判断。",
+    "disclosure": "只用同提交 README 正式锚点，列出的四项不是六门逐序，不是独立实测。",
+    "pages": 1,
+    "page_count_reason": "四个并列例子与验证边界同屏能读完；拆页或加编号容易误读为流程。",
+    "decision": "锁 3A 暖纸棕墨与可见蓝夹层，近白活页仅用同权蓝方点列举例子；不画流程。"
+  },
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "9062d2070a599b6e7c2db0cb1bd7f8a6219fe8b87e95c65ce7153f03397117fa",
+        "reference_path": "交接包-20261230/小红书卡片风格参考/风格3_浅色拼贴手帐_03_存档创造瞬间4.jpg",
+        "image_sha256": [
+          "cb61bcfe122aac325e983f4b9c1665341e35457c3ed3d738ea616a5f297ad718"
+        ],
+        "blockers": [],
+        "similarity_observations": {},
+        "cards": [
+          {
+            "page": 1,
+            "match": {
+              "result": "pass",
+              "evidence": "对照锁定 3A 实图上段棕墨和中段蓝纸肩、白活页。新版保留可见蓝色纸肩和托层；四项改同权并列，区别旧 W687 的六节点中轴、W719 左右对照和 W718 黑窗条件分支。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "360 px 先读棕墨题与两行归因，再读活页内四个无编号条目；默认拒绝式、LoRA 与长的基座模板项不拆。例子非顺序在同一活页下方，结尾两行和 Logo 不挤。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "1080×1440 全幅暖米色为自制 CSS，原图未见纸纹或叠入参考原件。蓝签与条目对齐，源只嵌项目原版浅底标志、Noto 字体，左下图形和 YoSoAi 完整。逐字核 W717 定稿与正式 README L5，不保留旧逐门分工或训练测试数字。"
+            }
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "cb61bcfe122aac325e983f4b9c1665341e35457c3ed3d738ea616a5f297ad718",
+            "presence": "none",
+            "evidence": "原尺寸只含文字、平面蓝白层、矩形条和项目标志。",
+            "objects": [],
+            "no_object_reason": "活页仅是平面分层版式，不描绘具象夹具、人物、机器或截图。"
+          }
+        ],
+        "preview_360_sha256": "dbc0396c68bfd0aaf59034f62e504c1fe49ece27581dd42e35919b402324bb4d",
+        "rights_evidence": {
+          "work": "W717",
+          "pages": [
+            1
+          ],
+          "source_sha256": "c0dd4104d1967c81e9b92d3e7cce0003413c2923af689a4825051acb21cf859e",
+          "copy_sha256": "b650ede850b86ce9091c5bf11fdfdaebe3ba13e022f8746700089f7f46f2ca2b",
+          "background": {
+            "definition": "background:#f5ecd8",
+            "sha256": "a2a149525ed688e8f51f6e1ee2270e66279ecf19bbc411f1efbbd7dd02526dfc",
+            "basis": "本工单自制 CSS 色值，覆盖正式成品用途，无需第三方图像授权。"
+          },
+          "logo": {
+            "source": "data/ai-design-engine/远朔标志/浅底-完整YoSoAi.png",
+            "sha256": "a29d93abb2058970f89f12a2be76a56fda3217fce7f9fe76276c4762a71d782a",
+            "basis": "项目指定原版浅底组合标志，依品牌规则使用。"
+          },
+          "fonts": [
+            {
+              "source": "NotoSansCJKsc-Bold.otf",
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "basis": "官方 Noto Sans CJK SC 原件；SIL OFL 1.1 原文及版权随源保留。"
+            },
+            {
+              "source": "NotoSansCJKsc-Regular.otf",
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "basis": "官方 Noto Sans CJK SC 原件；SIL OFL 1.1 原文及版权随源保留。"
+            },
+            {
+              "source": "OFL-1.1.txt",
+              "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "basis": "官方 Noto Sans CJK SC 原件；SIL OFL 1.1 原文及版权随源保留。"
+            }
+          ],
+          "reference": {
+            "path": "交接包-20261230/小红书卡片风格参考/风格3_浅色拼贴手帐_03_存档创造瞬间4.jpg",
+            "sha256": "21c6c02dec3b854b661717b0b506617d7709bd82995506d10052f408dd487863",
+            "purpose": "内部对照，不入图"
+          },
+          "findings": [
+            "W709-FACT-01：仅绑定 W722 审定的 README 最小披露。",
+            "W709-RIGHTS-02：移除旧共用底纹，暖米纯色重做，旧包只读。"
+          ],
+          "evidence": {
+            "claim_ref": "claim-rss-auto-961cdd4baa28e6461d24d725:announcement@1",
+            "sha256": "bb8780d9a2f7c18e93eb3067ed876a1bb88e87e74caf0de5b07e3a1b51feed1a",
+            "locator": "正式 README 摘录 L5；L6 及审计技能原文不用于正文或图卡。"
+          }
+        }
+      }
+    ]
+  },
+  "rendered": {
+    "snapshot": "9062d2070a599b6e7c2db0cb1bd7f8a6219fe8b87e95c65ce7153f03397117fa",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "cb61bcfe122aac325e983f4b9c1665341e35457c3ed3d738ea616a5f297ad718"
+      }
+    ],
+    "selection_scores": {
+      "3A": 20,
+      "2E": 13,
+      "1F": 14
+    },
+    "selected": "3A",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W719",
+          "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+        },
+        {
+          "work": "W718",
+          "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+        },
+        {
+          "work": "W672",
+          "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+        },
+        {
+          "work": "W654",
+          "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+        },
+        {
+          "work": "W650",
+          "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+        },
+        {
+          "work": "W637",
+          "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W719",
+          "by_page": [
+            0.423
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W718",
+          "by_page": [
+            0.631
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W672",
+          "by_page": [
+            0.42
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W654",
+          "by_page": [
+            0.419
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W650",
+          "by_page": [
+            -0.014
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W637",
+          "by_page": [
+            0.268
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "plans": [
+    {
+      "task": "说明默认不放行的六门筛查，识别 README 披露的四个例子和验证边界。",
+      "question": "融合前新增什么，项目方实际列举哪些检查？",
+      "must_read": "融合前筛查：没过就不放行",
+      "relation": "四项是并列例子，既不是全部也不意味着顺序。自动路由选求解器，不等于审计通过。",
+      "disclosure": "同提交 README，没有独立实测、安全或融合成效保证。",
+      "check_360": "标题完整，LoRA 整词可见，样例、非顺序限定，以及窗外边界清楚。",
+      "style_rule": "3A 棕墨暖米、蓝色夹层与近白活页；暖米为原创 CSS 纯色。",
+      "composition": "先读左上棕墨和归因，向下看蓝夹层托举的单页四条列表，再看页外边界及左下完整标志。"
+    }
+  ],
+  "diversity": {
+    "concept": "暖米底棕标题后进同一蓝白活页，四条同权只说明范围，并将边界贴近例子。",
+    "recent": [
+      {
+        "work": "W719",
+        "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+      },
+      {
+        "work": "W718",
+        "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+      },
+      {
+        "work": "W672",
+        "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+      },
+      {
+        "work": "W654",
+        "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+      },
+      {
+        "work": "W650",
+        "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+      },
+      {
+        "work": "W637",
+        "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+      }
+    ],
+    "contrasts": {
+      "W719": "深藏青三组蓝白左右成对比方法，本卡暖米与单页夹层只纵读四个同权例子，无二选一。",
+      "W718": "黑底青签后的单窗先读 None 后分支，本卡无条件分支，仅呈现正式材料明举例子。",
+      "W672": "主要信息靠左加右下玻璃物件，本图主要信息由整张活页承托，右下无主物。",
+      "W654": "冷色媒介图用文件名、时间轴或阶段；本卡没有时间和节点，由暖底起读进入同权题项。",
+      "W650": "黑底纵向箭头强调动作先后；本卡不连线、不编号或排步骤。",
+      "W637": "酒红区汇聚两路检索；本卡没有方向、汇流或流程结果。"
+    }
+  }
+}

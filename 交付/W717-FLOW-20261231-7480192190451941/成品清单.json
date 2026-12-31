@@ -1,0 +1,121 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261231-7480192190451941",
+      "work_ref": "#W717",
+      "planning_work": "#W683",
+      "angle_ref": "event-angle-aebadc2c93ea05869845b253@4902262397016"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 918,
+        "sha256": "03583d8d0fefd360a0c20ff43f46540cd7eccdbc2664e25125b0574a4f43a622"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 1402,
+        "sha256": "bf74dd244212b32ef5f8bfe2cc18444d72b1048dd22e22ff06c546b4aa9e79f4"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 148435,
+        "sha256": "cb61bcfe122aac325e983f4b9c1665341e35457c3ed3d738ea616a5f297ad718",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 11973,
+        "sha256": "486338d7fb2ce00f2a9801b2860985011439382a2b9f4bd068acc6b446e1f679"
+      },
+      {
+        "path": "排版源.html",
+        "bytes": 44646984,
+        "sha256": "c0dd4104d1967c81e9b92d3e7cce0003413c2923af689a4825051acb21cf859e"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Uni-merge披露融合前六门筛查",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-design-engine-v2/3A",
+    "card_titles": [
+      "融合前筛查：没过就不放行"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-design-engine-v2",
+      "style": "3A",
+      "use": "内部风格对照"
+    },
+    "render_source_file": "排版源.html"
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-961cdd4baa28e6461d24d725:announcement@1",
+        "claim": "inclusionAI 在 Uni-merge 本次主分支更新的 README 中称，新增的 Pre-Merge Expert Audit & Solver Router 包含技能文件和三个命令行工具，提供默认拒绝式六门筛查，包括 LoRA 目标检查、权重变化范数、基础模型模板格式漂移冒烟测试及自动求解器路由。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "inclusionAI",
+        "source_title": "feat(skills): add 6-gate expert-premerge-audit skill, CLIs, and solver router",
+        "source_url": "https://github.com/inclusionAI/Uni-merge/commit/a7df84543a0bdd92a4887f44e6de9dd1f5728cc3",
+        "source_locator": "- `[2026-12-31]` **`Pre-Merge Expert Audit & Solver Router`** (`SKILL.md` + 3 CLIs): fail-closed 6-Gate screening (LoRA target check, ΔW norm, Base-template format-drift smoke test & auto solver routing) — [Audit Skill ↗](skills/expert-premerge-audit/SKILL.md)",
+        "source_sha256": "bb8780d9a2f7c18e93eb3067ed876a1bb88e87e74caf0de5b07e3a1b51feed1a",
+        "source_published_at": "2026-12-30T23:06:44+00:00",
+        "source_ref": "source-rss-auto-961cdd4baa28e6461d24d725:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-961cdd4baa28e6461d24d725:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2027-01-02T23:06:44+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-961cdd4baa28e6461d24d725:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass",
+    "formal_rework": {
+      "round": 1,
+      "from_manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0"
+    }
+  }
+}
