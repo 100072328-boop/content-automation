@@ -67,14 +67,24 @@ def check_approvals(draft, rendered):
     protocol = draft["xhs_visual"]
     approvals = protocol.get("approvals")
     if not isinstance(approvals, dict):
-        raise ValueError("等待当前稿件的页数、样图和终审确认")
+        raise ValueError("等待当前稿件的样图和终审确认")
     images = [image["sha256"] for image in rendered["images"]]
-    split, sample, final = (approvals.get(stage) for stage in ("split", "sample", "final"))
-    refs = [require_text(approval, "user_ref") for approval in (split, sample, final)]
+    sample, final = (approvals.get(stage) for stage in ("sample", "final"))
+    refs = [require_text(approval, "user_ref") for approval in (sample, final)]
+    design = protocol["design"]
+    if "pages" in design:
+        pages = design["pages"]
+    else:
+        # Historical drafts store the page count only in a separate confirmation.
+        split = approvals.get("split")
+        if not isinstance(split, dict):
+            raise ValueError("须记录本稿按内容确定的页数")
+        refs.append(require_text(split, "user_ref"))
+        pages = split.get("pages")
     if len(set(refs)) != len(refs):
-        raise ValueError("页数、样图与终审须分别记录对应的用户回复")
-    if type(split.get("pages")) is not int or split["pages"] != len(images):
-        raise ValueError("交付张数与用户确认的张数不一致")
+        raise ValueError("各确认阶段须分别记录对应的用户回复")
+    if type(pages) is not int or pages < 1 or pages != len(images):
+        raise ValueError("交付张数与本稿确定的页数不一致")
     page = sample.get("page")
     if type(page) is not int or not 1 <= page <= len(images) or sample.get("sha256") != images[page - 1]:
         raise ValueError("代表样图未确认或已修改，须核对本版样图")

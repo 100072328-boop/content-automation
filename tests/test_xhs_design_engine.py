@@ -83,6 +83,21 @@ class XhsDesignEngineTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "参考及哈希"):
                     xhs_visual.approved_review(draft, paths)
                 reference.write_bytes(b"synthetic reference identity")
+                xhs_visual.approved_review(draft, paths)  # Historical split confirmation.
+
+                protocol["design"]["pages"] = 6
+                protocol["approvals"].pop("split")
+                with self.assertRaisesRegex(ValueError, "交付张数"):
+                    xhs_design_engine.check_approvals(draft, rendered)
+                protocol["design"]["pages"] = 7
+                rendered, _ = xhs_visual.inspect(draft, paths)
+                protocol["review"]["rounds"][0]["snapshot"] = rendered["snapshot"]
+                final = protocol["approvals"]["final"]
+                final["snapshot"] = rendered["snapshot"]
+                final.pop("user_ref")
+                with self.assertRaisesRegex(ValueError, "user_ref"):
+                    xhs_visual.approved_review(draft, paths)
+                final["user_ref"] = "fixture-final"
                 graphic_delivery.write_package(
                     package, "ai-b2b-pilot", "FLOW-fixture", "W2", item, draft,
                     card_images=paths, draft_path=draft_path,

@@ -164,7 +164,7 @@ def validate(draft, item, *, page_count=None):
     from .graphic_delivery import content
     title, note, cards = content(draft, item, design_engine=page_count is not None)
     if page_count is not None and len(cards) != page_count:
-        raise ValueError(f"主编终稿必须与用户确认的 {page_count} 页一致")
+        raise ValueError(f"主编终稿必须与本稿确定的 {page_count} 页一致")
     if problem := text_problem(title, note):
         raise ValueError(f"小红书文案未通过交付检查：{problem}")
     if not reporting_attribution(title, note, item.get("reporting_publisher")):
@@ -389,8 +389,8 @@ def produce(root, item, call=request, *, page_count=None):
     format_rule = FORMAT
     if page_count is not None:
         if type(page_count) is not int or page_count < 1:
-            raise ValueError("已确认页数须为正整数")
-        format_rule = FORMAT.replace("图卡1–6张", f"严格按已确认的 {page_count} 页拆解")
+            raise ValueError("图文页数须为正整数")
+        format_rule = FORMAT.replace("图卡1–6张", f"严格按本稿确定的 {page_count} 页拆解")
         format_rule += "\n按披露边界组织各页的独立信息任务，封面概括核心主张，内页按需要区分主张、机制、验证边界与阅读方法。禁止逐段复述。"
     materials = evidence_input(root, item)
     query = json.dumps({key: value for key, value in materials.items() if key != "evidence"}, ensure_ascii=False)
@@ -587,7 +587,7 @@ def main():
     make = actions.add_parser("produce")
     make.add_argument("--flow", required=True)
     make.add_argument("--work", required=True)
-    make.add_argument("--pages", type=int, help="由用户确认的小红书设计引擎页数")
+    make.add_argument("--pages", type=int, help="按内容确定的小红书设计引擎页数")
     args = parser.parse_args()
     try:
         if args.action == "references":

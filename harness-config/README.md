@@ -6,7 +6,7 @@
 
 AI 主线规则的仓库配置为 `config/ai-editorial-focus.json`。发布规则时将它复制到 `ContentTopicReview/config/ai-editorial-focus.json`，供本机后台复核运行器读取，并运行 `python3 -B -m opsloop.editorial_handoff maintain` 复核并更新正式题池。
 
-当前普通小红书图文由 C03 调用 `python3 -B -m opsloop.editorial_copy produce --flow <FLOW> --work <W编号>`。写作及独立终审使用 `editorial-sol.patch.yml` 固定现有 GPT‑6.2 Sol 和 Medium，案例在 `config/editorial-examples.json`。同一工单和事实版本可复用已审文字。按日期启用的本机 `data/editorial-copy/enabled.json` 记录毫秒边界，其中的 `assignments_from_ms` 决定新工单必须附有匹配的主编定稿。小红书新稿按《小红书AI设计引擎运行规则.md》先确认页数并传入 `--pages`。本机 `data/ai-design-engine/启用.json` 记录新制作工单生效边界。引擎素材、参考清单、品牌原件和试样随本地数据备份，恢复时配置相同目录及本机生图能力。C05 按清单中的引擎版本复核。
+当前普通小红书图文由 C03 调用 `python3 -B -m opsloop.editorial_copy produce --flow <FLOW> --work <W编号>`。写作及独立终审使用 `editorial-sol.patch.yml` 固定现有 GPT‑6.2 Sol 和 Medium，案例在 `config/editorial-examples.json`。同一工单和事实版本可复用已审文字。按日期启用的本机 `data/editorial-copy/enabled.json` 记录毫秒边界，其中的 `assignments_from_ms` 决定新工单必须附有匹配的主编定稿。小红书新稿按《小红书AI设计引擎运行规则.md》由 C03 按内容自主确定页数并传入 `--pages`，样图和整套稿仍由用户确认。本机 `data/ai-design-engine/启用.json` 记录新制作工单生效边界。引擎素材、参考清单、品牌原件和试样随本地数据备份，恢复时配置相同目录及本机生图能力。C05 按清单中的引擎版本复核。
 
 本机回滚备份存放在 `备份/20261230-创作质量专项`。需要回退时先备份并移走 `data/editorial-copy/enabled.json`，再从备份恢复相应 Bot 的说明。保留 schema 2 策划回执读取能力，直到已交接的新版工单处理完。已核实的纠错文本由 `python3 -B -m opsloop.editorial_copy learn --file <记录.json>` 登记。记录文件和各工单的审稿结果进入本机 `data/editorial-copy/`。
 
