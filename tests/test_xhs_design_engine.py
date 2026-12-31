@@ -10,7 +10,7 @@ from opsloop import graphic_delivery, quality_receipt, xhs_design_engine, xhs_vi
 
 
 class XhsDesignEngineTest(unittest.TestCase):
-    def test_confirmed_seven_card_package_keeps_source_and_review(self):
+    def test_seven_card_package_keeps_source_and_review(self):
         with TemporaryDirectory() as work:
             root = Path(work).resolve()
             reference = root / "reference.png"
@@ -88,7 +88,7 @@ class XhsDesignEngineTest(unittest.TestCase):
                 protocol["design"]["pages"] = 6
                 protocol["approvals"].pop("split")
                 with self.assertRaisesRegex(ValueError, "交付张数"):
-                    xhs_design_engine.check_approvals(draft, rendered)
+                    xhs_design_engine.check_delivery(draft, rendered)
                 protocol["design"]["pages"] = 7
                 with self.assertRaisesRegex(ValueError, "三个不同风格"):
                     xhs_visual.inspect(draft, paths, history=[])
@@ -102,12 +102,14 @@ class XhsDesignEngineTest(unittest.TestCase):
                     card["visual_plan"]["composition"] = f"测试第 {index} 页的独立构图"
                 rendered, _ = xhs_visual.inspect(draft, paths, history=[])
                 protocol["review"]["rounds"][0]["snapshot"] = rendered["snapshot"]
-                final = protocol["approvals"]["final"]
-                final["snapshot"] = rendered["snapshot"]
-                final.pop("user_ref")
-                with self.assertRaisesRegex(ValueError, "user_ref"):
+                # Current drafts run through the full delivery path without user review.
+                del protocol["approvals"]
+                audit = xhs_visual.approved_review(draft, paths, history=[])
+                self.assertNotIn("approvals", audit)
+                draft["note"] += "未经自审的修改。"
+                with self.assertRaisesRegex(ValueError, "本版实图"):
                     xhs_visual.approved_review(draft, paths, history=[])
-                final["user_ref"] = "fixture-final"
+                draft["note"] = draft["note"].removesuffix("未经自审的修改。")
                 repeated = [{"work": "W9", "manifest_sha256": "fixture", "images": [paths[0]]}]
                 protocol["diversity"]["recent"] = [{"work": "W9", "manifest_sha256": "fixture"}]
                 protocol["diversity"]["contrasts"] = {"W9": "声称不同但实际用了同一张封面"}
