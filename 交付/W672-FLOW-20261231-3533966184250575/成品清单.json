@@ -1,0 +1,128 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261231-3533966184250575",
+      "work_ref": "#W672",
+      "planning_work": "#W671",
+      "angle_ref": "rss-angle-auto-efe5aa283add3f0c01d025a3@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1268,
+        "sha256": "cb65a7c4998953291b53c331f8a62ab9b1e02d845dab3708bc0c561f0a4eff30"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 1851,
+        "sha256": "7ea46a7c65ec2f838b9af9697d188a20d124ac7aecd90e1bd33eef5f9621b403"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 874094,
+        "sha256": "e74b2af19c8030f9a4420b1226949f932cf74e5834c2278f955a5b67f55d0b37",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "card-02.png",
+        "bytes": 986340,
+        "sha256": "efb97213bc68d64d5e40ee8ebef0490d71ccc14f9e7a96843f2e31f925b70549",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 9592,
+        "sha256": "cfeaab6d75844d092958f96ddcb523b8cfd8dda5bb35b84ea1e7d8ebb12a6b66"
+      },
+      {
+        "path": "排版源.html",
+        "bytes": 3932992,
+        "sha256": "d081c76e50d93a0c440e562c1f2d265d48db70540bb984e8d001acfccedc205f"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "AWS介绍用Quick做反馈表单",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png",
+      "card-02.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-design-engine-v2/4B",
+    "card_titles": [
+      "AWS介绍\n用Quick做\n反馈表单",
+      "先做表单和汇总页\n再加场次筛选"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-design-engine-v2",
+      "style": "4B",
+      "use": "内部风格对照"
+    },
+    "render_source_file": "排版源.html"
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-efe5aa283add3f0c01d025a3:announcement@1",
+        "claim": "AWS 在工作坊回顾中称，参与者注册了 AWS Quick 免费网页版，并在自学工作坊中各自构建了 Quick 应用。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "Amazon Web Services",
+        "source_title": "From first sign-in to working app: AWS Quick User Group – Bengaluru | Amazon Web Services",
+        "source_url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+        "source_locator": "Attendees signed up for the free web version of AWS Quick and worked through the self-paced AWS Quick workshop. Each participant built their own Quick app during the session. Here’s a simple example of the kind of app you can build in that time: an event feedback app. You",
+        "source_sha256": "999761a68aa6421170e5ae5f400779d3e6797e1bf6da37f2b099bb6795a2c2d2",
+        "source_published_at": "2026-12-30T16:30:52+00:00",
+        "source_ref": "source-rss-auto-efe5aa283add3f0c01d025a3:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-efe5aa283add3f0c01d025a3:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2027-01-02T16:30:52+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-efe5aa283add3f0c01d025a3:announcement@1"
+      ],
+      "card-02.png": [
+        "claim-rss-auto-efe5aa283add3f0c01d025a3:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass"
+  }
+}
