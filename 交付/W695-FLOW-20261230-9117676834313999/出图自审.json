@@ -1,0 +1,238 @@
+{
+  "version": "xhs-design-engine-v2",
+  "selection": {
+    "1F": {
+      "grades": {
+        "content_type": 5,
+        "tone": 5,
+        "density": 5,
+        "assets": 5
+      },
+      "evidence": "Demo征集2上半部的细边大窗口、青色标题签与边缘像素适合两个代码定位，中文解释可读。",
+      "treatment": "青签定题，注释窗内先读共用条件，再按行读两个条件分支。"
+    },
+    "2D": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 4,
+        "assets": 3
+      },
+      "evidence": "蓝白04上排中间是白场中央符号、下接小字，醒目但两个改动易被合成一个功能，也容易与本批对照撞型。",
+      "treatment": "上方居中双行题，中部并置两件蓝色功能符号，读者从横向比较进入下方总注。"
+    },
+    "3C": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 4,
+        "assets": 4
+      },
+      "evidence": "浅色10上排中间叠纸与胶带层次有阅读线索，但漂浮纸张会压缩两个技术例外的行宽。",
+      "treatment": "标题放下部，第一眼先看偏上的错峰浅蓝纸与米白纸，沿纸面斜线看两处短批注，再向下读总标题。"
+    }
+  },
+  "selected": "1F",
+  "selection_scores": {
+    "1F": 20,
+    "2D": 13,
+    "3C": 14
+  },
+  "reference": {
+    "path": "交接包-20261230/小红书卡片风格参考/风格1_黑底霓虹科技_09_Demo征集2.jpg",
+    "region": "1080×1443 原参考上半部 x=0–1080、y=0–725：左上青签与黑粗字、近白横窗；灰阶像素移至成品底缘",
+    "rules": [
+      "近纯黑场上突出顶端亮青实底、黑粗字的错阶主签。",
+      "近白直角通栏窗承托共用触发条件，下方两条条件各接自己的处理。",
+      "低对比灰阶像素只在底缘；不复制参考原图、标志、活动文案或界面控件。"
+    ],
+    "avoid": "不复制参考品牌、活动文字、照片、窗口按钮或装饰。画面明确是代码改动释义，不出现伪代码、假的 GitHub 界面或跨改动箭头。"
+  },
+  "design": {
+    "purpose": "用单张解释 Gemma-4 层类型缺失的补查规则。",
+    "disclosure": "只转述 inclusionAI 的 SMB 适配提交，非原代码截图、首发、因果复现或实测。",
+    "pages": 1,
+    "page_count_reason": "两个互斥分支共享一个触发条件，同屏才能直接看清「否则」；正文另讲计算设备，不加页。",
+    "decision": "沿用已复检的 1F 青签和近白注释窗，将旧版两个改动替换为一处判断的两个条件分支。"
+  },
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "9b52031314773322dc205ba0c284a1158a3595775355f700abe7ba7a9f8e6df1",
+        "image_sha256": [
+          "4a1f64f4d5361d78d100b3db42f1cadaba802bc042306c40669ced892bfbee9d"
+        ],
+        "reference_path": "交接包-20261230/小红书卡片风格参考/风格1_黑底霓虹科技_09_Demo征集2.jpg",
+        "blockers": [],
+        "similarity_observations": {},
+        "cards": [
+          {
+            "page": 1,
+            "match": {
+              "result": "pass",
+              "evidence": "1F 参考上半部的实青黑字主签、近黑场和近白窗头在原图对应；灰阶纹理收在底缘。图面从两处改动改为单一触发条件下的两个分支，与双栏求解器比较和六节点路线不同。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "360 px 先读青签、触发条件，再读两个编号。None、layer_types、is_sliding 不断词；两枚行内箭头指本条动作，不连接两行。题头及窗外限定无截断。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "原图逐字核对正式主编定稿与证据第45–54行；窗外保留未附运行验证，左下完整原版图形和 YoSoAi；非截图或实测。"
+            }
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "4a1f64f4d5361d78d100b3db42f1cadaba802bc042306c40669ced892bfbee9d",
+            "presence": "none",
+            "evidence": "逐看原图，只有字、注释框、色签和不具象像素纹理。",
+            "objects": [],
+            "no_object_reason": "代码逻辑释义没有设备、人物或其他具象对象。"
+          }
+        ]
+      }
+    ]
+  },
+  "rendered": {
+    "snapshot": "9b52031314773322dc205ba0c284a1158a3595775355f700abe7ba7a9f8e6df1",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "4a1f64f4d5361d78d100b3db42f1cadaba802bc042306c40669ced892bfbee9d"
+      }
+    ],
+    "selection_scores": {
+      "1F": 20,
+      "2D": 13,
+      "3C": 14
+    },
+    "selected": "1F",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W688",
+          "manifest_sha256": "a9e76c26e8ca5819ddef56e3b59e52da7579c875d807cbc5bb01f2c0e1907d4a"
+        },
+        {
+          "work": "W687",
+          "manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0"
+        },
+        {
+          "work": "W672",
+          "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+        },
+        {
+          "work": "W654",
+          "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+        },
+        {
+          "work": "W650",
+          "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+        },
+        {
+          "work": "W637",
+          "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W688",
+          "by_page": [
+            -0.011
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W687",
+          "by_page": [
+            0.411
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W672",
+          "by_page": [
+            0.388
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W654",
+          "by_page": [
+            0.277
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W650",
+          "by_page": [
+            0.246
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W637",
+          "by_page": [
+            0.104
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "plans": [
+    {
+      "task": "解释层类型缺失时的补查条件。",
+      "question": "层属性未给出类型，工具如何补查？",
+      "must_read": "RoPE修复：层类型如何补齐",
+      "relation": "共用触发条件为 None；先看索引及配置是否可用，仅不能按配置查时再看滑动标记（若有）。",
+      "disclosure": "归因 inclusionAI 提交，不是原代码截屏、实际运行结果或性能测试。设备改动留正文。",
+      "check_360": "先读标题再读触发条件，None、layer_types、is_sliding 不断行，两个分支的条件与动作对应。",
+      "style_rule": "锁 1F 黑场、青底黑字与近白窗，底边灰阶纹理。",
+      "composition": "左上错阶青签，近白窗头下先读共用条件，再纵向对齐两条条件与动作，无跨行箭头。"
+    }
+  ],
+  "diversity": {
+    "concept": "上部亮青错阶题签，下部只展开同一层类型触发条件的两个分支，各有行内动作。",
+    "recent": [
+      {
+        "work": "W688",
+        "manifest_sha256": "a9e76c26e8ca5819ddef56e3b59e52da7579c875d807cbc5bb01f2c0e1907d4a"
+      },
+      {
+        "work": "W687",
+        "manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0"
+      },
+      {
+        "work": "W672",
+        "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+      },
+      {
+        "work": "W654",
+        "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+      },
+      {
+        "work": "W650",
+        "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+      },
+      {
+        "work": "W637",
+        "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+      }
+    ],
+    "contrasts": {
+      "W688": "其两列是不同方法，在三组色块各自同维比较；本页先看共用触发条件，再看上下两条条件与动作。",
+      "W687": "其蓝纸托暖白六节点流程；本卡为黑场近白窗，独立判断条件，不是六关路线。",
+      "W672": "两张以左上粗题、配左文和右下玻璃实物；本卡正中全宽平面批注主导，右下没有主物。",
+      "W654": "三张浅蓝以双文件名、时间轴或阶段组合为主；本卡不展示输入文件、时间或阶段轴，仅从定位横读到各行注。",
+      "W650": "深底封面把口述、建模、发送沿纵向箭头贯穿；本卡两处独立，不画上下连接，不做流程。",
+      "W637": "中段酒红面板画两路检索汇进同一候选节点；本卡两个注释没有共同汇点。"
+    }
+  }
+}

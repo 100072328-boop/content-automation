@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-27T21:06:11+08:00",
+  "updated_at": "2026-12-31T20:24:15+08:00",
   "records": [
     {
       "work_ref": "W221",
@@ -131,6 +131,151 @@
       ],
       "order_control": {
         "old_work_ref": "W572",
+        "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
+    },
+    {
+      "work_ref": "W687",
+      "flow_ref": "FLOW-20261231-7480192190451941",
+      "angle_ref": "event-angle-aebadc2c93ea05869845b253@4902262397016",
+      "delivery_dir": "交付/W687-FLOW-20261231-7480192190451941",
+      "title": "Uni-merge披露融合前六关",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "evidence": {
+        "manifest": "交付/W687-FLOW-20261231-7480192190451941/成品清单.json",
+        "manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0",
+        "quality_receipt": "data/quality-receipts/W709-7eeb3eeef8cbd31622321ac737b2fe9573c9c0361942650687638bbb99cdc9e2.json",
+        "quality_receipt_sha256": "7eeb3eeef8cbd31622321ac737b2fe9573c9c0361942650687638bbb99cdc9e2",
+        "supporting_works": ["W712", "W714"],
+        "source_document": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/a7df84543a0bdd92a4887f44e6de9dd1f5728cc3/skills/expert-premerge-audit/SKILL.md",
+        "source_document_sha256": "6e992d9d15b0af8a036819bc65398c7dcd6c4d444673d6f2ba6ec98aaaeabf00",
+        "source_document_use": "历史补证，未绑定 W717 正式证据；不得用于本次正文或图卡事实",
+        "scope_review_work": "W722",
+        "active_claim_ref": "claim-rss-auto-961cdd4baa28e6461d24d725:announcement@1",
+        "planning_work": "W683"
+      },
+      "findings": [
+        {
+          "check": "fact_scope",
+          "state": "fail",
+          "detail": "W709-FACT-01（C03，按 W722 审定收窄）：仅以现行正式绑定的 inclusionAI 同提交 README 为事实来源。保留新增一个融合前审计技能和三个 CLI、默认拒绝式六门筛查，以及 README 明列的四个示例：LoRA 目标检查、权重变化范数、基座模板格式漂移冒烟测试、自动求解器路由。四个示例不是完整六门顺序，路由只指选择机制。正文和图卡一并删除逐门顺序、第三及第六门分工、来源与许可核查细目、权重键与特殊标记及视觉组件、CPU 流式与按层 Frobenius 及余弦指标、六条提示词和多模态加测、异常及处置分级、候选池、校准、预演与签核等未绑定细节。仅写发布方披露的设计，不写成实测、性能排名、稳定版发布、安全或许可保证，也不保证融合效果。W712/W714 保留历史，不作本单正式依据。"
+        },
+        {
+          "check": "asset_rights",
+          "state": "fail",
+          "detail": "W709-RIGHTS-02（C03）：旧包三页共用米纸底纹缺可核的小红书发布用途许可。移除旧底纹，改用自制纯色暖米纸底或已明确许可的素材，记录来源及适用权限；保留 3A 蓝白活页层次。"
+        }
+      ],
+      "quality_record": {
+        "previous_receipt_work": "W709",
+        "previous_result_code": "QUALITY_UNVERIFIED",
+        "historical_receipt_preserved": true,
+        "current_release_qualified": false
+      },
+      "release_controls": {
+        "original_cards_reusable": false,
+        "old_visual_review_reusable": false,
+        "old_quality_receipt_reusable": false,
+        "publish_allowed": false,
+        "retirement_record": "config/graphic-retirements.json#discarded_works:W687"
+      },
+      "order_control": {
+        "old_work_ref": "W687",
+        "source_published_at": "2026-12-31T07:06:44+08:00",
+        "production_handoff_deadline_24h": "2027-01-01T07:06:44+08:00",
+        "publish_deadline_36h": "2027-01-01T19:06:44+08:00",
+        "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
+    },
+    {
+      "work_ref": "W695",
+      "flow_ref": "FLOW-20261230-9117676834313999",
+      "angle_ref": "event-angle-6ed0189c47c5920e926ab36a@67583080265698",
+      "delivery_dir": "交付/W695-FLOW-20261230-9117676834313999",
+      "title": "Gemma-4融合：RoPE层类型修复",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "evidence": {
+        "manifest": "交付/W695-FLOW-20261230-9117676834313999/成品清单.json",
+        "manifest_sha256": "87d65a89d888cd645dbd2d2bb1f978d124ab6d92e864be3dbdb04a9597733fd3",
+        "quality_receipt": "data/quality-receipts/W715-fe1fb745bd13dbf74c4570a776a4716b37078ec2779bc869306cc65f494863f2.json",
+        "quality_receipt_sha256": "fe1fb745bd13dbf74c4570a776a4716b37078ec2779bc869306cc65f494863f2",
+        "planning_work": "W692",
+        "previous_editorial_copy": "data/editorial-copy/W695.json",
+        "previous_editorial_copy_sha256": "d91b77a2fd37bbf9940f6df610671f8d1edc28e56ba1a26468f6b1cf7b6df450"
+      },
+      "findings": [
+        {
+          "check": "asset_rights",
+          "state": "fail",
+          "detail": "W715-RIGHTS-01（C03）：P1 底缘灰阶像素纹理无可核验的小红书正式发布用途授权。只移除该纹理，换可核权素材或本地 HTML/CSS 自制底色与渐变；保留 1F 黑底、青签、注释窗及正式主编定稿。旧版事实、版式、品牌和结构未见阻断，新 PNG 仍须逐页实图自审并由 C05 独立复检。"
+        }
+      ],
+      "quality_record": {
+        "previous_receipt_work": "W715",
+        "previous_result_code": "QUALITY_UNVERIFIED",
+        "historical_receipt_preserved": true,
+        "current_release_qualified": false
+      },
+      "release_controls": {
+        "original_cards_reusable": false,
+        "old_visual_review_reusable": false,
+        "old_quality_receipt_reusable": false,
+        "publish_allowed": false,
+        "retirement_record": "config/graphic-retirements.json#discarded_works:W695"
+      },
+      "order_control": {
+        "old_work_ref": "W695",
+        "source_published_at": "2026-12-30T23:03:26+08:00",
+        "production_handoff_deadline_24h": "2026-12-31T23:03:26+08:00",
+        "publish_deadline_36h": "2027-01-01T11:03:26+08:00",
+        "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
+    },
+    {
+      "work_ref": "W688",
+      "flow_ref": "FLOW-20261230-5790831320913589",
+      "angle_ref": "rss-angle-auto-b243b841c3c9801e25a20d8d@1",
+      "delivery_dir": "交付/W688-FLOW-20261230-5790831320913589",
+      "title": "Uni-merge称两种方法共用入口",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "evidence": {
+        "manifest": "交付/W688-FLOW-20261230-5790831320913589/成品清单.json",
+        "manifest_sha256": "a9e76c26e8ca5819ddef56e3b59e52da7579c875d807cbc5bb01f2c0e1907d4a",
+        "quality_receipt": "data/quality-receipts/W716-91dfb53b39de8982e9ba9baf3ac679c6481fd991b8ea85faa46b3706be8423b5.json",
+        "quality_receipt_sha256": "91dfb53b39de8982e9ba9baf3ac679c6481fd991b8ea85faa46b3706be8423b5",
+        "planning_work": "W684"
+      },
+      "findings": [
+        {
+          "check": "asset_rights",
+          "state": "fail",
+          "detail": "W716-RIGHTS-01（C03）：P1–P2 共用藏青底纹缺可核的小红书正式发布用途授权。优先改用本地 HTML/CSS 自制的纯藏青底色或有明确发布许可的素材，不等待旧纹理补权；保留蓝白对照和原信息布局及事实边界，两页重新渲染、自审并送 C05 独立复检。"
+        }
+      ],
+      "quality_record": {
+        "previous_receipt_work": "W716",
+        "previous_result_code": "QUALITY_UNVERIFIED",
+        "historical_receipt_preserved": true,
+        "current_release_qualified": false
+      },
+      "release_controls": {
+        "original_cards_reusable": false,
+        "old_visual_review_reusable": false,
+        "old_quality_receipt_reusable": false,
+        "publish_allowed": false,
+        "retirement_record": "config/graphic-retirements.json#discarded_works:W688"
+      },
+      "order_control": {
+        "old_work_ref": "W688",
+        "source_published_at": "2026-12-30T23:39:18+08:00",
+        "production_handoff_deadline_24h": "2026-12-31T23:39:18+08:00",
+        "publish_deadline_36h": "2027-01-01T11:39:18+08:00",
         "new_order_status": "NOT_CREATED",
         "restore_old_order_publish_eligibility": false
       }

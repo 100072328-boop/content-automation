@@ -1,0 +1,121 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261230-9117676834313999",
+      "work_ref": "#W718",
+      "planning_work": "#W692",
+      "angle_ref": "event-angle-6ed0189c47c5920e926ab36a@67583080265698"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1697,
+        "sha256": "c689ad095ebd946140d10ecdf83f37c56ee32796dca2e8c7fa6666abf157ce12"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 2200,
+        "sha256": "658f6dd519df685358ba49beea32b7a3ac01604c6b9ad738b668ef6af98819eb"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 118928,
+        "sha256": "aacbaccf09e0e223eec8f75b99c57e4da9bd22b88ae936008b90af34eb043010",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 12258,
+        "sha256": "b5041354fd47205bb1f4e12166a9e66d870e65bfc7dcf2dd2c17d06ed14c4439"
+      },
+      {
+        "path": "排版源.html",
+        "bytes": 44657415,
+        "sha256": "412eb4db08f25a614528ce184a78ef19160977d8127beb5f88af9cb7be1c0443"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Gemma-4 RoPE适配修复",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-design-engine-v2/1F",
+    "card_titles": [
+      "Gemma-4 RoPE修复：层类型如何确定"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-design-engine-v2",
+      "style": "1F",
+      "use": "内部风格对照"
+    },
+    "render_source_file": "排版源.html"
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-90762a4a876ed6792554092c:announcement@1",
+        "claim": "inclusionAI 在提交信息中称，此次修复通过 layer_idx 处理 Gemma4 混合滑动与全注意力的 RoPE 问题。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "inclusionAI",
+        "source_title": "fix(gemma4): resolve hybrid sliding/full RoPE via layer_idx and document TR-CalibFlow & expert selection rules",
+        "source_url": "https://github.com/inclusionAI/Uni-merge/commit/f1492922ec35a34abf101b9367fd258d0e94a650",
+        "source_locator": "\"\"\"Refresh per-layer causal/sliding attention mask and RoPE for hybrid Gemma-4 layers.\"\"\"",
+        "source_sha256": "fe1461261a435154c0791e770603c8f02f7f3145821a766133b46d223d57d770",
+        "source_published_at": "2026-12-30T15:03:26+00:00",
+        "source_ref": "source-rss-auto-90762a4a876ed6792554092c:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-90762a4a876ed6792554092c:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2027-01-02T15:03:26+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-90762a4a876ed6792554092c:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass",
+    "formal_rework": {
+      "round": 1,
+      "from_manifest_sha256": "87d65a89d888cd645dbd2d2bb1f978d124ab6d92e864be3dbdb04a9597733fd3"
+    }
+  }
+}

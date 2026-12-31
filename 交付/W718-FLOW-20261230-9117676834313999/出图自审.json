@@ -1,0 +1,284 @@
+{
+  "version": "xhs-design-engine-v2",
+  "selection": {
+    "1F": {
+      "grades": {
+        "content_type": 5,
+        "tone": 5,
+        "density": 5,
+        "assets": 5
+      },
+      "evidence": "黑场、青签黑字、近白横窗，便于先读触发条件，再读条件分支，不引入装饰位。",
+      "treatment": "青签定题，注释窗内先读共用条件，再按行读两个条件分支。"
+    },
+    "2D": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 4,
+        "assets": 3
+      },
+      "evidence": "蓝白04上排中间是白场中央符号、下接小字，醒目但两个改动易被合成一个功能，也容易与本批对照撞型。",
+      "treatment": "居中题头、中央蓝色符号组先吸引视线，再俯读条件；本题没有需符号化的真实物件，不选。"
+    },
+    "3C": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 4,
+        "assets": 4
+      },
+      "evidence": "浅色10上排中间叠纸与胶带层次有阅读线索，但漂浮纸张会压缩两个技术例外的行宽。",
+      "treatment": "叠纸先行，斜向读批注后落到小题；长技术词和否则条件难保持连续，不选。"
+    }
+  },
+  "selected": "1F",
+  "selection_scores": {
+    "1F": 20,
+    "2D": 13,
+    "3C": 14
+  },
+  "reference": {
+    "path": "交接包-20261230/小红书卡片风格参考/风格1_黑底霓虹科技_09_Demo征集2.jpg",
+    "region": "原图 1080×1443 的 x=0–1080、y=0–725：左上青签、黑粗字、近白横窗。",
+    "rules": [
+      "近纯黑场上突出顶端亮青实底、黑粗字的错阶主签。",
+      "近白直角通栏窗承托共用触发条件，下方两条条件各接自己的处理。",
+      "去掉旧生成灰阶像素，底缘使用本地原创低对比 CSS 深灰渐变；不入参考素材。"
+    ],
+    "avoid": "不复制参考品牌、活动文字、照片、窗口按钮或装饰。画面明确是代码改动释义，不出现伪代码、假的 GitHub 界面或跨改动箭头。"
+  },
+  "design": {
+    "purpose": "用单张解释 Gemma-4 层类型缺失的补查规则。",
+    "disclosure": "只转述 inclusionAI 的 SMB 适配提交，非原代码截图、首发、因果复现或实测。",
+    "pages": 1,
+    "page_count_reason": "1 张：原属性、None 后的两条选择与仍未知同窗对读；计算设备放正文，不拆断判断。",
+    "decision": "沿 1F 错阶青签和近白窗更新正式定稿，低调纯色渐变替换生成底纹。"
+  },
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "8fe7cf1f76246c0618207dc715fcd4f7d15ced7152893acdfdee870e3720502e",
+        "image_sha256": [
+          "aacbaccf09e0e223eec8f75b99c57e4da9bd22b88ae936008b90af34eb043010"
+        ],
+        "reference_path": "交接包-20261230/小红书卡片风格参考/风格1_黑底霓虹科技_09_Demo征集2.jpg",
+        "blockers": [],
+        "similarity_observations": {},
+        "cards": [
+          {
+            "page": 1,
+            "match": {
+              "result": "pass",
+              "evidence": "检查 1F 原参考 x=0–1080、y=0–725、旧 W695 原图和本轮原图：错阶实青签、近黑场与近白通栏窗仍是三个主特征；近期 W688 看两列对照、W687 看六节点，W718 是窗内条件判断，不像两者。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "360×480 先见两行青签，再依次读归因、原属性、None、①配置与②否则、仍未知；None、layer_types、is_sliding 不断词。原图窗线与文本不重叠，两小箭头各指自己的动作。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "1080×1440 原图中的底缘是规则顺滑的暗渐变，无旧纹理；源仅嵌官方完整深底图形及 YoSoAi 字标，左下清晰。正文、图卡逐字对照 W718 定稿及同提交；窗外保留未附运行验证。"
+            }
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "aacbaccf09e0e223eec8f75b99c57e4da9bd22b88ae936008b90af34eb043010",
+            "presence": "none",
+            "evidence": "实际原图全页只见青色文字底签、文字、白注释窗、横线、标志和渐变底色，无具象主体。",
+            "objects": [],
+            "no_object_reason": "内容为代码判断顺序说明，未绘制人物、设备、产品或其他具象结构。"
+          }
+        ],
+        "preview_360_sha256": "a1e6eac87b929e561ab850c0c1caeb6336093c167fa69b82bec6e1f71a29a906",
+        "rights_evidence": {
+          "work": "W718",
+          "page": 1,
+          "formal_copy_sha256": "e3e49c6084bac85b16335ad9dc97e9fc301400cd0ce2d06a3ffc3d89d8824bb0",
+          "source_sha256": "412eb4db08f25a614528ce184a78ef19160977d8127beb5f88af9cb7be1c0443",
+          "previous_w695": "历史 v4 保持只读；不嵌旧 PNG 或旧纹理。",
+          "background": {
+            "type": "原创本地CSS色值，无独立素材文件",
+            "style": "linear-gradient(180deg,#040404 0%,#040404 87%,#151515 100%)",
+            "sha256": "2afb8cd5947785f5a4291d6e90473be7229d0355aa74793904b403cb4c5f1859",
+            "scope": "本工单原创排版，可用于本项目小红书成品，无第三方图像层"
+          },
+          "logo": {
+            "path": "data/ai-design-engine/远朔标志/深底-完整YoSoAi.png",
+            "sha256": "065c1f0448e3530802c8358c0fbf4b6c6c6de48ce6e5aeee988afaad05b85a3c",
+            "scope": "项目指定的原版远朔深底完整标识，按品牌规则用于本项目图卡"
+          },
+          "fonts": [
+            {
+              "file": "NotoSansCJKsc-Bold.otf",
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "scope": "SIL OFL-1.1：可商用渲染及原样嵌入，随源保留版权及完整许可。"
+            },
+            {
+              "file": "NotoSansCJKsc-Regular.otf",
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "scope": "SIL OFL-1.1：可商用渲染及原样嵌入，随源保留版权及完整许可。"
+            },
+            {
+              "file": "OFL-1.1.txt",
+              "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "scope": "SIL OFL-1.1：可商用渲染及原样嵌入，随源保留版权及完整许可。"
+            }
+          ],
+          "reference_only": {
+            "path": "交接包-20261230/小红书卡片风格参考/风格1_黑底霓虹科技_09_Demo征集2.jpg",
+            "region": "原图 1080×1443 的 x=0–1080、y=0–725：左上青签、黑粗字、近白横窗。",
+            "sha256": "737f63512f0308eea15cf68a22f71032b3d8beed51d5baa8cdb473bd6b86d810"
+          },
+          "evidence": {
+            "sha256": "fe1461261a435154c0791e770603c8f02f7f3145821a766133b46d223d57d770",
+            "ranges": "L41–54 层类型，L58–76 设备"
+          },
+          "finding": "W715-RIGHTS-01：灰阶像素不再嵌入，换原生CSS并保留完整标志和字号层级；用W718同版文案。"
+        }
+      }
+    ]
+  },
+  "rendered": {
+    "snapshot": "8fe7cf1f76246c0618207dc715fcd4f7d15ced7152893acdfdee870e3720502e",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "aacbaccf09e0e223eec8f75b99c57e4da9bd22b88ae936008b90af34eb043010"
+      }
+    ],
+    "selection_scores": {
+      "1F": 20,
+      "2D": 13,
+      "3C": 14
+    },
+    "selected": "1F",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W688",
+          "manifest_sha256": "a9e76c26e8ca5819ddef56e3b59e52da7579c875d807cbc5bb01f2c0e1907d4a"
+        },
+        {
+          "work": "W687",
+          "manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0"
+        },
+        {
+          "work": "W672",
+          "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+        },
+        {
+          "work": "W654",
+          "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+        },
+        {
+          "work": "W650",
+          "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+        },
+        {
+          "work": "W637",
+          "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W688",
+          "by_page": [
+            0.151
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W687",
+          "by_page": [
+            0.527
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W672",
+          "by_page": [
+            0.291
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W654",
+          "by_page": [
+            0.379
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W650",
+          "by_page": [
+            0.088
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W637",
+          "by_page": [
+            0.162
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "plans": [
+    {
+      "task": "解释层类型如何确定",
+      "question": "原有属性读取出 None 时，融合工具怎样继续识别层类型？",
+      "must_read": "Gemma-4 RoPE修复：层类型如何确定",
+      "relation": "先读属性；仅在 None 时尝试配置；仅在未满足索引和配置条件且存在 is_sliding 时后备判断。",
+      "disclosure": "据 Uni-merge 本次代码提交，不是截图或运行验证；计算设备另见正文。",
+      "check_360": "青签、近白窗归因、触发、分支和未知结果按次序可读；三个技术词整行保留。",
+      "style_rule": "1F 的青签黑粗字、近黑场、近白注释窗；原创低对比深灰底缘。",
+      "composition": "左上两行错阶青签，中央白线窗按三段纵读，两个局部箭头只指本条动作；窗下验证边界，左下完整品牌。"
+    }
+  ],
+  "diversity": {
+    "concept": "上部亮青错阶题签，下部只展开同一层类型触发条件的两个分支，各有行内动作。",
+    "recent": [
+      {
+        "work": "W688",
+        "manifest_sha256": "a9e76c26e8ca5819ddef56e3b59e52da7579c875d807cbc5bb01f2c0e1907d4a"
+      },
+      {
+        "work": "W687",
+        "manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0"
+      },
+      {
+        "work": "W672",
+        "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+      },
+      {
+        "work": "W654",
+        "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+      },
+      {
+        "work": "W650",
+        "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+      },
+      {
+        "work": "W637",
+        "manifest_sha256": "0cbf57395e690aa8edfa0b0f6155172369495034630988ff7892e487adb7c9b8"
+      }
+    ],
+    "contrasts": {
+      "W688": "其两列是不同方法，在三组色块各自同维比较；本页先看共用触发条件，再看上下两条条件与动作。",
+      "W687": "其蓝纸托暖白六节点流程；本卡为黑场近白窗，独立判断条件，不是六关路线。",
+      "W672": "两张以左上粗题、配左文和右下玻璃实物；本卡正中全宽平面批注主导，右下没有主物。",
+      "W654": "三张浅蓝以双文件名、时间轴或阶段组合为主；本卡不展示输入文件、时间或阶段轴，仅从定位横读到各行注。",
+      "W650": "其白题、蓝色下箭头串起建模动作；本页以青签和近白窗聚焦条件，左右箭头只连接本行条件与动作。",
+      "W637": "其酒红块让两路检索汇进同一节点；本卡在一处 None 下读取互斥分支，局部箭头不汇合。"
+    }
+  }
+}

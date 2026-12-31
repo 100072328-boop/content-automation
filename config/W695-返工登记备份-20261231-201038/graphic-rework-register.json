@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-31T20:06:03+08:00",
+  "records": [
+    {
+      "work_ref": "W221",
+      "flow_ref": "FLOW-20261219-4941590130388732",
+      "delivery_dir": "交付/W221-FLOW-20261219-4941590130388732",
+      "title": "右舵自动驾驶出租车：改车与复用AI",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "severity": "critical",
+      "hard_gate": "concrete_object_structure",
+      "evidence": {
+        "failed_card": "交付/W221-FLOW-20261219-4941590130388732/card-01.png",
+        "failed_card_page": 1,
+        "failed_card_sha256": "4595cbfcf1c66214f27b3fd8a6906ba712946b675febacf50f04c45c883072af",
+        "manifest": "交付/W221-FLOW-20261219-4941590130388732/成品清单.json",
+        "manifest_sha256": "17b7e6d726f2feedd64a30a80b4be5e9e8d466108bbbfb3c3dcef164ac9028f0",
+        "visual_review": "交付/W221-FLOW-20261219-4941590130388732/出图自审.json",
+        "visual_review_sha256": "af288fd8ebb1a304a0591fff04b10001e1c5f728a372568ebf15ba1bc1e5544b",
+        "reviewed_at": "2026-12-20T10:47:13+08:00"
+      },
+      "findings": [
+        {
+          "check": "structure",
+          "state": "fail",
+          "detail": "首图车辆由多个多边形拼装，轮子、轮拱、轴距、车身连接和整体结构不成立。"
+        },
+        {
+          "check": "proportion",
+          "state": "fail",
+          "detail": "车辆比例失真，前后轮和车身的相对位置不符合可核对的车型结构。"
+        },
+        {
+          "check": "perspective",
+          "state": "fail",
+          "detail": "车身透视关系不成立，局部部件未处于同一可信空间。"
+        },
+        {
+          "check": "connections",
+          "state": "fail",
+          "detail": "车身、车轮与标签之间出现错误连接和遮挡；橙色标签贴住后轮。"
+        }
+      ],
+      "quality_record": {
+        "previous_receipt_work": "W233",
+        "previous_result_code": "QUALITY_CLEAR",
+        "historical_receipt_preserved": true,
+        "current_release_qualified": false,
+        "reason": "旧回执未覆盖具象主体结构硬检查，不再构成 W221 的发布资格。"
+      },
+      "release_controls": {
+        "original_cards_reusable": false,
+        "old_visual_review_reusable": false,
+        "old_quality_receipt_reusable": false,
+        "publish_allowed": false,
+        "platform_draft_preserved": true,
+        "retirement_record": "config/graphic-retirements.json#discarded_works:W221"
+      },
+      "order_control": {
+        "old_work_ref": "W221",
+        "source_published_at": "2026-12-19T10:22:27+08:00",
+        "production_handoff_deadline_24h": "2026-12-20T10:22:27+08:00",
+        "production_handoff_expired": true,
+        "publish_deadline_36h": "2026-12-20T22:22:27+08:00",
+        "restore_old_order_publish_eligibility": false,
+        "new_order_status": "NOT_CREATED",
+        "required_next_action": "另立新的有效工单返工；不得恢复旧工单或复用 W221 原图、原自审与旧质检回执。"
+      },
+      "rework_rules": [
+        "车辆属于具象物体，结构、比例、透视、连接四项必须逐张核验，任一项 fail 或 unknown 均不得放行。",
+        "制作 Bot（C03）与质检 Bot（C05）必须分别查看实际渲染原图并独立填写 structure_review，不得复制对方结论。",
+        "无法保证车辆结构准确时，改用有可靠依据和许可的素材，或抽象示意图；原创示意图同样不豁免。",
+        "返工稿绑定新图卡页序和每张实际 PNG 的 SHA-256，重新送检并使用 schema 1.1 回执。",
+        "W221 继续保留退役阻断；仅追加新版本交付，不覆盖原图、旧自审、旧质检回执或平台草稿。"
+      ]
+    },
+    {
+      "work_ref": "W530",
+      "flow_ref": "FLOW-20261225-6954363882181904",
+      "angle_ref": "rss-angle-auto-ea5ea261b88f7600ae769e27@2",
+      "delivery_dir": "交付/W530-FLOW-20261225-6954363882181904",
+      "title": "inclusionAI 发布 0.8B 融合模型，报告默认思考协议下的输出终止差",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "evidence": {
+        "manifest": "交付/W530-FLOW-20261225-6954363882181904/成品清单.json",
+        "manifest_sha256": "31f63b56097165b361b1ee51084b16f1206b8f31cc447455b4f5bae4c14a8b9d",
+        "reviewed_at": "2026-12-25T16:50:20+08:00"
+      },
+      "findings": [
+        {
+          "check": "scope",
+          "state": "fail",
+          "detail": "首图正文未明确输出终止差异只适用于来源报告给定的默认思考协议，须把适用条件写入首屏并与正文、内页核对。"
+        },
+        {
+          "check": "visual_review",
+          "state": "fail",
+          "detail": "旧出图自审将首图未实际展示的条件记为已展示。新版逐图打开实际 PNG 核对可见文字和适用范围，重做自审并送 C05 独立质检。"
+        }
+      ],
+      "order_control": {
+        "old_work_ref": "W530",
+        "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
+    },
+    {
+      "work_ref": "W572",
+      "flow_ref": "FLOW-20261227-9005842380240664",
+      "angle_ref": "rss-angle-sk-hynix-hbm4e-20261227-original@1",
+      "delivery_dir": "交付/W572-FLOW-20261227-9005842380240664",
+      "title": "SK海力士HBM4E：为何8层先量产？",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "evidence": {
+        "manifest": "交付/W572-FLOW-20261227-9005842380240664/成品清单.json",
+        "manifest_sha256": "30035cb3caec54fcaa9c6b022fe788a1e580377a17fcfb699d35036c959e194c",
+        "reviewed_at": "2026-12-27T21:06:11+08:00",
+        "quality_receipt": "data/quality-receipts/W573-e0498635ae1bcf2d955761a3045eb3cbdcf0cd4e3f677cb98c22d8a3b1a0cd61.json",
+        "quality_receipt_sha256": "e0498635ae1bcf2d955761a3045eb3cbdcf0cd4e3f677cb98c22d8a3b1a0cd61"
+      },
+      "findings": [
+        {
+          "check": "editorial_focus",
+          "state": "fail",
+          "detail": "W573-AI-01（C02（核对工程解释口径）、C03（正文与关键页同步））：稿件解释了层数、量产先后和器件指标，但正文只在话题标签出现AI，关键页也未交代规格与AI加速器运行训练或推理工作负载的关系。原公告正文指出HBM堆是扩展AI加速器的部件；不能只以产品名和标签替代实际工程影响。 验收：正文及至少一张关键页补清一项可验证、带条件的AI工程影响，例如单堆容量对推理权重或KV缓存驻留的约束，明确还取决于单卡总HBM、模型及部署，不外推实际吞吐、整机能效、任一规格胜负或客户验证。若新增非原公告事实，补可核对出处并区分工程解释与本次厂商披露。先核对工程解释口径与已绑定原公告；若需新增主张证据，按正式证据补充及策划核验流程办理。"
+        }
+      ],
+      "order_control": {
+        "old_work_ref": "W572",
+        "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
+    },
+    {
+      "work_ref": "W687",
+      "flow_ref": "FLOW-20261231-7480192190451941",
+      "angle_ref": "event-angle-aebadc2c93ea05869845b253@4902262397016",
+      "delivery_dir": "交付/W687-FLOW-20261231-7480192190451941",
+      "title": "Uni-merge披露融合前六关",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "evidence": {
+        "manifest": "交付/W687-FLOW-20261231-7480192190451941/成品清单.json",
+        "manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0",
+        "quality_receipt": "data/quality-receipts/W709-7eeb3eeef8cbd31622321ac737b2fe9573c9c0361942650687638bbb99cdc9e2.json",
+        "quality_receipt_sha256": "7eeb3eeef8cbd31622321ac737b2fe9573c9c0361942650687638bbb99cdc9e2",
+        "supporting_works": ["W712", "W714"],
+        "source_document": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/a7df84543a0bdd92a4887f44e6de9dd1f5728cc3/skills/expert-premerge-audit/SKILL.md",
+        "source_document_sha256": "6e992d9d15b0af8a036819bc65398c7dcd6c4d444673d6f2ba6ec98aaaeabf00",
+        "planning_work": "W683"
+      },
+      "findings": [
+        {
+          "check": "fact_scope",
+          "state": "fail",
+          "detail": "W709-FACT-01（C03，W712/W714 已补证）：正文与受影响图卡归因 inclusionAI 同提交审计文档而非 README；第三关开始自动路由，第六关汇总判定并预演；六条提示词只是默认基础测试，多模态另加视觉测试，所列异常不是全部。CPU 流式按层计算 Frobenius 相对范数；区分默认隔离、多模态视觉异常可隔离或调整候选定位、安全拒绝异常 WARN / QUARANTINE、冗长仅 WARN_BLOAT。只写文档设计，不声称实测或已验证融合效果。"
+        },
+        {
+          "check": "asset_rights",
+          "state": "fail",
+          "detail": "W709-RIGHTS-02（C03）：旧包三页共用米纸底纹缺可核的小红书发布用途许可。移除旧底纹，改用自制纯色暖米纸底或已明确许可的素材，记录来源及适用权限；保留 3A 蓝白活页层次。"
+        }
+      ],
+      "quality_record": {
+        "previous_receipt_work": "W709",
+        "previous_result_code": "QUALITY_UNVERIFIED",
+        "historical_receipt_preserved": true,
+        "current_release_qualified": false
+      },
+      "release_controls": {
+        "original_cards_reusable": false,
+        "old_visual_review_reusable": false,
+        "old_quality_receipt_reusable": false,
+        "publish_allowed": false,
+        "retirement_record": "config/graphic-retirements.json#discarded_works:W687"
+      },
+      "order_control": {
+        "old_work_ref": "W687",
+        "source_published_at": "2026-12-31T07:06:44+08:00",
+        "production_handoff_deadline_24h": "2027-01-01T07:06:44+08:00",
+        "publish_deadline_36h": "2027-01-01T19:06:44+08:00",
+        "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
+    }
+  ]
+}
