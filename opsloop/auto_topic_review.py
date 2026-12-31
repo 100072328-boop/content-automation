@@ -188,11 +188,15 @@ class EvidenceReader:
                 raise ValueError("原文超过取证容量")
             return final, data.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
 
-    def github_commit(self, repo, sha):
+    def github_commit(self, repo, sha, *, include_implementation=False):
         gh = shutil.which("gh") or str(Path.home() / ".local/bin/gh")
+        implementation = ""
+        if include_implementation:
+            suffixes = "|".join(sorted(suffix[1:] for suffix in GITHUB_CODE_SUFFIXES))
+            implementation = f' elif (.filename|ascii_downcase|test("[.]({suffixes})$")) then {{patch:(.patch // "")[:5200]}}'
         fields = ('{sha,html_url,commit:{message:.commit.message,committer:{date:.commit.committer.date}},'
-                  'files:[.files[]|{filename,additions} + (if (.filename|ascii_downcase)=="readme.md" '
-                  'then {patch} else {} end)]}')
+                  'files:[.files[]|{filename,additions,deletions} + (if (.filename|ascii_downcase)=="readme.md" '
+                  'then {patch}' + implementation + ' else {} end)]}')
         try:
             result = subprocess.run([gh, "api", "--hostname", "github.com", "--jq", fields,
                                      f"repos/{repo}/commits/{sha}"],
@@ -358,7 +362,7 @@ def github_main_commit(reader, signal, source, publisher, now):
     fix = bool(GITHUB_FIX.match(feed_title))
     if analyzer.freshness(published, now) != "fresh" or not (release or fix or GITHUB_FEATURE.match(feed_title)):
         raise WaitingForSource("仓库提交缺少时效内的发行或功能变更声明")
-    record = reader.github_commit(repo, sha)
+    record = reader.github_commit(repo, sha, include_implementation=fix)
     message = record["commit"]["message"]
     committed = analyzer.publication_time({"source_published_at": record["commit"]["committer"]["date"]})
     same_kind = message.lower().startswith("release:") if release else (
@@ -1010,7 +1014,7 @@ def run_cycle(state_dir, gate, status_path, dry_run=False, signal_id=None):
                for item in sources):
             inputs = [inputs, GITHUB_COMMIT_EVIDENCE_VERSION]
             if any(GITHUB_FIX.match(item["title"]) for item in sources):
-                inputs.append("main-branch-fix-v1")
+                inputs.append("main-branch-fix-v2")
         input_hash = candidate_review.digest(inputs)
         initial = {"title": candidate["title"], "signal_ids": [item["id"] for item in sources],
                    "official_matches": match_hash, "input_hash": input_hash,

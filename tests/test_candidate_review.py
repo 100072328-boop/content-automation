@@ -582,6 +582,15 @@ class CandidateReviewTest(unittest.TestCase):
             self.assertEqual(auto_topic_review.EvidenceReader().github_commit("issuer/project", record["sha"]), record)
         self.assertEqual(run.call_args.args[0][1:4], ["api", "--hostname", "github.com"])
         self.assertEqual(run.call_args.args[0][-1], "repos/issuer/project/commits/" + record["sha"])
+        self.assertNotIn('test("[.]', run.call_args.args[0][5])
+        with patch.object(auto_topic_review.subprocess, "run",
+                          return_value=Mock(returncode=0, stdout=json.dumps(record).encode())) as run:
+            auto_topic_review.EvidenceReader().github_commit("issuer/project", record["sha"],
+                                                           include_implementation=True)
+        projection = run.call_args.args[0][5]
+        self.assertIn("deletions", projection)
+        self.assertIn('test("[.]', projection)
+        self.assertIn("[:5200]", projection)
 
     def test_frontier_refresh_preserves_budget_when_coverage_is_sufficient(self):
         context = {"entity": "New Model", "anchor_url": "https://rss.example.test/release",
