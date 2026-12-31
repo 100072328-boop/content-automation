@@ -90,17 +90,36 @@ class XhsDesignEngineTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "交付张数"):
                     xhs_design_engine.check_approvals(draft, rendered)
                 protocol["design"]["pages"] = 7
-                rendered, _ = xhs_visual.inspect(draft, paths)
+                with self.assertRaisesRegex(ValueError, "三个不同风格"):
+                    xhs_visual.inspect(draft, paths, history=[])
+                for style in ("2A", "3B"):
+                    library[style] = library["4B"]
+                    protocol["candidates"][style] = {
+                        **protocol["candidates"]["4B"], "treatment": f"{style} 的实际构图和读序"}
+                protocol["candidates"]["4B"]["treatment"] = "4B 用斜向主物和底部标题"
+                protocol["diversity"] = {"concept": "测试各页不同的版式", "recent": [], "contrasts": {}}
+                for index, card in enumerate(cards, 1):
+                    card["visual_plan"]["composition"] = f"测试第 {index} 页的独立构图"
+                rendered, _ = xhs_visual.inspect(draft, paths, history=[])
                 protocol["review"]["rounds"][0]["snapshot"] = rendered["snapshot"]
                 final = protocol["approvals"]["final"]
                 final["snapshot"] = rendered["snapshot"]
                 final.pop("user_ref")
                 with self.assertRaisesRegex(ValueError, "user_ref"):
-                    xhs_visual.approved_review(draft, paths)
+                    xhs_visual.approved_review(draft, paths, history=[])
                 final["user_ref"] = "fixture-final"
+                repeated = [{"work": "W9", "manifest_sha256": "fixture", "images": [paths[0]]}]
+                protocol["diversity"]["recent"] = [{"work": "W9", "manifest_sha256": "fixture"}]
+                protocol["diversity"]["contrasts"] = {"W9": "声称不同但实际用了同一张封面"}
+                repeated_render, _ = xhs_visual.inspect(draft, paths, history=repeated)
+                protocol["review"]["rounds"][0]["snapshot"] = repeated_render["snapshot"]
+                with self.assertRaisesRegex(ValueError, "构图高度重复"):
+                    xhs_visual.approved_review(draft, paths, history=repeated)
+                protocol["diversity"].update(recent=[], contrasts={})
+                protocol["review"]["rounds"][0]["snapshot"] = rendered["snapshot"]
                 graphic_delivery.write_package(
                     package, "ai-b2b-pilot", "FLOW-fixture", "W2", item, draft,
-                    card_images=paths, draft_path=draft_path,
+                    card_images=paths, draft_path=draft_path, history=[],
                 )
             manifest = package / "成品清单.json"
             review = quality_receipt.review_source(root, "W2", {

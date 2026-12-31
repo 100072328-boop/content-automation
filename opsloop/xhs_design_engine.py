@@ -27,6 +27,11 @@ def require_text(mapping, key):
     return value.strip()
 
 
+def content_layout(protocol):
+    design = protocol.get("design")
+    return active(protocol) and isinstance(design, dict) and "pages" in design
+
+
 def select(protocol, base, library):
     design = protocol.get("design")
     for key in ("purpose", "disclosure", "page_count_reason", "decision"):
@@ -34,13 +39,21 @@ def select(protocol, base, library):
     candidates = protocol.get("candidates")
     if not isinstance(candidates, dict) or not candidates or set(candidates) - library.keys():
         raise ValueError("候选必须来自设计引擎的具体子风格")
-    scores = {}
+    compare_layouts = content_layout(protocol)
+    if compare_layouts and len({style[0] for style in candidates}) < 3:
+        raise ValueError("须选择三个不同风格家族的参考，比较独立构图")
+    scores, treatments = {}, set()
     for style, candidate in candidates.items():
         grades = candidate.get("grades", {}) if isinstance(candidate, dict) else {}
         if not isinstance(grades, dict) or set(grades) != set(DIMENSIONS) or any(
                 type(value) is not int or not 0 <= value <= 5 for value in grades.values()):
             raise ValueError(f"{style} 须按内容类型、情绪、信息密度和配图条件四维打分")
         require_text(candidate, "evidence")
+        if compare_layouts:
+            treatment = " ".join(require_text(candidate, "treatment").split())
+            if treatment in treatments:
+                raise ValueError("候选须分别说明封面构图和读序")
+            treatments.add(treatment)
         scores[style] = sum(grades.values())
     selected = protocol.get("selected")
     if selected not in candidates:

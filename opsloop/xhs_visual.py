@@ -67,7 +67,8 @@ def match_context(protocol, draft):
 
 
 def diversity_enabled(protocol):
-    return protocol.get("matching", {}).get("method") in (MATCH_METHOD, COVER_MATCH_METHOD)
+    return (xhs_design_engine.content_layout(protocol)
+            or protocol.get("matching", {}).get("method") in (MATCH_METHOD, COVER_MATCH_METHOD))
 
 
 def cover_check_enabled(protocol):
@@ -213,7 +214,8 @@ def inspect(draft, paths, *, history=None, material_evidence=None):
         evidence["matching"] = protocol["matching"]
     if diversity_enabled(protocol):
         validate_composition(draft, history)
-        evidence["diversity"] = protocol["diversity"]
+        if not xhs_design_engine.active(protocol):
+            evidence["diversity"] = protocol["diversity"]
     if xhs_design_engine.active(protocol):
         evidence["design"] = protocol["design"]
     material_summary = None
@@ -313,14 +315,20 @@ def approved_review(draft, paths, *, history=None, material_evidence=None):
     if xhs_design_engine.active(protocol):
         rendered, _ = inspect(draft, paths, history=history, material_evidence=material_evidence)
         review = xhs_design_engine.check_review(draft, rendered)
+        if "similarity" in rendered:
+            chosen = review["rounds"][review["chosen"] - 1]
+            xhs_diversity.validate_review(rendered["similarity"], chosen)
         xhs_design_engine.check_approvals(draft, rendered)
-        return {
+        audit = {
             "version": protocol["version"], "selection": protocol["candidates"],
             "selected": rendered["selected"], "selection_scores": rendered["selection_scores"],
             "reference": protocol["reference"], "design": protocol["design"],
             "approvals": protocol["approvals"], "review": review, "rendered": rendered,
             "plans": [card["visual_plan"] for card in draft["cards"]],
         }
+        if "similarity" in rendered:
+            audit["diversity"] = protocol["diversity"]
+        return audit
     review = record(draft["xhs_visual"].get("review"), ("rounds", "chosen"), "实图自审")
     rounds = review["rounds"]
     if not isinstance(rounds, list) or not 1 <= len(rounds) <= 3:
@@ -383,7 +391,11 @@ def main(argv=None):
         if args.action == "select":
             protocol = draft["xhs_visual"]
             scores, winner = selection(protocol, draft=draft, history=history)
-            if diversity_enabled(protocol) and winner is not None:
+            if xhs_design_engine.content_layout(protocol):
+                if history is None:
+                    raise ValueError("新设计引擎选型须用 --flow 读取近期成品")
+                xhs_diversity.validate_plan(protocol.get("diversity"), history)
+            elif diversity_enabled(protocol) and winner is not None:
                 validate_composition(draft, history)
             result = {"status": "selected" if winner else "no_suitable_reference", "scores": scores, "selected": winner}
             if cover_check_enabled(protocol):
