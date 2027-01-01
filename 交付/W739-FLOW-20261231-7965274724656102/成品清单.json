@@ -1,0 +1,117 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20261231-7965274724656102",
+      "work_ref": "#W739",
+      "planning_work": "#W738",
+      "angle_ref": "event-angle-3ce69ee30b5c1af2a3ce48b7@32088127979734"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 603,
+        "sha256": "bad2c992f2f59f481eab31d3939f41b73b9d153c31a6d9a888f5097ac0e3791e"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 1082,
+        "sha256": "d403873d860dc0b1729b862dab34accbe56e0d5de1d97a88e190a2b62aeccc94"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 470043,
+        "sha256": "5b2c9b3e9c7f4b2326311ac14a59c68052849eb872d432c9c3a7497e588f96e0",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 11604,
+        "sha256": "63086095669ab6429d32a6d621de422e6e15abe8f712c38cea831fd17beab718"
+      },
+      {
+        "path": "排版源.html",
+        "bytes": 44656960,
+        "sha256": "1b717b5c2d06a31851cb4867be383945cdd6e4c6a495d98bdd9855de27a4ab7c"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "马斯克称Grok 5测试版定向开放",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-design-engine-v2/5D",
+    "card_titles": [
+      "Grok 5测试版开放到哪一步"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-design-engine-v2",
+      "style": "5D",
+      "use": "内部风格对照"
+    },
+    "render_source_file": "排版源.html"
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-ecdc9b5a1618d02b6af136ec:announcement@1",
+        "claim": "据X RSSHub · Elon Musk公开说明，马斯克称，Grok 5 beta 已向选定的部分用户开放，以收集尚需改进之处的反馈。",
+        "status": "verified",
+        "verification_basis": "依据登记来源公开原文核实该报道或作者陈述；其所涉事实保留来源归因。",
+        "publisher": "X RSSHub · Elon Musk",
+        "source_title": "The new Grok model is now exceeding all publicly released frontier models on some real-world Tesla/SpaceX engineering benchmarks and keeps getting bet...",
+        "source_url": "https://x.com/elonmusk/status/2138440381725319215",
+        "source_locator": "The new Grok model is now exceeding all publicly released frontier models on some real-world Tesla/SpaceX engineering benchmarks and keeps getting better. Makes sense to call it Grok 5. We have opened up usage of Grok 5 beta to a select number of users for feedback on what rough",
+        "source_sha256": "589fb149267d3c4e6522998edcbe501f1ace5475a6d69f4465afb608f63db7f8",
+        "source_published_at": "2026-12-31T01:01:31+00:00",
+        "source_ref": "source-rss-auto-ecdc9b5a1618d02b6af136ec:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-ecdc9b5a1618d02b6af136ec:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2027-01-03T01:01:31+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-ecdc9b5a1618d02b6af136ec:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass"
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "version": "xhs-design-engine-v2",
+  "selection": {
+    "5D": {
+      "grades": {
+        "content_type": 5,
+        "tone": 5,
+        "density": 5,
+        "assets": 5
+      },
+      "evidence": "拼板左上白题居中，青斜杠单焦点，下接解释，深蓝光区围住中央静区。",
+      "treatment": "先读中心题，再越过短斜杠读反馈说明，最后以横线外的访问条件收束。"
+    },
+    "2B": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 4,
+        "assets": 5
+      },
+      "evidence": "蓝白02右下用皇家蓝场和两块独立白纸讲反馈。两块同权容易把未披露条件与已披露访问混读。",
+      "treatment": "上题后分别读左右错落的两张反馈便签；不取。"
+    },
+    "3D": {
+      "grades": {
+        "content_type": 3,
+        "tone": 2,
+        "density": 4,
+        "assets": 3
+      },
+      "evidence": "拼板左上用灰场和上下错叠钴蓝桌面窗口，实物与按钮关系强。",
+      "treatment": "第一眼看两级叠窗，再辨使用及待确认；会接近产品截图，不取。"
+    }
+  },
+  "selected": "5D",
+  "selection_scores": {
+    "5D": 20,
+    "2B": 15,
+    "3D": 12
+  },
+  "reference": {
+    "path": "交接包-20261230/小红书卡片风格参考/风格5_深蓝图鉴人物卡_07_velovis深蓝拼板.jpg",
+    "region": "原图 736×920 左上卡 x=0–245、y=0–307：白色中轴题、亮蓝短斜杠、下方小解释、四周深蓝明暗。",
+    "rules": [
+      "使用深蓝到蓝色的本地色场与原版白色远朔标志。",
+      "视觉中心取白色主标题、青蓝斜杠及下接解释，不复刻参考字或品牌。",
+      "底部访问注释单独细线，区别正文和文本焦点。"
+    ],
+    "avoid": "不加产品按钮、人物、排名或跑分图标，不复制参考图层与品牌。"
+  },
+  "design": {
+    "purpose": "帮助企业评估人员分清选定用户的测试和团队尚未明确的试用入口。",
+    "disclosure": "开放及工程基准比较均归因马斯克，后者不是独立评测；不推断准入或公测。",
+    "pages": 1,
+    "page_count_reason": "单页讲清有限开放和反馈目的、贴近说明访问边界；工程基准主张与评测材料缺口集中留正文，不为一道证据拆页。",
+    "decision": "选 5D 左上卡位的深蓝明暗与居中断句，中心斜杠只作信息段落分隔。纯 CSS 和正版自有标志，不伪造 Grok 界面。"
+  },
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "e96798b633cac96dff679a25717241ce3f29e092c5c994b224febc3bb72e4623",
+        "image_sha256": [
+          "5b2c9b3e9c7f4b2326311ac14a59c68052849eb872d432c9c3a7497e588f96e0"
+        ],
+        "reference_path": "交接包-20261230/小红书卡片风格参考/风格5_深蓝图鉴人物卡_07_velovis深蓝拼板.jpg",
+        "blockers": [],
+        "similarity_observations": {},
+        "cards": [
+          {
+            "page": 1,
+            "match": {
+              "result": "pass",
+              "evidence": "在 5D 参考左上原卡见深蓝运动色场、居中白题和一枚蓝斜杠，下接解释；新图迁移这三点并保留中心留白。与近期 W719 的并列格、W718 左青签注释窗和 W650 的动作箭头不同。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "在实看 360×480 先见完整型号和问题，青色独立行给出部分选定用户，后两行保留完整的访问权限、公测日期；页脚两行说明反馈目的并与标志隔开。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "原尺寸确认文字、斜杠、页脚横线均有边距，渐变为本地 CSS，品牌为完整原版白标。首屏只写有归因的有限测试，正文工程基准只限部分 Tesla/SpaceX 任务的马斯克主张，未写公测、全面开放或独立领先。"
+            }
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "5b2c9b3e9c7f4b2326311ac14a59c68052849eb872d432c9c3a7497e588f96e0",
+            "presence": "none",
+            "evidence": "实际原图上只有排版文字、线条、几何斜杠、渐变和原版组合标志。",
+            "objects": [],
+            "no_object_reason": "不描绘 Grok 实际产品、Tesla 或 SpaceX 设备界面及其他具象主体。"
+          }
+        ],
+        "preview_360_sha256": "6ab4a9501be640792940f33d93090b2f97e22a556050ffa35095558787e2c8d4",
+        "rights_evidence": {
+          "work": "W739",
+          "pages": [
+            1
+          ],
+          "source_sha256": "1b717b5c2d06a31851cb4867be383945cdd6e4c6a495d98bdd9855de27a4ab7c",
+          "copy_sha256": "f9e8b070c19938963a4dee1dc9524b7b70beaca954aa8d5e898df0531b1fe728",
+          "style": {
+            "definition": "本地原创 CSS 渐变、活字排版和几何分隔，无外部图像",
+            "sha256": "5d77d4bd17c7f24eadae9886c11316280d739c0c75c7b6c031ffced884493233",
+            "basis": "本工单自制，仅原色值与几何，可用于本项目小红书图卡。"
+          },
+          "logo": {
+            "source": "data/ai-design-engine/远朔标志/深底-完整YoSoAi.png",
+            "sha256": "065c1f0448e3530802c8358c0fbf4b6c6c6de48ce6e5aeee988afaad05b85a3c",
+            "basis": "本项目指定原版深底完整远朔署名。"
+          },
+          "fonts": [
+            {
+              "source": "NotoSansCJKsc-Bold.otf",
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "basis": "官方 Noto Sans CJK SC 原版；随 HTML 保留字体版权与 SIL OFL 1.1 原文。"
+            },
+            {
+              "source": "NotoSansCJKsc-Regular.otf",
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "basis": "官方 Noto Sans CJK SC 原版；随 HTML 保留字体版权与 SIL OFL 1.1 原文。"
+            },
+            {
+              "source": "OFL-1.1.txt",
+              "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "basis": "官方 Noto Sans CJK SC 原版；随 HTML 保留字体版权与 SIL OFL 1.1 原文。"
+            }
+          ],
+          "reference": {
+            "path": "交接包-20261230/小红书卡片风格参考/风格5_深蓝图鉴人物卡_07_velovis深蓝拼板.jpg",
+            "sha256": "5d4b8bdf06bb335d1f1da226078e09b89d067f27b10422228eb81a83fc3bc5e5",
+            "basis": "仅内部设计对照，不复用图源。"
+          },
+          "claim": {
+            "sha256": "589fb149267d3c4e6522998edcbe501f1ace5475a6d69f4465afb608f63db7f8",
+            "locator": "正式原帖存证 L5，仅有限开放和有归因的基准主张。"
+          }
+        }
+      }
+    ]
+  },
+  "rendered": {
+    "snapshot": "e96798b633cac96dff679a25717241ce3f29e092c5c994b224febc3bb72e4623",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "5b2c9b3e9c7f4b2326311ac14a59c68052849eb872d432c9c3a7497e588f96e0"
+      }
+    ],
+    "selection_scores": {
+      "5D": 20,
+      "2B": 15,
+      "3D": 12
+    },
+    "selected": "5D",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W717",
+          "manifest_sha256": "7673d9cf73210528b65c3049e85d5d9502d5912621828cda34a614e80648a07e"
+        },
+        {
+          "work": "W719",
+          "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+        },
+        {
+          "work": "W718",
+          "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+        },
+        {
+          "work": "W672",
+          "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+        },
+        {
+          "work": "W654",
+          "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+        },
+        {
+          "work": "W650",
+          "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W717",
+          "by_page": [
+            0.15
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W719",
+          "by_page": [
+            0.026
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W718",
+          "by_page": [
+            0.144
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W672",
+          "by_page": [
+            0.247
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W654",
+          "by_page": [
+            0.223
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W650",
+          "by_page": [
+            0.325
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "plans": [
+    {
+      "task": "讲清马斯克披露的选定用户使用测试版、反馈和访问条件边界。",
+      "question": "谁能使用测试版，为什么开放？",
+      "must_read": "Grok 5测试版开放到哪一步",
+      "relation": "访问范围及反馈目的放同一阅读轴；其他团队的准入未知另列，与工程比较不同。",
+      "disclosure": "仅转述马斯克披露，无权利开放证明、公开试用时间或独立评测。",
+      "check_360": "先见定向开放，正文不拆 Grok 5 beta；页脚准入、标志及归因可辨。",
+      "style_rule": "5D 深蓝蓝光色场、居中白题、青短斜杠、无外部底图。",
+      "composition": "顶部小标识；中上题、中央青分隔、其下说明；底部横线加访问补充与品牌。"
+    }
+  ],
+  "diversity": {
+    "concept": "深蓝中心轴：题头落到限定开放，短斜杠分隔说明，独立页脚写访问条件。",
+    "recent": [
+      {
+        "work": "W717",
+        "manifest_sha256": "7673d9cf73210528b65c3049e85d5d9502d5912621828cda34a614e80648a07e"
+      },
+      {
+        "work": "W719",
+        "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+      },
+      {
+        "work": "W718",
+        "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+      },
+      {
+        "work": "W672",
+        "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+      },
+      {
+        "work": "W654",
+        "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+      },
+      {
+        "work": "W650",
+        "manifest_sha256": "76e58646a13514f345c1915511d12ff7cb6a1dba19a38093bc2cb26658627350"
+      }
+    ],
+    "contrasts": {
+      "W717": "暖米色上以蓝夹层托四个条目；本卡深蓝全场、中央焦点和独立下沿小注，无清单。",
+      "W719": "由两列蓝白格横向逐组比较；本卡中央单读，没有同权比较列。",
+      "W718": "黑底错阶青签、近白窗内分支；本卡不设窗口，无分支颜色或顺序编号。",
+      "W672": "左上密文、右下玻璃实物；本卡中心轴文字为主，不画伪产品。",
+      "W654": "媒体文件式时间线和蓝灰技术分段；本卡无时间轴，开头以中心结论读入。",
+      "W650": "黑底动作沿箭头串行；本卡中央斜杠为段间分割，无箭头或流程节点。"
+    }
+  }
+}
