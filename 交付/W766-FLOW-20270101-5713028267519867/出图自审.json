@@ -1,0 +1,333 @@
+{
+  "version": "xhs-design-engine-v2",
+  "selection": {
+    "3B": {
+      "grades": {
+        "content_type": 5,
+        "tone": 5,
+        "density": 5,
+        "assets": 5
+      },
+      "evidence": "原图上半部冷灰细分格、蓝题前的红三角与近白重点区；下半部红标为解释注。",
+      "treatment": "顺读蓝题、白底不等式、红标限定；两种色仅表示内容类型。"
+    },
+    "4A": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 3,
+        "assets": 3
+      },
+      "evidence": "左上真实拼板以紫底上的巨型 1M 作营销焦点，适合明确数量。",
+      "treatment": "放大 11 再解释基准维度，易把关注落在数量或分数，反弱化证据边界。"
+    },
+    "5D": {
+      "grades": {
+        "content_type": 3,
+        "tone": 4,
+        "density": 4,
+        "assets": 5
+      },
+      "evidence": "原图上左深蓝中心青斜杠，短题与小字分层。",
+      "treatment": "让斜杠居中分开模型名，容易同时误读为模型对决并复用近期 W739 骨架。"
+    }
+  },
+  "selected": "3B",
+  "selection_scores": {
+    "3B": 20,
+    "4A": 12,
+    "5D": 16
+  },
+  "reference": {
+    "path": "交接包-20261230/小红书卡片风格参考/风格3_浅色拼贴手帐_07_世界生成方式2.jpg",
+    "region": "原图 900×1200；上部 x=0–899、y=36–478 的灰网格、蓝题、前置红三角和白色重点带；下部 x=405–849、y=660–1160 红色批注标题。",
+    "rules": [
+      "浅冷灰主场配1px浅钢灰版面线，保留参考的编辑台而非产品界面读感。",
+      "两级蓝题以红三角起读，封面中段用近白带托住证据关系。",
+      "红色只用于边界及批注，内页用错位注释区承载说明；不入图原参考手或电视。"
+    ],
+    "avoid": "不用真实雷达图、原截图或分数；不画两款模型能力轮廓、训练流程或总体排名。"
+  },
+  "design": {
+    "purpose": "区分 GDPx 测试表现与训练来源，不判 Grok 5 有无使用 Claude 输出。",
+    "disclosure": "IT之家对公开讨论的转述。个人判断与条件性反例均不作实测；不含原雷达图、分数及训练操作。",
+    "pages": 2,
+    "page_count_reason": "封面用单一证据断点说明测试表现在评审中不能充当训练来源证明；后页独立给评审引用和条件说明，避免在首图塞进两方观点和解释。",
+    "decision": "锁 3B 浅灰细线、蓝色标题区、红色批注。用纯文字与不等号呈现证据类型差异，内页改为错位分区批注。"
+  },
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "a8ff9c5882eeb911d9c9634510eb2883b951d11e864ba048c62ce2d9e341dd1e",
+        "image_sha256": [
+          "0a91cbd2e42cf77b2ea7c18cbb8caf5cf1a7c2ede9bbb9eab032fd001deaace1",
+          "b162c5e4cc3ed4b231b1bc2460adfab51db2beb9844ccd6fcb53d3632373433b"
+        ],
+        "reference_path": "交接包-20261230/小红书卡片风格参考/风格3_浅色拼贴手帐_07_世界生成方式2.jpg",
+        "blockers": [],
+        "cards": [
+          {
+            "page": 1,
+            "match": {
+              "result": "pass",
+              "evidence": "实图的浅灰细线、蓝色粗题、红三角及横幅式近白重点带对应 3B 原图。基准与来源分开，没有原图、雷达线、分数或能力排名。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "1080 与 360 见标题在逗号后自然换行，副题一行；标题→不等号→红注为主顺序，Claude Opus 5.6 和域数完整，左下品牌独立。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "灰底轻微渐变，配蓝题与红符号，高对比且不泛光；明示 IT 之家归因，品牌图形和下方 YoSoAi 字标完整。"
+            }
+          },
+          {
+            "page": 2,
+            "match": {
+              "result": "pass",
+              "evidence": "同灰线、蓝题和红批注系统；两块批注轻错位，一块解释单轴，另一块交付明确的评审引用措辞，并不重做首图。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "原图和手机版都能完整读到金融、模型名和最后一整行训练限定，没有断开单词或悬出单字；第二框与第一框区隔清楚，文字不接触右侧定位块。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "两块近白平面文字清晰，红蓝标签对比可辨；没有分数、绘制轴、暗示性能排名或引用错位；页码和左下品牌清楚。"
+            }
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "0a91cbd2e42cf77b2ea7c18cbb8caf5cf1a7c2ede9bbb9eab032fd001deaace1",
+            "presence": "none",
+            "evidence": "实际原图包含文字、版面细线、近白重点带、不等号及底部远朔组合标志，无人物、设备或其他具象轮廓。",
+            "objects": [],
+            "no_object_reason": "本页用文字和符号表达证据边界，不描绘模型设施、硬件或人物。"
+          },
+          {
+            "page": 2,
+            "sha256": "b162c5e4cc3ed4b231b1bc2460adfab51db2beb9844ccd6fcb53d3632373433b",
+            "presence": "none",
+            "evidence": "实际原图仅有两块浅色批注、蓝红标、正文、版面边线和品牌，无任何实物造型或雷达图。",
+            "objects": [],
+            "no_object_reason": "只用文字解释评测轴与转述口径，不描绘测试实物或产品。"
+          }
+        ],
+        "asset_rights": {
+          "work": "W766",
+          "pages": [
+            1,
+            2
+          ],
+          "source_sha256": "1280ee0de1c81002ada2dabc28ecc7fc9bc1b97886d6bca764f77937f938fe87",
+          "copy_sha256": "af4678ced81557268b32352628a5bd67797eb2883c21d5d71d8ff28165b3d3a0",
+          "style": {
+            "source": "Grok证据边界-版式.css",
+            "sha256": "265f683919b1e38201e77b10c9bf59b8972ae19402395585353e99a450ec6cf6",
+            "basis": "本工单原创 CSS 灰色版面线和蓝红批注。无外部底图、无参考图像像素和其他素材。"
+          },
+          "logo": {
+            "source": "data/ai-design-engine/远朔标志/浅底-完整YoSoAi.png",
+            "sha256": "a29d93abb2058970f89f12a2be76a56fda3217fce7f9fe76276c4762a71d782a",
+            "basis": "项目指定完整浅底远朔标志"
+          },
+          "reference": {
+            "path": "交接包-20261230/小红书卡片风格参考/风格3_浅色拼贴手帐_07_世界生成方式2.jpg",
+            "sha256": "8a23b21509c634fb03b9134884223e98f532e63a21e1c6a4c4b9b78c0e5e8353",
+            "basis": "仅内部设计自审"
+          },
+          "fonts": [
+            {
+              "source": "work/W751-Claude隐私审计-图文-v1/字体原件/NotoSansCJKsc-Bold.otf",
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "basis": "官方 Noto Sans CJK SC 和 SIL OFL 1.1 授权，可嵌入 HTML。"
+            },
+            {
+              "source": "work/W751-Claude隐私审计-图文-v1/字体原件/NotoSansCJKsc-Regular.otf",
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "basis": "官方 Noto Sans CJK SC 和 SIL OFL 1.1 授权，可嵌入 HTML。"
+            },
+            {
+              "source": "work/W751-Claude隐私审计-图文-v1/字体原件/OFL-1.1.txt",
+              "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "basis": "官方 Noto Sans CJK SC 和 SIL OFL 1.1 授权，可嵌入 HTML。"
+            }
+          ],
+          "claim": {
+            "sha256": "813768be9bfa346639b95d70241ba038eee4a08441077b8bbed9760fce08ace5",
+            "locator": "L6–12，IT之家报道的两人公开判断、GDPx 11 域及其限制；不呈现分数。"
+          }
+        },
+        "phone_previews": [
+          {
+            "page": 1,
+            "sha256": "cc314fb657d48ba1e8a40dcf6551657666d1b98bef13fcbcf7a7726a535a4819"
+          },
+          {
+            "page": 2,
+            "sha256": "0a0f895eca609dc61f85bce33d361c7d07fd26501b1e4d245610c8b0ffcb71f5"
+          }
+        ],
+        "copy_check": "正文及图卡定稿逐字段核对。马斯克 转发认同仅为立场；Mo Bavarian 的可能情形不当作 Grok 5 的实际训练结论。"
+      }
+    ]
+  },
+  "rendered": {
+    "snapshot": "a8ff9c5882eeb911d9c9634510eb2883b951d11e864ba048c62ce2d9e341dd1e",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "0a91cbd2e42cf77b2ea7c18cbb8caf5cf1a7c2ede9bbb9eab032fd001deaace1"
+      },
+      {
+        "image": "card-02.png",
+        "sha256": "b162c5e4cc3ed4b231b1bc2460adfab51db2beb9844ccd6fcb53d3632373433b"
+      }
+    ],
+    "selection_scores": {
+      "3B": 20,
+      "4A": 12,
+      "5D": 16
+    },
+    "selected": "3B",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W751",
+          "manifest_sha256": "2e0df21cefb887524cb2070f97ca24d7d9ceb09c2b8017edc201cd67de8bcfbf"
+        },
+        {
+          "work": "W739",
+          "manifest_sha256": "aaeff3fdc9bff8a94693bae6fef4b2dbbfe898cbcbce55e91406763e4433df15"
+        },
+        {
+          "work": "W717",
+          "manifest_sha256": "7673d9cf73210528b65c3049e85d5d9502d5912621828cda34a614e80648a07e"
+        },
+        {
+          "work": "W719",
+          "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+        },
+        {
+          "work": "W718",
+          "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+        },
+        {
+          "work": "W672",
+          "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W751",
+          "by_page": [
+            0.338
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W739",
+          "by_page": [
+            0.263
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W717",
+          "by_page": [
+            0.47
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W719",
+          "by_page": [
+            0.319,
+            0.402
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W718",
+          "by_page": [
+            0.546
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W672",
+          "by_page": [
+            0.408,
+            0.328
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "plans": [
+    {
+      "task": "区分基准表现和训练来源。",
+      "question": "两款模型分项不同，能否判定训练来源？",
+      "must_read": "Grok 5跑分不同，不能判定有无蒸馏",
+      "relation": "GDPx 分项表现是对比观察，不构成训练来源证明，也不能排除某种来源。",
+      "disclosure": "IT之家转述公开对比与观点；未做独立实测，假设不是事实。",
+      "check_360": "标题、技术名和正文均可读；红注与品牌不干扰主先后。",
+      "style_rule": "3B 灰色细线、蓝色题目和红色功能标签。",
+      "composition": "宽幅关系带居中，两种证据名之间为不等号，下面红注与说明。"
+    },
+    {
+      "task": "解释何种限定措辞可用于评审。",
+      "question": "引用这组对比应当如何限定？",
+      "must_read": "雷达图上一条轴能看出什么",
+      "relation": "GDPx 分项表现是对比观察，不构成训练来源证明，也不能排除某种来源。",
+      "disclosure": "IT之家转述公开对比与观点；未做独立实测，假设不是事实。",
+      "check_360": "标题、技术名和正文均可读；红注与品牌不干扰主先后。",
+      "style_rule": "3B 灰色细线、蓝色题目和红色功能标签。",
+      "composition": "沿纵向读批注，用错位注区落实本页说明，不复用封面关系带。"
+    }
+  ],
+  "diversity": {
+    "concept": "冷灰编辑拼贴，先蓝色标题，再跨幅不等号区分证据，红注说明当下能说什么。",
+    "recent": [
+      {
+        "work": "W751",
+        "manifest_sha256": "2e0df21cefb887524cb2070f97ca24d7d9ceb09c2b8017edc201cd67de8bcfbf"
+      },
+      {
+        "work": "W739",
+        "manifest_sha256": "aaeff3fdc9bff8a94693bae6fef4b2dbbfe898cbcbce55e91406763e4433df15"
+      },
+      {
+        "work": "W717",
+        "manifest_sha256": "7673d9cf73210528b65c3049e85d5d9502d5912621828cda34a614e80648a07e"
+      },
+      {
+        "work": "W719",
+        "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+      },
+      {
+        "work": "W718",
+        "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+      },
+      {
+        "work": "W672",
+        "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+      }
+    ],
+    "contrasts": {
+      "W751": "满幅皇家蓝，两块并列对白卡；本页冷灰网格弱线，中央为单道带不等号的证据分界。",
+      "W739": "同为 Grok 5 但原图深蓝中心斜杠，讲 beta 邀测；本页浅灰编辑批注，蓝题、红标和不等号无相同骨架。",
+      "W717": "暖米纸文件夹、四行清单；本页灰色版面线和重色符号，不作归档清单。",
+      "W719": "藏青并排双色评级样式；本页不放两款模型的并列得分，色彩区分证据类型而非产品。",
+      "W718": "黑底青签与单窗代码注释；本页是浅灰编辑底和分界带，不表现代码路径。",
+      "W672": "左题右下产品形象玻璃构图；本页以跨中段的文字关系占焦点，无产品物件。"
+    }
+  }
+}
