@@ -1,0 +1,283 @@
+{
+  "version": "xhs-design-engine-v2",
+  "selection": {
+    "2B": {
+      "grades": {
+        "content_type": 5,
+        "tone": 5,
+        "density": 5,
+        "assets": 5
+      },
+      "evidence": "第一排最右以蓝色主场、蓝底白字题、并置的近白弧角信息区组织不同观察点。",
+      "treatment": "从左上题头进入下部两个同权白块，先各自读完再看结果边界。"
+    },
+    "3D": {
+      "grades": {
+        "content_type": 3,
+        "tone": 3,
+        "density": 4,
+        "assets": 4
+      },
+      "evidence": "第一排左侧灰底白窗错叠，上下主从偏强。",
+      "treatment": "左上事实小窗接右下采购窗口，容易误认为一项包含另一项。"
+    },
+    "5D": {
+      "grades": {
+        "content_type": 3,
+        "tone": 4,
+        "density": 3,
+        "assets": 4
+      },
+      "evidence": "上右深蓝大场以中央视觉标识为首读，单焦点清楚。",
+      "treatment": "中轴题下用上下段落串联；同级审计容易被读成先后，也重复近期 5D。"
+    }
+  },
+  "selected": "2B",
+  "selection_scores": {
+    "2B": 20,
+    "3D": 14,
+    "5D": 14
+  },
+  "reference": {
+    "path": "交接包-20261230/小红书卡片风格参考/风格2_蓝白企业科技_02_蓝白拼板.jpg",
+    "region": "原图 1200×1500 最上排右侧 x=800–1199、y=0–499：皇家蓝场、左上白题、并置的不规则白色信息区。",
+    "rules": [
+      "皇家蓝为整页主场、白色重题从左轴入场。",
+      "并置两块独立近白信息面，用上角弧形让视线落回各自题头，不用箭头连接。",
+      "结构由本地 CSS 实现，只迁移色面与几何关系，不引入原参考纹理、图标或品牌。"
+    ],
+    "avoid": "无数据流、技术因果、合规徽章、现场照片或参考原件。"
+  },
+  "design": {
+    "purpose": "区分正在审计的供应商关系及自身数据收集，以及目前不能据此断言的结果。",
+    "disclosure": "工程负责人 Patil 公开说明：事件为此前披露，本次为致歉及后续承诺；无审计结论或影响推断。",
+    "pages": 1,
+    "page_count_reason": "两项都在审查中，合成一页便于区分对象；事件回顾和后续背景由正文交代，不拆成重复页。",
+    "decision": "锁 2B 拼板第一排最右的高饱和皇家蓝场与并置白色几何面，以两块同级白区承载具体审计信息。"
+  },
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "28fef7fb46b329de25d8daa30c700908b483f4b535c8709c497637f6b1ac592a",
+        "image_sha256": [
+          "501e876a3d20031e6e5b7919517a37d66d1f7271529da079c70e0c9257976f99"
+        ],
+        "reference_path": "交接包-20261230/小红书卡片风格参考/风格2_蓝白企业科技_02_蓝白拼板.jpg",
+        "blockers": [],
+        "similarity_observations": {},
+        "cards": [
+          {
+            "page": 1,
+            "match": {
+              "result": "pass",
+              "evidence": "参考 2B 第一排右侧有皇家蓝面、左上亮白题与各自独立的白弧角内容区。新版确立两块同权白区而不借参考纹理；不同于 W719 深蓝三排指标矩阵、W739 居中单轴。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "实看 360 px 先见两行标题和归因，再各自阅读供应商关系及自身数据收集；水平细线把采购追问与公司披露分开。修正版供应商关系不拆，底部结果限制和致歉分行，不压住商标。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "原图皇家蓝、白色对比明确，蓝场为本地 CSS。左下完整远朔图形和 YoSoAi 字标。图文沿正式 Patil 原帖，过去披露、本次致歉、审计中及未出结果分开，不推断泄露或整改已完成。"
+            }
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "501e876a3d20031e6e5b7919517a37d66d1f7271529da079c70e0c9257976f99",
+            "presence": "none",
+            "evidence": "实际原图仅含文字、两块平面弧角白区、蓝底和组合标志，不是截图。",
+            "objects": [],
+            "no_object_reason": "供应商和数据审查由文字说明，没有具象人物、设备、拟真界面或数据流。"
+          }
+        ],
+        "preview_360_sha256": "d31fc0d39a92ad78cf54c35ffca002fd67126e84f91af350baf14035b7fedb44",
+        "rights_evidence": {
+          "work": "W751",
+          "pages": [
+            1
+          ],
+          "source_sha256": "541071dce17d0d7d3386f2378ee25a45b8aab8fee9a0a60226c3741832a2e4e7",
+          "copy_sha256": "d422ccf288c50fcd725013ad78cf08eeba13e7e35c75cd61d65489585a113588",
+          "style": {
+            "definition": "本地 CSS 皇家蓝及近白平面、两块几何白区",
+            "sha256": "736895637f70a2415e96c1d27599a36d77613edfb0cb2cb029145fb99f3ea31e",
+            "basis": "本工单原创 CSS 可用于团队成品，不用任何外部图像底纹。"
+          },
+          "logo": {
+            "source": "data/ai-design-engine/远朔标志/深底-完整YoSoAi.png",
+            "sha256": "065c1f0448e3530802c8358c0fbf4b6c6c6de48ce6e5aeee988afaad05b85a3c",
+            "basis": "项目指定的原版深底完整远朔标志"
+          },
+          "fonts": [
+            {
+              "source": "NotoSansCJKsc-Bold.otf",
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "basis": "官方 Noto Sans CJK SC 原件及 SIL OFL 1.1 许可，嵌入 HTML 所用原件。"
+            },
+            {
+              "source": "NotoSansCJKsc-Regular.otf",
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "basis": "官方 Noto Sans CJK SC 原件及 SIL OFL 1.1 许可，嵌入 HTML 所用原件。"
+            },
+            {
+              "source": "OFL-1.1.txt",
+              "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "basis": "官方 Noto Sans CJK SC 原件及 SIL OFL 1.1 许可，嵌入 HTML 所用原件。"
+            }
+          ],
+          "reference": {
+            "path": "交接包-20261230/小红书卡片风格参考/风格2_蓝白企业科技_02_蓝白拼板.jpg",
+            "sha256": "6d2ecc2350d8609339203ffdd4d952478f193c7c2f0806e76c4b22b4f5d98164",
+            "basis": "仅内部审阅，参考原件不入图"
+          },
+          "claim": {
+            "sha256": "96697fd9e920aed4f4dc7e05608b5def6e5ffda27cf92cec5d76002f3956e469",
+            "locator": "正式原帖 L5：致歉、过去一周披露、两项正在进行的审计和计划。"
+          }
+        }
+      }
+    ]
+  },
+  "rendered": {
+    "snapshot": "28fef7fb46b329de25d8daa30c700908b483f4b535c8709c497637f6b1ac592a",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "501e876a3d20031e6e5b7919517a37d66d1f7271529da079c70e0c9257976f99"
+      }
+    ],
+    "selection_scores": {
+      "2B": 20,
+      "3D": 14,
+      "5D": 14
+    },
+    "selected": "2B",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W739",
+          "manifest_sha256": "aaeff3fdc9bff8a94693bae6fef4b2dbbfe898cbcbce55e91406763e4433df15"
+        },
+        {
+          "work": "W717",
+          "manifest_sha256": "7673d9cf73210528b65c3049e85d5d9502d5912621828cda34a614e80648a07e"
+        },
+        {
+          "work": "W719",
+          "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+        },
+        {
+          "work": "W718",
+          "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+        },
+        {
+          "work": "W672",
+          "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+        },
+        {
+          "work": "W654",
+          "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W739",
+          "by_page": [
+            0.21
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W717",
+          "by_page": [
+            0.373
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W719",
+          "by_page": [
+            0.462
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W718",
+          "by_page": [
+            0.173
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W672",
+          "by_page": [
+            0.335
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W654",
+          "by_page": [
+            0.239
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "plans": [
+    {
+      "task": "同屏说明两项审计的对象、已披露的安排及结果边界。",
+      "question": "Anthropic 称正在审计哪些事情？",
+      "must_read": "两项隐私审计，证据不能互替",
+      "relation": "两项审计同级并行，不表示因果或先后；承诺不是审计结论。",
+      "disclosure": "据 Anthropic 工程负责人 Rahul Patil 帖文，不称泄露、不判断受影响对象或整改结果。",
+      "check_360": "先读主标题，再看左、右白区，最后读下沿限制；完整远朔字标清晰。",
+      "style_rule": "2B 皇家蓝整场、近白弧角信息面及白色黑体题。",
+      "composition": "左上题头，下方两块独立白区分别讲供应商与自身数据，页下独立信息不盖过两项审计。"
+    }
+  ],
+  "diversity": {
+    "concept": "皇家蓝底白题领入两块弧角白色审计区，区分对象，页下写未公布结论。",
+    "recent": [
+      {
+        "work": "W739",
+        "manifest_sha256": "aaeff3fdc9bff8a94693bae6fef4b2dbbfe898cbcbce55e91406763e4433df15"
+      },
+      {
+        "work": "W717",
+        "manifest_sha256": "7673d9cf73210528b65c3049e85d5d9502d5912621828cda34a614e80648a07e"
+      },
+      {
+        "work": "W719",
+        "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+      },
+      {
+        "work": "W718",
+        "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+      },
+      {
+        "work": "W672",
+        "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+      },
+      {
+        "work": "W654",
+        "manifest_sha256": "7618eb95fbf01054add18c5abfc1623824a10a5938679037e48083bab8190c56"
+      }
+    ],
+    "contrasts": {
+      "W739": "深蓝中轴大题配单一斜杠；本图皇家蓝页场，白色双块分别承载两项同级审计。",
+      "W717": "暖米蓝夹层内四个案例顺读；本页没有活页和清单，一个白块对应一个审计对象。",
+      "W719": "三排左右对应的指标矩阵、深藏青；本页仅两个连续白块，分区读各自完整说明，不按行横比数据。",
+      "W718": "亮青青签后单窗纵读共用条件及分支；本页为两个同时开展、互不从属的对象。",
+      "W672": "文字与右下玻璃物件主次鲜明；本页不画物体，靠上部短题和同权的白块分配注意力。",
+      "W654": "标题和媒体动作时间线；本页无阶段轴或片段箭头，同屏对照不同审计对象。"
+    }
+  }
+}
