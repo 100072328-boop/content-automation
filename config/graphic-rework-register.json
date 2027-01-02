@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-31T20:24:15+08:00",
+  "updated_at": "2027-01-02T10:02:45.944336+08:00",
   "records": [
     {
       "work_ref": "W221",
@@ -148,7 +148,10 @@
         "manifest_sha256": "56c771ebc7f5ea3a9e9b13fb74b9105c5fefb42dab9fb746b253035de7e2c2a0",
         "quality_receipt": "data/quality-receipts/W709-7eeb3eeef8cbd31622321ac737b2fe9573c9c0361942650687638bbb99cdc9e2.json",
         "quality_receipt_sha256": "7eeb3eeef8cbd31622321ac737b2fe9573c9c0361942650687638bbb99cdc9e2",
-        "supporting_works": ["W712", "W714"],
+        "supporting_works": [
+          "W712",
+          "W714"
+        ],
         "source_document": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/a7df84543a0bdd92a4887f44e6de9dd1f5728cc3/skills/expert-premerge-audit/SKILL.md",
         "source_document_sha256": "6e992d9d15b0af8a036819bc65398c7dcd6c4d444673d6f2ba6ec98aaaeabf00",
         "source_document_use": "历史补证，未绑定 W717 正式证据；不得用于本次正文或图卡事实",
@@ -277,6 +280,94 @@
         "production_handoff_deadline_24h": "2026-12-31T23:39:18+08:00",
         "publish_deadline_36h": "2027-01-01T11:39:18+08:00",
         "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
+    },
+    {
+      "work_ref": "W751",
+      "flow_ref": "FLOW-20270101-2884704131693935",
+      "angle_ref": "rss-angle-auto-e90f912974e0cef1b2b08b66@1",
+      "delivery_dir": "交付/W751-FLOW-20270101-2884704131693935",
+      "title": "Anthropic称正做两项隐私审计",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "hard_gate": "xhs-design-engine-v2",
+      "evidence": {
+        "manifest": "交付/W751-FLOW-20270101-2884704131693935/成品清单.json",
+        "manifest_sha256": "2e0df21cefb887524cb2070f97ca24d7d9ceb09c2b8017edc201cd67de8bcfbf",
+        "quality_receipt": "data/quality-receipts/W752-a151e06cf2af51850cf7d3ed193648c009144518755e6eaf1f0e3a066851a3a2.json",
+        "quality_receipt_sha256": "a151e06cf2af51850cf7d3ed193648c009144518755e6eaf1f0e3a066851a3a2",
+        "reviewed_at": "2027-01-02T10:02:45.944336+08:00",
+        "reported_by": "project_owner",
+        "planning_work": "W750"
+      },
+      "findings": [
+        {
+          "check": "design_reference_match",
+          "state": "fail",
+          "detail": "W751-V2-01：首图把 2B 右上原卡异形白块、错落咬合、前后层次做成两块等高表格。严格锁定原卡位，改用本题原创主视觉实现这些结构，保留完整原版远朔标志。"
+        }
+      ],
+      "quality_record": {
+        "previous_receipt_work": "W752",
+        "previous_result_code": "QUALITY_CLEAR",
+        "historical_receipt_preserved": true,
+        "current_release_qualified": false
+      },
+      "release_controls": {
+        "original_cards_reusable": false,
+        "old_visual_review_reusable": false,
+        "old_quality_receipt_reusable": false,
+        "publish_allowed": false,
+        "retirement_record": "config/graphic-retirements.json#discarded_works:W751"
+      },
+      "order_control": {
+        "old_work_ref": "W751",
+        "new_order_status": "NOT_CREATED",
+        "restore_old_order_publish_eligibility": false
+      }
+    },
+    {
+      "work_ref": "W766",
+      "flow_ref": "FLOW-20270101-5713028267519867",
+      "angle_ref": "event-angle-b66fb520496e0f09283e27cb@169477247439848",
+      "delivery_dir": "交付/W766-FLOW-20270101-5713028267519867",
+      "title": "据报道：Grok 5跑分不同，能溯源吗",
+      "status": "REWORK_REQUIRED",
+      "publish_state": "FROZEN_NOT_SUBMITTED",
+      "hard_gate": "xhs-design-engine-v2",
+      "evidence": {
+        "manifest": "交付/W766-FLOW-20270101-5713028267519867/成品清单.json",
+        "manifest_sha256": "bfac7324eed426f74e7d01fc5b1f57795a827675f6bf0997b180817b0564e408",
+        "quality_receipt": "data/quality-receipts/W767-5394a4f1391e5bab5a104d5fa27cd9b4f182dfc253d42c70adce98f8b5ac2c9d.json",
+        "quality_receipt_sha256": "5394a4f1391e5bab5a104d5fa27cd9b4f182dfc253d42c70adce98f8b5ac2c9d",
+        "reviewed_at": "2027-01-02T10:02:45.944336+08:00",
+        "reported_by": "project_owner",
+        "planning_work": "W765"
+      },
+      "findings": [
+        {
+          "check": "design_reference_match",
+          "state": "fail",
+          "detail": "W766-V2-01：第 1、2 页主体均为矩形白框；仅保留灰底蓝题红签，缺 3B 原卡视觉主体、拼贴错位和引线批注关系。旧版退役；无制作资格不恢复。"
+        }
+      ],
+      "quality_record": {
+        "previous_receipt_work": "W767",
+        "previous_result_code": "QUALITY_CLEAR",
+        "historical_receipt_preserved": true,
+        "current_release_qualified": false
+      },
+      "release_controls": {
+        "original_cards_reusable": false,
+        "old_visual_review_reusable": false,
+        "old_quality_receipt_reusable": false,
+        "publish_allowed": false,
+        "retirement_record": "config/graphic-retirements.json#discarded_works:W766"
+      },
+      "order_control": {
+        "old_work_ref": "W766",
+        "new_order_status": "NOT_REQUESTED",
         "restore_old_order_publish_eligibility": false
       }
     }

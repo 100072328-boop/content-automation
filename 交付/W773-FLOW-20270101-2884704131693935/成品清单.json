@@ -1,0 +1,121 @@
+{
+  "candidate_result": {
+    "project_id": "ai-b2b-pilot",
+    "mode": "internal",
+    "production_status": "local_files_created",
+    "delivery_status": "not_submitted",
+    "service_result_code": null,
+    "registered_content_ref": null,
+    "registered_package_ref": null,
+    "emitted_events": []
+  },
+  "package_manifest": {
+    "internal_only": true,
+    "inputs": {
+      "flow_ref": "FLOW-20270101-2884704131693935",
+      "work_ref": "#W773",
+      "planning_work": "#W750",
+      "angle_ref": "rss-angle-auto-e90f912974e0cef1b2b08b66@1"
+    },
+    "files": [
+      {
+        "path": "正文.md",
+        "bytes": 1109,
+        "sha256": "a2103936b59026c2d53a104719b6f30b538e3dcc5e2e0a24b3f59abb239a4aeb"
+      },
+      {
+        "path": "预览.html",
+        "bytes": 1595,
+        "sha256": "c8cbdd311cde6755932a29ffafa011479fe8a0e5fd5f4f38011f010686d186a2"
+      },
+      {
+        "path": "card-01.png",
+        "bytes": 691677,
+        "sha256": "834ac9b40ff8452e180acceff492ae6180d5d1bb42b3d209d1a660cc51cc70ca",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "path": "出图自审.json",
+        "bytes": 13168,
+        "sha256": "a148943d292df713aad480a64915d0d9ee07d07ca7d298025b9647abf3e403e9"
+      },
+      {
+        "path": "排版源.html",
+        "bytes": 44659813,
+        "sha256": "a4bc11fe622eeea579d754254e6dcd382bbe53fb381d52c30dfafa727064cd69"
+      }
+    ]
+  },
+  "content_variant": {
+    "project_id": "ai-b2b-pilot",
+    "title": "Anthropic称正做两项审计",
+    "format": "image_note",
+    "note_file": "正文.md",
+    "card_order": [
+      "card-01.png"
+    ],
+    "preview_file": "预览.html",
+    "visual_style": "xhs-design-engine-v2/2B",
+    "card_titles": [
+      "两项审计，各自会披露什么？"
+    ],
+    "visual_review_file": "出图自审.json",
+    "visual_reference": {
+      "library": "xhs-design-engine-v2",
+      "style": "2B",
+      "use": "内部风格对照"
+    },
+    "render_source_file": "排版源.html"
+  },
+  "citation_map": {
+    "note": [
+      {
+        "project_id": "ai-b2b-pilot",
+        "claim_ref": "claim-rss-auto-e90f912974e0cef1b2b08b66:announcement@1",
+        "claim": "Anthropic 工程负责人 Rahul Patil 在公开帖文中称，公司在此前一周披露了两起隐私事件，并表示正在审计供应商关系和自身数据收集实践，计划公开相关隐私原则与审查发现。",
+        "status": "verified",
+        "verification_basis": "自动复核依据发布者公开原文，仅核实其发布及可定位陈述。",
+        "publisher": "X RSSHub · Anthropic",
+        "source_title": "Hi, I am Rahul Patil and I lead engineering here at Anthropic. I’ve been going deep with the team on all the questions around user privacy and our an...",
+        "source_url": "https://x.com/anthropicai/status/2138823724597948788",
+        "source_locator": "that bar on this front - we disclosed two privacy incidents in the past week, you probably read about them somewhere else before you heard from us directly, and we were too slow in our communication with you. Here's what you can expect from us over the next few days and weeks: -",
+        "source_sha256": "96697fd9e920aed4f4dc7e05608b5def6e5ffda27cf92cec5d76002f3956e469",
+        "source_published_at": "2027-01-01T02:24:48+00:00",
+        "source_ref": "source-rss-auto-e90f912974e0cef1b2b08b66:announcement@1",
+        "use_scope": "external_reference_allowed",
+        "rights_ref": "rights-rss-auto-e90f912974e0cef1b2b08b66:announcement@1",
+        "rights_kind": "documented_editorial_basis",
+        "rights_scope": "fact_paraphrase",
+        "rights_basis": "项目现行事实转述依据，国家版权局刊载《中华人民共和国著作权法》第五条第二项。",
+        "rights_conditions": "保留首发归因和原文地址。仅写原创技术解读，文字引文、图片、声音和视频另行核权。",
+        "rights_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+        "rights_locator": "单纯事实消息",
+        "rights_sha256": "e27fccf5c3a0f29439d7e165f09e4e3d148ac301c16f71d0210339c175cca4f3",
+        "valid_until": "2027-01-04T02:24:48+00:00"
+      }
+    ],
+    "cards": {
+      "card-01.png": [
+        "claim-rss-auto-e90f912974e0cef1b2b08b66:announcement@1"
+      ]
+    }
+  },
+  "license_manifest": {
+    "evidence_use": "原文链接和可归因事实转述",
+    "images": "本地排版图卡；风格参考和自审记录不构成外部素材登记，成品中使用的品牌、产品或现实对象素材须逐项登记并合成"
+  },
+  "production_check": {
+    "files": "pass",
+    "image_decode": "pass",
+    "dimensions": "pass",
+    "publication_review": "pending",
+    "xhs_visual_self_review": "pass",
+    "concrete_structure_review": "pass",
+    "xhs_layout_diversity": "pass",
+    "formal_rework": {
+      "round": 1,
+      "from_manifest_sha256": "2e0df21cefb887524cb2070f97ca24d7d9ceb09c2b8017edc201cd67de8bcfbf"
+    }
+  }
+}

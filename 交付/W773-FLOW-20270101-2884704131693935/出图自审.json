@@ -1,0 +1,297 @@
+{
+  "version": "xhs-design-engine-v2",
+  "selection": {
+    "2B": {
+      "grades": {
+        "content_type": 5,
+        "tone": 5,
+        "density": 5,
+        "assets": 5
+      },
+      "evidence": "右上原卡的上左白粗题与右上第一块白片并置，左侧第二块较低；内沿有弧肩、阶梯和小阴影。",
+      "treatment": "从左顶题头读向右上后层对象，再回撤到左下前层，窗外结语。"
+    },
+    "3D": {
+      "grades": {
+        "content_type": 4,
+        "tone": 3,
+        "density": 4,
+        "assets": 4
+      },
+      "evidence": "实际首排左卡是冷灰窗口错叠，前后层明确但像两层应用窗口。",
+      "treatment": "按灰白 UI 从左上到右下读先后行动，会暗示两个审计处于不同阶段。"
+    },
+    "5D": {
+      "grades": {
+        "content_type": 3,
+        "tone": 4,
+        "density": 3,
+        "assets": 4
+      },
+      "evidence": "原图右上深蓝场以居中小标识锚焦点，也可做文字主次。",
+      "treatment": "中轴标题加暗底下方一项接一项；缺少原参考同时性和咬合关系。"
+    }
+  },
+  "selected": "2B",
+  "selection_scores": {
+    "2B": 20,
+    "3D": 15,
+    "5D": 14
+  },
+  "reference": {
+    "path": "交接包-20261230/小红书卡片风格参考/风格2_蓝白企业科技_02_蓝白拼板.jpg",
+    "region": "1200×1500 拼板首排最右，x=800–1199，y=0–499；上左白粗题、上右白块、左中后续白块及中央阶梯。",
+    "rules": [
+      "蓝场加白粗题，标题入左上空区，右上第一片白层同屏出现而非题下等宽双栏。",
+      "两片异形面纵向差约三百多像素，肩部曲线和内沿台阶在中央小范围互相咬合；不使用同高形状。",
+      "一前一后用淡蓝纸缘和受控阴影表达，保留两块可各自读完的字区、底部独立边界和左下完整远朔标志。"
+    ],
+    "avoid": "不嵌参考像素、图标、字体或第三方商标，不卡成等高表格，不画数据流、攻防或认证。"
+  },
+  "design": {
+    "purpose": "用两片独立但有共同语境的版面区分供应商关系审计和自身数据收集审查。",
+    "disclosure": "据 Anthropic 工程负责人 Rahul Patil 公开帖文；两个对象仍在审计，无结果、影响、泄露或整改成效推断。",
+    "pages": 1,
+    "page_count_reason": "两项同级动作需要同屏看清，未公布结果也可同屏标注；不额外重复事件回顾。",
+    "decision": "2B 右上。新绘无字双异形白片承担整页主视觉；后片先于右上出现、前片低位左起，中缝有台阶咬合但不连成箭头或因果。"
+  },
+  "review": {
+    "chosen": 1,
+    "rounds": [
+      {
+        "snapshot": "39017d0081ea1d6614f361c3887bb8a9f9502298118f1aa3e4c48297232af440",
+        "image_sha256": [
+          "834ac9b40ff8452e180acceff492ae6180d5d1bb42b3d209d1a660cc51cc70ca"
+        ],
+        "reference_path": "交接包-20261230/小红书卡片风格参考/风格2_蓝白企业科技_02_蓝白拼板.jpg",
+        "blockers": [],
+        "cards": [
+          {
+            "page": 1,
+            "match": {
+              "result": "pass",
+              "evidence": "与原参考右上卡的读序对应：蓝场顶左白粗题挨右上圆肩白块；左下较低的白片用台阶切入右片中缝，且提亮左片、右片略淡，可区分前后。不是旧稿两块等高表格。"
+            },
+            "layout": {
+              "result": "pass",
+              "evidence": "原图和 360 图均读到左上标题和完整 Rahul Patil，接右上供应商关系、左下自身数据收集，最后读帖文未公布结果。两处采购追问明确另列；修过右片底边越界后，完整落在白片内。"
+            },
+            "visual": {
+              "result": "pass",
+              "evidence": "弧肩与阶梯转折干净，蓝青纸缘和柔影在咬合点可辨，无截图、人像或其他品牌。两侧深蓝字依实际白底保持清晰，左下原版图形和 YoSoAi 字标完整。"
+            }
+          }
+        ],
+        "structure_review": [
+          {
+            "page": 1,
+            "sha256": "834ac9b40ff8452e180acceff492ae6180d5d1bb42b3d209d1a660cc51cc70ca",
+            "presence": "none",
+            "evidence": "实际原图逐区查看：仅呈现两片自绘抽象字托面、细影、几何配角及远朔组合标志，不描绘用户、设备、产品或真实审计界面。",
+            "objects": [],
+            "no_object_reason": "本页用抽象白色形状表达两类信息，保留几何关系但不声称是真实物件。"
+          }
+        ],
+        "asset_rights": {
+          "work": "W773",
+          "pages": [
+            1
+          ],
+          "render_source_sha256": "a4bc11fe622eeea579d754254e6dcd382bbe53fb381d52c30dfafa727064cd69",
+          "copy_sha256": "abec996accf1664c7201afe5be7b1206c30534502d4b8b6a69d61c74617ebf67",
+          "visual": {
+            "source": "隐私审计-双片异形主视觉-v2.svg",
+            "sha256": "22cc020827cd0ebf7684ca566a599b308b5dabc72f2de21af40e460d012474a9",
+            "basis": "W773 本题原创离线 SVG，仅由抽象弧肩、阶梯和色面构成；不直接使用来源图、底纹、生成平台输出或他方作品。用于本项目与小红书版式。"
+          },
+          "style": {
+            "source": "隐私审计-异形咬合排版-v2.css",
+            "sha256": "a323f3e2712f042f2d51b287fb4b10b5652b8e5d5eea21c4144d99c46aea4c87",
+            "basis": "本题自制 CSS 色面与版式，未引用第三方视觉。"
+          },
+          "logo": {
+            "source": "data/ai-design-engine/远朔标志/深底-完整YoSoAi.png",
+            "sha256": "065c1f0448e3530802c8358c0fbf4b6c6c6de48ce6e5aeee988afaad05b85a3c",
+            "basis": "项目指定深底原版远朔组合署名。"
+          },
+          "fonts": [
+            {
+              "source": "work/W751-Claude隐私审计-图文-v1/字体原件/NotoSansCJKsc-Bold.otf",
+              "sha256": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+              "basis": "官方 Noto Sans CJK SC 与 SIL OFL 1.1；以原件嵌入且 HTML 附许可文本。"
+            },
+            {
+              "source": "work/W751-Claude隐私审计-图文-v1/字体原件/NotoSansCJKsc-Regular.otf",
+              "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+              "basis": "官方 Noto Sans CJK SC 与 SIL OFL 1.1；以原件嵌入且 HTML 附许可文本。"
+            },
+            {
+              "source": "work/W751-Claude隐私审计-图文-v1/字体原件/OFL-1.1.txt",
+              "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+              "basis": "官方 Noto Sans CJK SC 与 SIL OFL 1.1；以原件嵌入且 HTML 附许可文本。"
+            }
+          ],
+          "reference": {
+            "path": "交接包-20261230/小红书卡片风格参考/风格2_蓝白企业科技_02_蓝白拼板.jpg",
+            "sha256": "6d2ecc2350d8609339203ffdd4d952478f193c7c2f0806e76c4b22b4f5d98164",
+            "basis": "仅内部观察，不嵌入成品。"
+          },
+          "source_claim": {
+            "path": "data/b03-reviews/evidence/96697fd9e920aed4f4dc7e05608b5def6e5ffda27cf92cec5d76002f3956e469",
+            "sha256": "96697fd9e920aed4f4dc7e05608b5def6e5ffda27cf92cec5d76002f3956e469",
+            "locator": "L5 Anthropic 工程负责人 Patil 的公开帖文。",
+            "machine_publisher": "X RSSHub · Anthropic",
+            "editorial_attribution": "Anthropic 工程负责人 Rahul Patil；X RSSHub 为采集标识，不是本帖首发者。"
+          }
+        },
+        "phone_previews": [
+          {
+            "page": 1,
+            "sha256": "1747aab554e6260e3a9b76b8584f77a95a87b0193c2d7b763016dd95f5bad272"
+          }
+        ],
+        "copy_check": "原帖事实与采购问题分开，隐私事件不称泄露，审核无结果。证据机器 publisher 为 X RSSHub · Anthropic，正文归因 Anthropic 工程负责人 Rahul Patil，发布政策机读归因仍需总控与证据所有者核对；不授权发布。",
+        "old_pack_readonly": "W751 旧清单与 card-01 只读、哈希复算，未复用。"
+      }
+    ]
+  },
+  "rendered": {
+    "snapshot": "39017d0081ea1d6614f361c3887bb8a9f9502298118f1aa3e4c48297232af440",
+    "images": [
+      {
+        "image": "card-01.png",
+        "sha256": "834ac9b40ff8452e180acceff492ae6180d5d1bb42b3d209d1a660cc51cc70ca"
+      }
+    ],
+    "selection_scores": {
+      "2B": 20,
+      "3D": 15,
+      "5D": 14
+    },
+    "selected": "2B",
+    "similarity": {
+      "method": "layout-grid-v1",
+      "references": [
+        {
+          "work": "W766",
+          "manifest_sha256": "bfac7324eed426f74e7d01fc5b1f57795a827675f6bf0997b180817b0564e408"
+        },
+        {
+          "work": "W739",
+          "manifest_sha256": "aaeff3fdc9bff8a94693bae6fef4b2dbbfe898cbcbce55e91406763e4433df15"
+        },
+        {
+          "work": "W717",
+          "manifest_sha256": "7673d9cf73210528b65c3049e85d5d9502d5912621828cda34a614e80648a07e"
+        },
+        {
+          "work": "W719",
+          "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+        },
+        {
+          "work": "W718",
+          "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+        },
+        {
+          "work": "W672",
+          "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+        }
+      ],
+      "matches": [
+        {
+          "work": "W766",
+          "by_page": [
+            0.168
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W739",
+          "by_page": [
+            0.227
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W717",
+          "by_page": [
+            0.258
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W719",
+          "by_page": [
+            0.291
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W718",
+          "by_page": [
+            0.158
+          ],
+          "exact_reuse": false
+        },
+        {
+          "work": "W672",
+          "by_page": [
+            -0.065
+          ],
+          "exact_reuse": false
+        }
+      ],
+      "alerts": [],
+      "blockers": []
+    }
+  },
+  "plans": [
+    {
+      "task": "把两项不同对象及其尚无结论的情况同屏拆开。",
+      "question": "Anthropic 的两项审计，分别会有什么后续披露？",
+      "must_read": "两项审计，各自会披露什么？",
+      "relation": "同轮披露而非先后因果。两个白面分别读出对象，采购问题不是公司披露。",
+      "disclosure": "Anthropic 工程负责人 Patil 帖文，未给当前审计结果、适用范围或成效。",
+      "check_360": "先左题，后右上白块，再左下白块。中文按语义分行，底部证据边界和左下品牌完整。",
+      "style_rule": "2B 原参考右上卡的皇家蓝、弧肩白面、错位台阶、轻深度。",
+      "composition": "题头左上，右上第一块为后层，较低的左侧前层向中部切入，底部独立末注与完整品牌。"
+    }
+  ],
+  "diversity": {
+    "concept": "皇家蓝场：左上重题挨右上后片，左下白前片向中缝伸出台阶，低位补充边界。",
+    "recent": [
+      {
+        "work": "W766",
+        "manifest_sha256": "bfac7324eed426f74e7d01fc5b1f57795a827675f6bf0997b180817b0564e408"
+      },
+      {
+        "work": "W739",
+        "manifest_sha256": "aaeff3fdc9bff8a94693bae6fef4b2dbbfe898cbcbce55e91406763e4433df15"
+      },
+      {
+        "work": "W717",
+        "manifest_sha256": "7673d9cf73210528b65c3049e85d5d9502d5912621828cda34a614e80648a07e"
+      },
+      {
+        "work": "W719",
+        "manifest_sha256": "0af7575833a9f6461d941cd722eaae19ff66b7619f464d677028a9b0e1990f05"
+      },
+      {
+        "work": "W718",
+        "manifest_sha256": "737ebb99bbdb68c9ec5ee01820bcf0177e1026c707612f7915702803d175bdad"
+      },
+      {
+        "work": "W672",
+        "manifest_sha256": "be0570f7c290c2c6cd375c9549794e7e3a49df0b95cb7a469d65c91b70e935bf"
+      }
+    ],
+    "contrasts": {
+      "W766": "冷灰网格、蓝题再读横断面上的红不等号；本稿标题和白片共占上半，右上、左下斜接且层次可见。",
+      "W739": "深蓝中轴斜杠为唯一焦点；本稿偏轴且有两片承载不同对象的白层。",
+      "W717": "暖纸活页上的四项纵列；本稿无列表和暖纸，右上后景、左下前景。",
+      "W719": "深藏青等权矩阵逐行横比；本稿不靠行列，白层后高前低，一片读完才读另一片。",
+      "W718": "黑底青签叠单线窗，纵向查两个注释点；本稿蓝场无边框，曲线肩部与台阶变化形成前后。",
+      "W672": "左侧文字与右下立体玻璃主物；本稿右上入图、左下回收，白片本身承担章节信息。"
+    }
+  }
+}
